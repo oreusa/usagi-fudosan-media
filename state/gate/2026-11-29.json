@@ -1,0 +1,146 @@
+{
+ "date": "2026-11-29",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "尼崎とドーム前、1日の乗り降りの差はたった22人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "b840299e0eec0093",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪神なんば線、尼崎とドーム前は1日22人差",
+   "bad": [],
+   "warn": [],
+   "digest": "bb13359d689b13d7",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "大阪市の中古一戸建て、7〜9月の平均は3,822万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "5cc55cd9b077fa69",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "今夜11/29（日）も、京都・東山の知恩院が17時半から光ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "003f1fc652fb2309",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "京都・東山の「知恩院」、秋のライトアップ 今夜11/29（日）も17時半から",
+   "bad": [],
+   "warn": [],
+   "digest": "034fac700bf02e64",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "箕面・小野原に「コメダ和喫茶 おかげ庵」、12/1（火）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "e5cb7c08aea65407",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/4（金）、JR大阪駅直結のLUCUA SOUTHに「THE★JOJO WORLD OSAKA」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "3f64e32733420ed6",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "大阪・LUCUA SOUTHに「TAMASHII NATIONS STORE OSAKA」、12/2（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "7ce9d7a7a4069eec",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "柴原阪大前と阪大病院前、1日の乗車の差はたった10人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "4fca2718c749fa42",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "今夜11/29（日）、和歌山マリーナシティの「フェスタ・ルーチェ」は17時から。",
+   "bad": [],
+   "warn": [],
+   "digest": "ae1646559ba05734",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "きのう11/28（土）、ヒルトンプラザ大阪イーストに「nishikawa shop」が開きました。",
+   "bad": [],
+   "warn": [],
+   "digest": "335a61972f773d6c",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "梅田・ヒルトンプラザ大阪イーストに「nishikawa shop」、11/28（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "86a1aa106bec147f",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "守口駅は1日17,451人、となりの太子橋今市より約3,900人多い駅でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "16fa5e072cbec82d",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "大阪モノレール、柴原阪大前と阪大病院前は1日10人差",
+   "bad": [],
+   "warn": [],
+   "digest": "269c5ef890b6ffda",
+   "x": true,
+   "th": false
+  }
+ }
+}
