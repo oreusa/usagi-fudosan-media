@@ -1,16 +1,15 @@
-# リンクの確かめ（2026-11-28 22:18 JST・2111件・HPの全ページ）
+# リンクの確かめ（2026-11-29 05:14 JST・2113件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 792／4・紅葉 21／2・イルミ 107／8・初もうで 28／3・おでかけ 681／13・ほか 482／75
+種類ごと（見た数／開けない数）：不動産 794／4・紅葉 21／2・イルミ 107／7・初もうで 28／0・おでかけ 681／12・ほか 482／74
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
-- ✗ [おでかけ] NHK日曜美術館50年展（links/index.html）URLError https://nichibiten50.jp/overview.html
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 梅小路公園 紅葉まつり ライトアップ（links/index.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -91,10 +90,8 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270101-edd538.html）500 https://shopping.yahoo.co.jp/search?p=KOMEHYO%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%82%B3%E3%83%A9%E5%A1%9A%E5%8F%A3%E3%82%AF%E3%83%AD%E3%82%B9
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270129-2b9293.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%8D%E3%81%BF%E3%81%8C%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E6%81%8B%E3%82%92%E3%81%97%E3%81%9F%E3%81%84%20POP%20UP%20STORE%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/d13a15.html）URLError https://suijo-bus.osaka/cruise/cruise-637/
 - ✗ [イルミ] 光のページェント TWINKLE JOYO（links/illumination-kyoto.html）UnicodeEncodeError http://城陽市観光協会.jp/
 - ✗ [イルミ] 宝厳院 紅葉ライトアップ（links/illumination-kyoto.html）URLError https://hogonin.jp/
-- ✗ [イルミ] 醍醐寺 秋期夜間拝観（links/illumination-kyoto.html）URLError https://www.daigoji.or.jp/event/detail7.html
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
@@ -104,9 +101,6 @@
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
 - ✗ [不動産] 大阪府 推計人口池田市 1年で+424人、住宅地の地価+2.7%大阪府の最新の推（links/machi/osaka-35.html）404 https://www.pref.osaka.lg.jp/documents/12055/jk20260901.pdf
-- ✗ [初もうで] 例年の案内八坂神社京都市東山区時間24時間お参りできます。をけら詣り 12/31（links/hatsumode.html）URLError https://www.yasaka-jinja.or.jp/event/shougatsu/
-- ✗ [初もうで] 例年の案内石清水八幡宮八幡市時間12/31 6〜23時・元日0〜20時30分 開（links/hatsumode.html）URLError https://iwashimizu.or.jp/news/r6_hatumoude/
-- ✗ [初もうで] 例年の案内清荒神清澄寺宝塚市時間1/1〜3 10時から大般若経の法要。三が日で約（links/hatsumode.html）URLError https://www.kiyoshikojin.or.jp/event/shinnenshukuto/
 - ✗ [紅葉] 見頃の時期です毘沙門堂京都市山科区見頃11月中旬〜12月上旬→（links/koyo-kyoto.html）404 https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
