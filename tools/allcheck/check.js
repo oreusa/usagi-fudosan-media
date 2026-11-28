@@ -130,7 +130,11 @@ async function one(ctx, site, p) {
   if (process.env.THEME === "night") await ctx.addInitScript(() => { try { localStorage.setItem("usagi_theme", "night"); } catch (e) {} });
   await ctx.addCookies([{ name: "me", value: "1", domain: "kanto.townnote.app", path: "/", secure: true }]);
   const rows = [];
-  for (const s of SITES) for (const p of await pages(s)) { const r = await one(ctx, s, p); rows.push(r); console.log(r.site, r.p, r.prob.length ? r.prob.join(" / ") : "OK"); }
+  // 11/28 ページが増えて1本ずつだと120分を越え2回続けて止まった → 4本同時に開く（並びは元のまま）
+  const jobs = []; for (const s of SITES) for (const p of await pages(s)) jobs.push([s, p]);
+  const out = new Array(jobs.length); let next = 0;
+  await Promise.all(Array.from({ length: +(process.env.PAR || 4) }, async () => { while (next < jobs.length) { const i = next++; const [s, p] = jobs[i]; const r = await one(ctx, s, p); out[i] = r; console.log(r.site, r.p, r.prob.length ? r.prob.join(" / ") : "OK"); } }));
+  rows.push(...out);
   await b.close();
   // 11/2 月 /fudosan-list の題名が おでかけ のままだった → 同じサイトで題名が同じページを出す
   for (const r of rows) { const d = rows.filter(x => x !== r && x.site === r.site && x.title && x.title === r.title); if (d.length) r.prob.push("題名がほかのページと同じ（" + d.map(x => x.p).join("・") + "）"); }
