@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-11-29 05:14 JST・2113件・HPの全ページ）
+# リンクの確かめ（2026-11-29 12:57 JST・2123件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 794／4・紅葉 21／2・イルミ 107／7・初もうで 28／0・おでかけ 681／12・ほか 482／74
+種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 28／0・おでかけ 684／12・ほか 488／75
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -9,7 +9,7 @@
 - ✗ [おでかけ] 梅小路公園 紅葉まつり ライトアップ（links/index.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
+- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -53,6 +53,7 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-1663c3.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E5%AE%9D%E7%9F%B3%20%E5%B9%B3%E6%88%90%E3%83%AC%E3%83%88%E3%83%AD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20%E4%BA%AC%E9%83%BD%E3%83%9D%E3%83%AB%E3%82%BF
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-1c9f71.html）500 https://shopping.yahoo.co.jp/search?p=Pandora
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-331b0a.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%83%E3%82%AF%E3%83%AD%20%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-34e380.html）500 https://shopping.yahoo.co.jp/search?p=LAH
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-5fff3a.html）500 https://shopping.yahoo.co.jp/search?p=La%20Maison%20du%20R
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-81f72b.html）500 https://shopping.yahoo.co.jp/search?p=QUEEN%20SHOP
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-a4be00.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
