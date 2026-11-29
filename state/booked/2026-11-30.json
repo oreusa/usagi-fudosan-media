@@ -9,15 +9,16 @@
  "x07": {
   "time": "07:00",
   "digest": "4980c5425ed7c91d",
-  "at": "2026-11-30T06:27:46+09:00",
+  "at": "2026-11-30T06:30:53+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b0c998d7409e3e862b374be"
  },
  "S1": {
   "time": "08:00",
   "digest": "6488893e5564f999",
-  "at": "2026-11-30T06:27:46+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-11-30T06:30:53+09:00",
+  "threads": "6b0c998e7409e3e862b374ec",
+  "threads_img": 1
  },
  "n2": {
   "time": "09:00",
@@ -29,22 +30,23 @@
  "x09": {
   "time": "09:00",
   "digest": "da99aa365342870a",
-  "at": "2026-11-30T06:27:46+09:00",
+  "at": "2026-11-30T06:30:53+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b0c998e7409e3e862b37529"
  },
  "x0930": {
   "time": "09:30",
   "digest": "a0281a2ec898b563",
-  "at": "2026-11-30T06:27:46+09:00",
+  "at": "2026-11-30T06:30:53+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b0c998f29c771e720dc3f2a"
  },
  "n3": {
   "time": "12:00",
   "digest": "4700b9f210fde747",
-  "at": "2026-11-30T06:27:46+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-11-30T06:30:53+09:00",
+  "threads": "6b0c998ff3fb6202566c03f2",
+  "threads_img": 1
  },
  "x12": {
   "time": "12:00",
@@ -70,15 +72,16 @@
  "n6": {
   "time": "18:00",
   "digest": "6d389110aa2f79e4",
-  "at": "2026-11-30T06:27:46+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-11-30T06:30:53+09:00",
+  "threads": "6b0c99907409e3e862b375d8",
+  "threads_img": 1
  },
  "x18": {
   "time": "18:00",
   "digest": "0b02eab3007339a5",
-  "at": "2026-11-30T06:27:46+09:00",
+  "at": "2026-11-30T06:30:53+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b0c999029c771e720dc440a"
  },
  "reel_twitter": {
   "tries": 1,
