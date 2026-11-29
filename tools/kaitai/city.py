@@ -236,11 +236,15 @@ def main():
     rk, n, top = ranking(base, have, J, J_DATE)
     open(os.path.join(ROOT, "links", "kaitai-ranking.html"), "w", encoding="utf-8").write(rk)
     # /kaitai の「解体の補助がある市」に、市ごとのページへの道を足す
-    row = ('<style>.kt-ci{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kt-ci a{font-size:13px;padding:7px 12px;border:1px solid #D9D2CB;border-radius:99px;background:#fff;color:inherit;text-decoration:none}</style>'
-           '<p class="kt-ci">' + "".join(f'<a href="/kaitai-{CITY[c][0]}" data-k="費用｜市ごとのページ｜{E(c)}">{E(c)}</a>' for c in have) + "</p>")
+    # 11/29 両方くらべ：<style> を足すと作り直しの道によって style の数が関東と変わる→形は字の中に書く
+    A = 'font-size:13px;padding:7px 12px;border:1px solid #D9D2CB;border-radius:99px;background:#fff;color:inherit;text-decoration:none'
+    row = ('<p class="kt-ci" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">' + "".join(f'<a href="/kaitai-{CITY[c][0]}" style="{A}" data-k="費用｜市ごとのページ｜{E(c)}">{E(c)}</a>' for c in have) + "</p>")
     k = '<p class="rk-sub">公式ページで確かめられた市だけ・順に足します</p>'
+    import re as _r
+    base = _r.sub(r'<style>\.kt-ci\{[^<]*</style><p class="kt-ci">.*?</p>', '', base, flags=_r.S)  # 前の形を外して入れ直す
     if k in base and 'class="kt-ci"' not in base:
-        open(os.path.join(ROOT, "links", "kaitai.html"), "w", encoding="utf-8").write(base.replace(k, k + row, 1))
+        base = base.replace(k, k + row, 1)
+    open(os.path.join(ROOT, "links", "kaitai.html"), "w", encoding="utf-8").write(base)
     b2 = open(os.path.join(ROOT, "links", "kaitai.html"), encoding="utf-8").read()
     if "/kaitai-ranking" not in b2 and '<p class="kt-ci">' in b2:
         open(os.path.join(ROOT, "links", "kaitai.html"), "w", encoding="utf-8").write(b2.replace('<p class="kt-ci">', '<p style="margin:0 0 12px"><a href="/kaitai-ranking" data-k="費用｜補助ランキング" style="font-weight:700">上限の高い順に見る（補助金ランキング）</a></p><p class="kt-ci">', 1))
