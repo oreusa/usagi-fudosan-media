@@ -1,0 +1,30 @@
+[
+ {
+  "img": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/r1130/up/zw-pk.jpg",
+  "up": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/ns4/zw-pk.jpg",
+  "dep": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/map/dd/zw-pk.png",
+  "m": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "wind": 0.003,
+   "st": 0.3,
+   "shk": 0.002,
+   "spk": 0,
+   "lf": 0.35,
+   "bok": 0,
+   "flk": 0,
+   "aa": 0.001,
+   "b0": 1.04,
+   "b1": 1.32,
+   "z0": 0,
+   "z1": 0.35,
+   "sd": 2,
+   "px0": -0.04,
+   "px1": 0.04
+  },
+  "tr": "fade",
+  "ease": "lin",
+  "w": 1.0,
+  "dur": 7.78
+ }
+]
