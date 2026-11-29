@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 11/28）",
    "num": 50,
-   "line": "1日43人（7日で 358）",
+   "line": "1日43人（7日で 359）",
    "note": ""
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "直接・アプリ 199・ほか（www.facebook.com） 49・Threads 44・ほか（m.facebook.com） 37・X 20・ほか（l.facebook.com） 3・もう片方のHP 3・Yahoo 2",
+   "num": "直接・アプリ 200・ほか（www.facebook.com） 49・Threads 44・ほか（m.facebook.com） 37・X 20・ほか（l.facebook.com） 3・もう片方のHP 3・Yahoo 2",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "外れ",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "OAI-SearchBot 541・crawler 23・HeadlessChrome 7・bingbot 1",
+   "num": "OAI-SearchBot 543・crawler 25・HeadlessChrome 7・bingbot 1",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -2671,6 +2671,10 @@
    [
     "2026-11-29",
     358
+   ],
+   [
+    "2026-11-29",
+    359
    ]
   ],
   "idx": [
@@ -2856,6 +2860,10 @@
    ],
    [
     "2026-11-28",
+    315
+   ],
+   [
+    "2026-11-29",
     315
    ],
    [
