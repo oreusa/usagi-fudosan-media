@@ -1493,6 +1493,21 @@
    "note": "11:00〜20:30は推奨時刻で、キット販売時刻と同一とは限らない。対象 https://kansai.townnote.app/o/771bc470。",
    "day": "2026-11-29",
    "src": "https://osakastationcity.com/event/6092"
+  },
+  "再度公園": {
+   "time": "常時開園（外国人墓地と売店は別）",
+   "park": "園内無料駐車場あり",
+   "price": "無料",
+   "note": "市バスは4〜11月の土日祝のみ運行の案内。冬のバス運行を前提にしない。",
+   "day": "2026-11-29",
+   "src": "https://www.city.kobe.lg.jp/a17526/kurashi/machizukuri/park/intoro/kobepark/futatabi.html"
+  },
+  "奈良公園": {
+   "time": "園内の寺社・施設は別",
+   "park": "",
+   "note": "休み：各施設別。県の交通案内で最新の駐車場を確認。",
+   "day": "2026-11-29",
+   "src": "https://www.pref.nara.lg.jp/site/park/1008.html"
   }
  }
 }
