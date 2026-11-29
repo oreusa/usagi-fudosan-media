@@ -1,0 +1,74 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Photorealistic travel photograph, shot on a full-frame mirrorless camera, natural true-to-life colors, realistic soft light, high detail, vertical composition. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "01-koenguchi-b",
+   "prompt": "Early evening in late autumn just after sunset at Ueno Park in Tokyo: a wide paved park avenue lined with tall golden ginkgo and zelkova trees, warm street lamps, several people in coats walking away from the camera, deep blue twilight sky, eye-level walking view, strong one-point perspective Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "01-koenguchi-d",
+   "prompt": "Early evening in late autumn just after sunset at Ueno Park in Tokyo: a wide paved park avenue lined with tall golden ginkgo and zelkova trees, warm street lamps, several people in coats walking away from the camera, deep blue twilight sky, eye-level walking view, strong one-point perspective Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-honkan-a",
+   "prompt": "Night in late autumn: the grand Tokyo National Museum main building in Ueno, a large 1930s building with a big Japanese-style tiled roof on a Western stone facade, softly illuminated, a wide plaza and a round pond with a tall tree in front, a few visitors in coats walking toward it away from the camera, deep blue night sky",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-honkan-b",
+   "prompt": "Night in late autumn: the grand Tokyo National Museum main building in Ueno, a large 1930s building with a big Japanese-style tiled roof on a Western stone facade, softly illuminated, a wide plaza and a round pond with a tall tree in front, a few visitors in coats walking toward it away from the camera, deep blue night sky Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-honkan-d",
+   "prompt": "Night in late autumn: the grand Tokyo National Museum main building in Ueno, a large 1930s building with a big Japanese-style tiled roof on a Western stone facade, softly illuminated, a wide plaza and a round pond with a tall tree in front, a few visitors in coats walking toward it away from the camera, deep blue night sky Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-teien-iriguchi-a",
+   "prompt": "Night in late autumn in a Japanese garden behind a museum in Tokyo: a gently sloping stone path going down into the garden among illuminated crimson and orange maples, low lanterns along the path, a few visitors in coats walking down away from the camera, a small thatched teahouse glowing in the distance, deep blue night sky, eye-level view",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-teien-iriguchi-b",
+   "prompt": "Night in late autumn in a Japanese garden behind a museum in Tokyo: a gently sloping stone path going down into the garden among illuminated crimson and orange maples, low lanterns along the path, a few visitors in coats walking down away from the camera, a small thatched teahouse glowing in the distance, deep blue night sky, eye-level view Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-teien-iriguchi-d",
+   "prompt": "Night in late autumn in a Japanese garden behind a museum in Tokyo: a gently sloping stone path going down into the garden among illuminated crimson and orange maples, low lanterns along the path, a few visitors in coats walking down away from the camera, a small thatched teahouse glowing in the distance, deep blue night sky, eye-level view Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-ike-people-a",
+   "prompt": "Night in late autumn in a Japanese garden in Tokyo: a few visitors seen from behind standing at the edge of a dark pond, one holding up a smartphone to take a photo of illuminated crimson maples and a small thatched teahouse reflected in the still water, deep blue night sky, eye-level view",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-ike-people-b",
+   "prompt": "Night in late autumn in a Japanese garden in Tokyo: a few visitors seen from behind standing at the edge of a dark pond, one holding up a smartphone to take a photo of illuminated crimson maples and a small thatched teahouse reflected in the still water, deep blue night sky, eye-level view Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-ike-people-d",
+   "prompt": "Night in late autumn in a Japanese garden in Tokyo: a few visitors seen from behind standing at the edge of a dark pond, one holding up a smartphone to take a photo of illuminated crimson maples and a small thatched teahouse reflected in the still water, deep blue night sky, eye-level view Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}

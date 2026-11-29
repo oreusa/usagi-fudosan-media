@@ -1,0 +1,68 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Photorealistic travel photograph, shot on a full-frame mirrorless camera, natural true-to-life colors, realistic soft light, high detail, vertical composition. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "01-station-b",
+   "prompt": "Early evening in a quiet residential street of Yamashina, Kyoto, in late autumn, just after sunset under a deep blue twilight sky: a few people in coats walking away from the camera along a gently sloping street toward a dark wooded hill, warm street lamps, maple trees turning red, eye-level view as if walking with them Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "01-station-d",
+   "prompt": "Early evening in a quiet residential street of Yamashina, Kyoto, in late autumn, just after sunset under a deep blue twilight sky: a few people in coats walking away from the camera along a gently sloping street toward a dark wooded hill, warm street lamps, maple trees turning red, eye-level view as if walking with them Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-sakurababa-b",
+   "prompt": "Twilight in late autumn at the long straight stone-paved approach path inside Daigoji temple in Kyoto, lined with trees and low lanterns softly glowing, a small group of visitors in coats walking away from the camera toward a large wooden temple gate in the distance, deep blue sky, eye-level walking view, strong one-point perspective Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-sakurababa-d",
+   "prompt": "Twilight in late autumn at the long straight stone-paved approach path inside Daigoji temple in Kyoto, lined with trees and low lanterns softly glowing, a small group of visitors in coats walking away from the camera toward a large wooden temple gate in the distance, deep blue sky, eye-level walking view, strong one-point perspective Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-niomon-a",
+   "prompt": "Night in late autumn: a large old two-story wooden Japanese temple gate (Nio-mon) of Daigoji temple, Kyoto, softly illuminated, seen from the stone path in front of it, visitors in coats walking through the gate away from the camera, crimson illuminated maples beyond the gate, deep blue night sky, eye-level view",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-niomon-b",
+   "prompt": "Night in late autumn: a large old two-story wooden Japanese temple gate (Nio-mon) of Daigoji temple, Kyoto, softly illuminated, seen from the stone path in front of it, visitors in coats walking through the gate away from the camera, crimson illuminated maples beyond the gate, deep blue night sky, eye-level view Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-niomon-d",
+   "prompt": "Night in late autumn: a large old two-story wooden Japanese temple gate (Nio-mon) of Daigoji temple, Kyoto, softly illuminated, seen from the stone path in front of it, visitors in coats walking through the gate away from the camera, crimson illuminated maples beyond the gate, deep blue night sky, eye-level view Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-kondo-people-a",
+   "prompt": "Night in late autumn at Daigoji temple in Kyoto: a few visitors seen from behind standing on a gravel courtyard looking up at a large illuminated ancient wooden main hall with a big sweeping tiled roof, glowing crimson maples around, one person holding up a smartphone to take a photo, deep blue night sky, eye-level view",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-kondo-people-b",
+   "prompt": "Night in late autumn at Daigoji temple in Kyoto: a few visitors seen from behind standing on a gravel courtyard looking up at a large illuminated ancient wooden main hall with a big sweeping tiled roof, glowing crimson maples around, one person holding up a smartphone to take a photo, deep blue night sky, eye-level view Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-kondo-people-d",
+   "prompt": "Night in late autumn at Daigoji temple in Kyoto: a few visitors seen from behind standing on a gravel courtyard looking up at a large illuminated ancient wooden main hall with a big sweeping tiled roof, glowing crimson maples around, one person holding up a smartphone to take a photo, deep blue night sky, eye-level view Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}
