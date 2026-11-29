@@ -1,0 +1,36 @@
+[
+ {
+  "img": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/r1130/up/zn-00.jpg",
+  "up": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/r1130/up/zn-00.png",
+  "dep": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/map/dd/zn-00.png",
+  "m": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "b0": 1.08,
+   "b1": 1.18,
+   "z0": 0,
+   "z1": 0.35,
+   "wind": 0.003,
+   "st": 0.3,
+   "shk": 0.002,
+   "spk": 0.5,
+   "lf": 0.2,
+   "bok": 0,
+   "flk": 0,
+   "sd": 0.0,
+   "fl": 0.018,
+   "fx": 0.5,
+   "fy": 0.66,
+   "fk": 1,
+   "wy": 0,
+   "px0": -0.03,
+   "px1": 0.03,
+   "aa": 0.001
+  },
+  "tr": "fade",
+  "ease": "lin",
+  "w": 1.0,
+  "mask": "/home/user/usagi-fudosan-media/tools/outing_reel/ai-art/par/mask/zn-00.png",
+  "dur": 8.22
+ }
+]
