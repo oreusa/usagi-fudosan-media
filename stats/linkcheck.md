@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-11-29 23:06 JST・2138件・HPの全ページ）
+# リンクの確かめ（2026-11-29 23:13 JST・2140件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／14・ほか 502／77
+種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／13・ほか 504／76
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -11,7 +11,6 @@
 - ✗ [おでかけ] 梅小路公園 紅葉まつり ライトアップ（links/index.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -94,7 +93,6 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270122-d212ab.html）500 https://shopping.yahoo.co.jp/search?p=%E6%9D%B1%E6%A8%AAINN%20%E4%BA%AC%E9%83%BD%E9%95%B7%E5%B2%A1%E4%BA%AC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270129-2b9293.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%8D%E3%81%BF%E3%81%8C%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E6%81%8B%E3%82%92%E3%81%97%E3%81%9F%E3%81%84%20POP%20UP%20STORE%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
 - ✗ [イルミ] 光のページェント TWINKLE JOYO（links/illumination-kyoto.html）UnicodeEncodeError http://城陽市観光協会.jp/
 - ✗ [イルミ] 宝厳院 紅葉ライトアップ（links/illumination-kyoto.html）URLError https://hogonin.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
