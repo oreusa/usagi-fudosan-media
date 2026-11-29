@@ -1,6 +1,2 @@
-dw-st https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/daigo1130w/01-station-b.jpg
-dw-ap https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/daigo1130w/02-sakurababa-b.jpg
-dw-pp https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/daigo1130w/04-kondo-people-a.jpg
-zw-hk https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130w/02-honkan-d.jpg
-zw-tp https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130w/03-teien-iriguchi-a.jpg
-zw-pp https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130w/04-ike-people-b.jpg
+zw-pk https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130x/01-koenguchi-b.jpg
+zw-hk2 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130x/02-honkan2-b.jpg
