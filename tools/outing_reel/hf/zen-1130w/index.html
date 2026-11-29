@@ -173,7 +173,7 @@ turns.forEach(([a,b,t])=>{tl.to(a,{rotationY:-178,duration:.65,ease:"power3.inOu
 [0,1,2,3,4,5,6,7].map(k=>["#s"+k,V[k]]).forEach(([id,s])=>{
  tl.from(id+" .cap .w",{opacity:0,y:18,filter:"blur(8px)",duration:.9,ease:"power2.out",stagger:.28},s-.3);
  tl.from(id+" .cap .ul",{scaleX:0,duration:.9,ease:"power3.inOut"},s+.4)});
-tl.from("#s8 .info > *",{opacity:0,y:24,duration:.5,ease:"power2.out",stagger:.1},T[7]+.4);
+tl.from("#s8 .info > :not(video)",{opacity:0,y:24,duration:.5,ease:"power2.out",stagger:.1},T[7]+.4);
 // 光の粒：ゆっくり上へ漂う（場面のあいだだけ）
 tl.to("#dust",{opacity:.3,duration:1.2},2.4);tl.to("#dust",{opacity:0,duration:.6},T[7]-.2);
 document.querySelectorAll("#dust i").forEach((el,i)=>{const d=+el.dataset.d,dx=+el.dataset.x;tl.fromTo(el,{y:0,x:0},{y:-d,x:dx,duration:T[7],ease:"none"},0);tl.to(el,{opacity:.25,duration:1.3+(i%5)*.3,ease:"sine.inOut",yoyo:true,repeat:Math.floor(T[7]/(1.3+(i%5)*.3))},0)});
