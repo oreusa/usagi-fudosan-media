@@ -1460,6 +1460,39 @@
    "note": "通年の拝観案内。11月の夜間ライトアップとは別。",
    "day": "2026-11-29",
    "src": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/access/"
+  },
+  "阪急うめだ本店 ミラーボールツリー": {
+   "time": "11/19〜12/25、11:00〜19:00の毎時00分にショー",
+   "note": "9階祝祭広場。マーケットの祝祭広場最終日17時と、ショーの終了16時は別。対象 https://kansai.townnote.app/o/3eb99b69。",
+   "day": "2026-11-29",
+   "src": "https://website.hankyu-dept.co.jp/honten/h/christmasgift/index.html"
+  },
+  "長谷寺": {
+   "time": "菊回廊は12/6まで9:00〜16:30、本尊特別拝観は9:30〜16:00",
+   "price": "菊回廊は入山料のみ、本尊特別拝観は別途1,000円",
+   "note": "菊の展示と本尊特別拝観は受付が別。対象 https://kansai.townnote.app/o/2e818267。",
+   "day": "2026-11-29",
+   "src": "https://www.hasedera.or.jp/promotion/1/blog_detail.html?key=entry&value=570"
+  },
+  "ALL OF EVANGELION（エヴァ30周年展）": {
+   "time": "1/11まで（開場は日ごとに園の営業案内）、1/11当日券販売は16:30まで",
+   "price": "展示のみ一般2,400円、中高大生1,700円、4歳〜小学生1,100円、3歳以下無料",
+   "note": "休み：会期中休業日あり、園の営業カレンダー。遊園地への入園は不要。物販に入るにも展示チケットが必要。対象 https://kansai.townnote.app/o/72bc768c。",
+   "day": "2026-11-29",
+   "src": "https://www.hirakatapark.co.jp/topics/ao-eva/"
+  },
+  "大英博物館日本美術コレクション 百花繚乱": {
+   "time": "大阪会場は1/31まで、10:00〜17:00、金曜20:00、最終入場は閉場30分前",
+   "note": "休み：月曜、12/31・1/1・1/12休、1/11開館。12/20終了は別の展示。大阪会場と東京会場で開催日が異なる。対象 https://kansai.townnote.app/o/6d0b44bd。",
+   "day": "2026-11-29",
+   "src": "https://daiei-ten2026.exhibit.jp/outline.html"
+  },
+  "大阪ステーションシティ×ドラマチック謎解きゲーム": {
+   "time": "11/30まで、プレイ推奨11:00〜20:30",
+   "park": "施設の駐車場案内あり",
+   "note": "11:00〜20:30は推奨時刻で、キット販売時刻と同一とは限らない。対象 https://kansai.townnote.app/o/771bc470。",
+   "day": "2026-11-29",
+   "src": "https://osakastationcity.com/event/6092"
   }
  }
 }
