@@ -47,6 +47,8 @@ def ix_html(name, data, root):
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
             sub = "・".join(v for v in (x.get("p", ""), place[:40], when) if v)
+            # 11/29 泊まりは近くの宿と1文も HTML に（JS が無い時・検索に見える字。関東と同じ量に）
+            if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), (x.get("ds") or "")[:80]) if v)
             rows.append(_li(href, t, sub))
     elif data.get("kind") == "honto" and isinstance(data.get("rows"), list):
         # 11/22 本当に安い？：品名と、記録の事実の1文

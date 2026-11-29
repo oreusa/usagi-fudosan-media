@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-11-29 17:16 JST・2132件・HPの全ページ）
+# リンクの確かめ（2026-11-29 17:55 JST・2132件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／8・初もうで 29／0・おでかけ 684／13・ほか 496／76
+種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／14・ほか 496／76
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -16,6 +16,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1e3f68ee.html）404 https://www.city.takasago.lg.jp/soshikikarasagasu/citypromotionshitsu/kanko_tokusan/2/13744.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6d78d21e.html）404 https://www.blumenooka.jp/post-19317/
+- ✗ [おでかけ] Tetsuhiro Terada（CC BY 2.0・Flickr）（links/o/a004d098.html）404 https://www.flickr.com/photos/95330854@N06/25850739796
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
@@ -100,7 +101,6 @@
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
-- ✗ [イルミ] 百済寺 紅葉ライトアップ（links/illumination-shiga.html）URLError http://www.hyakusaiji.jp/topics/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
