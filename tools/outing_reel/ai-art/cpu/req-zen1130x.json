@@ -1,0 +1,32 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Photorealistic travel photograph, shot on a full-frame mirrorless camera, natural true-to-life colors, realistic soft light, high detail, vertical composition. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "01-koenguchi-b",
+   "prompt": "Early evening in late autumn just after sunset at Ueno Park in Tokyo: a wide paved park avenue lined with tall golden ginkgo and zelkova trees, warm street lamps, several people in coats walking away from the camera, deep blue twilight sky, eye-level walking view, strong one-point perspective Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "01-koenguchi-d",
+   "prompt": "Early evening in late autumn just after sunset at Ueno Park in Tokyo: a wide paved park avenue lined with tall golden ginkgo and zelkova trees, warm street lamps, several people in coats walking away from the camera, deep blue twilight sky, eye-level walking view, strong one-point perspective Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-honkan2-b",
+   "prompt": "Night in late autumn: the Honkan main building of the Tokyo National Museum in Ueno, Imperial Crown style architecture: a long symmetrical two-story building with pale beige stone and tile walls, topped by a massive dark grey Japanese hipped tiled roof with a central gabled section, softly illuminated, a large round pond with a single huge tulip tree in front, a few visitors in coats walking toward it away from the camera, deep blue night sky Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-honkan2-d",
+   "prompt": "Night in late autumn: the Honkan main building of the Tokyo National Museum in Ueno, Imperial Crown style architecture: a long symmetrical two-story building with pale beige stone and tile walls, topped by a massive dark grey Japanese hipped tiled roof with a central gabled section, softly illuminated, a large round pond with a single huge tulip tree in front, a few visitors in coats walking toward it away from the camera, deep blue night sky Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}
