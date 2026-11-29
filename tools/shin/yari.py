@@ -338,7 +338,8 @@ def keep_head(old_path, new_path, only_ld=False, text=None):
     keep += ''.join(re.findall(r'<script type="application/ld\+json">.*?</script>', h, re.S))
     keep += ''.join(re.findall(r'<meta name="robots"[^>]*>', h))  # 11/25 終わった催しのページは検索に出さない（前のページの noindex を残す）
     if not keep: return
-    n = re.sub(r'<meta property="og:image" content="[^"]*">', '', n, count=1)
+    if 'property="og:image"' in keep:  # 11/29 前のページに絵が無い時は、新しいページの共通の絵を消さない（og:image 0 になっていた）
+        n = re.sub(r'<meta property="og:image" content="[^"]*">', '', n, count=1)
     n = n.replace('</head>', keep + '</head>', 1)
     open(new_path, 'w', encoding='utf-8').write(n)
 
