@@ -1,0 +1,38 @@
+name: ai-art-up
+# 11/29 owner「もっと綺麗に解像度あげろ」：tools/outing_reel/ai-art/up/src/*.jpg を Real-ESRGAN x4plus で描き足し → shots/ai-art-up/<名>.jpg（横2176）
+# 動かし方: up/list.txt に名前を1行ずつ書いて claude/** に押す（1枚1台で同時に）
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/outing_reel/ai-art/up/list.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "m=$(grep -v '^#' tools/outing_reel/ai-art/up/list.txt | awk 'NF{print $1}' | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+  up:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
+      - run: curl -sL -o RealESRGAN_x4plus.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+      - run: mkdir -p shots/ai-art-up && python3 tools/outing_reel/ai-art/up/up.py tools/outing_reel/ai-art/up/src/${{ matrix.k }}.jpg shots/ai-art-up/${{ matrix.k }}.jpg
+      - run: |
+          git config user.name "art bot"; git config user.email "actions@users.noreply.github.com"
+          git add shots/ai-art-up; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] ai-art-up: ${{ matrix.k }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; sleep $((i*5)); done
