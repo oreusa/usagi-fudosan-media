@@ -1,10 +1,11 @@
-# リンクの確かめ（2026-11-29 17:55 JST・2132件・HPの全ページ）
+# リンクの確かめ（2026-11-29 23:02 JST・2139件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／14・ほか 496／76
+種類ごと（見た数／開けない数）：不動産 796／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／14・ほか 502／77
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
+- ✗ [おでかけ] 水木しげる 魂の漫画展（links/index.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] キッチンカーグランプリ in 希望が丘（links/index.html）404 https://www.kiboupark-shiga.or.jp/important/156423.html
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 梅小路公園 紅葉まつり ライトアップ（links/index.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
@@ -16,7 +17,6 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1e3f68ee.html）404 https://www.city.takasago.lg.jp/soshikikarasagasu/citypromotionshitsu/kanko_tokusan/2/13744.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6d78d21e.html）404 https://www.blumenooka.jp/post-19317/
-- ✗ [おでかけ] Tetsuhiro Terada（CC BY 2.0・Flickr）（links/o/a004d098.html）404 https://www.flickr.com/photos/95330854@N06/25850739796
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
@@ -94,6 +94,7 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270122-d212ab.html）500 https://shopping.yahoo.co.jp/search?p=%E6%9D%B1%E6%A8%AAINN%20%E4%BA%AC%E9%83%BD%E9%95%B7%E5%B2%A1%E4%BA%AC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270129-2b9293.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%8D%E3%81%BF%E3%81%8C%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E6%81%8B%E3%82%92%E3%81%97%E3%81%9F%E3%81%84%20POP%20UP%20STORE%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
 - ✗ [イルミ] 光のページェント TWINKLE JOYO（links/illumination-kyoto.html）UnicodeEncodeError http://城陽市観光協会.jp/
 - ✗ [イルミ] 宝厳院 紅葉ライトアップ（links/illumination-kyoto.html）URLError https://hogonin.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
