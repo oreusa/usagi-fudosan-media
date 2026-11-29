@@ -1,2 +1,1 @@
-zw-pk https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130x/01-koenguchi-b.jpg
-zw-hk2 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/zen1130x/02-honkan2-b.jpg
+dw-nm https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/daigo1130x/03-niomon-d.jpg
