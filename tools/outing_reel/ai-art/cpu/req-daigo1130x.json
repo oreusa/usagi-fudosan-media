@@ -1,0 +1,20 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Photorealistic travel photograph, shot on a full-frame mirrorless camera, natural true-to-life colors, realistic soft light, high detail, vertical composition. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "03-niomon-b",
+   "prompt": "Night in late autumn: a large old two-story wooden Japanese temple gate (Nio-mon) of Daigoji temple, Kyoto, softly illuminated, seen from the stone path in front of it, visitors in coats walking through the gate away from the camera, crimson illuminated maples beyond the gate, deep blue night sky, eye-level view Wide-angle view, deep layered composition with foreground, middle ground and distant background.",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-niomon-d",
+   "prompt": "Night in late autumn: a large old two-story wooden Japanese temple gate (Nio-mon) of Daigoji temple, Kyoto, softly illuminated, seen from the stone path in front of it, visitors in coats walking through the gate away from the camera, crimson illuminated maples beyond the gate, deep blue night sky, eye-level view Cinematic travel film still, gentle depth of field.",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}
