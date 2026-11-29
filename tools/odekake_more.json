@@ -1508,6 +1508,36 @@
    "note": "休み：各施設別。県の交通案内で最新の駐車場を確認。",
    "day": "2026-11-29",
    "src": "https://www.pref.nara.lg.jp/site/park/1008.html"
+  },
+  "須磨離宮公園": {
+   "time": "もみじ観賞会11/7〜12/6、9:00〜17:00、期間中の土日祝のみ20:00まで（最終入園30分前）",
+   "park": "本園272台・植物園22台、料金は現行駐車案内",
+   "price": "大人400円・小中学生200円",
+   "note": "休み：通常休園は別途カレンダー、11/19・26は臨時開園済み。ルミエールの夜間延長は平日なし。対象 https://kansai.townnote.app/o/ebd2fb87。",
+   "day": "2026-11-29",
+   "src": "https://www.kobe-park.or.jp/rikyu/event/event-27324/"
+  },
+  "正暦寺": {
+   "time": "秋季の秘仏特別公開11/3〜12/6、9:00〜17:00（受付16:30）",
+   "park": "約70台、秋の対象期間500円",
+   "price": "大人800円、小学生300円",
+   "note": "紅葉期は駐車が有料。対象 https://kansai.townnote.app/o/e7790f78。",
+   "day": "2026-11-29",
+   "src": "https://inori.nara-kankou.or.jp/inori/hihou/shoryakuji/event/lxb0xad9hk/"
+  },
+  "大和工業アリーナ姫路": {
+   "time": "9:00〜21:00、各設備は個別日程",
+   "park": "館内一般駐車なし、手柄山平和公園周辺に有料駐車場",
+   "note": "休み：12/28〜1/4。JR手柄山平和公園駅利用を優先。競技大会日等は個人利用できない設備あり。対象 https://kansai.townnote.app/o/20c2c26f。",
+   "day": "2026-11-29",
+   "src": "https://shisetsu.mizuno.jp/m-7630/access"
+  },
+  "びわ湖テラス Sky Bridge": {
+   "time": "冬期閉鎖のため通行不可",
+   "park": "11/24〜12/17の全施設休業中は利用不可",
+   "note": "休み：橋は12月〜3月の冬期積雪・凍結のため閉鎖、11/24〜12/17は施設全体休業。びわ湖バレイ冬営業開始予定12/18は橋の再開日ではない。対象 https://kansai.townnote.app/o/c3f85886。",
+   "day": "2026-11-29",
+   "src": "https://www.biwako-valley.com/tips/biwako_terrace/"
   }
  }
 }
