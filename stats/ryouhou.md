@@ -1,15 +1,16 @@
-# 関西と関東の並べ（2026-11-29 12:21UTC）
+# 関西と関東の並べ（2026-11-29 14:48UTC）
 
 
-**違い 1 件**
-- × 「o/」のページ：og:image 関西 True／関東 False
+**違い 2 件**
+- × 「kaitai」のページ：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0
+- × 「固定 /kaitai」のページ：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0
 
 ## 1. ページの種類（sitemap-all）
 
 - akiya-*：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 29・関東 33
+- christmas/：関西 31・関東 35
 - fudosan-*：関西 1・関東 1
 - furusato：関西 0・関東 1（ふるさと納税は関東が作り、関西からはリンク）
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
@@ -18,7 +19,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 29・関東 19
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 18・関東 20
+- hatsuuri/：関西 18・関東 22
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 7・関東 8
@@ -29,16 +30,16 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 255・関東 361
+- kaiten/：関西 256・関東 364
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 7
 - machi/：関西 205・関東 329
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 53・関東 63
+- nenmatsu/：関西 53・関東 64
 - nesage：関西 0・関東 1（おかいもの（関東））
-- o/：関西 265・関東 280
+- o/：関西 265・関東 278
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
@@ -50,7 +51,7 @@
 - tomari：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
-- toshikoshi/：関西 32・関東 22
+- toshikoshi/：関西 34・関東 24
 - uru：関西 1・関東 1
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
@@ -70,7 +71,7 @@
 - ima：同じ
 - jikka：同じ
 - jikka/：同じ
-- kaitai：同じ
+- × kaitai：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
 - kaitai-*：同じ
 - kaiten：同じ
 - kaiten/：同じ
@@ -81,7 +82,7 @@
 - machi/：同じ
 - nenmatsu：同じ
 - nenmatsu/：同じ
-- × o/：og:image 関西 True／関東 False（例 https://kansai.townnote.app/o/886236d4 ／ https://kanto.townnote.app/o/75de56ba）
+- o/：同じ
 - odekake：同じ
 - odekake-*：同じ
 - ranking：同じ（量だけ違う：字の量 関西 2087／関東 688（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
@@ -96,7 +97,7 @@
 - 固定 /koyo：同じ
 - 固定 /illumination：同じ
 - 固定 /jikka：同じ
-- 固定 /kaitai：同じ
+- × 固定 /kaitai：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
@@ -118,7 +119,7 @@
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
 - 2026-11-29：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 8}／関東 {'本数': 15, 'HPへのリンク': 23, '1件ページへ': 16}
-- 2026-11-30：まだ（関西 なし・関東 なし）
+- 2026-11-30：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
 
 ## 5. その日の動画のファイル
 
