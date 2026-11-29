@@ -1,0 +1,27 @@
+[
+ {
+  "img": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/r1130/up/zn-02.jpg",
+  "up": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/r1130/up/zn-02.png",
+  "dep": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/map/dd/zn-02.png",
+  "m": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "b0": 1.05,
+   "b1": 1.34,
+   "z0": 0,
+   "z1": 0.3,
+   "wind": 0.003,
+   "st": 0.3,
+   "shk": 0.002,
+   "spk": 0.5,
+   "lf": 0.2,
+   "bok": 0,
+   "flk": 0,
+   "sd": 3.4
+  },
+  "tr": "fade",
+  "ease": "soft",
+  "w": 1.0,
+  "dur": 7.21
+ }
+]

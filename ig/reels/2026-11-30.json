@@ -1,0 +1,143 @@
+{
+ "date": "2026-11-30",
+ "time": "07:30",
+ "pref": "kyoto",
+ "tab": "京都",
+ "lat": 34.9512,
+ "lon": 135.8197,
+ "audio_id": "",
+ "text": {
+  "corner": "KYOTO ─ DAIGOJI",
+  "title": [
+   "醍醐寺",
+   "秋の夜間拝観"
+  ],
+  "place": "醍醐寺｜京都市伏見区",
+  "map_tag": [
+   "DAIGOJI ─ KYOTO",
+   "醍醐寺",
+   "京都市伏見区"
+  ],
+  "map_caption": "朱い弁天堂と、池に映る紅葉。",
+  "date": [
+   "11.20",
+   "",
+   "12.06",
+   ""
+  ],
+  "date_title": "秋期夜間拝観",
+  "date_note": "18:00〜（受付20:10まで）",
+  "point_kicker": "MOMIJI",
+  "point_title": "林泉の紅葉",
+  "points": [
+   "池に映る朱い弁天堂",
+   "国宝の五重塔",
+   "国宝の金堂"
+  ],
+  "info": [
+   [
+    "夜",
+    "12/6まで 18:00〜"
+   ],
+   [
+    "受付",
+    "20:10まで"
+   ],
+   [
+    "拝観料",
+    "中学生以上1,500円"
+   ],
+   [
+    "行き方",
+    "地下鉄「醍醐」駅から徒歩10〜12分"
+   ]
+  ],
+  "info_note": "オンライン予約は1,400円・昼夜入れ替え制",
+  "list_caption": "ほかの紅葉も。",
+  "motif": "temple",
+  "scene": "momiji",
+  "seal": "紅葉",
+  "ehon1": [
+   "池に映る",
+   "弁天堂"
+  ],
+  "ehon2": [
+   "国宝の",
+   "五重塔"
+  ],
+  "ehon4": [
+   "国宝の",
+   "金堂"
+  ],
+  "ehon_night": [
+   "12.6",
+   "まで",
+   "夜の",
+   "ライトアップ"
+  ],
+  "ehon5": [
+   "日付でさがせる",
+   "地図でさがせる",
+   "紅葉もイルミも"
+  ]
+ },
+ "source": "https://ja.kyoto.travel/event/single.php?event_id=3779",
+ "facts": [
+  {
+   "q": "12月6日",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "20時10分",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "1,500円",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "1,400円",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=13326"
+  },
+  {
+   "q": "醍醐",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "五重塔",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=13326"
+  },
+  {
+   "q": "金堂",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=13326"
+  },
+  {
+   "q": "林泉",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "弁天堂",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=3779"
+  },
+  {
+   "q": "無量寿苑",
+   "url": "https://ja.kyoto.travel/event/single.php?event_id=13326"
+  }
+ ],
+ "voice_lines": [
+  "朱いお堂と橋が、紅葉といっしょに、池の水面に映ります。",
+  "京都・だいごじ。秋の夜だけの、ライトアップです。",
+  "国宝のこんどうが、夜の闇に、静かに浮かびます。",
+  "見上げると、京都府でいちばん古い木の建物、国宝の五重塔。",
+  "五重塔のまわりも、燃えるような紅葉。",
+  "池のほとりの道は、もみじのトンネル。",
+  "朱塗りの橋の先に、べんてんどう。",
+  "むりょうじゅえんの池にも、灯りの紅葉が映ります。",
+  "夜の拝観は12月6日まで。夜8時10分まで入れて、1500円です。",
+  "ほかのおでかけ先は、プロフィールのリンクから。"
+ ],
+ "made": "1分1秒・表紙なし（インスタ・TikTok・YouTube 同じ1本）1場面1枚を奥行きで大きく動かす＋夜の地図 tools/outing_reel/hf/daigo-1130",
+ "video_url": "https://oreusa.github.io/usagi-fudosan-media/media/reels/2026-11-30-popup.mp4",
+ "cover_url": "https://oreusa.github.io/usagi-fudosan-media/media/reels/2026-11-30-cover.jpg",
+ "caption": "朱いお堂と橋が、紅葉といっしょに池の水面に映ります。京都・醍醐寺で、秋の夜間拝観が開かれています\n\n✦ 池のある「林泉」は、朱塗りの弁天堂と紅葉が水面に映る、いちばんあでやかな紅葉の場所\n✦ 京都府でいちばん古い木造の建物、国宝の五重塔\n✦ 国宝の金堂も、夜の灯りの中で見られます\n✦ 無量寿苑の池にも、灯りの紅葉\n✦ 夜の拝観は 12/6まで、18:00から（受付20:10まで・昼夜入れ替え制）\n✦ 拝観料は中学生以上1,500円（オンラインの事前予約は1,400円）\n✦ 地下鉄東西線「醍醐」駅から歩いて10〜12分。京阪バス「醍醐寺前」からはすぐ\n\n一緒に行く人に送っておくと、当日迷いません\nほかの紅葉は、プロフィールのリンク「関西おでかけリスト」から\n\n✧ 内容は変わることがあります。出かける前に醍醐寺のお知らせで確かめてください\n\n音声：VOICEVOX:もち子(cv 明日葉よもぎ)\n地図：地球地図日本（国土地理院）を加工して作成\n絵：画像AIで描いた絵（実際の景色と違う所があります）\n曲：オリジナル\n\n#関西おでかけ #京都紅葉 #醍醐寺 #ライトアップ"
+}
