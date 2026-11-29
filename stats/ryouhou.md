@@ -1,14 +1,16 @@
-# 関西と関東の並べ（2026-11-29 20:09UTC）
+# 関西と関東の並べ（2026-11-29 03:55UTC）
 
 
-**違い 0 件**
+**違い 2 件**
+- × 「tomari」のページ：字の量 関西 2548／関東 5142
+- × 「固定 /tomari」のページ：字の量 関西 2548／関東 5142
 
 ## 1. ページの種類（sitemap-all）
 
 - akiya-*：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 26・関東 26
+- christmas/：関西 27・関東 27
 - fudosan-*：関西 1・関東 1
 - furusato：関西 0・関東 1（ふるさと納税は関東が作り、関西からはリンク）
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
@@ -28,16 +30,16 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 253・関東 344
+- kaiten/：関西 254・関東 353
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 7
 - machi/：関西 205・関東 329
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 45・関東 54
+- nenmatsu/：関西 47・関東 59
 - nesage：関西 0・関東 1（おかいもの（関東））
-- o/：関西 266・関東 292
+- o/：関西 265・関東 292
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
@@ -49,7 +51,7 @@
 - tomari：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
-- toshikoshi/：関西 26・関東 18
+- toshikoshi/：関西 27・関東 18
 - uru：関西 1・関東 1
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
@@ -83,9 +85,9 @@
 - o/：同じ
 - odekake：同じ
 - odekake-*：同じ
-- ranking：同じ（量だけ違う：字の量 関西 2000／関東 688（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
+- ranking：同じ（量だけ違う：字の量 関西 2087／関東 688（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
 - sagasu：同じ
-- tomari：同じ
+- × tomari：字の量 関西 2548／関東 5142（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - toshikoshi：同じ
 - toshikoshi/：同じ
 - uru：同じ
@@ -99,7 +101,7 @@
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
-- 固定 /tomari：同じ
+- × 固定 /tomari：字の量 関西 2548／関東 5142（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - 固定 /ima：同じ
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
@@ -116,7 +118,7 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-11-29：まだ（関西 なし・関東 あり）
+- 2026-11-29：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 8}／関東 {'本数': 15, 'HPへのリンク': 23, '1件ページへ': 16}
 - 2026-11-30：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
