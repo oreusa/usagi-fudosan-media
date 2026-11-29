@@ -1,9 +1,7 @@
-# 関西と関東の並べ（2026-11-29 14:48UTC）
+# 関西と関東の並べ（2026-11-30 18:51UTC）
 
 
-**違い 2 件**
-- × 「kaitai」のページ：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0
-- × 「固定 /kaitai」のページ：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -39,7 +37,7 @@
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 53・関東 64
 - nesage：関西 0・関東 1（おかいもの（関東））
-- o/：関西 265・関東 278
+- o/：関西 265・関東 265
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
@@ -71,7 +69,7 @@
 - ima：同じ
 - jikka：同じ
 - jikka/：同じ
-- × kaitai：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
+- kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
 - kaiten/：同じ
@@ -97,7 +95,7 @@
 - 固定 /koyo：同じ
 - 固定 /illumination：同じ
 - 固定 /jikka：同じ
-- × 固定 /kaitai：作り 関西 bx.js doc.js ip.js look.css look.js shin.css shin.js style2／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js style0（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
+- 固定 /kaitai：同じ
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
@@ -118,10 +116,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-11-29：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 8}／関東 {'本数': 15, 'HPへのリンク': 23, '1件ページへ': 16}
-- 2026-11-30：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
+- 2026-11-30：まだ（関西 なし・関東 あり）
+- 2026-12-01：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-11-29：関西 あり・関東 あり
 - 2026-11-30：関西 あり・関東 あり
+- 2026-12-01：関西 なし・関東 なし
