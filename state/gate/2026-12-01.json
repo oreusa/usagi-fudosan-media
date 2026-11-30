@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-01",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "中央線13駅の1位は堺筋本町、1日11万人。2位の阿波座の2倍を超えました。",
+   "bad": [],
+   "warn": [],
+   "digest": "42632ba0341f4d95",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪・ルクア サウス10階に「一番くじ公式ショップ」、12/4（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "fdfddef10e5bf6e5",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "和歌山県の中古一戸建て、7〜9月の平均は1,052万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "7e8a172626a28dea",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "今週末12/5（土）、神戸・兵庫津ミュージアムで「フィールドパビリオンDAYS」。",
+   "bad": [],
+   "warn": [],
+   "digest": "b28cc474c3c2b571",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "大阪・くずはモールに「リンツ ショコラ ブティック」、12/11（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "2f94b836180c73e7",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "神戸・三宮に全席個室の「じぶんどき」、12/2（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "a953edeef6e9acf6",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/4（金）、京都・中京区のウィングス京都に、朝8時から夜11時まで（予定）開く本の店ができます。",
+   "bad": [],
+   "warn": [],
+   "digest": "3a2c069f52104c7e",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "京都・烏丸の大垣書店BOOKHOMEの中に「OrySNACK Kyoto」、12/4（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "02206b315b9e14f1",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "奈良県内の近鉄京都線は3駅だけ。高の原は1日3万人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "e336165edbdb2c14",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "和歌山駅から和歌山城まで、約3.5kmの通りが夜に光っています。",
+   "bad": [],
+   "warn": [],
+   "digest": "23381935e2a067bf",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "ルクア イーレ4階に、きょう12/1（火）、パンドラの店が開きました。",
+   "bad": [],
+   "warn": [],
+   "digest": "6e3c959edb0ef3ec",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "大阪・ルクア イーレ4階に「パンドラ」、きょう12/1（火）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "741c7fe687e2d016",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "大和八木駅は1日34,056人、となりの真菅の7倍を超えました。",
+   "bad": [],
+   "warn": [],
+   "digest": "4d7e402b21519698",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "奈良・広陵町に「ローソン 広陵馬見北一丁目」、12/3（木）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "cd2f94c1db63f5b5",
+   "x": true,
+   "th": false
+  }
+ }
+}

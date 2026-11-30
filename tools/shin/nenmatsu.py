@@ -40,9 +40,32 @@ def hatsuuri(path, region):
               "rows": [["元日・1/2", clean(ganjitsu)], ["初売り", clean(hatsu)], ["福袋", clean(fuku)], ["閉店時刻", clean(close)]],
               "d": "元日〜初売り", "mq": f"{n} {pf}"}
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
-        it["hk"] = "／".join(f"{a} {b}" for a, b in it["rows"][:2] if b != "公式で確認") or "元日・初売りは公式で確認"
+        # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
+        # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
+        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu)), _short(clean(fuku), 22)
+        it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
+        it["d"] = ("福袋 " + fk) if fk else ""
+        it["_ok"] = bool(hs or gj)
         its.append(it)
+    its.sort(key=lambda x: not x.pop("_ok"))  # 分かっている店が先・「公式で確認」だけの店は後ろ
     return its
+
+
+def _short(t, n=26):
+    """「年始営業1/3 全館9:00〜19:00、…」→「1/3 全館9:00〜19:00」。公式で確認・未確認は空"""
+    t = re.sub(r"^(年始初営業|年始営業|初売り)\s*", "", (t or "").strip())
+    if not t or "公式で確認" in t or "未確認" in t or "不明" in t: return ""
+    t = re.split(r"[、。]", t)[0]
+    t = re.sub(r"（[^）]*$", "", t)
+    return t if len(t) <= n else t[:n - 1] + "…"
+
+
+def _gan(t):
+    """元日・1/2 の列 →「元日・1/2 休み」「元日 休み」「元日 営業」。分からなければ空"""
+    if not t or "公式で確認" in t: return ""
+    if "休" in t: return "元日・1/2 休み" if re.search(r"1/2|1・2|2日|1/1・2", t) else "元日 休み"
+    if "営業" in t: return "元日 営業"
+    return ""
 
 
 def gomi(path, region):
@@ -160,7 +183,7 @@ def pages(region, site, hpath, gpath):
     if len(h) >= 5:
         out.append(("hatsuuri", "/hatsuuri", f"{region}の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（{len(h)}店）｜{site}",
                     f"{region}の百貨店・ショッピングセンター{len(h)}店の、元日の休み・初売りの日と時間・福袋の予約や抽選・閉店時刻を、各店の公式ページからまとめました。",
-                    {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "店", "view": "list",
+                    {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "初売り・福袋", "view": "list",
                      "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。",
                      "pr": {"h": "ネットで買える福袋", "t": "楽天市場の福袋2027を見る", "u": RAKUTEN, "n": "楽天市場の検索ページです（広告・PR）。"}}, h))
     g = gomi(gpath, region)

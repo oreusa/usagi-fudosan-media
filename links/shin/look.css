@@ -638,3 +638,7 @@ html.lk.nt body .drel a::before,html.lk.nt body .also2 a::before{opacity:.55}
 /* 11/28 字の濃さ4.5以上 */
 html.lk-ks .ksr b{color:#1F6F74}
 html.lk-kn .knft .c3gs a{padding:12px 0!important;margin:-12px 0}
+
+/* 12/1 owner「これおかしい」: MENU の板が半透明で後ろのページが透けていた（.pn の白50%＋ぼかし）。MENU だけは透けない地に */
+html.lk-a .mu .pn{background:#FBFBFD!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lk-a.nt .mu .pn{background:#0E1424!important}
