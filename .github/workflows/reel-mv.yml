@@ -1,0 +1,120 @@
+name: reel-mv
+# 12/1 owner「ファイナルファンタジーのような今どきのリアルな映像・めっちゃ綺麗で幻想的」の試し：声なし・絵だけで流す短い動画。
+# 動かし方: tools/reel-mv/mv.json を claude/** に押す。絵は <src>/<n>.jpg（9:16 に切った元の絵）。場面ごとに 4倍（Real-ESRGAN）→ pv8（z=0・b/px/py だけ）→ hikari .5 → iro。
+# 組み立ては ffmpeg（場面を X 秒で重ねる＋小さな明朝の字＋いつもの曲）。結果 <out>/<name>.mp4 と .jpg を同じ枝に積む。
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/reel-mv/mv.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slots: ${{ steps.p.outputs.slots }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/reel-mv }
+      - id: p
+        run: python3 -c "import json;j=json.load(open('tools/reel-mv/mv.json'));print('slots='+json.dumps([s['k'] for s in j['slots']]))" >> $GITHUB_OUTPUT
+  scene:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(needs.plan.outputs.slots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/outing_reel/ai-art/par
+            tools/reel-mv
+            shots/ai-art/fantasy1201o
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy opencv-python-headless
+      - run: curl -sL -o x4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
+      - run: cd tools/outing_reel/ai-art/par && npm i -s playwright@1 && npx playwright install --with-deps chromium > /dev/null
+      - name: 4倍にして描く
+        env: { K: '${{ matrix.k }}' }
+        run: |
+          python3 - <<'PY'
+          import json, os, torch, numpy as np, time
+          from PIL import Image
+          from spandrel import ModelLoader
+          j = json.load(open('tools/reel-mv/mv.json')); s = [x for x in j['slots'] if x['k'] == os.environ['K']][0]
+          torch.set_num_threads(os.cpu_count()); m = ModelLoader().load_from_file('x4.pth').model.eval()
+          os.makedirs('st', exist_ok=True); D = os.path.abspath('flat.png'); Image.new('L', (1080, 1920), 128).save(D)
+          base = {"cx": .5, "cy": .5, "z0": 0, "z1": 0, "wind": 0, "st": .3, "shk": 0, "spk": 0, "lf": 0, "bok": 0, "flk": 0, "aa": .001, "sd": 1.3}
+          out = []
+          for sh in s['shots']:
+              t0 = time.time(); im = Image.open(f"{j['src']}/{sh['n']}.jpg").convert('RGB'); W, H = im.size
+              x = torch.from_numpy(np.asarray(im).astype(np.float32) / 255).permute(2, 0, 1)[None]
+              big = torch.zeros(1, 3, H * 4, W * 4); T, P = 256, 16
+              with torch.no_grad():
+                  for y0 in range(0, H, T):
+                      for x0 in range(0, W, T):
+                          ya, xa = max(y0 - P, 0), max(x0 - P, 0); yb, xb = min(y0 + T + P, H), min(x0 + T + P, W)
+                          o = m(x[:, :, ya:yb, xa:xb]).clamp(0, 1); oy, ox = (y0 - ya) * 4, (x0 - xa) * 4
+                          hh, ww = min(T, H - y0) * 4, min(T, W - x0) * 4
+                          big[:, :, y0 * 4:y0 * 4 + hh, x0 * 4:x0 * 4 + ww] = o[:, :, oy:oy + hh, ox:ox + ww]
+              b = Image.fromarray((big[0].permute(1, 2, 0).numpy() * 255 + .5).astype(np.uint8))
+              p = os.path.abspath(f"st/{sh['n']}.jpg"); b.resize((1242, 2208), Image.LANCZOS).save(p, quality=96)
+              out.append({"img": p, "up": p, "dep": D, "m": {**base, **sh['m']}, "tr": "fade", "ease": "lin", "w": 1.0, "dur": sh['dur']})
+              print('up', sh['n'], round(time.time() - t0), 's', flush=True)
+          json.dump(out, open('shots.json', 'w'))
+          PY
+          NAT=1 GAM=1.0 SAT=1.0 node tools/outing_reel/ai-art/par/pv8.cjs $PWD/shots.json $PWD/raw.mp4
+          python3 tools/outing_reel/ai-art/par/hikari.py raw.mp4 h.mp4 0.5 && python3 tools/outing_reel/ai-art/par/iro.py h.mp4 v${{ matrix.k }}.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 v${{ matrix.k }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mv-${{ matrix.k }}
+          path: v${{ matrix.k }}.mp4
+          retention-days: 3
+  build:
+    needs: [plan, scene]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/reel-mv
+            tools/brand
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with: { pattern: mv-*, path: sc, merge-multiple: true }
+      - name: 重ねて字と曲
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          j = json.load(open('tools/reel-mv/mv.json')); X = j['X']; ks = [s['k'] for s in j['slots']]
+          dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+          fs = [f'sc/v{k}.mp4' for k in ks]; ds = [dur(f) for f in fs]
+          END = sum(ds) - X * (len(ds) - 1); fc = ''; last = '[0:v]'; off = 0
+          for i in range(1, len(fs)):
+              off += ds[i - 1] - X; fc += f'{last}[{i}:v]xfade=transition=fade:duration={X}:offset={off:.3f}[x{i}];'; last = f'[x{i}]'
+          F = os.path.abspath('tools/reel-mv/mincho.ttf')
+          for i, t in enumerate(j['text']):
+              a = t['a'] if t['a'] >= 0 else END + t['a']; b = t['b'] if t['b'] >= 0 else END + t['b']
+              open(f't{i}.txt', 'w').write(t['t'])
+              al = f"if(lt(t,{a}),0,if(lt(t,{a+.6}),(t-{a})/.6,if(lt(t,{b-.5}),1,if(lt(t,{b}),({b}-t)/.5,0))))"
+              fc += (f"{last}drawtext=fontfile={F}:textfile=t{i}.txt:fontsize={t['s']}:fontcolor=white:alpha='{al}'"
+                     f":shadowcolor=black@0.55:shadowx=0:shadowy=2:x=(w-text_w)/2:y=h*{t['y']}[y{i}];"); last = f'[y{i}]'
+          fc = fc + f'{last}format=yuv420p[v]'
+          subprocess.run(['python3', 'tools/brand/bgm_bed.py', str(END), 'bgm.wav'], check=True)
+          cmd = ['ffmpeg', '-loglevel', 'error', '-y'] + sum([['-i', f] for f in fs], []) + ['-i', 'bgm.wav', '-filter_complex',
+                 fc + f";[{len(fs)}:a]afade=t=in:d=0.4,afade=t=out:st={END-1.6:.2f}:d=1.6,volume=0.8,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
+                 '-map', '[v]', '-map', '[a]', '-t', f'{END:.3f}', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'out.mp4']
+          subprocess.run(cmd, check=True); print('END', END)
+          PY
+          O=$(python3 -c "import json;print(json.load(open('tools/reel-mv/mv.json'))['out'])"); N=$(python3 -c "import json;print(json.load(open('tools/reel-mv/mv.json'))['name'])")
+          mkdir -p $O; cp out.mp4 $O/$N.mp4; ffmpeg -v error -ss 1.5 -i $O/$N.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $O/$N.jpg; ls -la $O
+          git config user.name "reel bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] reel-mv: 試しの動画を組み立て"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
