@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
+      - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy && python3 -c "import spandrel,torch;print(torch.__version__)"
       - run: curl -sL -o x4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth && ls -la x4.pth
       - run: python3 tools/upscale/up.py ${{ matrix.k }} 8 x4.pth
       - uses: actions/upload-artifact@v4
