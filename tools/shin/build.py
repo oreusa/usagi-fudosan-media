@@ -91,8 +91,8 @@ def POP(t):
 
 # 11/20 owner「統一されてない・整理されてない」：MENU の項目と並び順は分野ごとにここ1か所だけ（skin.js の FUD・ODE・OKA・KAI も同じ順）
 MENUS = {
-    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['クリスマス', '/christmas'], ['除夜の鐘・年越し', '/toshikoshi']],
-    'Home & Land': [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['解体の費用と補助金', '/kaitai']],
+    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['除夜の鐘・年越し', '/toshikoshi']],
+    'Home & Land': [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['解体の費用と補助金', '/kaitai'], ['年末年始のごみ・役所', '/nenmatsu']],
     'Shopping': [['日用品の値段くらべ', '/okaimono'], ['本当に安い？', '/nesage'], ['お得な物', '/otoku'], ['ふるさと納税', '/furusato'], ['初売り・福袋', '/hatsuuri']],
     'New Shops': [['関西の開店・閉店', '/kaiten']],
 }
@@ -100,6 +100,8 @@ MENUS = {
 def write(name, title, cfg, data, js=None):
     js = js or name
     m = cfg['menu']
+    if name == 'nenmatsu' or name.startswith('nenmatsu/'):  # 12/1 owner「年末年始のゴミは（おでかけに）変だろ」→ 住んでいる街のことなので家と土地の MENU に
+        m['k'] = 'Home & Land'; m['items'] = [['年末年始のごみ・役所', '/nenmatsu', 1]]
     if m.get('k') in MENUS:
         cur = next((x[1] for x in m['items'] if len(x) > 2 and x[2]), None)
         m['items'] = [[t, u] + ([1] if u == cur else []) for t, u in MENUS[m['k']]]

@@ -59,7 +59,7 @@ if(IEO){var _fa=(CFG.nav||[]).filter(function(n){return n.a==="find"})[0];CFG.na
 var KN=0;try{var _kq=location.search.match(/[?&]kn=([01])/);if(_kq)localStorage.setItem("tn_kn2",_kq[1]);KN=localStorage.getItem("tn_kn2")!=="0"}catch(e){}
 if(KN){document.documentElement.classList.add("lk-kn");
   var _kp=location.pathname.replace(/\.html$/,"").replace(/^\/shin(?=\/)/,"");
-  var _rm=/^\/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri)/.test(_kp)?2:/^\/(o\/|odekake|illumination|koyo|ima|tomari|hatsumode|nenmatsu|christmas|toshikoshi)/.test(_kp)?0:/^\/kaiten/.test(_kp)?3:/^\/(machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|ranking|ie\b)/.test(_kp)?1:-1;
+  var _rm=/^\/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri)/.test(_kp)?2:/^\/(o\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi)/.test(_kp)?0:/^\/kaiten/.test(_kp)?3:/^\/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|ranking|ie\b)/.test(_kp)?1:-1;
   CFG.nav=[["おでかけ","map","/odekake"],["家と土地","inn","/fudosan-list"],["おかいもの","yen","/okaimono"],["開店閉店","buy","/kaiten"]].map(function(x,i){return {t:x[0],ic:x[1],href:x[2],cur:i===_rm}});
   if(CFG.menu)CFG.menu.rel=[["トップへ","/"]]}
 /* 11/22 owner「snsとかどこにあるの？」→ MENU の一番下に Instagram・Threads・X（見本 kn） */
