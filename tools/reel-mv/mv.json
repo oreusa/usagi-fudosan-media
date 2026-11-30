@@ -1,4 +1,4 @@
-{"out":"media/mihon/fantasy1201","name":"akarenga-fantasy","src":"shots/ai-art/fantasy1201o","X":0.5,
+{"out":"media/mihon/fantasy1201","name":"akarenga-fantasy","src":"shots/ai-art/fantasy1201o","X":0.5,"from_run":46519294512,
  "slots":[
   {"k":"a","shots":[{"n":"fa01","dur":3.0,"m":{"b0":1.02,"b1":1.16}}]},
   {"k":"b","shots":[{"n":"fa03","dur":2.5,"m":{"b0":1.05,"b1":1.15}}]},

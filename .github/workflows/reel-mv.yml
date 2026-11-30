@@ -9,18 +9,21 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       slots: ${{ steps.p.outputs.slots }}
+      from: ${{ steps.p.outputs.from }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools/reel-mv }
       - id: p
-        run: python3 -c "import json;j=json.load(open('tools/reel-mv/mv.json'));print('slots='+json.dumps([s['k'] for s in j['slots']]))" >> $GITHUB_OUTPUT
+        run: python3 -c "import json;j=json.load(open('tools/reel-mv/mv.json'));print('slots='+json.dumps([s['k'] for s in j['slots']]));print('from=%s'%j.get('from_run',''))" >> $GITHUB_OUTPUT
   scene:
     needs: plan
+    if: needs.plan.outputs.from == ''   # from_run があれば前の回の場面を使う（組み立てだけ）
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -79,6 +82,7 @@ jobs:
           retention-days: 3
   build:
     needs: [plan, scene]
+    if: always() && needs.plan.result == 'success' && needs.scene.result != 'failure'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -88,7 +92,12 @@ jobs:
             tools/brand
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
       - uses: actions/download-artifact@v4
-        with: { pattern: mv-*, path: sc, merge-multiple: true }
+        with:
+          pattern: mv-*
+          path: sc
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.from || github.run_id }}
+          github-token: ${{ github.token }}
       - name: 重ねて字と曲
         run: |
           python3 - <<'PY'
