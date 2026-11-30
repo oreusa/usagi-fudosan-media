@@ -1,3 +1,5 @@
-{"out":"media/mihon/1204a","reels":[
+{"out":"media/mihon/1204a","try":4,"reels":[
  {"hf":"kyotoeki-1204","p":"d4-kyotoeki","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"kyotoeki"},
- {"hf":"akarenga-1204","p":"d4-akarenga","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"akarenga"}]}
+ {"hf":"akarenga-1204","p":"d4-akarenga","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"akarenga"},
+ {"hf":"midosuji-1203","p":"d3-midosuji","src":"shots/ai-art/gpt1203u","dep":"g3-","name":"midosuji","out":"media/mihon/1203a"},
+ {"hf":"marunouchi-1203","p":"d3-marunouchi","src":"shots/ai-art/gpt1203u","dep":"g3-","name":"marunouchi","out":"media/mihon/1203a"}]}

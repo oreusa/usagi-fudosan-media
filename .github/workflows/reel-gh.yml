@@ -122,7 +122,7 @@ jobs:
           path: rr
       - run: |
           O=$(python3 -c "import json;print(json.load(open('tools/reel-gh/job.json'))['out'])"); mkdir -p $O
-          for d in rr/reel-*; do n=${d#rr/reel-}; cp $d/preview.mp4 $O/$n.mp4; ffmpeg -v error -ss 2 -i $O/$n.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $O/$n.jpg || true; done
+          for d in rr/reel-*; do n=${d#rr/reel-}; Q=$(python3 -c "import json,sys;j=json.load(open('tools/reel-gh/job.json'));print(([r.get('out') for r in j['reels'] if r['name']==sys.argv[1]] or [None])[0] or j['out'])" $n); mkdir -p $Q; cp $d/preview.mp4 $Q/$n.mp4; ffmpeg -v error -ss 2 -i $Q/$n.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $Q/$n.jpg || true; git add --sparse -f $Q; done   # reel ごとに out を変えられる
           ls -la $O
           git config user.name "reel bot"; git config user.email "actions@users.noreply.github.com"
           git add --sparse -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] reel-gh: リールを組み立て"

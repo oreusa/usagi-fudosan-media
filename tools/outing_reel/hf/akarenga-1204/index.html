@@ -4,7 +4,7 @@
 <meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="gsap.min.js"></script>
 <style>
-@font-face{font-family:MB;src:url(a/ShipporiMincho-Bold.ttf)}@font-face{font-family:M;src:url(a/ShipporiMincho-Medium.ttf)}@font-face{font-family:G;src:url(a/ZenKakuGothicNew-Medium.ttf)}
+@font-face{font-family:MB;src:url(a/ZenOldMincho-Black.ttf)}@font-face{font-family:M;src:url(a/ZenOldMincho-Bold.ttf)}@font-face{font-family:G;src:url(a/ZenKakuGothicNew-Medium.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#21160f}
 #root{position:relative;width:1080px;height:1920px;background:url(a/cover.png);overflow:hidden}
@@ -93,6 +93,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#21160f}
 .info small{color:rgba(255,255,255,.82);font-family:G;font-size:25px}
 .info p{font-family:G;color:#fff;font-size:32px;letter-spacing:.06em}
 .info .ph{position:absolute;left:52px;right:52px;bottom:52px;height:620px;border-radius:26px;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#s1 .cap{display:none}
+
+/* fullbook */
+#book{left:0 !important;top:0 !important;width:1080px !important;height:1920px !important}
+#halo{display:none !important}
+#burst{left:0 !important;top:0 !important;width:1080px !important;height:1920px !important}
+.cap{left:88px !important;right:auto !important;bottom:209px !important;transform-origin:0 100%;scale:1.36}
+.info{padding:170px 64px 64px !important}
+.info .ph{left:64px !important;right:64px !important;bottom:150px !important;height:820px !important}
+#tab{right:70px !important;top:0 !important}
+#h0{top:170px !important}
+#ph{left:92px !important;top:470px !important;width:480px !important;height:960px !important}
+#h1{right:52px !important;top:700px !important;width:380px !important}
+#endb{top:1560px !important}
+
+/* 11/30 owner「文字の周り 枠？」：字の後ろの暗い箱の端が見えていた→箱をやめ、画面の下ぜんたいを端の無いぼかしで暗く */
+.cap:after{display:none !important}
+.sc:not(#s1) .face:has(> .cap):after{content:'';position:absolute;left:0;right:0;bottom:0;height:1150px;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(10,5,2,.74) 0%,rgba(10,5,2,.52) 30%,rgba(10,5,2,.22) 62%,rgba(10,5,2,0) 100%)}
 </style>
 </head>
 <body>
@@ -126,7 +144,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#21160f}
  <div id="parts"></div>
  <div id="lk"><i class="a"></i><i class="r"></i><i class="g"></i></div>
  <div id="vig"></div>
- <audio id="flipcv" src="a/flip.wav" data-start="1.05" data-duration="0.6" data-volume="0.8"></audio>
+ 
  <audio id="v0" src="a/w0.wav" data-start="2.1" data-duration="4.42" data-volume="1.7"></audio>
  <audio id="v1" src="a/w1.wav" data-start="8.93" data-duration="5.96" data-volume="1.7"></audio>
  <audio id="v2" src="a/w2.wav" data-start="17.3" data-duration="3.02" data-volume="1.7"></audio>
@@ -143,14 +161,14 @@ window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 const T=[8.33, 16.7, 22.13, 27.4, 32.58, 38.44, 43.45, 48.56, 56.99],V=[2.1, 8.93, 17.3, 22.73, 28.0, 33.18, 39.04, 44.05, 49.16, 57.69],END=62.0;
 // ===== 1. 前の絵本と同じ始まり：表紙を光の帯が1回走り、表紙が開く =====
-gsap.set("#stage",{transformOrigin:"547.5px 947.5px"});tl.fromTo("#stage",{scale:.97},{scale:1.02,duration:1.15,ease:"sine.out"},0);
+gsap.set("#stage",{transformOrigin:"547.5px 947.5px"});
 tl.fromTo("#foil",{backgroundPosition:"120% 0"},{backgroundPosition:"-50% 0",duration:.9,ease:"sine.inOut"},0.15);
 tl.to("#cv",{rotationY:-178,duration:1.1,ease:"power2.inOut"},1.05);
 tl.to("#cv .shade",{opacity:.7,duration:1.1,ease:"power2.in"},1.05);
 // ===== 2b. 表紙が開いたら絵へ寄って画面いっぱいに（本の枠に閉じこめない）。案内ページで本に戻る =====
 gsap.set("#stage",{transformOrigin:"547.5px 947.5px"});
-tl.to("#stage",{scale:1.36,x:-7.5,y:12.5,duration:1.2,ease:"power2.inOut"},1.75);
-tl.to("#stage",{scale:1,x:0,y:0,duration:1.1,ease:"power2.inOut"},T[7]);
+
+
 // ===== 3. ページをめくる =====
 const turns=[0,1,2,3,4,5,6,7,8].map(k=>["#s"+k,"#s"+(k+1),T[k]]);
 turns.forEach(([a,b,t])=>{tl.to(a,{rotationY:-178,duration:.65,ease:"power3.inOut"},t);tl.to(a+" .shade",{opacity:1,duration:.65,ease:"power2.in"},t);
@@ -178,18 +196,18 @@ for(let i=0;i<6;i++){const s=3+R()*5,side=R();const x=side<.5?85+R()*925:(R()<.5
  const d=mk(P,"p",{width:s+"px",height:s+"px",background:"radial-gradient(circle,#fff6d8,rgba(255,200,110,0) 70%)",boxShadow:"0 0 "+(s*2)+"px rgba(255,210,130,.9)"});
  const t0=.2+R()*.8;gsap.set(d,{opacity:0});tl.fromTo(d,{x,y,opacity:0},{x:x+(R()-.5)*160,y:y-200-R()*300,opacity:1,duration:1.3+R(),ease:"sine.out"},t0);tl.to(d,{opacity:0,duration:.6},t0+1.1+R()*.6)}
 // 開いた瞬間、紅葉が手前へ吹き出す（1回だけ）
-const cols=["#d2452c","#e8702e","#b8321f","#f0a03a","#c93a24"];
-const LEAF="M0,-20 L4,-8 L15,-13 L10,-2 L20,2 L8,5 L11,15 L2,9 L0,20 L-2,9 L-11,15 L-8,5 L-20,2 L-10,-2 L-15,-13 L-4,-8Z";
+const cols=["#f5c518","#f7d035","#f2b90f","#ffd84a","#e9ad12"];
+const LEAF="M0,18 Q-19,0 -17,-15 Q-7,-21 -1,-12 L0,-16 L1,-12 Q7,-21 17,-15 Q19,0 0,18Z";
 const leafEl=(c,sz,blur)=>{const d=mk(P,"lf",{width:sz+"px",height:sz+"px",filter:blur?`blur(${blur}px)`:"none"});d.innerHTML=`<svg viewBox="-22 -22 44 44" width="${sz}" height="${sz}"><path fill="${c}" d="${LEAF}"/></svg>`;gsap.set(d,{opacity:0});return d};
 for(let i=0;i<14;i++){const a=R()*Math.PI*2,dist=500+R()*700,big=R()<.35;const d=leafEl(cols[i%5],big?84:46,big?3:0);
  tl.fromTo(d,{x:520,y:930,scale:.2,rotation:R()*360,opacity:0},{x:520+Math.cos(a)*dist,y:930+Math.sin(a)*dist*.8+200,scale:big?2.6:1.3,rotation:"+="+(300+R()*500),opacity:1,duration:1.6+R()*.6,ease:"power2.out"},1.4+R()*.25);
  tl.to(d,{opacity:0,duration:.4,overwrite:false},3.5+R()*.3)}
 // ページをめくる時：めくる辺が光り、金の粒が辺から散る
-T.forEach((t,k)=>{if(k<8){tl.fromTo("#e"+k,{opacity:0},{opacity:1,duration:.2},t);tl.to("#e"+k,{opacity:0,duration:.4},t+.35)}
+T.forEach((t,k)=>{if(k<8){tl.fromTo("#e"+k,{opacity:0},{opacity:.35,duration:.2},t);tl.to("#e"+k,{opacity:0,duration:.4},t+.35)}
  for(let i=0;i<0;i++){const s=3+R()*5;const d=mk(P,"p",{width:s+"px",height:s+"px",background:"radial-gradient(circle,#fff6d8,rgba(255,200,110,0) 70%)",boxShadow:"0 0 "+(s*2)+"px rgba(255,210,130,.9)"});gsap.set(d,{opacity:0});
   const y=300+R()*1300;tl.fromTo(d,{x:900+R()*120,y,opacity:0},{x:"-="+(150+R()*500),y:y-60-R()*200,opacity:1,duration:.9+R()*.5,ease:"power2.out"},t+.15);tl.to(d,{opacity:0,duration:.4},t+.9+R()*.4)}});
 // 光もれ（organic light leak の型）：表紙が開く時とページをめくる時に、暖かい光がふわっと差す
-const LK=document.getElementById("lk");[1.2,...T.slice(0,4)].forEach((t,i)=>{tl.fromTo(LK,{opacity:0,xPercent:i%2?12:-12},{opacity:i?.4:.3,xPercent:0,duration:.45,ease:"sine.out"},t);tl.to(LK,{opacity:0,xPercent:i%2?-10:10,duration:.9,ease:"sine.in"},t+.45)});
+const LK=document.getElementById("lk");[].forEach((t,i)=>{tl.fromTo(LK,{opacity:0,xPercent:i%2?12:-12},{opacity:i?.4:.3,xPercent:0,duration:.45,ease:"sine.out"},t);tl.to(LK,{opacity:0,xPercent:i%2?-10:10,duration:.9,ease:"sine.in"},t+.45)});
 // 最後のページで本がもう一度光る
 tl.to("#halo",{opacity:.3,duration:.8,ease:"sine.inOut"},T[8]+.2);tl.to("#halo",{opacity:.15,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:2},T[8]+1);
 // ===== 6. おでかけリストの紹介（最後の止まりは短く） =====
