@@ -294,6 +294,12 @@
   "src": "commons",
   "weak": true
  },
+ "怪々YOKAI祭 2026": {
+  "img": "e34b4221.webp",
+  "cr": "Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）",
+  "page": "https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg",
+  "src": "commons"
+ },
  "和歌山城 光と幻想の夜": {
   "img": "f116181e.webp",
   "cr": "mk_is_here（CC BY 2.0・ウィキメディア・コモンズ）",
@@ -315,12 +321,11 @@
   "src": "commons"
  },
  "神戸六甲ミーツ・アート2026": {
-  "img": "775e07d6.webp",
-  "cr": "663highland（CC BY 2.5・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Mt_rokko01s2816.jpg",
+  "img": "f9860219.webp",
+  "cr": "そらみみ（CC BY-SA 4.0・ウィキメディア・コモンズ）",
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_Tenrandai_Observatory_at_dusk_20141008-1.JPG",
   "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
+  "weak": true
  },
  "灘の酒蔵 謎解き探訪2026": {
   "img": "605c2e01.webp",
@@ -620,99 +625,5 @@
   "page": "https://www.flickr.com/photos/74001418@N00/54727164011",
   "src": "openverse",
   "weak": true
- },
- "中之島 Christmas Commons": {
-  "img": "b52ba8a6.webp",
-  "cr": "Daniel Lu (User:dllu)（CC BY-SA 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "梅小路公園 紅葉まつり ライトアップ": {
-  "img": "06841c3f.webp",
-  "cr": "663highland（CC BY-SA 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:250503_Suzaku-no-niwa_in_Umekoji_Park_Kyoto_Japan01s3.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "びっくり構図展": {
-  "img": "82eb23af.webp",
-  "cr": "Asturio Cantabrio（CC BY-SA 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "石山寺 あたら夜もみじ": {
-  "img": "ae9e09a1.webp",
-  "cr": "663highland（CC BY 2.5・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Ishiyamadera45n4272.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "うめきたの森（グラングリーン大阪）": {
-  "img": "6ed60337.webp",
-  "cr": "Fotoinjp（CC BY 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Grand_Green_Osaka_South_2025.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "高槻城公園 北エリア": {
-  "img": "eb627e3d.webp",
-  "cr": "投稿者が撮影（Public domain・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E6%A7%BB%E5%9F%8E5.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "大和工業アリーナ姫路": {
-  "img": "4826f754.webp",
-  "cr": "Corpse Reviver（CC BY-SA 3.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Tegarayama_01.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "びわ湖テラス Sky Bridge": {
-  "img": "ce383b73.webp",
-  "cr": "Koda6029（CC BY-SA 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:%E8%93%AC%E8%8E%B1%E5%B1%B1%E3%81%AE%E3%82%B8%E3%83%83%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "奈良監獄ミュージアム": {
-  "img": "104d11e2.webp",
-  "cr": "663highland（CC BY 2.5・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:130316_Nara_Juvenile_Prison_Nara_Japan05s3.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "須磨デジタルスタンプラリー": {
-  "img": "f912c5bc.webp",
-  "cr": "KENPEI（CC BY-SA 3.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "イルミネーション in かしはら": {
-  "img": "25c0749d.webp",
-  "cr": "そらみみ（CC BY-SA 4.0・Wikimedia Commons）",
-  "page": "https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg",
-  "src": "commons",
-  "d": "2026-11-30",
-  "me": 1
- },
- "怪々YOKAI祭 2026": {
-  "img": "e34b4221.webp",
-  "cr": "Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）",
-  "page": "https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg",
-  "src": "commons"
  }
 }

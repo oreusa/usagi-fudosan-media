@@ -12,14 +12,8 @@ try:
 except Exception:
     pass
 VP, KV = {}, {}
-# 11/30 owner「全部適当に付けるなよ」：月が目で見て「場所違い・関係の無い写真」と決めた物は写真なし（tools/photo/override.json の kansai.reject）
-try:
-    NOPH = {re.sub(r"\s+", "", x) for x in json.load(open(os.path.join(R, "tools/photo/override.json"), encoding="utf-8"))["kansai"].get("none", [])}
-except Exception:
-    NOPH = set()
 try:
     VP = json.load(open(os.path.join(NEW, "venue_photos.json"), encoding="utf-8"))
-    VP = {k: v for k, v in VP.items() if not v.get("auto") or v.get("me")}   # 11/30 自動で付いた写真は月が目で見た物（me）だけ出す
     AL = json.load(open(os.path.join(R, "tools/photo/venue_alias.json"), encoding="utf-8"))
     for vn, ks in json.load(open(os.path.join(R, "tools/photo/venues.json"), encoding="utf-8")).items():
         for kk in ks: KV[kk] = AL.get(vn, vn)
@@ -88,7 +82,7 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', src, re.S):
             im.save(th, "WEBP", quality=74)
         o.update(im=f, cr=p["cr"], cu=p.get("page", ""))
         if p.get("weak"): o["wk"] = 1
-    vn = None if key in NOPH else (KV.get(key) or (name if name in VP else None))   # 11/18 初詣など、名前そのものが場所（住吉大社など）
+    vn = KV.get(key) or (name if name in VP else None)   # 11/18 初詣など、名前そのものが場所（住吉大社など）
     if vn and vn not in VP and vn in PH and not PH[vn].get("weak"):   # 会場が名所として写真を持っている時（奈良公園など）
         VP[vn] = {"img": PH[vn]["img"], "cr": PH[vn]["cr"], "page": PH[vn].get("page", "")}
     if (not o.get("im") or o.get("wk")) and vn in VP:

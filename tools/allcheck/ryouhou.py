@@ -138,10 +138,9 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
     ka, kt = raw("usagi-fudosan-media", f"schedule/{d}.json"), raw("akari-auto", f"schedule/{d}.json")
     def summ(posts, host):
         posts = posts if isinstance(posts, list) else (posts or {}).get("posts", [])
-        # 11/30 直し：前は文の中のリンクの数を数えていて、関東は同じURLを1本目と2本目の両方に書くので2回数え、関西より多く見えていた（関西 9／関東 20）。
-        # 1本の投稿を1と数え、その投稿の行き先（同じURLは1つ）で分ける。路線の順位・実家・ひと駅は1件ページが無い型（関西 /ranking・/jikka、関東 /machi・/kaitai）
-        per = [set(re.findall(re.escape(host) + r"(/[^\s\"\\?#]*)", json.dumps(p, ensure_ascii=False))) for p in posts]
-        return {"本数": len(posts), "HPへのリンク": sum(1 for x in per if x), "1件ページへ": sum(1 for x in per if any(re.match(r"/(o|kaiten)/", l) for l in x))}  # 絵は関東が公開の時に作る（photo_auto.py）ので予定では数えない
+        s = json.dumps(posts, ensure_ascii=False)
+        links = re.findall(re.escape(host) + r"(/[^\s\"\\?]*)", s)
+        return {"本数": len(posts), "HPへのリンク": len(links), "1件ページへ": len([l for l in links if re.match(r"/(o|kaiten)/", l)])}  # 絵は関東が公開の時に作る（photo_auto.py）ので予定では数えない
     if ka is None or kt is None:
         # 11/26 直し：前は UTC の時で見ていて、朝5時（UTC 20時）に「あす無し」「きょうの関西無し」を×にしていた。日本の時で見る
         if (d > TODAY and JST_NOW.hour < 22) or (d == TODAY and ka is None and kt is not None and JST_NOW.hour < 7):  # あすの予定は夜22時ごろ・関西のきょうは朝6:30ごろに出来る
