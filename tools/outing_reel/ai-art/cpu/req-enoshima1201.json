@@ -1,0 +1,104 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Award-winning professional night travel photograph, shot on a full-frame camera with a sharp prime lens on a tripod, crystal clear air, rich deep colors that stay natural, glowing lights with soft halos, deep blue night sky, perfect exposure with detail in shadows and highlights, crisp fine detail, cinematic composition, vertical. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "01-wide",
+   "prompt": "Twilight in early December: Enoshima island in Shonan, Kanagawa, Japan seen from the long Benten bridge, the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top glowing on top of the green island hill, deep blue sky with a last line of orange sunset, calm sea",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-dome",
+   "prompt": "At night in the garden on top of Enoshima island in Shonan, Kanagawa, Japan: countless strings of tiny white and gold lights hanging from the top of the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top down to the ground in every direction like a huge tent of stars, visitors seen from behind walking under it",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-gems",
+   "prompt": "At night in a hilltop garden in Shonan: large glowing jewel-shaped illuminations shaped like cut gemstones in blue, pink and gold standing on the lawn, a few visitors seen from behind",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-chandelier",
+   "prompt": "At night at the entrance of an illuminated garden: a large sparkling chandelier made of lights seeming to float in the air, arch of lights behind, visitors seen from behind",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "05-sunset",
+   "prompt": "Sunset in early December seen from Enoshima island in Shonan, Kanagawa, Japan: the sky turning from deep navy to orange over Sagami Bay, the distant silhouette of Mount Fuji, the first garden lights starting to glow in the foreground",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "06-bridge",
+   "prompt": "Early evening in December: people in coats walking away from the camera along the long Benten bridge toward Enoshima island in Shonan, Kanagawa, Japan, the island hill with the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top glowing ahead, blue hour",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "07-stairs",
+   "prompt": "Night on Enoshima island: a narrow stone-stepped approach lined with old shops with warm lanterns, a large bronze torii gate ahead, a few visitors seen from behind, quiet",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "08-bokeh",
+   "prompt": "Close-up of thousands of tiny warm white fairy lights hanging in strings against the dark night sky, sharp in the foreground, soft bokeh behind",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "09-tower-up",
+   "prompt": "Looking straight up at the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top at night from directly below, glowing white against the deep blue sky, strings of fairy lights radiating out from its top",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "10-seaview",
+   "prompt": "Night view from a high observation deck on Enoshima island over the Shonan coast: a long curve of glittering city lights along the dark sea, deep blue sky",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "11-garden",
+   "prompt": "A winding garden path at night on a hilltop lined with glowing illuminations and subtropical palm trees lit from below, a few visitors seen from behind, Shonan",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "12-couple",
+   "prompt": "Two people in winter coats seen from behind standing under a canopy of countless hanging fairy lights at night, the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top glowing above them",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "13-gem-close",
+   "prompt": "Close-up detail of a large glowing illumination shaped like a cut gemstone, facets of blue and pink light, night, shallow depth of field",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "14-shore",
+   "prompt": "Night at the beach facing Enoshima island in Shonan, Kanagawa, Japan: small waves on the sand reflecting the island's lights, the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top glowing on the island hill in the distance",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "15-lanterns",
+   "prompt": "Close-up of a stone lantern and red maple leaves on stone steps lit warmly at night on Enoshima island, shallow depth of field",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "16-overview",
+   "prompt": "Wide view at night of Enoshima island in Shonan, Kanagawa, Japan from the mainland coast: the whole island dark against the deep blue sky, the Enoshima Sea Candle, a slender white observation lighthouse tower about 60 meters tall with a glass observation deck near the top glowing brightly on top with rays of lights around it, the long bridge lit across the water",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}

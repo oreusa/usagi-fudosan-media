@@ -1,0 +1,104 @@
+{
+ "models": [
+  "@cf/black-forest-labs/flux-2-klein-4b"
+ ],
+ "style": "Award-winning professional night travel photograph, shot on a full-frame camera with a sharp prime lens on a tripod, crystal clear air, rich deep colors that stay natural, glowing lights with soft halos, deep blue night sky, perfect exposure with detail in shadows and highlights, crisp fine detail, cinematic composition, vertical. People seen only from behind or far away, faces not visible, natural poses. No text, no letters, no logos, no signs with writing",
+ "items": [
+  {
+   "name": "01-wide",
+   "prompt": "at night in early December at the Umeda Sky Building in Osaka, Japan: the landmark building made of two tall glass skyscrapers joined at the very top by a floating observatory deck with a large circular opening, seen from the plaza below; a giant Christmas tree about 25 meters tall covered in tens of thousands of LED lights glowing in the open plaza between the towers, a row of small wooden Christmas market huts with warm lights, deep blue night sky",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "02-tree-up",
+   "prompt": "Looking straight up from the foot of a giant Christmas tree about 25 meters tall covered in tens of thousands of LED lights in a plaza in Osaka at night, the lights forming colorful moving patterns, the glass skyscrapers of the Umeda Sky Building rising behind it into the dark sky",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "03-tree-close",
+   "prompt": "Close-up detail of countless tiny LED lights on the branches of a huge Christmas tree at night, gold and white, shallow depth of field, soft round bokeh",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "04-market",
+   "prompt": "A cozy outdoor German-style Christmas market at night in Osaka: small wooden huts with warm string lights and pine garlands, a few visitors in winter coats seen from behind, a giant glowing Christmas tree in the background",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "05-mug",
+   "prompt": "Close-up of a steaming mug of hot mulled wine on a wooden counter of a Christmas market hut at night, warm string lights blurred behind, cozy",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "06-ornament",
+   "prompt": "Close-up of glittering red and gold Christmas ornaments hanging on a wooden market stall at night, warm light, shallow depth of field",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "07-walk",
+   "prompt": "Early evening in December in Osaka: a wide pedestrian walkway leading toward the Umeda Sky Building, two tall glass skyscrapers joined at the top by a floating observatory with a circular opening, people in coats walking away from the camera, deep blue twilight sky, eye-level",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "08-skyview",
+   "prompt": "View from an open-air rooftop observatory 170 meters high at night over the endless glittering city lights of Osaka, a few visitors seen from behind at the railing, deep blue sky",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "09-escalator",
+   "prompt": "Looking up at night at a glass-tube escalator crossing the open air high between two glass skyscrapers of the Umeda Sky Building in Osaka, lit from inside, dramatic upward perspective",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "10-show",
+   "prompt": "a giant Christmas tree about 25 meters tall covered in tens of thousands of LED lights at night changing color in a light show with flowing blue and gold patterns, silhouettes of a small crowd seen from behind watching, Osaka",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "11-market-wide",
+   "prompt": "Wide view of rows of small wooden Christmas market huts with warm garland lights in a plaza in Osaka at night, visitors walking between them seen from behind, a giant illuminated Christmas tree beyond",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "12-steam",
+   "prompt": "Close-up of steam rising from hot food at a Christmas market stall at night, warm golden light, blurred string lights behind",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "13-couple",
+   "prompt": "Two people in winter coats seen from behind standing close together looking up at a giant Christmas tree about 25 meters tall covered in tens of thousands of LED lights in a plaza at night in Osaka",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "14-base",
+   "prompt": "at night in early December at the Umeda Sky Building in Osaka, Japan: the landmark building made of two tall glass skyscrapers joined at the very top by a floating observatory deck with a large circular opening, dramatic low angle from the base looking up at the towers lit at night, the glow of a giant Christmas tree reflecting on the glass",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "15-reflect",
+   "prompt": "Low camera just above wet pavement at night reflecting the colorful lights of a giant Christmas tree and warm market huts, puddle reflection, Osaka",
+   "W": 1088,
+   "H": 1680
+  },
+  {
+   "name": "16-overview",
+   "prompt": "at night in early December at the Umeda Sky Building in Osaka, Japan: the landmark building made of two tall glass skyscrapers joined at the very top by a floating observatory deck with a large circular opening, wide high view at night from a distance, the twin towers joined at the top glowing, a giant Christmas tree sparkling in the plaza at their feet, city lights around",
+   "W": 1088,
+   "H": 1680
+  }
+ ]
+}
