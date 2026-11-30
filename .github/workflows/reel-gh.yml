@@ -1,0 +1,126 @@
+name: reel-gh
+# 12/1 owner「同時並行でつくれないの？」：リールの場面（pv8）と組み立て（HyperFrames）を GitHub の機械で同時に回す。
+# 動かし方: tools/reel-gh/job.json を claude/** に押す。
+#   {"out":"media/mihon/<id>", "reels":[{"hf":"kyotoeki-1204","p":"d4-kyotoeki","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"kyotoeki"}]}
+#   場面の表は tools/outing_reel/ai-art/par/s8r/<p><k>.json（k=0,2..7,vi）。img/up/dep は絵の名前だけ見る（パスは中で付け替える）。
+#   hf/<hf>/ に index.html・mix.sh・times.json と a/（字体・声・地図 v1.mp4・表紙）を先に置いておく。
+# 結果: <out>/<name>.mp4（1080p）と <name>.jpg を同じ枝に積む。
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/reel-gh/job.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      scenes: ${{ steps.p.outputs.scenes }}
+      reels: ${{ steps.p.outputs.reels }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/reel-gh
+      - id: p
+        run: |
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import json
+          j = json.load(open('tools/reel-gh/job.json'))
+          sc = [dict(hf=r['hf'], p=r['p'], src=r['src'], dep=r['dep'], k=k) for r in j['reels'] for k in ['0','2','3','4','5','6','7','vi']]
+          print('scenes=' + json.dumps(sc)); print('reels=' + json.dumps(j['reels']))
+          EOF
+  scene:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ${{ fromJSON(needs.plan.outputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/outing_reel/ai-art/par
+            ${{ matrix.s.src }}
+            shots/ai-art-depth
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null && pip install -q opencv-python-headless numpy pillow
+      - run: cd tools/outing_reel/ai-art/par && npm i -s playwright@1 && npx playwright install --with-deps chromium > /dev/null
+      - name: 絵を用意して描く
+        env: { S: '${{ toJSON(matrix.s) }}' }
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from PIL import Image, ImageFilter
+          s = json.loads(os.environ['S']); P = 'tools/outing_reel/ai-art/par'
+          os.makedirs('st', exist_ok=True); os.makedirs('dd', exist_ok=True)
+          sh = json.load(open(f"{P}/s8r/{s['p']}{s['k']}.json"))
+          for x in sh:
+              n = os.path.basename(x['img']).rsplit('.', 1)[0]
+              up = f"st/{n}.jpg"; dp = f"dd/{n}.png"
+              Image.open(f"{s['src']}/{n}.jpg").convert('RGB').resize((1242, 2208), Image.LANCZOS).save(up, quality=96)
+              Image.open(f"shots/ai-art-depth/{s['dep']}{n}.png").convert('L').resize((1080, 1920), Image.BICUBIC).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5)).save(dp)
+              x['img'] = x['up'] = os.path.abspath(up); x['dep'] = os.path.abspath(dp); x.pop('mask', None)
+          json.dump(sh, open('shots.json', 'w'))
+          EOF
+          NAT=1 GAM=1.0 SAT=1.0 node tools/outing_reel/ai-art/par/pv8.cjs $PWD/shots.json $PWD/raw.mp4
+          python3 tools/outing_reel/ai-art/par/hikari.py raw.mp4 h.mp4 0.5 && python3 tools/outing_reel/ai-art/par/iro.py h.mp4 v${{ matrix.s.k }}.mp4
+          ls -la v*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sc-${{ matrix.s.hf }}-${{ matrix.s.k }}
+          path: v${{ matrix.s.k }}.mp4
+          retention-days: 3
+  build:
+    needs: [plan, scene]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        r: ${{ fromJSON(needs.plan.outputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/outing_reel/hf/${{ matrix.r.hf }}
+            tools/outing_reel/hf/voiceonly.py
+            tools/brand
+            tools/reel-gh
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-wqy-zenhei > /dev/null && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sc-${{ matrix.r.hf }}-*
+          path: sc
+          merge-multiple: true
+      - name: 組み立て
+        run: |
+          H=tools/outing_reel/hf/${{ matrix.r.hf }}; cp sc/*.mp4 $H/a/; ls $H/a
+          sed -i "s#R=/home/user/usagi-fudosan-media#R=$GITHUB_WORKSPACE#" $H/mix.sh
+          cd $H && npx --yes hyperframes@0.9.70 render --video-frame-format png --quality delivery -o hf.mp4 > render.log 2>&1 || { tail -40 render.log; exit 1; }
+          bash mix.sh && ls -la preview.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ matrix.r.name }}
+          path: tools/outing_reel/hf/${{ matrix.r.hf }}/preview.mp4
+          retention-days: 3
+  save:
+    needs: [plan, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/reel-gh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-*
+          path: rr
+      - run: |
+          O=$(python3 -c "import json;print(json.load(open('tools/reel-gh/job.json'))['out'])"); mkdir -p $O
+          for d in rr/reel-*; do n=${d#rr/reel-}; cp $d/preview.mp4 $O/$n.mp4; ffmpeg -v error -ss 2 -i $O/$n.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $O/$n.jpg || true; done
+          ls -la $O
+          git config user.name "reel bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] reel-gh: リールを組み立て"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
