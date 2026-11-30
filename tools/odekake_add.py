@@ -1,0 +1,78 @@
+"""11/30 月：夜の【夜 おでかけ追加】の行を TOWN のおでかけ一覧（links/index.html の a.card）に足す。
+使い方: python3 tools/odekake_add.py <燈への報告の本文txt>
+行の形：【夜 おでかけ追加】府県｜名前｜期間｜時間｜料金｜会場（市区町村）｜休み｜公式URL（休みは無くてもよい）
+・同じ公式URL・同じ名前のカードがあれば足さない。終わった物（終わり < 今日）は足さない。
+・同じ府県の最後のカードの後ろに入れる。足した後は odekake_ld.py・odekake_pref.py・odekake_spot.py を回す（帳面 odekake-list-1947.md）。"""
+import re, sys, datetime, html
+P = "links/index.html"
+W = "月火水木金土日"
+TODAY = datetime.date.today().isoformat()
+PREF = {"大阪府": "大阪", "京都府": "京都", "兵庫県": "兵庫", "奈良県": "奈良", "滋賀県": "滋賀", "和歌山県": "和歌山"}
+NG = r"未確認|不明|確認できず|not checked"
+
+
+def d(s):
+    m = re.search(r"(\d{4})/(\d{1,2})/(\d{1,2})", s)
+    return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def md(x):
+    return f"{x.month}/{x.day}（{W[x.weekday()]}）"
+
+
+src = open(sys.argv[1], "rb").read().decode("utf-8", "ignore")
+s = open(P, encoding="utf-8").read()
+n = 0
+for line in src.splitlines():
+    m = re.match(r"【夜 おでかけ追加】(.*)", line)
+    if not m:
+        continue
+    f = [x.strip() for x in m.group(1).split("｜")]
+    if len(f) < 7:
+        continue
+    pref, name, per, tm, fee, ven = f[:6]
+    url = next((x for x in reversed(f) if x.startswith("http")), "").split()[0]
+    rest = "" if f[6].startswith("http") else f[6]
+    pf = PREF.get(pref)
+    ds = re.findall(r"\d{4}/\d{1,2}/\d{1,2}", per)
+    if not pf or not ds or not url:
+        continue
+    a, b = d(ds[0]), d(ds[-1])
+    tail = re.findall(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", per.split(ds[-1], 1)[1])
+    if tail:  # 「2026/12/12・12/13・12/24」のような形は最後の日まで
+        mm, dd = map(int, tail[-1])
+        b = datetime.date(b.year + (mm < b.month), mm, dd)
+        multi = per
+    else:
+        multi = ""
+    if re.search(r"イルミ|ライトアップ", name):  # イルミ・ライトアップは tools/illumi/data.py の係
+        continue
+    if b.isoformat() < TODAY or url in s or f">{html.escape(name)}<" in s:
+        continue
+    city = re.search(r"（([^（）]*?[市町村区])）", ven)
+    place = re.sub(r"（[^（）]*）", "", ven).strip()
+    cityn = city.group(1) if city else ""
+    dtxt = (f"{md(a)}" if a == b else f"{md(a)}〜{md(b)}")
+    if multi:
+        dtxt = "・".join(re.sub(r"^\d{4}/", "", x) for x in re.split(r"[・、]", multi)) + "のみ"
+    if rest and not re.search(NG, rest):
+        dtxt += f"（{rest}）"
+    free = "無料" if re.fullmatch(r"(入場|観覧|参加)?無料", fee or "") else ""
+    if free:
+        dtxt += "　入場無料"
+    sub = "。".join(x for x in [tm, "" if free else fee] if x and not re.search(NG, x))
+    meta = f"{cityn}｜{place}" if cityn else place
+    if sub:
+        meta += f"。{sub}"
+    card = (f'<a class="card" data-pref="{pf}" data-tag="{free}" data-s="{a.isoformat()}" data-e="{b.isoformat()}" '
+            f'data-map="{html.escape(place)} {html.escape(cityn)}" href="{html.escape(url)}"><div class="bd"><div class="d">{html.escape(dtxt)}</div>'
+            f'<div class="t">{html.escape(name)}</div><div class="m">{html.escape(meta)}</div></div><div class="go">→</div></a>')
+    last = [x for x in re.finditer(r'<a class="card[^"]*" data-pref="' + pf + r'".*?</a>', s, re.S)]
+    if not last:
+        continue
+    i = last[-1].end()
+    s = s[:i] + "\n" + card + s[i:]
+    n += 1
+    print("足した", pf, name, a, b)
+open(P, "w", encoding="utf-8").write(s)
+print("おでかけ追加", n)
