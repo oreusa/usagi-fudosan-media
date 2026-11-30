@@ -1,1 +1,3 @@
-{"out": "media/mihon/1203a", "reels": [{"hf": "marunouchi-1203", "p": "d3-marunouchi", "src": "shots/ai-art/gpt1203u", "dep": "g3-", "name": "marunouchi"}], "try": 3}
+{"out":"media/mihon/1204a","reels":[
+ {"hf":"kyotoeki-1204","p":"d4-kyotoeki","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"kyotoeki"},
+ {"hf":"akarenga-1204","p":"d4-akarenga","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"akarenga"}]}
