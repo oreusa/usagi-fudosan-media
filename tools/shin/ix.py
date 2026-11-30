@@ -53,6 +53,10 @@ def ix_html(name, data, root):
         elif name.startswith("koyo"): label = "紅葉の一覧"
         elif name.startswith("tomari"): label = "泊まりで行くおでかけの一覧"
         elif name.startswith("ima"): label = "いまから行けるおでかけの一覧"
+        elif name.startswith("hatsuuri"): label = "初売り・福袋の一覧"
+        elif name.startswith("nenmatsu"): label = "年末年始のごみ・役所の一覧"
+        elif name.startswith("christmas"): label = "クリスマスの催しの一覧"
+        elif name.startswith("toshikoshi"): label = "除夜の鐘・年越しの一覧"
         else: label = "このページのおでかけ一覧"
         pg = data.get("page") if isinstance(data.get("page"), dict) else {}
         if pg.get("p"): items = [x for x in items if x.get("p") == pg["p"]]  # 府県・都県のページはその府県だけ（JS の絞り込みと同じ）
