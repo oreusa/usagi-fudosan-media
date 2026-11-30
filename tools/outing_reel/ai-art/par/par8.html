@@ -40,7 +40,7 @@ void main(){vec2 q=uv-.5;float cr=cos(rot),sr=sin(rot);q=mat2(cr,-sr,sr,cr)*q;q=
    vec2 P=vec2((s.x-fsrc.x)*zz*1.2,zz*.9);          // 水面の上の座標
    float t=tm*.55;
    float w1=fb(vec2(P.x*1.6,P.y*2.2+t*2.)),w2=fb(vec2(P.x*3.5+4.,P.y*5.+t*3.));
-   vec2 dsp=vec2((w2-.5)*1.2,(w1-.5))*fl*.10*dy*3.*k;
+   vec2 dsp=vec2((w1-.5)*.35,(w1-.5)+(w2-.5)*.25)*fl*.10*dy*3.*k;   // 11/30 owner「水面キラキラ違和感」：横の細かいゆがみを弱く
    if(fk>0.){for(int j=0;j<3;j++){float fj=float(j);float tt=tm/3.4+fj*.37;float ph=fract(tt);float rc2=floor(tt);
      vec2 rcn=vec2(mix(.22,.88,h(vec2(rc2,fj+1.))),mix(fsrc.y+.06,fsrc.y+.30,h(vec2(fj+2.,rc2+3.))));
      vec2 dv=(s-rcn)*vec2(1.,1920./1080.);dv.y*=2.4;float rr2=length(dv);float R=ph*.10;
@@ -48,7 +48,7 @@ void main(){vec2 q=uv-.5;float cr=cos(rot),sr=sin(rot);q=mat2(cr,-sr,sr,cr)*q;q=
    vec3 wc=texture2D(im,M(s+dsp)).rgb;float Yw=dot(wc,vec3(.3,.59,.11));
    float g=n2(vec2(P.x*2.2,P.y*9.+t*5.))*n2(vec2(P.x*.9+7.,P.y*4.+t*3.5));
    float gl=pow(max(0.,g*1.7-.55),2.)*5.;
-   col=mix(col,wc+gl*smoothstep(.10,.45,Yw)*vec3(1.,.94,.84)*.55,k);}}
+   col=mix(col,wc+gl*smoothstep(.10,.45,Yw)*vec3(1.,.94,.84)*.0,k);}}   // キラキラは消す
  // 足元の霧：gfy より下に低くうすく、横へゆっくり流れる。灯りの近くは暖かく光る
  if(gf>0.){float yy=smoothstep(gfy-.05,gfy+.05,uv.y)*(1.-smoothstep(gfy+.16,gfy+.34,uv.y));
    float fn=fb(vec2(uv.x*2.6+tm*.05,uv.y*7.-tm*.01))*fb(vec2(uv.x*1.3-tm*.03,uv.y*3.5+1.7));
