@@ -96,7 +96,9 @@ jobs:
           merge-multiple: true
       - name: 組み立て
         run: |
-          H=tools/outing_reel/hf/${{ matrix.r.hf }}; cp sc/*.mp4 $H/a/; ls $H/a
+          H=tools/outing_reel/hf/${{ matrix.r.hf }}
+          git fetch -q --depth 1 origin ${GITHUB_REF_NAME} && git checkout FETCH_HEAD -- $H || true   # 動かした後に直した表紙・字も使う
+          cp sc/*.mp4 $H/a/; ls $H/a
           sed -i "s#R=/home/user/usagi-fudosan-media#R=$GITHUB_WORKSPACE#" $H/mix.sh
           cd $H && npx --yes hyperframes@0.9.70 render --video-frame-format png --quality delivery -o hf.mp4 > render.log 2>&1 || { tail -40 render.log; exit 1; }
           bash mix.sh && ls -la preview.mp4
