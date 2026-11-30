@@ -1,0 +1,43 @@
+name: upscale
+# 11/30 owner「画質悪い・超高画質だろ時代は」：GPTの絵（1024x1536）を Real-ESRGAN x4plus で4倍にして 9:16 2160x3840 に。
+# 動かし方: tools/upscale/list.txt に「入力パス 出力パス」を1行ずつ書いて claude/** に押す（8つに分けて並べて回す）。
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/upscale/list.txt']
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
+      - run: curl -sL -o x4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth && ls -la x4.pth
+      - run: python3 tools/upscale/up.py ${{ matrix.k }} 8 x4.pth
+      - uses: actions/upload-artifact@v4
+        with:
+          name: up-${{ matrix.k }}
+          path: out/
+  save:
+    needs: up
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - run: |
+          for d in art/up-*; do cp -r $d/. . 2>/dev/null || true; done
+          git config user.name "upscale bot"; git config user.email "actions@users.noreply.github.com"
+          git add shots; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] upscale: 絵を4倍に"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
