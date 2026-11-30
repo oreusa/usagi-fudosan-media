@@ -1003,5 +1003,11 @@
    "kyoto_station_building"
   ],
   "auto": 1
+ },
+ "京都駅ビルにサンタがやってきた！": {
+  "acc": [
+   "kyoto_station_building"
+  ],
+  "auto": 1
  }
 }
