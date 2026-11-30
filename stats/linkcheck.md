@@ -1,10 +1,9 @@
-# リンクの確かめ（2026-11-30 09:42 JST・2146件・HPの全ページ）
+# リンクの確かめ（2026-11-30 13:29 JST・2152件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 796／4・紅葉 21／2・イルミ 101／7・初もうで 29／0・おでかけ 691／14・ほか 508／78
+種類ごと（見た数／開けない数）：不動産 796／4・紅葉 21／2・イルミ 101／7・初もうで 29／0・おでかけ 692／13・ほか 513／77
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
-- ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 水木しげる 魂の漫画展（links/index.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] キッチンカーグランプリ in 希望が丘（links/index.html）404 https://www.kiboupark-shiga.or.jp/important/156423.html
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
@@ -95,7 +94,6 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270101-edd538.html）500 https://shopping.yahoo.co.jp/search?p=KOMEHYO%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%82%B3%E3%83%A9%E5%A1%9A%E5%8F%A3%E3%82%AF%E3%83%AD%E3%82%B9
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270122-d212ab.html）500 https://shopping.yahoo.co.jp/search?p=%E6%9D%B1%E6%A8%AAINN%20%E4%BA%AC%E9%83%BD%E9%95%B7%E5%B2%A1%E4%BA%AC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270129-2b9293.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%8D%E3%81%BF%E3%81%8C%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E6%81%8B%E3%82%92%E3%81%97%E3%81%9F%E3%81%84%20POP%20UP%20STORE%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [イルミ] 光のページェント TWINKLE JOYO（links/illumination-kyoto.html）UnicodeEncodeError http://城陽市観光協会.jp/
 - ✗ [イルミ] 宝厳院 紅葉ライトアップ（links/illumination-kyoto.html）URLError https://hogonin.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
