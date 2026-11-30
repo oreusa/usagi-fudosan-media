@@ -1,16 +1,4 @@
-dg-00
-dg-02
-dg-04
-dg-07
-dw-ap
-dw-nm
-dw-st
-zn-00
-zn-06
-zn-07
-zw-hk2
-zw-pk
-zw-pp
-zw-tp
-# 1795956598
-# 1795956747
+zn-02
+zn-03
+zn-04
+zn-05
