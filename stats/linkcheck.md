@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-11-29 23:56 JST・2140件・HPの全ページ）
+# リンクの確かめ（2026-11-30 09:42 JST・2146件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 795／4・紅葉 21／2・イルミ 107／7・初もうで 29／0・おでかけ 684／14・ほか 504／76
+種類ごと（見た数／開けない数）：不動産 796／4・紅葉 21／2・イルミ 101／7・初もうで 29／0・おでかけ 691／14・ほか 508／78
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -11,7 +11,7 @@
 - ✗ [おでかけ] 梅小路公園 紅葉まつり ライトアップ（links/index.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
+- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -19,6 +19,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6d78d21e.html）404 https://www.blumenooka.jp/post-19317/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
+- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261111-50bb42.html）500 https://shopping.yahoo.co.jp/search?p=madras%20Recovery%20Shiatsu%20Shoes
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261112-c647ac.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%88%E3%83%9F%E3%83%BC%20%E3%83%92%E3%83%AB%E3%83%95%E3%82%A3%E3%82%AC%E3%83%BC
@@ -66,6 +67,7 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-20dc1b.html）500 https://shopping.yahoo.co.jp/search?p=TAMASHII%20NATIONS%20STORE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-db3926.html）500 https://shopping.yahoo.co.jp/search?p=MOMOREI%20POP%20UP%20SHOP%20HEP%20FIVE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-fb5610.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%C3%97%E6%9D%B1%E4%BA%AC%E3%81%B0%E3%81%AA%E5%A5%88
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-082f02.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-0a9c60.html）500 https://shopping.yahoo.co.jp/search?p=OrySNACK
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-4cdcc2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AC%E3%81%84%E3%81%93%E3%82%8CSHOP
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-93386c.html）500 https://shopping.yahoo.co.jp/search?p=BANDAI%20CANDY%20OFFICIAL%20SHOP
