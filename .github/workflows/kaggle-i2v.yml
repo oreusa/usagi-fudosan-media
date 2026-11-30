@@ -20,7 +20,8 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          pip install -q kaggle
+          pip install -q -U kaggle
+          case "$KAGGLE_KEY" in KGAT_*) export KAGGLE_API_TOKEN="$KAGGLE_KEY";; esac
           mkdir -p k ~/.kaggle
           python3 - <<'EOF'
           import json, os
