@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-11-30 21:14 JST・2169件・HPの全ページ）
+# リンクの確かめ（2026-11-30 21:23 JST・2173件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 796／4・紅葉 22／2・イルミ 103／7・初もうで 29／0・おでかけ 698／14・ほか 521／80
+種類ごと（見た数／開けない数）：不動産 796／4・紅葉 22／2・イルミ 103／7・初もうで 30／0・おでかけ 700／13・ほか 522／80
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -8,7 +8,6 @@
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
