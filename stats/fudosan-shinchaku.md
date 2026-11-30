@@ -3,7 +3,9 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（38件）
+## 候補（40件）
+- 2026-11-30｜奈良県｜[seido] 吉野町とまちづくり包括協定を締結｜https://www.pref.nara.lg.jp/n151/p037011.html
+- 2026-11-30｜滋賀県｜[seido] 「滋賀県の人口と世帯数」（令和８年１１月１日現在）｜https://www.pref.shiga.lg.jp/cv00/press-release/35196.html
 - 2026-11-27｜JR西日本 ニュースリリース｜[dekiru] 京都駅開業150周年記念イベントについて～「きょうと、ずっと。」プロジェクトJR京都線・京都駅開業150周年、京都駅ビル開業30周年～｜https://www.westjr.co.jp/press/article/2026/11/20/page_31224.html
 - 2026-11-27｜京都府｜[seido] 令和8年度京都府社会福祉施設等生産性向上・人手不足対策事業費補助金｜https://www.pref.kyoto.jp/kaigo-jigyo/news/r7/seisannsei.html
 - 2026-11-20｜南海 ニュース｜[dekiru] 深井 昭和46年(1971)年4月1日に開業した深井駅は、堺市中区にあり、中区唯一の駅です。 泉北ニュータウンの手前に位置するため、他の駅とは少し異なる雰囲気を持っており、飲食店や冠婚葬祭施設も多く見られます。 高架駅で、高架下にはショッピングゾーン「深井プラザ」があります。｜https://www.nankai.co.jp/community/station/fukai.html
@@ -47,4 +49,5 @@
 - 国土交通省 報道発表
 
 ## 開けなかったページ（続けば PAGES のアドレスを直す）
+- JR西日本 ニュースリリース https://www.westjr.co.jp/press/（HTTPError）
 - 近鉄 ニュース https://www.kintetsu.co.jp/news/（HTTPError）
