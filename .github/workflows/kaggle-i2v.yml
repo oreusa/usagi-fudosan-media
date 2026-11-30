@@ -36,6 +36,7 @@ jobs:
                      "kernel_type": "script", "is_private": True, "enable_gpu": J.get("gpu", True), "enable_internet": True,
                      "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('k/kernel-metadata.json', 'w'))
           EOF
+          K0="$KAGGLE_USERNAME/$(python3 -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'].split('/')[1])")"; kaggle kernels delete "$K0" -y 2>&1 | tail -1 || true   # 12/1 owner「お前でも消せただろ」：前の作業が枠をふさがないよう先に消す
           kaggle kernels push -p k
           K="$KAGGLE_USERNAME/$(python3 -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'].split('/')[1])")"; kaggle kernels status "$K" || true
           for i in $(seq 1 320); do sleep 60; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$i $s"
