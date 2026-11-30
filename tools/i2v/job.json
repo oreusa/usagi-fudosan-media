@@ -1,1 +1,25 @@
-{"probe":true,"gpu":true,"items":[]}
+{
+"model": "ltx097d",
+"w": 576,
+"h": 1024,
+"frames": 73,
+"steps": 10,
+"gpu": true,
+"items": [
+{
+"name": "toji-01",
+"url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/gpt1202/toji-01.jpg",
+"prompt": "A real night video of a tall wooden five-story pagoda lit up, reflected in a still pond surrounded by illuminated red autumn maple trees. The water surface ripples gently and the reflections shimmer, maple leaves sway slightly in a light breeze. The camera slowly pushes forward. Realistic, natural motion, cinematic real footage, no camera shake."
+},
+{
+"name": "toji-15",
+"url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/gpt1202/toji-15.jpg",
+"prompt": "A real night video of illuminated autumn maple trees in a Japanese temple garden. Leaves sway gently in the breeze, a few red leaves fall slowly, the light glows warmly. The camera slowly moves sideways. Realistic, natural motion, cinematic real footage, no camera shake."
+},
+{
+"name": "roppongi-02",
+"url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/gpt1202/roppongi-02.jpg",
+"prompt": "A real night video of a sloped city street lined with trees covered in white and blue LED lights, Tokyo Tower glowing at the end of the street. Cars drive slowly with moving headlights, people walk on the sidewalk away from the camera, the lights twinkle softly. The camera slowly pushes forward. Realistic, natural motion, cinematic real footage, no camera shake."
+}
+]
+}
