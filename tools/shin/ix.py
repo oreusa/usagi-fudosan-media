@@ -2,7 +2,26 @@
 題の1行しか見えず、1件ページ（/o/）・街のページ（/machi/）・開店閉店のページへのリンクも無かった。
 各ページの下に「一覧」（たたんだ details）を HTML のまま書く。見えている中身と同じ物だけ（隠しの文字ではない）。
 関西 tools/shin/ix.py と関東 akari scripts/shin/ix.py は同じ物（片方を直したら両方）。"""
-import os, html
+import os, html, re, glob
+
+_AO = {}
+
+
+def _all_o(root, sub="o"):
+    """公開フォルダの /o/ などの1件ページ（noindex でない物）→ {id: (名前, 府県)}"""
+    if (root, sub) in _AO: return _AO[(root, sub)]
+    out = {}
+    for f in glob.glob(os.path.join(root, sub, "*.html")):
+        try: h = open(f, encoding="utf-8").read(30000)
+        except Exception: continue
+        if 'content="noindex' in h: continue
+        m = re.search(r"<title>([^<]*)</title>", h)
+        if not m: continue
+        t = html.unescape(m.group(1)).split("｜")
+        fu = re.search(r"（([^（）]{2,4}?[都道府県])", m.group(1))
+        out[os.path.basename(f)[:-5]] = (t[0].strip(), fu.group(1) if fu else "")
+    _AO[(root, sub)] = out
+    return out
 
 E = lambda s: html.escape(str(s or ""), quote=True)
 W = "月火水木金土日"
@@ -23,7 +42,7 @@ def _li(href, t, sub):
 def ix_html(name, data, root):
     """root＝公開フォルダ（links か site）。リンク先のファイルがある時だけリンクにする"""
     if not isinstance(data, dict): return ""
-    has = lambda p: os.path.exists(os.path.join(root, p.strip("/") + ".html"))
+    has = lambda p: os.path.exists(os.path.join(root, p.strip("/") + ".html")) or os.path.exists(os.path.join(root, "shin", p.strip("/") + ".html"))  # 11/30 新しい土台だけにある1件ページ（/christmas/<id> など）
     rows, label = [], ""
     items = data.get("items") if isinstance(data.get("items"), list) else None
     if items and isinstance(items[0], dict):
@@ -43,12 +62,19 @@ def ix_html(name, data, root):
             href = ""
             if x.get("o") and has("/o/" + x["o"]): href = "/o/" + x["o"]
             elif name.startswith("kaiten") and x.get("id") and has("/kaiten/" + x["id"]): href = "/kaiten/" + x["id"]
+            # 11/30 初詣・年末年始・クリスマス・年越し・初売り・変わる日の1件ページ（/<種類>/<id>）も HTML でリンク（JS だけで、迷子だった）
+            elif x.get("sp") and has(x["sp"]): href = x["sp"]
+            elif x.get("id") and has("/" + name.split("-")[0] + "/" + str(x["id"])): href = "/" + name.split("-")[0] + "/" + str(x["id"])
             when = x.get("d") or ((f"{_md(x['s'])}〜" if x.get("s") else "") + (_md(x["e"]) if x.get("e") else ""))
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
             sub = "・".join(v for v in (x.get("p", ""), place[:40], when) if v)
             # 11/29 泊まりは近くの宿と1文も HTML に（JS が無い時・検索に見える字。関東と同じ量に）
             if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), (x.get("ds") or "")[:80]) if v)
+            else:
+                # 11/30 検索の表示が 1/6 に落ちた（11/19〜23 に一覧を JS で描く形にした後・HTML の字が 3,707→311）→ 画面のカードと同じ事実（時間・無料・見ごろ・1文）を HTML にも
+                sub = "・".join(v for v in (sub, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "",
+                                            ("見ごろ " + str(x["pk"])) if x.get("pk") else "", (x.get("ds") or "")[:90]) if v)
             rows.append(_li(href, t, sub))
     elif data.get("kind") == "honto" and isinstance(data.get("rows"), list):
         # 11/22 本当に安い？：品名と、記録の事実の1文
@@ -70,11 +96,47 @@ def ix_html(name, data, root):
                 rows.append(_li(u, t, grp[0]))
         for x in ((data.get("od") or {}).get("ph") or [])[:20]:
             if x.get("o") and has("/o/" + x["o"]): rows.append(_li("/o/" + x["o"], x.get("t", ""), "・".join(v for v in (x.get("p", ""), (_md(x["e"]) + "まで") if x.get("e") else "") if v)))
+    # 11/30 府県のおでかけのページには、その府県の1件ページ（検索に出す物）を全部リンクする。
+    # 日程が発表前のイルミなどは一覧の JS に出ず、どこからもリンクされない1件ページが21枚あった（検索に載らない元）
+    if name.startswith("odekake") and items is not None:
+        pg0 = data.get("page") if isinstance(data.get("page"), dict) else {}
+        pf = pg0.get("p") or ""
+        done = set(re.findall(r'href="/o/([0-9a-f]{8})"', "".join(rows)))
+        for oid, (t, fu) in sorted(_all_o(root).items(), key=lambda kv: kv[1][0]):
+            if oid in done or (pf and not fu.startswith(pf)): continue
+            rows.append(_li("/o/" + oid, t, fu))
+    # 11/30 開店の一覧には、一覧から外れた（日が過ぎた）けれど検索に出している1店ページも
+    if name.split(".")[0] == "kaiten":
+        done = set(re.findall(r'href="/kaiten/([0-9]{8}-[0-9a-f]{6})"', "".join(rows)))
+        for kid, (t, fu) in sorted(_all_o(root, "kaiten").items(), reverse=True):
+            if kid not in done: rows.append(_li("/kaiten/" + kid, t, fu))
+    # 11/30 府県ごとのイルミ・紅葉のページは MENU（JS）からしかたどれなかった → 同じ種類の府県のページを HTML でも
+    for kind, lab in (("illumination", "イルミネーション"), ("koyo", "紅葉")):
+        if name.startswith(kind):
+            for sl, ja in (("osaka", "大阪"), ("kyoto", "京都"), ("hyogo", "兵庫"), ("nara", "奈良"), ("shiga", "滋賀"), ("wakayama", "和歌山"),
+                           ("tokyo", "東京"), ("kanagawa", "神奈川"), ("saitama", "埼玉"), ("chiba", "千葉"), ("ibaraki", "茨城"), ("tochigi", "栃木"), ("gunma", "群馬"), ("muryo", "無料")):
+                pth = f"/{kind}-{sl}"
+                if pth != "/" + name and has(pth): rows.append(_li(pth, f"{ja}の{lab}", "府県ごとの一覧" if sl != "muryo" else "無料で見られる所"))
+    # 11/30 業者さま・士業の先生方へのページは、どの一覧からもたどれなかった → 家と土地の入口（ie）から HTML で
+    if name == "ie":
+        for pth in ("/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori"):
+            if has(pth):
+                try: tt = html.unescape(re.search(r"<title>([^<｜]*)", open(os.path.join(root, ("shin" + pth) if os.path.exists(os.path.join(root, "shin" + pth + ".html")) else pth.strip("/")) + ".html", encoding="utf-8").read()).group(1)).strip()
+                except Exception: tt = "業者さま・士業の先生方へ"
+                rows.append(_li(pth, tt, "業者さま・士業の先生方へ"))
     if not rows: return ""
+    # 11/30 ページの題・見出しの1文（画面の一番上と同じ）も一覧の頭に HTML で
+    pg = data.get("page") if isinstance(data.get("page"), dict) else {}
+    head = ""
+    if pg.get("h1"):
+        tp = pg.get("top") if isinstance(pg.get("top"), dict) else {}
+        tr = "・".join(f"{a}：{b}" for a, b in (tp.get("r") or []) if a and b)
+        head = (f'<p><b>{E(pg["h1"])}</b>{("（" + E(pg.get("sub")) + "）") if pg.get("sub") else ""}'
+                + (f'。{E(tp.get("h"))}' if tp.get("h") else "") + (f'（{E(tr)}）' if tr else "") + (f'。{E(tp.get("n"))}' if tp.get("n") else "") + "</p>")
     # 表紙は同じリンクが画面に描かれる（足の案内）ので、HTML の写しは見せない（JS が無い時の案内だけ）
     cls = "ix ixh" if isinstance(data.get("ft"), list) and not items else "ix"
     return (f'<section class="{cls}" aria-label="{E(label)}"><details><summary>{E(label)}（{len(rows)}件）</summary>'
-            f'<ul>{"".join(rows)}</ul></details></section>')
+            f'{head if items else ""}<ul>{"".join(rows)}</ul></details></section>')
 
 
 def pre_html(data):

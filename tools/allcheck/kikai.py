@@ -151,6 +151,54 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
     except Exception as e:
         rows.append(f"－ サイトの大きさ（{_dir}）：数えられない {e}")
 
+# 11/30 owner「検索は落とすな」「キープ出来ていないのは月の問題」：関西の検索が 7日で 2,269→370 回・載ったページ 253→101 に落ちたのに、
+# 数字の取り込みが 11/26 で止まっていて誰も気づかなかった → 守る線（の8割）を下回ったら ×、数字が2日より古くても ×。
+_LINE = {"kansai": {"idx": 250, "imps": 2000, "clicks": 40}, "kanto": {"idx": 150, "imps": 300}}
+try:
+    _ks = json.load(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), "stats", "kensaku.json"), encoding="utf-8")).get("rows", [])
+    _today = dt.date.today()
+    for _site, _ln in _LINE.items():
+        _r = sorted([r for r in _ks if r.get("site") == _site], key=lambda r: r.get("day", ""))
+        if not _r:
+            bad.append(f"× 検索の数字（{_site}）：stats/kensaku.json に行が無い"); continue
+        _last = _r[-1]; _age = (_today - dt.date.fromisoformat(_last["day"])).days
+        if _age > 2:
+            bad.append(f"× 検索の数字（{_site}）：最後が {_last['day']}（{_age}日前）。Drive「検索の帳面」の新しい行を取り込む（asa.md 2）")
+        _idx = next((r.get("idx") for r in reversed(_r) if isinstance(r.get("idx"), (int, float))), None)
+        _msg = []
+        for _k, _v in _ln.items():
+            _cur = _idx if _k == "idx" else _last.get(_k)
+            if isinstance(_cur, (int, float)) and _cur < _v * 0.8: _msg.append(f"{_k} {_cur}（線 {_v}）")
+        _line = f"検索（{_site}・{_last['day']}）：載ったページ {_idx}・7日の表示 {_last.get('imps')}・クリック {_last.get('clicks')}"
+        if _msg: bad.append("× " + _line + " → 線の8割を下回った：" + "・".join(_msg) + "。その日のうちに原因（載らない理由・重複・リンク切れ・中身の薄さ）を探す")
+        else: rows.append("○ " + _line)
+except Exception as e:
+    rows.append(f"－ 検索の数字：読めない {e}")
+
+# 11/30 owner「開催中も絶対漏れないように」「全項目、お出かけも不動産もお買い物もその他も」：
+# 検索に出すページ（sitemap-all）が、お客さんに出しているどのページ（新しい土台は links/shin の方）の HTML からもリンクされていなければ ×。
+# 11/30 に日程発表前のイルミ21枚がどこからもたどれず、検索に載らない元になっていた。
+try:
+    import glob as _g, re as _re
+    _L = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), "links")
+    _locs = _re.findall(r"<loc>https?://[^/]+(/[^<]*)</loc>", open(_os.path.join(_L, "sitemap-all.xml"), encoding="utf-8").read())
+    _seen = set()
+    _rels = set()
+    for _f in _g.glob(_os.path.join(_L, "*.html")) + _g.glob(_os.path.join(_L, "*", "*.html")) + _g.glob(_os.path.join(_L, "shin", "*.html")) + _g.glob(_os.path.join(_L, "shin", "*", "*.html")):
+        _r = _os.path.relpath(_f, _L)
+        _rels.add(_r[5:] if _r.startswith("shin/") else _r)
+    for _rel in _rels:
+        _sv = _os.path.join(_L, "shin", _rel)
+        _h = open(_sv if _os.path.exists(_sv) else _os.path.join(_L, _rel), encoding="utf-8", errors="ignore").read()
+        _h = _re.sub(r"<script.*?</script>", "", _h, flags=_re.S)
+        _seen |= set(x.rstrip("/").replace(".html", "") for x in _re.findall(r'href="(/[^"#?]*)', _h))
+    _miss = [u for u in _locs if u not in ("/", "") and u.rstrip("/").replace(".html", "") not in _seen]
+    _line = f"迷子のページ（関西・検索に出すのにどこからもリンクが無い）：{len(_miss)} / {len(_locs)}"
+    if _miss: bad.append("× " + _line + "（" + "・".join(_miss[:30]) + "）→ 一覧（tools/shin/ix.py）か府県のページにリンクを足す")
+    else: rows.append("○ " + _line)
+except Exception as e:
+    rows.append(f"－ 迷子のページ：数えられない {e}")
+
 print("\n".join(rows))
 if bad:
     print("\n直すもの：")
