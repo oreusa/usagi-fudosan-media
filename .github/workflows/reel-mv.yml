@@ -78,7 +78,11 @@ jobs:
               print('up', sh['n'], round(time.time() - t0), 's', flush=True)
           json.dump(out, open('shots.json', 'w'))
           PY
-          NAT=1 GAM=1.0 SAT=1.0 node tools/outing_reel/ai-art/par/pv8.cjs $PWD/shots.json $PWD/raw.mp4
+          for t in 1 2 3; do   # 12/1 まっ黒の場面が1つ出た→暗すぎたら描き直す
+            NAT=1 GAM=1.0 SAT=1.0 node tools/outing_reel/ai-art/par/pv8.cjs $PWD/shots.json $PWD/raw.mp4
+            Y=$(ffmpeg -v info -ss 1 -i raw.mp4 -frames:v 1 -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG -f null - 2>&1 | grep -o 'YAVG=[0-9.]*' | cut -d= -f2); echo "YAVG $Y"
+            python3 -c "import sys;sys.exit(0 if float('${Y:-0}')>6 else 1)" && break; echo "暗すぎる→描き直し $t"
+          done
           python3 tools/outing_reel/ai-art/par/hikari.py raw.mp4 h.mp4 0.5 && python3 tools/outing_reel/ai-art/par/iro.py h.mp4 v${{ matrix.k }}.mp4
           ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 v${{ matrix.k }}.mp4
       - uses: actions/upload-artifact@v4
@@ -115,7 +119,7 @@ jobs:
           for i in range(1, len(fs)):
               off += ds[i - 1] - X; fc += f'{last}[{i}:v]xfade=transition=fade:duration={X}:offset={off:.3f}[x{i}];'; last = f'[x{i}]'
           if j.get('dim'):   # 最後の字の時だけ画面をゆっくり暗く
-              a = END + j['dim']; fc += f"color=black:s=1080x1920:d={END:.2f},format=rgba,fade=in:st={a:.2f}:d=0.7:alpha=1,colorchannelmixer=aa=0.55[dk];{last}[dk]overlay=shortest=1[dd];"; last = '[dd]'
+              a = END + j['dim']; fc += f"color=black:s=1080x1920:d={END:.2f},format=rgba,fade=in:st={a:.2f}:d=0.7:alpha=1,colorchannelmixer=aa=0.35[dk];{last}[dk]overlay=shortest=1[dd];"; last = '[dd]'
           F = os.path.abspath('tools/reel-mv/mincho.ttf')
           for i, t in enumerate(j['text']):
               a = t['a'] if t['a'] >= 0 else END + t['a']; b = t['b'] if t['b'] >= 0 else END + t['b']
