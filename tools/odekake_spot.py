@@ -4,6 +4,7 @@
 毎朝 link-stats.yml で odekake_pref.py のあとに作り直す（終わった物のページは消す）。
 python3 tools/odekake_spot.py [YYYY-MM-DD]"""
 import re, json, html, sys, datetime, hashlib, os, glob, urllib.parse
+SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spot_map
 import kyukan as KY
@@ -199,7 +200,8 @@ for sp in spots:
     title = f"{nm if yr in nm else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
     _w = re.sub(r"^\d{4}年の日程は", "", when)  # 11/30「2026年の日程は2026年の日程は発表前」と2回続いていた（44ページ）
     desc = f"{nm}（{fu}{where}）の{yr}年の日程は{_w}。{'入場無料。' if sp['free'] else ''}{('時間は' + mo['time'] + '。') if mo.get('time') else ''}{('料金は' + mo['price'] + '。') if mo.get('price') else ''}公式ページ、地図、近くの宿をまとめました。{upd}確認。"
-    canon = f"{BASE}/o/{sp['id']}"
+    # 11/30 同じ催しのページが2〜3枚あり検索で取り合っていた（談山神社 ライトアップ 2026 が479回出てクリック0）→ 正のページへ canonical
+    canon = f"{BASE}/o/{SAME.get(sp['id'], sp['id'])}"
     ev = {"@type": "Event", "name": nm, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
           "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": fu + sp["city"]}, "url": sp["url"]}
     if sp["st"]: ev["startDate"] = sp["st"]
