@@ -26,16 +26,18 @@ jobs:
           python3 - <<'EOF'
           import json, os
           job = open('tools/i2v/job.json').read()
-          json.loads(job)
+          J = json.loads(job)
           src = open('tools/i2v/kernel.py').read().replace('__JOB__', job)
+          if J.get('probe'): src = "import torch,sys\nprint('probe ok', sys.version, torch.cuda.is_available(), flush=True)\nopen('/kaggle/working/probe.log','w').write('probe ok')\n"
           open('k/kernel.py', 'w').write(src)
           u = os.environ['KAGGLE_USERNAME']
-          json.dump({"id": f"{u}/usagi-i2v", "title": "usagi-i2v", "code_file": "kernel.py", "language": "python",
-                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+          kid = "usagi-probe" if J.get("probe") else "usagi-i2v"
+          json.dump({"id": f"{u}/{kid}", "title": kid, "code_file": "kernel.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": J.get("gpu", True), "enable_internet": True,
                      "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('k/kernel-metadata.json', 'w'))
           EOF
           kaggle kernels push -p k
-          K="$KAGGLE_USERNAME/usagi-i2v"
+          K="$KAGGLE_USERNAME/$(python3 -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'].split('/')[1])")"; kaggle kernels status "$K" || true
           for i in $(seq 1 320); do sleep 60; s=$(kaggle kernels status "$K" 2>&1 | tail -1); echo "$i $s"
             case "$s" in *complete*|*COMPLETE*|*error*|*ERROR*|*cancel*|*CANCEL*) break;; esac; done
           mkdir -p out; kaggle kernels output "$K" -p out || true; ls -la out

@@ -105,7 +105,8 @@ j = j.replace("#s6 .info", f"#s{NS} .info").replace("if(k<6){", f"if(k<{NS}){{")
 out = css + body + "\n" + pre + html_book + rest + j
 R = {'@END@': str(END), '@T@': json.dumps(T), '@V@': json.dumps(v)}
 aud = '\n'.join(f' <audio id="v{i}" src="a/w{i}.wav" data-start="{v[i]}" data-duration="{round(D[i], 2)}" data-volume="1.7"></audio>' for i in range(NV))
-aud += '\n' + '\n'.join(f' <audio id="flip{j2}" src="a/flip.wav" data-start="{t}" data-duration="0.6" data-volume="0.7"></audio>' for j2, t in enumerate(T))
+# 11/27 owner めくり音なし（flip.wav は置かない）
+# aud += '\n' + '\n'.join(f' <audio id="flip{j2}" src="a/flip.wav" data-start="{t}" data-duration="0.6" data-volume="0.7"></audio>' for j2, t in enumerate(T))
 R['@AUDIO@'] = aud
 import random; rr = random.Random(1124)
 R['@DUST@'] = ''.join(f'<i style="left:{rr.uniform(20,900):.0f}px;top:{rr.uniform(300,1500):.0f}px;width:{(s:=rr.uniform(6,16)):.0f}px;height:{s:.0f}px" data-d="{rr.uniform(160,520):.0f}" data-x="{rr.uniform(-80,80):.0f}"></i>' for _ in range(14))

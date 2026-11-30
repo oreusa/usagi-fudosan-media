@@ -1,0 +1,32 @@
+name: reel-save
+# 前の回の「reel-*」の出来上がり（保存で止まった時など）を別の回から取り出して枝に積む。
+# 動かし方: tools/reel-gh/save.json {"run":<回の番号>,"out":"media/mihon/<id>"} を claude/** に押す。
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/reel-gh/save.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/reel-gh }
+      - id: j
+        run: python3 -c "import json;j=json.load(open('tools/reel-gh/save.json'));print('run=%s'%j['run']);print('out='+j['out'])" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-*
+          path: rr
+          run-id: ${{ steps.j.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          O=${{ steps.j.outputs.out }}; mkdir -p $O
+          for d in rr/reel-*; do n=${d#rr/reel-}; cp $d/*.mp4 $O/$n.mp4; ffmpeg -v error -ss 2 -i $O/$n.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $O/$n.jpg || true; done
+          ls -la $O
+          git config user.name "reel bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] reel-save: リールを積む"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
