@@ -1,0 +1,16 @@
+{
+ "model": "wan5b",
+ "w": 704,
+ "h": 1280,
+ "frames": 121,
+ "steps": 30,
+ "cfg": 5.0,
+ "gpu": true,
+ "items": [
+  {
+   "name": "ak5b-n06",
+   "url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/night1201/n06.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward along the red brick warehouse on wet cobblestones, passing the tall lit Christmas tree on the left. Warm lights reflect and shimmer on the wet stones, string lights glow in the distance, a few people stroll far ahead. Smooth natural walking motion."
+  }
+ ]
+}

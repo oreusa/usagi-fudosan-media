@@ -15,7 +15,12 @@ dt = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.get_device_capab
 
 MODEL = JOB.get('model', 'ltx097d')
 pipe = None
-if MODEL == 'ltx097d':
+if MODEL == 'wan5b':
+    # 12/1 Wan 2.2 TI2V-5B（720p・24fps）。T4 は bf16 が遅いので fp16
+    from diffusers import WanImageToVideoPipeline
+    pipe = WanImageToVideoPipeline.from_pretrained('Wan-AI/Wan2.2-TI2V-5B-Diffusers', torch_dtype=torch.float16)
+    KIND = 'wan5b'
+elif MODEL == 'ltx097d':
     try:
         from diffusers import LTXConditionPipeline, LTXVideoTransformer3DModel
         from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
@@ -23,7 +28,7 @@ if MODEL == 'ltx097d':
         KIND = 'cond'
     except Exception as e:
         print('ltx097d fail', repr(e)[:300], flush=True); pipe = None
-if pipe is None:
+if pipe is None and MODEL != 'wan5b':
     from diffusers import LTXImageToVideoPipeline
     pipe = LTXImageToVideoPipeline.from_pretrained('Lightricks/LTX-Video', torch_dtype=dt)
     KIND = 'i2v'
@@ -54,7 +59,12 @@ for it in JOB['items']:
             nh = int(sw / tr); im = im.crop((0, (sh - nh) // 2, sw, (sh - nh) // 2 + nh))
         im = im.resize((W, H), Image.LANCZOS)
         g = torch.Generator('cpu').manual_seed(it.get('seed', 7))
-        if KIND == 'cond':
+        if KIND == 'wan5b':
+            WN = ('色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，'
+                  '多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走')
+            fr = pipe(image=im, prompt=it['prompt'], negative_prompt=WN, width=W, height=H, num_frames=NF,
+                      num_inference_steps=JOB.get('steps', 30), guidance_scale=JOB.get('cfg', 5.0), generator=g).frames[0]
+        elif KIND == 'cond':
             cond = LTXVideoCondition(image=im, frame_index=0)
             fr = pipe(conditions=[cond], prompt=it['prompt'], negative_prompt=NEG, width=W, height=H, num_frames=NF,
                       num_inference_steps=JOB.get('steps', 10), guidance_scale=1.0, decode_timestep=0.05,
@@ -62,7 +72,7 @@ for it in JOB['items']:
         else:
             fr = pipe(image=im, prompt=it['prompt'], negative_prompt=NEG, width=W, height=H, num_frames=NF,
                       num_inference_steps=JOB.get('steps', 40), guidance_scale=3.0, generator=g).frames[0]
-        export_to_video(fr, f'/kaggle/working/{name}.mp4', fps=24)
+        export_to_video(fr, f'/kaggle/working/{name}.mp4', fps=JOB.get('fps', 24))
         print('OK', name, round(time.time() - t0), 's', flush=True)
     except Exception as e:
         print('FAIL', name, repr(e)[:400], flush=True)
