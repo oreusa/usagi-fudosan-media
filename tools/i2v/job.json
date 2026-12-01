@@ -1,1 +1,1 @@
-{"probe": true, "gpu": false, "items": []}
+{"probe": true, "gpu": true, "shape": "NvidiaTeslaT4", "items": []}
