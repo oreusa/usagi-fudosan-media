@@ -4,3 +4,8 @@ akarenga-steam 失敗 You have exceeded your free ZeroGPU quota (129s requested 
 akarenga-up 失敗 You have exceeded your free ZeroGPU quota (129s requested vs. 100s left). Try again in 23:38:44. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
 akarenga-harbor 失敗 You have exceeded your free ZeroGPU quota (129s requested vs. 100s left). Try again in 23:38:44. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
 akarenga-stall 失敗 You have exceeded your free ZeroGPU quota (129s requested vs. 100s left). Try again in 23:38:43. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
+book-open OK
+akarenga-steam 失敗 You have exceeded your free ZeroGPU quota (82s requested vs. 59s left). Try again in 23:32:33. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
+akarenga-up 失敗 You have exceeded your free ZeroGPU quota (82s requested vs. 59s left). Try again in 23:32:32. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
+akarenga-harbor 失敗 You have exceeded your free ZeroGPU quota (82s requested vs. 59s left). Try again in 23:32:30. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
+akarenga-stall 失敗 You have exceeded your free ZeroGPU quota (82s requested vs. 59s left). Try again in 23:32:29. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU
