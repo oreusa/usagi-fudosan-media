@@ -12,6 +12,10 @@ YOTEI = [
     ("夜 HP中身", "【夜 HP中身】", ["09:00", "12:00", "15:00", "21:00"]),
     ("雫 ROOM", "【雫開始】", ["06:40", "07:25", "12:30", "17:30"]),
     ("汐", "【汐】", ["07:45"]),
+    # 12/1 23:30 owner「抜けてるとか動いてないとか…素晴らしい仕組み作りせな無理」→ 夜の回を全部ここに
+    ("夜 1件の中身", "【夜 1件の中身", ["08:30", "10:00", "12:00", "14:30", "17:00", "21:30"]),
+    ("夜 追加（夜中）", "【夜 追加】", ["00:30", "02:30", "04:30"]),
+    ("凪 ROOM", "【凪開始】", ["20:20", "22:30"]),
 ]
 YOYUU = 75  # 回が始まってから報告が出るまで待つ分
 
@@ -20,15 +24,24 @@ jst = dt.timezone(dt.timedelta(hours=9))
 now = dt.datetime.now(jst)
 day = sys.argv[2] if len(sys.argv) > 2 else now.date().isoformat()
 bad, rows = [], []
+def hm(l):
+    m = re.search(day + r" (\d{1,2}):(\d\d)", l)
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
 for name, head, times in YOTEI:
-    lines = [l for l in text.splitlines() if l.startswith(head) and day in l]
-    due = [t for t in times if now >= dt.datetime.fromisoformat(f"{day}T{t}:00+09:00") + dt.timedelta(minutes=YOYUU)]
-    got = len(lines)
-    # 回の時刻と報告の時刻はずれる（汐 7:45 の回が 8:05 に書く等）ので、数でくらべる
-    if got < len(due):
-        bad.append(f"× {name}：{len(due)}回のはずが報告{got}行（{day}・決まった時刻 {'・'.join(due)}）")
+    got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head) and day in l) if x is not None)
+    # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
+    miss, ok = [], 0
+    for t in times:
+        tm = int(t[:2]) * 60 + int(t[3:])
+        if nowm < tm + YOYUU: continue
+        hit = next((g for g in got if tm - 10 <= g <= tm + YOYUU), None)
+        if hit is None: miss.append(t)
+        else: got.remove(hit); ok += 1
+    if miss:
+        bad.append(f"× {name}：来ていない回 {'・'.join(miss)}（{day}・来た {ok}回）")
     else:
-        rows.append(f"○ {name}：{len(due)}回のはず・報告{got}行")
+        rows.append(f"○ {name}：{ok}回")
 print("\n".join(rows))
 if bad:
     print("\n来ていない回：")
