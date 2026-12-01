@@ -3407,6 +3407,19 @@
    "added": "2026-11-30",
    "src": "prtimes",
    "auto": 1
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "大阪",
+   "n": "COMME CA STYLE",
+   "pt": "ららぽーと和泉の3Fのお店。この日で営業を終えます。",
+   "pl": "和泉市あゆみ野4-4-7（ららぽーと和泉）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041.html",
+   "added": "2026-12-01",
+   "src": "lalaport",
+   "auto": 1
   }
  ]
 }
