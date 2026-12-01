@@ -228,7 +228,7 @@ function kPrep(w,h,nt){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w+"
 /* 傾き・マウスで景色が少しずれる（奥ほど動かない） */
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
 addEventListener("deviceorientation",function(e){if(e.gamma==null)return;YK.tx=Math.max(-1,Math.min(1,e.gamma/25));YK.ty=Math.max(-1,Math.min(1,(e.beta-45)/30))},{passive:true});
-addEventListener("touchend",function(){try{if(!YK.init&&window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){YK.init=1;DeviceOrientationEvent.requestPermission().catch(function(){})}}catch(e){}},{passive:true});
+/* 12/2 owner「動作許可やめよう」：傾きの許可は聞かない。iPhone は指でなぞった位置で動かす */addEventListener("touchmove",function(e){var t=e.touches&&e.touches[0];if(!t)return;YK.tx=(t.clientX/innerWidth-.5)*2;YK.ty=(t.clientY/innerHeight-.5)*.8},{passive:true});
 addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var box,W0=0,KS=null,raf=0;
