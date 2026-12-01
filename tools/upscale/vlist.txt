@@ -1,8 +1,5 @@
-shots/ai-i2v/kobe1202/kb-01.mp4 shots/ai-i2v/kobe1202-up/kb-01.mp4
-shots/ai-i2v/kobe1202/kb-02.mp4 shots/ai-i2v/kobe1202-up/kb-02.mp4
-shots/ai-i2v/kobe1202/kb-04.mp4 shots/ai-i2v/kobe1202-up/kb-04.mp4
-shots/ai-i2v/kobe1202/kb-05.mp4 shots/ai-i2v/kobe1202-up/kb-05.mp4
-shots/ai-i2v/kobe1202/kb-06.mp4 shots/ai-i2v/kobe1202-up/kb-06.mp4
-shots/ai-i2v/kobe1202/kb-08.mp4 shots/ai-i2v/kobe1202-up/kb-08.mp4
-shots/ai-i2v/kobe1202/kb-09.mp4 shots/ai-i2v/kobe1202-up/kb-09.mp4
-shots/ai-i2v/kobe1202/kb-11.mp4 shots/ai-i2v/kobe1202-up/kb-11.mp4
+shots/ai-i2v/yomiuri1202/yl-01.mp4 shots/ai-i2v/yomiuri1202-up/yl-01.mp4
+shots/ai-i2v/yomiuri1202/yl-04.mp4 shots/ai-i2v/yomiuri1202-up/yl-04.mp4
+shots/ai-i2v/yomiuri1202/yl-05.mp4 shots/ai-i2v/yomiuri1202-up/yl-05.mp4
+shots/ai-i2v/yomiuri1202/yl-07.mp4 shots/ai-i2v/yomiuri1202-up/yl-07.mp4
+shots/ai-i2v/yomiuri1202/yl-08.mp4 shots/ai-i2v/yomiuri1202-up/yl-08.mp4
