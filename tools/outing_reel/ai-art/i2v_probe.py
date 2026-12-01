@@ -1,12 +1,13 @@
 """写真から動画を作るAI（Hugging Face の無料の窓口）で5秒の動画ができるか試す。鍵ありと鍵なしの両方。"""
 import json, os, shutil, sys, traceback
 from gradio_client import Client, handle_file
-out = sys.argv[1]; img = sys.argv[2]; os.makedirs(out, exist_ok=True); log = []
+out = sys.argv[1]; img = sys.argv[2]
+if os.path.exists("shots/ai-art/album1201/walk-01.jpg"): img = "shots/ai-art/album1201/walk-01.jpg"; out = "shots/ai-i2v/akarenga1201"; os.makedirs(out, exist_ok=True); log = []
 TOK = (os.environ.get('HF_TOKEN') or '').strip() or None
-P = "slow smooth cinematic dolly forward up the stone stairs, red maple leaves gently falling, sunlight rays flickering through leaves, realistic, no people"
-SPACES = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'Lightricks/ltx-video-distilled', 'multimodalart/wan2-1-fast']
+P = "handheld smartphone video walking slowly forward down the lane of a Christmas market at night, camera moves forward steadily with a slight natural bob, string lights twinkle softly, reflections on the wet cobblestones shift, two people far away walk toward the tree, realistic phone footage"
+SPACES = ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'multimodalart/wan2-1-fast', 'Lightricks/ltx-video-distilled']  # 12/1 赤レンガ 歩く
 for sp in SPACES:
-    for tok in (None, TOK):
+    for tok in (TOK, None):
         tag = sp.split('/')[-1] + ('-tok' if tok else '-anon')
         try:
             c = Client(sp, token=tok)
