@@ -60,6 +60,8 @@ jobs:
           python3 tools/mihon/build.py || echo "$(TZ=Asia/Tokyo date +%F) tools/mihon/build.py" >> stats/build-fail.txt
           pip install -q pillow >/dev/null 2>&1 || true
           timeout 900 python3 tools/mihon/autophoto.py || echo "$(TZ=Asia/Tokyo date +%F) tools/mihon/autophoto.py" >> stats/build-fail.txt
+          # 12/2 owner「画像の読み込み遅い・画質は良く」：一覧の小さな枠用の小さい版（幅720）を作る
+          python3 tools/shin/ph_small.py links/assets/ph || true
           python3 tools/mihon/build.py || true
           python3 tools/hx/nightscore.py links/assets/ph || true
           # 11/19 激変版（?mihon=2）：写真が出る前のぼかし色（ThumbHash）。新しい写真の分だけ足す

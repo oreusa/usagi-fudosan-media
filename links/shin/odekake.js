@@ -15,6 +15,7 @@ var BYI={};IT.forEach(function(x){BYI[x.i]=x});
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return "/assets/ph/"+x.im}
+/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?img(x):"/assets/ph/m/"+x.im}
 function tile(x){return '<div class="tile" style="--gc:'+x.g[1]+';--gt:'+x.g[2]+'"><svg viewBox="0 0 24 24">'+(D.icons[x.k]||D.icons.spot||"")+'</svg><b>'+x.g[3]+'</b></div>'}
 /* 11/24 夜：開く日だけの催し（希望が丘キッチンカー 11/14・15・28・29）が「11/29まで」だけで毎日やっているように読めた → 次に開く日を出す */
 function nx(x){if(!/^\d{4}-\d\d-\d\d(,\d{4}-\d\d-\d\d)*$/.test(x.dy||""))return "";var L=x.dy.split(",").filter(function(d){return d>=TD});return L[0]===TD?"":(L[0]||"")}
@@ -61,7 +62,7 @@ if(!M2)$(".tiles").addEventListener("click",function(e){var b=e.target.closest("
 var ST=(PG.st==="pref"?PREF.map(function(p){return [p,function(x){return x.p===p&&x.st==="now"}]}).concat([["無料",function(x){return x.f}],["これから",function(x){return x.st==="up"}]]):[["週末に行く",function(x){return x.s<=SUN&&x.e>=SAT}],["まもなく終了",function(x){return x.st==="now"&&x.left<=10}],["イルミ",function(x){return x.k==="light"}],["紅葉",function(x){return x.k==="koyo"}],["アート",function(x){return x.k==="art"}],["子どもと",function(x){return x.k==="play"||x.k==="animal"}],["無料",function(x){return x.f}],["近日開始",function(x){return x.st==="up"&&diff(TD,x.s)<=21}]])
  .map(function(s){var l=IT.filter(s[1]).sort(function(a,b){return (a.im?0:1)-(b.im?0:1)||TH(s[0],b)-TH(s[0],a)||(b.ok||0)-(a.ok||0)||(b.vb||0)-(a.vb||0)}).slice(0,10);return {t:s[0],l:l}}).filter(function(s){return s.l.length>=2});
 /* 11/21 丸の表紙：同じ写真を2つの丸に使わない（観覧車が2回出ていた）・一番きれいな写真を表紙に */(function(){var u={};ST.forEach(function(s){var k=-1;s.l.forEach(function(x,j){if(k<0&&x.im&&!u[x.im])k=j});if(k>0){var c=s.l.splice(k,1)[0];s.l.unshift(c)}if(s.l[0].im)u[s.l[0].im]=1})})();
-$("#st").innerHTML=ST.map(function(s,i){var c=s.l[0];return '<button data-s="'+i+'"><span class="rg">'+(c.im?'<img src="'+img(c)+'" alt="" loading="lazy">':'<span class="ph" style="display:block;background:radial-gradient(circle at 30% 25%,#fff8,transparent 55%),linear-gradient(135deg,'+((RG.fl&&RG.fl[s.t])||"#F2EEF8")+','+((RG.pc&&RG.pc[s.t])||c.g[1])+')"></span>')+'</span><span>'+esc(s.t)+'</span></button>'}).join("");
+$("#st").innerHTML=ST.map(function(s,i){var c=s.l[0];return '<button data-s="'+i+'"><span class="rg">'+(c.im?'<img src="'+sm(c)+'" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" alt="" loading="lazy">':'<span class="ph" style="display:block;background:radial-gradient(circle at 30% 25%,#fff8,transparent 55%),linear-gradient(135deg,'+((RG.fl&&RG.fl[s.t])||"#F2EEF8")+','+((RG.pc&&RG.pc[s.t])||c.g[1])+')"></span>')+'</span><span>'+esc(s.t)+'</span></button>'}).join("");
 var sv=$("#sv"),svS=null,svI=0,svA=null;
 function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+"　"+(svI+1)+"/"+s.l.length;
   $(".bars",sv).innerHTML=s.l.map(function(_,i){return '<i><b style="transform:scaleX('+(i<svI?1:0)+')"></b></i>'}).join("");
@@ -108,7 +109,7 @@ $("#chips").addEventListener("click",function(e){var b=e.target.closest(".chip")
 function sync(){drawChips();S_.navCur(S.w);saveQ();if(REM)try{if(S.p)localStorage.setItem(PK,S.p);else localStorage.removeItem(PK)}catch(e){}}
 var cache={};
 function card(x){if(cache[x.i])return cache[x.i];
-  var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" src="'+img(x)+'">':tile(x))+'</div>'+
+  var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+'</div>'+
    '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'</span>'+lt(x)+'</div><h4>'+esc(x.t)+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[x.i]=a}
@@ -173,7 +174,7 @@ addEventListener("popstate",function(){if(mp&&mp.classList.contains("op")&&!(his
 function drawPins(){mpL=pick().filter(function(x){return x.xy});$("#mpn").textContent=(S.p||RG.n)+"・"+{now:"開催中",we:"今週末",up:"これから",end:"まもなく終わる",td:"きょうまで",new:"もうすぐ始まる"}[S.w]+" "+mpL.length+"か所";
   $$(".pf",mp).forEach(function(f){f.classList.toggle("dim",!!S.p&&f.dataset.p!==S.p)});
   $("#mpp").innerHTML=mpL.map(function(x,k){return '<g class="pin" data-k="'+k+'" transform="translate('+x.xy[0]+' '+x.xy[1]+')"><g class="pi" style="animation-delay:'+Math.min(k,40)*18+'ms"><circle class="ring" r="4.2" style="stroke:'+x.g[1]+'"/><circle class="dt2" r="2.1" style="fill:'+x.g[1]+'"/></g></g>'}).join("");
-  $("#mpc").innerHTML=mpL.map(function(x){return '<a class="mcd" href="#" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><span class="mim" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img src="'+img(x)+'" alt="" loading="lazy">':tile(x))+'</span><span class="mtx"><span class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'</span>'+lt(x)+'</span><b>'+esc(x.t)+'</b><small>'+when(x)+'・'+esc(x.v||x.a)+'</small></span></a>'}).join("");
+  $("#mpc").innerHTML=mpL.map(function(x){return '<a class="mcd" href="#" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><span class="mim" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img src="'+sm(x)+'" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" alt="" loading="lazy">':tile(x))+'</span><span class="mtx"><span class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'</span>'+lt(x)+'</span><b>'+esc(x.t)+'</b><small>'+when(x)+'・'+esc(x.v||x.a)+'</small></span></a>'}).join("");
   mpSel=-1;if(mpL.length)selPin(0,false,true);pinScale()}
 function selPin(k,fromPin,quiet){mpSel=k;$$(".pin",mp).forEach(function(p){p.classList.toggle("on",+p.dataset.k===k)});var on=$('.pin[data-k="'+k+'"]',mp);if(on)on.parentNode.appendChild(on);
   if(fromPin){var c=$("#mpc"),a=c.children[k];if(a)c.scrollTo({left:a.offsetLeft-(c.clientWidth-a.offsetWidth)/2,behavior:"smooth"})}
