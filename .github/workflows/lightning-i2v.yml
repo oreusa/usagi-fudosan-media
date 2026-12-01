@@ -1,0 +1,29 @@
+name: lightning-i2v
+# 絵→動画（Wan 2.2）を Lightning AI の無料分で回す。tools/i2v/lightning_job.json を claude/** に押す（または手で起動）。結果 shots/ai-i2v/lt/
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/i2v/lightning_job.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q lightning-sdk
+      - env:
+          LIGHTNING_USER_ID: ${{ secrets.LIGHTNING_USER_ID }}
+          LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+        run: python3 tools/i2v/lightning_run.py tools/i2v/lightning_job.json 2>&1 | tee lt.log || true
+      - if: always()
+        run: |
+          mkdir -p shots/ai-i2v/lt; cp lt.log shots/ai-i2v/lt/log-${GITHUB_RUN_NUMBER}.txt 2>/dev/null || true
+          git config user.name "i2v bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f shots/ai-i2v/lt; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] lightning-i2v: 絵→動画"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
