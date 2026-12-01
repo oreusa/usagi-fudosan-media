@@ -20,21 +20,24 @@ def fetch():
     snapshot_download(REPO); vol.commit(); return "ok"
 
 
-@app.function(image=image, gpu="A100-80GB", memory=98304, volumes={"/cache": vol}, timeout=5400)
+GPU = os.environ.get("WAN_GPU", "L40S")
+
+
+@app.function(image=image, gpu=GPU, memory=65536, volumes={"/cache": vol}, timeout=5400)
 def gen_all(items, steps, frames):
     import io, time, torch, tempfile
     from PIL import Image
     from diffusers import WanImageToVideoPipeline
     from diffusers.utils import export_to_video
     t0 = time.time()
-    pipe = WanImageToVideoPipeline.from_pretrained(REPO, torch_dtype=torch.bfloat16).to("cuda")
+    pipe = WanImageToVideoPipeline.from_pretrained(REPO, torch_dtype=torch.bfloat16)
     LR = "Kijai/WanVideo_comfy"; LW = "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank128_bf16.safetensors"
     pipe.load_lora_weights(LR, weight_name=LW, adapter_name="lx")
     pipe.load_lora_weights(LR, weight_name=LW, adapter_name="lx2", load_into_transformer_2=True)
     pipe.set_adapters(["lx", "lx2"], adapter_weights=[1., 1.])
     pipe.fuse_lora(adapter_names=["lx"], lora_scale=3., components=["transformer"])
     pipe.fuse_lora(adapter_names=["lx2"], lora_scale=1., components=["transformer_2"])
-    pipe.unload_lora_weights(); vol.commit()
+    pipe.unload_lora_weights(); pipe.enable_model_cpu_offload(); vol.commit()
     print("loaded", round(time.time() - t0), "s", flush=True)
     res = []
     for item in items:
