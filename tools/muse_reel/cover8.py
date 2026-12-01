@@ -7,7 +7,7 @@ mx,my,LS,px,py=map(int,a_[3:8]); title=a_[8]; fs=int(a_[9])
 def relief(mask,light=(-1,-1),b=1.0):
     m=cv2.GaussianBlur(mask,(0,0),b); gx=cv2.Sobel(m,cv2.CV_32F,1,0,ksize=3); gy=cv2.Sobel(m,cv2.CV_32F,0,1,ksize=3)
     sh=gx*light[0]+gy*light[1]; return m, sh/(np.abs(sh).max()+1e-6)
-lg=Image.open(D+'/a/logo_k.png').convert('RGBA').resize((LS,LS),Image.LANCZOS)
+lg=Image.open(a_[10] if len(a_)>10 else D+'/a/logo_k.png').convert('RGBA').resize((LS,LS),Image.LANCZOS)
 a=np.zeros((H,W),np.float32); a[my-LS//2:my-LS//2+LS, mx-LS//2:mx-LS//2+LS]=np.asarray(lg)[...,3]/255.
 m,sh=relief(a,b=0.9)
 out=im*(1-0.22*m[...,None]); out=out+(np.clip(sh,0,1)*0.5)[...,None]*np.array([1.0,0.9,0.62])-(np.clip(-sh,0,1)*0.42)[...,None]
