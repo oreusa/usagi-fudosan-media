@@ -68,7 +68,7 @@ function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+"　
   /* 12/2 owner「ストーリー画質悪い・読み込み遅い」：横長の写真を縦の画面いっぱいに引きのばしていた（3倍以上）→ 写真はそのままの形で真ん中、まわりは同じ写真をぼかして敷く。次の2枚は先に読む */
   var fr=$(".fr",sv);fr.style.background=x.th?avg(x.th):"#111";fr.innerHTML=x.im?'<img class="bg" src="'+img(x)+'" alt="" aria-hidden="true"><img class="fg" src="'+img(x)+'" alt="" decoding="async">':tile(x);
   var fg=$(".fg",fr);if(fg){if(fg.complete)fg.classList.add("ok");else fg.onload=function(){fg.classList.add("ok")}}
-  for(var k=1;k<=2;k++){var nx=s.l[svI+k];if(nx&&nx.im){var pi=new Image();pi.src=img(nx)}}
+  for(var k=1;k<=2;k++){var nq=s.l[svI+k];if(nq&&nq.im){var pi=new Image();pi.src=img(nq)}}
   $(".tx",sv).innerHTML='<span class="tag" style="--gc:'+x.g[1]+'">'+x.g[3]+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.hk||x.v||x.a)+'　'+when(x)+'</p><button data-i="'+x.i+'">くわしく見る</button>';
   try{var se=JSON.parse(localStorage.getItem("hx_seen")||"{}");se[x.t]=TD;localStorage.setItem("hx_seen",JSON.stringify(se))}catch(e){}
   if(svA)svA.cancel();var b=$$(".bars b",sv)[svI];svA=b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:5200,fill:"forwards"});svA.onfinish=function(){svGo(1)}}
