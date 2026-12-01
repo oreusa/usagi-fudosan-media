@@ -1,4 +1,1 @@
-shots/ai-depth-g1204 shots/ai-art/gpt1204 none
-shots/ai-depth-g1202 shots/ai-art/gpt1202 none
-shots/ai-depth-g1203 shots/ai-art/gpt1203 none
-shots/ai-depth-alb shots/ai-art/album1201 none
+shots/ai-depth-night shots/ai-art/night1201 none
