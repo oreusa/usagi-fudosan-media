@@ -1,6 +1,8 @@
-shots/ai-i2v/muse1201/n12.mp4 shots/ai-i2v/muse1201-up/n12.mp4
-shots/ai-i2v/muse1201/n06.mp4 shots/ai-i2v/muse1201-up/n06.mp4
-shots/ai-i2v/muse1201/n22.mp4 shots/ai-i2v/muse1201-up/n22.mp4
-shots/ai-i2v/muse1201/n08.mp4 shots/ai-i2v/muse1201-up/n08.mp4
-shots/ai-i2v/muse1201/n14.mp4 shots/ai-i2v/muse1201-up/n14.mp4
-shots/ai-i2v/muse1201/n07.mp4 shots/ai-i2v/muse1201-up/n07.mp4
+shots/ai-i2v/kobe1202/kb-01.mp4 shots/ai-i2v/kobe1202-up/kb-01.mp4
+shots/ai-i2v/kobe1202/kb-02.mp4 shots/ai-i2v/kobe1202-up/kb-02.mp4
+shots/ai-i2v/kobe1202/kb-04.mp4 shots/ai-i2v/kobe1202-up/kb-04.mp4
+shots/ai-i2v/kobe1202/kb-05.mp4 shots/ai-i2v/kobe1202-up/kb-05.mp4
+shots/ai-i2v/kobe1202/kb-06.mp4 shots/ai-i2v/kobe1202-up/kb-06.mp4
+shots/ai-i2v/kobe1202/kb-08.mp4 shots/ai-i2v/kobe1202-up/kb-08.mp4
+shots/ai-i2v/kobe1202/kb-09.mp4 shots/ai-i2v/kobe1202-up/kb-09.mp4
+shots/ai-i2v/kobe1202/kb-11.mp4 shots/ai-i2v/kobe1202-up/kb-11.mp4
