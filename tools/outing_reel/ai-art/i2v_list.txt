@@ -1,0 +1,7 @@
+akarenga-pan|shots/ai-art/album1201/pan-01.jpg|handheld smartphone video at night, the camera slowly turns to the right along the red brick warehouse toward the harbor, two people far away walk slowly, reflections on the wet stone pavement shimmer, realistic phone footage, stable natural motion
+book-open|shots/ai-art/album1201/book-03.jpg|the cover of the cloth-bound notebook on the cafe table slowly opens by itself and lies flat, showing blank cream pages, the lights outside the rainy window twinkle softly, static camera, realistic video
+akarenga-steam|shots/ai-art/album1201/steam-01.jpg|static close-up video at night, soft steam rises and curls slowly from the hot mulled wine mug, the string lights glow, reflections on the wet cobblestones shimmer, realistic phone footage
+akarenga-up|shots/ai-art/album1201/up-01.jpg|handheld smartphone video at night, the camera slowly tilts up the big lit Christmas tree, the small lights twinkle, ornaments sway slightly, realistic phone footage, smooth natural motion
+akarenga-harbor|shots/ai-art/album1201/harbor-01.jpg|handheld smartphone video at night, walking slowly forward along the waterfront promenade, the colorful city lights reflect and ripple on the water, clouds drift slowly, realistic phone footage, smooth natural motion
+akarenga-stall|shots/ai-art/album1201/stall-01.jpg|handheld smartphone video at night, the camera slides slowly to the right along the stall of glass ornaments and wooden toys, the hanging glass balls sway slightly and sparkle, realistic phone footage
+# retry acct 1201c

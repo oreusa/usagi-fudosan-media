@@ -1,7 +1,48 @@
-{"out":"media/mihon/1202f","try":8,"reels":[
- {"hf":"toji-1202","p":"d2b-toji","src":"shots/ai-art/gpt1202u","dep":"g2-","name":"toji"},
- {"hf":"roppongi-1202","p":"d2b-roppongi","src":"shots/ai-art/gpt1202u","dep":"g2-","name":"roppongi"},
- {"hf":"midosuji-1203","p":"d3b-midosuji","src":"shots/ai-art/gpt1203u","dep":"g3-","name":"midosuji","out":"media/mihon/1203d"},
- {"hf":"marunouchi-1203","p":"d3b-marunouchi","src":"shots/ai-art/gpt1203u","dep":"g3-","name":"marunouchi","out":"media/mihon/1203d"},
- {"hf":"kyotoeki-1204","p":"d4b-kyotoeki","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"kyotoeki","out":"media/mihon/1204d"},
- {"hf":"akarenga-1204","p":"d4b-akarenga","src":"shots/ai-art/gpt1204u","dep":"g4-","name":"akarenga","out":"media/mihon/1204d"}]}
+{
+"out": "media/mihon/raw1201h",
+"try": 9,
+"reels": [
+{
+"hf": "toji-1202",
+"p": "d2b-toji",
+"src": "shots/ai-art/gpt1202u",
+"dep": "g2-",
+"name": "toji"
+},
+{
+"hf": "roppongi-1202",
+"p": "d2b-roppongi",
+"src": "shots/ai-art/gpt1202u",
+"dep": "g2-",
+"name": "roppongi"
+},
+{
+"hf": "midosuji-1203",
+"p": "d3b-midosuji",
+"src": "shots/ai-art/gpt1203u",
+"dep": "g3-",
+"name": "midosuji"
+},
+{
+"hf": "marunouchi-1203",
+"p": "d3b-marunouchi",
+"src": "shots/ai-art/gpt1203u",
+"dep": "g3-",
+"name": "marunouchi"
+},
+{
+"hf": "kyotoeki-1204",
+"p": "d4b-kyotoeki",
+"src": "shots/ai-art/gpt1204u",
+"dep": "g4-",
+"name": "kyotoeki"
+},
+{
+"hf": "akarenga-1204",
+"p": "d4b-akarenga",
+"src": "shots/ai-art/gpt1204u",
+"dep": "g4-",
+"name": "akarenga"
+}
+]
+}
