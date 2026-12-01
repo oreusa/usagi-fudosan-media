@@ -1,5 +1,3 @@
-shots/ai-i2v/yomiuri1202/yl-01.mp4 shots/ai-i2v/yomiuri1202-up/yl-01.mp4
-shots/ai-i2v/yomiuri1202/yl-04.mp4 shots/ai-i2v/yomiuri1202-up/yl-04.mp4
-shots/ai-i2v/yomiuri1202/yl-05.mp4 shots/ai-i2v/yomiuri1202-up/yl-05.mp4
-shots/ai-i2v/yomiuri1202/yl-07.mp4 shots/ai-i2v/yomiuri1202-up/yl-07.mp4
-shots/ai-i2v/yomiuri1202/yl-08.mp4 shots/ai-i2v/yomiuri1202-up/yl-08.mp4
+shots/ai-i2v/yomiuri1202/yl-09.mp4 shots/ai-i2v/yomiuri1202-up/yl-09.mp4
+shots/ai-i2v/yomiuri1202/yl-11.mp4 shots/ai-i2v/yomiuri1202-up/yl-11.mp4
+shots/ai-i2v/yomiuri1202/yl-12.mp4 shots/ai-i2v/yomiuri1202-up/yl-12.mp4
