@@ -179,7 +179,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     if(!nt){/* 入道雲：ノイズで形を作る（上はもくもく・底は平ら）。光は右上から、底は青い影 */
       var cw=Math.round(W*.42),ch=Math.round(h*.2),cl=lowc(cw,ch),cx=cl.getContext("2d"),im=cx.createImageData(cw,ch),A=im.data;
       for(var j=0;j<ch;j++)for(var i=0;i<cw;i++){var u=i/cw,v=j/ch,dome=Math.sqrt(Math.max(0,1-Math.pow((u-.5)/.5,2)))*(.62+.3*NZ(u*3.2+5,.5,2)),top=1-dome;
-        var n=NZ(i*.03+11,j*.03,3),n2=NZ(i*.09,j*.09,2),dn=(v-top)*2.6+(n-.5)*1.0+(n2-.5)*.18,al=scSS(0,.18,dn)*scSS(1,.9,v)*scSS(0,.1,u)*scSS(1,.9,u);if(al<.01){A[(j*cw+i)*4+3]=0;continue}
+        var n=NZ(i*.03+11,j*.03,3),n2=NZ(i*.09,j*.09,2),dn=(v-top)*2.6+(n-.5)*1.0+(n2-.5)*.18+scSS(top+.12,top+.3,v)*.9,al=scSS(0,.18,dn)*scSS(1,.9,v)*scSS(0,.1,u)*scSS(1,.9,u);if(al<.01){A[(j*cw+i)*4+3]=0;continue}
         var gx=NZ((i+3)*.03+11,(j-3)*.03,3)-n,lit=Math.max(0,Math.min(1,.7+gx*5-(v-top)*1.1)),k=(j*cw+i)*4,sh=[168,186,218],wt=[255,255,255],c=scLerp(sh,wt,lit);c=scLerp(c,[196,212,236],scSS(.7,1,v)*.6);
         A[k]=c[0];A[k+1]=c[1];A[k+2]=c[2];A[k+3]=al*255}
       cx.putImageData(im,0,0);x.drawImage(cl,W*.08,hz-ch-2)}
@@ -324,7 +324,10 @@ css.textContent+="\n"+[
 /* 12/1 開店閉店の一覧：頭は「これから/開いた/閉まる」の1段だけ。府県と種類は1つのボタンの中に。同じ日に何店も開く札の長い店の一覧は1件のページだけに */
 "html.sora #bar.kf #seg{display:none!important}",
 "html.sora .kfb{font-size:0!important}html.sora .kfb::after{content:'府県・種類で絞る';font-size:13px}",
-"html.sora .lr .hk1{display:none}"
+"html.sora .lr .hk1{display:none}",
+/* 12/1 一覧の字の後ろに景色（紅葉の木など）が透けて読みにくかった → 一覧は白い板の上に */
+"html.sora .lrs{background:rgba(255,255,255,.9);border-radius:20px;padding:0 14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:relative;z-index:1}",
+"html.sora.nt .lrs{background:rgba(16,16,26,.82)}"
 ].join("\n");
 function all(){strip();home();paint();doors();var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
