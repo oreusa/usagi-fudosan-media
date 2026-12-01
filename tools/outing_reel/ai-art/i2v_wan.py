@@ -15,7 +15,7 @@ for L in open('tools/outing_reel/ai-art/i2v_list.txt', encoding='utf-8'):
             n = p.get('parameter_name')
             if n in ('input_image', 'image', 'image_in'): kw[n] = handle_file(img)
             elif n in ('prompt', 'prompt_input'): kw[n] = prompt
-            elif n == 'duration_seconds': kw[n] = 5
+            elif n == 'duration_seconds': kw[n] = 3.5
         r = c.predict(api_name='/generate_video', **kw)
         src = r[0] if isinstance(r, (list, tuple)) else r
         if isinstance(src, dict): src = src.get('video') or src.get('path')
