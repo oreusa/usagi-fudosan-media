@@ -58,6 +58,12 @@ css.textContent=[
 "html.nt .soh .st{background:#17161f}",
 ".soh .st i{width:7px;height:7px;border-radius:9px;background:var(--sora);box-shadow:0 0 10px var(--sora)}",
 ".soh .sx{margin-left:auto;padding:0 4px;font-size:12.5px;opacity:.8;text-decoration:underline;text-underline-offset:3px;color:inherit}",
+".soh>*{margin:0!important;flex:none}",
+"html.sora .bar.m2b{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;transition:background .25s}",
+"html.sora .bar.m2b.sostk{background:rgba(247,246,250,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}",
+"html.sora.nt .bar.m2b.sostk{background:rgba(10,12,24,.72)!important}",
+"html.sora .bar.m2b .seg{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}",
+"html.sora.nt .bar.m2b .seg{background:rgba(22,22,34,.55)!important}",
 ".nav a.soho{flex:0 0 52px}",
 ".nav a.soho.cur::before{background:#fff;box-shadow:0 0 10px #fff}"
 ].join("\n");
@@ -154,7 +160,9 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all(
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
 /* 空は文字より遅く動く（遠くの物はゆっくり） */
-var pq=0;addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;box.style.transform="translate3d(0,"+(Math.min(scrollY,1200)*.45)+"px,0)"})},{passive:true});
+/* 12/1 owner「この変なのは直せよ」：府県の帯の地が空を横一線で切っていた・札が重なっていた → 帯は貼り付くまで透かす */
+var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(b){var t=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("sostk",b.getBoundingClientRect().top<=t+1&&scrollY>40)})}
+addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;box.style.transform="translate3d(0,"+(Math.min(scrollY,1200)*.45)+"px,0)";stk()})},{passive:true});
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth!==W0)paint()},250)});
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)css.textContent+="\n#sora canvas.cl{animation:none}";
 })();
