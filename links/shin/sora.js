@@ -232,7 +232,7 @@ addEventListener("touchend",function(){try{if(!YK.init&&window.DeviceOrientation
 addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var box,W0=0,KS=null,raf=0;
-function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.5);
+function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
   if(!box){box=D.createElement("div");box.id="sora";box.setAttribute("aria-hidden","true");D.body.insertBefore(box,D.body.firstChild)}
   box.innerHTML="";box.style.height=h+"px";W0=w;
   var Y=kPrep(w,h,nt);function lay(c,css){var d=D.createElement("div");d.className="sol2";c.style.cssText="position:absolute;top:0;height:100%;"+css;d.appendChild(c);box.appendChild(d);return d}
@@ -243,9 +243,9 @@ function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  frame(s);if(!RM)raf=requestAnimationFrame(tick)}
+  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） */if(!KS.lt||s-KS.lt>=.03||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
 function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.05,s-Y.t):0;Y.t=s;
-  YK.cx+=(YK.tx-YK.cx)*.06;YK.cy+=(YK.ty-YK.cy)*.06;
+  var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
   function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
   function tr(el,d){var p=L(d);el.style.transform="translate3d("+p[0].toFixed(2)+"px,"+p[1].toFixed(2)+"px,0)"}tr(KS.ci,.15);tr(KS.far,.3);tr(KS.near,.55);
   BX.setTransform(NBD,0,0,NBD,0,0);BX.clearRect(0,0,w,h);if(Y.sea){var so=L(.55);BX.save();BX.translate(so[0],so[1]-h*.05);scGlint(BX,Y.sea,w,h,s,nt,Y.G);BX.restore()}var wind=Math.sin(s*.13)*8+Math.sin(s*.31+1)*5;
