@@ -20,10 +20,10 @@ def fetch():
     snapshot_download(REPO); vol.commit(); return "ok"
 
 
-GPU = os.environ.get("WAN_GPU", "L40S")
+GPU = os.environ.get("WAN_GPU", "L4")  # 12/1 A100・L40S はカード登録が要る→カード無しで使える L4（24GB）に、塊ごとのCPU退避で載せる
 
 
-@app.function(image=image, gpu=GPU, memory=65536, volumes={"/cache": vol}, timeout=5400)
+@app.function(image=image, gpu=GPU, memory=98304, volumes={"/cache": vol}, timeout=5400)
 def gen_all(items, steps, frames):
     import io, time, torch, tempfile
     from PIL import Image
@@ -37,7 +37,12 @@ def gen_all(items, steps, frames):
     pipe.set_adapters(["lx", "lx2"], adapter_weights=[1., 1.])
     pipe.fuse_lora(adapter_names=["lx"], lora_scale=3., components=["transformer"])
     pipe.fuse_lora(adapter_names=["lx2"], lora_scale=1., components=["transformer_2"])
-    pipe.unload_lora_weights(); pipe.enable_model_cpu_offload(); vol.commit()
+    pipe.unload_lora_weights(); vol.commit()
+    from diffusers.hooks import apply_group_offloading
+    for m in (pipe.transformer, pipe.transformer_2):
+        m.enable_group_offload(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), offload_type="block_level", num_blocks_per_group=4, use_stream=True)
+    apply_group_offloading(pipe.text_encoder, onload_device=torch.device("cuda"), offload_device=torch.device("cpu"), offload_type="block_level", num_blocks_per_group=4)
+    pipe.vae.to("cuda"); pipe.image_encoder.to("cuda") if getattr(pipe, "image_encoder", None) is not None else None
     print("loaded", round(time.time() - t0), "s", flush=True)
     res = []
     for item in items:
