@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-02",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "泉北線6駅の1位は泉ケ丘。乗り換えの中百舌鳥を2,173人上回りました。",
+   "bad": [],
+   "warn": [],
+   "digest": "da3f1620093077a0",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪・阪神梅田本店に「ヒトツブカンロ」、きょう12/2（水）から",
+   "bad": [],
+   "warn": [],
+   "digest": "4213fa0617e317dd",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "奈良県の中古一戸建て、7〜9月の平均は1,771万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "e20db3ffff1ebbd4",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "今週末12/5（土）まで、京都・二条城の夜のライトアップ。",
+   "bad": [],
+   "warn": [],
+   "digest": "efdcdd440234c41a",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "京都・新風館に「Matcha Kitsuné」、12/4（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "7b30653f9df5b0e7",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "京都・河原町の京都髙島屋S.C.に「VRChat」の公式ポップアップ、12/5（土）から",
+   "bad": [],
+   "warn": [],
+   "digest": "cb5130bcae25814c",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/4（金）、京都・中京区の新風館に「Matcha Kitsuné」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "a405f88c25d1ebb0",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "京都・二条城の「二条城まつり2026」ライトアップ、12/5（土）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "6a28007a29af8d48",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "JR草津線の滋賀県内10駅、2位は甲賀市の貴生川でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "c0535015d4404604",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "大阪・御堂筋が、12/31（木）まで毎晩17時ごろから光っています。",
+   "bad": [],
+   "warn": [],
+   "digest": "28574240cdd39f0c",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "淀屋橋ゲートタワー1階に、きょう12/2（水）、ビオラルの店が開きました。",
+   "bad": [],
+   "warn": [],
+   "digest": "fd178b38fc55362c",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "滋賀・米原市に「ローソン 米原野一色店」、12/3（木）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "b77d4791f9f72b49",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "大津駅は1日16,989人。となりの膳所より4,719人多い駅でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "9006ea9f27cd9fd2",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "大阪・高槻に「居酒屋革命 酔っ手羽 JR高槻店」、12/3（木）17時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "1c4c8d73fdcd7e00",
+   "x": true,
+   "th": false
+  }
+ }
+}
