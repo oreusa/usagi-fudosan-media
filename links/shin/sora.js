@@ -120,7 +120,7 @@ function glowDot(sz,col){var c=lowc(sz,sz),x=c.getContext("2d"),g=x.createRadial
 function scSS(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
 function scLerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
 var SC_UP=0;
-function scRidge(W,h,seed,base,amp,mode){base-=SC_UP;var r=rnd(seed),A=[],k,X,Y=[],ex=mode==="alp"?1.1:mode==="roll"?2.2:1.3;for(k=1;k<=48;k++)A.push([k,r()*6.283,1/Math.pow(k,ex)*(k<3?.5:1)]);
+function scRidge(W,h,seed,base,amp,mode){base-=SC_UP;var r=rnd(seed),A=[],k,X,Y=[],ex=mode==="alp"?1.1:mode==="roll"?2.2:1.3;for(k=1;k<=(mode==="alp"?16:48);k++)A.push([k,r()*6.283,1/Math.pow(k,ex)*(k<3?.5:1)]);
   for(X=0;X<=W;X++){var y=0;for(var i=0;i<A.length;i++){var q=A[i];if(mode==="roll"&&q[0]>7)break;y+=q[2]*(q[0]<(mode==="alp"?2:4)?Math.sin(6.283*q[0]*X/W+q[1]):(.55-Math.abs(Math.sin(3.1416*q[0]*X/W+q[1]))))}Y.push(h*base-h*amp*y)}return Y}
 /* 谷すじ：縦に伸びた尾根形のノイズ（1-|2n-1|） */
 function scRel(x,d,s){var v=0,a=.55,f=1;for(var i=0;i<4;i++){var n=NZ(x*.028*f+s,d*.045*f+s*1.7,1);v+=a*(1-Math.abs(2*n-1));a*=.5;f*=2.1}return v/1.03}
@@ -232,7 +232,7 @@ addEventListener("touchend",function(){try{if(!YK.init&&window.DeviceOrientation
 addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var box,W0=0,KS=null,raf=0;
-function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.5);
+function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
   if(!box){box=D.createElement("div");box.id="sora";box.setAttribute("aria-hidden","true");D.body.insertBefore(box,D.body.firstChild)}
   box.innerHTML="";box.style.height=h+"px";W0=w;
   var Y=kPrep(w,h,nt);function lay(c,css){var d=D.createElement("div");d.className="sol2";c.style.cssText="position:absolute;top:0;height:100%;"+css;d.appendChild(c);box.appendChild(d);return d}
@@ -243,9 +243,9 @@ function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  frame(s);if(!RM)raf=requestAnimationFrame(tick)}
+  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） */if(!KS.lt||s-KS.lt>=.03||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
 function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.05,s-Y.t):0;Y.t=s;
-  YK.cx+=(YK.tx-YK.cx)*.06;YK.cy+=(YK.ty-YK.cy)*.06;
+  var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
   function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
   function tr(el,d){var p=L(d);el.style.transform="translate3d("+p[0].toFixed(2)+"px,"+p[1].toFixed(2)+"px,0)"}tr(KS.ci,.15);tr(KS.far,.3);tr(KS.near,.55);
   BX.setTransform(NBD,0,0,NBD,0,0);BX.clearRect(0,0,w,h);if(Y.sea){var so=L(.55);BX.save();BX.translate(so[0],so[1]-h*.05);scGlint(BX,Y.sea,w,h,s,nt,Y.G);BX.restore()}var wind=Math.sin(s*.13)*8+Math.sin(s*.31+1)*5;
@@ -299,7 +299,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
 css.textContent+="\n"+[
 "html.sotop #main>*:not(.sodr):not(.ix){display:none}",
 ".sodr{position:relative;z-index:2;padding:0 16px;max-width:560px;margin:0 auto}",
-".soe{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.75}",
+".soe{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.9;text-shadow:0 0 6px var(--sora-halo),0 0 2px var(--sora-halo)}",
 ".soh1{font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.25;margin:0;text-shadow:0 0 18px var(--sora-halo)}",
 ".sold{margin:10px 0 0;font-size:14px;opacity:.85;text-shadow:0 0 14px var(--sora-halo)}",
 ".sods{display:grid;gap:14px;margin-top:22px}",
