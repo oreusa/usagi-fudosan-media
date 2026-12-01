@@ -3,9 +3,10 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（44件）
+## 候補（45件）
 - 2026-12-01｜京都府｜[seido] 京都府民だより 特集1 12月4日～10日は人権週間です 働く人の人権を守る、これからの職場づくり特集2 進む！子育てにやさしいまちづくり｜https://www.pref.kyoto.jp/koho/dayori/202612/index.html
 - 2026-12-01｜南海 ニュース｜[dekiru] 泉ケ丘 昭和46年(1971)4月1日に開業したこの駅は、泉北ニュータウンの中心として、商業施設や学校等が集まっています。 泉北線内で最も乗降客数が多く、拠点駅としての役割を担っており、髙島屋泉北店が入居するパンジョや、大型児童館のビッグバンが駅周辺にあります。｜https://www.nankai.co.jp/community/station/izumigaoka.html
+- 2026-12-01｜総務省統計局｜[jinko] 令和7年国勢調査 小地域集計（人口等基本集計に関する集計）結果｜https://www.stat.go.jp/data/kokusei/2025/kekka.html
 - 2026-11-30｜奈良県｜[seido] 吉野町とまちづくり包括協定を締結｜https://www.pref.nara.lg.jp/n151/p037011.html
 - 2026-11-30｜滋賀県｜[seido] 「滋賀県の人口と世帯数」（令和８年１１月１日現在）｜https://www.pref.shiga.lg.jp/cv00/press-release/35196.html
 - 2026-11-30｜阪急阪神HD ニュース｜[dekiru] 2026.11.30 不動産 【リリース】 工事中の仮囲いが、新進気鋭のアーティストのキャンバスに! 旧大阪新阪急ホテルの解体工事現場に巨大なグラフィックアートを展示（阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/11/6aae57991dafe2d10f177b30abfbd328ddea1404.pdf
