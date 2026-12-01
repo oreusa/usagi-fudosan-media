@@ -21,5 +21,7 @@
 "url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/gpt1202/roppongi-02.jpg",
 "prompt": "A real night video of a sloped city street lined with trees covered in white and blue LED lights, Tokyo Tower glowing at the end of the street. Cars drive slowly with moving headlights, people walk on the sidewalk away from the camera, the lights twinkle softly. The camera slowly pushes forward. Realistic, natural motion, cinematic real footage, no camera shake."
 }
-]
+],
+"shape": "NvidiaTeslaT4",
+"try": 1
 }

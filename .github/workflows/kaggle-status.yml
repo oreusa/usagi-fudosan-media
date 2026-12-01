@@ -1,0 +1,30 @@
+name: kaggle-status
+# Kaggle の作業がどこで止まっているかを見る（tools/i2v/status.txt を押す）
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/i2v/status.txt']
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip install -q -U kaggle
+          case "$KAGGLE_KEY" in KGAT_*) export KAGGLE_API_TOKEN="$KAGGLE_KEY";; esac
+          kaggle --version
+          kaggle kernels list --mine --page-size 20 || true
+          kaggle kernels status "$KAGGLE_USERNAME/usagi-i2v" || true
+          kaggle kernels status "$KAGGLE_USERNAME/usagi-probe" || true
+          python3 - <<'PY' || true
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          a=KaggleApi(); a.authenticate()
+          import os
+          u=os.environ['KAGGLE_USERNAME']
+          for k in ('usagi-i2v','usagi-probe'):
+              try:
+                  r=a.kernels_status(u,k); print(k, r)
+              except Exception as e: print(k,'ERR',e)
+          PY

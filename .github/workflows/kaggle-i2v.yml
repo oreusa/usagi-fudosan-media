@@ -33,7 +33,7 @@ jobs:
           u = os.environ['KAGGLE_USERNAME']
           kid = "usagi-probe" if J.get("probe") else "usagi-i2v"
           json.dump({"id": f"{u}/{kid}", "title": kid, "code_file": "kernel.py", "language": "python",
-                     "kernel_type": "script", "is_private": True, "enable_gpu": J.get("gpu", True), "enable_internet": True,
+                     "kernel_type": "script", "is_private": True, "enable_gpu": J.get("gpu", True), "enable_internet": True, "machine_shape": J.get("shape", "NvidiaTeslaT4"),
                      "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open('k/kernel-metadata.json', 'w'))
           EOF
           K0="$KAGGLE_USERNAME/$(python3 -c "import json;print(json.load(open('k/kernel-metadata.json'))['id'].split('/')[1])")"; kaggle kernels delete "$K0" -y 2>&1 | tail -1 || true   # 12/1 owner「お前でも消せただろ」：前の作業が枠をふさがないよう先に消す
