@@ -73,22 +73,27 @@ for i in range(N):
     mix=ss((e-0.30)/0.55)
     base=UP*(1-mix)+UR*mix if mix>0 else UP.copy()
     # ページの光（開く時に満ちて、やわらかく残る）
-    glow=math.sin(math.pi*min(1,po))*0.9+0.25*po
-    if t<tO0: glow=0.35*ss((t-(tO0-0.5))/0.5)   # 開く直前、すきまから光
+    # 光：開く1.6秒前からすきまに満ちていき、開く瞬間に一番明るく、そのあとやわらかく残る
+    GL=C.get('glow',1.0); PRE=C.get('pre',1.6)
+    pre=ss((t-(tO0-PRE))/PRE)**1.6
+    if t<tO0: glow=pre*GL*(1+0.05*math.sin(t*7.0)*pre)
+    else: glow=GL*(0.25+0.75*(1-ss((po-0.2)/0.6)))+0.35*GL*math.sin(math.pi*min(1,po/0.45))
     gm=np.zeros((H,W),np.float32); cv2.rectangle(gm,(PX0,PY0),(PX1,PY1),1,-1); gm=cv2.GaussianBlur(gm,(0,0),60)
     f=base.copy()
     if po<=0:
         f=cov.copy()
         seam=np.zeros((H,W),np.float32); cv2.line(seam,(R-12,T+20),(R-12,B-20),1,6); cv2.line(seam,(HX+20,B-6),(R-20,B-6),1,5)
-        seam=cv2.GaussianBlur(seam,(0,0),9)*glow*2.2
-        f=f+seam[...,None]*np.array([150,215,255])
+        cv2.line(seam,(HX+20,T+6),(R-20,T+6),1,5)
+        halo=cv2.GaussianBlur(seam,(0,0),46)
+        seam=cv2.GaussianBlur(seam,(0,0),8)
+        f=f+(seam*glow*2.0+halo*glow*1.6)[...,None]*np.array([150,215,255])
         # 金に光が走る
         sw_=(t-0.5)/1.2; band=np.exp(-((xxF+yyF*0.55)/(W+H*0.55)-sw_)**2/0.003)
         hsv=cv2.cvtColor(np.clip(cov,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV)
         gold=((hsv[...,0]>10)&(hsv[...,0]<35)&(hsv[...,1]>80)&(hsv[...,2]>100)).astype(np.float32)
         f=f+(band*gold*90)[...,None]*np.array([0.6,0.85,1.0])
     else:
-        f=f+(gm*glow*70)[...,None]*np.array([0.55,0.82,1.0])
+        f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
         # 表紙の板（表 or 裏）
         c=math.cos(th_); s_=math.sin(th_); Wc=R-HX
         q=[proj(HX,T,0),proj(HX+Wc*c,T,Wc*s_),proj(HX+Wc*c,B,Wc*s_),proj(HX,B,0)]
@@ -101,6 +106,11 @@ for i in range(N):
         shade=1-0.55*(1-po)*np.clip(1-(xxF-HX)/(Wc*max(0.05,c) if c>0 else 1),0,1)[...,None] if c>0 else 1
         f=f*shade
         f=f*(1-wa)+wr*wa
+        # 開いていく表紙のふちから、中の光がこぼれる
+        ed=np.zeros((H,W),np.float32); cv2.line(ed,tuple(int(v) for v in q[1]),tuple(int(v) for v in q[2]),1,8)
+        cv2.line(ed,(R-12,T+20),(R-12,B-20),0.7,6)
+        eb=cv2.GaussianBlur(ed,(0,0),9)*1.8+cv2.GaussianBlur(ed,(0,0),48)*1.5
+        f=f+(eb*glow*(1-ss((po-0.25)/0.5)))[...,None]*np.array([150,215,255])
     # 光の粒（少なく・ゆっくり上へ）
     if C.get('dust',1) and po>0.3 and e<0.6:
         gl=np.zeros((H,W),np.float32); amp=min(1,(po-0.3)/0.4)*(1-e/0.6)

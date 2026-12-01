@@ -23,18 +23,18 @@ k=0
 for i,s in enumerate(segs):
     if not s.get('j'): continue
     a0=starts[i]+(0.15 if i==0 else 0.5); a1=starts[i]+s['d']+s.get('ext',0)-0.6
-    Y=0.13; fs=s.get('fs',46)
+    Y=spec.get('cy',0.115); fs=s.get('fs',36)
     for n,(c,x) in enumerate(_chars(s['j'],fs,fs*0.12)):
         t0=a0+n*0.045; k+=1; open(f'{tmp}/c{k}.txt','w').write(c)
         p=f"min(1,max(0,(t-{t0:.3f})/0.5))"; q=f"min(1,max(0,(t-{a1-0.45:.3f})/0.45))"
         dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:y_align=font:fontsize={fs}:fontcolor=white:borderw=2:bordercolor=black@0.28:shadowcolor=black@0.75:shadowx=0:shadowy=3:x=w/2+({x:.1f}):y='h*{Y}+22*(1-{p})*(1-{p})-14*{q}':alpha='{p}*(1-{q})':enable='between(t,{t0:.2f},{a1:.2f})'")
     if s.get('e'):
         e=s['e'].upper(); t0=a0+0.35
-        for n,(c,x) in enumerate(_chars(e,22,6)):
+        for n,(c,x) in enumerate(_chars(e,19,5)):
             if c==' ': continue
             k+=1; open(f'{tmp}/c{k}.txt','w').write(c)
             p=f"min(1,max(0,(t-{t0:.3f})/0.8))"; q=f"min(1,max(0,(t-{a1-0.45:.3f})/0.45))"
-            dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:y_align=font:fontsize=22:fontcolor=0xF2E3BC:borderw=1:bordercolor=black@0.35:shadowcolor=black@0.7:shadowx=0:shadowy=2:x=w/2+({x:.1f}):y='h*{Y}+{int(fs*1.5)}-14*{q}':alpha='{p}*(1-{q})*0.95':enable='between(t,{t0:.2f},{a1:.2f})'")
+            dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:y_align=font:fontsize=19:fontcolor=0xF2E3BC:borderw=1:bordercolor=black@0.35:shadowcolor=black@0.7:shadowx=0:shadowy=2:x=w/2+({x:.1f}):y='h*{Y}+{int(fs*1.5)}-14*{q}':alpha='{p}*(1-{q})*0.95':enable='between(t,{t0:.2f},{a1:.2f})'")
 inp+=['-loop','1','-i','tools/muse_reel/a/grad.png']; GI=len(segs); fc.append(f'[{cur}][{GI}:v]overlay=0:0:shortest=1[g]'); fc.append('[g]'+(','.join(dt) if dt else 'null')+'[v]')
 bgm=out+'.bgm.wav'; subprocess.run(['python3','tools/brand/bgm_bed.py',str(L+0.2),bgm],check=True)
 inp+=['-i',bgm]
