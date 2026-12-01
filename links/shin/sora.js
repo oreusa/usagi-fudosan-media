@@ -44,7 +44,7 @@ css.textContent=[
 "html.sora{--sora-halo:rgba(255,255,255,.75)}html.sora.nt{--sora-halo:rgba(0,0,10,.6)}",
 ".soh{display:flex;align-items:center;gap:8px;margin:6px 0 0;position:relative;z-index:2}",
 ".soh a,.soh span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none}",
-".soh .sb{padding-left:10px;background:var(--card,rgba(255,255,255,.8));border:1px solid rgba(29,29,31,.1);color:inherit;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}",
+".soh .sb{padding-left:10px;background:var(--card,rgba(255,255,255,.8));border:1px solid rgba(29,29,31,.1);color:inherit;}",
 "html.nt .soh .sb{background:rgba(22,22,34,.62);border-color:rgba(255,255,255,.12)}",
 ".soh .sb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
 ".soh .st{font-weight:600;color:var(--sora);background:#fff;border:1px solid color-mix(in oklab,var(--sora) 30%,transparent)}",
@@ -55,8 +55,8 @@ css.textContent=[
 "html.sora .bar.m2b{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;transition:background .25s}",
 "html.sora .bar.m2b.sostk{background:rgba(247,246,250,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}",
 "html.sora.nt .bar.m2b.sostk{background:rgba(10,12,24,.72)!important}",
-"html.sora .bar.m2b .seg{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}",
-"html.sora.nt .bar.m2b .seg{background:rgba(22,22,34,.55)!important}",
+"html.sora .bar.m2b .seg{background:rgba(255,255,255,.82)!important}",
+"html.sora.nt .bar.m2b .seg{background:rgba(22,22,34,.85)!important}",
 ".nav a.soho{flex:0 0 52px}",
 ".nav a.soho.cur::before{background:#fff;box-shadow:0 0 10px #fff}"
 ].join("\n");
@@ -231,7 +231,7 @@ addEventListener("deviceorientation",function(e){if(e.gamma==null)return;YK.tx=M
 /* 12/2 owner「動作許可やめよう」：傾きの許可は聞かない。iPhone は指でなぞった位置で動かす */addEventListener("touchmove",function(e){var t=e.touches&&e.touches[0];if(!t)return;YK.tx=(t.clientX/innerWidth-.5)*2;YK.ty=(t.clientY/innerHeight-.5)*.8},{passive:true});
 addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var box,W0=0,KS=null,raf=0;
+/* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});
 function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
   if(!box){box=D.createElement("div");box.id="sora";box.setAttribute("aria-hidden","true");D.body.insertBefore(box,D.body.firstChild)}
   box.innerHTML="";box.style.height=h+"px";W0=w;
@@ -243,7 +243,7 @@ function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） */if(!KS.lt||s-KS.lt>=.03||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
+  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） */if((!KS.lt||s-KS.lt>=.03||RM)&&(RM||!SCR||Date.now()-SCR>180)){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
 function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.05,s-Y.t):0;Y.t=s;
   var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
   function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
@@ -326,8 +326,8 @@ css.textContent+="\n"+[
 "html.sora .kfb{font-size:0!important}html.sora .kfb::after{content:'府県・種類で絞る';font-size:13px}",
 "html.sora .lr .hk1{display:none}",
 /* 12/1 一覧の字の後ろに景色（紅葉の木など）が透けて読みにくかった → 一覧は白い板の上に */
-"html.sora .lrs{background:rgba(255,255,255,.9);border-radius:20px;padding:0 14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:relative;z-index:1}",
-"html.sora.nt .lrs{background:rgba(16,16,26,.82)}"
+"html.sora .lrs{background:rgba(255,255,255,.95);border-radius:20px;padding:0 14px;position:relative;z-index:1}",
+"html.sora.nt .lrs{background:rgba(16,16,26,.93)}"
 ].join("\n");
 function all(){strip();home();paint();doors();var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
