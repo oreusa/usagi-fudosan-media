@@ -29,7 +29,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q spandrel pillow numpy
-      - run: curl -sL -o g.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth && ls -la g.pth
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: for i in 1 2 3 4 5; do curl -sfL -o g.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth && [ $(stat -c%s g.pth) -gt 4000000 ] && break; sleep 10; done; ls -la g.pth
       - run: |
           L=$(sed -n "$(( ${{ matrix.k }} + 1 ))p" <(grep . tools/upscale/vlist.txt)); set -- $L
           python3 tools/upscale/upv.py "$1" "out/$2" g.pth
