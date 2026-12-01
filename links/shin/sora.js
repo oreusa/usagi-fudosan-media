@@ -120,7 +120,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
   var d=S_.data,rn=(S_.reg&&S_.reg.n)||"関西",ph=(d.od.ph||[])[0],AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
    wd=["SUN","MON","TUE","WED","THU","FRI","SAT"],t=new Date(),dt=wd[t.getDay()]+" "+(t.getMonth()+1)+"."+t.getDate()+" — "+(rn==="関西"?"KANSAI":"KANTO");
   function door(k,en,ttl,line,live,href,bg){return '<a class="sod" href="'+href+'" style="--a:'+COL[k][0]+'">'+bg+'<i class="sog"></i><span class="son"><i></i>'+en+'</span><h3>'+ttl+'</h3><p>'+line+'</p><span class="sol"><span>'+live+'</span><span class="sga">'+AR+'</span></span></a>'}
-  var h='<section class="sodr"><p class="soe">'+dt+'</p><h1 class="soh1">'+rn+'の、いま。</h1><p class="sold">知りたいことを、1つ選んでください。<br>迷ったら、下の「ホーム」でここに戻れます。</p><div class="sods">'+
+  var h='<section class="sodr"><p class="soe">'+dt+'</p><h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sods">'+
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
    door("ka","SHOPPING","おかいもの","水・お米・洗剤を、いちばん安い店で買う","<b>"+d.kau.n+"</b>種類 ・ 楽天 Yahoo! Amazon","/okaimono",'<canvas data-s="ka"></canvas>')+
