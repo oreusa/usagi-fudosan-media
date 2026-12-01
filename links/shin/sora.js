@@ -182,7 +182,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
         var n=NZ(i*.03+11,j*.03,3),n2=NZ(i*.09,j*.09,2),dn=(v-top)*2.6+(n-.5)*1.0+(n2-.5)*.18+scSS(top+.12,top+.3,v)*.9,al=scSS(0,.18,dn)*scSS(1,.9,v)*scSS(0,.1,u)*scSS(1,.9,u);if(al<.01){A[(j*cw+i)*4+3]=0;continue}
         var gx=NZ((i+3)*.03+11,(j-3)*.03,3)-n,lit=Math.max(0,Math.min(1,.7+gx*5-(v-top)*1.1)),k=(j*cw+i)*4,sh=[168,186,218],wt=[255,255,255],c=scLerp(sh,wt,lit);c=scLerp(c,[196,212,236],scSS(.7,1,v)*.6);
         A[k]=c[0];A[k+1]=c[1];A[k+2]=c[2];A[k+3]=al*255}
-      cx.putImageData(im,0,0);x.drawImage(cl,W*.08,hz-ch-2)}
+      cx.putImageData(im,0,0);/* 雲の中の小さな穴は、ぼかした同じ雲を下に敷いてふさぐ */x.save();x.filter="blur(5px)";x.drawImage(cl,W*.08,hz-ch-2);x.drawImage(cl,W*.08,hz-ch-2);x.restore();x.drawImage(cl,W*.08,hz-ch-2)}
     [[.56,.82,13,nt?"#15284A":"#93B3CC"],[.06,.2,6,nt?"#18294C":"#A6C1D6"]].forEach(function(s){x.fillStyle=s[3];x.beginPath();x.moveTo(W*s[0],hz);for(X=W*s[0]|0;X<=W*s[1];X++){var u=(X-W*s[0])/(W*(s[1]-s[0])),e=Math.pow(Math.sin(u*3.1416),.7)*(1+.15*Math.sin(u*19));x.lineTo(X,hz-e*s[2])}x.lineTo(W*s[1],hz);x.fill()});
     var sg=x.createLinearGradient(0,hz,0,h);if(nt){sg.addColorStop(0,"#26395F");sg.addColorStop(.25,"#14264A");sg.addColorStop(1,"#0A1530")}else{sg.addColorStop(0,"#A9CDEA");sg.addColorStop(.1,"#6BA6D8");sg.addColorStop(.45,"#3079BC");sg.addColorStop(1,"#2163A6")}x.fillStyle=sg;x.fillRect(0,hz,W,h-hz);
     for(var k=0;k<70;k++){var tt=Math.pow(k/70,1.8),yy=hz+2+tt*(h-hz),aa=(nt?.05:.13)*(.4+tt);x.fillStyle=nt?"rgba(160,180,230,"+aa+")":"rgba(255,255,255,"+aa+")";for(var s=0;s<8;s++){var sw=6+r()*36*(.3+tt);x.fillRect(r()*W,yy,sw,.5+tt*1.1)}}
