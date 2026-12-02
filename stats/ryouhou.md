@@ -1,9 +1,9 @@
-# 関西と関東の並べ（2026-12-02 12:26UTC）
+# 関西と関東の並べ（2026-12-03 18:30UTC）
 
 
 **違い 2 件**
-- × 「tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
-- × 「固定 /tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
+- × 「tomari」のページ：字の量 関西 4530／関東 9125・1件へのリンク 関西 57／関東 115
+- × 「固定 /tomari」のページ：字の量 関西 4530／関東 9125・1件へのリンク 関西 57／関東 115
 
 ## 1. ページの種類（sitemap-all）
 
@@ -30,14 +30,14 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 282・関東 432
+- kaiten/：関西 282・関東 429
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 5
 - machi/：関西 205・関東 329
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 57・関東 79
+- nenmatsu/：関西 57・関東 80
 - nesage：関西 0・関東 1（おかいもの（関東））
 - o/：関西 225・関東 272
 - odekake：関西 1・関東 1
@@ -87,7 +87,7 @@
 - odekake-*：同じ
 - ranking：同じ（量だけ違う：字の量 関西 2397／関東 719（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
 - sagasu：同じ
-- × tomari：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
+- × tomari：字の量 関西 4530／関東 9125・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - toshikoshi：同じ
 - toshikoshi/：同じ
 - uru：同じ
@@ -101,7 +101,7 @@
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
-- × 固定 /tomari：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
+- × 固定 /tomari：字の量 関西 4530／関東 9125・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - 固定 /ima：同じ
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
@@ -118,10 +118,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-02：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 7}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 10}
-- 2026-12-03：まだ（関西 なし・関東 なし）
+- 2026-12-03：まだ（関西 なし・関東 あり）
+- 2026-12-04：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-12-02：関西 あり・関東 あり
-- 2026-12-03：関西 あり・関東 なし
+- 2026-12-03：関西 あり・関東 あり
+- 2026-12-04：関西 なし・関東 なし
