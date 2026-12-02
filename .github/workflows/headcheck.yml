@@ -9,9 +9,11 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: stats   # 12/2 リポが大きく全体の取り出しで5分を超えた
       - name: 見る
         run: |
           out=stats/headcheck.txt; : > $out
