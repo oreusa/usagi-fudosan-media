@@ -199,7 +199,7 @@ def odekake():
     cfg = {'nav': [{'t': '開催中', 'ic': 'now', 'a': 'now'}, {'t': '今週末', 'ic': 'we', 'a': 'we'}, {'t': '地図', 'ic': 'map', 'a': 'map'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}],
            'menu': {'k': 'Odekake', 'items': [['関西おでかけ', '/odekake', 1], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode']]},
            'foot': '情報は各公式サイトで確かめてから出かけてください。写真の撮影者は各ページに書いています（ウィキメディア・コモンズ ほか）。<br>券・宿のリンクの一部は広告です。'}
-    cfg['desc'] = '大阪・京都・兵庫・奈良・滋賀・和歌山のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。'
+    cfg['desc'] = _odesc = '大阪・京都・兵庫・奈良・滋賀・和歌山のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。'
     write('odekake', '関西おでかけリスト｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE', cfg, {'items': items, 'icons': icons, 'map': MAP})
 
     # ---------- 府県・イルミ・紅葉：同じ形のページ（11/19 owner「全部！」） ----------
@@ -273,6 +273,7 @@ def odekake():
         if norm(x['t']) in _sn or not x.get('e'): continue
         _sn.add(norm(x['t'])); items2.append(x)
     print('odekake items（イルミ・紅葉こみ）', len(items2))
+    cfg['desc'] = _odesc  # 1回目の write で desc が抜かれるので入れ直す（12/2 ryouhou ×）
     write('odekake', '関西おでかけリスト｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE', cfg, {'items': items2, 'icons': icons, 'map': MAP})
     for p_ in SLUG:
         n = sum(1 for i in items2 if i['p'] == p_)
