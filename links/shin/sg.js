@@ -10,12 +10,12 @@ var st={k:D.kinds[0][0],y:D.kinds[0][1],b:3000,p:"",s:"up",n:30};
 function man(v){return v>=10000?Math.floor(v/10000)+"億"+(v%10000?(v%10000).toLocaleString()+"万":"")+"円":v.toLocaleString()+"万円"}
 function yu(t){var u=t.c?"https://realestate.yahoo.co.jp/"+st.y+"/search/"+(D.yr||"06")+"/"+t.c.slice(0,2)+"/"+t.c+"/":"https://realestate.yahoo.co.jp/";return D.aff+encodeURIComponent(u)}
 S_.main.innerHTML='<div class="wrap dc rkx sgx"><section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+D.sub+'</p></section>'+
- '<section class="sgq"><p class="dq"><i>1</i>買いたい家</p><div class="rkt" id="kd">'+D.kinds.map(function(k,i){return '<button type="button" aria-selected="'+(i?"false":"true")+'" data-k="'+k[0]+'" data-y="'+k[1]+'">'+esc(k[2])+'</button>'}).join("")+'</div>'+
+ '<section class="sgq"><p class="dq"><i>1</i>買いたい家</p><div class="rkt" id="kd" role="tablist" aria-label="買いたい家">'+D.kinds.map(function(k,i){return '<button type="button" role="tab" aria-selected="'+(i?"false":"true")+'" data-k="'+k[0]+'" data-y="'+k[1]+'">'+esc(k[2])+'</button>'}).join("")+'</div>'+
  '<p class="dq"><i>2</i>予算は？</p><div class="dchs sgb" id="bc"></div></section>'+
  '<div class="sgr" aria-live="polite"><span>この予算で届く街</span><b id="res">0</b><small>/ '+R.length+'</small></div>'+
  '<p class="sgn">'+(/地価公示/.test(JSON.stringify(D.sub||D.page||""))?"値段は、地価公示から出した<b>推計</b>です（実際の売り値とはちがいます）。":"値段は、<b>実際に売れた値段</b>（レインズの成約価格の平均）です。")+'</p>'+
  '<div class="dchs rkg" id="pf"></div>'+
- '<div class="sgs"><div class="rkt" id="so"><button type="button" aria-selected="true" data-s="up">値上がり順</button><button type="button" aria-selected="false" data-s="cheap">安い順</button><button type="button" aria-selected="false" data-s="od">おでかけ多い順</button></div>'+
+ '<div class="sgs"><div class="rkt" id="so" role="tablist" aria-label="並べ方"><button type="button" role="tab" aria-selected="true" data-s="up">値上がり順</button><button type="button" role="tab" aria-selected="false" data-s="cheap">安い順</button><button type="button" role="tab" aria-selected="false" data-s="od">おでかけ多い順</button></div>'+
  '<p class="sgh"><span>押すと、その街で売り出し中の家（広告）</span><span id="unit">'+esc(D.units[st.k]||D.unit)+'</span></p></div>'+
  '<ol class="rkl sgl" id="tl"></ol><p class="dnote">'+D.note+'</p>'+(D.foot||"")+'</div>';
 var bc=$("#bc"),tl=$("#tl"),rs=$("#res"),last=0;
