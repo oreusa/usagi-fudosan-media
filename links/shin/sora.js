@@ -202,7 +202,9 @@ function scGlint(BX,sea,w,h,s,nt,G){for(var i=0;i<G.length;i++){var g=G[i],t=Mat
   var wd=2+t*12;BX.globalAlpha=a*(nt?.7:.95)*(1-.4*t);BX.fillStyle=nt?"#E6ECFF":"#FFFFFF";BX.fillRect(x-wd/2,y,wd,.7+t*1.3)}BX.globalAlpha=1}
 
 var KC={};
-function kPrep(w,h,nt){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w+"x"+h;if(KC[key])return KC[key];var r=rnd(42),i,j;
+function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w+"x"+h;if(KC[key])return KC[key];var r=rnd(42),i,j;
+  /* 12/2 owner「HP最初開いた時にラグい」：前に描いた空の4枚（スマホに覚えさせた物）があれば、描き直さずにそのまま使う */
+  if(C){var bm=function(b){var o=lowc(b.width,b.height);o.getContext("2d").drawImage(b,0,0);return o},sky=bm(C.sky),ci=bm(C.ci),far=bm(C.far),near=bm(C.near),SC={far:far,near:near,sea:null}}else{
   var sky=lowc(w*NBD,h*NBD),sx=sky.getContext("2d");sx.scale(NBD,NBD);var g=sx.createLinearGradient(0,0,0,h);(nt?Z.n:Z.d).forEach(function(s){g.addColorStop(s[0],s[1])});sx.fillStyle=g;sx.fillRect(0,0,w,h);
   var hx0=w*.78,hy0=h*.08;
   if(nt){for(i=0;i<w*h/900;i++){var m=Math.pow(r(),3);sx.fillStyle="rgba(225,235,255,"+((.25+m*.7)*(1-.7*r()))+")";sx.beginPath();sx.arc(r()*w,Math.pow(r(),1.4)*h*.6,.25+m*.9,0,6.283);sx.fill()}
@@ -215,7 +217,7 @@ function kPrep(w,h,nt){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w+"
       for(i=0;i<cw;i++){var u=i/cw,Dn=function(uu){return NZ(uu*2.2+3,v*14,4)*.7+NZ(uu*6.6,v*30,2)*.3},n=Dn(u)*(1-u)+Dn(u-1)*u,al=Math.max(0,n-.5)*2.6*band,k=(j*cw+i)*4;im.data[k]=im.data[k+1]=im.data[k+2]=255;im.data[k+3]=Math.min(255,al*255)}}
     tx.putImageData(im,0,0);KC.ciT=t}
   var ci=lowc(w*2,h),cx=ci.getContext("2d");cx.globalAlpha=(nt?60:Z.cir)/255;cx.drawImage(KC.ciT,0,0,w,h);cx.drawImage(KC.ciT,w-.5,0,w+.5,h);
-  var SC=scene(w,h,nt,SEASON,RG[K]||RG.top,K==="top"?.26:0),far=SC.far,near=SC.near;
+  var SC=scene(w,h,nt,SEASON,RG[K]||RG.top,K==="top"?.26:0),far=SC.far,near=SC.near}
   if(!KC.sp){var fl=function(c,f){var o=lowc(c.width,c.height),x=o.getContext("2d");x.filter=f;x.drawImage(c,0,0);return o};
     var cr=[0,1,2,3,4].map(function(i){return crystal(101+i*13,64)});
     var crd=cr.map(function(c){var o=lowc(c.width,c.height),x=o.getContext("2d");x.globalAlpha=.35;x.drawImage(c,1,1.4);x.globalAlpha=1;x.filter="brightness(0.82) sepia(.2) hue-rotate(180deg)";x.drawImage(c,0,0);return o});
@@ -234,12 +236,25 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});
 function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
   if(!box){box=D.createElement("div");box.id="sora";box.setAttribute("aria-hidden","true");D.body.insertBefore(box,D.body.firstChild)}
-  box.innerHTML="";box.style.height=h+"px";W0=w;
-  var Y=kPrep(w,h,nt);function lay(c,css){var d=D.createElement("div");d.className="sol2";c.style.cssText="position:absolute;top:0;height:100%;"+css;d.appendChild(c);box.appendChild(d);return d}
+  box.style.height=h+"px";W0=w;var tok=++PT,ck=SCK(w,h,nt);
+  cGet(ck,function(C){if(tok!==PT)return;build(w,h,nt,C,ck)})}
+function build(w,h,nt,C,ck){box.innerHTML="";
+  var Y=kPrep(w,h,nt,C);function lay(c,css){var d=D.createElement("div");d.className="sol2";c.style.cssText="position:absolute;top:0;height:100%;"+css;d.appendChild(c);box.appendChild(d);return d}
   lay(Y.sky,"left:0;width:100%");var ci=lay(Y.ci,"left:0;width:200%");Y.ci.className="cl";var far=lay(Y.far,"left:-15%;width:130%;top:-5%"),near=lay(Y.near,"left:-15%;width:130%;top:-5%");
   var B=lowc(w*NBD,h*NBD);B.className="sopt";box.appendChild(B);var X=B.getContext("2d");
   KS={w:w,h:h,nt:nt,Y:Y,ci:ci,far:far,near:near,X:X};Y.t=0;
+  if(!box.dataset.in){box.dataset.in=1;box.style.opacity=0;requestAnimationFrame(function(){box.style.transition="opacity .45s ease";box.style.opacity=1})}
+  if(!C&&!Y.sea)setTimeout(function(){cPut(ck,Y)},1200);
   if(!raf)raf=requestAnimationFrame(tick)}
+/* 空の4枚をスマホに覚えさせる（Cache Storage・その日・季節・昼夜・ページの種類・画面の幅ごと。日が変わったら古い物は消す） */
+var PT=0,CN="sora-v1",LAYS=["sky","ci","far","near"];
+function SCK(w,h,nt){var d=new Date();return "/__sora/"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+"/"+SEASON+(nt?"n":"d")+"-"+K+"-"+w+"x"+h+"@"+NBD}
+function cGet(ck,cb){var done=0,fin=function(C){if(!done){done=1;cb(C)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},700);
+  try{caches.open(CN).then(function(c){return Promise.all(LAYS.map(function(n){return c.match(ck+"/"+n)}))}).then(function(R){if(R.some(function(x){return !x}))return null;
+    return Promise.all(R.map(function(x){return x.blob()})).then(function(B){return Promise.all(B.map(function(b){return createImageBitmap(b)}))}).then(function(I){var C={};LAYS.forEach(function(n,i){C[n]=I[i]});return C})}).then(fin,function(){fin(null)})}catch(e){fin(null)}}
+function cPut(ck,Y){if(!window.caches||!Y.sky.toBlob)return;try{caches.open(CN).then(function(c){
+  c.keys().then(function(ks){var day=ck.split("/")[2];ks.forEach(function(q){if(/\/__sora\/\d{4}-/.test(q.url)&&q.url.indexOf("/__sora/"+day+"/")<0)c.delete(q)})});
+  LAYS.forEach(function(n){Y[n].toBlob(function(b){if(b)c.put(ck+"/"+n,new Response(b,{headers:{"Content-Type":"image/png"}}))},"image/png")})}).catch(function(){})}catch(e){}}
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
@@ -276,13 +291,18 @@ function doorSky(c){var r=c.getBoundingClientRect(),W=r.width,H=r.height,s=c.get
   if(s==="ie"){[[.2,'#2A3A72',.6],[.35,'#18234F',.85],[.5,'#0B1236',1]].forEach(function(L){var bx=-10;while(bx<W){var bw=8+rnd()*22,bh=H*(.06+rnd()*L[0]*.55),top=H-bh-(1-L[2])*H*.12;x.fillStyle=L[1];x.fillRect(bx,top,bw,bh+H);
       for(var yy=top+3;yy<H;yy+=5)for(var xx=bx+2;xx<bx+bw-2;xx+=4)if(rnd()<.22*L[2]){var w2=rnd();x.fillStyle="rgba(255,"+(190+w2*50|0)+","+(120+w2*70|0)+","+((.3+rnd()*.6)*L[2])+")";x.fillRect(xx,yy,1.6,1.6)}bx+=bw+rnd()*3}});
     var cg=x.createRadialGradient(W*.5,H,0,W*.5,H,W*.7);cg.addColorStop(0,"rgba(255,190,120,.25)");cg.addColorStop(1,"rgba(255,190,120,0)");x.fillStyle=cg;x.fillRect(0,0,W,H)}
-  else if(s==="ka"){for(var i=0;i<26;i++){var px=rnd()*W*.6,py=rnd()*H*.5,rr=14+rnd()*34;x.save();x.filter="blur(7px)";x.translate(px,py);x.rotate(rnd()*6);x.scale(1,.45);x.fillStyle="rgba(8,40,30,"+(.08+rnd()*.12)+")";x.beginPath();x.arc(0,0,rr,0,7);x.fill();x.restore()}
+  else if(s==="ka"){/* 12/2 owner「最初開いた時ラグい」：葉の影26個を1枚に描いてから1回だけぼかす（前は26回ぼかしていた） */var lf=lowc(W,H),lx=lf.getContext("2d");for(var i=0;i<26;i++){var px=rnd()*W*.6,py=rnd()*H*.5,rr=14+rnd()*34;lx.save();lx.translate(px,py);lx.rotate(rnd()*6);lx.scale(1,.45);lx.fillStyle="rgba(8,40,30,"+(.08+rnd()*.12)+")";lx.beginPath();lx.arc(0,0,rr,0,7);lx.fill();lx.restore()}x.save();x.filter="blur(7px)";x.drawImage(lf,0,0,W,H);x.restore();
     for(i=0;i<14;i++){px=W*.45+rnd()*W*.55;py=rnd()*H*.8;rr=.5+rnd()*1.1;var mg=x.createRadialGradient(px,py,0,px,py,rr*4);mg.addColorStop(0,"rgba(255,252,220,.85)");mg.addColorStop(1,"rgba(255,252,220,0)");x.fillStyle=mg;x.beginPath();x.arc(px,py,rr*4,0,7);x.fill()}}
   else{var cx=W*.78,tp=H*.2,gw=52,gh=H*.66,gg=x.createLinearGradient(0,tp,0,tp+gh);gg.addColorStop(0,"rgba(255,236,226,.15)");gg.addColorStop(1,"rgba(255,236,226,.85)");x.save();x.globalCompositeOperation="screen";
     var sp=x.createRadialGradient(cx,tp+gh,0,cx,tp+gh,W*.6);sp.addColorStop(0,"rgba(255,214,200,.6)");sp.addColorStop(1,"rgba(255,214,200,0)");x.fillStyle=sp;x.fillRect(0,0,W,H);
     x.shadowColor="rgba(255,214,226,.95)";x.shadowBlur=34;x.fillStyle=gg;x.beginPath();x.moveTo(cx-gw/2,tp+gw/2);x.arc(cx,tp+gw/2,gw/2,Math.PI,0);x.lineTo(cx+gw/2,tp+gh);x.lineTo(cx-gw/2,tp+gh);x.fill();x.shadowBlur=0;
     x.fillStyle="rgba(255,226,214,.25)";x.beginPath();x.moveTo(cx-gw/2,tp+gh);x.lineTo(cx+gw/2,tp+gh);x.lineTo(cx+gw*2.2,H);x.lineTo(cx-gw*2.2,H);x.fill();x.restore();
     for(i=0;i<36;i++){x.fillStyle="rgba(255,235,245,"+(.25+rnd()*.6)+")";x.beginPath();x.arc(cx-90+rnd()*180,tp+rnd()*(H-tp),.4+rnd()*1.4,0,7);x.fill()}}}
+/* 扉の空も一度描いたらスマホに覚えさせる（毎回描くと開いた時に約1秒止まっていた） */
+function doorSkyC(c){var r=c.getBoundingClientRect(),W=r.width,H=r.height,dp=Math.min(devicePixelRatio||1,2);if(!W)return;var ck="/__sora/door-v2/"+c.getAttribute("data-s")+"-"+Math.round(W)+"x"+Math.round(H)+"@"+dp;
+  cOne(ck,function(b){if(b){var x=size(c,W,H,dp);x.drawImage(b,0,0,W,H)}else{doorSky(c);setTimeout(function(){if(c.toBlob&&window.caches)c.toBlob(function(bl){if(bl)caches.open(CN).then(function(q){q.put(ck,new Response(bl,{headers:{"Content-Type":"image/png"}}))}).catch(function(){})},"image/png")},900)}})}
+function cOne(ck,cb){var done=0,fin=function(v){if(!done){done=1;cb(v)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},500);
+  try{caches.open(CN).then(function(c){return c.match(ck)}).then(function(r){return r?r.blob().then(function(b){return createImageBitmap(b)}):null}).then(fin,function(){fin(null)})}catch(e){fin(null)}}
 function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_||!M||!S_.data||!S_.data.od||!S_.data.ie||!S_.data.kau||!S_.data.kai||D.querySelector(".sodr"))return;
   var d=S_.data,rn=(S_.reg&&S_.reg.n)||"関西",ph=(d.od.ph||[])[0],AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
    wd=["SUN","MON","TUE","WED","THU","FRI","SAT"],t=new Date(),dt=wd[t.getDay()]+" "+(t.getMonth()+1)+"."+t.getDate()+" — "+(rn==="関西"?"KANSAI":"KANTO");
@@ -294,7 +314,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",'<canvas data-s="kt"></canvas>')+
    '</div><div class="sohi"><b>はじめての方へ</b><br>'+S_.reg.brand+' は、'+rn+'のくらしを4冊のノートにまとめたサイトです。空は季節で変わります。迷ったら、下のバーの「ホーム」でいつでもここに戻れます。</div></section>';
   M.insertBefore(D.createRange().createContextualFragment(h),M.firstChild);H.classList.add("sotop");
-  [].forEach.call(D.querySelectorAll(".sod canvas"),doorSky);
+  [].forEach.call(D.querySelectorAll(".sod canvas"),doorSkyC);
   D.addEventListener("pointerdown",function(e){var o=e.target.closest&&e.target.closest(".sod");if(!o)return;var r=o.getBoundingClientRect();o.style.setProperty("--mx",(e.clientX-r.left)+"px");o.style.setProperty("--my",(e.clientY-r.top)+"px");o.classList.add("lit");setTimeout(function(){o.classList.remove("lit")},420)})}
 css.textContent+="\n"+[
 "html.sotop #main>*:not(.sodr):not(.ix){display:none}",
@@ -329,7 +349,7 @@ css.textContent+="\n"+[
 "html.sora .lrs{background:rgba(255,255,255,.95);border-radius:20px;padding:0 14px;position:relative;z-index:1}",
 "html.sora.nt .lrs{background:rgba(16,16,26,.93)}"
 ].join("\n");
-function all(){strip();home();paint();doors();var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
+function all(){strip();home();doors();/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
