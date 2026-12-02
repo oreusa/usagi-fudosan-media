@@ -263,6 +263,18 @@ def odekake():
         if fee: it['fe'] = fee
         if fee and fee.startswith('無料'): it['f'] = 1
         ky.append(fin(it, n))
+    # 12/2 owner「おでかけ少なくね」：関西のおでかけ一覧はイルミ・紅葉を入れていなかった（関東は入れている）→ 関東と同じに、開催中・これからのイルミ・紅葉も一覧と府県の一覧に入れる（items そのものは変えない）
+    _sn = {norm(i['t']) for i in items}; items2 = list(items)
+    for x in il + ky:
+        if norm(x['t']) in _sn or not x.get('e'): continue
+        _sn.add(norm(x['t'])); items2.append(x)
+    print('odekake items（イルミ・紅葉こみ）', len(items2))
+    write('odekake', '関西おでかけリスト｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE', cfg, {'items': items2, 'icons': icons, 'map': MAP})
+    for p_ in SLUG:
+        n = sum(1 for i in items2 if i['p'] == p_)
+        page('odekake-' + SLUG[p_], '/odekake-' + SLUG[p_], f'{p_}のおでかけ・イベント（{PFULL[p_]}）｜開催中・今週末｜TOWN NOTE',
+             f'{PFULL[p_]}のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。',
+             {'h1': f'{p_}のおでかけ・イベント', 'sub': f'{PFULL[p_]}・{n}件', 'p': p_}, items2, '/odekake')
     def prange(t):
         mm = re.findall(r'(\d+)月(上旬|初旬|中旬|下旬|末)', t)
         if not mm: return None
