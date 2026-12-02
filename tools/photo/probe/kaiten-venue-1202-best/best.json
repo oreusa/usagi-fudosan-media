@@ -1,0 +1,574 @@
+[
+ {
+  "name": "ららぽーと堺",
+  "theme": "",
+  "entity": null,
+  "cand": []
+ },
+ {
+  "name": "ららぽーと和泉",
+  "theme": "",
+  "entity": {
+   "id": "Q22120856",
+   "label": "ららぽーと和泉",
+   "cat": "LaLaport Izumi",
+   "p18": "Lalaportizumi.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:Lalaportizumi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lalaportizumi.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lalaportizumi.jpg/1280px-Lalaportizumi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Merie",
+    "w": 5472,
+    "h": 3648,
+    "score": 37.2,
+    "why": [
+     "代表の写真"
+    ],
+    "vis": 0,
+    "file": "001-0.jpg"
+   },
+   {
+    "title": "File:LaLaport izumi building.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LaLaport_izumi_building.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/LaLaport_izumi_building.jpg/1280px-LaLaport_izumi_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Merie",
+    "w": 5472,
+    "h": 3648,
+    "score": 35.2,
+    "why": [],
+    "vis": 0,
+    "file": "001-1.jpg"
+   },
+   {
+    "title": "File:LaLaport izumi 1711.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LaLaport_izumi_1711.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/LaLaport_izumi_1711.jpg/1280px-LaLaport_izumi_1711.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Merie",
+    "w": 5472,
+    "h": 3648,
+    "score": 29.2,
+    "why": [],
+    "vis": 0,
+    "file": "001-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "イオンモール姫路大津",
+  "theme": "",
+  "entity": {
+   "id": "Q11286117",
+   "label": "イオンモール姫路大津",
+   "cat": "AEON MALL Himeji-Otsu",
+   "p18": ""
+  },
+  "cand": [
+   {
+    "title": "File:イオンモール姫路大津(外観).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5(%E5%A4%96%E8%A6%B3).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5%28%E5%A4%96%E8%A6%B3%29.jpg/1280px-%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5%28%E5%A4%96%E8%A6%B3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "壁紙の色",
+    "w": 4032,
+    "h": 3024,
+    "score": 28.3,
+    "why": [],
+    "vis": 0,
+    "file": "002-0.jpg"
+   },
+   {
+    "title": "File:イオン姫路大津 外観 20190625.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%82%AA%E3%83%B3%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5_%E5%A4%96%E8%A6%B3_20190625.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/%E3%82%A4%E3%82%AA%E3%83%B3%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5_%E5%A4%96%E8%A6%B3_20190625.jpg/1280px-%E3%82%A4%E3%82%AA%E3%83%B3%E5%A7%AB%E8%B7%AF%E5%A4%A7%E6%B4%A5_%E5%A4%96%E8%A6%B3_20190625.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Hiromasa057",
+    "w": 4032,
+    "h": 3024,
+    "score": 28.3,
+    "why": [],
+    "vis": 0,
+    "file": "002-1.jpg"
+   },
+   {
+    "title": "File:ÆON MALL Himeji Otsu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%86ON_MALL_Himeji_Otsu.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/%C3%86ON_MALL_Himeji_Otsu.jpg/1280px-%C3%86ON_MALL_Himeji_Otsu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tokumeigakarinoaoshima",
+    "w": 5280,
+    "h": 1920,
+    "score": 28.0,
+    "why": [],
+    "vis": 0,
+    "file": "002-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "阪神梅田本店",
+  "theme": "",
+  "entity": {
+   "id": "Q137925334",
+   "label": "阪神百貨店梅田本店",
+   "cat": "",
+   "p18": "阪神百貨店本店2.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:阪神百貨店本店2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%E5%BA%97%E6%9C%AC%E5%BA%972.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%E5%BA%97%E6%9C%AC%E5%BA%972.jpg/1280px-%E9%98%AA%E7%A5%9E%E7%99%BE%E8%B2%A8%E5%BA%97%E6%9C%AC%E5%BA%972.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "小田急4000系ファン",
+    "w": 3520,
+    "h": 1980,
+    "score": 41.4,
+    "why": [
+     "代表の写真"
+    ],
+    "vis": 0,
+    "file": "003-0.jpg"
+   }
+  ]
+ },
+ {
+  "name": "あべのキューズモール",
+  "theme": "",
+  "entity": null,
+  "cand": []
+ },
+ {
+  "name": "あべのハルカス",
+  "theme": "",
+  "entity": {
+   "id": "Q16318627",
+   "label": "あべのハルカス",
+   "cat": "Abeno Harukas",
+   "p18": "Abeno Harukas Osaka Japan01-r.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:Osaka Skyline from Abeno Harukas 20260505 115626 UTC+9 75 mm.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Skyline_from_Abeno_Harukas_20260505_115626_UTC%2B9_75_mm.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Osaka_Skyline_from_Abeno_Harukas_20260505_115626_UTC%2B9_75_mm.jpg/1280px-Osaka_Skyline_from_Abeno_Harukas_20260505_115626_UTC%2B9_75_mm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Loggieloggie",
+    "w": 16320,
+    "h": 12288,
+    "score": 39.2,
+    "why": [],
+    "vis": 0,
+    "file": "005-0.jpg"
+   },
+   {
+    "title": "File:View from Abeno Harkus- 2024 Jan 1 various 22 37 51 882000.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Abeno_Harkus-_2024_Jan_1_various_22_37_51_882000.jpeg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/View_from_Abeno_Harkus-_2024_Jan_1_various_22_37_51_882000.jpeg/1280px-View_from_Abeno_Harkus-_2024_Jan_1_various_22_37_51_882000.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nesnad",
+    "w": 16212,
+    "h": 3762,
+    "score": 37.1,
+    "why": [],
+    "vis": 0,
+    "file": "005-1.jpg"
+   },
+   {
+    "title": "File:Osaka Skyline from Abeno Harukas 20260505 121829 UTC+9 23 mm.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Skyline_from_Abeno_Harukas_20260505_121829_UTC%2B9_23_mm.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Osaka_Skyline_from_Abeno_Harukas_20260505_121829_UTC%2B9_23_mm.jpg/1280px-Osaka_Skyline_from_Abeno_Harukas_20260505_121829_UTC%2B9_23_mm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC0",
+    "artist": "Loggieloggie",
+    "w": 8192,
+    "h": 6144,
+    "score": 36.8,
+    "why": [],
+    "vis": 0,
+    "file": "005-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "天王寺ミオ",
+  "theme": "",
+  "entity": {
+   "id": "Q11442970",
+   "label": "天王寺ミオ",
+   "cat": "Tennoji MIO",
+   "p18": "TENNOJI MIO.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:TENNOJI MIO.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TENNOJI_MIO.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/TENNOJI_MIO.jpg/1280px-TENNOJI_MIO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tokumeigakarinoaoshima",
+    "w": 2560,
+    "h": 1920,
+    "score": 40.8,
+    "why": [
+     "代表の写真"
+    ],
+    "vis": 0,
+    "file": "006-0.jpg"
+   },
+   {
+    "title": "File:View from Tennoji Mio Building (northwest).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Tennoji_Mio_Building_(northwest).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/View_from_Tennoji_Mio_Building_%28northwest%29.jpg/1280px-View_from_Tennoji_Mio_Building_%28northwest%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "そらみみ",
+    "w": 3952,
+    "h": 2964,
+    "score": 34.3,
+    "why": [],
+    "vis": 0,
+    "file": "006-1.jpg"
+   },
+   {
+    "title": "File:View from Tennoji Mio Building (west).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Tennoji_Mio_Building_(west).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/View_from_Tennoji_Mio_Building_%28west%29.jpg/1280px-View_from_Tennoji_Mio_Building_%28west%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "そらみみ",
+    "w": 3966,
+    "h": 2975,
+    "score": 34.3,
+    "why": [],
+    "vis": 0,
+    "file": "006-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "なんばスカイオ",
+  "theme": "",
+  "entity": {
+   "id": "Q70298278",
+   "label": "なんばスカイオ",
+   "cat": "NAMBA Sky'O",
+   "p18": "Namba SkyO on 26th April 2019.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:Sumitomo Mitsui Banking Corporation Namba Branch & Taisho-ku Branch & Tengachaya Branch.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sumitomo_Mitsui_Banking_Corporation_Namba_Branch_%26_Taisho-ku_Branch_%26_Tengachaya_Branch.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sumitomo_Mitsui_Banking_Corporation_Namba_Branch_%26_Taisho-ku_Branch_%26_Tengachaya_Branch.jpg/1280px-Sumitomo_Mitsui_Banking_Corporation_Namba_Branch_%26_Taisho-ku_Branch_%26_Tengachaya_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 4.0",
+    "artist": "Suikotei",
+    "w": 4520,
+    "h": 3394,
+    "score": 28.7,
+    "why": [],
+    "vis": 0,
+    "file": "007-0.jpg"
+   },
+   {
+    "title": "File:PRONTO Namba SkyO shop.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PRONTO_Namba_SkyO_shop.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/PRONTO_Namba_SkyO_shop.jpg/1280px-PRONTO_Namba_SkyO_shop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tokumeigakarinoaoshima",
+    "w": 2560,
+    "h": 1920,
+    "score": 26.8,
+    "why": [],
+    "vis": 0,
+    "file": "007-1.jpg"
+   },
+   {
+    "title": "File:PRONTO Namba SkyO store.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PRONTO_Namba_SkyO_store.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/PRONTO_Namba_SkyO_store.jpg/1280px-PRONTO_Namba_SkyO_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tokumeigakarinoaoshima",
+    "w": 2560,
+    "h": 1920,
+    "score": 26.8,
+    "why": [],
+    "vis": 0,
+    "file": "007-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "大丸心斎橋店",
+  "theme": "",
+  "entity": {
+   "id": "Q138025934",
+   "label": "大丸心斎橋店",
+   "cat": "",
+   "p18": "DAIMARU SHINSAIBASHI MISE.jpg"
+  },
+  "cand": []
+ },
+ {
+  "name": "高島屋大阪店",
+  "theme": "",
+  "entity": {
+   "id": "Q108836761",
+   "label": "髙島屋大阪店",
+   "cat": "Takashimaya Osaka",
+   "p18": ""
+  },
+  "cand": [
+   {
+    "title": "File:緊急事態宣言下の大阪 (51137796294).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%B7%8A%E6%80%A5%E4%BA%8B%E6%85%8B%E5%AE%A3%E8%A8%80%E4%B8%8B%E3%81%AE%E5%A4%A7%E9%98%AA_(51137796294).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%E7%B7%8A%E6%80%A5%E4%BA%8B%E6%85%8B%E5%AE%A3%E8%A8%80%E4%B8%8B%E3%81%AE%E5%A4%A7%E9%98%AA_%2851137796294%29.jpg/1280px-%E7%B7%8A%E6%80%A5%E4%BA%8B%E6%85%8B%E5%AE%A3%E8%A8%80%E4%B8%8B%E3%81%AE%E5%A4%A7%E9%98%AA_%2851137796294%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "nagi usano from Tokyo, Japan",
+    "w": 6123,
+    "h": 4082,
+    "score": 35.6,
+    "why": [],
+    "vis": 0,
+    "file": "009-0.jpg"
+   },
+   {
+    "title": "File:大海老フライ (37686899324).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%B5%B7%E8%80%81%E3%83%95%E3%83%A9%E3%82%A4_(37686899324).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E5%A4%A7%E6%B5%B7%E8%80%81%E3%83%95%E3%83%A9%E3%82%A4_%2837686899324%29.jpg/1280px-%E5%A4%A7%E6%B5%B7%E8%80%81%E3%83%95%E3%83%A9%E3%82%A4_%2837686899324%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "Kent Wang from London, United Kingdom",
+    "w": 5472,
+    "h": 3648,
+    "score": 35.2,
+    "why": [],
+    "vis": 0,
+    "file": "009-1.jpg"
+   },
+   {
+    "title": "File:高島屋東別館 - panoramio (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%B3%B6%E5%B1%8B%E6%9D%B1%E5%88%A5%E9%A4%A8_-_panoramio_(1).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/%E9%AB%98%E5%B3%B6%E5%B1%8B%E6%9D%B1%E5%88%A5%E9%A4%A8_-_panoramio_%281%29.jpg/1280px-%E9%AB%98%E5%B3%B6%E5%B1%8B%E6%9D%B1%E5%88%A5%E9%A4%A8_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "optical_frog",
+    "w": 2304,
+    "h": 1728,
+    "score": 32.4,
+    "why": [],
+    "vis": 0,
+    "file": "009-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "新大阪駅",
+  "theme": "",
+  "entity": {
+   "id": "Q801438",
+   "label": "新大阪駅",
+   "cat": "Shin-Osaka Station",
+   "p18": "Shin-Ōsaka Station.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:Shin-Osaka Hankyu Building 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shin-Osaka_Hankyu_Building_01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Shin-Osaka_Hankyu_Building_01.jpg/1280px-Shin-Osaka_Hankyu_Building_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Mr.Asylum",
+    "w": 5472,
+    "h": 3648,
+    "score": 35.2,
+    "why": [],
+    "vis": 0,
+    "file": "010-0.jpg"
+   },
+   {
+    "title": "File:Shin-Osaka Hankyu Building 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shin-Osaka_Hankyu_Building_02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Shin-Osaka_Hankyu_Building_02.jpg/1280px-Shin-Osaka_Hankyu_Building_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Mr.Asylum",
+    "w": 5472,
+    "h": 3648,
+    "score": 35.2,
+    "why": [],
+    "vis": 0,
+    "file": "010-1.jpg"
+   },
+   {
+    "title": "File:Shin Osaka Hankyu Building.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shin_Osaka_Hankyu_Building.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Shin_Osaka_Hankyu_Building.jpg/1280px-Shin_Osaka_Hankyu_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "ウィキ新幹線画像プロジェクト参加中年男",
+    "w": 4000,
+    "h": 3000,
+    "score": 28.3,
+    "why": [],
+    "vis": 0,
+    "file": "010-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "三宮",
+  "theme": "",
+  "entity": {
+   "id": "Q14616729",
+   "label": "三ノ宮駅",
+   "cat": "Sannomiya Station (JR West)",
+   "p18": "JR Sannomiya Central Concourse.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:JR三ノ宮駅とオーパ Sannomiya Sta. ^ OPA - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%AA%E3%83%BC%E3%83%91_Sannomiya_Sta._%5E_OPA_-_panoramio.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%AA%E3%83%BC%E3%83%91_Sannomiya_Sta._%5E_OPA_-_panoramio.jpg/1280px-JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%AA%E3%83%BC%E3%83%91_Sannomiya_Sta._%5E_OPA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "iloverjoa",
+    "w": 2816,
+    "h": 2112,
+    "score": 33.1,
+    "why": [],
+    "vis": 0,
+    "file": "011-0.jpg"
+   },
+   {
+    "title": "File:JR三ノ宮駅とシティタワー神戸三宮 JR Kobe Sta. ^ City tower Kobe Sannomiya - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%B7%E3%83%86%E3%82%A3%E3%82%BF%E3%83%AF%E3%83%BC%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE_JR_Kobe_Sta._%5E_City_tower_Kobe_Sannomiya_-_panoramio.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%B7%E3%83%86%E3%82%A3%E3%82%BF%E3%83%AF%E3%83%BC%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE_JR_Kobe_Sta._%5E_City_tower_Kobe_Sannomiya_-_panoramio.jpg/1280px-JR%E4%B8%89%E3%83%8E%E5%AE%AE%E9%A7%85%E3%81%A8%E3%82%B7%E3%83%86%E3%82%A3%E3%82%BF%E3%83%AF%E3%83%BC%E7%A5%9E%E6%88%B8%E4%B8%89%E5%AE%AE_JR_Kobe_Sta._%5E_City_tower_Kobe_Sannomiya_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "iloverjoa",
+    "w": 2816,
+    "h": 2112,
+    "score": 33.1,
+    "why": [],
+    "vis": 0,
+    "file": "011-1.jpg"
+   },
+   {
+    "title": "File:Sannomiya - panoramio (80).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sannomiya_-_panoramio_(80).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Sannomiya_-_panoramio_%2880%29.jpg/1280px-Sannomiya_-_panoramio_%2880%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "DVMG",
+    "w": 2048,
+    "h": 1536,
+    "score": 32.0,
+    "why": [],
+    "vis": 0,
+    "file": "011-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "なんば駅",
+  "theme": "",
+  "entity": {
+   "id": "Q945659",
+   "label": "JR難波駅",
+   "cat": "JR-Namba Station",
+   "p18": "JR難波駅駅舎が入居する「OCAT」 2022.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:JR難波駅駅舎が入居する「OCAT」 2022.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:JR%E9%9B%A3%E6%B3%A2%E9%A7%85%E9%A7%85%E8%88%8E%E3%81%8C%E5%85%A5%E5%B1%85%E3%81%99%E3%82%8B%E3%80%8COCAT%E3%80%8D_2022.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/JR%E9%9B%A3%E6%B3%A2%E9%A7%85%E9%A7%85%E8%88%8E%E3%81%8C%E5%85%A5%E5%B1%85%E3%81%99%E3%82%8B%E3%80%8COCAT%E3%80%8D_2022.jpg/1280px-JR%E9%9B%A3%E6%B3%A2%E9%A7%85%E9%A7%85%E8%88%8E%E3%81%8C%E5%85%A5%E5%B1%85%E3%81%99%E3%82%8B%E3%80%8COCAT%E3%80%8D_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "ほっきー",
+    "w": 4032,
+    "h": 3024,
+    "score": 36.3,
+    "why": [
+     "代表の写真"
+    ],
+    "vis": 0,
+    "file": "012-0.jpg"
+   },
+   {
+    "title": "File:JR関西線 JR難波駅 JR-Namba station 2013.2.13 - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:JR%E9%96%A2%E8%A5%BF%E7%B7%9A_JR%E9%9B%A3%E6%B3%A2%E9%A7%85_JR-Namba_station_2013.2.13_-_panoramio.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/JR%E9%96%A2%E8%A5%BF%E7%B7%9A_JR%E9%9B%A3%E6%B3%A2%E9%A7%85_JR-Namba_station_2013.2.13_-_panoramio.jpg/1280px-JR%E9%96%A2%E8%A5%BF%E7%B7%9A_JR%E9%9B%A3%E6%B3%A2%E9%A7%85_JR-Namba_station_2013.2.13_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "Nankou Oronain (as36…",
+    "w": 4352,
+    "h": 3264,
+    "score": -5.4,
+    "why": [
+     "記録写真"
+    ],
+    "vis": 0,
+    "file": "012-1.jpg"
+   },
+   {
+    "title": "File:ミニテーブル (2788510097).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB_(2788510097).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E3%83%9F%E3%83%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB_%282788510097%29.jpg/1280px-%E3%83%9F%E3%83%8B%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB_%282788510097%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 2.0",
+    "artist": "Craig Anderson",
+    "w": 3072,
+    "h": 2304,
+    "score": -6.6,
+    "why": [
+     "記録写真"
+    ],
+    "vis": 0,
+    "file": "012-2.jpg"
+   }
+  ]
+ },
+ {
+  "name": "京都ヨドバシ",
+  "theme": "",
+  "entity": {
+   "id": "Q11374827",
+   "label": "京都ヨドバシ",
+   "cat": "Kyoto-Yodobashi",
+   "p18": "Kyoto Yodobashi Bldg 20101106-001.jpg"
+  },
+  "cand": [
+   {
+    "title": "File:Kyoto Yodobashi Bldg 20101106-001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kyoto_Yodobashi_Bldg_20101106-001.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Kyoto_Yodobashi_Bldg_20101106-001.jpg/1280px-Kyoto_Yodobashi_Bldg_20101106-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 3.0",
+    "artist": "J o",
+    "w": 3255,
+    "h": 2170,
+    "score": 41.4,
+    "why": [
+     "代表の写真"
+    ],
+    "vis": 0,
+    "file": "013-0.jpg"
+   },
+   {
+    "title": "File:At Kyoto 2024 581.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Kyoto_2024_581.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/At_Kyoto_2024_581.jpg/1280px-At_Kyoto_2024_581.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY-SA 4.0",
+    "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+    "w": 6960,
+    "h": 4640,
+    "score": 36.0,
+    "why": [],
+    "vis": 0,
+    "file": "013-1.jpg"
+   },
+   {
+    "title": "File:サーティワン京都ヨドバシ - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%82%B5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%AF%E3%83%B3%E4%BA%AC%E9%83%BD%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7_-_panoramio.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/%E3%82%B5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%AF%E3%83%B3%E4%BA%AC%E9%83%BD%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7_-_panoramio.jpg/1280px-%E3%82%B5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%AF%E3%83%B3%E4%BA%AC%E9%83%BD%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "license": "CC BY 3.0",
+    "artist": "Bohao Zhao",
+    "w": 3841,
+    "h": 2882,
+    "score": 34.2,
+    "why": [],
+    "vis": 0,
+    "file": "013-2.jpg"
+   }
+  ]
+ }
+]
