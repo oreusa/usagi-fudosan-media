@@ -1081,5 +1081,71 @@
    "kyotomiyama"
   ],
   "auto": 1
+ },
+ "特集展示 雛まつりと人形": {
+  "acc": [
+   "kyotonatmuseum"
+  ],
+  "auto": 1
+ },
+ "第61回 京の冬の旅": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "2027南京町春節祭": {
+  "acc": [
+   "nankinmachi"
+  ],
+  "auto": 1
+ },
+ "あわじグリーン館 特別展ウィンターガーデン": {
+  "acc": [
+   "Awaji_botanicalg"
+  ],
+  "auto": 1
+ },
+ "大ゴッホ展 アルルの跳ね橋": {
+  "acc": [
+   "2025gogh2028"
+  ],
+  "auto": 1
+ },
+ "六甲山スノーパーク 冬季営業": {
+  "acc": [
+   "rokkosan_snow_park"
+  ],
+  "auto": 1
+ },
+ "鉢伏雪まつり": {
+  "acc": [
+   "yabu.info"
+  ],
+  "auto": 1
+ },
+ "ウインターカーニバル": {
+  "acc": [
+   "atpress_official"
+  ],
+  "auto": 1
+ },
+ "さきしまコスモタワー展望台 2027年初日の出特別鑑賞": {
+  "acc": [
+   "costakun_252m_tenboudai"
+  ],
+  "auto": 1
+ },
+ "ハルカス300 初日の出鑑賞 特別営業": {
+  "acc": [
+   "harukas300"
+  ],
+  "auto": 1
+ },
+ "Applause Tower Christmas Tree 2026「Secret dinner party」": {
+  "acc": [
+   "nsm_gospel"
+  ],
+  "auto": 1
  }
 }
