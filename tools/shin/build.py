@@ -2,6 +2,8 @@
 今の作り（links/index.html に何枚も上から貼る形）とは別に、1から作る新しい土台。URL は /shin/〜。
 共通の土台＝links/shin/shin.css・shin.js（空・頭・下のバー・MENU・板）。ページの中身＝links/shin/<page>.js。
 python3 tools/shin/build.py"""
+import importlib.util as _ogu, os as _ogo
+_ogs = _ogu.spec_from_file_location("og_sec", _ogo.path.join(_ogo.path.dirname(_ogo.path.abspath(__file__)), "og_sec.py")); _ogm = _ogu.module_from_spec(_ogs); _ogs.loader.exec_module(_ogm); _ogsec = _ogm.sec  # 12/2 SNSの絵を分野ごとの夜空に
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import kyukan as KYU
@@ -112,7 +114,7 @@ def write(name, title, cfg, data, js=None):
     cfg['menu']['rel'] = [] if name.startswith('cover') else [r for r in REL if r[1] != SEC.get(m.get('k'), URL.get(name))]
     desc = cfg.pop('desc', '')
     head = (f'<meta name="description" content="{html.escape(desc)}">' if desc else '') + \
-        f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta property="og:image" content="{SITE}/assets/ogp.png"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
+        f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{SITE}/assets/og/{_ogsec(URL.get(name, "/shin/" + name))}.jpg"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
     page = (TPL.replace('__TITLE__', html.escape(title)).replace('__HEAD__', head).replace('__CFG__', J(cfg)).replace('__DATA__', J(data))
             .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
     # 11/20 検索の機械にも中身とリンクが見えるように、ページの下の「一覧」を HTML のまま（tools/shin/ix.py）

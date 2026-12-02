@@ -92,6 +92,9 @@ jobs:
       - name: fudosan watch
         # 11/16 不動産リストの新着さがし（国・府県・鉄道のお知らせから。足すのは月曜・木曜の 19:47 の回）
         run: python3 tools/fudosan_list/watch.py || true
+      - name: SNS の絵（og:image）を分野ごとの夜空に
+        # 12/2 owner「夜空で全部そろえる」：どの作り方のページも最後に分野の絵・大きい絵の札（tools/shin/og_sec.py）
+        run: python3 tools/shin/og_sec.py links || true
       - name: commit
         run: |
           git config user.name "link-stats bot"
