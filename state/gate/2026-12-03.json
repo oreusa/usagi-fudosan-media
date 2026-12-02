@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-03",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "堺筋線10駅で、1年にいちばん伸びたのは動物園前。+11.3%でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "032f4dfa7fa5e974",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪・天王寺MIOに「葬送のフリーレンCafe」、12/17（木）から",
+   "bad": [],
+   "warn": [],
+   "digest": "be19ea22be06a6c4",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "京都市の中古マンション、7〜9月の平均は3,661万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "41f920fdc8d7c7a1",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "2/14（日）まで、和歌山マリーナシティが夜に光っています。",
+   "bad": [],
+   "warn": [],
+   "digest": "d00a2bdd79e968bb",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "京都駅に「GOODSMILE POP UP STORE」、12/15（火）まで開催中",
+   "bad": [],
+   "warn": [],
+   "digest": "55debeef99c823ba",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "神戸・三宮に「ウェンディーズ・ファーストキッチン」、12/16（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "1c4b4d2130eb69f2",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/5（土）、大津市の堅田に、スーパー万代が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "9e3608837ec3fd1b",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "吹田・EXPOCITYの「OSAKA WHEEL」、12/15（火）に営業を再開",
+   "bad": [],
+   "warn": [],
+   "digest": "351f88797a74cf0a",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "JR奈良線の京都市内4駅、稲荷が東福寺を抜いて1位になりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "105b6ac5f744652e",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "12/5（土）から、大津・びわ湖大津館の冬のイルミネーション。",
+   "bad": [],
+   "warn": [],
+   "digest": "bb9499169cb8b171",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "12/12（土）、奈良・桜井市に、ネクステージ桜井店がグランドオープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "c96009590d7a6517",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "大阪・ルクア サウスに「SQUARE ENIX NEXUS」、12/23（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "dc116d4f29f30ef8",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "西宮北口駅は1日97,009人。となりの武庫之荘の2倍を超える駅でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "c70318b24b507f0b",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "京都・四条に「リカーマウンテン 京都四条通店」、12/17（木）14時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "1fdfee1b8d0d7472",
+   "x": true,
+   "th": false
+  }
+ }
+}
