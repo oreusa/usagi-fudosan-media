@@ -45,10 +45,18 @@ for name, head, times in YOTEI:
 # 12/2 owner「整理と管理しとけ」：ROOM は予定に加えて、夜が今ある回で1〜3件ずつ載せる（【月→夜】1202 1150）。22時を過ぎて0件なら ×
 ROOM_MIN = 30
 nr = sum(1 for l in text.splitlines() if l.lstrip("*# ").startswith("【夜 ROOM載せた】") and day in l)
-if nowm >= 22 * 60 and nr < ROOM_MIN and day >= "2026-12-03":
-    bad.append(f"× 夜 ROOM載せた：{nr}件（{day}・目安 {ROOM_MIN}件以上。【夜 ROOM載せず】の理由を見る）")
+# 12/2 17:00 owner「毎回漏れある・なんで治んないの」→ 22時まで待たず、夜のうさぎの回が1回終わるごとに5件ずつ増えているかを見る
+# （【月→夜】1202 1150：夜は自分の回ごとに5件。1回の報告行に何件か書くので、行の「#番号」も数える）
+nr_items = 0
+for l in text.splitlines():
+    if l.lstrip("*# ").startswith("【夜 ROOM載せた】") and day in l:
+        nr_items += max(1, len(re.findall(r"#\d{1,3}", l)))
+passed = sum(1 for t in YOTEI[0][2] if nowm >= int(t[:2]) * 60 + int(t[3:]) + YOYUU)
+need = 5 * passed if day >= "2026-12-02" else 0
+if (nowm >= 22 * 60 and nr_items < ROOM_MIN and day >= "2026-12-03") or nr_items < need:
+    bad.append(f"× 夜 ROOM載せた：{nr_items}件（{day}・うさぎの回 {passed}回ぶんの目安 {max(need, ROOM_MIN if nowm >= 22 * 60 else 0)}件。【夜 ROOM載せず】の理由を見て、その回に直す）")
 else:
-    rows.append(f"○ 夜 ROOM載せた：{nr}件")
+    rows.append(f"○ 夜 ROOM載せた：{nr_items}件")
 print("\n".join(rows))
 if bad:
     print("\n来ていない回：")
