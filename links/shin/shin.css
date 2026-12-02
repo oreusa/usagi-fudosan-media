@@ -1415,3 +1415,16 @@ html.nt .kd.on{color:#140E22}html.nt .kd.on small,html.nt .kd.on i,html.nt .kd.o
 .krw .ch{color:var(--sub);font-style:normal;font-size:18px}
 .kbx.off .kth{filter:grayscale(1);opacity:.7}
 .chip em{font-style:normal;font:600 11px Inter,system-ui,sans-serif;opacity:.6}
+/* 12/2 見直し（全97ページを昼夜で点検）：読みにくい色・小さすぎる字・押しにくい所 */
+.rkc .rv small,.rv small{font-size:max(11px,.45em)}
+.kd small,.kd i{font-size:11px}
+.ktz .kt-hj em,.kt-hj em{color:#1F6E57}
+html.nt .ktz .kt-hj em,html.nt .kt-hj em{color:#8FE3C4;background:rgba(127,217,182,.14)}
+.ktz .kt-hj em.x,.kt-hj em.x{color:#A3472B}
+html.nt .ktz .kt-hj em.x,html.nt .kt-hj em.x{color:#F2A585}
+.rkx .rkl small em.u,.u{color:#21765C}
+html.nt .rkx .rkl small em.u,html.nt .u{color:#7FD9B6}
+html.nt .kt-ci a{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:var(--ink)!important}
+.prb{border-radius:18px!important;border-color:var(--line)!important;background:var(--card,#fff)}
+.prb a{display:flex!important;align-items:center;min-height:44px}
+.kt-hj a[target="_blank"]{display:inline-block;padding:10px 0}

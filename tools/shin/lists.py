@@ -301,7 +301,10 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         c2 = copy.deepcopy(c)
         c2['nav'] = [{'t': 'おでかけ', 'ic': 'now', 'href': '/odekake'}, {'t': '家と土地', 'ic': 'find', 'href': '/fudosan-list'}, {'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': '開店閉店', 'ic': 'buy', 'href': '/kaiten'}]
         c2['menu'] = {'k': 'Town Note', 'items': [['トップ', '/', 1], ['おでかけ', '/odekake'], ['家と土地', '/fudosan-list'], ['おかいもの', '/okaimono'], ['開店・閉店', '/kaiten']], 'rel': []}
-        D2 = {'od': {'n': len(now), 'ph': pick_ph(lambda x: True, 5)},
+        # 12/2 表紙の「◯件 開催中」がおでかけのページ（イルミ・紅葉も入った一覧）の「いま開催中」と違った（70と132）→おでかけのページと同じ数え方に
+        try: n_od = sum(1 for x in dj('odekake')['items'] if x['s'] <= TD <= x['e'])
+        except Exception: n_od = len(now)
+        D2 = {'od': {'n': n_od, 'ph': pick_ph(lambda x: True, 5)},
                'ie': {'n': len(ie['towns']), 'tw': [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in tw]},
                'kau': {'n': len(kau['cats']), 'ks': ks},
                'kai': {'n': cn['soon'], 'x': ka},
