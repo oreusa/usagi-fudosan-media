@@ -1,3 +1,12 @@
-shots/ai-i2v/yomiuri1202/yl-09.mp4 shots/ai-i2v/yomiuri1202-up/yl-09.mp4
-shots/ai-i2v/yomiuri1202/yl-11.mp4 shots/ai-i2v/yomiuri1202-up/yl-11.mp4
-shots/ai-i2v/yomiuri1202/yl-12.mp4 shots/ai-i2v/yomiuri1202-up/yl-12.mp4
+shots/ai-i2v/osakajo1201/mu-o01.mp4 shots/ai-i2v/osakajo1201-up/mu-o01.mp4
+shots/ai-i2v/osakajo1201/mu-o02.mp4 shots/ai-i2v/osakajo1201-up/mu-o02.mp4
+shots/ai-i2v/osakajo1201/mu-o03.mp4 shots/ai-i2v/osakajo1201-up/mu-o03.mp4
+shots/ai-i2v/osakajo1201/mu-o04.mp4 shots/ai-i2v/osakajo1201-up/mu-o04.mp4
+shots/ai-i2v/osakajo1201/mu-o05.mp4 shots/ai-i2v/osakajo1201-up/mu-o05.mp4
+shots/ai-i2v/osakajo1201/mu-o06.mp4 shots/ai-i2v/osakajo1201-up/mu-o06.mp4
+shots/ai-i2v/osakajo1201/mu-o07.mp4 shots/ai-i2v/osakajo1201-up/mu-o07.mp4
+shots/ai-i2v/osakajo1201/mu-o08.mp4 shots/ai-i2v/osakajo1201-up/mu-o08.mp4
+shots/ai-i2v/osakajo1201/mu-o09.mp4 shots/ai-i2v/osakajo1201-up/mu-o09.mp4
+shots/ai-i2v/osakajo1201/mu-o10.mp4 shots/ai-i2v/osakajo1201-up/mu-o10.mp4
+shots/ai-i2v/osakajo1201/mu-o11.mp4 shots/ai-i2v/osakajo1201-up/mu-o11.mp4
+shots/ai-i2v/osakajo1201/mu-o12.mp4 shots/ai-i2v/osakajo1201-up/mu-o12.mp4
