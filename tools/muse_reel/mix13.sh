@@ -15,5 +15,5 @@ PY
 python3 tools/muse_reel/build6.py $K/spec.json $K/v.mp4 | tail -1
 D=($(cat $K/starts.txt)); IN=""; FC=""; L=""
 for i in $(seq 0 12); do ms=$(python3 -c "print(int(${D[$i]}*1000))"); n=$(printf %02d $i); IN="$IN -i $V/20-$n.wav"; FC="$FC[$((i+1)):a]aresample=48000,adelay=$ms|$ms,apad[v$i];"; L="$L[v$i]"; done
-ffmpeg -v error -y -i $K/v.mp4 $IN -filter_complex "${FC}${L}amix=inputs=13:normalize=0:duration=first[vo];[0:a]volume=0.28[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf 20 -preset slow -maxrate 12M -bufsize 24M -c:a aac -b:a 256k -movflags +faststart $OUT
+ffmpeg -v error -y -i $K/v.mp4 $IN -filter_complex "${FC}${L}amix=inputs=13:normalize=0:duration=first[vo];[0:a]volume=0.28[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf ${CRF:-20} -preset slow -maxrate ${MAXR:-12M} -bufsize 24M -c:a aac -b:a 256k -movflags +faststart $OUT
 ls -la $OUT
