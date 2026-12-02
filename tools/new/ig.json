@@ -1015,5 +1015,71 @@
    "moma_wakayama"
   ],
   "auto": 1
+ },
+ "紀州石神田辺梅林": {
+  "acc": [
+   "watashi_no_tanabe"
+  ],
+  "auto": 1
+ },
+ "泉都めぐりスカイバス白浜": {
+  "acc": [
+   "nankishirahama_navi"
+  ],
+  "auto": 1
+ },
+ "南部梅林": {
+  "acc": [
+   "minabe_kanko"
+  ],
+  "auto": 1
+ },
+ "グランスノー奥伊吹 冬季営業": {
+  "acc": [
+   "gransnow_okuibuki"
+  ],
+  "auto": 1
+ },
+ "第76回長浜盆梅展": {
+  "acc": [
+   "n_m_tourism_association"
+  ],
+  "auto": 1
+ },
+ "永々棟のひなまつり": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 東寺 五重塔初層公開": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "つなぐ ～雪と梅の宴～": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都 日本画新展 2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "旧三井家下鴨別邸 文化財特別講座": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "美山かやぶきの里 冬灯廊": {
+  "acc": [
+   "kyotomiyama"
+  ],
+  "auto": 1
  }
 }
