@@ -49,7 +49,9 @@ def PHM(f):
         json.dump(_PM, open(_PMF, 'w', encoding='utf-8'))
         return _PM[f]
     except Exception:
-        return _PM.get(f)
+        # 12/2 写真が無い時、古い短い値（4つ未満）を返して [3] で落ち、shin の全ページが作られていなかった → 足りない値は返さない
+        _v = _PM.get(f)
+        return _v if _v and len(_v) > 6 else None
 # 11/21 owner「HPもっと綺麗に見せたい」：表（今週の顔・ストーリーの丸）には一番きれいな写真を出す。
 # 写真ごとの見た目の点（色の鮮やかさ・くっきり・明るさ・くもり空）を tools/photo/best.py の visual_im で量り tools/shin/photo_b.json に残す
 _PBF = os.path.join(R, 'tools/shin/photo_b.json')
