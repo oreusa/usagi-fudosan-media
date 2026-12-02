@@ -199,6 +199,17 @@ try:
 except Exception as e:
     rows.append(f"－ 迷子のページ：数えられない {e}")
 
+# 12/2 tools/shin/build.py が IndexError で落ちても `|| true` で隠れ、新しいページが一覧に出なかった → 落ちた回は stats/build-fail.txt に残す。12時間以内なら ×
+try:
+    import os as _os, datetime as _dt
+    _bf = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), "stats", "build-fail.txt")
+    _last = [l for l in open(_bf, encoding="utf-8").read().splitlines() if l.strip()][-1:] if _os.path.exists(_bf) else []
+    _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).replace(tzinfo=None)
+    _hit = [l for l in _last if (_now - _dt.datetime.strptime(l[:16] if len(l) > 11 and l[13] == ":" else l[:10], "%Y-%m-%d %H:%M" if len(l) > 11 and l[13] == ":" else "%Y-%m-%d")).total_seconds() < 12 * 3600]
+    if _hit: bad.append("× HPの作り直しが落ちた（stats/build-fail.txt）：" + _hit[0] + " → Actions のログの Traceback を見て直す")
+    else: rows.append("○ HPの作り直し（shin build）：12時間以内に落ちていない")
+except Exception as e:
+    rows.append(f"－ HPの作り直し：数えられない {e}")
 print("\n".join(rows))
 if bad:
     print("\n直すもの：")
