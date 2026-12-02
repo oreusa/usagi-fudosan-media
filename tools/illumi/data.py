@@ -85,7 +85,7 @@ ITEMS = [
  ("兵庫","神戸メリケンクリスマス","神戸市中央区｜神戸メリケンパーク","2026-12-19","2026-12-25",True,"https://kobemerikenxmas.com/",None),
  ("奈良","たかのはらイルミネーション","奈良市｜サンタウンプラザすずらん館前広場周辺",None,None,True,"https://takanohara-nigiwai.jp/event/takanohara-illumination25-26/","12/5〜2/14"),
  ("滋賀","Lighting Bell in NOTOGAWA","東近江市｜林中央公園","2026-12-12","2026-12-20",True,"http://notomatikyo.com/",None),
- ("滋賀","みんなdeつなご 草津まちイルミ","草津市｜草津駅周辺・草津川跡地公園",None,None,True,"https://www.city.kusatsu.shiga.jp/","11/8〜2/14"),
+ ("滋賀","みんなdeつなご 草津まちイルミ","草津市｜草津駅周辺・草津川跡地公園","2026-11-07","2027-02-28",True,"https://www.city.kusatsu.shiga.jp/kurashi/toshikeikaku/chushinkasseika/event/kusatsumachiillumi13.files/chirashi2026.pdf",None),  # 12/3 夜が市の今季チラシで確認（クリスマス装飾・スタンプラリーは12/25まで）
  # 11/2 夜 抜けゼロ2回目で追加
  ("兵庫","南京町ランターンフェア","神戸市中央区｜南京町","2026-11-28","2026-12-25",True,"https://www.nankinmachi.or.jp/",None),
  ("兵庫","ひかりの森～夜の芸術散歩～（神戸六甲ミーツ・アート）","神戸市灘区｜ROKKO森の音ミュージアム・六甲高山植物園","2026-09-19","2026-11-29",False,"https://rokkomeetsart.jp/hikarinomori/",None,"we,2026-11-09,2026-11-10,2026-11-11,2026-11-12,2026-11-13"),  # 11/6 夜：公式は土日祝＋追加開催11/9〜13
