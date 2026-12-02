@@ -47,12 +47,41 @@ back=np.zeros_like(tex); back[:]=(88,42,22)  # 紺の見返し（BGR）
 mb=rng.normal(0,1,(th//6,tw//6)).astype(np.float32); mb=cv2.resize(cv2.GaussianBlur(mb,(0,0),2),(tw,th))
 back=back*(1+0.12*mb[...,None]); cv2.rectangle(back,(26,26),(tw-26,th-26),(70,150,205),3); cv2.rectangle(back,(36,36),(tw-36,th-36),(70,150,205),1)
 back=back[:, ::-1].copy()
-# 字（最初の問い）
-hook=Image.new('RGBA',(OW,OH),(0,0,0,0)); dh=ImageDraw.Draw(hook)
-for i,(t,s) in enumerate(C['hook']):
-    y=int(OH*0.115)+i*int(s*1.45)
-    for o in range(6,0,-1): dh.text((OW//2,y+2),t,font=font(s),fill=(0,0,0,int(22*o)),anchor='mm',stroke_width=o,stroke_fill=(0,0,0,int(14*o)))
-    dh.text((OW//2,y),t,font=font(s),fill=(255,255,255,255),anchor='mm')
+# 字（最初の問い）＝表紙のタイトル：小さな英字＋金の細い罫と菱形＋シャンパン金のグラデの明朝（12/2 owner「表紙だろ・お洒落に」）
+def spaced(dr,cx,y,t,fnt,fill,track):
+    ws=[fnt.getlength(c) for c in t]; tot=sum(ws)+track*(len(t)-1); x=cx-tot/2
+    for c,w in zip(t,ws): dr.text((x,y),c,font=fnt,fill=fill,anchor='lm'); x+=w+track
+    return tot
+GOLD=(236,206,148)
+hm=Image.new('L',(OW,OH),0); dm=ImageDraw.Draw(hm)
+deco=Image.new('RGBA',(OW,OH),(0,0,0,0)); dd_=ImageDraw.Draw(deco)
+y0=int(OH*0.085); ys=[]
+if C['hook']:
+    en=C.get('hook_en','')
+    if en: spaced(dd_,OW//2,y0,en.upper(),font(24),GOLD+(255,),6); y0+=40
+    def rule(y,wd):
+        dd_.line((OW//2-wd,y,OW//2-14,y),fill=GOLD+(255,),width=2); dd_.line((OW//2+14,y,OW//2+wd,y),fill=GOLD+(255,),width=2)
+        dd_.polygon([(OW//2,y-6),(OW//2+6,y),(OW//2,y+6),(OW//2-6,y)],outline=GOLD+(255,),fill=GOLD+(255,))
+    rule(y0,170); y0+=50
+    for i,(t,sz) in enumerate(C['hook']):
+        sz=int(sz*0.92); y=y0+i*int(sz*1.5)+sz//2; ys.append(y)
+        spaced(dm,OW//2,y,t,font(sz),255,sz*0.10)
+    yb=ys[-1]+int(C['hook'][-1][1]*0.92*0.5)+34; rule(yb,110)
+hm_=np.asarray(hm).astype(np.float32)/255
+gy=np.linspace(0,1,OH)[:,None]; top=np.array([250,246,236]); bot=np.array([226,196,140])
+if ys: t_=np.clip((gy-(ys[0]-40)/OH)/max(1e-3,(ys[-1]+40-ys[0]+40)/OH),0,1)
+else: t_=gy*0
+grad_rgb=top*(1-t_[...,None])+bot*t_[...,None]; grad_rgb=np.broadcast_to(grad_rgb,(OH,OW,3))
+glow=cv2.GaussianBlur(hm_,(0,0),14)*0.55; sh_=cv2.GaussianBlur(np.roll(hm_,3,axis=0),(0,0),5)*0.6
+D_=np.asarray(deco).astype(np.float32); da=D_[...,3]/255
+hook=np.zeros((OH,OW,4),np.float32)
+rgb=grad_rgb*hm_[...,None]+np.array(GOLD)*glow[...,None]*(1-hm_[...,None])
+a_=np.clip(hm_+glow*0.5+sh_*0.0,0,1)
+# 影（暗く沈める層）は別に：下地を少し暗く
+shadow=np.clip(sh_+cv2.GaussianBlur(np.maximum(hm_,np.asarray(deco)[...,3].astype(np.float32)/255),(0,0),18)*0.55,0,1)
+rgb=rgb*(1-da[...,None])+D_[...,:3]*da[...,None]; a_=np.maximum(a_,da)
+hook[...,:3]=np.where(a_[...,None]>0,rgb/np.maximum(a_[...,None],1e-3)*np.minimum(1,a_[...,None]),0); hook[...,3]=a_*255
+hook=Image.fromarray(np.clip(hook,0,255).astype(np.uint8),'RGBA')
 hook=np.asarray(hook.filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32); ha=hook[...,3:]/255; hrgb=hook[...,:3][...,::-1]
 grad=np.clip(1-np.arange(OH)/(OH*0.32),0,1)[:,None,None]**1.5*0.45
 # 時間
@@ -125,7 +154,7 @@ for i in range(N):
     A=np.float32([[k,0,OW/2-k*cc[0]],[0,k,OH/2-k*cc[1]]])
     o=cv2.warpAffine(np.clip(f,0,255),A,(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     hv=(1-ss((t-C['hook_end']+0.4)/0.4)) if C['hook'] else 0
-    if hv>0: o=o*(1-grad*hv)+0; o=o*(1-ha*hv)+hrgb*ha*hv
+    if hv>0: o=o*(1-grad*hv)*(1-0.45*shadow[...,None]*hv); o=o*(1-ha*hv)+hrgb*ha*hv
     p.stdin.write(np.clip(o,0,255).astype(np.uint8).tobytes())
     pass
 p.stdin.close(); p.wait(); print('ok',N, 'scene_zoom', ch/( (qy1-qy0-2*C.get('inset',50))/ (qy1-qy0)*ch ) if ch<=sh else 0)
