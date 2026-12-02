@@ -1,0 +1,160 @@
+# 魔導書の表紙（cover_p）→ 光がもれる → 表紙が背を軸に開く → ページの絵 → 絵に寄ると本物の景色に。usage: intro.py cfg.json out.mp4
+import numpy as np, cv2, subprocess, math, json, sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+D='tools/muse_reel'; F='tools/reel-mv/mincho.ttf'
+C=json.load(open(sys.argv[1])); OUT=sys.argv[2]
+OW,OH,FPS=1080,1920,30
+cov=cv2.imread(C['cover']).astype(np.float32); H,W=cov.shape[:2]; s0=max(OW/W,OH/H)
+HX,R,T,B=C['board']; PX0,PX1,PY0,PY1=C['pagebox']
+# ---- 下のページ（紙）を作る
+pw0,ph0=PX1-PX0,PY1-PY0; rg=np.random.default_rng(9)
+fib=cv2.GaussianBlur(rg.normal(0,1,(ph0,pw0)).astype(np.float32),(0,0),0.8)*2.2+cv2.resize(cv2.GaussianBlur(rg.normal(0,1,(ph0//8,pw0//8)).astype(np.float32),(0,0),2),(pw0,ph0))*5
+yv,xv=np.mgrid[0:ph0,0:pw0].astype(np.float32); vg=1-0.10*(((xv-pw0/2)/(pw0/2))**2+((yv-ph0/2)/(ph0/2))**2)
+paper=(np.array([196,228,243],np.float32)[None,None,:]+fib[...,None])*vg[...,None]
+rng=np.random.default_rng(2); paper+=rng.normal(0,3.2,paper.shape[:2])[...,None]
+pp=paper.copy()
+ink=(18,34,58)  # BGR
+def font(s): return ImageFont.truetype(F,s)
+L=Image.new('RGBA',(PX1-PX0,PY1-PY0),(0,0,0,0)); d=ImageDraw.Draw(L); cx=(PX1-PX0)//2
+for y,t,s,a in C['page']: d.text((cx,y),t,font=font(s),fill=(58,34,18,a),anchor='mm')
+d.line((cx-150,C.get('rule',300),cx+150,C.get('rule',300)),fill=(150,105,35,210),width=2)
+# 細い二重の罫
+for k,(o,wd) in enumerate([(22,3),(31,1)]): d.rectangle((o,o,PX1-PX0-o,PY1-PY0-o),outline=(176,132,52,230),width=wd)
+L=np.asarray(L.filter(ImageFilter.GaussianBlur(0.5))).astype(np.float32); la=L[...,3:]/255
+pp=pp*(1-la)+L[...,:3][...,::-1]*la
+# 絵（水彩のように）と本物
+sc=cv2.imread(C['scene']).astype(np.float32); sh,sw=sc.shape[:2]
+qx0,qx1,qy0,qy1=C['pic']; pw,ph=qx1-qx0,qy1-qy0; r=pw/ph; ch=int(sw/r)
+crop=sc[(sh-ch)//2:(sh-ch)//2+ch] if ch<=sh else sc[:, (sw-int(sh*r))//2:(sw-int(sh*r))//2+int(sh*r)]
+real=cv2.resize(crop,(pw,ph),interpolation=cv2.INTER_AREA)
+ep=cv2.edgePreservingFilter(real.astype(np.uint8),flags=1,sigma_s=30,sigma_r=0.3).astype(np.float32)
+gs,_=cv2.pencilSketch(real.astype(np.uint8),sigma_s=40,sigma_r=0.06,shade_factor=0.04); gs=gs.astype(np.float32)[...,None]/255
+pap=pp[qy0:qy1,qx0:qx1]; paint=255*(ep/255)**0.8*(0.72+0.28*gs); paint=paint*(0.6+0.4*pap/pap.reshape(-1,3).max(0))
+n=cv2.resize(rng.random((ph//40,pw//40)).astype(np.float32),(pw,ph),interpolation=cv2.INTER_CUBIC)
+yy,xx=np.mgrid[0:ph,0:pw].astype(np.float32); dd=np.minimum.reduce([xx,yy,pw-1-xx,ph-1-yy])
+al=cv2.GaussianBlur(np.clip((dd-4-14*n)/40,0,1)**1.2,(0,0),4)[...,None]
+pageP=pp.copy(); pageP[qy0:qy1,qx0:qx1]=pap*(1-al)+(paint*0.92+pap*0.08)*al
+pageR=pp.copy(); pageR[qy0:qy1,qx0:qx1]=pap*(1-al)+real*al
+# 下の全体（机＋開いた本の地）：表紙の場所に紙を置き、ふちは本の地（紺）
+under=cov.copy()
+edge=np.zeros((H,W),np.float32); edge[PY0:PY1,PX0:PX1]=1; edge=cv2.GaussianBlur(edge,(0,0),1.5)[...,None]
+def full(pg):
+    u=under.copy(); u[T:B,HX:R]=u[T:B,HX:R]*0.5; z=np.zeros_like(u); z[PY0:PY1,PX0:PX1]=pg; return u*(1-edge)+z*edge
+UP,UR=full(pageP),full(pageR)
+# 表紙（表）と裏（見返し）
+tex=cov[T:B,HX:R].copy(); th,tw=tex.shape[:2]
+back=np.zeros_like(tex); back[:]=(88,42,22)  # 紺の見返し（BGR）
+mb=rng.normal(0,1,(th//6,tw//6)).astype(np.float32); mb=cv2.resize(cv2.GaussianBlur(mb,(0,0),2),(tw,th))
+back=back*(1+0.12*mb[...,None]); cv2.rectangle(back,(26,26),(tw-26,th-26),(70,150,205),3); cv2.rectangle(back,(36,36),(tw-36,th-36),(70,150,205),1)
+back=back[:, ::-1].copy()
+# 字（最初の問い）＝表紙のタイトル：小さな英字＋金の細い罫と菱形＋シャンパン金のグラデの明朝（12/2 owner「表紙だろ・お洒落に」）
+def spaced(dr,cx,y,t,fnt,fill,track):
+    ws=[fnt.getlength(c) for c in t]; tot=sum(ws)+track*(len(t)-1); x=cx-tot/2
+    for c,w in zip(t,ws): dr.text((x,y),c,font=fnt,fill=fill,anchor='lm'); x+=w+track
+    return tot
+GOLD=(236,206,148)
+hm=Image.new('L',(OW,OH),0); dm=ImageDraw.Draw(hm)
+deco=Image.new('RGBA',(OW,OH),(0,0,0,0)); dd_=ImageDraw.Draw(deco)
+y0=int(OH*0.085); ys=[]
+if C['hook']:
+    en=C.get('hook_en','')
+    if en: spaced(dd_,OW//2,y0,en.upper(),font(24),GOLD+(255,),6); y0+=40
+    def rule(y,wd):
+        dd_.line((OW//2-wd,y,OW//2-14,y),fill=GOLD+(255,),width=2); dd_.line((OW//2+14,y,OW//2+wd,y),fill=GOLD+(255,),width=2)
+        dd_.polygon([(OW//2,y-6),(OW//2+6,y),(OW//2,y+6),(OW//2-6,y)],outline=GOLD+(255,),fill=GOLD+(255,))
+    rule(y0,170); y0+=50
+    for i,(t,sz) in enumerate(C['hook']):
+        sz=int(sz*0.92); y=y0+i*int(sz*1.5)+sz//2; ys.append(y)
+        spaced(dm,OW//2,y,t,font(sz),255,sz*0.10)
+    yb=ys[-1]+int(C['hook'][-1][1]*0.92*0.5)+34; rule(yb,110)
+hm_=np.asarray(hm).astype(np.float32)/255
+gy=np.linspace(0,1,OH)[:,None]; top=np.array([250,246,236]); bot=np.array([226,196,140])
+if ys: t_=np.clip((gy-(ys[0]-40)/OH)/max(1e-3,(ys[-1]+40-ys[0]+40)/OH),0,1)
+else: t_=gy*0
+grad_rgb=top*(1-t_[...,None])+bot*t_[...,None]; grad_rgb=np.broadcast_to(grad_rgb,(OH,OW,3))
+glow=cv2.GaussianBlur(hm_,(0,0),14)*0.55; sh_=cv2.GaussianBlur(np.roll(hm_,3,axis=0),(0,0),5)*0.6
+D_=np.asarray(deco).astype(np.float32); da=D_[...,3]/255
+hook=np.zeros((OH,OW,4),np.float32)
+rgb=grad_rgb*hm_[...,None]+np.array(GOLD)*glow[...,None]*(1-hm_[...,None])
+a_=np.clip(hm_+glow*0.5+sh_*0.0,0,1)
+# 影（暗く沈める層）は別に：下地を少し暗く
+shadow=np.clip(sh_+cv2.GaussianBlur(np.maximum(hm_,np.asarray(deco)[...,3].astype(np.float32)/255),(0,0),18)*0.55,0,1)
+rgb=rgb*(1-da[...,None])+D_[...,:3]*da[...,None]; a_=np.maximum(a_,da)
+hook[...,:3]=np.where(a_[...,None]>0,rgb/np.maximum(a_[...,None],1e-3)*np.minimum(1,a_[...,None]),0); hook[...,3]=a_*255
+hook=Image.fromarray(np.clip(hook,0,255).astype(np.uint8),'RGBA')
+hook=np.asarray(hook.filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32); ha=hook[...,3:]/255; hrgb=hook[...,:3][...,::-1]
+grad=np.clip(1-np.arange(OH)/(OH*0.32),0,1)[:,None,None]**1.5*0.45
+# 時間
+D=C['dur']; N=int(D*FPS)
+tO0,tO1=C['open']; tD0,tD1=C['dive']
+def ss(x): x=min(1,max(0,x)); return x*x*(3-2*x)
+c0=np.array([W/2,H/2]); f0=2600.0*W/1024
+def proj(X,Y,Z): k=f0/(f0-Z); return np.array([c0[0]+(X-c0[0])*k, c0[1]+(Y-c0[1])*k])
+qc=np.array([(qx0+qx1)/2+PX0,(qy0+qy1)/2+PY0]); kend=OH/((qy1-qy0)-2*C.get('inset',50))
+P=rng.random((22,4))
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{OW}x{OH}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',OUT],stdin=subprocess.PIPE)
+yyF,xxF=np.mgrid[0:H,0:W].astype(np.float32)
+for i in range(N):
+    t=i/FPS
+    po=ss((t-tO0)/(tO1-tO0)); th_=math.radians(168*po)
+    # 下の絵：寄るにつれて絵→本物
+    e=ss((t-tD0)/(tD1-tD0))
+    mix=ss((e-0.30)/0.55)
+    base=UP*(1-mix)+UR*mix if mix>0 else UP.copy()
+    # ページの光（開く時に満ちて、やわらかく残る）
+    # 光：開く1.6秒前からすきまに満ちていき、開く瞬間に一番明るく、そのあとやわらかく残る
+    GL=C.get('glow',1.0); PRE=C.get('pre',1.6)
+    pre=ss((t-(tO0-PRE))/PRE)**1.6
+    if t<tO0: glow=pre*GL*(1+0.05*math.sin(t*7.0)*pre)
+    else: glow=GL*(0.25+0.75*(1-ss((po-0.2)/0.6)))+0.35*GL*math.sin(math.pi*min(1,po/0.45))
+    gm=np.zeros((H,W),np.float32); cv2.rectangle(gm,(PX0,PY0),(PX1,PY1),1,-1); gm=cv2.GaussianBlur(gm,(0,0),60)
+    f=base.copy()
+    if po<=0:
+        f=cov.copy()
+        seam=np.zeros((H,W),np.float32); cv2.line(seam,(R-12,T+20),(R-12,B-20),1,6); cv2.line(seam,(HX+20,B-6),(R-20,B-6),1,5)
+        cv2.line(seam,(HX+20,T+6),(R-20,T+6),1,5)
+        halo=cv2.GaussianBlur(seam,(0,0),46)
+        seam=cv2.GaussianBlur(seam,(0,0),8)
+        f=f+(seam*glow*2.0+halo*glow*1.6)[...,None]*np.array([150,215,255])
+        # 金に光が走る
+        sw_=(t-0.5)/1.2; band=np.exp(-((xxF+yyF*0.55)/(W+H*0.55)-sw_)**2/0.003)
+        hsv=cv2.cvtColor(np.clip(cov,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV)
+        gold=((hsv[...,0]>10)&(hsv[...,0]<35)&(hsv[...,1]>80)&(hsv[...,2]>100)).astype(np.float32)
+        f=f+(band*gold*90)[...,None]*np.array([0.6,0.85,1.0])
+    else:
+        f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
+        # 表紙の板（表 or 裏）
+        c=math.cos(th_); s_=math.sin(th_); Wc=R-HX
+        q=[proj(HX,T,0),proj(HX+Wc*c,T,Wc*s_),proj(HX+Wc*c,B,Wc*s_),proj(HX,B,0)]
+        if c>=0: src=np.float32([[0,0],[tw,0],[tw,th],[0,th]]); tx=tex*(0.62+0.38*c); 
+        else: src=np.float32([[tw,0],[0,0],[0,th],[tw,th]]); tx=back*(0.5+0.5*(-c))+np.array([40,90,150])*glow*0.25
+        M=cv2.getPerspectiveTransform(src,np.float32(q))
+        wr=cv2.warpPerspective(tx,M,(W,H),flags=cv2.INTER_LINEAR)
+        wa=cv2.warpPerspective(np.ones((th,tw),np.float32),M,(W,H),flags=cv2.INTER_LINEAR)[...,None]
+        # 表紙の影がページに落ちる
+        shade=1-0.55*(1-po)*np.clip(1-(xxF-HX)/(Wc*max(0.05,c) if c>0 else 1),0,1)[...,None] if c>0 else 1
+        f=f*shade
+        f=f*(1-wa)+wr*wa
+        # 開いていく表紙のふちから、中の光がこぼれる
+        ed=np.zeros((H,W),np.float32); cv2.line(ed,tuple(int(v) for v in q[1]),tuple(int(v) for v in q[2]),1,8)
+        cv2.line(ed,(R-12,T+20),(R-12,B-20),0.7,6)
+        eb=cv2.GaussianBlur(ed,(0,0),9)*1.8+cv2.GaussianBlur(ed,(0,0),48)*1.5
+        f=f+(eb*glow*(1-ss((po-0.25)/0.5)))[...,None]*np.array([150,215,255])
+    # 光の粒（少なく・ゆっくり上へ）
+    if C.get('dust',1) and po>0.3 and e<0.6:
+        gl=np.zeros((H,W),np.float32); amp=min(1,(po-0.3)/0.4)*(1-e/0.6)
+        for k in range(len(P)):
+            x=PX0+P[k,0]*(PX1-PX0); y=PY1-((t-tO0)*60*(0.5+P[k,2])+P[k,1]*(PY1-PY0))%(PY1-PY0); a=(0.5+0.5*math.sin(t*2+k))*amp
+            cv2.circle(gl,(int(x),int(y)),int(2+2*P[k,3]),a,-1)
+        f=f+cv2.GaussianBlur(gl,(0,0),2.2)[...,None]*np.array([120,200,255])
+    # カメラ：ゆっくり寄る→絵へ（止まってから次へ）
+    kA=s0*(1.0+C.get('push',0.045)*ss(t/max(0.01,tD0)))
+    cA=c0*(1-ss(t/max(0.01,tD0)))+np.array([(PX0+PX1)/2,(PY0+PY1)/2])*ss(t/max(0.01,tD0))
+    lk=math.log(kA)*(1-e)+math.log(kend)*e; k=math.exp(lk); cc=cA*(1-e)+qc*e
+    A=np.float32([[k,0,OW/2-k*cc[0]],[0,k,OH/2-k*cc[1]]])
+    o=cv2.warpAffine(np.clip(f,0,255),A,(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    hv=(1-ss((t-C['hook_end']+0.4)/0.4)) if C['hook'] else 0
+    if hv>0: o=o*(1-grad*hv)*(1-0.45*shadow[...,None]*hv); o=o*(1-ha*hv)+hrgb*ha*hv
+    p.stdin.write(np.clip(o,0,255).astype(np.uint8).tobytes())
+    pass
+p.stdin.close(); p.wait(); print('ok',N, 'scene_zoom', ch/( (qy1-qy0-2*C.get('inset',50))/ (qy1-qy0)*ch ) if ch<=sh else 0)

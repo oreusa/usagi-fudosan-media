@@ -1,16 +1,1 @@
-{
-"model": "ltx097d",
-"w": 576,
-"h": 1024,
-"frames": 49,
-"steps": 10,
-"gpu": true,
-"items": [
-{
-"name": "toji-01",
-"url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/shots/ai-art/gpt1202/toji-01.jpg",
-"prompt": "A real night video of a tall wooden five-story pagoda lit up, reflected in a still pond surrounded by illuminated red autumn maple trees. The water surface ripples gently and the reflections shimmer, maple leaves sway slightly in a light breeze. The camera slowly pushes forward. Realistic, natural motion, cinematic real footage, no camera shake."
-}
-],
-"try": 2
-}
+{"probe": true, "gpu": true, "shape": "NvidiaTeslaT4", "items": []}

@@ -1,0 +1,28 @@
+name: modal-i2v
+# 絵→動画（Wan 2.2）を Modal の無料枠で回す。tools/i2v/modal_job.json を claude/** に押す。結果 shots/ai-i2v/modal/
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/i2v/modal_job.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q modal
+      - env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal run tools/i2v/modal_wan.py --job tools/i2v/modal_job.json || true
+      - if: always()
+        run: |
+          git config user.name "i2v bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f shots/ai-i2v/modal 2>/dev/null; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] modal-i2v: 絵→動画"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done
