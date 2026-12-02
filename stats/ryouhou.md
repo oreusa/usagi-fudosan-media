@@ -1,10 +1,8 @@
-# 関西と関東の並べ（2026-12-02 08:17UTC）
+# 関西と関東の並べ（2026-12-02 12:26UTC）
 
 
-**違い 4 件**
-- × 「odekake」のページ：説明 関西 False／関東 True
+**違い 2 件**
 - × 「tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
-- × 「固定 /odekake」のページ：説明 関西 False／関東 True
 - × 「固定 /tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
 
 ## 1. ページの種類（sitemap-all）
@@ -32,14 +30,14 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 282・関東 430
+- kaiten/：関西 282・関東 432
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 5
 - machi/：関西 205・関東 329
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 57・関東 74
+- nenmatsu/：関西 57・関東 79
 - nesage：関西 0・関東 1（おかいもの（関東））
 - o/：関西 225・関東 272
 - odekake：関西 1・関東 1
@@ -85,7 +83,7 @@
 - nenmatsu：同じ
 - nenmatsu/：同じ
 - o/：同じ
-- × odekake：説明 関西 False／関東 True（例 https://kansai.townnote.app/odekake ／ https://kanto.townnote.app/odekake）
+- odekake：同じ
 - odekake-*：同じ
 - ranking：同じ（量だけ違う：字の量 関西 2397／関東 719（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
 - sagasu：同じ
@@ -94,7 +92,7 @@
 - toshikoshi/：同じ
 - uru：同じ
 - 固定 /：同じ
-- × 固定 /odekake：説明 関西 False／関東 True（例 https://kansai.townnote.app/odekake ／ https://kanto.townnote.app/odekake）
+- 固定 /odekake：同じ
 - 固定 /kaiten：同じ
 - 固定 /koyo：同じ
 - 固定 /illumination：同じ
@@ -126,4 +124,4 @@
 ## 5. その日の動画のファイル
 
 - 2026-12-02：関西 あり・関東 あり
-- 2026-12-03：関西 なし・関東 なし
+- 2026-12-03：関西 あり・関東 なし
