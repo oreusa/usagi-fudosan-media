@@ -1392,7 +1392,7 @@ html.nt .kd.on{color:#140E22}html.nt .kd.on small,html.nt .kd.on i,html.nt .kd.o
 .kls{display:block}
 .kclr{display:flex;align-items:center;gap:8px;margin:4px 0 2px;border:0;background:var(--kfs);color:var(--kf);font:inherit;font-size:12.5px;font-weight:600;border-radius:999px;padding:8px 14px;cursor:pointer}
 .kclr span{opacity:.85;font-weight:500}
-.kgp{margin:0 0 16px;content-visibility:auto;contain-intrinsic-size:auto 220px}
+.kgp{margin:0 0 16px}
 .kgh{display:flex;align-items:center;gap:9px;padding:8px 2px 8px}
 .kgh b{font-size:16px;font-weight:700;color:var(--ink)}
 .kl{font:600 11.5px/1 Inter,system-ui,sans-serif;color:var(--sub);background:var(--chip);border-radius:999px;padding:5px 9px}
