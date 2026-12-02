@@ -135,7 +135,11 @@
   },
   "北斎・広重づくし": {
    "nashi": true,
-   "day": "2026-11-12"
+   "day": "2026-12-02",
+   "time": "2027/1/24まで、10:00〜17:00（最終16:30）",
+   "price": "大人1,000円、学生600円（学生証）、小学生300円",
+   "note": "休み：12/31〜1/2。会場は3階、エレベーターなし。",
+   "src": "https://osaka-ukiyoe-museum.com/exhibition.html"
   },
   "名探偵コナン疾風の追走からの脱出": {
    "nashi": true,
@@ -630,9 +634,10 @@
    "day": "2026-11-20"
   },
   "神戸旧居留地イルミネーション": {
-   "time": "17:00〜22:00",
+   "time": "2027/2/28までの予定、17:00〜22:00",
    "src": "https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/11_night/38_kyoryuchi.html",
-   "day": "2026-11-20"
+   "day": "2026-12-02",
+   "note": "神戸市の街路灯企画。"
   },
   "ひかりの森～夜の芸術散歩～（神戸六甲ミーツ・アート）": {
    "price": "無料（施設の入場料は別に要ります）",
@@ -750,7 +755,7 @@
    "park": "しそう山崎観光駐車場155台、祭り期間は車・バイク500円、観光バス2,000円（要予約）",
    "note": "休み：期間中毎晩。11/28・29の10:00〜16:00は一部道路が車両通行不可。色づきで期間延長の場合あり。",
    "day": "2026-11-27",
-   "src": "https://shiso.or.jp/recommended_spots/%E6%9C%80%E4%B8%8A%E5%B1%B1%E3%82%82%E3%81%BF%E3%81%98%E7%A5%AD%E3%82%8A"
+   "src": "https://shiso.or.jp/recommended\\_spots/%E6%9C%80%E4%B8%8A%E5%B1%B1%E3%82%82%E3%81%BF%E3%81%98%E7%A5%AD%E3%82%8A"
   },
   "アグネス・イルミネーション2026": {
    "time": "11/20〜12/25 16:30〜21:00（初日のみ18:05）",
@@ -770,7 +775,7 @@
    "price": "大人・高校生1,000円、中学生以下500円",
    "note": "休み：会期中無休。東門から入場。大宮通からの右折入場は控える。",
    "day": "2026-11-27",
-   "src": "https://toji.or.jp/exhibition/2026_autumn/",
+   "src": "https://toji.or.jp/exhibition/2026\\_autumn/",
    "park": "あり、普通車1,000円、大型バス2,000円"
   },
   "同志社大学 クリスマス・イルミネーション": {
@@ -794,7 +799,7 @@
    "price": "屋外観覧無料",
    "note": "期間中17:00から約5分の点灯式。水族館入館とは別。",
    "day": "2026-11-27",
-   "src": "https://www.kaiyukan.com/press/261110_kaiyukan_illumination_2026.pdf"
+   "src": "https://www.kaiyukan.com/press/261110\\_kaiyukan\\_illumination\\_2026.pdf"
   },
   "ニデック京都タワー ライトアップ": {
    "time": "特別カラーは日程別",
@@ -869,7 +874,7 @@
    "time": "日没〜23:30（常設の施設案内）",
    "note": "20・21・22時の各1分前に一度消灯し再点灯する演出あり。",
    "day": "2026-11-27",
-   "src": "https://harborland.co.jp/area_guide/"
+   "src": "https://harborland.co.jp/area\\_guide/"
   },
   "HEP FIVE クリスマスイルミネーション": {
    "time": "当年のMOMOREI館内装飾12/1〜25",
@@ -934,7 +939,7 @@
    "time": "11/7〜12/6 17:00〜21:00（最終20:40）",
    "note": "11/21〜28のみ宝物館21時まで（最終20:30）。",
    "day": "2026-11-27",
-   "src": "https://ja.kyoto.travel/event/single.php?event_id=15673"
+   "src": "https://ja.kyoto.travel/event/single.php?event\\_id=15673"
   },
   "光のページェント TWINKLE JOYO": {
    "time": "12/1〜25 17:30〜21:30（初日点灯式17:15）",
@@ -998,7 +1003,7 @@
    "price": "大人800円・小中学生400円",
    "note": "昼夜入替、三門南側受付。",
    "day": "2026-11-27",
-   "src": "https://www.chion-in.or.jp/special/lightup_aut/"
+   "src": "https://www.chion-in.or.jp/special/lightup\\_aut/"
   },
   "OSAKA光のルネサンス 中之島イルミネーションストリート": {
    "time": "11/3〜12/31 17:00〜25:00（ストリート）",
@@ -1041,7 +1046,7 @@
    "park": "駅ビル駐車場、料金は施設情報確認",
    "note": "駅前広場のツリーと別、季節演目は終了日別。",
    "day": "2026-11-27",
-   "src": "https://www.kyoto-station-building.co.jp/graphical_illumination/"
+   "src": "https://www.kyoto-station-building.co.jp/graphical\\_illumination/"
   },
   "みんなdeつなご 草津まちイルミ": {
    "time": "11/7〜2027/2/28、時刻は施設・時期別",
@@ -1060,7 +1065,7 @@
   "天理市 光の祭典": {
    "note": "商工会のページはURLに2026とあるが本文は2025/11〜2026/1。今季には転用しない。",
    "day": "2026-11-27",
-   "src": "https://tenshoko.com/hikari_2026.html"
+   "src": "https://tenshoko.com/hikari\\_2026.html"
   },
   "ディアモール大阪 クリスマス": {
    "time": "2026年のSnow Fantasy、点灯詳細は公式画像に掲載、時刻のテキスト確認なし",
@@ -1078,7 +1083,7 @@
    "park": "園内見学者向け10台あり",
    "note": "休み：公園の通常開園は年中無休。2026〜27県特集に徐福公園の掲載あり。リンク先の青色点灯は日付が別の催しのため。",
    "day": "2026-11-27",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_3030.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_3030.html"
   },
   "ホテルオークラ神戸 クリスマスイルミネーション": {
    "time": "11/13〜12/25",
@@ -1125,9 +1130,9 @@
    "src": "https://harborland.co.jp/special/kobe-umiakari/"
   },
   "八瀬比叡山口駅 Illumi-station": {
-   "note": "駅装飾の公式ページあり。今季か確証なし。もみじトンネルの発表とは別。",
-   "day": "2026-11-27",
-   "src": "https://eizandensha.co.jp/event/detail1044/"
+   "note": "京阪・叡山電鉄の発表（2026/11/20）。12/12（土）の「クリスマスステーションin八瀬」は別の催し。点灯時間・料金は発表に書かれていない。",
+   "day": "2026-12-02",
+   "src": "https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf"
   },
   "しあわせ回廊 なら瑠璃絵": {
    "time": "次回未発表、確認できた公式情報は2026年2/8〜2/14の終了回",
@@ -1150,13 +1155,13 @@
    "park": "約40台、無料",
    "note": "休み：通常拝観は休みなし。通常参拝と。",
    "day": "2026-11-27",
-   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/tomi_jinja/event/7o4dck9z0e/"
+   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east\\_area/tomi\\_jinja/event/7o4dck9z0e/"
   },
   "書寫山圓教寺 紅葉ライトアップ": {
    "time": "11/21〜23、17:00〜20:00、今季終了",
    "note": "休み：開催外は実施なし。特別公開は10:00〜16:00で、夜間点灯と別。",
    "day": "2026-11-27",
-   "src": "https://shosha.or.jp/press.cgi?press_id=261107_1794054971"
+   "src": "https://shosha.or.jp/press.cgi?press\\_id=261107\\_1794054971"
   },
   "平安神宮×NAKED 冬のライトアップ（ヨルマイリ）": {
    "time": "主催ページは2025〜26版",
@@ -1168,41 +1173,41 @@
    "time": "2026年の徐行・点灯運行は叡電の公式告知参照",
    "note": "休み：運行表による。列車内から鑑賞。線路・沿線立ち入りで見ない。",
    "day": "2026-11-27",
-   "src": "https://eizandensha.co.jp/emergency/wp-content/uploads/sites/2/2026/10/news_20261022_2la.pdf"
+   "src": "https://eizandensha.co.jp/emergency/wp-content/uploads/sites/2/2026/10/news\\_20261022\\_2la.pdf"
   },
   "室生寺 紅葉ライトアップ": {
    "time": "11/7・8・14・15・21〜23・28・29に夜間拝観、17:00〜20:00（最終受付19:30）",
    "park": "普通車100台・大型バス10台、有料",
    "note": "休み：左記以外は今回の夜間対象外。通常8:30〜17:00は夜間と別。バスの帰りも確認。",
    "day": "2026-11-27",
-   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/event/54xz8m1bc2/"
+   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east\\_area/muroji/event/54xz8m1bc2/"
   },
   "ルーシー・リー展 東西をつなぐ優美のうつわ": {
    "time": "12/26〜2027/3/7、火〜金 10:00〜20:00、月・土日祝 10:00〜18:00",
    "price": "当日：一般1,800円・大高生1,400円・中小生500円",
    "note": "休み：12/31・1/1。会場は大阪のあべのハルカス美術館。",
    "day": "2026-11-28",
-   "src": "https://www.aham.jp/sp/exhibition/lucie_rie/"
+   "src": "https://www.aham.jp/sp/exhibition/lucie\\_rie/"
   },
   "和歌山マリーナシティ フェスタ・ルーチェ": {
    "time": "10/31〜2/14、17:00〜21:00、最終20:30",
    "park": "施設駐車場あり",
    "note": "休み：1/2以降は土日祝のみ、1/1休み。開催日を公式カレンダーで確認。",
    "day": "2026-11-28",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_2990.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_2990.html"
   },
   "御坊駅ライトアップ": {
    "time": "11/13〜1/5",
    "note": "御坊駅前広場。",
    "day": "2026-11-28",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_3972.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_3972.html"
   },
   "白浜 アドベンチャーワールド LIGHT PARKS": {
    "time": "10/24〜3/31、営業後17:00〜19:30",
    "price": "大人・シニア1,800円、中高生・4歳〜小学生1,000円",
    "note": "休み：休園日、1/4〜3/19は土日祝のみ。ナイトイベントのみなら通常の入園券は不要。",
    "day": "2026-11-28",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_4546.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_4546.html"
   },
   "白浜 三段壁洞窟 星降る洞窟ナイトウォーク": {
    "time": "17:00〜19:00（最終18:50）、12/26〜1/3・1/9・10・2/20・27など",
@@ -1210,7 +1215,7 @@
    "price": "中学生以上1,500円、小学生750円、未就学無料",
    "note": "休み：夜は開催日指定。昼の通常営業と別。夜の開催表を先に確認。",
    "day": "2026-11-28",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_3892.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_3892.html"
   },
   "新宮市タウンガーデン イルミネーション": {
    "time": "12/6〜1/10",
@@ -1218,7 +1223,7 @@
    "price": "無料",
    "note": "こども家庭センター横。JR新宮駅徒歩約8分。",
    "day": "2026-11-28",
-   "src": "https://www.wakayama-kanko.or.jp/events/detail_3027.html"
+   "src": "https://www.wakayama-kanko.or.jp/events/detail\\_3027.html"
   },
   "和歌山 KEYAKI Light Parade": {
    "time": "11/21〜2/28、主催の会場案内で当日点灯を確認",
@@ -1236,7 +1241,7 @@
    "time": "12/5〜12/27、詳細は主催発表",
    "note": "京都駅から徒歩約5分のイオンモールKYOTO。京都駅ビルのクリスマスとは別。",
    "day": "2026-11-28",
-   "src": "https://www.kyo.or.jp/kyoto/pdf/z07_20261015_asalink_kaiinpress.pdf"
+   "src": "https://www.kyo.or.jp/kyoto/pdf/z07\\_20261015\\_asalink\\_kaiinpress.pdf"
   },
   "舞鶴赤れんがパーク クリスマスマーケット2026": {
    "time": "12/18 17:00〜21:00、12/19 10:00〜20:00、12/20 10:00〜16:00",
@@ -1294,7 +1299,7 @@
    "time": "12/2〜12/25、8階、営業時間は売場案内",
    "note": "9階の阪急クリスマスマーケットとは別企画・別会場。",
    "day": "2026-11-28",
-   "src": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12712627_2067.html"
+   "src": "https://www.hankyu-dept.co.jp/honten/shopnews/detail/12712627\\_2067.html"
   },
   "トーベとムーミン展": {
    "time": "10/10〜12/13 9:30〜17:30、金土20:00まで",
@@ -1320,7 +1325,7 @@
    "time": "館の当日営業時間に準ずる、12月は日別カレンダー",
    "note": "休み：館のカレンダー。3/18開設の常設ゾーン。「夜にふれる」は別イベント。",
    "day": "2026-11-28",
-   "src": "https://www.kaiyukan.com/press/260226_nifrel_doku.pdf"
+   "src": "https://www.kaiyukan.com/press/260226\\_nifrel\\_doku.pdf"
   },
   "太秦映画村 冬ねぶた祭り": {
    "time": "12/19〜2/28、光と音のページェントは土日祝と12/30〜1/3の18:30／20:20",
@@ -1452,7 +1457,7 @@
    "price": "園の入園券は日ごとに1,200円〜または1,500円〜",
    "note": "休み：12/1〜3・8〜10・15〜17は営業枠なし。12/28〜31も営業枠あり。入園券の表示額は日で異なる。",
    "day": "2026-11-29",
-   "src": "https://www.omochaoukoku.com/tojoko/toy/tomica_plarail/"
+   "src": "https://www.omochaoukoku.com/tojoko/toy/tomica\\_plarail/"
   },
   "イマーシブジャーニー 大阪": {
    "time": "12/19開業、10:00〜20:00（最終19:00）",
@@ -1474,7 +1479,7 @@
    "park": "普通車100台・大型バス10台、有料",
    "note": "通年の拝観案内。11月の夜間ライトアップとは別。",
    "day": "2026-11-29",
-   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east_area/muroji/access/"
+   "src": "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/03east\\_area/muroji/access/"
   },
   "阪急うめだ本店 ミラーボールツリー": {
    "time": "11/19〜12/25、11:00〜19:00の毎時00分にショー",
@@ -1487,7 +1492,7 @@
    "price": "菊回廊は入山料のみ、本尊特別拝観は別途1,000円",
    "note": "菊の展示と本尊特別拝観は受付が別。",
    "day": "2026-11-29",
-   "src": "https://www.hasedera.or.jp/promotion/1/blog_detail.html?key=entry&value=570"
+   "src": "https://www.hasedera.or.jp/promotion/1/blog\\_detail.html?key=entry\\&value=570"
   },
   "ALL OF EVANGELION（エヴァ30周年展）": {
    "time": "1/11まで（開場は日ごとに園の営業案内）、1/11当日券販売は16:30まで",
@@ -1553,7 +1558,7 @@
    "park": "11/24〜12/17の全施設休業中は利用不可",
    "note": "休み：橋は12月〜3月の冬期積雪・凍結のため閉鎖、11/24〜12/17は施設全体休業。びわ湖バレイ冬営業開始予定12/18は橋の再開日ではない。",
    "day": "2026-11-29",
-   "src": "https://www.biwako-valley.com/tips/biwako_terrace/"
+   "src": "https://www.biwako-valley.com/tips/biwako\\_terrace/"
   },
   "彦根・金亀公園 クリスマスマーケット": {
    "time": "12/19",
@@ -1585,7 +1590,7 @@
    "time": "12/5・6 15:00〜20:00、点灯17:00予定",
    "note": "休み：2日間のみ。会場はたかすみの里。点灯は販売開始より2時間後の予定。",
    "day": "2026-11-29",
-   "src": "https://vill.higashiyoshino.nara.jp/tourism/season_news/1930"
+   "src": "https://vill.higashiyoshino.nara.jp/tourism/season\\_news/1930"
   },
   "奈良県立図書情報館 クリスマスマーケット": {
    "time": "12/6 10:00〜16:00",
@@ -1657,7 +1662,7 @@
    "price": "中学生以上1,000円、5歳〜小学生500円、4歳以下無料",
    "note": "ききょうの里（亀岡市宮前町）。受付は閉場30分前まで。",
    "day": "2026-11-29",
-   "src": "https://ja.kyoto.travel/event/single.php?event_id=15831"
+   "src": "https://ja.kyoto.travel/event/single.php?event\\_id=15831"
   },
   "京都 秋めぐりパスポート": {
    "time": "12/27まで・拝観時間は寺院別",
@@ -2071,6 +2076,37 @@
    "note": "休み：12/16運休。点灯区間はトロッコ嵐山〜亀岡、乗車券は1か月前0:00から。",
    "day": "2026-12-01",
    "src": "https://www.sagano-kanko.co.jp/news/5197/"
+  },
+  "琵琶湖ホテル 聖夜を奏でる チャペルコンサート": {
+   "time": "12/20 17:00〜17:30／19:00〜19:30、3階チャペル",
+   "park": "ホテル155台",
+   "price": "観覧無料",
+   "note": "休み：当日2回のみ。京阪びわ湖浜大津駅から歩道橋で直結。",
+   "day": "2026-12-02",
+   "src": "https://www.keihanhotels-resorts.co.jp/biwakohotel/winter2026/"
+  },
+  "クリスマスステーション in 八瀬": {
+   "time": "12/12 11:30〜16:00、開会式11:00〜11:30",
+   "park": "会場なし、公共交通で",
+   "price": "入場無料、一部企画有料",
+   "note": "休み：当日のみ、雨天決行・荒天中止。同駅の別企画イルミステーションとは日時を分ける。会場は八瀬比叡山口駅。",
+   "day": "2026-12-02",
+   "src": "https://eizandensha.co.jp/event/detail2318/"
+  },
+  "京都駅ビルにサンタがやってきた！": {
+   "time": "12/12・13・19・20・24、13:00〜18:00",
+   "price": "参加無料",
+   "note": "休み：開催日以外。京都駅ビル各所に登場。開催日は5日間のみ。",
+   "day": "2026-12-02",
+   "src": "https://www.kyoto-station-building.co.jp/events/santa-greetings-2026/"
+  },
+  "特別展「高照らすみやこ 描かれた飛鳥・藤原の宮都」": {
+   "time": "12/6まで10:00〜17:30（最終17:00）",
+   "park": "普通車107台・当日1回500円",
+   "price": "一般1,200円、高・大学生500円、小中学生300円、国内の小中高生・18歳未満は無料",
+   "note": "休み：月曜（祝日は翌平日）。特別展は一般展示の無料枠とは別。駐車場は8/1から有料。",
+   "day": "2026-12-02",
+   "src": "https://www.pref.nara.lg.jp/n046/p107032.html"
   }
  }
 }

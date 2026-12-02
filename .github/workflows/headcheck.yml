@@ -9,9 +9,11 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: stats   # 12/2 リポが大きく全体の取り出しで5分を超えた
       - name: 見る
         run: |
           out=stats/headcheck.txt; : > $out
@@ -27,6 +29,11 @@ jobs:
                 echo "$site$p｜$ua｜$st｜$ct｜${xr:-x-robots-tag なし}｜${loc:-}｜${sz}字｜$first｜${meta:-}" >> $out
               done
             done
+          done
+          # 12/2 前のアドレス（引っ越し元）が 301（ずっと）で飛ぶかも見る。302（一時）だと Google が新しい方へ評価を移さない
+          for u in https://townnote.pages.dev/odekake https://townnote.pages.dev/fudosan-list https://townnote.pages.dev/o/0a40b674 https://lifenote-kanto.pages.dev/odekake https://lifenote-kanto.pages.dev/ ; do
+            h=$(curl -s -m 20 -D - -o /dev/null -A "$G" "$u" | tr -d '\r'); st=$(echo "$h" | head -1); loc=$(echo "$h" | grep -i '^location:' | head -1)
+            echo "前のアドレス｜$u｜Googlebot｜$st｜${loc:-location なし}" >> $out
           done
           cat $out
       - name: 保存

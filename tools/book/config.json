@@ -1,11 +1,11 @@
 {
- "about": "関西の投稿の枠の表（DB rules/content ■3 と同じにする。変えた日は両方を直す）。機械の予約係（tools/book/book.py）と門（gate.py）が読む",
+ "about": "関西の投稿の枠の表（DB rules/content ■3 と同じにする。変えた日は両方を直す）。機械の予約係（tools/book/book.py）と門（gate.py）が読む。lead_min は何分先まで予約するか：12/1 に予約係の30分おきの回が 08:38 から止まり、21時の2本が予約されなかった→900（15時間）にして、朝6:30の回で21時まで全部予約する",
  "organizationId": "6abc12178b9205c62577e619",
  "channels": {
   "threads": "6abd20b0ea19ca0bde33e43f",
   "twitter": "6abc1276ea19ca0bde27aa42"
  },
- "lead_min": 720,
+ "lead_min": 900,
  "last_line": "毎朝7時と昼1時に、関西の街の数字を出しています。",
  "old_last_lines": [
   "毎朝7時と夜8時に、関西の街の数字を出しています。"

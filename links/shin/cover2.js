@@ -9,6 +9,7 @@ var S_=window.SHIN,$=S_.$,$$=S_.$$,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,RM=
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
+/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?img(x):"/assets/ph/m/"+x.im}
 function left(e){var n=diff(TD,e);return n<=0?"きょうまで":n<=7?"あと"+n+"日":md(e)+"まで"}
 function yen(u){return (u>=100?Math.round(u).toLocaleString("ja-JP"):(Math.round(u*10)/10).toString())+"円"}
 function btns(a,b){return '<p class="c3b"><a class="f" href="'+a[1]+'">'+esc(a[0])+'</a>'+(b?'<a href="'+b[1]+'">'+esc(b[0])+'</a>':'')+'</p>'}
@@ -35,7 +36,7 @@ var x=kai.x;
 h+='<section class="c3u">'+head('開店・閉店ニュース',RN+'で、これから開くお店が<b>'+kai.n+'</b>件。<br>新しいお店と、閉まるお店。')+btns(['これから開くお店','/kaiten'],['閉まるお店','/kaiten#w=close'])+
   (x?'<a class="c3v c3kc" href="'+(x.sp||'/kaiten')+'"><span class="im"><img src="'+img(x)+'" alt="" loading="lazy" decoding="async"></span><small>'+esc(x.big?x.d.replace(/(開店|閉店|期間限定)$/,"")+"・"+x.big:x.d)+'</small><b>'+esc(x.t)+'</b><em>'+esc(x.a||x.p)+'</em></a>':'')+'</section>';
 /* 5 季節：写真の面を2つ */
-function tile(t,s,u,p){return '<a class="c3t" href="'+u+'">'+(p?'<img src="'+img(p)+'" alt="" loading="lazy" decoding="async" style="background-color:'+avg(p.th)+'">':'')+'<span><b>'+t+'</b><small>'+s+'</small><i>見る</i></span></a>'}
+function tile(t,s,u,p){return '<a class="c3t" href="'+u+'">'+(p?'<img src="'+sm(p)+'" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" alt="" loading="lazy" decoding="async" style="background-color:'+avg(p.th)+'">':'')+'<span><b>'+t+'</b><small>'+s+'</small><i>見る</i></span></a>'}
 h+='<div class="c3tg"><a class="c3t c3il" href="/illumination"><div class="c3bk" aria-hidden="true">'+Array.apply(null,Array(42)).map(function(_,i){var r=function(k){return ((i+1)*k*9301+49297)%233280/233280};return '<em style="--x:'+(r(7)*100).toFixed(1)+'%;--y:'+(30+r(13)*68).toFixed(1)+'%;--s:'+(i%7?6+r(17)*16:34+r(19)*30).toFixed(0)+'px;--d:'+(r(23)*5).toFixed(1)+'s;--h:'+(i%9?36+r(29)*12:i%2?205:340).toFixed(0)+';--o:'+(i%7?.9:.45)+'"></em>'}).join("")+'</div><span><b>イルミネーション</b><small>'+RN+'の光のイベント</small><i>見る</i></span></a>'+tile('紅葉','見ごろの名所','/koyo',D.ko)+'</div>';
 /* 6 すべてのページ（apple.com の一番下の一覧の形） */
 h+='<nav class="c3f" aria-label="すべてのページ">'+D.ft.map(function(g,i){return '<div class="c3g c3g'+i+'"><h3>'+esc(g[0])+'</h3>'+g[1].map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'</a>'}).join("")+'</div>'}).join("")+

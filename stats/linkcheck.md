@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-01 09:27 JST・2170件・HPの全ページ）
+# リンクの確かめ（2026-12-01 21:08 JST・2186件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 796／4・紅葉 16／2・イルミ 102／7・初もうで 30／0・おでかけ 704／16・ほか 522／80
+種類ごと（見た数／開けない数）：不動産 796／4・紅葉 16／2・イルミ 102／8・初もうで 30／0・おでかけ 706／15・ほか 536／82
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -9,7 +9,6 @@
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] おでかけ掲載新しいお店や、毎年のイベント。うさぎがご紹介します。ご相談はこちら（links/index.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -63,10 +62,12 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-34e380.html）500 https://shopping.yahoo.co.jp/search?p=LAH
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-5fff3a.html）500 https://shopping.yahoo.co.jp/search?p=La%20Maison%20du%20R
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-81f72b.html）500 https://shopping.yahoo.co.jp/search?p=QUEEN%20SHOP
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-94e848.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-a4be00.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-bb2cd8.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%8A%E3%83%A0%E3%82%B3
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-c0d570.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%83%AD%E3%83%8E%E3%82%B9
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-e271ad.html）500 https://shopping.yahoo.co.jp/search?p=PA%C3%91PURI
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-036e77.html）500 https://shopping.yahoo.co.jp/search?p=%E5%8E%A8%E5%AD%90%E5%B1%8B
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-08ad36.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%89%E3%83%AB%E3%83%81%E3%82%A7%EF%BC%86%E3%82%AC%E3%83%83%E3%83%90%E3%83%BC%E3%83%8A%20Hollywood%20%26%20Diamonds%20%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-20dc1b.html）500 https://shopping.yahoo.co.jp/search?p=TAMASHII%20NATIONS%20STORE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-db3926.html）500 https://shopping.yahoo.co.jp/search?p=MOMOREI%20POP%20UP%20SHOP%20HEP%20FIVE
@@ -106,6 +107,7 @@
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
+- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）TimeoutError https://rurie.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf

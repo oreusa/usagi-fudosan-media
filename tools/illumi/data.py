@@ -73,7 +73,7 @@ ITEMS = [
  ("京都","光のページェント TWINKLE JOYO","城陽市｜城陽市総合運動公園 レクリエーションゾーン",None,None,False,"http://城陽市観光協会.jp/","12/1〜12/25"),
  ("京都","同志社大学 クリスマス・イルミネーション","京都市上京区｜同志社大学 今出川キャンパス",None,None,True,"https://www.christian-center.jp/xmas/index.html","11/20〜12/26"),
  ("京都","ニデック京都タワー ライトアップ","京都市下京区｜京都タワー","2026-11-02",None,True,"https://www.kyoto-tower.jp/lightup/",None),
- ("京都","八瀬比叡山口駅 Illumi-station","京都市左京区｜叡山電鉄 八瀬比叡山口駅",None,None,True,"https://eizandensha.co.jp/guide/","12/12〜2/15"),
+ ("京都","八瀬比叡山口駅 Illumi-station","京都市左京区｜叡山電鉄 八瀬比叡山口駅","2026-12-11","2027-02-14",True,"https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf",None),  # 12/2 京阪・叡電の発表（11/20）
  ("京都","GOOD NATURE STATION 竹灯り散歩","京都市下京区｜GOOD NATURE STATION",None,None,True,"https://goodnaturestation.com/","10/15〜11/14"),
  ("兵庫","ホテルオークラ神戸 クリスマスイルミネーション","神戸市中央区｜ホテルオークラ神戸","2026-11-13","2026-12-25",True,"https://www.kobe.hotelokura.co.jp/",None),
  ("兵庫","生野イルミネーションロード","朝来市｜生野マインホール付近","2026-12-05","2027-01-04",True,"https://www.city.asago.hyogo.jp/soshiki/5.html",None),
