@@ -309,7 +309,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                'ft': [['おでかけ', [['関西のおでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まりで行く', '/tomari'], ['初詣', '/hatsumode']]],
                       ['家と土地', [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['家を買いたい', '/sagasu'], ['実家・空き家ノート', '/jikka/'], ['3問でわかる実家の診断', '/jikka/shindan/'], ['解体・片付けの費用', '/kaitai'], ['解体の補助金', '/kaitai-ranking'], ['空き家が多い街', '/akiya-ranking']]],
                       ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten']]],
-                      ['このサイト', [['相談・申し込み', '/moushikomi'], ['リクエスト・感想', '/koe'], ['プライバシーポリシー', '/privacy']]]],
+                      ['このサイト', [['相談・申し込み', '/moushikomi'], ['リクエスト・感想', '/koe'], ['プライバシーポリシー', '/privacy'], ['運営者情報', '/about'], ['お問い合わせ', '/contact']]]],
                'sns': [['Instagram', 'https://www.instagram.com/fudousan_ai_si/'], ['Threads', 'https://www.threads.com/@fudousan_ai_si'], ['X', 'https://x.com/fudosan_ai_si']]}
         # 11/19 23:15 owner「朝9時には反映」→ この形を表紙（/）に。前の表紙は /shin/cover1 に残す
         c2['desc'] = '関西のくらしで見つけたことを、ノートにまとめています。開催中のおでかけ・イベント、街の家と土地の値段、日用品の値段くらべ、開店・閉店を、公式の発表と数字で。'  # 11/25 関東と同じく入口にも説明文

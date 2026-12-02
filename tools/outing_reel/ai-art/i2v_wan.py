@@ -6,7 +6,7 @@ from gradio_client import Client, handle_file
 SPACE = os.environ.get('I2V_SPACE', 'zerogpu-aoti/wan2-2-fp8da-aoti-faster')
 os.makedirs('shots/ai-i2v', exist_ok=True); log = []
 TOK = (os.environ.get('HF_TOKEN') or '').strip() or None
-pools = ([('acct', TOK)] if TOK else []) + [('anon', None)]
+pools = [('acct', TOK)] if TOK else []  # 12/1 名前なしで上限を越える使い方はしない（オーナーの無料枠だけ）
 dead = set()
 
 

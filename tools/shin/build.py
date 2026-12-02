@@ -2,6 +2,8 @@
 今の作り（links/index.html に何枚も上から貼る形）とは別に、1から作る新しい土台。URL は /shin/〜。
 共通の土台＝links/shin/shin.css・shin.js（空・頭・下のバー・MENU・板）。ページの中身＝links/shin/<page>.js。
 python3 tools/shin/build.py"""
+import importlib.util as _ogu, os as _ogo
+_ogs = _ogu.spec_from_file_location("og_sec", _ogo.path.join(_ogo.path.dirname(_ogo.path.abspath(__file__)), "og_sec.py")); _ogm = _ogu.module_from_spec(_ogs); _ogs.loader.exec_module(_ogm); _ogsec = _ogm.sec  # 12/2 SNSの絵を分野ごとの夜空に
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import kyukan as KYU
@@ -49,7 +51,9 @@ def PHM(f):
         json.dump(_PM, open(_PMF, 'w', encoding='utf-8'))
         return _PM[f]
     except Exception:
-        return _PM.get(f)
+        # 12/2 写真が無い時、古い短い値（4つ未満）を返して [3] で落ち、shin の全ページが作られていなかった → 足りない値は返さない
+        _v = _PM.get(f)
+        return _v if _v and len(_v) > 6 else None
 # 11/21 owner「HPもっと綺麗に見せたい」：表（今週の顔・ストーリーの丸）には一番きれいな写真を出す。
 # 写真ごとの見た目の点（色の鮮やかさ・くっきり・明るさ・くもり空）を tools/photo/best.py の visual_im で量り tools/shin/photo_b.json に残す
 _PBF = os.path.join(R, 'tools/shin/photo_b.json')
@@ -110,7 +114,7 @@ def write(name, title, cfg, data, js=None):
     cfg['menu']['rel'] = [] if name.startswith('cover') else [r for r in REL if r[1] != SEC.get(m.get('k'), URL.get(name))]
     desc = cfg.pop('desc', '')
     head = (f'<meta name="description" content="{html.escape(desc)}">' if desc else '') + \
-        f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta property="og:image" content="{SITE}/assets/ogp.png"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
+        f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{SITE}/assets/og/{_ogsec(URL.get(name, "/shin/" + name))}.jpg"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
     page = (TPL.replace('__TITLE__', html.escape(title)).replace('__HEAD__', head).replace('__CFG__', J(cfg)).replace('__DATA__', J(data))
             .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
     # 11/20 検索の機械にも中身とリンクが見えるように、ページの下の「一覧」を HTML のまま（tools/shin/ix.py）
@@ -195,7 +199,7 @@ def odekake():
     cfg = {'nav': [{'t': '開催中', 'ic': 'now', 'a': 'now'}, {'t': '今週末', 'ic': 'we', 'a': 'we'}, {'t': '地図', 'ic': 'map', 'a': 'map'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}],
            'menu': {'k': 'Odekake', 'items': [['関西おでかけ', '/odekake', 1], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode']]},
            'foot': '情報は各公式サイトで確かめてから出かけてください。写真の撮影者は各ページに書いています（ウィキメディア・コモンズ ほか）。<br>券・宿のリンクの一部は広告です。'}
-    cfg['desc'] = '大阪・京都・兵庫・奈良・滋賀・和歌山のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。'
+    cfg['desc'] = _odesc = '大阪・京都・兵庫・奈良・滋賀・和歌山のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。'
     write('odekake', '関西おでかけリスト｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE', cfg, {'items': items, 'icons': icons, 'map': MAP})
 
     # ---------- 府県・イルミ・紅葉：同じ形のページ（11/19 owner「全部！」） ----------
@@ -263,6 +267,19 @@ def odekake():
         if fee: it['fe'] = fee
         if fee and fee.startswith('無料'): it['f'] = 1
         ky.append(fin(it, n))
+    # 12/2 owner「おでかけ少なくね」：関西のおでかけ一覧はイルミ・紅葉を入れていなかった（関東は入れている）→ 関東と同じに、開催中・これからのイルミ・紅葉も一覧と府県の一覧に入れる（items そのものは変えない）
+    _sn = {norm(i['t']) for i in items}; items2 = list(items)
+    for x in il + ky:
+        if norm(x['t']) in _sn or not x.get('e'): continue
+        _sn.add(norm(x['t'])); items2.append(x)
+    print('odekake items（イルミ・紅葉こみ）', len(items2))
+    cfg['desc'] = _odesc  # 1回目の write で desc が抜かれるので入れ直す（12/2 ryouhou ×）
+    write('odekake', '関西おでかけリスト｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE', cfg, {'items': items2, 'icons': icons, 'map': MAP})
+    for p_ in SLUG:
+        n = sum(1 for i in items2 if i['p'] == p_)
+        page('odekake-' + SLUG[p_], '/odekake-' + SLUG[p_], f'{p_}のおでかけ・イベント（{PFULL[p_]}）｜開催中・今週末｜TOWN NOTE',
+             f'{PFULL[p_]}のおでかけ・イベントを、開催中・今週末・まもなく終了に分けて、公式ページつきでまとめています。写真と地図で探せて、毎朝更新しています。',
+             {'h1': f'{p_}のおでかけ・イベント', 'sub': f'{PFULL[p_]}・{n}件', 'p': p_}, items2, '/odekake')
     def prange(t):
         mm = re.findall(r'(\d+)月(上旬|初旬|中旬|下旬|末)', t)
         if not mm: return None

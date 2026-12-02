@@ -1,0 +1,68 @@
+{
+ "machine": "L40S",
+ "probe": true,
+ "steps": 6,
+ "frames": 81,
+ "items": [
+  {
+   "name": "ak-n12",
+   "img": "shots/ai-art/night1201u/n12.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward across the wide wet stone plaza toward the red brick warehouses and the lit Christmas tree. Reflections of the warm lights shimmer on the wet pavement, a few people walk in the distance, stars and thin clouds in the sky. Smooth, steady, natural walking motion."
+  },
+  {
+   "name": "ak-n06",
+   "img": "shots/ai-art/night1201u/n06.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward along the red brick warehouse on wet cobblestones, passing the tall lit Christmas tree on the left. Warm lights reflect and shimmer on the wet stones, string lights glow in the distance, a few people stroll far ahead. Smooth natural walking motion."
+  },
+  {
+   "name": "ak-n22",
+   "img": "shots/ai-art/night1201u/n22.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward down the row of wooden Christmas market stalls beside the red brick warehouse. Garlands and fairy lights twinkle softly, reflections ripple on the wet stone path, small groups of people browse the stalls in the distance. Smooth natural walking motion."
+  },
+  {
+   "name": "ak-n08",
+   "img": "shots/ai-art/night1201u/n08.jpg",
+   "prompt": "Real handheld smartphone night video. The camera glides slowly sideways past the stall window full of glass Christmas ornaments. The glass balls sway slightly and sparkle, warm light glows inside the stall, the lit tree and warehouses in the background, reflections on wet stones. Smooth natural motion."
+  },
+  {
+   "name": "ak-n14",
+   "img": "shots/ai-art/night1201u/n14.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward past the food stall while soft white steam rises and drifts from the stall into the night air, the tall lit Christmas tree ahead, warm lights reflect on the wet pavement, people walk far away. Smooth natural motion."
+  },
+  {
+   "name": "ak-n07",
+   "img": "shots/ai-art/night1201u/n07.jpg",
+   "prompt": "Real smartphone night video, close-up. A glass mug of hot mulled wine with an orange slice and cinnamon stick sits on a wooden ledge; soft steam curls and rises slowly from the mug. Behind it, the red brick warehouses and the lit Christmas tree glow out of focus, reflections shimmer on the wet plaza. Very slow gentle push in."
+  },
+  {
+   "name": "ak-n05",
+   "img": "shots/ai-art/night1201u/n05.jpg",
+   "prompt": "Real handheld smartphone night video looking up. The camera tilts up slowly along the branches of the big lit Christmas tree; thousands of small warm lights twinkle gently and red ornaments sway slightly in the breeze, stars and the crescent moon in the deep blue sky. Smooth natural motion."
+  },
+  {
+   "name": "ak-n17",
+   "img": "shots/ai-art/night1201u/n17.jpg",
+   "prompt": "Real handheld smartphone night video. Close to the tree, a clear glass ornament hangs from a spruce branch and sways slightly, the small lights twinkle. The camera slowly moves past the branch to reveal the red brick warehouses and the lit tree in the distance with reflections on the wet plaza. Smooth natural motion."
+  },
+  {
+   "name": "ak-n02",
+   "img": "shots/ai-art/night1201u/n02.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward along the tall red brick warehouse wall on wet stone pavement, the lit windows and wall lamps glow, string lights and a Christmas tree ahead, stars in the clear night sky. Smooth natural walking motion."
+  },
+  {
+   "name": "ak-n10",
+   "img": "shots/ai-art/night1201u/n10.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly forward across the wet plaza toward the red brick warehouse, the tall lit Christmas tree on the left, warm lights and their reflections shimmer on the wet stones, stars and thin clouds drift slowly. Smooth natural walking motion."
+  },
+  {
+   "name": "ak-n03",
+   "img": "shots/ai-art/night1201u/n03.jpg",
+   "prompt": "Real handheld smartphone night video. The camera walks slowly along the harbor promenade beside the water; the warm lights of the red brick warehouses and the Christmas tree reflect and ripple on the dark water surface, the water moves gently. Smooth natural walking motion."
+  },
+  {
+   "name": "ak-n09",
+   "img": "shots/ai-art/night1201u/n09.jpg",
+   "prompt": "Real handheld smartphone night video. The camera moves slowly forward along the waterfront plaza; the lit Christmas tree and red brick warehouse on the left, the Minato Mirai skyline and the lit Ferris wheel across the water, city lights reflect and shimmer on the wet pavement and the water. Smooth natural motion."
+  }
+ ]
+}

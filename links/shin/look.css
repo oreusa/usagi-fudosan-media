@@ -437,7 +437,7 @@ html.lk-t1 .h1t[data-en]::before{content:attr(data-en);display:block;font:500 10
 html.lk-t1 main h2,html.lk-t1 .sec h2,html.lk-t1.lk-d .sec h2{font-weight:300!important;font-size:22px!important;letter-spacing:-.03em!important}
 html.lk-t1 .cd h4{font-weight:600!important;font-size:14.5px!important;letter-spacing:-.01em;line-height:1.45!important}
 html.lk-t1 .hero .dl b,html.lk-t1 .hero b{font-weight:300!important;font-size:1.25em;letter-spacing:-.02em}
-html.lk-t1 .cd img,html.lk-t1 .fc img,html.lk-t1 #st img,html.lk-t1 .sv .fr img{filter:saturate(1.12) contrast(1.05) brightness(1.02)}
+html.lk-t1 .cd img,html.lk-t1 .fc img,html.lk-t1 #st img,html.lk-t1 .sv .fr .fg{filter:saturate(1.12) contrast(1.05) brightness(1.02)}
 html.lk-t1.nt .h1t[data-en]::before{color:rgba(255,255,255,.55)}
 html.lk-t1 .cd h4{word-break:keep-all;overflow-wrap:anywhere}
 html.lk-t1 #bar.stuck{background:rgba(248,248,250,.84)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}

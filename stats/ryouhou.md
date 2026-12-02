@@ -1,7 +1,11 @@
-# 関西と関東の並べ（2026-12-01 12:12UTC）
+# 関西と関東の並べ（2026-12-02 08:17UTC）
 
 
-**違い 0 件**
+**違い 4 件**
+- × 「odekake」のページ：説明 関西 False／関東 True
+- × 「tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
+- × 「固定 /odekake」のページ：説明 関西 False／関東 True
+- × 「固定 /tomari」のページ：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115
 
 ## 1. ページの種類（sitemap-all）
 
@@ -17,7 +21,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 30・関東 20
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 18・関東 22
+- hatsuuri/：関西 19・関東 22
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 7・関東 8
@@ -28,7 +32,7 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 273・関東 410
+- kaiten/：関西 282・関東 430
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
@@ -37,7 +41,7 @@
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 57・関東 74
 - nesage：関西 0・関東 1（おかいもの（関東））
-- o/：関西 225・関東 250
+- o/：関西 225・関東 272
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
@@ -81,16 +85,16 @@
 - nenmatsu：同じ
 - nenmatsu/：同じ
 - o/：同じ
-- odekake：同じ
+- × odekake：説明 関西 False／関東 True（例 https://kansai.townnote.app/odekake ／ https://kanto.townnote.app/odekake）
 - odekake-*：同じ
-- ranking：同じ（量だけ違う：字の量 関西 2307／関東 719（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
+- ranking：同じ（量だけ違う：字の量 関西 2397／関東 719（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
 - sagasu：同じ
-- tomari：同じ
+- × tomari：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - toshikoshi：同じ
 - toshikoshi/：同じ
 - uru：同じ
 - 固定 /：同じ
-- 固定 /odekake：同じ
+- × 固定 /odekake：説明 関西 False／関東 True（例 https://kansai.townnote.app/odekake ／ https://kanto.townnote.app/odekake）
 - 固定 /kaiten：同じ
 - 固定 /koyo：同じ
 - 固定 /illumination：同じ
@@ -99,7 +103,7 @@
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
-- 固定 /tomari：同じ
+- × 固定 /tomari：字の量 関西 4530／関東 9122・1件へのリンク 関西 57／関東 115（例 https://kansai.townnote.app/tomari ／ https://kanto.townnote.app/tomari）
 - 固定 /ima：同じ
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
@@ -116,10 +120,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-01：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 8}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 10}
-- 2026-12-02：まだ（関西 なし・関東 なし）
+- 2026-12-02：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 7}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 10}
+- 2026-12-03：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-12-01：関西 あり・関東 あり
-- 2026-12-02：関西 なし・関東 なし
+- 2026-12-02：関西 あり・関東 あり
+- 2026-12-03：関西 なし・関東 なし
