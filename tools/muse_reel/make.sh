@@ -10,6 +10,7 @@ ffmpeg -v error -y -i $W/p/p01.mp4 -vf "scale=2160:3840:flags=lanczos,zoompan=z=
 ffmpeg -v error -y -i $W/p/p01.mp4 -frames:v 1 $W/sc-first.png
 ffmpeg -v error -y -sseof -0.05 -i $W/p/p$LAST.mp4 -frames:v 1 -update 1 $W/sc-last.png
 ffmpeg -v error -y -i $W/p/p$LAST.mp4 -vf "scale=2160:3840:flags=lanczos,zoompan=z='1+0.37*$G':x='276*$G':y='576*$G':d=1:s=1080x1920:fps=30" -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p $W/p/z$LAST.mp4
+python3 $D/fitend.py $W $V
 python3 $D/intro.py $W/in.json $W/intro.mp4 >/dev/null &
 (python3 $D/intro.py $W/end.json $W/outro-f.mp4 >/dev/null && ffmpeg -v error -y -i $W/outro-f.mp4 -vf reverse -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p $W/outro.mp4) &
 wait
