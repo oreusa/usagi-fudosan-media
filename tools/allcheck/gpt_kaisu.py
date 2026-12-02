@@ -10,12 +10,12 @@ import sys
 YOTEI = [
     ("夜 うさぎの回", "【夜 この回】", ["07:00", "10:30", "13:30", "16:30", "19:30"]),
     ("夜 HP中身", "【夜 HP中身】", ["09:00", "12:00", "15:00", "21:00"]),
-    ("雫 ROOM", "【雫開始】", ["06:40", "07:25", "12:30", "17:30"]),
+    # 12/2 夜の答え：動いている ROOM の予定は 7:25・20:20・22:30 の3つ（12:30 は楽天の自動審査で停止中・6:40/17:30 は無い）
+    ("ROOM 雫・凪", ("【雫開始】", "【凪開始】"), ["07:25", "20:20", "22:30"]),
     ("汐", "【汐】", ["07:45"]),
     # 12/1 23:30 owner「抜けてるとか動いてないとか…素晴らしい仕組み作りせな無理」→ 夜の回を全部ここに
     ("夜 1件の中身", "【夜 1件の中身", ["08:30", "10:00", "12:00", "14:30", "17:00", "21:30"]),
     # 夜中の「夜 追加」は【新事業】の報告に書かれるのでここでは数えない（12/2 見張りの誤り）
-    ("凪 ROOM", "【凪開始】", ["20:20", "22:30"]),
 ]
 YOYUU = 75  # 回が始まってから報告が出るまで待つ分
 
@@ -29,7 +29,7 @@ def hm(l):
     return int(m.group(1)) * 60 + int(m.group(2)) if m else None
 nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
 for name, head, times in YOTEI:
-    got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head) and day in l) if x is not None)
+    got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and day in l) if x is not None)
     # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
     miss, ok = [], 0
     for t in times:
@@ -42,6 +42,13 @@ for name, head, times in YOTEI:
         bad.append(f"× {name}：来ていない回 {'・'.join(miss)}（{day}・来た {ok}回）")
     else:
         rows.append(f"○ {name}：{ok}回")
+# 12/2 owner「整理と管理しとけ」：ROOM は予定に加えて、夜が今ある回で1〜3件ずつ載せる（【月→夜】1202 1150）。22時を過ぎて0件なら ×
+ROOM_MIN = 3
+nr = sum(1 for l in text.splitlines() if l.lstrip("*# ").startswith("【夜 ROOM載せた】") and day in l)
+if nowm >= 22 * 60 and nr < ROOM_MIN and day >= "2026-12-03":
+    bad.append(f"× 夜 ROOM載せた：{nr}件（{day}・目安 {ROOM_MIN}件以上。【夜 ROOM載せず】の理由を見る）")
+else:
+    rows.append(f"○ 夜 ROOM載せた：{nr}件")
 print("\n".join(rows))
 if bad:
     print("\n来ていない回：")
