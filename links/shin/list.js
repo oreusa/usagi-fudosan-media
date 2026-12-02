@@ -14,6 +14,16 @@ var S_=window.SHIN,$=S_.$,$$=S_.$$,el=S_.el,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=
 var RG=S_.reg,PREF=RG.pref,PG=D.page||{},K=PG.K||{},VIEW=PG.view||"grid";
 var IT=D.items.filter(function(x){return !x.e||x.e>=TD}).map(function(x,i){x.i=i;x.st=x.s?(x.s<=TD?"now":"up"):"";x.left=x.e?diff(TD,x.e):null;x.g=K[x.k]||["",PG.c||"#6E6E73"];return x});
 var BYI={};IT.forEach(function(x){BYI[x.i]=x});
+/* 12/2 owner「開店閉店まえとかわってない」：開店閉店は「2週間の日にちの帯」「話題の初出店」「日ごとの束」の形。日が過ぎた「これから」は「開いた」へ */
+var KT=PG.id==="kaiten",KT0=Date.parse(TD+"T00:00:00Z"),KWD="日月火水木金土";
+if(KT){IT.forEach(function(x){var s=(x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
+    /* 板の大きな字は作った日の数で古くなる→開いた日に数え直す */var lb=((x.d||"").match(/(開店|期間限定|閉店)$/)||[])[1]||"",n=x._n;if(!x._fz)x.big=lb==="閉店"?(n>0?"あと"+n+"日で閉店":n===0?"きょう閉店":"閉店しました"):lb==="期間限定"?(n>0?"あと"+n+"日で始まる（期間限定）":n===0?"きょうから（期間限定）":"開催中（期間限定）"):(n>0?"あと"+n+"日で開店":n===0?"きょう開店":(-n)+"日前に開店")});
+  if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}
+function kmd(t){var d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+"（"+KWD[d.getUTCDay()]+"）"}
+function kpl(x){var a=(x.a||"").replace(/^(大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県|東京都|神奈川県|埼玉県|千葉県|茨城県|栃木県|群馬県|山梨県)/,""),m=a.match(/^(.{1,6}?[市区町村])/);return (x.p||"")+(m&&m[1]!==x.p?"・"+m[1]:"")}
+function ksp(x){return x.bg&&/^[^を]{0,5}(初出店|初|1号店)$/.test(x.bg)}
+function khd(t){return (t||"").replace(/^[「『（(【\[\s]+/,"").charAt(0)}
+function kth(x,c){return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+(c==="kph"?img(x):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
@@ -40,25 +50,29 @@ function pick(){var L=IT.filter(function(x){
   if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない */if(S.m&&(x.mn==null||x.mn>S.m))return false}
   return true});
   if(PG.near)L.sort(function(a,b){return (a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)});
+  if(KT){if(S.d!=null)L=L.filter(kday);
+    L.sort(function(a,b){return (a._fz-b._fz)||(S.w==="done"?b._t-a._t:a._t-b._t)})}
   return L}
+function kday(x){return x.w==="soon"&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
 function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});
   history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:""))}
 
 var DT=dd(TD);
 S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc(PG.h1)+'</h1><p class="h1p">'+esc(PG.sub||"")+'</p>'+
- '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）'+(PG.dl?'<span>'+PG.dl+'</span>':"")+'</p></section>'+
+ '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）'+(PG.dl?'<span>'+PG.dl+'</span>':"")+'</p>'+(KT?'<div class="kcal" id="kcal" role="group" aria-label="開く日で選ぶ"></div>':"")+'</section>'+
+ (KT?'<section class="kft" id="kft" hidden><div class="kfh"><h2>話題の初出店</h2><small>初出店・1号店など</small></div><div class="kfs" id="kfs"></div></section>':"")+
  (PG.near?'<div class="nr"><div class="nrh"><small>出発する所</small><b id="org"></b><button id="geo2">'+S_.IC.map+'いまいる場所</button></div><div class="nro" id="orgs"></div>'+
    '<div class="nrt"><div><small>いま</small><b id="clk">--:--</b></div><div><small>日の入り</small><b id="sun">--:--</b></div><div><small>行ける所</small><b id="nn">0</b></div></div></div>':"")+
  (PG.tiles?'<div class="tiles qk">'+PG.tiles.map(function(t){return '<button data-'+t[2]+'="'+esc(t[3])+'"><small>'+esc(t[0])+'</small><b data-n="'+t[1]+'">0</b><i>→</i></button>'}).join("")+'</div>':"")+
  (PG.note?'<p class="lnote">'+PG.note+'</p>':"")+
  '<div id="sent"></div><div class="bar" id="bar">'+(PG.tabs?'<div class="seg" id="tab"></div>':"")+(PG.near?'<div class="seg" id="mseg"></div>':"")+(PG.seg===false?"":'<div class="seg" id="seg"></div>')+'<div class="chips" id="chips"></div></div>'+
- '<div class="cnt"><h3 id="ch"></h3><small id="cs"></small></div><div class="'+(VIEW==="list"?"lrs":"grid")+'" id="grid"></div><div id="mr"></div>'+
+ '<div class="cnt"><h3 id="ch"></h3><small id="cs"></small></div><div class="'+(KT?"kls":VIEW==="list"?"lrs":"grid")+'" id="grid"></div><div id="mr"></div>'+
  (PG.pr?'<aside class="prb" style="margin:26px 0 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:8px"><small style="display:block;font-size:11px;letter-spacing:.12em;opacity:.7;margin-bottom:6px">'+esc(PG.pr.h)+'</small><a href="'+esc(PG.pr.u)+'" target="_blank" rel="noopener sponsored" style="display:block;font-weight:700;font-size:15px;color:inherit">'+esc(PG.pr.t)+' →</a>'+(PG.pr.n?'<p style="font-size:12px;opacity:.75;margin:6px 0 0">'+esc(PG.pr.n)+'</p>':'')+'</aside>':"")+
  (PG.also?'<nav class="also2" aria-label="あわせて見る"><small>あわせて見る</small>'+PG.also.map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'<i>→</i></a>'}).join("")+'</nav>':"")+'</div>';
 S_.counts(S_.main);
 
 var setSeg=$("#seg")&&S_.seg($("#seg"),[["",RG.n]].concat(PREF.filter(function(p){return IT.some(function(x){return x.p===p})}).map(function(p){return [p,p]})),S.p,function(v){S.p=v;S.n=24;sync();go(true)});
-if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;S.n=24;sync();go(true)});
+if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT&&v!=="soon")S.d=null;S.n=24;sync();go(true)});
 if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,"すべて"]],String(S.m),function(v){S.m=+v;S.n=24;go(true)});
   var drawOrg=function(){$("#org").textContent=S.o[0];$("#orgs").innerHTML=ORG.map(function(o){return '<button class="chip'+(o[0]===S.o[0]?" on":"")+'" data-o="'+o[0]+'">'+o[0]+'</button>'}).join("");$("#sun").textContent=sunset()};
   var setOrg=function(o){S.o=o;try{localStorage.setItem("ls_org",JSON.stringify(o))}catch(e){}near();drawOrg();go(true)};
@@ -67,10 +81,11 @@ if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,
     navigator.geolocation.getCurrentPosition(function(p){b.classList.remove("wait");setOrg(["いまいる場所",p.coords.latitude,p.coords.longitude])},function(){b.classList.remove("wait");b.textContent="場所が使えませんでした"},{timeout:9000,maximumAge:3e5})});
   var tick=function(){var t=new Date(Date.now()+9*36e5);$("#clk").textContent=t.getUTCHours()+":"+("0"+t.getUTCMinutes()).slice(-2)};tick();setInterval(tick,3e4);
   near();drawOrg()}
-function kinds(){var c={};IT.forEach(function(x){if(!S.p||x.p===S.p)c[x.k]=(c[x.k]||0)+1});return Object.keys(K).filter(function(k){return c[k]})}
+var KC={};
+function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||(x.w===S.w&&(S.d==null||kday(x)))))c[x.k]=(c[x.k]||0)+1});KC=c;return Object.keys(K).filter(function(k){return c[k]||(KT&&S.k===k)})}
 function drawChips(){var ks=kinds(),fv=PG.fav&&Object.keys(FAV).length;$("#chips").style.display=ks.length<2&&!fv?"none":"";
   $("#chips").innerHTML='<button class="chip'+(S.k?"":" on")+'" data-g="">すべて</button>'+(fv?'<button class="chip'+(S.k==="_fav"?" on":"")+'" data-g="_fav">'+S_.IC.star+'保存</button>':"")+
-   ks.map(function(k){return '<button class="chip'+(S.k===k?" on":"")+'" data-g="'+k+'" style="--c:'+K[k][1]+'"><i></i>'+esc(K[k][0])+'</button>'}).join("")}
+   ks.map(function(k){return '<button class="chip'+(S.k===k?" on":"")+'" data-g="'+k+'" style="--c:'+K[k][1]+'"><i></i>'+esc(K[k][0])+(KT?'<em>'+(KC[k]||0)+'</em>':"")+'</button>'}).join("")}
 $("#chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;S.k=b.dataset.g;S.n=24;sync();go(true)});
 var qk=$(".tiles.qk");if(qk)qk.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k!=null)S.k=b.dataset.k;if(b.dataset.w!=null){S.w=b.dataset.w;var t=$("#tab");if(t)$$("button",t).forEach(function(x){if(x.dataset.v===S.w)x.click()})}if(b.dataset.p!=null){S.p=b.dataset.p}
   S.n=24;sync();go(true);scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"})});
@@ -97,13 +112,31 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
-  var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
-  if(!L.length)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
+  if(KT){kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+' に開くお店だけ<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?"この日に開くお店の発表は、まだありません":esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
+  else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
+  if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
   $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（残り'+(L.length-S.n)+(PG.cnt||"件")+'）</button>':"";
-  if(anim&&!RM)$$(".cd,.lr",grid).forEach(function(c,k){var n=c.getBoundingClientRect();if(n.top<innerHeight+40)c.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(k,8)*30,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
+  if(anim&&!RM)$$(".cd,.lr,.kgp",grid).forEach(function(c,k){var n=c.getBoundingClientRect();if(n.top<innerHeight+40)c.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(k,8)*30,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
   if(anim){var top=$("#sent").getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top,behavior:"smooth"})}
   first=false}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=24;go(false)}});
+function kgroups(L){var G=[],m={};L.forEach(function(x){var k=x._fz?"z"+x.d.split("予定")[0]:x.id.slice(0,8);if(!m[k]){m[k]={x:x,l:[]};G.push(m[k])}m[k].l.push(x)});
+  return G.map(function(g){var x=g.x,n=x._n,lf=x._fz?"日は未発表":S.w==="soon"?(n<=0?"きょう":n===1?"あした":"あと"+n+"日"):S.w==="done"?(n===0?"きょう開いた":n===-1?"きのう開いた":(-n)+"日前に開いた"):(n<0?"閉店しました":n===0?"きょう閉店":"あと"+n+"日で閉店");
+    return '<section class="kgp"><div class="kgh"><b>'+(x._fz?esc(x.d.split("予定")[0])+"予定":kmd(x._t))+'</b><span class="kl'+(S.w==="soon"&&!x._fz&&n<=7?" hot":"")+'">'+lf+'</span><small>'+g.l.length+'店</small></div><div class="kbx'+(S.w==="close"?" off":"")+'">'+
+     g.l.map(function(x){var hr=x.sp||x.u||"#";return '<a class="krw" href="'+esc(hr)+'" data-i="'+x.i+'">'+kth(x,"kth")+'<span class="ktx"><b>'+esc(x.t)+'</b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(kpl(x))+'</span>'+(ksp(x)?'<span class="ksp">'+esc(x.bg)+'</span>':x.bg==="期間限定"?'<span class="ksp kpo">期間限定</span>':"")+'</small></span><i class="ch" aria-hidden="true">›</i></a>'}).join("")+'</div></section>'}).join("")}
+function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w==="soon"&&(!S.p||x.p===S.p)}),h="";
+  for(var i=0;i<14;i++){var t=KT0+i*864e5,d=new Date(t),w=d.getUTCDay(),n=so.filter(function(x){return !x._fz&&x._n===i}).length;
+    h+='<button type="button" class="kd'+(w===6?" sat":w===0?" sun":"")+(n?"":" zero")+(S.d===i?" on":"")+'" data-d="'+i+'" aria-pressed="'+(S.d===i)+'"><small>'+(i===0?"きょう":i===1?"あした":KWD[w])+'</small><b>'+d.getUTCDate()+'</b><i>'+(n?n+"店":"")+'</i></button>'}
+  var lt=so.filter(function(x){return x._fz||x._n>=14}).length;if(lt)h+='<button type="button" class="kd later'+(S.d===-1?" on":"")+'" data-d="-1" aria-pressed="'+(S.d===-1)+'"><small>その先</small><b>›</b><i>'+lt+'店</i></button>';
+  var sl=c.scrollLeft;c.innerHTML=h;c.scrollLeft=sl}
+function kfeat(){var f=$("#kft");if(!f)return;var u={},L=IT.filter(function(x){return x.w==="soon"&&ksp(x)&&(!S.p||x.p===S.p)}).sort(function(a,b){return (b.im?1:0)-(a.im?1:0)||(a._fz-b._fz)||a._t-b._t}).slice(0,10);
+  f.hidden=!L.length;$("#kfs").innerHTML=L.map(function(x){var y=x;if(x.im&&u[x.im]){y={};for(var k in x)y[k]=x[k];y.im=null}else if(x.im)u[x.im]=1;var n=x._n;
+    return '<a class="kfc" href="'+esc(x.sp||x.u||"#")+'" data-i="'+x.i+'">'+kth(y,"kph")+'<span class="kbg">'+esc(x.bg)+'</span><span class="kcd">'+(x._fz?esc(x.d.split("予定")[0])+"予定":n<=0?"きょう":n===1?"あした":"あと"+n+"日")+'</span><span class="kfb2"><b>'+esc(x.t)+'</b><small>'+(x._fz?"":kmd(x._t)+"・")+esc(kpl(x))+'</small></span></a>'}).join("")}
+if(KT){$("#kcal").addEventListener("click",function(e){var b=e.target.closest(".kd");if(!b)return;var i=+b.dataset.d;S.d=S.d===i?null:i;S.k="";S.n=24;
+    if(S.w!=="soon"){var tb=$('#tab button[data-v="soon"]');if(tb){tb.click()}else{S.w="soon";sync();go(true)}}else{sync();go(true)}
+    if(S.d!=null)setTimeout(function(){scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:RM?"auto":"smooth"})},60)});
+  grid.addEventListener("click",function(e){if(e.target.closest(".kclr")){S.d=null;S.n=24;sync();go(true)}});
+  $("#kft").addEventListener("click",function(e){var a=e.target.closest(".kfc");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".kph",a))})}
 sync();go(false);
 new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting)}).observe($("#sent"));
 
@@ -122,7 +155,7 @@ function openItem(x,from){if(!x)return;var mq=encodeURIComponent(x.mq||((x.v||x.
    (x.o?'<a href="/o/'+x.o+'">くわしいページ</a>':x.sp?'<a href="'+esc(x.sp)+'">くわしいページ</a>':'<button data-share="1">送る</button>')+(PG.fav?'<button class="fv'+(FAV[x.id||x.t]?" on":"")+'" data-fav="1">'+S_.IC.star+'<span>'+(FAV[x.id||x.t]?"保存した":"保存")+'</span></button>':"")+'</div>'+
    (x.cr?'<p class="cr">写真：'+(x.cu?'<a href="'+esc(x.cu)+'" target="_blank" rel="noopener">'+esc(x.cr)+'</a>':esc(x.cr))+'</p>':"")+(x.src?'<p class="cr">出どころ：<a href="'+esc(x.src)+'" target="_blank" rel="noopener">公式の発表</a></p>':"")+'</div>',from,function(box){
      var f=$("[data-fav]",box);if(f)f.onclick=function(){var k=x.id||x.t;if(FAV[k])delete FAV[k];else FAV[k]=1;favSave();f.classList.toggle("on",!!FAV[k]);$("span",f).textContent=FAV[k]?"保存した":"保存";drawChips()}})}
-grid.addEventListener("click",function(e){var a=e.target.closest(".cd,.lr");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".im,.lim",a))});
+grid.addEventListener("click",function(e){var a=e.target.closest(".cd,.lr,.krw");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".im,.lim,.kth",a))});
 var k0=Q.get("i");if(k0){var x0=IT.filter(function(x){return x.id===k0})[0];if(x0)setTimeout(function(){openItem(x0)},300)}
 S_.onNav(function(a){if(a==="top")scrollTo({top:0,behavior:"smooth"});else if(a==="list")scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"});else if(a==="geo"){var g=$("#geo2");if(g)g.click()}else if(a.indexOf("w=")===0){var b=$('#tab button[data-v="'+a.slice(2)+'"]');if(b)b.click();S_.navCur(a)}else if(a==="fav"){S.k="_fav";S.w="";S.n=24;sync();go(true);S_.navCur(a);scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"})}});
 /* 11/22 見本 kn：開店閉店の絞り込みが3段→「種類」はたたんで、件数の横の「種類で絞る」で開く */
