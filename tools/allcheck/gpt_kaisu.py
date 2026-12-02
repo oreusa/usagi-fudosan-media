@@ -43,7 +43,7 @@ for name, head, times in YOTEI:
     else:
         rows.append(f"○ {name}：{ok}回")
 # 12/2 owner「整理と管理しとけ」：ROOM は予定に加えて、夜が今ある回で1〜3件ずつ載せる（【月→夜】1202 1150）。22時を過ぎて0件なら ×
-ROOM_MIN = 3
+ROOM_MIN = 30
 nr = sum(1 for l in text.splitlines() if l.lstrip("*# ").startswith("【夜 ROOM載せた】") and day in l)
 if nowm >= 22 * 60 and nr < ROOM_MIN and day >= "2026-12-03":
     bad.append(f"× 夜 ROOM載せた：{nr}件（{day}・目安 {ROOM_MIN}件以上。【夜 ROOM載せず】の理由を見る）")
