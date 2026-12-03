@@ -323,6 +323,7 @@ css.textContent+="\n"+[
 ".soh1{font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.25;margin:0;text-shadow:0 0 18px var(--sora-halo)}",
 ".sold{margin:10px 0 0;font-size:14px;opacity:.85;text-shadow:0 0 14px var(--sora-halo)}",
 ".sods{display:grid;gap:14px;margin-top:22px}",
+"@media (min-width:1000px){.sodr{max-width:1000px}.sods{grid-template-columns:1fr 1fr;gap:18px}.sods .sod{min-height:230px}}",
 ".sod{--a:#E0613A;position:relative;display:block;border-radius:26px;overflow:hidden;min-height:184px;padding:20px;color:#fff!important;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -22px var(--a);transition:transform .35s cubic-bezier(.2,.8,.2,1)}",
 ".sod:active{transform:scale(.985)}",
 ".sod .sop,.sod canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}",
