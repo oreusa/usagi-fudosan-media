@@ -5,7 +5,7 @@ import json, sys, wave, math
 W, V = sys.argv[1], sys.argv[2]; X = 0.8; PAD = 0.8
 E = json.load(open(f'{W}/end.json')); S = json.load(open(f'{W}/spec.json')); segs = S['segs']
 E.setdefault('base_dur', E['dur']); E.setdefault('base_dive', E['dive']); segs[-1].setdefault('base_d', segs[-1]['d'])
-want = [4.6] + [7.2 + 5.1 * k + 0.4 for k in range(1, 12)] + [7.2 + 5.1 * 12 + 1.0]; end = 0
+import os; T = float(os.environ.get("STEP", "5.1")); want = [4.6] + [7.2 + T * k + 0.4 for k in range(1, 12)] + [7.2 + T * 12 + 1.0]; end = 0
 for i, w in enumerate(want):
     f = wave.open(f'{V}/20-{i:02d}.wav'); d = f.getnframes() / f.getframerate(); s = max(w, end + 0.25); end = s + d
 t = segs[0]['d']
