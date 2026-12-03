@@ -115,7 +115,7 @@ body{padding-bottom:76px}
 </details>
 <style data-kyu-old media="not all">.kw{margin:18px 0 0;border:1px solid #E4DCD2;border-radius:12px;padding:0 14px 14px;background:#FCFAF7}.kw summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#231E1B;padding:13px 0 4px;list-style:none}.kw summary::-webkit-details-marker{display:none}.kw summary:after{content:"＋";float:right;color:#9A8E84}.kw[open] summary:after{content:"－"}.kw summary em{display:block;font-style:normal;font-weight:400;font-size:12px;color:#857A70;margin-top:2px}.kw2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kw2 input{width:100%;box-sizing:border-box}.kw .kwh{font-size:13px;font-weight:700;color:#5E544D;margin:16px 0 6px}</style>
 <div class="hp" aria-hidden="true"><input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off"></div>
-<label class="ag"><input type="checkbox" id="ag"><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、ご相談内容を提携する不動産会社・解体や片付けの会社にお伝えすることに同意します</span></label>
+<label class="ag"><input type="checkbox" id="ag"><span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（ご相談は、まず運営窓口に届きます。提携する不動産会社・解体や片付けの会社にお伝えするのは、ご希望をうかがった後だけです）</span></label>
 <button type="submit" id="sb">送信する</button>
 <p class="er" id="er" role="alert"></p>
 </form>
@@ -216,7 +216,7 @@ var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value="目安で�
 var le=lab(em);if(le)le.innerHTML="メールアドレス<em>メールかお電話の、どちらかだけ</em>";
 var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>お電話でのお返事をご希望の方</em>";
 var tt=$("ttw");
-var ag=f.querySelector(".ag span");if(ag)ag.innerHTML='<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（会社へのご紹介は、ご希望があった時だけです）';
+var ag=f.querySelector(".ag span");if(ag)ag.innerHTML='<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（ご相談は、まず運営窓口に届きます。会社へお伝えするのは、ご希望をうかがった後だけです）';
 $("sb").textContent="この内容で聞く（無料）";
 var dn=$("done");if(dn){var b=dn.querySelector("b"),p=dn.querySelector("p");if(b)b.textContent="受け付けました";if(p)p.innerHTML="2営業日以内に、メールかお電話でお返事します。<br>しばらくお待ちください。";}
 var bk=document.querySelector("a.back");if(bk){bk.href="/kaitai";bk.textContent=/\/kaitai/.test(document.referrer)?"費用の目安にもどる":"先に、費用の目安を見る";}
