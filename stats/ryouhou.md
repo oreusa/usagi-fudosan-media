@@ -1,8 +1,7 @@
-# 関西と関東の並べ（2026-12-04 15:09UTC）
+# 関西と関東の並べ（2026-12-04 15:17UTC）
 
 
-**違い 1 件**
-- × 「kaitai」のページ：内リンク 関西 48／関東 9
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -70,7 +69,7 @@
 - ima：同じ
 - jikka：同じ
 - jikka/：同じ
-- × kaitai：内リンク 関西 48／関東 9（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
+- kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
 - kaiten/：同じ
