@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-03 14:17 JST・2364件・HPの全ページ）
+# リンクの確かめ（2026-12-03 19:30 JST・2368件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 797／4・紅葉 16／2・イルミ 101／6・初もうで 30／0・おでかけ 845／34・ほか 575／87
+種類ごと（見た数／開けない数）：不動産 797／4・紅葉 16／2・イルミ 101／6・初もうで 30／0・おでかけ 847／35・ほか 577／88
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -9,6 +9,7 @@
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
@@ -20,6 +21,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/91d32b91.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
 - ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/d8c05936.html）429 https://commons.wikimedia.org/wiki/File:180922_Nagahama_Castle_Nagahama_Shiga_pref_Japan01.JPG
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
 - ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/dea1b415.html）429 https://commons.wikimedia.org/wiki/File:Koriyama_Castle_(Yamato),_Otte-mon_and_Otte-Mukai-yagura.jpg
 - ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
 - ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
@@ -37,7 +39,8 @@
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
 - ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] Yasuo Ogiuchi（CC BY-SA 2.0・Wikimedia Com（links/o/fe5bfdc1.html）429 https://commons.wikimedia.org/wiki/File:Umeda_buildings_2023-02-05.jpg
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://www.kuzuha-mall.com/event/detail/?id=002841

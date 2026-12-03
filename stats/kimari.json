@@ -1,6 +1,6 @@
 {
  "day": "2026-12-03",
- "at": "2026-12-03T14:13:51+09:00",
+ "at": "2026-12-03T19:27:22+09:00",
  "bad": 2,
  "rows": [
   {
@@ -64,7 +64,7 @@
    "purpose": "夜（GPT）が毎日たくさん載せる",
    "kimari": "台本は毎日・40件より多く（11/13 オーナー「100倍楽天roomやれ」）",
    "ok": true,
-   "detail": "台本の日付 2026-12-03・201件",
+   "detail": "台本の日付 2026-12-03・200件",
    "te": "akari scripts/room_auto.py と page.yml を見る"
   },
   {
@@ -72,7 +72,7 @@
    "purpose": "載せられる新しい商品が毎日ある",
    "kimari": "台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった）",
    "ok": true,
-   "detail": "新しい商品 180件",
+   "detail": "新しい商品 185件",
    "te": "akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る"
   },
   {

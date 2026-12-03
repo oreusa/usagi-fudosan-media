@@ -8,12 +8,12 @@ const PAGES=[
  ['t-fudosan',T+'/fudosan-list'],['t-uru',T+'/uru'],['t-sagasu',T+'/sagasu'],['t-chika',T+'/chika-kansai'],['t-machi',T+'/machi/osaka-01'],['t-gyosha',T+'/gyosha'],['t-moushikomi',T+'/moushikomi'],
  ['t-kaiten',T+'/kaiten'],['t-kaitai',T+'/kaitai'],['t-kaitai-rank',T+'/kaitai-ranking'],['t-kaitai-city',T+'/kaitai-neyagawa'],['t-ranking',T+'/ranking'],
  ['t-jikka',T+'/jikka/'],['t-jikka-town',T+'/jikka/osaka-01'],['t-shindan',T+'/jikka/shindan/?machi=osaka-42&w=A&d=1'],
- ['t-okaimono',T+'/okaimono'],['t-nesage',T+'/nesage'],['t-kaimawari',T+'/kaimawari'],['t-furusato',T+'/furusato'],['t-otoku',T+'/otoku'],['t-koe',T+'/koe'],['t-privacy',T+'/privacy'],
+ ['t-okaimono',T+'/okaimono'],['t-nesage',T+'/nesage'],['t-kaimawari',T+'/kaimawari'],['t-furusato',T+'/furusato'],['t-otoku',T+'/otoku'],['t-koe',T+'/koe'],['t-privacy',T+'/privacy'],['t-o1',T+'/o/b87eea14'],['t-christmas',T+'/christmas'],['t-hatsuuri',T+'/hatsuuri'],['t-nenmatsu',T+'/nenmatsu'],
  ['l-top',L+'/'],['l-odekake',L+'/odekake'],['l-ima',L+'/ima'],['l-illumi',L+'/illumination'],['l-koyo',L+'/koyo'],['l-tomari',L+'/tomari'],['l-odekake-tokyo',L+'/odekake-tokyo'],
  ['l-fudosan',L+'/fudosan-list'],['l-uru',L+'/uru'],['l-sagasu',L+'/sagasu'],['l-chika',L+'/chika-kanto'],['l-machi',L+'/machi/chiba-01'],['l-moushikomi',L+'/moushikomi'],
  ['l-kaiten',L+'/kaiten'],['l-kaitai',L+'/kaitai'],['l-kaitai-rank',L+'/kaitai-ranking'],['l-kaitai-city',L+'/kaitai-yokohama'],
  ['l-jikka',L+'/jikka/'],['l-jikka-town',L+'/jikka/chiba-01'],
- ['l-okaimono',L+'/okaimono'],['l-nesage',L+'/nesage'],['l-kaimawari',L+'/kaimawari'],['l-furusato',L+'/furusato'],['l-otoku',L+'/otoku'],['l-koe',L+'/koe'],['l-privacy',L+'/privacy']
+ ['l-okaimono',L+'/okaimono'],['l-nesage',L+'/nesage'],['l-kaimawari',L+'/kaimawari'],['l-furusato',L+'/furusato'],['l-otoku',L+'/otoku'],['l-koe',L+'/koe'],['l-privacy',L+'/privacy'],['l-christmas',L+'/christmas'],['l-hatsuuri',L+'/hatsuuri'],['l-nenmatsu',L+'/nenmatsu'],['l-hatsumode',L+'/hatsumode']
 ];
 (async()=>{const [out,tech]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch();const rep=[];
@@ -22,7 +22,7 @@ for(const [w,h,tag] of [[390,844,'sp'],[1280,800,'pc']]){
  if(tech)await c.addInitScript(t=>{try{localStorage.setItem('tn_tech',t);localStorage.setItem('usagi_owner','1')}catch(e){}},tech);
  else await c.addInitScript(()=>{try{localStorage.setItem('usagi_owner','1')}catch(e){}});
  for(const [n,u] of PAGES){
-  if(tag==='pc'&&!/top|okaimono|odekake$|fudosan|shindan|nesage|furusato/.test(n))continue;
+  // 12/3 owner「PC用もできてる？全部100パーみて」→ PC も全ページ撮る
   const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e.message).slice(0,160)));
   const bad=[];p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url().slice(0,120))});
   let st=0;try{const r=await p.goto(u,{waitUntil:'load',timeout:45000});st=r?r.status():0}catch(e){errs.push('goto '+String(e.message).slice(0,80))}
