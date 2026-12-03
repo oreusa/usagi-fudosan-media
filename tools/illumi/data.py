@@ -66,7 +66,7 @@ ITEMS = [
  ("大阪","UMEDA MEETS HEART","大阪市北区｜梅田エリア",None,None,True,"https://umedameetsheart.com/","12/1〜12/25"),
  ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK サザンストリート",None,None,True,"https://www.tryhardjapanevent.com/sennan-park-light-up","12/20〜2/28"),
  ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ",None,None,True,"https://www.city.daito.lg.jp/soshiki/56/65351.html","11/29〜12/25"),
- ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台",None,None,False,"https://www.skybldg.co.jp/","11/14〜12/25"),
+ ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台","2026-11-13","2026-12-25",False,"https://www.skybldg.co.jp/event/xmas/02.html",None),  # 12/3 夜が公式で確認
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン",None,None,False,"https://www.usj.co.jp/","11/19〜1/4"),
  ("大阪","通天閣ライトアップ","大阪市浪速区｜通天閣","2026-11-02",None,True,"https://www.tsutenkaku.co.jp/",None),
  ("京都","平安神宮×NAKED 冬のライトアップ（ヨルマイリ）","京都市左京区｜平安神宮周辺",None,None,False,"https://garden.naked.works/kyoto/","12/19〜1/18"),
