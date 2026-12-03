@@ -1429,4 +1429,5 @@ html.nt .kt-ci a{background:rgba(255,255,255,.06)!important;border-color:rgba(25
 .prb a{display:flex!important;align-items:center;min-height:44px}
 .kt-hj a[target="_blank"]{display:inline-block;padding:10px 0}
 /* 12/3 owner「PC用もできてる？全部100パーみて」→ パソコン（1100px〜）は一覧だけ幅を広げて列を増やす。読む文のページは760pxのまま（1行が長すぎると読みにくい）。カードの content-visibility は全ページ撮影でカード9枚が白く抜けたので外した（24枚だけなので軽さは変わらない） */
-@media (min-width:1100px){.wrap:has(#grid),.wrap:has(.kg){max-width:1080px}.wrap:has(#grid) .ix,.wrap:has(.kg) .ix{max-width:none}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}.kg{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:1100px){body:has(#grid) .wrap,body:has(.kg) .wrap,body:has(#grid) .ix,body:has(.kg) .ix{max-width:1080px}.wrap .ix{max-width:none}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}.kg{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:1000px){body:has(.sods) .wrap,body:has(.sods) .ix{max-width:1000px}}
