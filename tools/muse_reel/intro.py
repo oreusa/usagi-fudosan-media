@@ -139,7 +139,33 @@ def plate_text(img):
     x,y,s=FXP['plate']; L_=Image.new('RGBA',(W,H),(0,0,0,0)); d_=ImageDraw.Draw(L_)
     d_.text((x+1,y+2),C.get('plate_t',''),font=font(s),fill=(255,230,170,90),anchor='mm'); d_.text((x,y),C.get('plate_t',''),font=font(s),fill=(40,24,8,235),anchor='mm')
     a=np.asarray(L_).astype(np.float32); al=a[...,3:]/255; return img*(1-al)+a[...,:3][...,::-1]*al
-if FX: cov=plate_text(cov); tex[:]=cov[T:B,HX:R]
+# 12/4 8:45 owner「好きなら緑・ロゴはいる・もっとお洒落で目を引く」：緑の布の本＋金箔押しのロゴ（fx=midori・mv＝動きの種類）
+if FX=='midori':
+    PD=rgf.random((300,5)); MV=C.get('mv','hikari')
+    lcx,lcy,lsz=FXP['logo']; lx0,ly0=lcx-lsz//2,lcy-lsz//2
+    if 'erase' in FXP:  # 元の星を布で消す [x0,y0,x1,y1,dx]
+        ex0,ey0,ex1,ey1,edx=FXP['erase']; cov[ey0:ey1,ex0:ex1]=cov[ey0:ey1,ex0+edx:ex1+edx].copy()
+    _lg=np.array(Image.open(C['logo']).convert('RGBA').resize((lsz,lsz),Image.LANCZOS)).astype(np.float32)/255
+    _a=_lg[...,3]; _lum=_lg[...,:3]@np.array([.3,.59,.11])
+    _ed=cv2.morphologyEx((_a>0.5).astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8)).astype(np.float32)
+    _ln=cv2.GaussianBlur(np.clip(_a*(_lum<C.get('logo_th',0.62))+_ed,0,1),(0,0),0.7)
+    LN=np.zeros((H,W),np.float32); LN[ly0:ly0+lsz,lx0:lx0+lsz]=_ln
+    LA=np.zeros((H,W),np.float32); LA[ly0:ly0+lsz,lx0:lx0+lsz]=_a
+    _b=cv2.GaussianBlur(LN,(0,0),1.6); _gx=cv2.Sobel(_b,cv2.CV_32F,1,0,ksize=3); _gy=cv2.Sobel(_b,cv2.CV_32F,0,1,ksize=3); EM=np.clip((_gx+_gy)*2.2,-1,1)
+    _u=(xxF*0.6+yyF)/(W+H); GOLD=np.stack([np.interp(_u*3%1,[0,.3,.5,.7,1],c) for c in ([40,90,150,70,40],[120,180,225,150,110],[170,220,245,200,160])],-1).astype(np.float32)
+    GOLD=GOLD*(1+0.45*EM)[...,None]
+    _sh=np.roll(np.roll(cv2.GaussianBlur(LA,(0,0),2.5),2,0),2,1)
+    cov=cov*(1-0.35*_sh*(1-LA))[...,None]*(1-0.15*np.clip(LA-LN,0,1))[...,None]
+    BLIND=cov*(1-0.25*LN[...,None])+(np.clip(-EM,0,1)*LN)[...,None]*25   # 金の無い型押し
+    def foil(img,rev,sweep,amp=120):
+        g=GOLD.copy()
+        if sweep is not None:
+            d=((xxF-lx0)+(yyF-ly0))/(2*lsz)-sweep; g=g+(np.exp(-(d/0.07)**2)*amp)[...,None]
+        m=(LN*rev)[...,None]; return img*(1-m)+np.clip(g,0,255)*m
+    COVF=foil(cov.copy(),1.0,None)
+    if MV=='bokeh': PBK=np.random.default_rng(8).random((60,6))
+if FX: cov=plate_text(cov) if FX!='midori' else plate_text(COVF); tex[:]=cov[T:B,HX:R]
+if FX=='midori': BLIND=plate_text(BLIND); COVF=cov.copy()
 if ST=='gen':
     rg2=np.random.default_rng(11); FOG=cv2.resize(cv2.GaussianBlur(rg2.random((H//16,W//8)).astype(np.float32),(0,0),3),(W*2,H)); FOG=np.clip((FOG-0.45)*2.2,0,1)
     FOG=FOG*np.clip(1-np.abs(np.linspace(-1,1,H))[:,None]*0.3,0,1); PM=rg2.random((160,4))
@@ -184,6 +210,64 @@ for i in range(N):
                 x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.85-t*(4+8*PD[k,3]))%H)
                 cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
             f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.2)[...,None]*np.array([170,215,255])
+        if FX=='midori':
+            # 葉の影が少しゆれる
+            if C.get('sway',1):
+                sh=np.roll(COVF,int(6*math.sin(t*1.1)),axis=1); m_=np.zeros((H,W),np.float32); m_[:,:]=1; m_[T:B+60,HX-20:R+10]=0; m_=cv2.GaussianBlur(m_,(0,0),8)[...,None]
+                f=f*(1-m_)+sh*m_
+            if MV=='hikari':
+                # 金箔が上から流れ込んでロゴが浮き出る（0.15〜1.1秒）→ つやが走る
+                fr_=ly0-20+(lsz+40)*ss((t-0.15)/0.95); rv=np.clip((fr_-yyF)/6,0,1)
+                lead=np.exp(-((yyF-fr_)/10)**2)*LN*(1 if t<1.2 else 0)
+                fb=BLIND.copy(); 
+                if C.get('sway',1): fb=fb*(1-m_)+np.roll(BLIND,int(6*math.sin(t*1.1)),axis=1)*m_
+                f=fb*(1-(LN*rv)[...,None])+f*(LN*rv)[...,None]
+                f=foil(f,rv,(t-1.3)/1.2 if t>1.2 else None,140)
+                f=f+(cv2.GaussianBlur(lead,(0,0),3)*3+cv2.GaussianBlur(lead,(0,0),18)*4)[...,None]*np.array([150,220,255])
+            else:
+                f=foil(f,1.0,((t-0.2)/1.3)%1.6-0.2,130)
+            if MV in ('kirameki','hikari'):
+                # ロゴの3点が順にきらり（hikari は浮き出たあと）
+                g0=0.25 if MV=='kirameki' else 1.15
+                for j,(px,py) in enumerate(FXP['glints']):
+                    fl=max(0,math.sin((t-g0-0.4*j)*3.0))**4 if 0<t-g0-0.4*j<1.05 else 0
+                    if fl>0:
+                        st_=np.zeros((H,W),np.float32); cv2.line(st_,(px-120,py),(px+120,py),1,2); cv2.line(st_,(px,py-120),(px,py+120),1,2); cv2.circle(st_,(px,py),6,1,-1)
+                        f=f+(cv2.GaussianBlur(st_,(0,0),3)*fl*1.8+cv2.GaussianBlur(st_,(0,0),20)*fl*1.3)[...,None]*np.array([150,215,255])
+            if MV=='kirameki':
+                br=0.8+0.2*math.sin(t*1.3); u=(xxF*0.8+yyF*0.6)/1000.0; beam=np.exp(-((u-0.95-0.03*math.sin(t*0.5))**2)/0.03)*np.clip(1-yyF/1700,0,1)
+                f=f*(1+0.22*beam[...,None]*br)+beam[...,None]*np.array([40,90,140])*br*0.45
+                mo=np.zeros((H,W),np.float32)
+                for k in range(220):
+                    x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.9-t*(4+8*PD[k,3]))%H)
+                    cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
+                f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.4)[...,None]*np.array([170,215,255])
+            if MV=='bokeh':
+                # 手前をクリスマスの電球のぼけがゆっくり横切る（奥行き）
+                bm=np.zeros((H,W,3),np.float32); cols=[(60,170,255),(80,200,255),(120,120,255),(90,210,140),(200,220,255)]
+                for k in range(len(PBK)):
+                    r_=int(40+70*PBK[k,3]); x=int((PBK[k,0]*(W+300)-150+t*(25+35*PBK[k,2]))%(W+300))-150; y=int(PBK[k,1]*H)
+                    if y<560 or (T-60<y<B+60 and HX-60<x<R+60): continue
+                    c=np.array(cols[k%len(cols)],np.float32)*(0.55+0.45*math.sin(t*1.6+k)); cv2.circle(bm,(x,y),r_,c.tolist(),-1)
+                    cv2.circle(bm,(x,y),r_,(c*1.3).tolist(),3)
+                bm=cv2.GaussianBlur(bm,(0,0),6); f=f*0.95+bm*0.6
+            if MV=='yuki':
+                # 青い月あかりの中、手前を雪が降る・ロゴだけ温かく光る
+                f=f*np.array([1.18,0.95,0.78])
+                pul=0.6+0.4*math.sin(t*2.2); f=f+(cv2.GaussianBlur(LN,(0,0),6)*60*pul+cv2.GaussianBlur(LN,(0,0),30)*90*pul)[...,None]*np.array([0.45,0.8,1.0])
+                sn=np.zeros((H,W),np.float32)
+                for k in range(300):
+                    sp_=50+110*PD[k,2]; x=int((PD[k,0]*W+20*math.sin(t*0.8+k))%W); y=int((PD[k,1]*H+t*sp_)%H); cv2.circle(sn,(x,y),2+int(6*PD[k,3]**2),0.7+0.3*PD[k,4],-1)
+                f=f+cv2.GaussianBlur(sn,(0,0),1.8)[...,None]*np.array([255,245,235])*1.1
+            if MV=='mahou':
+                # ロゴの線が内側から脈打って光る・まわりを金の粉がらせんに舞う
+                pul=0.5+0.5*math.sin(t*2.8); f=f+(cv2.GaussianBlur(LN,(0,0),4)*80*pul+cv2.GaussianBlur(LN,(0,0),26)*110*pul)[...,None]*np.array([0.5,0.85,1.0])
+                mo=np.zeros((H,W),np.float32)
+                for k in range(140):
+                    ang=PD[k,0]*6.28+t*(0.6+0.6*PD[k,2]); rad=lsz*0.55+80*PD[k,1]+30*math.sin(t+k)
+                    x=int(lcx+rad*math.cos(ang)); y=int(lcy+rad*0.75*math.sin(ang)-t*20*PD[k,3])
+                    cv2.circle(mo,(x,y),1+int(2*PD[k,4]),0.5+0.5*math.sin(t*4+k),-1)
+                f=f+cv2.GaussianBlur(mo,(0,0),1.5)[...,None]*np.array([140,210,255])*1.8
         if FX=='nuno':
             # 葉の影が少しゆれる（光の当たる所がゆっくり動く）・金の星がきらりと光る
             sh=np.roll(cov,int(6*math.sin(t*1.1)),axis=1); m_=np.zeros((H,W),np.float32); m_[:,:]=1; m_[T:B+60,HX-20:R+10]=0; m_=cv2.GaussianBlur(m_,(0,0),8)[...,None]
