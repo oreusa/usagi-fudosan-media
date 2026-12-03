@@ -3,10 +3,11 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（48件）
+## 候補（49件）
 - 2026-12-03｜兵庫県｜[seido] 兵庫県企業庁メガソーラープロジェクト網干浜解体撤去資源循環事業公募型プロポーザルの実施｜https://web.pref.hyogo.lg.jp/kc12/20261130aboshihama.html
 - 2026-12-03｜堺市｜[seido] 歴史的まちなみ形成補助制度を開始しました（堺環濠エリア北部地区対象）｜https://www.city.sakai.lg.jp/shisei/toshi/toshikeikan/keikantorikumi/matinamisaisei/machinamihojyo.html
 - 2026-12-03｜南海 ニュース｜[dekiru] 和泉中央 和泉市に位置する和泉中央駅は、平成7年(1995)4月1日開業。和泉市の中心市街地として発展しており、商業施設や公共施設、住宅などが集まっています。 和泉中央駅は、「鉄道の日」記念行事の一つとして実施された「第3回近畿の駅百選」にも認定されました。｜https://www.nankai.co.jp/community/station/izumichuo.html
+- 2026-12-03｜兵庫県｜[seido] 兵庫県営住宅退去者滞納家賃等収納業務委託プロポーザルの実施｜https://web.pref.hyogo.lg.jp/ks28/20261203syuno.html
 - 2026-12-01｜京都府｜[seido] 京都府民だより 特集1 12月4日～10日は人権週間です 働く人の人権を守る、これからの職場づくり特集2 進む！子育てにやさしいまちづくり｜https://www.pref.kyoto.jp/koho/dayori/202612/index.html
 - 2026-12-01｜南海 ニュース｜[dekiru] 泉ケ丘 昭和46年(1971)4月1日に開業したこの駅は、泉北ニュータウンの中心として、商業施設や学校等が集まっています。 泉北線内で最も乗降客数が多く、拠点駅としての役割を担っており、髙島屋泉北店が入居するパンジョや、大型児童館のビッグバンが駅周辺にあります。｜https://www.nankai.co.jp/community/station/izumigaoka.html
 - 2026-12-01｜総務省統計局｜[jinko] 令和7年国勢調査 小地域集計（人口等基本集計に関する集計）結果｜https://www.stat.go.jp/data/kokusei/2025/kekka.html
