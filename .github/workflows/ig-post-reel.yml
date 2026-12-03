@@ -1,9 +1,9 @@
 name: ig-post-reel
-# インスタにリールを直接投稿する（曲つき）。
+# インスタにリールを直接投稿する（動画の音のまま。インスタの曲は spec に audio_id がある時だけ）。
 # 入力の spec は repo 内の JSON: {"video_url","caption","audio_id","audio_volume"(1-100, 任意)}
 # 結果: ig/posts/<日時>.json
 # 夜（18時台）は ig/reels/<今日>-pm.json があれば出す（2本目、任意）
-# 朝（8時台）に ig/reels/<今日>.json があれば、media/reels/<今日>.mp4 を曲つきで投稿する（10/28〜 インスタのリールはこれだけ）
+# 朝（8時台）に ig/reels/<今日>.json があれば、media/reels/<今日>.mp4 を投稿する（10/28〜 インスタのリールはこれだけ）
 on:
   schedule:
     # 11/11 作り替え：GitHub の定時はこのリポジトリで5〜8時間おくれる日がある（11/11 朝の分は 10:22、夕方の分は 19:12 まで出なかった）。
@@ -80,8 +80,10 @@ jobs:
           GV = os.environ["GV"]; PT = os.environ["PT"]
           ig = json.load(open("ig/setup.json"))["ig_user_id"]
           spec = json.load(open(os.environ["SPEC"]))
-          # 決まり（10/28 オーナー）：曲は金木犀とオレンジの空、キャプションの1行目は必ずシリーズ名
-          spec.setdefault("audio_id", "1638443601035185")
+          # キャプションの1行目は必ずシリーズ名（10/28 オーナー）
+          # 12/3 owner「音混じってない？」：今のリールは動画に曲と声が入っている。インスタの曲を足すと2つの曲と声が重なる。
+          # インスタの曲は spec に audio_id を書いた時だけ付ける（決まった曲を勝手に足さない）。
+          spec.setdefault("audio_id", "")
           T = "関西の不動産屋が、街の調査で見つけたおでかけリスト"
           OLD = "不動産屋が、街の調査でみつけたおでかけスポット"
           c = spec.get("caption", "")
