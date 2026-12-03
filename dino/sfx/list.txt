@@ -1,0 +1,27 @@
+trex_elephant|elephant rumble OR elephant trumpet OR elephant roar
+trex_croc|alligator bellow OR crocodile growl OR alligator hiss
+trex_tiger|tiger growl OR tiger roar
+trex_lion|lion roar
+trex_walrus|walrus OR sea lion roar OR bison bellow
+rap_ostrich|ostrich boom OR ostrich call
+rap_cass|cassowary OR emu drumming OR emu call
+rap_goose|goose hiss OR goose call
+rap_hawk|hawk scream OR red-tailed hawk OR eagle call
+rap_heron|heron call OR crane call
+rap_parrot|macaw call OR parrot scream
+amb_forest|forest ambience birds OR forest birdsong morning
+amb_stream|stream water OR brook OR creek
+amb_fall|waterfall
+amb_wind|wind meadow OR wind grass
+amb_under|underwater OR hydrophone ambience
+fx_splash|splash water OR jump into water
+fx_birds|birds flying away OR flock wings OR pigeons take off
+fx_steps|footsteps leaves OR footsteps forest OR walking gravel
+fx_run|running footsteps
+fx_branch|branch snap OR stick break OR wood crack
+fx_shutter|camera shutter
+fx_heart|heartbeat
+fx_breath|breathing heavy OR panting
+fx_thunder|thunder rumble
+fx_rocks|rocks falling OR stones falling
+fx_tear|cloth tear OR fabric rip
