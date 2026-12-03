@@ -469,3 +469,7 @@ d19442a3	200	205529	text/html; charset=utf-8	https://kansai.townnote.app/fudosan
 f145a3ba	200	177	text/plain; charset=utf-8	https://kanto.townnote.app/robots.txt
 6058ee84	200	120209	application/xml	https://kansai.townnote.app/sitemap-all.xml
 2837ff80	200	179	text/plain; charset=utf-8	https://kansai.townnote.app/robots.txt
+d9478fd6	200	159806	application/xml	https://kanto.townnote.app/sitemap-all.xml
+6058ee84	200	120209	application/xml	https://kansai.townnote.app/sitemap-all.xml
+f145a3ba	200	177	text/plain; charset=utf-8	https://kanto.townnote.app/robots.txt
+2837ff80	ERR	HTTP Error 500: Internal Server Error		https://kansai.townnote.app/robots.txt
