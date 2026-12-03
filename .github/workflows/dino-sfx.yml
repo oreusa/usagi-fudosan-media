@@ -1,0 +1,21 @@
+name: dino-sfx
+# 恐竜の短編の音の素材を Wikimedia Commons から集める（使える許諾だけ）。dino/sfx/list.txt を claude/** に押すと動く
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['dino/sfx/list.txt', 'dino/sfx/fetch.py']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: python3 dino/sfx/fetch.py
+      - run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add dino/sfx/raw dino/sfx/credits.json
+          git commit -m "dino-sfx: 音の素材 [CF-Pages-Skip]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done
