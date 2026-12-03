@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-04",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "和歌山大学前駅は1日9,480人。12年前の約3.5倍になりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "c2602dfb74ee79c2",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪・ルクア大阪に「THE★JOJO WORLD OSAKA」、きょう12/4（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "0e3649015f301c52",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "神戸市の中古マンション、7〜9月の平均は2,691万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "cdf457fe84267d26",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "御堂筋が12/31（木）まで、夜に光っています。",
+   "bad": [],
+   "warn": [],
+   "digest": "cec181c2d004d12f",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "京都駅前・京都ヨドバシに「THIS IS MATCHA」、12/9（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "3d1e8b64ecbae2ad",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "姫路・イオンモール姫路大津に「ケンタッキー」、12/5（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "b9210e5f296f3a16",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "きょう12/4（金）、高槻市にクレーンゲーム310台の店が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "697b9b958ad22107",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "大阪駅・ルクア サウスに「ガンダムカードゲーム公式ショップ」、きょう12/4（金）",
+   "bad": [],
+   "warn": [],
+   "digest": "bdfd2a4908ebc2f7",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "二条城の夜のライトアップは、あす12/5（土）が最後の日です。",
+   "bad": [],
+   "warn": [],
+   "digest": "67cdee7f194babd4",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "亀岡・ききょうの里の夢ナリエ、12/26（土）まで夜17時から。",
+   "bad": [],
+   "warn": [],
+   "digest": "e98de7442cfca1ae",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "きょう12/4（金）、彦根のビバシティにガシャポンの公式ショップ。",
+   "bad": [],
+   "warn": [],
+   "digest": "542fa3c15af9c230",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "彦根・ビバシティ彦根に「ガシャポンバンダイオフィシャルショップ」、きょう12/4（金）",
+   "bad": [],
+   "warn": [],
+   "digest": "6cce0687fd590593",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "岩出市の駅前の土地、1㎡いくら？ 公示地は95,500円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "3902965eeca99b10",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "京都・二条城のライトアップ「二条城まつり2026」、あす12/5（土）が最後の日",
+   "bad": [],
+   "warn": [],
+   "digest": "7772915324a285af",
+   "x": true,
+   "th": false
+  }
+ }
+}
