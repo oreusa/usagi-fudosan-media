@@ -5,6 +5,11 @@ import re, sys, collections
 md = open(sys.argv[1]).read()
 blocks = re.split(r'^## ', md, flags=re.M)[1:]
 bad = 0
+# 12/3 14:10 夜の指摘「大階段が0分に変わる・空中径路も同じ色・ぬい撮りは大階段」は公式に無かった（ツリーの事だった）。
+# 事実は公式で確かめた事だけ言う：表の前に「公式で確かめた」の行と https の公式URLが無ければ出さない。
+head = re.split(r'^## ', md, flags=re.M)[0]
+if '公式で確かめた' not in head or 'https://' not in head:
+    print('× 表の前に「公式で確かめた（日付）：確かめた事実」と公式URLを書く（無い事実は声に入れない）'); bad += 1
 NG = ['人が', '人を描', '歩く人', '行列', '看板', 'ロゴ', '文字', 'ズーム', '寄る', '回転']
 for b in blocks:
     title = b.splitlines()[0]
