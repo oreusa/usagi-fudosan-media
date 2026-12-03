@@ -33,6 +33,22 @@ for page in ("links/index.html", "links/illumination.html"):
                         d=txt((re.search(r'<div class="d">(.*?)</div>', body, re.S) or [None, ""])[1]),
                         m=txt((re.search(r'<div class="m">(.*?)</div>', body, re.S) or [None, ""])[1]), free="無料" in body)
 
+# 12/3 ryouhou ×「tomari 関西57・関東115」：新しい土台（links/shin/*.html の JSON）の催しを読んでいなかった
+# （宿は geo.json＝新しい土台こみ で110か所あるのに、前の形のカード143枚としか合わせていなかった）→ JSON の items も同じ形で読む
+for _f in ("links/shin/odekake.html", "links/shin/illumination.html", "links/shin/koyo.html"):
+    try:
+        _m = re.search(r'<script id="d" type="application/json">(.*?)</script>', open(os.path.join(R, _f), encoding="utf-8").read(), re.S)
+        for x in (json.loads(_m.group(1)).get("items", []) if _m else []):
+            t = (x.get("t") or "").strip()
+            k = re.sub(r"\s+", "", t)
+            if not t or k not in Y or k in cards:
+                continue
+            o = x.get("o")
+            cards[k] = dict(t=t, p=x.get("p", ""), s=x.get("s", ""), e=x.get("e", ""), days="", map=((x.get("v") or "") + " " + (x.get("a") or "")).strip(),
+                            href=(f"/o/{o}" if o else x.get("u", "")), d=x.get("hk") or "", m=f'{x.get("a", "")}｜{x.get("v", "")}', free=bool(x.get("f")))
+    except Exception as ex:
+        print("新しい土台は読めず", _f, ex)
+
 def md(x):
     d = datetime.date.fromisoformat(x); return f"{d.month}/{d.day}（{WD[d.weekday()]}）"
 
