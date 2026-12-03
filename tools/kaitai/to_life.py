@@ -27,7 +27,17 @@ _rows = [r for r in _rows if len(r) == 5]
 _E = _h.escape
 _kh = ""
 if _rows:
+    # 12/3 夜の見回り（ryouhou ×）：関東の /kaitai から市区ごとのページ（/kaitai-<slug>）へのリンクが0で、内リンクが関西48・関東9だった。関西と同じ丸いボタンの列を足す
+    import ast as _ast
+    _sl = {}
+    for _nd in _ast.parse(open(os.path.join(HERE, "city_life.py"), encoding="utf-8").read()).body:
+        if isinstance(_nd, _ast.Assign) and any(getattr(t, "id", "") == "SLUG" for t in _nd.targets):
+            _sl = _ast.literal_eval(_nd.value)
+    _site = os.path.dirname(dst)
+    _ci = "".join(f'<a href="/kaitai-{_sl[c][0]}" style="font-size:13px;padding:7px 12px;border:1px solid #D9D2CB;border-radius:99px;background:#fff;color:inherit;text-decoration:none" data-k="費用｜市ごとのページ｜{_E(c)}">{_E(c)}</a>'
+                  for c in dict.fromkeys(r[0] for r in _rows) if c in _sl and os.path.exists(os.path.join(_site, f"kaitai-{_sl[c][0]}.html")))
     _kh = ('<section id="hojo" class="ps" style="--c:#4F7BA8"><h2>解体の補助がある市区</h2><p class="rk-sub">公式ページで確かめられた市区だけ・順に足します</p>'
+           + (f'<p class="kt-ci" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">{_ci}</p>' if _ci else "")
            + "".join(f'<div class="kt-hj"><b>{_E(c)}</b>' + (f'<em class="{"x" if st in ("受付停止", "受付終了") else ""}">{_E(st)}</em>' if st else "")
                      + f'<p>{_E(tx)}</p><a href="{_E(u)}" target="_blank" rel="noopener" data-k="費用｜市の補助｜{_E(c)}">{_E(c)}の公式ページ（{_E(d)}に確認） →</a></div>' for c, tx, st, u, d in _rows)
            + '<p class="kt-n">もらえるかどうかと金額は、役所の審査で決まります（このページは、確かめた日の公式の内容をまとめた物で、受け取りを約束するものではありません）。受付・条件・上限は変わります。交付が決まる前に契約や工事を始めると、対象外になる市区が多いので、見積りの前に公式ページで確かめてください。ここに無い市区も、役所の「空き家」の窓口で聞けます。</p></section>')
