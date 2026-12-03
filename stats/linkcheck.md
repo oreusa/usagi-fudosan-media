@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-03 09:27 JST・2352件・HPの全ページ）
+# リンクの確かめ（2026-12-03 09:29 JST・2352件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 797／4・紅葉 16／2・イルミ 101／6・初もうで 30／0・おでかけ 841／27・ほか 567／86
+種類ごと（見た数／開けない数）：不動産 797／4・紅葉 16／2・イルミ 101／6・初もうで 30／0・おでかけ 841／37・ほか 567／85
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -9,6 +9,7 @@
 - ✗ [おでかけ] 大阪ステーションシティ×ドラマチック謎解きゲーム（links/index.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
 - ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1552cefc.html）URLError https://tofukuji.jp/guide/
@@ -20,7 +21,16 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/86f8db7f.html）404 https://yamatoji.nara-kankou.or.jp/02nature/02kougen/03east_area/sonikogen/event/jkknnajnf9/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/91d32b91.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/d388610f.html）429 https://commons.wikimedia.org/wiki/File:Biwako_Otsukan12n.jpg
+- ✗ [おでかけ] Naokijp（CC BY-SA 4.0・Wikimedia Commons）（links/o/d4a074aa.html）429 https://commons.wikimedia.org/wiki/File:2021_Views_from_Ryujin_Gomasan_Sky_Tower_001.jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/d8c05936.html）429 https://commons.wikimedia.org/wiki/File:180922_Nagahama_Castle_Nagahama_Shiga_pref_Japan01.JPG
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
+- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/dea1b415.html）429 https://commons.wikimedia.org/wiki/File:Koriyama_Castle_(Yamato),_Otte-mon_and_Otte-Mukai-yagura.jpg
+- ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
+- ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
+- ✗ [おでかけ] Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）（links/o/e34b4221.html）429 https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg
+- ✗ [おでかけ] yas.nose（CC BY 3.0・Wikimedia Commons）（links/o/e3c3c6f6.html）429 https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%B6%E3%83%B3%E3%83%99%E3%83%AA%E3%83%BC%E5%A4%9A%E5%92%8C%E7%94%B0_-_panoramio.jpg
+- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
 - ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
 - ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
