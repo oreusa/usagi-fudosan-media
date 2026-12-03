@@ -53,6 +53,7 @@ for line in lines[SH::NS]:
             artist = re.sub('<[^>]+>', '', em.get('Artist', {}).get('value', '')).strip()
             cred[name] = {'title': p.get('title'), 'url': ii['url'], 'page': ii.get('descriptionurl', ''), 'license': lic, 'artist': artist, 'term': term}
             got += 1; print('OK', name, lic, p.get('title'), flush=True)
+            json.dump(cred, open(f'dino/sfx/credits_{SH}.json', 'w'), ensure_ascii=False, indent=1)
     if got == 0: print('NONE', key)
 json.dump(cred, open(f'dino/sfx/credits_{SH}.json', 'w'), ensure_ascii=False, indent=1)
 print('total', len(cred))
