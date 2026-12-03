@@ -63,7 +63,7 @@ def main():
         p = parse(ln)
         if not p:
             g = ln.strip().split("｜")
-            if len(g) > 3 and g[0].startswith("【夜 1件の中身】") and g[1] == REG: bad.append(g[2])
+            if len(g) > 3 and g[0].startswith("【夜 1件の中身】") and g[1] == REG and not re.match(r"^\S{2,12}(市|区|町|村)$", g[2].strip()): bad.append(g[2])
             continue
         nm, r = p
         if D["rows"].get(nm, {}).get("day", "") > r["day"]: continue
