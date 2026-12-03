@@ -10,7 +10,9 @@ bad = 0
 head = re.split(r'^## ', md, flags=re.M)[0]
 if '公式で確かめた' not in head or 'https://' not in head:
     print('× 表の前に「公式で確かめた（日付）：確かめた事実」と公式URLを書く（無い事実は声に入れない）'); bad += 1
-NG = ['人が', '人を描', '歩く人', '行列', '看板', 'ロゴ', '文字', 'ズーム', '寄る', '回転']
+# 12/3 17:55 owner「殺風景」「人倍速みたい」：人を全部消し・通るだけの場所（廊下・エスカレーター）を入れたのが原因。
+# → 人は出す（遠く・後ろ姿・ゆっくり）・通るだけの場所は出さない・にぎわい（人のいるカット）を4本以上。
+NG = ['行列', '人ごみ', '看板', 'ロゴ', '文字', 'ズーム', '寄る', '回転', 'エスカレーター', '通路', '廊下', 'コンコース', '改札']
 for b in blocks:
     title = b.splitlines()[0]
     rows = re.findall(r'^\| (\d+) \| (.+?) \| (.+?) \| (.+?) \|$', b, re.M)
@@ -21,7 +23,10 @@ for b in blocks:
     if dup: out.append(f'× 同じ場所が2回：{dup}')
     st = sum(1 for r in rows if r[2].startswith('★'))
     if st > 2: out.append(f'× 止め★が{st}本（2本まで）')
+    hito = [n for n, p, c, v in rows if '人' in p]
+    if len(hito) < 4: out.append(f'× 人のいるカットが{len(hito)}本（殺風景になる・4本以上）')
     for n, p, c, v in rows:
+        if '人' in p and not ('後ろ姿' in p or '遠く' in p): out.append(f'× {n} の人は「遠く」か「後ろ姿」と書く（顔と手は崩れる）')
         if len(v) > 30: out.append(f'× {n} の声が{len(v)}字（30字まで）：{v}')
         for w in NG:
             if w in p: out.append(f'× {n} の場所に「{w}」')
