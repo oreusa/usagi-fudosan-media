@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanto.townnote.app/sitemap.xml
+Sitemap: https://kanto.townnote.app/sitemap-all.xml
+Sitemap: https://kanto.townnote.app/sitemap-main.xml
