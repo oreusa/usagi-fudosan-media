@@ -1,5 +1,1 @@
-dino/clips/raw/d04.mp4 dino/clips/up/d04.mp4
-dino/clips/raw/d05.mp4 dino/clips/up/d05.mp4
-dino/clips/raw/d06.mp4 dino/clips/up/d06.mp4
-dino/clips/raw/d08.mp4 dino/clips/up/d08.mp4
-dino/clips/raw/d09.mp4 dino/clips/up/d09.mp4
+dino/clips/raw/d15.mp4 dino/clips/up/d15.mp4
