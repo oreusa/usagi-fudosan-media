@@ -1,4 +1,4 @@
-d9478fd6	200	159806	application/xml	https://kanto.townnote.app/sitemap-all.xml
-6058ee84	200	120209	application/xml	https://kansai.townnote.app/sitemap-all.xml
-f145a3ba	200	177	text/plain; charset=utf-8	https://kanto.townnote.app/robots.txt
-2837ff80	ERR	HTTP Error 500: Internal Server Error		https://kansai.townnote.app/robots.txt
+2837ff80	200	179	text/plain; charset=utf-8	https://kansai.townnote.app/robots.txt
+3b4bed3d	200	179	text/plain; charset=utf-8	https://kansai.townnote.app/robots.txt?x=2
+f6489c58	200	9235	text/html; charset=utf-8	https://kansai.townnote.app/
+d2935c90	200	120209	application/xml	https://kansai.townnote.app/sitemap.xml
