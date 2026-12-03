@@ -27,7 +27,7 @@ def parse(line):
     for x in f[3:]:
         m = re.match(r"^(時間|料金|駐車場|休み|注意)：(.*)$", x.strip())
         if m: kv[m.group(1)] = m.group(2)
-        else: src += re.findall(r"https?://\S+", x)
+        else: src += [u for u in re.findall(r"https?://\S+", x) if "townnote.app" not in u]  # うちのページは出典ではない
     r = {}
     for lb, k in (("時間", "time"), ("駐車場", "park")):
         v = clean(kv.get(lb))
@@ -39,21 +39,32 @@ def parse(line):
     if h: n.append("休み：" + h)
     c = clean(kv.get("注意"), "。")
     if c: n.append(c)
+    # 12/4 夜の新しい形「｜対象 URL｜本文｜出典」（欄の名前なし）も拾う。前は黙って飛ばしていた（14行）
+    if not kv and not re.match(r"^\S{2,12}(市|区|町|村)$", f[2].strip()):  # 欄の名前が無い形（場所名だけの行は除く）（｜対象 URL｜本文｜出典 や ｜本文｜出典）
+        free = [x.strip() for x in f[3:] if x.strip() and not x.strip().startswith("対象") and not re.match(r"^https?://", x.strip())]
+        c = clean(" ".join(free), "。")
+        if c: n.append(c)
     if n: r["note"] = "。".join(n) + "。"
     if not r: return None
     r["day"] = day
-    if src: r["src"] = src[0]
+    if src: r["src"] = src[0].replace("\\", "")  # ドライブの写しの「\_」を戻す
     return f[2].strip(), r
+
+
+REG = "関西"
 
 
 def main():
     t = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else sys.stdin.read()
     try: D = json.load(open(P, encoding="utf-8"))
     except Exception: D = {"rows": {}}
-    n = 0
+    n, bad = 0, []
     for ln in t.splitlines():
         p = parse(ln)
-        if not p: continue
+        if not p:
+            g = ln.strip().split("｜")
+            if len(g) > 3 and g[0].startswith("【夜 1件の中身】") and g[1] == REG: bad.append(g[2])
+            continue
         nm, r = p
         if D["rows"].get(nm, {}).get("day", "") > r["day"]: continue
         r = {**D["rows"].get(nm, {}), **r}  # 11/27 新しい行に無い欄（駐車場・注意など）は前の物を残す
@@ -61,6 +72,7 @@ def main():
     json.dump(D, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(P, "a").write("\n")
     print("関西の行", n, "件を入れた →", P)
+    if bad: print("!! 1件の中身 読めない形の行", len(bad), "件（12/4〜 形が変わったら parse を直す）:", "・".join(sorted(set(bad))[:5]))
 
 
 if __name__ == "__main__": main()
