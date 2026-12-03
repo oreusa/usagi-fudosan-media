@@ -30,6 +30,13 @@ for b in blocks:
         if len(v) > 30: out.append(f'× {n} の声が{len(v)}字（30字まで）：{v}')
         for w in NG:
             if w in p: out.append(f'× {n} の場所に「{w}」')
+    # 12/3 21:49 owner「京都の最後（違う色）は内容薄い・赤レンガは最後の方画像ばかり」
+    # → 11・12 は止め★にしない。12 の声に新しい中身（数・時刻）を入れる。
+    last = [r for r in rows if r[0] in ('11', '12')]
+    for n, p, c, v in last:
+        if c.startswith('★'): out.append(f'× {n} が止め★（最後の2本は歩く）')
+    if last and not re.search(r'[0-9０-９]', last[-1][3]):
+        out.append('× 12 の声に数や時刻が無い（最後が気分だけで薄くなる・持ち帰れる1つを）')
     # 主役の言葉（場所の欄で3回をこえる名詞）
     words = collections.Counter(w for p in places for w in set(re.findall(r'(ツリー|タワー|大階段|階段|観覧車|噴水|教会|城|塔)', p)))
     for w, c in words.items():
