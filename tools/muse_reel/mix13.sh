@@ -4,7 +4,7 @@ cd "$(git rev-parse --show-toplevel)"
 python3 - "$V" > $K/starts.txt <<'PY'
 import sys,wave
 V=sys.argv[1]
-want=[4.6]+[7.2+5.1*k+0.4 for k in range(1,12)]+[7.2+5.1*12+1.0]
+import os; T=float(os.environ.get("STEP","5.1")); want=[4.6]+[7.2+T*k+0.4 for k in range(1,12)]+[7.2+T*12+1.0]
 st=[];end=0
 for i,w in enumerate(want):
     f=wave.open(f'{V}/20-{i:02d}.wav'); d=f.getnframes()/f.getframerate()
