@@ -24,12 +24,17 @@ jst = dt.timezone(dt.timedelta(hours=9))
 now = dt.datetime.now(jst)
 day = sys.argv[2] if len(sys.argv) > 2 else now.date().isoformat()
 bad, rows = [], []
+# 12/3 夜が「12/3 07:00 JST枠」と書くと日付が合わず「来ていない」になった（07:00 の回は来ていた）→ M/D の形も同じ日として読む
+_y, _mo, _d = day.split("-")
+DAYS = (day, f"{int(_mo)}/{int(_d)}")
+def same_day(l):
+    return day in l or re.search(r"(?<![\d/])" + DAYS[1] + r"(?![\d])", l) is not None
 def hm(l):
-    m = re.search(day + r" (\d{1,2}):(\d\d)", l)
+    m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r")\s+(\d{1,2}):(\d\d)", l)
     return int(m.group(1)) * 60 + int(m.group(2)) if m else None
 nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
 for name, head, times in YOTEI:
-    got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and day in l) if x is not None)
+    got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and same_day(l)) if x is not None)
     # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
     miss, ok = [], 0
     for t in times:
