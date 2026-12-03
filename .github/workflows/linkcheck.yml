@@ -1,0 +1,31 @@
+name: linkcheck
+# 12/3 夜の【夜 道具】Lychee を採用：1件ページの外へのリンク（主催者・申し込み・公式）が切れていないかを毎週見る。
+# 403・429 は相手の機械よけなので切れ扱いにしない。結果は review の枝 shots/review/linkcheck/report.md
+on:
+  schedule: [{cron: "40 20 * * 0"}]   # 月曜 5:40 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: /tmp/lc/report.md
+          format: markdown
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20 --max-retries 2
+            --accept 200..=299,403,429
+            --base-url https://kansai.townnote.app/
+            --exclude 'townnote\.app' --exclude 'instagram\.com' --exclude 'x\.com' --exclude 'twitter\.com' --exclude 'threads\.net'
+            --exclude-all-private
+            'links/o/*.html' 'links/kaiten/*.html'
+      - run: |
+          git config user.name "linkcheck"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin review; then git checkout -qB review FETCH_HEAD; else git checkout -q --orphan review && git rm -rfq .; fi
+          mkdir -p shots/review/linkcheck && cp /tmp/lc/report.md shots/review/linkcheck/report.md
+          git add -f shots/review/linkcheck && git commit -qm "linkcheck $(date -u +%F)" && for i in 1 2 3 4; do git pull -q --rebase origin review 2>/dev/null || true; git push origin review && break; sleep 7; done || true
