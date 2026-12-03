@@ -136,6 +136,9 @@ for f in glob.glob("links/o/*.html"):
         _t2 = _fresh(_t)
         if _t2 != _t: open(f, "w", encoding="utf-8").write(_t2)
         continue
+    # 12/3 夜の見回り：橿原神宮 初詣（12/31〜1/7）が一覧から外れた日に「終わりました」になっていた → 日程の終わりがまだ先なら札を付けない
+    _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t)
+    if _ed and _ed.group(1) >= TODAY: continue
     _span = re.search(r'<span>日程</span><b>(.*?)</b>', _t)
     _back = re.search(r'<a [^>]*href="(/odekake-[a-z]+)"[^>]*>([^<]*おでかけリスト)へ?</a>', _t)
     _bn = (f'<p class="lead" data-ended="{TODAY}"><b>このおでかけは終わりました。</b>' + (f'（日程は {_span.group(1)}）' if _span else '') +
