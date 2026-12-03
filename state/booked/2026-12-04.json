@@ -2,91 +2,99 @@
  "n1": {
   "time": "07:00",
   "digest": "c2602dfb74ee79c2",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e291830883ba95e15984",
+  "threads_img": 1
  },
  "x07": {
   "time": "07:00",
   "digest": "0e3649015f301c52",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e2925deb31a3695c2991"
  },
  "S1": {
   "time": "08:00",
   "digest": "cdf457fe84267d26",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e292d64d2c0bdde1bfcb",
+  "threads_img": 1
  },
  "n2": {
   "time": "09:00",
   "digest": "cec181c2d004d12f",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e293d81b2cc26c26cc0a",
+  "threads_img": 1
  },
  "x09": {
   "time": "09:00",
   "digest": "3d1e8b64ecbae2ad",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e294830883ba95e159e2"
  },
  "x0930": {
   "time": "09:30",
   "digest": "b9210e5f296f3a16",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e294f45726afeda603c4"
  },
  "n3": {
   "time": "12:00",
   "digest": "697b9b958ad22107",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e294d81b2cc26c26ccbe",
+  "threads_img": 1
  },
  "x12": {
   "time": "12:00",
   "digest": "bdfd2a4908ebc2f7",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e295d64d2c0bdde1c064"
  },
  "n8": {
   "time": "13:00",
   "digest": "67cdee7f194babd4",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e295830883ba95e15c21",
+  "threads_img": 1
  },
  "n5": {
   "time": "15:00",
   "digest": "e98de7442cfca1ae",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e296d81b2cc26c26cd66",
+  "threads_img": 1
  },
  "n6": {
   "time": "18:00",
   "digest": "542fa3c15af9c230",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e297830883ba95e15c60",
+  "threads_img": 1
  },
  "x18": {
   "time": "18:00",
   "digest": "6cce0687fd590593",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e297d64d2c0bdde1c152"
  },
  "n7": {
   "time": "21:00",
   "digest": "3902965eeca99b10",
-  "at": "2026-12-04T06:32:57+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-04T06:43:45+09:00",
+  "threads": "6b11e2985deb31a3695c2bc6",
+  "threads_img": 1
  },
  "x21": {
   "time": "21:00",
   "digest": "7772915324a285af",
-  "at": "2026-12-04T06:32:57+09:00",
+  "at": "2026-12-04T06:43:45+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b11e298830883ba95e15c9d"
  }
 }
