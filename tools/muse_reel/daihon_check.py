@@ -1,0 +1,29 @@
+# daihon_check.py <conte.md>  魔導書リールの台本（表）を夜へ出す前に点検する。×が1つでもあれば出さない。
+# 表の形：| # | 場所（歩く順） | 撮り方 | 声 |   撮り方＝歩く／★（止め）／▲（見上げ）
+# 12/3 owner「台本ミス」（京都駅 タワー5回・大階段4回、赤レンガ ツリー6回、止め6〜7本）から作った。
+import re, sys, collections
+md = open(sys.argv[1]).read()
+blocks = re.split(r'^## ', md, flags=re.M)[1:]
+bad = 0
+NG = ['人が', '人を描', '歩く人', '行列', '看板', 'ロゴ', '文字', 'ズーム', '寄る', '回転']
+for b in blocks:
+    title = b.splitlines()[0]
+    rows = re.findall(r'^\| (\d+) \| (.+?) \| (.+?) \| (.+?) \|$', b, re.M)
+    out = []
+    if len(rows) != 12: out.append(f'× カットが{len(rows)}本（12本にする）')
+    places = [r[1] for r in rows]
+    dup = [p for p, c in collections.Counter(places).items() if c > 1]
+    if dup: out.append(f'× 同じ場所が2回：{dup}')
+    st = sum(1 for r in rows if r[2].startswith('★'))
+    if st > 2: out.append(f'× 止め★が{st}本（2本まで）')
+    for n, p, c, v in rows:
+        if len(v) > 30: out.append(f'× {n} の声が{len(v)}字（30字まで）：{v}')
+        for w in NG:
+            if w in p: out.append(f'× {n} の場所に「{w}」')
+    # 主役の言葉（場所の欄で3回をこえる名詞）
+    words = collections.Counter(w for p in places for w in set(re.findall(r'(ツリー|タワー|大階段|階段|観覧車|噴水|教会|城|塔)', p)))
+    for w, c in words.items():
+        if c > 3: out.append(f'× 「{w}」が場所の欄に{c}回（3回まで）')
+    print(f'■ {title}'); print('\n'.join(out) if out else '○ 通った')
+    bad += len(out)
+sys.exit(1 if bad else 0)
