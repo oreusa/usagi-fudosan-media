@@ -14,15 +14,16 @@ def fetch(url, t=60):
     raise RuntimeError('429 x6')
 def get(params):
     return json.loads(fetch(API + '?' + urllib.parse.urlencode({**params, 'format': 'json', 'maxlag': 5})))
-BAD = re.compile(r'(music|song|ISRC|kevin macleod|album|podcast|speech|LL-Q|pronunciation|interview)', re.I)
+BAD = re.compile(r'(music|song|ISRC|kevin macleod|album|podcast|speech|LL-Q|pronunciation|interview|woman|human|man |voice|car|rain)', re.I)
+SH, NS = int(os.environ.get('SHARD', 0)), int(os.environ.get('NSHARD', 1))
 out = 'dino/sfx/raw'; os.makedirs(out, exist_ok=True)
 cred = {}
-for line in open('dino/sfx/list.txt'):
-    if '|' not in line: continue
+lines = [l for l in open('dino/sfx/list.txt') if '|' in l]
+for line in lines[SH::NS]:
     key, terms = [s.strip() for s in line.split('|', 1)]
     got = 0
     for term in [t.strip() for t in terms.split(' OR ')]:
-        if got >= 4: break
+        if got >= 3: break
         try:
             r = get({'action': 'query', 'list': 'search', 'srnamespace': 6, 'srlimit': 30, 'srsearch': term + ' filetype:audio'})
         except Exception as e:
@@ -31,7 +32,7 @@ for line in open('dino/sfx/list.txt'):
         if not titles: continue
         info = get({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|mime|size', 'titles': '|'.join(titles[:30])})
         for p in info.get('query', {}).get('pages', {}).values():
-            if got >= 4: break
+            if got >= 3: break
             ii = (p.get('imageinfo') or [{}])[0]
             em = ii.get('extmetadata', {})
             lic = em.get('LicenseShortName', {}).get('value', '')
@@ -53,5 +54,5 @@ for line in open('dino/sfx/list.txt'):
             cred[name] = {'title': p.get('title'), 'url': ii['url'], 'page': ii.get('descriptionurl', ''), 'license': lic, 'artist': artist, 'term': term}
             got += 1; print('OK', name, lic, p.get('title'), flush=True)
     if got == 0: print('NONE', key)
-json.dump(cred, open('dino/sfx/credits.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(cred, open(f'dino/sfx/credits_{SH}.json', 'w'), ensure_ascii=False, indent=1)
 print('total', len(cred))
