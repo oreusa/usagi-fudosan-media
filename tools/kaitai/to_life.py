@@ -8,7 +8,7 @@ dst = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, ".."
 s = open(os.path.join(ROOT, "links", "kaitai.html"), encoding="utf-8").read()
 PAIRS = (
     # 関東の側の部品の名前と版（akari-auto site/moushikomi.html と同じ）
-    ("https://kansai.townnote.app/assets/ogp.png", "https://kanto.townnote.app/og-v10.png"),
+    ("https://kansai.townnote.app/assets/og/ie.jpg", "https://kanto.townnote.app/assets/og/ie.jpg"),  # 12/3 関西の og が og/ie.jpg に変わり、ここで止まって関東 /kaitai が古いままだった
     ('href="assets/ogp.png"', 'href="/logo-s.png"'),
     ('src="assets/logo-s.png?v=2"', 'src="/logo-s.png"'),
     ("townnote\\.(pages|app)", "(lifenote-kanto\\.pages|kanto\\.townnote)"),
