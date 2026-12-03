@@ -70,7 +70,7 @@ ITEMS = [
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン",None,None,False,"https://www.usj.co.jp/","11/19〜1/4"),
  ("大阪","通天閣ライトアップ","大阪市浪速区｜通天閣","2026-11-02",None,True,"https://www.tsutenkaku.co.jp/",None),
  ("京都","平安神宮×NAKED 冬のライトアップ（ヨルマイリ）","京都市左京区｜平安神宮周辺",None,None,False,"https://garden.naked.works/kyoto/","12/19〜1/18"),
- ("京都","光のページェント TWINKLE JOYO","城陽市｜城陽市総合運動公園 レクリエーションゾーン",None,None,False,"http://城陽市観光協会.jp/","12/1〜12/25"),
+ ("京都","光のページェント TWINKLE JOYO","城陽市｜城陽市総合運動公園 レクリエーションゾーン","2026-12-01","2026-12-25",False,"https://www.city.joyo.kyoto.jp/joint/0000012800.html",None),  # 12/3 夜が市・観光協会で確認
  ("京都","同志社大学 クリスマス・イルミネーション","京都市上京区｜同志社大学 今出川キャンパス",None,None,True,"https://www.christian-center.jp/xmas/index.html","11/20〜12/26"),
  ("京都","ニデック京都タワー ライトアップ","京都市下京区｜京都タワー","2026-11-02",None,True,"https://www.kyoto-tower.jp/lightup/",None),
  ("京都","八瀬比叡山口駅 Illumi-station","京都市左京区｜叡山電鉄 八瀬比叡山口駅","2026-12-11","2027-02-14",True,"https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf",None),  # 12/2 京阪・叡電の発表（11/20）
