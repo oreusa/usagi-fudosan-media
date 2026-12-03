@@ -64,9 +64,9 @@ if C['hook']:
         dd_.polygon([(OW//2,y-6),(OW//2+6,y),(OW//2,y+6),(OW//2-6,y)],outline=GOLD+(255,),fill=GOLD+(255,))
     rule(y0,170); y0+=50
     for i,(t,sz) in enumerate(C['hook']):
-        sz=int(sz*0.92); y=y0+i*int(sz*1.5)+sz//2; ys.append(y)
+        sz=int(sz*0.92*C.get('hook_scale',1.0)); y=y0+i*int(sz*1.5)+sz//2; ys.append(y)
         spaced(dm,OW//2,y,t,font(sz),255,sz*0.10)
-    yb=ys[-1]+int(C['hook'][-1][1]*0.92*0.5)+34; rule(yb,110)
+    yb=ys[-1]+int(C['hook'][-1][1]*0.92*C.get('hook_scale',1.0)*0.5)+34; rule(yb,110)
 hm_=np.asarray(hm).astype(np.float32)/255
 gy=np.linspace(0,1,OH)[:,None]; top=np.array([250,246,236]); bot=np.array([226,196,140])
 if ys: t_=np.clip((gy-(ys[0]-40)/OH)/max(1e-3,(ys[-1]+40-ys[0]+40)/OH),0,1)
@@ -94,6 +94,31 @@ qc=np.array([(qx0+qx1)/2+PX0,(qy0+qy1)/2+PY0]); kend=OH/((qy1-qy0)-2*C.get('inse
 P=rng.random((22,4))
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{OW}x{OH}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',OUT],stdin=subprocess.PIPE)
 yyF,xxF=np.mgrid[0:H,0:W].astype(np.float32)
+# 12/4 owner「表紙ももっと目を引くようなオシャレに」：style＝mado（表紙の窓から動く景色）／kin（大きな題に金の光が走る）／iro（その場所の色がにじむ）
+ST=C.get('style',''); svid=None
+if ST=='mado':
+    svid=cv2.VideoCapture(C['scene_vid']); svid.set(cv2.CAP_PROP_POS_MSEC,C.get('scene_t',0)*1000)
+    wcx=(HX+R)/2; wcy=T+(B-T)*0.44; ww=(R-HX)*0.62; wh=(B-T)*0.50
+    wm=np.zeros((H,W),np.float32); x0,x1=int(wcx-ww/2),int(wcx+ww/2); y0_,y1_=int(wcy-wh/2),int(wcy+wh/2)
+    cv2.rectangle(wm,(x0,int(y0_+ww/2)),(x1,y1_),1,-1); cv2.ellipse(wm,(int(wcx),int(y0_+ww/2)),(int(ww/2),int(ww/2)),0,180,360,1,-1)
+    rim=cv2.dilate(wm,np.ones((15,15),np.uint8))-wm; wmb=cv2.GaussianBlur(wm,(0,0),1.2)[...,None]
+    rimg=cv2.GaussianBlur(rim,(0,0),2)[...,None]; halo_w=cv2.GaussianBlur(rim,(0,0),30)[...,None]
+    def winframe():
+        ok,fr=svid.read()
+        if not ok: svid.set(cv2.CAP_PROP_POS_MSEC,C.get('scene_t',0)*1000); ok,fr=svid.read()
+        fh,fw=fr.shape[:2]; bw,bh=x1-x0,y1_-y0_; sc_=max(bw/fw,bh/fh)*1.05; fr=cv2.resize(fr,(int(fw*sc_)+1,int(fh*sc_)+1)); oy=(fr.shape[0]-bh)//2; ox=(fr.shape[1]-bw)//2
+        z=np.zeros((H,W,3),np.float32); z[y0_:y1_,x0:x1]=fr[oy:oy+bh,ox:ox+bw]*1.12; return z
+    def mado(f,gl):
+        z=winframe(); f=f*(1-wmb)+z*wmb
+        return f+rimg*np.array([110,190,240])*1.3+halo_w*np.array([120,200,255])*(0.8+gl)
+IRO=[np.array(c,np.float32) for c in C.get('iro',[])]
+if ST=='gen':
+    rg2=np.random.default_rng(11); FOG=cv2.resize(cv2.GaussianBlur(rg2.random((H//16,W//8)).astype(np.float32),(0,0),3),(W*2,H)); FOG=np.clip((FOG-0.45)*2.2,0,1)
+    FOG=FOG*np.clip(1-np.abs(np.linspace(-1,1,H))[:,None]*0.3,0,1); PM=rg2.random((160,4))
+if ST=='iro':
+    PB=np.random.default_rng(5).random((40,4))
+YO,XO=np.mgrid[0:OH,0:OW].astype(np.float32)
+YS=np.random.default_rng(3).uniform(ys[0]-30 if ys else 200,(ys[-1]+30) if ys else 400,18)
 for i in range(N):
     t=i/FPS
     po=ss((t-tO0)/(tO1-tO0)); th_=math.radians(168*po)
@@ -121,7 +146,31 @@ for i in range(N):
         hsv=cv2.cvtColor(np.clip(cov,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV)
         gold=((hsv[...,0]>10)&(hsv[...,0]<35)&(hsv[...,1]>80)&(hsv[...,2]>100)).astype(np.float32)
         f=f+(band*gold*90)[...,None]*np.array([0.6,0.85,1.0])
+        if ST=='mado': f=mado(f,glow)
+        if ST=='gen':
+            # 幻想：表紙の金の模様がゆっくり脈打って光る・まわりに霧が流れる・細かい光の粒
+            pul=0.5+0.5*math.sin(t*2.4)
+            f=f+(cv2.GaussianBlur(gold,(0,0),3)*(14+30*pul)+cv2.GaussianBlur(gold,(0,0),25)*(40*pul))[...,None]*np.array([0.55,0.85,1.0])
+            fx=int(t*40)%FOG.shape[1]; fg=np.roll(FOG,fx,axis=1)[:H,:W]
+            f=f*(1-0.5*fg[...,None])+fg[...,None]*np.array([235,215,200])*0.5
+            mo=np.zeros((H,W),np.float32)
+            for k in range(len(PM)):
+                x=int((PM[k,0]*W+math.sin(t*0.8+k)*20)); y=int((PM[k,1]*H-t*(15+30*PM[k,2]))%H)
+                cv2.circle(mo,(x,y),1+int(2*PM[k,3]),0.5+0.5*math.sin(t*3+k*1.7),-1)
+            f=f+cv2.GaussianBlur(mo,(0,0),1.6)[...,None]*np.array([140,210,255])*1.6
+        if ST=='iro':
+            bm=np.zeros((H,W,3),np.float32)
+            for k in range(len(PB)):
+                c=IRO[k%len(IRO)]; x=int(PB[k,0]*W); y=int((PB[k,1]*H-(t*25*(0.5+PB[k,2])))%H); r_=int(10+22*PB[k,3])
+                cv2.circle(bm,(x,y),r_,(c*(0.5+0.5*math.sin(t*1.5+k))).tolist(),-1)
+            bm=cv2.GaussianBlur(bm,(0,0),7)
+            ring=np.zeros((H,W),np.float32); cv2.rectangle(ring,(HX-10,T-10),(R+10,B+10),1,24); ring=cv2.GaussianBlur(ring,(0,0),40)[...,None]
+            cm=IRO[int(t/1.0)%len(IRO)]*(1-((t%1.0)))+IRO[(int(t/1.0)+1)%len(IRO)]*(t%1.0)
+            inb=np.zeros((H,W),np.float32); inb[T:B,HX:R]=1; inb=cv2.GaussianBlur(inb,(0,0),6)[...,None]
+            f=f+bm*0.75*(1-inb)+ring*cm*1.1+inb*cm*0.06
     else:
+        if ST=='mado' and not C.get('_tx'):
+            fr_=mado(cov.copy(),0.3); tex[:]=np.clip(fr_[T:B,HX:R],0,255); C['_tx']=1
         f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
         # 表紙の板（表 or 裏）
         c=math.cos(th_); s_=math.sin(th_); Wc=R-HX
@@ -155,6 +204,14 @@ for i in range(N):
     o=cv2.warpAffine(np.clip(f,0,255),A,(OW,OH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     hv=(1-ss((t-C['hook_end']+0.4)/0.4)) if C['hook'] else 0
     if hv>0: o=o*(1-grad*hv)*(1-0.45*shadow[...,None]*hv); o=o*(1-ha*hv)+hrgb*ha*hv
+    if hv>0 and ST=='kin':
+        sw2=(t-0.15)/1.3; bd=np.exp(-((XO+YO*0.35)/(OW+OH*0.35)*3.2-sw2*1.4)**2/0.12)
+        o=o+(bd*ha[...,0]*hv*240)[...,None]*np.array([0.75,0.92,1.0])
+        sp=np.zeros((OH,OW),np.float32)
+        for k in range(18):
+            xs=int(((sw2*1.4)*(OW+OH*0.35)/3.2-YS[k]*0.35)); 
+            if 0<xs<OW: cv2.circle(sp,(xs+int(8*math.sin(k)),int(YS[k])),int(2+3*abs(math.sin(t*9+k))),1,-1)
+        o=o+cv2.GaussianBlur(sp,(0,0),3)[...,None]*np.array([170,230,255])*hv*1.4
     p.stdin.write(np.clip(o,0,255).astype(np.uint8).tobytes())
     pass
 p.stdin.close(); p.wait(); print('ok',N, 'scene_zoom', ch/( (qy1-qy0-2*C.get('inset',50))/ (qy1-qy0)*ch ) if ch<=sh else 0)
