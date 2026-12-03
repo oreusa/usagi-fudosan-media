@@ -44,6 +44,7 @@ UP,UR=full(pageP),full(pageR)
 # 表紙（表）と裏（見返し）
 tex=cov[T:B,HX:R].copy(); th,tw=tex.shape[:2]
 back=np.zeros_like(tex); back[:]=(88,42,22)  # 紺の見返し（BGR）
+if C.get('fx'): back[:]=np.clip(tex.reshape(-1,3).mean(0)*0.55,0,255)  # 本に合わせた見返しの色
 mb=rng.normal(0,1,(th//6,tw//6)).astype(np.float32); mb=cv2.resize(cv2.GaussianBlur(mb,(0,0),2),(tw,th))
 back=back*(1+0.12*mb[...,None]); cv2.rectangle(back,(26,26),(tw-26,th-26),(70,150,205),3); cv2.rectangle(back,(36,36),(tw-36,th-36),(70,150,205),1)
 back=back[:, ::-1].copy()
@@ -112,6 +113,33 @@ if ST=='mado':
         z=winframe(); f=f*(1-wmb)+z*wmb
         return f+rimg*np.array([110,190,240])*1.3+halo_w*np.array([120,200,255])*(0.8+gl)
 IRO=[np.array(c,np.float32) for c in C.get('iro',[])]
+# 12/4 owner「本気？もっとできるだろ5こ」：本そのものを変えた5案（夜の絵 hy-*.png）に、その本だけの動き
+FX=C.get('fx',''); FXP=C.get('fxp',{}); rgf=np.random.default_rng(21)
+if FX in ('kawa','nuno','hoshi','koori','mado2'):
+    PD=rgf.random((260,5))
+if FX=='hoshi':
+    hsv0=cv2.cvtColor(np.clip(cov,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV)
+    starm=((hsv0[...,2]>200)).astype(np.float32); starm[:T]=0; starm[B:]=0
+    PH=cv2.resize(rgf.random((H//6,W//6)).astype(np.float32),(W,H),interpolation=cv2.INTER_NEAREST)*6.28
+    FOG2=cv2.resize(cv2.GaussianBlur(rgf.random((H//16,W//8)).astype(np.float32),(0,0),3),(W*2,H)); FOG2=np.clip((FOG2-0.5)*2.0,0,1)
+if FX=='mado2':
+    svid=cv2.VideoCapture(C['scene_vid']); svid.set(cv2.CAP_PROP_POS_MSEC,C.get('scene_t',0)*1000)
+    mcx,mcy,mr=FXP['win']; cm_=np.zeros((H,W),np.float32); cv2.circle(cm_,(mcx,mcy),mr,1,-1); cmb=cv2.GaussianBlur(cm_,(0,0),1.5)[...,None]
+    refl=np.zeros((H,W),np.float32); cv2.ellipse(refl,(mcx-mr//3,mcy-mr//2),(mr//2,mr//6),-30,0,360,1,-1); refl=cv2.GaussianBlur(refl,(0,0),12)*cm_
+    def winc():
+        ok,fr=svid.read()
+        if not ok: svid.set(cv2.CAP_PROP_POS_MSEC,C.get('scene_t',0)*1000); ok,fr=svid.read()
+        fh,fw=fr.shape[:2]; d_=2*mr; sc_=d_/min(fw,fh)*1.1; fr=cv2.resize(fr,(int(fw*sc_)+1,int(fh*sc_)+1)); oy=(fr.shape[0]-d_)//2; ox=(fr.shape[1]-d_)//2
+        z=np.zeros((H,W,3),np.float32); z[mcy-mr:mcy+mr,mcx-mr:mcx+mr]=fr[oy:oy+d_,ox:ox+d_]*1.15; return z
+    def mado2(f,t):
+        f=f*(1-cmb)+winc()*cmb; f=f+refl[...,None]*60
+        return f
+def plate_text(img):
+    if 'plate' not in FXP: return img
+    x,y,s=FXP['plate']; L_=Image.new('RGBA',(W,H),(0,0,0,0)); d_=ImageDraw.Draw(L_)
+    d_.text((x+1,y+2),C.get('plate_t',''),font=font(s),fill=(255,230,170,90),anchor='mm'); d_.text((x,y),C.get('plate_t',''),font=font(s),fill=(40,24,8,235),anchor='mm')
+    a=np.asarray(L_).astype(np.float32); al=a[...,3:]/255; return img*(1-al)+a[...,:3][...,::-1]*al
+if FX: cov=plate_text(cov); tex[:]=cov[T:B,HX:R]
 if ST=='gen':
     rg2=np.random.default_rng(11); FOG=cv2.resize(cv2.GaussianBlur(rg2.random((H//16,W//8)).astype(np.float32),(0,0),3),(W*2,H)); FOG=np.clip((FOG-0.45)*2.2,0,1)
     FOG=FOG*np.clip(1-np.abs(np.linspace(-1,1,H))[:,None]*0.3,0,1); PM=rg2.random((160,4))
@@ -147,6 +175,44 @@ for i in range(N):
         gold=((hsv[...,0]>10)&(hsv[...,0]<35)&(hsv[...,1]>80)&(hsv[...,2]>100)).astype(np.float32)
         f=f+(band*gold*90)[...,None]*np.array([0.6,0.85,1.0])
         if ST=='mado': f=mado(f,glow)
+        if FX=='kawa':
+            # 窓からの斜めの光の帯がゆっくり息をする・その中をほこりが舞う
+            br=0.75+0.25*math.sin(t*1.3); u=(xxF*0.8+yyF*0.6)/1000.0; beam=np.exp(-((u-0.55-0.04*math.sin(t*0.5))**2)/0.02)*np.clip(1-yyF/1500,0,1)
+            f=f*(1+0.25*beam[...,None]*br)+beam[...,None]*np.array([40,90,140])*br*0.5
+            mo=np.zeros((H,W),np.float32)
+            for k in range(220):
+                x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.85-t*(4+8*PD[k,3]))%H)
+                cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
+            f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.2)[...,None]*np.array([170,215,255])
+        if FX=='nuno':
+            # 葉の影が少しゆれる（光の当たる所がゆっくり動く）・金の星がきらりと光る
+            sh=np.roll(cov,int(6*math.sin(t*1.1)),axis=1); m_=np.zeros((H,W),np.float32); m_[:,:]=1; m_[T:B+60,HX-20:R+10]=0; m_=cv2.GaussianBlur(m_,(0,0),8)[...,None]
+            f=f*(1-m_)+sh*m_
+            sx,sy=FXP['star']; fl=max(0,math.sin((t-0.3)*2.2))**3
+            st_=np.zeros((H,W),np.float32); cv2.line(st_,(sx-160,sy),(sx+160,sy),1,2); cv2.line(st_,(sx,sy-160),(sx,sy+160),1,2); cv2.circle(st_,(sx,sy),10,1,-1)
+            f=f+(cv2.GaussianBlur(st_,(0,0),4)*fl*1.6+cv2.GaussianBlur(st_,(0,0),25)*fl*1.2)[...,None]*np.array([150,215,255])
+        if FX=='hoshi':
+            # 星座の星が1つずつまたたく・霧がゆっくり流れる・ほたるの光
+            tw_=0.5+0.5*np.sin(t*3.0+PH); f=f+(cv2.GaussianBlur(starm*tw_,(0,0),2.5)*120+cv2.GaussianBlur(starm*tw_,(0,0),9)*90)[...,None]*np.array([1.0,0.9,0.7])
+            fx_=int(t*35)%FOG2.shape[1]; fg=np.roll(FOG2,fx_,axis=1)[:H,:W]; f=f*(1-0.3*fg[...,None])+fg[...,None]*np.array([200,190,170])*0.3
+            mo=np.zeros((H,W),np.float32)
+            for k in range(40):
+                x=int(PD[k,0]*W+30*math.sin(t*0.6+k)); y=int(PD[k,1]*H+20*math.cos(t*0.5+k*1.3)); cv2.circle(mo,(x,y),2+int(2*PD[k,2]),max(0,math.sin(t*1.7+k*2.1)),-1)
+            f=f+cv2.GaussianBlur(mo,(0,0),3)[...,None]*np.array([90,220,255])*2.2
+        if FX=='koori':
+            # 中の光が脈打つ・雪が手前を降る・氷がきらめく
+            cx_,cy_=FXP['core']; rr=np.sqrt((xxF-cx_)**2+(yyF-cy_)**2); pul=0.6+0.4*math.sin(t*2.0)
+            f=f+(np.exp(-rr**2/(2*160**2))*pul*120)[...,None]*np.array([1.0,0.85,0.55])
+            sn=np.zeros((H,W),np.float32)
+            for k in range(260):
+                sp_=40+90*PD[k,2]; x=int((PD[k,0]*W+18*math.sin(t*0.8+k))%W); y=int((PD[k,1]*H+t*sp_)%H); cv2.circle(sn,(x,y),1+int(3*PD[k,3]**2),0.6+0.4*PD[k,4],-1)
+            f=f+cv2.GaussianBlur(sn,(0,0),1.3)[...,None]*np.array([255,245,235])*0.9
+        if FX=='mado2':
+            # 丸い窓の中で本物の景色が動く・小口から金の光が脈打つ・ろうそくがゆらぐ
+            f=mado2(f,t); ex,ey0,ey1=FXP['edge']; em=np.zeros((H,W),np.float32); cv2.line(em,(ex,ey0),(ex,ey1),1,8)
+            pul=0.6+0.4*math.sin(t*2.6); f=f+(cv2.GaussianBlur(em,(0,0),10)*pul*1.5+cv2.GaussianBlur(em,(0,0),45)*pul*1.2)[...,None]*np.array([60,170,255])
+            cx_,cy_=FXP['candle']; fk=0.85+0.15*math.sin(t*13)*math.sin(t*7.3); rr=np.sqrt((xxF-cx_)**2+(yyF-cy_)**2)
+            f=f*(1+(np.exp(-rr**2/(2*260**2))*(fk-0.9)*1.2)[...,None])
         if ST=='gen':
             # 幻想：表紙の金の模様がゆっくり脈打って光る・まわりに霧が流れる・細かい光の粒
             pul=0.5+0.5*math.sin(t*2.4)
@@ -169,8 +235,8 @@ for i in range(N):
             inb=np.zeros((H,W),np.float32); inb[T:B,HX:R]=1; inb=cv2.GaussianBlur(inb,(0,0),6)[...,None]
             f=f+bm*0.75*(1-inb)+ring*cm*1.1+inb*cm*0.06
     else:
-        if ST=='mado' and not C.get('_tx'):
-            fr_=mado(cov.copy(),0.3); tex[:]=np.clip(fr_[T:B,HX:R],0,255); C['_tx']=1
+        if (ST=='mado' or FX=='mado2') and not C.get('_tx'):
+            fr_=mado(cov.copy(),0.3) if ST=='mado' else mado2(cov.copy(),0); tex[:]=np.clip(fr_[T:B,HX:R],0,255); C['_tx']=1
         f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
         # 表紙の板（表 or 裏）
         c=math.cos(th_); s_=math.sin(th_); Wc=R-HX
@@ -214,4 +280,4 @@ for i in range(N):
         o=o+cv2.GaussianBlur(sp,(0,0),3)[...,None]*np.array([170,230,255])*hv*1.4
     p.stdin.write(np.clip(o,0,255).astype(np.uint8).tobytes())
     pass
-p.stdin.close(); p.wait(); print('ok',N, 'scene_zoom', ch/( (qy1-qy0-2*C.get('inset',50))/ (qy1-qy0)*ch ) if ch<=sh else 0)
+p.stdin.close(); p.wait(); print('ok',N)
