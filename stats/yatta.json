@@ -631,31 +631,41 @@
    "day": "2026-11-27",
    "item": "post",
    "what": "X の速報 4本（大阪2・京都1・兵庫1）と路線の順位1本・おでかけ1本",
-   "before": 46
+   "before": 46,
+   "after": 37,
+   "result": "効かなかった"
   },
   {
    "day": "2026-11-27",
    "item": "post",
    "what": "文の3つ（驚きの1行目・問い 14本・絵の字＝1行目）",
-   "before": 46
+   "before": 46,
+   "after": 37,
+   "result": "効かなかった"
   },
   {
    "day": "2026-11-27",
    "item": "pic",
    "what": "新しい絵の形 3枚（route：n1・n8・x18）",
-   "before": 0
+   "before": 0,
+   "after": 0,
+   "result": "効かなかった"
   },
   {
    "day": "2026-11-27",
    "item": "post",
    "what": "速報の X 4本と開店の Threads 2本を店の1件ページ（/kaiten/）へ向けた",
-   "before": 46
+   "before": 46,
+   "after": 37,
+   "result": "効かなかった"
   },
   {
    "day": "2026-11-27",
    "item": "post",
    "what": "予約前の門で × の枠（x07・x09・x0930・x12・n7）を直した",
-   "before": 46
+   "before": 46,
+   "after": 37,
+   "result": "効かなかった"
   },
   {
    "day": "2026-11-28",
@@ -817,6 +827,31 @@
    "day": "2026-12-03",
    "item": "post",
    "what": "予約前の門で × の枠（x21 の言葉）を直した",
+   "before": 0
+  },
+  {
+   "day": "2026-12-04",
+   "item": "post",
+   "what": "13時の路線の試し→odekake（二条城まつり）",
+   "order": "いちばん来た型「odekake」の枠を1つ増や",
+   "before": 37
+  },
+  {
+   "day": "2026-12-04",
+   "item": "post",
+   "what": "予約前の門で × の枠（n1 の1行目・n8 の型）を直した。n8 は config の表を rank か odekake に",
+   "before": 37
+  },
+  {
+   "day": "2026-12-04",
+   "item": "post",
+   "what": "X の速報 5本（大阪2・京都・兵庫・滋賀）と店の行き先を開店の1件ページへ",
+   "before": 37
+  },
+  {
+   "day": "2026-12-04",
+   "item": "pic",
+   "what": "新しい空の絵 14枚（全枠）",
    "before": 0
   }
  ]

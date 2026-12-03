@@ -1,1 +1,1 @@
-2026-12-03 tools/kaitai/to_life.py（関東の /kaitai）
+2026-12-04 tools/kaitai/to_life.py（関東の /kaitai）
