@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+ <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKQ2MP72');</script>
+<script type="text/javascript">
+ (function(w,d,s){
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
+  j.async=true;j.src='https://dmp.im-apps.net/js/1024937/0001/itm.js';
+  f.parentNode.insertBefore(j, f);
+ })(window,document,'script');
+</script>
+<!-- End Google Tag Manager -->
+<script>
+window.acs_cbs = window.acs_cbs || [];
+(function acsKeep(){
+var PK = "p";
+var IMK = "im";
+var LKEYS = {cid : ["cid", "CL_", "ACT_"]};
+var DKEYS = [];
+var PDIR = "./";
+var durl = "https://s15.aspservice.jp/royd/direct.php";
+function saveCookies(data){ var p = data[PK]; var out = Object.keys(LKEYS).reduce(function(ret, k){ if(k in data && data[k]) ret[k] = data[k]; return ret; }, {}); if(!p || !Object.keys(out).length) return;
+var purl = PDIR + "lptag.php?p=" + p; Object.keys(out).forEach(function(k){ purl += "&" + LKEYS[k][0] + "=" + out[k]; localStorage.setItem(LKEYS[k][1] + p, out[k]); });
+var xhr = new XMLHttpRequest(); var args = "; expires=" + new Date(new Date().getTime() + 63072000000).toUTCString() + "; path=/; SameSite=None; Secure"; xhr.open("GET", purl);
+xhr.onloadend = function(){ if(xhr.status === 200 && xhr.response === ""){ window.acs_cbs.forEach(function(cb){ cb(); }); return; } Object.keys(out).forEach(function(k){ document.cookie = LKEYS[k][1] + p + "=" + decodeURIComponent(out[k]) + args; if(LKEYS[k][2]) document.cookie = LKEYS[k][2] + p + "=js" + args; }); window.acs_cbs.forEach(function(cb){ cb(); }); }; xhr.send(); }
+var data = location.search.substring(1).split("&").reduce(function(ret, s){ var kv = s.split("="); if(kv[1]) ret[kv[0]] = kv[1]; return ret; }, {}); if(!(IMK in data)){ saveCookies(data); return; }
+durl += "?im=" + data[IMK] + "&navi=" + performance.navigation.type; DKEYS.forEach(function(k){ if(!(k in data)) return; durl += "&" + k + "=" + data[k]; });
+var xhr = new XMLHttpRequest(); xhr.open("GET", durl); function merge(a, b){ return Object.keys(LKEYS).reduce(function(ret, k){ if(k in b && !(k in a)) ret[k] = b[k]; return ret; }, a); }
+xhr.onloadend = function(){ if(xhr.status !== 200) return; try{ var xhr_data = JSON.parse(xhr.responseText); if(PK != "p"){ xhr_data[PK] = xhr_data["p"]; } saveCookies(merge(xhr_data, data)); }catch(_){ } }; xhr.send(); })();
+</script>
+
+ <meta charset="UTF-8"> 
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8"> 
+  <link rel="dns-prefetch" href="//module.bindsite.jp"> 
+  <link rel="dns-prefetch" href="//webfont-pub.weblife.me"> 
+  <link rel="dns-prefetch" href="//sync5-res.digitalstage.jp"> 
+  <link rel="dns-prefetch" href="//sync5-cnsl.digitalstage.jp"> 
+  <link rel="dns-prefetch" href="https://smoothcontact.jp"> 
+  <!-- <meta name="robots" content="noindex,nofollow">  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <meta name="description" content="不用品回収無料見積り比較サービス「ぽいみつ」の見積り比較シミュレーターです。「ぽいみつ」は不用品回収・ゴミ屋敷清掃・遺品整理などに対応した全国対応の無料一括見積もりサービス。 激安・最安値の優良業者がすぐに見つかります！ 不用品回収をとにかく安く！ 「ぽいみつ」は複数業者の料金を一括比較できる無料見積もりサービス。  "> 
+  <meta property="og:title" content="【ぽいみつ】不用品回収無料見積り比較シミュレーター　料金費用比較で激安最安値 "> 
+  <meta property="og:type" content="website"> 
+  <meta property="og:image" content=""> 
+  <meta property="og:url" content="https://poimitsu.com/"> 
+  <meta property="og:site_name" content="【ぽいみつ】不用品回収無料見積り比較シミュレーター　料金費用比較で激安最安値 "> 
+  <meta property="og:description" content="不用品回収無料見積り比較サービス「ぽいみつ」の見積り比較シミュレーターです。「ぽいみつ」は不用品回収・ゴミ屋敷清掃・遺品整理などに対応した全国対応の無料一括見積もりサービス。 激安・最安値の優良業者がすぐに見つかります！ 不用品回収をとにかく安く！ 「ぽいみつ」は複数業者の料金を一括比較できる無料見積もりサービス。"> 
+  <meta name="twitter:card" content="summary_large_image"> 
+  <meta name="twitter:image" content=""> 
+  <meta name="note:card" content="summary_large_image"> 
+  <link rel="canonical" href="https://poimitsu.com/"> 
+  <title>【ぽいみつ】不用品回収無料見積り比較シミュレーター　料金費用比較で激安最安値</title> 
+  <link rel="stylesheet" type="text/css" href="../_module/styles/bind.css?v=17.0.5" id="bind-css"> 
+  <link rel="stylesheet" type="text/css" href="../_dress/b13004/base.css?1756791389416"> 
+  <link rel="stylesheet" type="text/css" href="../_dress/b130042Widget/base.css?1756791389416"> 
+  <link rel="stylesheet" type="text/css" href="../_dress/b13004Main/base.css?1756791389416"> 
+  <link rel="stylesheet" type="text/css" href="../_dress/ddc2faf6df99486d973d949350b10c41/base.css?1756791389416"> 
+  <link rel="stylesheet" type="text/css" href="../index.css?1756791389430c0100" id="page-css">    
+  <link rel="stylesheet" type="text/css" href="../_csslinkbtn/btn-import.css?1756791380041" id="linkbtn-css"> 
+  <link rel="stylesheet" type="text/css" href="https://fonts.fontplus.dev/v1/css/MjF4Zmag" id="fontplus-css">
+
+  <link rel="stylesheet" type="text/css" href="index.css?v=1" id="simulator-css">
+  <link rel="stylesheet" type="text/css" href="simulator.css?v=1789629302">
+  <link rel="icon" href="https://poimitsu.com/contents/wp-content/uploads/2025/07/cropped-icon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://poimitsu.com/contents/wp-content/uploads/2025/07/cropped-icon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://poimitsu.com/contents/wp-content/uploads/2025/07/cropped-icon-270x270.png" />
+<script type="text/javascript">
+ (function(w,d,s){
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
+  j.async=true;j.src='https://dmp.im-apps.net/js/1024863/0001/itm.js';
+  f.parentNode.insertBefore(j, f);
+ })(window,document,'script');
+</script>
+<!-- Site tag(etag.js)-->
+<script>
+(function(g,d,o){g._etq=g._etq||[];g._et=g._et||function(){g._etq.push(arguments)};var s=d.createElement('script');s.async=1;s.src='https://cdn.ad-platform.jmty.jp/web-sdk/etag/v1/etag.js';var t=d.getElementsByTagName('script')[0];t.parentNode.insertBefore(s,t)})(window,document);
+_et('init',{advertiserId:'IqL6fQQkiTGohTp3FLhlRmEK_QGysYQYkOl5unumvK4'});
+_et('pv',{advertiserId:'IqL6fQQkiTGohTp3FLhlRmEK_QGysYQYkOl5unumvK4'});
+</script>
+<!-- END Site tag(etag.js)-->
+ <!-- Google tag (gtag.js) -->
+<script async
+src="https://www.googletagmanager.com/gtag/js?id=G-68HQ6BY2Z5"></script>
+<script>
+   window.dataLayer = window.dataLayer || [];
+   function gtag(){dataLayer.push(arguments);}
+   gtag('js', new Date());
+
+   gtag('config', 'G-68HQ6BY2Z5');
+</script>
+</head> 
+ <body id="l-1" class="l-1 -dress_b13004 bd-webp" data-type="responsive" data-fontplus="1" data-oem="true" data-page-animation="none"> 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKQ2MP72"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script async src="https://s.yimg.jp/images/listing/tool/cv/ytag.js"></script>
+<script>
+window.yjDataLayer = window.yjDataLayer || [];
+function ytag() { yjDataLayer.push(arguments); }
+ytag({
+  "type":"yjad_retargeting",
+  "config":{
+    "yahoo_retargeting_id": "NCM7J4NIU3",
+    "yahoo_retargeting_label": "",
+    "yahoo_retargeting_page_type": "",
+    "yahoo_retargeting_items":[
+      {item_id: '', category_id: '', price: '', quantity: ''}
+    ]
+  }
+});
+</script>
+ <div id="page" class="bg-window "> 
+   <div class="bg-document"> 
+    <noscript> 
+     <div id="js-off"> 
+      <img src="../_module/images/noscript.gif" alt="Enable JavaScript in your browser. このウェブサイトはJavaScriptをオンにしてご覧下さい。"> 
+     </div> 
+    </noscript> 
+    <div id="a-header" data-float="false" class="a-header   cssskin-_area_header sim-header"> 
+     <header> 
+      <div class="site_frame"> 
+       <section> 
+        <div id="bk20576983" class="b-both_diff -right_large -sp-single_column c-sp-space_normal bd-sm-smart cssskin-_block_header" data-bk-id="bk20576983" data-shared="true" data-sharedname="_グローバルナビ"> 
+         <div class=" g-column"> 
+          <div class=" column -col4 -col_sub">
+           <h2 class="h_logo"><a href="../"><img src="../_src/common/logo.png" alt="不用品回収無料一括見積もりのぽいみつ" class="c-headLogo__img"></a></h2> 
+          </div> 
+          <div class=" column -col8 -col_sub sim-header-right"> 
+            <p class="c-note sim-header-note">24時間365日受付中！お気軽にお問い合わせください</p> 
+          </div> 
+        </div> 
+        </div> 
+       </section> 
+      </div> 
+     </header> 
+    </div> 
+    
+    <div id="a-billboard" class="a-billboard   -height100 -catch-center_center  cssskin-_area_billboard"> 
+     <div class="site_frame"> 
+      <section> 
+       <div id="bk20577089" class="b-plain -bg-sp-stretch  c-space_normal c-sp-space_normal c-sp-padding_init bd-sm-smart cssskin-_block_billboard sim-billboard-bg sim-billboard-flex" data-bk-id="bk20577089">
+        <div class=" column -col2 -col_sub sim-billboard-left">
+          <div class="hero_text ft2 sim-hero-copy">
+            <div class="sim-hero-line"><span class="ft2 text-orange under_yellow">無料</span>で<br />
+              <span class="ft2">見積り</span>を<span class="ft2">比較</span>して<br />
+              <span class="ft2 text-green">最安値</span>を<span class="ft2">探す！</span><br />
+              <div class="ft08 sim-hero-sub pb-4">いくつかの質問に答えるだけで<br />対応可能な優良業者をご紹介します</div>
+            </div>
+            <div class="sim-hero-line"><img src="img/top_text.png" width="50%" class="orange_circle"></div>
+          </div>
+              <div class="row row_sp">
+                <div class=" g-column sim-flex-row topbox">
+                  <div class=" column -column1 sim-flex-equal choice bkw">
+                    <img src="img/t1.jpeg" class="sim-full-img" style="width:50px !important;">
+                    <div class="choice-text"><span class="text-green bold">完全無料</span><br />
+見積もりは完全無料！<br />
+費用は一切かかりません</div>
+                  </div>
+                  <div class=" column -column1 sim-flex-equal choice bkw">
+                    <img src="img/t2.jpeg" class="sim-full-img" style="width:50px !important;">
+                    <div class="choice-text"><span class="text-green bold">最大5社比較</span><br />
+複数の業者を比較して<br />最安値が見つかります</div>
+                  </div>
+                  </div>
+                  <div class="sim-clearfix"></div>
+                  <div class="row pt-2">
+                  <div class=" g-column sim-flex-row topbox">
+
+                  <div class=" column -column1 sim-flex-equal choice bkw">
+                    <img src="img/t3.jpeg" class="sim-full-img" style="width:50px !important;">
+                    <div class="choice-text"><span class="text-green bold">24時間365日受付</span><br />
+24時間365日いつでも<br />ご利用いただけます</div>
+                  </div>
+                  <div class=" column -column1 sim-flex-equal choice bkw">
+                    <img src="img/t4.jpeg" class="sim-full-img" style="width:50px !important;">
+                    <div class="choice-text"><span class="text-green bold">独自審査で優良業者のみ紹介</span><br />
+厳しい基準をクリアした<br />信頼できる者のみご紹介</div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+
+
+        </div>
+       </div> 
+
+      </section> 
+
+
+    </div> 
+    </div> 
+    <main> 
+     <div id="a-site_contents" class="a-site_contents  noskin"> 
+      <article> 
+       <div class="site_frame"> 
+        <div class="g-column"> 
+         <div id="a-main" class="a-main column -col12 "> 
+
+          <div class="sim-main-wrap"> 
+          <section> 
+
+          <div class="hero_green_box">
+            <div class="row">
+                <div class="hero-green-grid">
+                  <div class="gbox">不用品回収</div>
+                  <div class="gbox">遺品整理</div>
+                  <div class="gbox">空き家片付け</div>
+                  <div class="gbox">ゴミ屋敷清掃</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4"> 
+              <h3 class="headline"><span class="smode c-center">無料見積もり<br class="br-sp">シミュレーター</span></h3> 
+              <p class="row_sp sim-center-text ft15">ご依頼内容に対応可能な優良業者様を<br class="br-sp">ご紹介します。</p><br />
+              <ul class="sim-flow" aria-label="ご利用ステップ">
+                <li class="sim-flow-step is-current"><span class="sim-flow-num">STEP 1</span><span class="sim-flow-label">依頼内容の選択</span></li>
+                <li class="sim-flow-step"><span class="sim-flow-num">STEP 2</span><span class="sim-flow-label">回収量の選択</span></li>
+                <li class="sim-flow-step"><span class="sim-flow-num">STEP 3</span><span class="sim-flow-label">建物の種類の選択</span></li>
+                <li class="sim-flow-step"><span class="sim-flow-num">STEP 4</span><span class="sim-flow-label">ご連絡先の入力</span></li>
+              </ul>
+            </div>
+              <form action="form.php" method="post" class="form-box">
+              <input type="hidden" name="act" value="u2cfm">
+              <input type="hidden" id="simulator-af" value="1">
+              <div id="poimitsu-sim"></div>
+          </form>
+          </section>
+          <section> 
+         <div class="pt-4"> 
+              <h3 class=" headline"><span class="smode c-center">ぽいみつが<br class="br-sp">選ばれる理由</span></h3> 
+              <div class="row row_sp">
+                <div class=" g-column sim-flex-row">
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/service1.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/service2.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/service3.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/service4.png" class="sim-full-img">
+                  </div>
+                </div>
+                </div>
+            </div>
+          </section>
+
+          <section> 
+            <div class="pt-4"> 
+              <h3 class=" headline"><span class="smode c-center">ご利用の流れ</h3> 
+              <div class="row row_sp">
+                <div class=" g-column sim-flex-row-center">
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/step1.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-auto-center">
+                    <img src="img/step.png" class="sim-step-arrow-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/step2.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-auto-center">
+                    <img src="img/step.png" class="sim-step-arrow-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/step3.png" class="sim-full-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-auto-center">
+                    <img src="img/step.png" class="sim-step-arrow-img">
+                  </div>
+                  <div class=" column -column1 sim-flex-equal">
+                    <img src="img/step4.png" class="sim-full-img">
+                  </div>
+                </div>
+                </div>
+            </div>
+          </section> 
+          
+       
+           </div>
+
+
+           <div id="bk20577058" class="b-plain c-space_normal c-sp-space_normal bd-sm-smart cssskin-_block_main" data-bk-id="bk20577058"> 
+            <div class=" column -column1" id="section5"> 
+             <h2 class=" c-title"><span class="smode c-center">安心と信頼の運営体制</span></h2> 
+            </div> 
+           </div> 
+           <div id="bk20577059" class="b-headlines c-space_wide c-sp-space_wide bd-sm-smart cssskin-_block_main" data-bk-id="bk20577059">
+            <div class=" column -column1">  
+            <table class="taisei_table">
+               <th>サービス名</th>
+               <td>ぽいみつ</td>
+              </tr>
+              <tr>
+               <th>運営会社</th>
+               <td>株式会社ロイド</td>
+              </tr>
+              <tr>
+               <th>設立</th>
+               <td>2007年10月</td>
+              </tr>
+              <tr>
+                <th>所在地</th>
+                <td>〒150-0012<br>
+                  東京都渋谷区広尾1-2-1 ヒカリビル4階</td>
+               </tr>
+               <tr>
+                <th>連絡先</th>
+                <td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="95e6e0e5e5fae7e1d5e5fafcf8fce1e6e0bbf6faf8">[email&#160;protected]</a></td>
+               </tr>
+               <tr>
+                <th>代表取締役</th>
+                <td>高野友生</td>
+               </tr>
+               <tr>
+                <th>運営責任者 </th>
+                <td>斎藤豊</td>
+               </tr>
+               <tr>
+                <td colspan="2">本サイトの閲覧・見積もり依頼・情報取得において、当社が料金を請求することはありません。<br>
+                  提携業者への見積もり申し込みフォーム送信後、ユーザーと各業者の間で直接契約が行われます。<br>
+                  見積もり申し込み後のキャンセル、契約成立後の解約条件は、提携業者の定める規約・契約書に基づきます。当サイトではキャンセル・解約・返金の受付は行っておりません。<br>
+                  本サイトに掲載されている体験談・レビュー・説明等はあくまで一例であり、すべてのユーザーに同様の効果や結果を保証するものではありません。</td>
+ 
+               </tr>
+             </table>
+             </div>
+            </div>
+
+          </section> 
+         </div> 
+        </div> 
+       </div> 
+      </article> 
+     </div> 
+    </main> 
+    <div id="a-footer" data-float="false" class="a-footer   cssskin-_area_footer"> 
+     <footer> 
+      <div class="site_frame"> 
+       <div id="bk20577097" class="b-both_diff -right_large -sp-single_column c-space_normal c-sp-space_normal bd-sm-smart cssskin-_block_footer" data-bk-id="bk20577097" data-shared="true" data-sharedname="_フッタ"> 
+        <div class=" g-column sim-footer-row"> 
+         <div class=" column -col4 -col_sub sim-footer-logo-col"> 
+          <h2 class="note c-title sim-footer-logo-title"><img src="../_src/common/logo.png" alt="不用品回収無料一括見積もりのぽいみつ" class="sim-footer-logo-img"></h2> 
+         </div>
+                  <div class="sim-hosyu-row">
+                    <div class=" column -col4 -col_sub sim-hosyu-col" style="min-width: 305px !important;">
+                      <span class="ft15 bold text-green">安心してご利用いただけます！</span><br>
+ぽいみつはお客様のプライバシーを大切にし<br>安心・安全なサービスを提供します。
+                    </div>
+                    <div class=" column -col2 -col_sub choice bkw sim-hosyu-col">
+                      <img src="img/hosyu1.png" class="sim-hosyu-img">
+                    </div>
+                    <div class=" column -col2 -col_sub choice bkw sim-hosyu-col">
+                      <img src="img/hosyu2.png" class="sim-hosyu-img">
+                    </div>
+                  </div>
+         </div> 
+        </div> 
+       </div> 
+       <div id="bk20577120" class="b-plain c-space_normal c-sp-space_normal c-sp-padding_narrow bd-sm-smart cssskin-_block_footer" data-bk-id="bk20577120" data-shared="true" data-sharedname="_区切線"> 
+        <div class=" column -column1"> 
+         <div class="c-none"> 
+          <hr class="c-hr"> 
+         </div> 
+        </div> 
+       </div> 
+
+       <div id="bk20577036" class="b-plain c-space_normal c-sp-space_normal bd-sm-smart cssskin-_block_footer" data-bk-id="bk20577036" data-shared="true" data-sharedname="_フッタメニュー"> 
+        <div class=" column -column1">  
+          <ul class="footer-nav">
+          <li class=""><a href="https://poimitsu.com/contents/riyoukiyaku/">利用規約</a></li>
+          <li class=""><a href="https://poimitsu.com/contents/privacypolicy/">プライバシーポリシー</a></li>
+          <li class=""><a href="https://poimitsu.com/contents/mensekijikou/">免責事項</a></li>
+          <li class=""><a href="https://poimitsu.com/contents/tokuteishoutorihiki/">特定商取引法に基づく表記</a></li>
+          <li class=""><a href="https://poimitsu.com/contents/about/">運営者</a></li>
+          <li class=""><a href="https://poimitsu.com/contents/contact/">お問合せ</a></li>
+          <li class=""><a href="https://www.env.go.jp/recycle/waste/laws.html">廃棄物処理法</a></li>
+          <li class=""><a href="https://www.meti.go.jp/policy/it_policy/kaden_recycle/">家電リサイクル法</a></li>
+          <li class=""><a href="https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00519490528108.htm">古物営業法</a></li>
+          </ul>			
+        </div> 
+       </div> 
+
+       <div id="bk20577043" class="b-plain c-space_normal c-sp-space_normal bd-sm-smart cssskin-_block_footer" data-bk-id="bk20577043" data-shared="true" data-sharedname="_コピーライト"> 
+        <div class=" column -column1"> 
+         <p class="c-credit"><span class="smode c-center"> <span>&copy;</span> 不用品回収無料一括見積もりのぽいみつ</span></p> 
+        </div> 
+       </div> 
+      </div> 
+     </footer> 
+    </div> 
+    
+   </div> 
+  </div> 
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../_module/lib/lib.js?v=17.0.5" defer></script> 
+  <script src="../_module/scripts/bind.js?v=17.0.5" id="script-js" defer></script> 
+  <!--[if lt IE 9]><script src="../_module/lib/html5shiv.min.js?v=17.0.5"></script><![endif]--> 
+  <!-- custom_tags_start --> 
+  <script src="simulator.js?v=1789629302"></script> 
+  <script defer type="text/javascript">
+</script> 
+  <!-- custom_tags_end -->  
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3d41846be0324972bac9188ab97f9a3e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a646dacb19e9e96e',t:'MTc5NjM0NTgyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a646dacb19e9e96e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
