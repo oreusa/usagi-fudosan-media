@@ -7,7 +7,7 @@ var PC=D.pc||{"大阪":"#D9775A","京都":"#9C7BB8","兵庫":"#4F86C6","奈良":
 /* 12/4 owner「不動産・おかいもの・開店閉店はもっと使いやすくお洒落に・本気で工夫してやりかえろ」→ 新しい形（見本 ?nx=1・前の形 ?nx=0）。
    役目＝自分の街の値段がすぐ分かる。こだわり＝街の値段マップ（昼は瑠璃の濃さ・夜は街の灯り）。府県と並べ方の1組で、地図と一覧が一緒に動く */
 var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
-  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=8";document.head.appendChild(l)}}return on})("ie");
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=9";document.head.appendChild(l)}}return on})("ie");
 var TW=D.towns,PA=D.pa,BY={};TW.forEach(function(t,i){t.i=i;BY[t.id]=t});
 /* toLocaleString は遅い（205の街で約60ms）→ 自前で3桁ごとに「,」 */function cm(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function man(v){if(v==null)return "—";v=Math.round(v);return v>=10000?(Math.floor(v/10000)+"億"+(v%10000?cm(v%10000)+"万":"")):cm(v)+"万"}
@@ -142,12 +142,16 @@ function nxGo(anim){var f=SORT[S.o]||SORT.up,L=TW.filter(function(t){return (!S.
   if(anim)S_.countUp($("#ch b"));
   if(anim&&!RM)$$("#rk li").forEach(function(li,k){if(k<10)li.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:320,delay:k*22,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
   pbPaint(f)}
+/* 12/4 競合くらべ（家と土地は写真0で負け）：府県ごとの顔の写真（Wikimedia Commons・撮影者とライセンスは下に必ず出す） */
+var PPH={"大阪":["e41c4c1b","中之島","Guilhem Vellut・CC BY 2.0"],"京都":["9873561d","東寺","Raita Futo・CC BY 2.0"],"兵庫":["d2913a56","神戸港","663highland・CC BY 2.5"],"奈良":["b48bdd2e","平城宮跡","663highland・CC BY-SA 4.0"],"滋賀":["bb99bc31","彦根城","Jnn・CC BY 2.1 jp"],"和歌山":["3db431ab","和歌山城","663highland・CC BY 2.5"],
+ "東京":["52d422d3","丸の内","Basile Morin・CC BY-SA 4.0"],"神奈川":["1b7f2fc3","みなとみらい","Matthide127・CC0"],"埼玉":["87c183f0","川越氷川神社","Ocdp・CC BY-SA 3.0"],"千葉":["f59a621b","千葉ポートタワー","くろふね・CC BY-SA 4.0"],"茨城":["2eefabb3","偕楽園","Σ64・CC BY 4.0"],"栃木":["764a028e","日光東照宮","lumoplank・CC0"],"群馬":["016d6e50","草津温泉","くろふね・CC BY-SA 4.0"]};
 /* 12/4 owner「不動産の新しいマップなに？見にくい」→ 点の地図をやめ、府県ごとの真ん中の値を横棒で並べる（押すとその府県の街だけ） */
 function pbPaint(f){var dv=S.o==="up"||S.o==="pop",R=PREF.map(function(p){var V=TW.filter(function(t){return t.p===p&&f[1](t)!=null}).sort(function(a,b){return f[1](a)-f[1](b)});if(!V.length)return null;
     var md=V[(V.length-1)>>1],up=dv?V.filter(function(t){return f[1](t)>0}).length:0;return {p:p,t:md,v:f[1](md),n:V.length,up:up}}).filter(Boolean).sort(function(a,b){return b.v-a.v}),
     mx=Math.max.apply(null,R.map(function(r){return Math.abs(r.v)}))||1;
   $("#pb").innerHTML='<p class="pbh">'+esc(dv?(S.o==="up"?"街の地価の上がり幅（真ん中の街）":"5年の人の増減（真ん中の街）"):f[0].replace(/順$/,"")+"（真ん中の街）")+'</p>'+R.map(function(r){
-    return '<button type="button" class="pbr'+(S.p===r.p?" on":"")+'" data-p="'+esc(r.p)+'" aria-pressed="'+(S.p===r.p)+'"><span class="pbn">'+esc(r.p)+'</span><span class="pbb"><i class="'+(r.v<0?"dn":"")+'" style="width:'+Math.max(3,Math.abs(r.v)/mx*100).toFixed(1)+'%"></i></span><b class="'+(dv?(r.v>=0?"up":"dn"):"")+'">'+f[2](r.t)+'</b><small>'+r.n+'の街'+(dv&&S.o==="up"?'・上がった '+r.up:'')+'</small></button>'}).join("")}
+    return '<button type="button" class="pbr'+(PPH[r.p]?" pbp":"")+(S.p===r.p?" on":"")+'" data-p="'+esc(r.p)+'" aria-pressed="'+(S.p===r.p)+'">'+(PPH[r.p]?'<span class="pbi"><img alt="" loading="lazy" decoding="async" src="/assets/ph/m/'+PPH[r.p][0]+'.webp" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"></span>':'')+'<span class="pbn">'+esc(r.p)+'</span><span class="pbb"><i class="'+(r.v<0?"dn":"")+'" style="width:'+Math.max(3,Math.abs(r.v)/mx*100).toFixed(1)+'%"></i></span><b class="'+(dv?(r.v>=0?"up":"dn"):"")+'">'+f[2](r.t)+'</b><small>'+r.n+'の街'+(dv&&S.o==="up"?'・上がった '+r.up:'')+'</small></button>'}).join("")+
+    '<p class="pbc">写真：'+R.filter(function(r){return PPH[r.p]}).map(function(r){return esc(PPH[r.p][1]+'（'+PPH[r.p][2]+'）')}).join('、')+'・Wikimedia Commons</p>'}
 if(NX){$("#pb").addEventListener("click",function(e){var b=e.target.closest(".pbr");if(!b)return;var p=S.p===b.dataset.p?"":b.dataset.p,sb=$('#seg button[data-v="'+p+'"]');if(sb)sb.click()});$("#mt").addEventListener("click",function(e){var b=e.target.closest("button[data-o]");if(!b)return;S.o=b.dataset.o;S.n=10;sync();go(true)});S.n=10;if(!SORT[S.o])S.o="up"}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=NX?20:30;go(false)}});
 $("#rk").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(b)openTown(BY[b.dataset.id])});
