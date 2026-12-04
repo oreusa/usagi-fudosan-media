@@ -175,6 +175,25 @@ try:
 except Exception as e:
     rows.append(f"－ 検索の数字：読めない {e}")
 
+# 12/4 owner「管理不足なところ他にもぜんぶないか見ろよ」：月が毎日書くはずの帳面が止まっても誰も気づかなかった
+# （検索 11/30・動画の学び 11/25・売れた物 11/20・オーナーが見つけた間違い 11/14）。最後の日付が古ければ ×。
+_FRESH = [("stats/shorts-manabi.md", 2, "動画の学び（asa.md B1-3）"), ("stats/shorts.md", 3, "動画の数の写し（asa.md 冒頭・3日ごと）"),
+          ("stats/jiritsu.json", 2, "オーナーが見つけた間違いの数（asa.md 自立の線）")]
+try:
+    import re as _re2
+    _B = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    for _f, _days, _what in _FRESH:
+        _ds = sorted(_re2.findall(r"20\d\d-\d\d-\d\d", open(_os.path.join(_B, _f), encoding="utf-8", errors="ignore").read()))
+        _age = (dt.date.today() - dt.date.fromisoformat(_ds[-1])).days if _ds else 999
+        _line = f"帳面の鮮度：{_what} {_f} 最後 {_ds[-1] if _ds else 'なし'}"
+        (bad.append("× " + _line + f"（{_age}日前・線 {_days}日）→ その回に書く") if _age > _days else rows.append("○ " + _line))
+    # Google がサイトマップを読めていない（検索の帳面の【地図】）
+    for _r in [r for r in _ks if r.get("day") == max(x.get("day", "") for x in _ks)]:
+        if "取得できませんでした" in (_r.get("map") or ""):
+            bad.append(f"× Google がサイトマップを読めていない（{_r['site']}・{_r['day']}）：{_r['map'][:160]} → Search Console で送り直し（夜）・本番の XML を確かめる")
+except Exception as e:
+    rows.append(f"－ 帳面の鮮度：数えられない {e}")
+
 # 11/30 owner「開催中も絶対漏れないように」「全項目、お出かけも不動産もお買い物もその他も」：
 # 検索に出すページ（sitemap-all）が、お客さんに出しているどのページ（新しい土台は links/shin の方）の HTML からもリンクされていなければ ×。
 # 11/30 に日程発表前のイルミ21枚がどこからもたどれず、検索に載らない元になっていた。
