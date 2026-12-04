@@ -53,7 +53,7 @@ def ikura(L):
         '<div class="dstep"><p class="dq"><i>3</i><b id="al" style="font-weight:600">専有面積</b></p><div class="drow"><input class="din" id="ar" type="number" inputmode="decimal" min="10" max="2000" placeholder="例 70"><span>㎡</span></div>'
         '<p class="dhint" id="ah">分からなければ空のままで大丈夫です（この街の平均で出します）。</p></div>'
         '<div class="dres" id="res" aria-live="polite"><p class="dlb" id="rl"></p><div class="dbig" id="rb"></div><p class="dlb">目安の幅（実際の値段は、お家の状態・駅からの近さ・築年で上下します）</p><ul id="ru"></ul>'
-        '<a class="dbtn" id="go" href="/moushikomi?lite=1" data-k="いくら｜正確な値段を聞く">このお家の正確な値段を聞く（無料）<small>売るか決めていなくても大丈夫です。メールだけなら、お電話はしません</small></a></div></section>'
+        '<a class="dbtn" id="go" href="/moushikomi?lite=1" data-k="いくら｜正確な値段を聞く">このお家の査定を相談する（無料）<small>売るか決めていなくても大丈夫です。メールだけなら、お電話はしません</small></a></div></section>'
         f'<p class="dnote">{note}</p>'
         '<section class="dsec"><h2>あわせて見る</h2><div class="drel"><a href="/uru">家を売る前に<small>3つの順で迷わない</small></a><a href="/fudosan-list">家と土地の相場<small>関西の街ごとの値段</small></a></div></section>')
     return {'h1': 'お家はいくらで売れる？', 'sub': sub, 'html': body, 'js': js}
