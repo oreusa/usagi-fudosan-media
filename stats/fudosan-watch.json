@@ -550,6 +550,7 @@
 "https://www.pref.osaka.lg.jp/o020050/kikaku_keikaku/sdgs/index.html",
 "https://www.pref.osaka.lg.jp/o020060/kikaku/osaka-kokusaikinyu/index.html?topics",
 "https://www.pref.osaka.lg.jp/o020080/08kumamoto.html",
+"https://www.pref.osaka.lg.jp/o020110/chiantaisaku/torikumi/onestopshiencenter.html",
 "https://www.pref.osaka.lg.jp/o040030/jinji/rinjitekininyou/index.html",
 "https://www.pref.osaka.lg.jp/o070050/fumin/occ/index.html",
 "https://www.pref.osaka.lg.jp/o070050/fumin/public/index.html",
@@ -692,6 +693,7 @@
 "https://www.pref.kyoto.jp/sanpai/news/detabase_itaku_2026.html",
 "https://www.pref.kyoto.jp/seikatsu/eigyoukyoka_tesuuryo.html",
 "https://www.pref.kyoto.jp/seikatsu/news/cleaning.html",
+"https://www.pref.kyoto.jp/senkan/news/r9hugisennkyo.html",
 "https://www.pref.kyoto.jp/shinchaku/index.html",
 "https://www.pref.kyoto.jp/shinchaku/jose/index.html",
 "https://www.pref.kyoto.jp/shinchaku/nyusatsu/index.html",
@@ -1403,6 +1405,7 @@
 "https://www.city.osaka.lg.jp/kensetsu/page/0000692004.html",
 "https://www.city.osaka.lg.jp/kikikanrishitsu/page/0000684623.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000673568.html",
+"https://www.city.osaka.lg.jp/kodomo/page/0000675020.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000690556.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000691269.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000691839.html",
@@ -1443,8 +1446,10 @@
 "https://www.city.osaka.lg.jp/miyakojima/page/0000689002.html",
 "https://www.city.osaka.lg.jp/naniwa/page/0000690273.html",
 "https://www.city.osaka.lg.jp/naniwa/page/0000690292.html",
+"https://www.city.osaka.lg.jp/naniwa/page/0000691978.html",
 "https://www.city.osaka.lg.jp/naniwa/page/0000692200.html",
 "https://www.city.osaka.lg.jp/naniwa/page/0000692493.html",
+"https://www.city.osaka.lg.jp/naniwa/page/0000692865.html",
 "https://www.city.osaka.lg.jp/nishi/page/0000670676.html",
 "https://www.city.osaka.lg.jp/nishi/page/0000680293.html",
 "https://www.city.osaka.lg.jp/nishi/page/0000692398.html",
@@ -1686,6 +1691,7 @@
 "https://www.city.sakai.lg.jp/kurashi/gomi/gomi_recy/bunbetsu/shigen/sodaigomi/index.html",
 "https://www.city.sakai.lg.jp/kurashi/index.html",
 "https://www.city.sakai.lg.jp/kurashi/shohi/access_fusei.html",
+"https://www.city.sakai.lg.jp/kurashi/sports/oshirase/baraikeoshirase.html",
 "https://www.city.sakai.lg.jp/newlist/index.html",
 "https://www.city.sakai.lg.jp/sangyo/index.html",
 "https://www.city.sakai.lg.jp/sangyo/nosui/event/r8megumi_campaign.html",
@@ -3269,6 +3275,20 @@
 "cat": "seido",
 "t": "土地利用に関する指導要綱の届出書等は令和8年（2026年）12月4日より電子メールで提出可能となります",
 "url": "https://www.pref.shiga.lg.jp/cd00/press-release/35239.html"
+},
+{
+"date": "2026-12-04",
+"src": "大阪市",
+"cat": "seido",
+"t": "2026年12月4日 【浪速区役所公募型比較見積】 安全・安心なまちづくり推進事業用カラーコーンほか1点 買入",
+"url": "https://www.city.osaka.lg.jp/naniwa/page/0000692865.html"
+},
+{
+"date": "2026-12-04",
+"src": "大阪市",
+"cat": "seido",
+"t": "2026年12月4日 【浪速区役所公募型比較見積】 安全・安心なまちづくり推進事業用水性塗料ほか10点 買入",
+"url": "https://www.city.osaka.lg.jp/naniwa/page/0000691978.html"
 }
 ]
 }
