@@ -642,3 +642,5 @@ html.lk-kn .knft .c3gs a{padding:12px 0!important;margin:-12px 0}
 /* 12/1 owner「これおかしい」: MENU の板が半透明で後ろのページが透けていた（.pn の白50%＋ぼかし）。MENU だけは透けない地に */
 html.lk-a .mu .pn{background:#FBFBFD!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.lk-a.nt .mu .pn{background:#0E1424!important}
+/* 12/4 owner「夜に変えて朝に戻したらバグる・昔のグラデーションの背景まだ残ってるの？」：空（sora）のあるページでは昔のぼかしの色の玉（.lk-bg）を出さない（重さも減る） */
+html.sora .lk-bg{display:none!important}
