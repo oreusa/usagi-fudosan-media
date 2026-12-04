@@ -28,8 +28,11 @@ for(const [rg,host] of SITES){for(const [dv,w,h] of [['sp',390,844],['pc',1280,8
   const st={q,diag};r.steps.push(st);
   try{
   await p.click('#sb',{timeout:8000});await p.waitForTimeout(400);st.emptyErr=await p.textContent('#er');
-  await p.fill('#nm','テスト 点検',{timeout:8000});await p.fill('#em','test@example.com',{timeout:8000});await p.fill('#pl',rg==='l'?'大阪府吹田市':'神奈川県横浜市',{timeout:8000});
-  for(const n of ['kind','want']){const x=await p.$(`input[name="${n}"]`);if(x&&await x.isVisible())await x.check()}
+  // 12/4 いまの形はお名前が「ほかにも書く」の中（書かなくても送れる）。見える時だけ書く
+  if(await p.locator('#nm').isVisible().catch(()=>false)&&await p.locator('#nm').isEditable().catch(()=>false))await p.fill('#nm','テスト 点検',{timeout:3000}).catch(()=>{});
+  st.nameField=await p.locator('#nm').isVisible().catch(()=>false);
+  await p.fill('#em','test@example.com',{timeout:8000});await p.fill('#pl',rg==='l'?'大阪府吹田市':'神奈川県横浜市',{timeout:8000});
+  for(const n of ['want','kind']){const x=await p.$(`input[name="${n}"]`);if(x&&await x.isVisible())await x.check()}
   const ag=await p.$('#ag');if(ag)await ag.check();
   await p.click('#sb');await p.waitForTimeout(2500);
   const done=await p.$eval('#done',d=>getComputedStyle(d).display!=='none').catch(()=>false);
