@@ -191,6 +191,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     def _intro(d, n):
         import unicodedata as _u
         d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _u.normalize('NFKC', d or '')).strip()
+        d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', d)  # PR TIMES の「〇〇のプレスリリース（日時）」
         d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
         if len(d) < 20: return ''
         out = ''
