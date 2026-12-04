@@ -11,7 +11,7 @@ import datetime as dt, json, os, re, sys, urllib.request, concurrent.futures as 
 
 B = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(B, "stats", "hp_kazu.json")
-SITES = {"関西": "https://townnote.app", "関東": "https://lifenote-kanto.pages.dev"}
+SITES = {"関西": "https://kansai.townnote.app", "関東": "https://lifenote-kanto.pages.dev"}
 MAPS = ["/sitemap-main.xml", "/sitemap-all.xml"]
 # 目標の数（足りなければ「足りない」× ＝足す仕事。12/4 owner「足りてないもの追加するものとか仕組みとして」）
 # おかいもの=家で買う物を一回り・開店閉店=1か月先まで・おでかけ=府県ごと・泊まる=人気の宿
