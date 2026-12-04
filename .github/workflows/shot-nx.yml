@@ -1,0 +1,31 @@
+name: shot-nx
+# 12/4 不動産・おかいもの・開店閉店・表紙の新しい形を本番で撮る（関西・関東 × スマホ・PC × 昼・夜）。結果は shots/nx/<name>/
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "保存するフォルダ名", required: true, default: "nx"}
+      nx: {description: "1＝新しい形・0＝前の形", required: false, default: "1"}
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - env:
+          SHOT_NAME: ${{ inputs.name }}
+          SHOT_NX: ${{ inputs.nx }}
+        run: |
+          case "$SHOT_NAME" in *[!A-Za-z0-9_-]*|"") echo "bad name"; exit 1;; esac
+          case "$SHOT_NX" in 0|1) ;; *) echo "bad nx"; exit 1;; esac
+          rm -rf "shots/nx/$SHOT_NAME"; node tools/shot_nx.js "shots/nx/$SHOT_NAME" "$SHOT_NX"
+      - env:
+          SHOT_NAME: ${{ inputs.name }}
+        run: |
+          git config user.name "page-shot bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shots/nx
+          git diff --cached --quiet || (git commit -q -m "[CF-Pages-Skip] shot-nx: $SHOT_NAME" && for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep $((i*5)); done)
