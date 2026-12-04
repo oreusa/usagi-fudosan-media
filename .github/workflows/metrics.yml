@@ -26,6 +26,6 @@ jobs:
           git config user.email "townnote-book@users.noreply.github.com"
           git add stats/toukou.json
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
-          git commit -qm "[CF-Pages-Skip] 投稿の数字（機械）"
+          git commit -qm "[CF-Pages-Skip] [skip ci] 投稿の数字（機械）"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
           exit 1
