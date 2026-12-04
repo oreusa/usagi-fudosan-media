@@ -43,5 +43,5 @@ def build(write, L, R):
            'menu': {'k': 'Shopping', 'items': [['日用品の値段くらべ', '/okaimono', 1], ['ふるさと納税', '/furusato'], ['本当に安い？', '/nesage'], ['今までのおかいものの画面', '/okaimono']]},
            'foot': '値段：楽天市場・Yahoo!ショッピングで調べた送料込みの値段（調べた時のもの。お店で変わることがあります）。Amazonは値段を自動で調べられないため、押すとAmazonの検索が開きます。<br>このページのお店へのリンクは広告（PR）です。'}
     cfg['desc'] = 'ティッシュ・トイレットペーパー・おむつ・洗剤・水・お米など' + str(len(d['cats'])) + '種類を、楽天とYahoo!ショッピングの送料込みの値段で、1Lあたり・1枚あたりに直して比べています。Amazonも同じ画面から見られます。広告（PR）を含みます。'
-    write('kau', '日用品の値段くらべ（楽天・Yahoo!・Amazon）｜TOWN NOTE', cfg, d)
+    write('kau', '日用品の値段くらべ（楽天・Yahoo!の送料込み）｜TOWN NOTE', cfg, d)
     print('kau', len(d['cats']), '種類', sum(len(c['o']) for c in d['cats']), '件')
