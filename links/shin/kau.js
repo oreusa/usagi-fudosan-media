@@ -79,8 +79,10 @@ function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh
   return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(c.dr?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
    '<span class="kp"><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span>円</strong></span>'+
    '<span class="ks">'+["楽天","Yahoo!"].map(function(w){var o=sh[w];return o?'<span class="'+(w===b.w?"win":"")+'"><em>'+w+'</em><i><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><b>'+Math.round(o.u).toLocaleString("ja-JP")+'円</b></span>':'<span class="no"><em>'+w+'</em><i></i><b>なし</b></span>'}).join("")+'</span></button>'}
-var G=[["","すべて"]].concat(D.groups.map(function(g){return [g[0],g[0]]})),cur="";
-S_.seg($("#seg"),G,cur,function(v){cur=v;grid(true)});
+var cur="";
+/* 12/4 種類を足したら、ページを作り直す前でも新しい分け方・絵で出す（okai-shin.json の groups・ic） */
+function segs(){var G=[["","すべて"]].concat(D.groups.map(function(g){return [g[0],g[0]]}));if(cur&&!D.groups.some(function(g){return g[0]===cur}))cur="";var o=$("#seg"),nb=o.cloneNode(false);o.parentNode.replaceChild(nb,o);S_.seg(nb,G,cur,function(v){cur=v;grid(true)})}
+segs();
 function grid(anim){var ks=cur?D.groups.filter(function(g){return g[0]===cur})[0][1]:D.cats.map(function(c){return c.k});
   var L=ks.map(function(k){return BY[k]}).filter(Boolean);$("#ch").innerHTML=esc(cur||"すべて")+" <b>"+L.length+"</b>種類";
   $("#kg").innerHTML=L.map(card).join("");S_.counts($("#kg"));S_.bars($("#kg"));
@@ -130,7 +132,7 @@ S_.onNav(function(a){if(a==="find"){S_.navCur("find");scrollTo({top:0,behavior:"
 
 /* 新しい値段を取りに行く（ページに入れた物より新しければ差し替える） */
 if(D.live&&window.fetch)fetch(D.live,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(n){
-  if(!n||!n.cats||n.made<=D.made)return;["at","made","cats","bf","bfEnd"].forEach(function(k){D[k]=n[k]});BY={};D.cats.forEach(function(c){BY[c.k]=c});ST=stat();head();bfBox();myBox();grid(false);S_.bars($("#myx"))}).catch(function(){});
+  if(!n||!n.cats||n.made<=D.made)return;["at","made","cats","bf","bfEnd"].forEach(function(k){D[k]=n[k]});if(n.groups&&n.groups.length){D.groups=n.groups;segs()}if(n.ic)Object.keys(n.ic).forEach(function(k){D.ic[k]=n.ic[k]});BY={};D.cats.forEach(function(c){BY[c.k]=c});ST=stat();head();bfBox();myBox();grid(false);S_.bars($("#myx"))}).catch(function(){});
 /* 今までの /okaimono?k=water などから来た人は、その品物をすぐ開く */
 var K0=new URLSearchParams(location.search).get("k");if(K0&&BY[K0])setTimeout(function(){openKind(BY[K0])},300);
 S_.ready();
