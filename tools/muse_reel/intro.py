@@ -5,6 +5,14 @@ D='tools/muse_reel'; F='tools/reel-mv/mincho.ttf'
 C=json.load(open(sys.argv[1])); OUT=sys.argv[2]
 OW,OH,FPS=1080,1920,30
 cov=cv2.imread(C['cover']).astype(np.float32); H,W=cov.shape[:2]; s0=max(OW/W,OH/H)
+# 12/4 10:30 owner「日差しが夕方なの？もっとお洒落に」：光の色と時間を変える（grade＝表紙の絵だけの色。金のロゴは別に塗るので金のまま）
+if C.get('grade'):
+    _g=C['grade']; cov=cov*np.array(_g.get('gain',[1,1,1]),np.float32)*_g.get('bright',1.0)
+    _l=cov.mean(2,keepdims=True); cov=_l+(cov-_l)*_g.get('sat',1.0)
+    cov=cov*(1-_g.get('lift',0)/255)+_g.get('lift',0)
+    if _g.get('con'): cov=(cov-128)*_g['con']+128
+    cov=np.clip(cov,0,255)
+BEAMC=np.array(C.get('beam_col',[40,90,140]),np.float32); DUSTC=np.array(C.get('dust_col',[170,215,255]),np.float32)
 HX,R,T,B=C['board']; PX0,PX1,PY0,PY1=C['pagebox']
 # ---- 下のページ（紙）を作る
 pw0,ph0=PX1-PX0,PY1-PY0; rg=np.random.default_rng(9)
@@ -180,12 +188,12 @@ if FX=='midori':
     def mid_fg(f,t):
         if MV=='kirameki':
             br=0.8+0.2*math.sin(t*1.3); u=(xxF*0.8+yyF*0.6)/1000.0; beam=np.exp(-((u-0.95-0.03*math.sin(t*0.5))**2)/0.03)*np.clip(1-yyF/1700,0,1)
-            f=f*(1+0.22*beam[...,None]*br)+beam[...,None]*np.array([40,90,140])*br*0.45
+            f=f*(1+0.22*beam[...,None]*br)+beam[...,None]*BEAMC*br*0.45
             mo=np.zeros((H,W),np.float32)
             for k in range(220):
                 x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.9-t*(4+8*PD[k,3]))%H)
                 cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
-            f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.4)[...,None]*np.array([170,215,255])
+            f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.4)[...,None]*DUSTC
         if MV=='bokeh':
             # 手前をクリスマスの電球のぼけがゆっくり横切る（奥行き）
             bm=np.zeros((H,W,3),np.float32); cols=[(60,170,255),(80,200,255),(120,120,255),(90,210,140),(200,220,255)]
