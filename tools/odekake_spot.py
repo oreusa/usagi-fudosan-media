@@ -310,7 +310,7 @@ for sp in spots:
 # サイトの地図：/o/ を全部入れかえる
 sm = open("links/sitemap.xml", encoding="utf-8").read()
 sm = re.sub(r"<url><loc>https://kansai\.townnote\.app/o/[^<]*</loc>.*?</url>\n?", "", sm)
-add = "".join(f"<url><loc>{BASE}/o/{sp['id']}</loc><lastmod>{TODAY}</lastmod></url>\n" for sp in spots)
+add = "".join(f"<url><loc>{BASE}/o/{sp['id']}</loc><lastmod>{TODAY}</lastmod></url>\n" for sp in spots if sp["id"] not in SAME)
 sm = sm.replace("</urlset>", add + "</urlset>")
 open("links/sitemap.xml", "w", encoding="utf-8").write(sm)
 print(len(spots), "spot pages")

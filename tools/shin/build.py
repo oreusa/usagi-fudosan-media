@@ -532,7 +532,9 @@ try:
         _ti, _de = _Y.meta(_p)
         _c = {'nav': [{'t': '開催中', 'ic': 'now', 'href': '/odekake'}, {'t': 'イルミ', 'ic': 'we', 'href': '/illumination'}, {'t': '紅葉', 'ic': 'map', 'href': '/koyo'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}],
               'menu': {'k': 'Odekake', 'items': [['関西おでかけ', '/odekake', 1]]}, 'foot': '日程や料金は変わることがあります。出かける前に公式ページで確かめてください。<br>券・宿のリンクの一部は広告です。', 'desc': _de}
-        URL['o/' + _f[:-5]] = '/o/' + _f[:-5]
+        # 12/4 夜の回：同じ催しの2枚目（odekake_spot.py の SAME）は元のページの canonical（正のページ）を引き継ぐ。前は新しい形で自分自身に戻っていた
+        _cm = re.search(r'<link rel="canonical" href="https://kansai\.townnote\.app(/o/[0-9a-f]+)"', open(_p, encoding='utf-8').read())
+        URL['o/' + _f[:-5]] = _cm.group(1) if _cm else '/o/' + _f[:-5]
         write('o/' + _f[:-5], _ti, _c, _d, js='doc')
         _Y.keep_head(_p, os.path.join(_od, _f)); _n += 1
     print('o: 新しい形', _n, '枚')
