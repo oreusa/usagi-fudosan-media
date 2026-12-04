@@ -3,7 +3,8 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（49件）
+## 候補（50件）
+- 2026-12-04｜滋賀県｜[seido] 土地利用に関する指導要綱の届出書等は令和8年（2026年）12月4日より電子メールで提出可能となります｜https://www.pref.shiga.lg.jp/cd00/press-release/35239.html
 - 2026-12-03｜兵庫県｜[seido] 兵庫県企業庁メガソーラープロジェクト網干浜解体撤去資源循環事業公募型プロポーザルの実施｜https://web.pref.hyogo.lg.jp/kc12/20261130aboshihama.html
 - 2026-12-03｜堺市｜[seido] 歴史的まちなみ形成補助制度を開始しました（堺環濠エリア北部地区対象）｜https://www.city.sakai.lg.jp/shisei/toshi/toshikeikan/keikantorikumi/matinamisaisei/machinamihojyo.html
 - 2026-12-03｜南海 ニュース｜[dekiru] 和泉中央 和泉市に位置する和泉中央駅は、平成7年(1995)4月1日開業。和泉市の中心市街地として発展しており、商業施設や公共施設、住宅などが集まっています。 和泉中央駅は、「鉄道の日」記念行事の一つとして実施された「第3回近畿の駅百選」にも認定されました。｜https://www.nankai.co.jp/community/station/izumichuo.html

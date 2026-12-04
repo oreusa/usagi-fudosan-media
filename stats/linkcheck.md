@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-04 09:19 JST・2374件・HPの全ページ）
+# リンクの確かめ（2026-12-04 14:43 JST・2410件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 797／4・紅葉 16／2・イルミ 101／6・初もうで 30／0・おでかけ 848／35・ほか 582／90
+種類ごと（見た数／開けない数）：不動産 823／3・紅葉 16／2・イルミ 103／6・初もうで 30／0・おでかけ 848／33・ほか 590／89
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -19,7 +19,6 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/91d32b91.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d2fc6591.html）404 https://www.city.uji.kyoto.jp/site/murasaki/104428.html
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
 - ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/dea1b415.html）429 https://commons.wikimedia.org/wiki/File:Koriyama_Castle_(Yamato),_Otte-mon_and_Otte-Mukai-yagura.jpg
 - ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
 - ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
@@ -37,12 +36,9 @@
 - ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] Yasuo Ogiuchi（CC BY-SA 2.0・Wikimedia Com（links/o/fe5bfdc1.html）429 https://commons.wikimedia.org/wiki/File:Umeda_buildings_2023-02-05.jpg
 - ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://www.kuzuha-mall.com/event/detail/?id=002841
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261111-50bb42.html）500 https://shopping.yahoo.co.jp/search?p=madras%20Recovery%20Shiatsu%20Shoes
@@ -58,6 +54,7 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-cde6ad.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A1%E3%82%AC%E3%83%8D%E3%81%AE%E6%84%9B%E7%9C%BC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-f44bcf.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%82%B7%E3%83%A3%E3%83%9D%E3%83%B3%E3%83%90%E3%83%B3%E3%83%80%E3%82%A4
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261121-4486df.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-1eb313.html）500 https://shopping.yahoo.co.jp/search?p=EVERYTHING%20MINECRAFT
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-3c04b5.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%93%E3%81%A3%E3%81%A1Journal
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-402856.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%97%E3%82%8D%E3%81%9F%E3%82%93
@@ -94,8 +91,8 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-20dc1b.html）500 https://shopping.yahoo.co.jp/search?p=TAMASHII%20NATIONS%20STORE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-db3926.html）500 https://shopping.yahoo.co.jp/search?p=MOMOREI%20POP%20UP%20SHOP%20HEP%20FIVE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-fb5610.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%C3%97%E6%9D%B1%E4%BA%AC%E3%81%B0%E3%81%AA%E5%A5%88
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-082f02.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-0a9c60.html）500 https://shopping.yahoo.co.jp/search?p=OrySNACK
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-199730.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%BB%E3%82%AB%E3%83%B3%E3%83%89%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-34c3fb.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9A%E3%83%86%E3%83%A2%20POP%20UP%20STORE
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-4cdcc2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AC%E3%81%84%E3%81%93%E3%82%8CSHOP
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-93386c.html）500 https://shopping.yahoo.co.jp/search?p=BANDAI%20CANDY%20OFFICIAL%20SHOP
@@ -138,7 +135,6 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 大阪府 推計人口池田市 1年で+424人、住宅地の地価+2.7%大阪府の最新の推（links/machi/osaka-35.html）404 https://www.pref.osaka.lg.jp/documents/12055/jk20260901.pdf
 - ✗ [紅葉] 見頃の時期です毘沙門堂京都市山科区見頃11月中旬〜12月上旬→（links/koyo-kyoto.html）404 https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 

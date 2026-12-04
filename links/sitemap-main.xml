@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://kansai.townnote.app/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://kansai.townnote.app/ranking</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://kansai.townnote.app/akiya-ranking</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://kansai.townnote.app/akiya-ranking</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kaitai-ranking</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kaitai</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kaitai-neyagawa</loc><lastmod>2026-12-04</lastmod></url>
@@ -74,7 +74,7 @@
 <url><loc>https://kansai.townnote.app/christmas</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/toshikoshi</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/fudosan-list</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://kansai.townnote.app/chika-kansai</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://kansai.townnote.app/chika-kansai</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/chika-osaka</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://kansai.townnote.app/uru</loc><lastmod>2026-11-19</lastmod></url>
 <url><loc>https://kansai.townnote.app/sagasu</loc><lastmod>2026-11-21</lastmod></url>
@@ -377,6 +377,10 @@
 <url><loc>https://kansai.townnote.app/kaiten/20261204-5b4121</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kaiten/20261208-b0aa74</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kaiten/20261204-9bc42d</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/kaiten/20261211-0080cd</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/kaiten/20261204-8bf85b</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/kaiten/20261128-807eb3</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/kaiten/20261204-3e8d9e</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/hatsumode/55f462</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/hatsumode/d8ecfb</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/hatsumode/39b22e</loc><lastmod>2026-12-04</lastmod></url>
@@ -581,4 +585,9 @@
 <url><loc>https://kansai.townnote.app/kawaru/dda10c</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kawaru/a9aeb4</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://kansai.townnote.app/kawaru</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/okaimono</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/nesage</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/furusato</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/otoku</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://kansai.townnote.app/kaimawari</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
