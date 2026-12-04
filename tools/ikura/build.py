@@ -90,7 +90,7 @@ select,input{{font:inherit;font-size:16px;width:100%;box-sizing:border-box;paddi
 <div class="step"><p class="q">03<b id="al">専有面積</b></p><div class="row"><input id="ar" type="number" inputmode="decimal" min="10" max="2000" placeholder="例 70"><span>㎡</span></div><p class="hint" id="ah">分からなければ空のままで大丈夫です（この街の平均で出します）。</p></div>
 </div>
 <div class="res" id="res" aria-live="polite"><div class="lb" id="rl"></div><div class="big" id="rb"></div><div class="lb">目安の幅（実際の値段は、お家の状態・駅からの近さ・築年で上下します）</div><ul id="ru"></ul>
-<a class="go" id="go" href="/moushikomi?lite=1" data-k="いくら｜正確な値段を聞く">このお家の正確な値段を聞く（無料）<small>売るか決めていなくても大丈夫です。メールだけなら、お電話はしません</small></a></div>
+<a class="go" id="go" href="/moushikomi?lite=1" data-k="いくら｜正確な値段を聞く">このお家の査定を相談する（無料）<small>売るか決めていなくても大丈夫です。メールだけなら、お電話はしません</small></a></div>
 <p class="note">数字は、近畿レインズ「2025年度 年刊市況レポート」の市区町村別の成約（実際に売れた）データです（10件以上売れた市区だけ）。目安の出し方：マンション＝その市区の㎡単価×広さ、一戸建て＝その市区で売れた一戸建ての土地1㎡あたりの値段×土地の広さ、土地＝その市区の㎡単価×広さ。幅は±15％です。査定ではありません。</p>
 </div>
 <script>var D={data};
