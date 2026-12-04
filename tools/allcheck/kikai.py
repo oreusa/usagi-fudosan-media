@@ -132,12 +132,19 @@ except Exception as e:
 import os as _os
 for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("oreusa/akari-auto", "akari-auto")):
     _path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))), _dir)
+    # 12/4 夜：月の手元は /tmp/usagi・/tmp/akari なので「数えられない」のまま流れていた → あるリポを使う
+    if not _os.path.isdir(_path):
+        _path = next((q for q in (_os.path.join("/tmp", "usagi" if "usagi" in _dir else "akari"), _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))) if _os.path.isdir(_os.path.join(q, ".git")) and (_dir.split("-")[0] in q or q.endswith(_dir))), _path)
     try:
         subprocess.run(["git", "-C", _path, "fetch", "-q", "origin", "main"], timeout=120, check=True)
-        out = subprocess.run(["git", "-C", _path, "ls-tree", "-r", "-l", "origin/main"], capture_output=True, text=True, timeout=60).stdout
+        # 12/4 夜：関西は _config.yml（Jekyll の exclude）で Pages に出すのを media/ と links/townnotes/ だけにした → その分だけ数える
+        _cfg = subprocess.run(["git", "-C", _path, "show", "origin/main:_config.yml"], capture_output=True, text=True).stdout
+        _only = ("media/", "links/townnotes/") if "exclude:" in _cfg else None
+        out = subprocess.run(["git", "-C", _path, "ls-tree", "-r", "-l", "origin/main"] + (["--", "media", "links/townnotes"] if _only else []), capture_output=True, text=True, timeout=180).stdout
         tot, big = 0, {}
         for ln in out.splitlines():
             f = ln.split()
+            if _only and not ln.split("\t", 1)[-1].startswith(_only): continue
             if len(f) >= 5 and f[3].isdigit():
                 n = int(f[3]); tot += n
                 top = "/".join(ln.split("\t", 1)[1].split("/")[:2])
@@ -229,6 +236,40 @@ try:
     else: rows.append("○ HPの作り直し（shin build）：12時間以内に落ちていない")
 except Exception as e:
     rows.append(f"－ HPの作り直し：数えられない {e}")
+
+# 12/4 夜：同じ催しの1件ページが2枚（ENLIGHTENMENT・上野スカイブリッジ・古代蓮の里）を夜が目で見つけるまで誰も気づかなかった
+# → 名前から年・空白・かっこ・よくある言葉を除いて同じになる1件ページを数え、正（SAME）に入っていない組を × にする。
+try:
+    import re as _re, glob as _gl
+    def _norm(t):
+        t = _re.sub(r"[（(].*?[）)]|20\d\d|\s|　|・|イルミネーション|ライトアップ|天空回廊", "", t)
+        return t.lower()
+    _root = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    _same = {}
+    for _ln in open(_os.path.join(_root, "tools", "odekake_spot.py"), encoding="utf-8"):
+        if _ln.startswith("SAME"): _same = eval(_ln.split("=", 1)[1].split("#")[0])
+    _g = {}
+    for _f in _gl.glob(_os.path.join(_root, "links", "o", "*.html")):
+        _h = open(_f, encoding="utf-8").read(3000)
+        if 'noindex' in _h: continue
+        _m = _re.search(r"<title>([^｜<]+)", _h)
+        if _m: _g.setdefault(_norm(_m.group(1)), []).append(_os.path.basename(_f)[:-5])
+    _dup = [v for v in _g.values() if len([i for i in v if i not in _same]) > 1]
+    _ak = "/tmp/akari/data/page-spots.json"
+    _dupk = []
+    if _os.path.exists(_ak):
+        _gk = {}
+        _d = json.load(open(_ak, encoding="utf-8"))
+        for _k, _v in (_d.items() if isinstance(_d, dict) else []):
+            if isinstance(_v, dict) and _v.get("title"): _gk.setdefault(_norm(_v["title"]), []).append(_v["title"])
+        _dupk = [v for v in _gk.values() if len(v) > 1]
+    if _dup or _dupk:
+        bad.append(f"× 同じ催しの1件ページが2枚：関西 {len(_dup)}組 {_dup[:3]}・関東 {len(_dupk)}組 {_dupk[:3]} → 関西 tools/odekake_spot.py・関東 scripts/spot_pages.py の SAME に「重複→正」を足す")
+    else:
+        rows.append("○ 同じ催しの1件ページ：重複なし（関西・関東）")
+except Exception as e:
+    rows.append(f"－ 同じ催しの1件ページ：数えられない {e}")
+
 print("\n".join(rows))
 if bad:
     print("\n直すもの：")
