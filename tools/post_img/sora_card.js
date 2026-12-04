@@ -5,6 +5,7 @@
 //   型は中身で選ぶ：route（路線図）・floor（階）・grid（府県のマス）・photo（写真）・count（〜まで が7日以内＝カウントダウン）・rank（順位の表）・vs（2つくらべ）・poster（数字が主役）・list（表）。
 // glass.js・zu.js と同じ spec・同じ出来上がり（OUT_DIR か CFG.out に card-<name>.jpg と cards.json）・同じ「作った N 枚」。はみ出す時は字を小さくし、それでも入らなければ作らない（×）。
 // 関東 akari scripts/post_sora.js は写し（片方を直したら必ずもう片方へ）。
+// 12/4〜 spec に skin（pop・ticket・news・sign・neon・mag）を書くと skins.js の着せ替えで描く。
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const CFG=require(process.env.CARD_CFG||'./card-config.js');
 const R=CFG.root||path.join(__dirname,'..','..');
@@ -67,6 +68,9 @@ function body(x,L,w,C,n,nt){
     return `<div class="ps"><div class="n${String(m[1]).length>6?' s':''}">${esc(m[1])}<span>${esc((m[2]||'')+(x.unit||''))}</span></div><div class="ln"></div>${x.cap?`<div class="t">${esc(x.cap)}</div>`:''}</div><div class="sp"></div>`}
   // list：大きい日付・数字＋白い表（rows が [名, 値] の時は表、無い時は cap を1行）
   const rows=(x.kv||[]);return `${big}<div class="sp"></div>${rows.length||x.cap?`<div class="pn">${rows.map(kv).join('')}${!rows.length&&x.cap?`<div class="r"><span class="v n1">${esc(x.cap)}</span></div>`:''}</div>`:''}`}
+// 12/4 着せ替え（skins.js）。spec に skin がある時だけ
+const SK=require('./skins.js');
+function SKHTML(x,hs){const w=when(x),k=notebook(x),r=SK.HTML(x,hs,{w,nb:NB[k],logo:LOGO,brand:CFG.brand||'TOWN NOTE',area:AREA,region:REG,b64});return {L:'skin-'+x.skin,k,nt:r.nt,html:r.html}}
 function HTML(x,hs){const w=when(x),nt=isNight(x,w),k=notebook(x),n=NB[k],C=n.c[nt?1:0],L=lay(x,w),sk=sky(w,nt);
   const t=new Date(Date.UTC(w.y,w.mo-1,w.d)),dl=`${WD[t.getUTCDay()]} ${w.mo}.${w.d} — ${AREA}`;
   const en=String(x.en||'').replace(/^(KANSAI|KANTO)\s*(TOWN\s*)?(NOTE)?\s*/,'').replace(/　/g,' ').trim();
@@ -180,9 +184,12 @@ async function render(specs){fs.mkdirSync(OUT,{recursive:true});
   if(x.photo&&!x.photo.cr){console.log('× 写真のクレジットが無い：',x.name);continue}
   const ctx=await b.newContext({viewport:{width:540,height:675},deviceScaleFactor:2,reducedMotion:'reduce'});const p=await ctx.newPage();
   let bad=true,H;
-  for(const hs of [x.hs&&x.hs<=40?x.hs:36,33,30,27,24]){H=HTML(x,hs);
+  for(const hs of [x.hs&&x.hs<=40?x.hs:36,33,30,27,24]){H=x.skin?SKHTML(x,hs):HTML(x,hs);
    await p.unrouteAll().catch(()=>{});await p.route('http://card.local/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:H.html}));
    await p.goto('http://card.local'+NB[H.k].path,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+   if(x.skin){bad=await p.evaluate(sel=>{const w=document.querySelector('.w');const wide=[...document.querySelectorAll(sel)].some(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>540-18||e.getBoundingClientRect().left<18);
+    const vt=document.querySelector('.vt');const vbad=vt&&(vt.getBoundingClientRect().left<200||vt.scrollHeight>vt.clientHeight+2);
+    return wide||vbad||w.scrollHeight>w.clientHeight+1},SK.WIDE);if(!bad)break;continue}
    bad=await p.evaluate(()=>{const w=document.querySelector('.w'),bar=document.querySelector('.bar').getBoundingClientRect();
     const wide=[...document.querySelectorAll('h1 .ln,.big,.cd,.ps .n,.r .v,.rt .nm,.vs h3,.vs b,.gd b,.bar>span:first-child,.dl,.chips')].some(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>540-20);
     return wide||w.scrollHeight>w.clientHeight+1||bar.bottom>675-16});
@@ -192,5 +199,5 @@ async function render(specs){fs.mkdirSync(OUT,{recursive:true});
   if(!process.env.OUT_DIR||process.env.OUT_DIR===CFG.out){const f=path.join(OUT,'cards.json');let j={};try{j=JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){}j.items=j.items||{};
    j.items[`card-${x.name}`]={url:CFG.base+`card-${x.name}.jpg?v=`+Date.now().toString(36),made:jst().toISOString().slice(0,10)};fs.writeFileSync(f,JSON.stringify(j,null,1))}}
  await b.close();console.log(`作った ${n} 枚`)}
-module.exports={render,HTML};
+module.exports={render,HTML,SKHTML};
 if(require.main===module||process.env.SORA_RUN==='1')render([].concat(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))));
