@@ -574,3 +574,21 @@ try:
         print('kaimawari: 新しい形')
 except Exception as e:
     print('kaimawari: 作り直さず前の物のまま', repr(e))
+
+# 12/4 基本スレッドの点検：関西の /okaimono・/nesage・/furusato・/otoku・/kaimawari が本番のサイトマップに無かった（関東は入っている）
+#   → 作るたびに、無ければ sitemap.xml・sitemap-all.xml に足す（このあと link-stats の sitemap_dates.py が sitemap-main.xml も作る）
+try:
+    _TD = __import__('datetime').date.today().isoformat()
+    for _sm in ('sitemap.xml', 'sitemap-all.xml'):
+        _p = os.path.join(L, _sm)
+        if not os.path.exists(_p):
+            continue
+        _x = open(_p, encoding='utf-8').read()
+        _add = ''.join(f'<url><loc>https://kansai.townnote.app/{_u}</loc><lastmod>{_TD}</lastmod></url>\n'
+                       for _u in ('okaimono', 'nesage', 'furusato', 'otoku', 'kaimawari')
+                       if os.path.exists(os.path.join(L, 'shin', ('kau' if _u == 'okaimono' else _u) + '.html')) and f'townnote.app/{_u}<' not in _x)
+        if _add:
+            open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', _add + '</urlset>', 1))
+            print('サイトマップに足した', _sm, _add.count('<url>'))
+except Exception as e:
+    print('サイトマップに足せなかった', repr(e))

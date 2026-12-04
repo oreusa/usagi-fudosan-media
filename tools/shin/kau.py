@@ -31,6 +31,8 @@ def build(write, L, R):
         ICON = json.load(open(os.path.join(R, 'tools/shin/kau_icons.json'), encoding='utf-8'))
     have = {c['k'] for c in d['cats']}
     d['ic'] = {k: v for k, v in ICON.items() if k in have}
+    for _k in have - set(d['ic']):  # 12/4 絵の無い種類（夜が足した物）は買い物袋の絵
+        d['ic'][_k] = '<path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
     d['groups'] = [[g, [k for k in ks if k in have]] for g, ks in GROUPS]
     _rest = sorted(have - {k for _, ks in GROUPS for k in ks})
     if _rest:  # 分けていない種類も出す
