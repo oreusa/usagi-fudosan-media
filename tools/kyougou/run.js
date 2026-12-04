@@ -31,7 +31,9 @@ async function measure(b,u,shot){const c=await b.newContext({...devices['iPhone 
   return {...m,dcl}})(),45000)}catch(e){return {err:String(e.message||e).slice(0,100)}}finally{await c.close().catch(()=>{})}}
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();const at=new Date().toISOString().slice(0,16);
  for(const [bu,rg,u] of OWN){const m=await measure(b,u,`${OUT}/_own_${bu}_${rg}.jpg`);S.own[bu+'|'+rg]={u,at,...m}}
- let i=0;for(const x of pick){i++;const m=await measure(b,x.u,`${OUT}/${String(i).padStart(3,'0')}.jpg`);S.site[x.u]={bu:x.bu,rg:x.rg,nm:x.nm,at,shot:`${OUT}/${String(i).padStart(3,'0')}.jpg`,...m}}
+ // 12/4 2000件に向けて4つ同時に開く（1件ずつだと150件で20分以上）
+ let i=0;const W=async()=>{while(i<pick.length){const k=++i,x=pick[k-1],sp=`${OUT}/${String(k).padStart(3,'0')}.jpg`;const m=await measure(b,x.u,sp);S.site[x.u]={bu:x.bu,rg:x.rg,nm:x.nm,at,shot:sp,...m}}};
+ await Promise.all([W(),W(),W(),W()]);
  await b.close();fs.writeFileSync(ST,JSON.stringify(S));
  // くらべ：分野ごとに 競合の真ん中・上位1/4 と自分
  const K=[['img3','3画面までの写真の数',1],['area1','1画面目の写真の広さ',1],['cards3','3画面までの写真つきの入口',1],['dcl','開くまでの時間(ms)',-1]];
