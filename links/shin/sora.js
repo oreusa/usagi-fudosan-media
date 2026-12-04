@@ -356,8 +356,8 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all(
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
 /* 空は文字より遅く動く（遠くの物はゆっくり） */
 /* 12/1 owner「この変なのは直せよ」：府県の帯の地が空を横一線で切っていた・札が重なっていた → 帯は貼り付くまで透かす */
-var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(b){var t=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("sostk",b.getBoundingClientRect().top<=t+1&&scrollY>40)})}
-addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;box.style.transform="translate3d(0,"+(Math.min(scrollY,1200)*.45)+"px,0)";stk()})},{passive:true});
+var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(b){var t=b._st!=null?b._st:(b._st=parseFloat(getComputedStyle(b).top)||0);b.classList.toggle("sostk",b.getBoundingClientRect().top<=t+1&&scrollY>40)})}
+/* 12/4 owner「下に下ろす時の背景スムーズじゃないの嫌」：空を JS で毎コマ動かしていたので、指の速さに遅れてガタついた（iPhone はスクロール中の JS が遅れる）。→ 空の遅い動きはブラウザ自身のスクロール連動（animation-timeline）に任せ、使えない端末では空は文字と一緒に動く（ガタつかない）。JS は帯の透かしだけ */var STT=null;addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;stk()})},{passive:true});css.textContent+="\n@supports (animation-timeline:scroll()){@keyframes soPx{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,540px,0)}}#sora{animation:soPx linear both;animation-timeline:scroll(root);animation-range:0 1200px}}@media (prefers-reduced-motion:reduce){#sora{animation:none!important}}";
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth!==W0)paint()},250)});
 if(RM)css.textContent+="\n#sora canvas.cl{animation:none}";
 })();
