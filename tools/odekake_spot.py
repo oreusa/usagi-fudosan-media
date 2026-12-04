@@ -4,7 +4,7 @@
 毎朝 link-stats.yml で odekake_pref.py のあとに作り直す（終わった物のページは消す）。
 python3 tools/odekake_spot.py [YYYY-MM-DD]"""
 import re, json, html, sys, datetime, hashlib, os, glob, urllib.parse
-SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺）
+SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1", "c1bfe04f": "f0cb2f7e"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺・北野天満宮もみじ苑）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spot_map
 import kyukan as KY
