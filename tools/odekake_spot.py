@@ -36,8 +36,8 @@ for f in glob.glob("links/machi/*.html"):
         MACHI[t.group(1)] = "/machi/" + os.path.basename(f)[:-5]
         # 12/4 「この街の数字」：街のページの説明文にある数字（令和8年地価公示・人口）だけをそのまま使う
         _de = html.unescape((re.search(r'<meta name="description" content="([^"]*)"', h) or [None, ""])[1])
-        _a = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−]?[\d.]+%)", _de)
-        _b = re.search(r"人口([\d,]+人)（5年で([+\-−]?[\d.]+%)）", _de)
+        _a = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−±]?[\d.]+%)", _de)
+        _b = re.search(r"人口([\d,]+人)（5年で([+\-−±]?[\d.]+%)）", _de)
         MNUM[t.group(1)] = ((f"{t.group(1)}の住宅地の地価は、{_a.group(1)}で前の年から{_a.group(2)}。" if _a else "")
                             + (f"人口は{_b.group(1)}（5年で{_b.group(2)}）。" if _b else ""))
         mp = re.search(r'<div class="mp nofilt">(<svg.*?</svg>)', h, re.S)
