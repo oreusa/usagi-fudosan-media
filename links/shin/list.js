@@ -19,11 +19,27 @@ var KT=PG.id==="kaiten",KT0=Date.parse(TD+"T00:00:00Z"),KWD="日月火水木金�
 if(KT){IT.forEach(function(x){var s=(x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
     /* 板の大きな字は作った日の数で古くなる→開いた日に数え直す */var lb=((x.d||"").match(/(開店|期間限定|閉店)$/)||[])[1]||"",n=x._n;if(!x._fz)x.big=lb==="閉店"?(n>0?"あと"+n+"日で閉店":n===0?"きょう閉店":"閉店しました"):lb==="期間限定"?(n>0?"あと"+n+"日で始まる（期間限定）":n===0?"きょうから（期間限定）":"開催中（期間限定）"):(n>0?"あと"+n+"日で開店":n===0?"きょう開店":(-n)+"日前に開店")});
   if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}
+/* 12/4 owner「開店閉店もお洒落に・なんだこれ」：同じ日・同じ店が2つの発表（公式とプレスリリース）から2回出ていた（関西16件）→ 名前の「店」・空白・全角半角をそろえて1つに（写真がある方を残す） */
+if(KT){(function(){var seen={},out=[];function nm(t){t=String(t||"");try{t=t.normalize("NFKC")}catch(e){}return t.replace(/[\s・]/g,"").replace(/店$/,"").toLowerCase()}
+  IT.forEach(function(x){var k=(x.id||"").slice(0,8)+"|"+x.w+"|"+nm(x.t),o=seen[k];if(!o){seen[k]=x;out.push(x);return}if(!o.im&&x.im){o.im=x.im;o.cr=x.cr;o.cu=x.cu;o.th=x.th}if((x.hk||"").length>(o.hk||"").length&&!/^同じ日に/.test(x.hk||""))o.hk=x.hk});
+  if(out.length<IT.length){IT=out;BYI={};IT.forEach(function(x){BYI[x.i]=x});if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}})()}
+/* 12/4 新しい形（?nx=1）：頭文字の四角をやめ、写真が無いお店は種類の絵。同じ日に同じチェーンが何店も開く時は1行にまとめる（押すと全部） */
+var NX=KT&&(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")==="1"}catch(e){on=/[?&]nx=1/.test(location.search)}
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=1";document.head.appendChild(l)}}return on})("kt");
+var KIC={"ごはん":'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M14.5 3.5l-3 7M19 4.5l-5.5 6"/>',"カフェ":'<path d="M5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c0 1.6 1.5 1.6 1.5 3.2M12 3.5c0 1.6 1.5 1.6 1.5 3.2"/>',
+ "パン・スイーツ":'<path d="M6 12.5h12l-1.6 7.5H7.6z"/><path d="M5 12.5a7 5.5 0 0 1 14 0"/><path d="M12 4.5v2.5"/>',"スーパー・コンビニ":'<path d="M3.5 9.5h17l-1.8 10H5.3z"/><path d="M8 9.5l3-5.5M16 9.5l-3-5.5"/><path d="M9 13v3.5M12 13v3.5M15 13v3.5"/>',
+ "ドラッグ・薬":'<rect x="2.8" y="8.6" width="18.4" height="6.8" rx="3.4" transform="rotate(-35 12 12)"/><path d="M9.4 8.4l5.2 7.2"/>',"服・雑貨":'<path d="M10 5.5a2 2 0 1 1 2 2v1.3L3.6 15.4a1 1 0 0 0 .6 1.8h15.6a1 1 0 0 0 .6-1.8L12 8.8"/>',
+ "美容・からだ":'<path d="M10 3C10.6 7.5 11.5 8.4 16 9C11.5 9.6 10.6 10.5 10 15C9.4 10.5 8.5 9.6 4 9C8.5 8.4 9.4 7.5 10 3Z"/><path d="M17.5 13.2c.3 2 .7 2.4 2.5 2.7c-1.8.3-2.2.7-2.5 2.7c-.3-2-.7-2.4-2.5-2.7c1.8-.3 2.2-.7 2.5-2.7Z"/>',
+ "遊び・体験":'<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.2v1.6M14.5 15v1.5"/>',"車・家電":'<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>',
+ "施設":'<path d="M3.5 20.5h17"/><path d="M5.5 20.5V7l6.5-3.5L18.5 7v13.5"/><path d="M9 10h1.2M13.8 10H15M9 13.5h1.2M13.8 13.5H15M10.5 20.5v-3.8h3v3.8"/>',"泊まる":'<path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.7"/>',
+ _:'<path d="M4 9.5L5.5 4.5h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0a2.7 2.7 0 0 0 5.4 0a2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.8v8.7h13v-8.7M10 20.5v-5h4v5"/>'};
+function kic(x){return '<svg viewBox="0 0 24 24">'+(KIC[x.k]||KIC._)+'</svg>'}
+function kbr(t){var m=String(t||"").match(/^([^\s　（(]{2,14})[\s　]+\S/);return m?m[1]:""}
 function kmd(t){var d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+"（"+KWD[d.getUTCDay()]+"）"}
 function kpl(x){var a=(x.a||"").replace(/^(大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県|東京都|神奈川県|埼玉県|千葉県|茨城県|栃木県|群馬県|山梨県)/,""),m=a.match(/^(.{1,6}?[市区町村])/);return (x.p||"")+(m&&m[1]!==x.p?"・"+m[1]:"")}
 function ksp(x){return x.bg&&/^[^を]{0,5}(初出店|初|1号店)$/.test(x.bg)}
 function khd(t){return (t||"").replace(/^[「『（(【\[\s]+/,"").charAt(0)}
-function kth(x,c){return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+(c==="kph"?img(x):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
+function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.g[1]+'">'+kic(x)+'</span>';return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+(c==="kph"?img(x):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
@@ -70,6 +86,7 @@ S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc
  (PG.pr?'<aside class="prb" style="margin:26px 0 0;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:8px"><small style="display:block;font-size:11px;letter-spacing:.12em;opacity:.7;margin-bottom:6px">'+esc(PG.pr.h)+'</small><a href="'+esc(PG.pr.u)+'" target="_blank" rel="noopener sponsored" style="display:block;font-weight:700;font-size:15px;color:inherit">'+esc(PG.pr.t)+' →</a>'+(PG.pr.n?'<p style="font-size:12px;opacity:.75;margin:6px 0 0">'+esc(PG.pr.n)+'</p>':'')+'</aside>':"")+
  (PG.also?'<nav class="also2" aria-label="あわせて見る"><small>あわせて見る</small>'+PG.also.map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'<i>→</i></a>'}).join("")+'</nav>':"")+'</div>';
 S_.counts(S_.main);
+if(NX){(function(){var w=$(".wrap",S_.main),sec=document.createElement("section");sec.className="nxp nxktp";w.classList.add("nxw");var st=$("#sent");st.parentNode.insertBefore(sec,st.nextSibling);["#bar",".cnt","#grid","#mr"].forEach(function(q){var e=$(q,w);if(e)sec.appendChild(e)});var f=$("#kft");if(f)f.classList.add("nxp")})()}
 
 var setSeg=$("#seg")&&S_.seg($("#seg"),[["",RG.n]].concat(PREF.filter(function(p){return IT.some(function(x){return x.p===p})}).map(function(p){return [p,p]})),S.p,function(v){S.p=v;S.n=24;sync();go(true)});
 if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT&&v!=="soon")S.d=null;S.n=24;sync();go(true)});
@@ -120,10 +137,15 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   if(anim){var top=$("#sent").getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top,behavior:"smooth"})}
   first=false}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=24;go(false)}});
-function kgroups(L){var G=[],m={};L.forEach(function(x){var k=x._fz?"z"+x.d.split("予定")[0]:x.id.slice(0,8);if(!m[k]){m[k]={x:x,l:[]};G.push(m[k])}m[k].l.push(x)});
+var KU={};function kgroups(L){KU={};var G=[],m={};L.forEach(function(x){var k=x._fz?"z"+x.d.split("予定")[0]:x.id.slice(0,8);if(!m[k]){m[k]={x:x,l:[]};G.push(m[k])}m[k].l.push(x)});
   return G.map(function(g){var x=g.x,n=x._n,lf=x._fz?"日は未発表":S.w==="soon"?(n<=0?"きょう":n===1?"あした":"あと"+n+"日"):S.w==="done"?(n===0?"きょう開いた":n===-1?"きのう開いた":(-n)+"日前に開いた"):(n<0?"閉店しました":n===0?"きょう閉店":"あと"+n+"日で閉店");
     return '<section class="kgp"><div class="kgh"><b>'+(x._fz?esc(x.d.split("予定")[0])+"予定":kmd(x._t))+'</b><span class="kl'+(S.w==="soon"&&!x._fz&&n<=7?" hot":"")+'">'+lf+'</span><small>'+g.l.length+'店</small></div><div class="kbx'+(S.w==="close"?" off":"")+'">'+
-     g.l.map(function(x){var hr=x.sp||x.u||"#";return '<a class="krw" href="'+esc(hr)+'" data-i="'+x.i+'">'+kth(x,"kth")+'<span class="ktx"><b>'+esc(x.t)+'</b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(kpl(x))+'</span>'+(ksp(x)?'<span class="ksp">'+esc(x.bg)+'</span>':x.bg==="期間限定"?'<span class="ksp kpo">期間限定</span>':"")+'</small></span><i class="ch" aria-hidden="true">›</i></a>'}).join("")+'</div></section>'}).join("")}
+     (NX?kchain(g.l):g.l).map(function(x){if(x.ch)return kchrow(x);var hr=x.sp||x.u||"#",y=x;if(NX&&x.im){if(KU[x.im]){y={k:x.k,g:x.g}}else KU[x.im]=1}return '<a class="krw" href="'+esc(hr)+'" data-i="'+x.i+'">'+kth(y,"kth")+'<span class="ktx"><b>'+esc(x.t)+'</b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(kpl(x))+'</span>'+(ksp(x)?'<span class="ksp">'+esc(x.bg)+'</span>':x.bg==="期間限定"?'<span class="ksp kpo">期間限定</span>':"")+'</small></span><i class="ch" aria-hidden="true">›</i></a>'}).join("")+'</div></section>'}).join("")}
+function kchain(L){var B={},out=[];L.forEach(function(x){var b=kbr(x.t);if(b)(B[b]=B[b]||[]).push(x)});
+  L.forEach(function(x){var b=kbr(x.t),G=b&&B[b];if(G&&G.length>=3){if(G[0]===x)out.push({ch:1,b:b,l:G})}else out.push(x)});return out}
+function kchrow(c){var x=c.l[0],ps={};c.l.forEach(function(y){var k=kpl(y);ps[k]=1});var pl=Object.keys(ps);
+  return '<details class="kch"><summary class="krw">'+kth({k:x.k,g:x.g},"kth")+'<span class="ktx"><b>'+esc(c.b)+'<span class="kcn">'+c.l.length+'店</span></b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(pl.slice(0,2).join("／")+(pl.length>2?" ほか":""))+'</span></small></span><i class="ch" aria-hidden="true">›</i></summary>'+
+   '<div class="kcl">'+c.l.map(function(y){return '<a href="'+esc(y.sp||y.u||"#")+'" data-i="'+y.i+'"><b>'+esc(y.t)+'</b><small>'+esc(kpl(y))+'</small></a>'}).join("")+'</div></details>'}
 function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w==="soon"&&(!S.p||x.p===S.p)}),h="";
   for(var i=0;i<14;i++){var t=KT0+i*864e5,d=new Date(t),w=d.getUTCDay(),n=so.filter(function(x){return !x._fz&&x._n===i}).length;
     h+='<button type="button" class="kd'+(w===6?" sat":w===0?" sun":"")+(n?"":" zero")+(S.d===i?" on":"")+'" data-d="'+i+'" aria-pressed="'+(S.d===i)+'"><small>'+(i===0?"きょう":i===1?"あした":KWD[w])+'</small><b>'+d.getUTCDate()+'</b><i>'+(n?n+"店":"")+'</i></button>'}
@@ -155,7 +177,7 @@ function openItem(x,from){if(!x)return;var mq=encodeURIComponent(x.mq||((x.v||x.
    (x.o?'<a href="/o/'+x.o+'">くわしいページ</a>':x.sp?'<a href="'+esc(x.sp)+'">くわしいページ</a>':'<button data-share="1">送る</button>')+(PG.fav?'<button class="fv'+(FAV[x.id||x.t]?" on":"")+'" data-fav="1">'+S_.IC.star+'<span>'+(FAV[x.id||x.t]?"保存した":"保存")+'</span></button>':"")+'</div>'+
    (x.cr?'<p class="cr">写真：'+(x.cu?'<a href="'+esc(x.cu)+'" target="_blank" rel="noopener">'+esc(x.cr)+'</a>':esc(x.cr))+'</p>':"")+(x.src?'<p class="cr">出どころ：<a href="'+esc(x.src)+'" target="_blank" rel="noopener">公式の発表</a></p>':"")+'</div>',from,function(box){
      var f=$("[data-fav]",box);if(f)f.onclick=function(){var k=x.id||x.t;if(FAV[k])delete FAV[k];else FAV[k]=1;favSave();f.classList.toggle("on",!!FAV[k]);$("span",f).textContent=FAV[k]?"保存した":"保存";drawChips()}})}
-grid.addEventListener("click",function(e){var a=e.target.closest(".cd,.lr,.krw");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".im,.lim,.kth",a))});
+grid.addEventListener("click",function(e){var a=e.target.closest(".cd,.lr,.krw,.kcl a");if(!a||a.dataset.i==null||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".im,.lim,.kth",a))});
 var k0=Q.get("i");if(k0){var x0=IT.filter(function(x){return x.id===k0})[0];if(x0)setTimeout(function(){openItem(x0)},300)}
 S_.onNav(function(a){if(a==="top")scrollTo({top:0,behavior:"smooth"});else if(a==="list")scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"});else if(a==="geo"){var g=$("#geo2");if(g)g.click()}else if(a.indexOf("w=")===0){var b=$('#tab button[data-v="'+a.slice(2)+'"]');if(b)b.click();S_.navCur(a)}else if(a==="fav"){S.k="_fav";S.w="";S.n=24;sync();go(true);S_.navCur(a);scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"})}});
 /* 11/22 見本 kn：開店閉店の絞り込みが3段→「種類」はたたんで、件数の横の「種類で絞る」で開く */

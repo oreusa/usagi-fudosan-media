@@ -295,8 +295,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             return r
         tw = sorted([t_ for t_ in ie['towns'] if t_.get('r8') is not None], key=lambda t_: -t_['r8'])[:3]
         KS = {c_['k']: c_ for c_ in kau['cats']}
-        ks = [{'k': k, 'nm': KS[k]['nm'], 'unit': KS[k]['unit'], 'u': KS[k]['o'][0]['u'], 'ic': kau['ic'].get(k, '')} for k in ('rice', 'water', 'tissue') if k in KS and KS[k].get('o')]
-        if len(ks) < 3: ks = [{'k': c_['k'], 'nm': c_['nm'], 'unit': c_['unit'], 'u': c_['o'][0]['u'], 'ic': kau['ic'].get(c_['k'], '')} for c_ in kau['cats'][:3] if c_.get('o')]
+        ks = [{'k': k, 'nm': KS[k]['nm'], 'unit': KS[k]['unit'], 'u': KS[k]['o'][0]['u'], 'ic': kau['ic'].get(k, ''), 'img': KS[k]['o'][0].get('img', '')} for k in ('rice', 'water', 'tissue') if k in KS and KS[k].get('o')]  # 12/4 表紙の扉に品物の写真
+        if len(ks) < 3: ks = [{'k': c_['k'], 'nm': c_['nm'], 'unit': c_['unit'], 'u': c_['o'][0]['u'], 'ic': kau['ic'].get(c_['k'], ''), 'img': c_['o'][0].get('img', '')} for c_ in kau['cats'][:3] if c_.get('o')]
         ka = next(({k: x[k] for k in ('t', 'a', 'd', 'im', 'big', 'sp', 'p') if k in x} for x in reversed(kt) if x['w'] == 'soon' and x.get('im')), None)
         c2 = copy.deepcopy(c)
         c2['nav'] = [{'t': 'おでかけ', 'ic': 'now', 'href': '/odekake'}, {'t': '家と土地', 'ic': 'find', 'href': '/fudosan-list'}, {'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': '開店閉店', 'ic': 'buy', 'href': '/kaiten'}]

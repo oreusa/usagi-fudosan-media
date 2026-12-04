@@ -3,6 +3,9 @@
 (function(){
 "use strict";
 var S_=window.SHIN,$=S_.$,$$=S_.$$,esc=S_.esc,RM=S_.RM,D=S_.data;
+/* 12/4 owner「お買い物もお洒落に・もっと使いやすく」→ 新しい形（?nx=1）：品物の写真の棚。いちばん安い品物の写真・同じ量あたりの値段・どこが安いか、を1枚に。 */
+var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")==="1"}catch(e){on=/[?&]nx=1/.test(location.search)}
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=1";document.head.appendChild(l)}}return on})("kau");
 var SC={"楽天":"#BF0000","Yahoo!":"#6B3FD4","Amazon":"#E38800"};
 var MYK="kau_my",MY=[];try{MY=JSON.parse(localStorage.getItem(MYK)||"[]")}catch(e){MY=[]}
 function saveMy(){try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){}}
@@ -20,7 +23,14 @@ function when(at){var m=/(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(at||"");return 
 function kana(s){return String(s||"").replace(/[ァ-ン]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/\s/g,"")}
 var SYN={"といれ":"tp","といぺ":"tp","てぃっしゅ":"tissue","はなかみ":"tissue","おむつ":"diaper","おしり":"wipes","みず":"water","すい":"water","たんさん":"soda","こめ":"rice","おこめ":"rice","ちゃ":"tea","おちゃ":"tea","こーひー":"coffee","まめ":"beans","せんざい":"detergent","せんたく":"detergent","じゅうなん":"softener","しゃんぷー":"shampoo","ぼでぃ":"bodysoap","しょっき":"dish","だいどころ":"dish","ごみ":"trash","ぶくろ":"trash","でんち":"battery","ますく":"mask","ぱすた":"pasta","すぱげ":"pasta","いぬ":"dogfood","どっぐ":"dogfood","ねこ":"catfood","きゃっと":"catfood"};
 
-S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">日用品の値段くらべ</h1><p class="h1p">楽天とYahoo!ショッピングの値段を1つの画面で（Amazonは押すと検索で開きます）</p>'+(document.documentElement.classList.contains("lk-kn")?'<p class="kno kno2"><span>ほかに</span><a href="/nesage">値下がりした物</a><a href="/furusato">ふるさと納税</a></p>':'')+
+if(NX)S_.main.innerHTML='<div class="wrap nxw"><section class="hero"><h1 class="h1t">日用品の値段くらべ</h1><p class="h1p">水・お米・洗剤を、いちばん安いお店で。楽天とYahoo!ショッピングを毎日調べています</p>'+
+ '<div class="fnd"><label class="fin">'+S_.IC.find+'<input id="q" type="search" placeholder="品物で探す（例：ティッシュ、おむつ）" autocomplete="off" enterkeyhint="search"></label><div class="sug" id="sug"></div></div>'+
+ '<p class="upd"><i class="dot"></i><span id="at"></span></p></section>'+
+ '<div id="bfx"></div><div id="dpx"></div><div id="myx"></div>'+
+ '<div id="sent"></div><section class="nxp nxkau"><div class="nxh"><h2>いちばん安い値段</h2><small>送料込み・同じ量あたり</small></div><div class="bar nxbar" id="bar"><div class="seg" id="seg"></div></div>'+
+ '<div class="cnt"><h3 id="ch"></h3></div><div class="kg nxg" id="kg"></div></section>'+
+ '<nav class="nxp nxgo"><div class="nxh"><h2>おかいもの、ほかに</h2></div><div class="nxt"><a href="/nesage"><svg viewBox="0 0 24 24"><path d="M4 7l6 6 4-4 6 6"/><path d="M20 10v5h-5"/></svg><b>本当に安い？</b><small>セールの値段を、ふだんの値段とくらべる</small></a><a href="/otoku"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>お得な物</b><small>セール・値下がり・宿の入口</small></a><a href="/furusato"><svg viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="12.5" rx="2"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.5-3.5-6-4-6-1.5S9.5 8 12 8c2.5 0 6 1 6-1.5S13.5 4.5 12 8"/></svg><b>ふるさと納税</b><small>寄付1万円あたりの量でくらべる</small></a><a href="/hatsuuri"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>初売り・福袋</b><small>お店ごとの初売りの日と時間</small></a></div></nav></div>';
+else S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">日用品の値段くらべ</h1><p class="h1p">楽天とYahoo!ショッピングの値段を1つの画面で（Amazonは押すと検索で開きます）</p>'+(document.documentElement.classList.contains("lk-kn")?'<p class="kno kno2"><span>ほかに</span><a href="/nesage">値下がりした物</a><a href="/furusato">ふるさと納税</a></p>':'')+
  '<div class="fnd"><label class="fin">'+S_.IC.find+'<input id="q" type="search" placeholder="品物で探す（例：ティッシュ、おむつ）" autocomplete="off" enterkeyhint="search"></label><div class="sug" id="sug"></div></div>'+
  '<div class="tiles" id="tl"></div><p class="upd"><i class="dot"></i><span id="at"></span></p></section>'+
  '<div id="bfx"></div><div id="myx"></div>'+
@@ -28,13 +38,13 @@ S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">日�
  '<div class="cnt"><h3 id="ch"></h3><small>いちばん安い値段（送料込み）</small></div><div class="kg" id="kg"></div>'+
  '<p class="cr kcr">1L・1枚など同じ量あたりの値段で比べています。値段は調べた時のもので、お店で変わることがあります。お店へのリンクは広告（PR）です。</p></div>';
 
-function head(){$("#tl").innerHTML=
+function head(){if(NX){$("#at").textContent=when(D.at)+" に調べた値段・"+D.cats.reduce(function(s,c){return s+c.o.length},0)+"件から";dpBox();return}$("#tl").innerHTML=
   '<button data-a="w"><small>楽天の方が安い</small><b><span data-n="'+(ST.win["楽天"]||0)+'">0</span><u>/ '+D.cats.length+'種類</u></b></button>'+
   '<button data-a="w"><small>Yahoo!の方が安い</small><b><span data-n="'+(ST.win["Yahoo!"]||0)+'">0</span><u>/ '+D.cats.length+'種類</u></b></button>'+
   '<button data-a="drop"><small>値下がり中</small><b><span data-n="'+ST.dr+'">0</span><u>件</u></b><i>→</i></button>';
   $("#at").textContent=when(D.at)+" に調べた値段・"+D.cats.reduce(function(s,c){return s+c.o.length},0)+"件から";S_.counts($("#tl"))}
 head();
-$("#tl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.a==="drop")openDrop();else{var top=$("#sent").getBoundingClientRect().top+scrollY;scrollTo({top:top,behavior:"smooth"})}});
+if($("#tl"))$("#tl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.a==="drop")openDrop();else{var top=$("#sent").getBoundingClientRect().top+scrollY;scrollTo({top:top,behavior:"smooth"})}});
 
 /* 探す */
 var q=$("#q"),sug=$("#sug");
@@ -52,12 +62,20 @@ bfBox();
 
 /* いつもの物（この端末だけに覚える） */
 function myBox(){var L=MY.map(function(k){return BY[k]}).filter(Boolean);
-  $("#myx").innerHTML=L.length?'<section class="myx"><div class="cnt"><h3>いつもの物</h3><small>この端末に保存</small></div><div class="kg">'+L.map(card).join("")+'</div></section>':"";
+  $("#myx").innerHTML=L.length?(NX?'<section class="nxp myx"><div class="nxh"><h2>いつもの物</h2><small>この端末に保存</small></div><div class="kg nxg">':'<section class="myx"><div class="cnt"><h3>いつもの物</h3><small>この端末に保存</small></div><div class="kg">')+L.map(card).join("")+'</div></section>':"";
   if(L.length)S_.counts($("#myx"))}
 myBox();
 
 /* 種類のカード：いちばん安い値段と、お店ごとの棒 */
-function card(c){var b=c.best,sh=c.sh,mx=0;Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});
+function pimg(o,c){return o&&o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy" decoding="async" onload="this.classList.add(\x27ld\x27);this.parentNode.classList.add(\x27hasim\x27)" onerror="this.remove()">':""}
+function nxCard(c){var b=c.best,sh=c.sh,ot=["楽天","Yahoo!"].filter(function(w){return w!==b.w&&sh[w]})[0],d=drop(b);
+  return '<button class="kc nxk" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(b,c)+(c.dr?'<span class="nxdr">値下がり</span>':"")+'</span>'+
+   '<span class="nxkb"><b class="knm">'+esc(c.nm)+'</b><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span><u>円</u></strong>'+
+   '<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+'が安い</span>'+(ot?'<span class="nxot">'+ot+'は'+Math.round(sh[ot].u).toLocaleString("ja-JP")+'円</span>':'<span class="nxot">'+["楽天","Yahoo!"].filter(function(w){return w!==b.w})[0]+'は見つからず</span>')+'</span></button>'}
+function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var o=c.best,d=drop(o);if(d)L.push([c,o,d])});L.sort(function(a,b){return b[2]-a[2]});
+  x.innerHTML=L.length?'<section class="nxp nxdp"><div class="nxh"><h2>いま値下がり中</h2><small>この30日でいちばん安い</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
+    return '<button class="kc nxdc" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yen(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
+function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});
   return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(c.dr?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
    '<span class="kp"><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span>円</strong></span>'+
    '<span class="ks">'+["楽天","Yahoo!"].map(function(w){var o=sh[w];return o?'<span class="'+(w===b.w?"win":"")+'"><em>'+w+'</em><i><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><b>'+Math.round(o.u).toLocaleString("ja-JP")+'円</b></span>':'<span class="no"><em>'+w+'</em><i></i><b>なし</b></span>'}).join("")+'</span></button>'}
