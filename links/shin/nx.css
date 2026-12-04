@@ -228,3 +228,10 @@ html.nx-kt .ktx .kin{font-size:13px;line-height:1.55;color:var(--sub);display:-w
 html.nx-kt .krw.kphr{grid-template-columns:108px 1fr 12px;gap:14px;padding:14px 2px}
 html.nx-kt .krw.kphr .kth{width:108px;height:108px;border-radius:16px}
 @media (min-width:900px){html.nx-kt .krw.kphr{grid-template-columns:168px 1fr 12px}html.nx-kt .krw.kphr .kth{width:168px;height:118px}html.nx-kt .ktx .kin{-webkit-line-clamp:3}}
+/* 12/4 競合くらべ（LOHACO・トクバイ・価格.com は1画面目に大きな品物の写真）：値下がりが少ない時も小さな行にせず、3つ並びの大きな写真に */
+html.nx .nxdpS .nxdps{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+html.nx .nxdpS .nxdc{display:flex;flex-direction:column;align-items:stretch;padding:8px 8px 10px;text-align:left}
+html.nx .nxdpS .nxdc .nxph{width:100%;height:auto;aspect-ratio:1/1;margin:0 0 8px;border-radius:12px}
+html.nx .nxdpS .nxdc .nxdr{font-size:11px;padding:3px 7px;top:6px;left:6px}
+html.nx .nxdpS .nxdc b{font-size:14px}
+html.nx .nxdpS .nxdc small{font-size:11px}
