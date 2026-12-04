@@ -7,7 +7,7 @@ var PC=D.pc||{"大阪":"#D9775A","京都":"#9C7BB8","兵庫":"#4F86C6","奈良":
 /* 12/4 owner「不動産・おかいもの・開店閉店はもっと使いやすくお洒落に・本気で工夫してやりかえろ」→ 新しい形（見本 ?nx=1・前の形 ?nx=0）。
    役目＝自分の街の値段がすぐ分かる。こだわり＝街の値段マップ（昼は瑠璃の濃さ・夜は街の灯り）。府県と並べ方の1組で、地図と一覧が一緒に動く */
 var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
-  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=6";document.head.appendChild(l)}}return on})("ie");
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=7";document.head.appendChild(l)}}return on})("ie");
 var TW=D.towns,PA=D.pa,BY={};TW.forEach(function(t,i){t.i=i;BY[t.id]=t});
 /* toLocaleString は遅い（205の街で約60ms）→ 自前で3桁ごとに「,」 */function cm(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function man(v){if(v==null)return "—";v=Math.round(v);return v>=10000?(Math.floor(v/10000)+"億"+(v%10000?cm(v%10000)+"万":"")):cm(v)+"万"}
