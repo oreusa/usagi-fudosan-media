@@ -196,3 +196,6 @@ html.nx .sod.nxkd p b{font-weight:600}
 html.nx .nxl li{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
 html.nx .nxl li+li{border-top:1px solid var(--nxb)!important}
 html.nx .nxl button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+
+/* 12/4 夜の使いにくい：買う時の値段と量を同じカードに */
+html.nx .nxk .nxtt{display:block;font-size:11px;color:var(--mut,#6b6b70);margin-top:1px}
