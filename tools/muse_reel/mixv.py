@@ -27,7 +27,7 @@ IN = []; FC = ''; Ls = ''
 for k, (f, a) in enumerate(plan):
     ms = int(a * 1000); IN += ['-i', f]; FC += f'[{k+1}:a]aresample=48000,adelay={ms}|{ms},apad[v{k}];'; Ls += f'[v{k}]'
 n = len(plan)
-FC += f'{Ls}amix=inputs={n}:normalize=0:duration=first[vo];[0:a]volume=0.28[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
+FC += f'{Ls}amix=inputs={n}:normalize=0:duration=first[vo];[0:a]volume=0.20[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{K}/v.mp4', *IN, '-filter_complex', FC, '-map', '0:v', '-map', '[a]', '-t', f'{L:.2f}', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow',
                 '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], check=True)
 print('ok', OUT, round(L, 2))
