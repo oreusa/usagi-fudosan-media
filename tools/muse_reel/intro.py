@@ -145,7 +145,8 @@ if FX=='mado2':
 def plate_text(img):
     if 'plate' not in FXP: return img
     x,y,s=FXP['plate']; L_=Image.new('RGBA',(W,H),(0,0,0,0)); d_=ImageDraw.Draw(L_)
-    d_.text((x+1,y+2),C.get('plate_t',''),font=font(s),fill=(255,230,170,90),anchor='mm'); d_.text((x,y),C.get('plate_t',''),font=font(s),fill=(40,24,8,235),anchor='mm')
+    pf=tuple(C.get('plate_fill',[40,24,8,235])); ps=tuple(C.get('plate_shadow',[255,230,170,90]))
+    d_.text((x+1,y+2),C.get('plate_t',''),font=font(s),fill=ps,anchor='mm'); d_.text((x,y),C.get('plate_t',''),font=font(s),fill=pf,anchor='mm')
     a=np.asarray(L_).astype(np.float32); al=a[...,3:]/255; return img*(1-al)+a[...,:3][...,::-1]*al
 # 12/4 8:45 owner「好きなら緑・ロゴはいる・もっとお洒落で目を引く」：緑の布の本＋金箔押しのロゴ（fx=midori・mv＝動きの種類）
 if FX=='midori':
@@ -219,6 +220,20 @@ if FX=='midori':
         return f
 YO,XO=np.mgrid[0:OH,0:OW].astype(np.float32)
 YS=np.random.default_rng(3).uniform(ys[0]-30 if ys else 200,(ys[-1]+30) if ys else 400,18)
+_sm=np.zeros((H,W),np.float32); cv2.line(_sm,(R-12,T+20),(R-12,B-20),1,6); cv2.line(_sm,(HX+20,B-6),(R-20,B-6),1,5); cv2.line(_sm,(HX+20,T+6),(R-20,T+6),1,5)
+SEAMG=cv2.GaussianBlur(_sm,(0,0),8)*2.0+cv2.GaussianBlur(_sm,(0,0),46)*1.6
+# 12/4 11:48 owner「開く時の光急に消えてる・もっと工夫して」：開く時の光は消さずに、すきまの光→光の筋→ページのまわりのやわらかい光へ つないで残す
+OFX=C.get('open_fx',1 if FX=='midori' else 0)
+_q4=4; PG4=np.zeros((H//_q4,W//_q4),np.float32); PG4[PY0//_q4:PY1//_q4,PX0//_q4:PX1//_q4]=1
+PCX,PCY=(PX0+PX1)/2/_q4,(PY0+PY1)/2/_q4
+def rays(src4):
+    acc=np.zeros_like(src4); wsum=0
+    for k_ in range(12):
+        sc=1+0.07*k_; wk=0.86**k_
+        M_=np.float32([[sc,0,PCX*(1-sc)],[0,sc,PCY*(1-sc)]]); acc+=cv2.warpAffine(src4,M_,(src4.shape[1],src4.shape[0]))*wk; wsum+=wk
+    acc=cv2.GaussianBlur(acc/wsum,(0,0),3); return cv2.resize(acc,(W,H),interpolation=cv2.INTER_LINEAR)
+SPK=np.random.default_rng(21).random((90,5))
+PGM=np.zeros((H,W),np.float32); PGM[PY0:PY1,PX0:PX1]=1; PGM=cv2.GaussianBlur(PGM,(0,0),10)
 for i in range(N):
     t=i/FPS
     po=ss((t-tO0)/(tO1-tO0)); th_=math.radians(168*po)
@@ -231,16 +246,13 @@ for i in range(N):
     GL=C.get('glow',1.0); PRE=C.get('pre',1.6)
     pre=ss((t-(tO0-PRE))/PRE)**1.6
     if t<tO0: glow=pre*GL*(1+0.05*math.sin(t*7.0)*pre)
+    elif OFX: glow=GL*(0.32+0.68*(1-ss((po-0.15)/0.85)))*(1+0.04*math.sin(t*2.2))+0.15*GL*math.sin(math.pi*min(1,po/0.5))
     else: glow=GL*(0.25+0.75*(1-ss((po-0.2)/0.6)))+0.35*GL*math.sin(math.pi*min(1,po/0.45))
     gm=np.zeros((H,W),np.float32); cv2.rectangle(gm,(PX0,PY0),(PX1,PY1),1,-1); gm=cv2.GaussianBlur(gm,(0,0),60)
     f=base.copy()
     if po<=0:
         f=cov.copy()
-        seam=np.zeros((H,W),np.float32); cv2.line(seam,(R-12,T+20),(R-12,B-20),1,6); cv2.line(seam,(HX+20,B-6),(R-20,B-6),1,5)
-        cv2.line(seam,(HX+20,T+6),(R-20,T+6),1,5)
-        halo=cv2.GaussianBlur(seam,(0,0),46)
-        seam=cv2.GaussianBlur(seam,(0,0),8)
-        f=f+(seam*glow*2.0+halo*glow*1.6)[...,None]*np.array([150,215,255])
+        f=f+(SEAMG*glow)[...,None]*np.array([150,215,255])
         # 金に光が走る
         sw_=(t-0.5)/1.2; band=np.exp(-((xxF+yyF*0.55)/(W+H*0.55)-sw_)**2/0.003)
         hsv=cv2.cvtColor(np.clip(cov,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV)
@@ -335,7 +347,8 @@ for i in range(N):
     else:
         if (ST=='mado' or FX=='mado2') and not C.get('_tx'):
             fr_=mado(cov.copy(),0.3) if ST=='mado' else mado2(cov.copy(),0); tex[:]=np.clip(fr_[T:B,HX:R],0,255); C['_tx']=1
-        f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
+        if OFX: f=f+(gm*glow*ss(po/0.3)*(45+55*(1-ss(po/0.6))))[...,None]*np.array([0.55,0.82,1.0])
+        else: f=f+(gm*glow*(70+110*(1-ss(po/0.5))))[...,None]*np.array([0.55,0.82,1.0])
         if FX=='midori': f=mid_sway(f,t)
         # 表紙の板（表 or 裏）
         c=math.cos(th_); s_=math.sin(th_); Wc=R-HX
@@ -346,7 +359,7 @@ for i in range(N):
         wr=cv2.warpPerspective(tx,M,(W,H),flags=cv2.INTER_LINEAR)
         wa=cv2.warpPerspective(np.ones((th,tw),np.float32),M,(W,H),flags=cv2.INTER_LINEAR)[...,None]
         # 表紙の影がページに落ちる
-        shade=1-0.55*(1-po)*np.clip(1-(xxF-HX)/(Wc*max(0.05,c) if c>0 else 1),0,1)[...,None] if c>0 else 1
+        shade=1-0.55*(1-po)*(np.clip(1-(xxF-HX)/(Wc*max(0.05,c) if c>0 else 1),0,1)*((xxF>=HX)&(yyF>=T)&(yyF<=B)))[...,None] if c>0 else 1
         f=f*shade
         f=f*(1-wa)+wr*wa
         # 開いていく表紙のふちから、中の光がこぼれる
@@ -354,6 +367,22 @@ for i in range(N):
         cv2.line(ed,(R-12,T+20),(R-12,B-20),0.7,6)
         eb=cv2.GaussianBlur(ed,(0,0),9)*1.8+cv2.GaussianBlur(ed,(0,0),48)*1.5
         f=f+(eb*glow*(1-ss((po-0.25)/0.5)))[...,None]*np.array([150,215,255])
+        if OFX:
+            # すきまの光は消さずにゆっくり薄れる
+            f=f+(SEAMG*glow*(1-ss(po/0.45)))[...,None]*np.array([150,215,255])
+            # 開いたページから光の筋が布の上へこぼれ、ページのまわりに残る（息をするように）
+            wa4=cv2.resize(wa[...,0],(W//_q4,H//_q4)); src4=PG4*(1-wa4)
+            rs=GL*(0.75*math.sin(math.pi*min(1,po/0.75))**1.5+0.55*ss(po/0.6))*(1+0.06*math.sin(t*1.7))*(1-e)
+            f=f+(rays(src4)*(1-0.85*PGM)*rs*80)[...,None]*np.array(C.get('ray_col',[110,190,255]),np.float32)/255*2.0
+            # 開くすきまから金の粒が舞い上がる
+            sp=np.zeros((H,W),np.float32); x1=float(q[1][0])
+            for k_ in range(len(SPK)):
+                age=(t-tO0)*(0.6+0.8*SPK[k_,2])-SPK[k_,0]*0.9
+                if age<0: continue
+                age=age%2.6; xb=x1+(R-x1)*SPK[k_,1]; x=xb+age*(60+90*SPK[k_,3])*(1 if SPK[k_,4]>0.35 else -0.6); y=T+(B-T)*(0.15+0.75*SPK[k_,4])-age*(110+120*SPK[k_,3])
+                a_=math.sin(math.pi*min(1,age/2.6))*(0.6+0.4*math.sin(t*6+k_))*(1-e)
+                cv2.circle(sp,(int(x),int(y)),1+int(2*SPK[k_,3]),a_,-1)
+            f=f+(cv2.GaussianBlur(sp,(0,0),1.4)*2.2+cv2.GaussianBlur(sp,(0,0),6)*1.2)[...,None]*np.array([150,220,255])
         if FX=='midori': f=mid_fg(f,t)
     # 光の粒（少なく・ゆっくり上へ）
     if C.get('dust',1) and po>0.3 and e<0.6:
