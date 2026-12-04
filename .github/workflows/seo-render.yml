@@ -1,0 +1,27 @@
+name: seo-render（Google がJSのあとに見るページの中身）
+# 12/4 検索の表示が 11/22 から ほぼ0。本番の1件ページを Googlebot の名乗りで開き、JS のあとの 題・robots・canonical・字の数 を見る。
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "見るURL（空白で区切る）"
+        required: false
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/seo
+      - name: ブラウザを入れる
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
+          (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium) >/dev/null
+      - name: 見る
+        run: |
+          U="${{ inputs.urls }}"
+          [ -z "$U" ] && U="https://kansai.townnote.app/ https://kansai.townnote.app/kaiten/20261108-b25e95 https://kansai.townnote.app/o/002e0464 https://kansai.townnote.app/koyo-nara https://kansai.townnote.app/illumination-wakayama https://kansai.townnote.app/machi/osaka-43 https://kansai.townnote.app/odekake https://kanto.townnote.app/kaiten/20261015-d19bda https://kanto.townnote.app/o/00e54d6e https://kanto.townnote.app/machi/chiba-01"
+          NODE_PATH=/tmp/pw/node_modules node tools/seo/render.js $U
