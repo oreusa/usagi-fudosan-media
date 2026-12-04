@@ -125,5 +125,5 @@ jobs:
           for d in rr/reel-*; do n=${d#rr/reel-}; Q=$(python3 -c "import json,sys;j=json.load(open('tools/reel-gh/job.json'));print(([r.get('out') for r in j['reels'] if r['name']==sys.argv[1]] or [None])[0] or j['out'])" $n); mkdir -p $Q; cp $d/preview.mp4 $Q/$n.mp4; if [ $(stat -c%s $Q/$n.mp4) -gt 90000000 ]; then ffmpeg -v error -y -i $Q/$n.mp4 -c:v libx264 -crf 19 -maxrate 10M -bufsize 20M -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/s.mp4 && mv /tmp/s.mp4 $Q/$n.mp4; fi; ffmpeg -v error -ss 2 -i $Q/$n.mp4 -frames:v 1 -vf scale=540:-1 -q:v 3 -y $Q/$n.jpg || true; git add --sparse -f $Q; done   # reel ごとに out を変えられる
           ls -la $O
           git config user.name "reel bot"; git config user.email "actions@users.noreply.github.com"
-          git add --sparse -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] reel-gh: リールを組み立て"
+          git add --sparse -f $O; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] reel-gh: リールを組み立て"
           for i in 1 2 3 4 5 6; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*7)); done

@@ -16,5 +16,5 @@ jobs:
       - run: TOPN=6 python3 tools/research/tt.py tools/research/tt.txt shots/research/tt
       - run: |
           git config user.name "research bot"; git config user.email "actions@users.noreply.github.com"
-          git add shots/research; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] research-tt: 競合の動画の一覧"
+          git add shots/research; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] research-tt: 競合の動画の一覧"
           for i in 1 2 3 4 5 6; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; sleep $((i*5)); done
