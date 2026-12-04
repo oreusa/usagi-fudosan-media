@@ -255,3 +255,13 @@ html.nx .nxmgi img{width:100%;height:100%;object-fit:cover;display:block}
 html.nx .nxmgc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 2px 2px;font:600 14px/1.4 var(--sans)}
 html.nx .nxmgc small{display:block;margin:0 2px;font-size:12px;color:var(--sub)}
 @media(min-width:900px){html.nx .nxmg{max-width:1080px;margin:28px auto 8px;padding:0 24px}html.nx .nxmgg{grid-template-columns:repeat(4,1fr)}html.nx .nxmgc:first-child{grid-column:1/3;grid-row:1/3}html.nx .nxmgc:first-child .nxmgi{aspect-ratio:auto;height:calc(100% - 52px)}}
+html.nx .nxms .nxmgc:first-child{grid-column:auto}
+html.nx .nxms .nxmgc:first-child .nxmgi{aspect-ratio:4/3}
+html.nx .nxmgi.nxmge{background:linear-gradient(155deg,#3b2a63,#7a5aa8)}
+@media(min-width:900px){html.nx .nxms{grid-template-columns:repeat(3,1fr)}html.nx .nxms .nxmgc:first-child{grid-row:auto}html.nx .nxms .nxmgc:first-child .nxmgi{height:auto}}
+/* 12/4 競合くらべ（770件）：おかいもの1画面目の写真の広さ 0.056（競合の真ん中 0.125）→ スマホは2つ並びの大きな写真、3つ目は横長の行に */
+@media (max-width:599px){html.nx .nxdpS .nxdps{grid-template-columns:1fr 1fr!important;gap:10px}
+html.nx .nxdpS .nxdc:nth-child(3):last-child{grid-column:1/3;display:grid;grid-template-columns:96px 1fr;column-gap:12px;align-items:center}
+html.nx .nxdpS .nxdc:nth-child(3):last-child .nxph{grid-row:1/3;width:96px;margin:0}
+html.nx .nxdpS .nxdc:nth-child(3):last-child b{align-self:end}
+html.nx .nxdpS .nxdc:nth-child(3):last-child small{align-self:start}}
