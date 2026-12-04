@@ -208,3 +208,18 @@ html.nx .nxdpS .nxdc .nxph{grid-row:1/3;width:64px;height:64px;margin:0;border-r
 html.nx .nxdpS .nxdc .nxdr{font-size:10px;padding:2px 6px;top:4px;left:4px}
 @media (min-width:600px){html.nx .nxdpS .nxdps{grid-template-columns:repeat(3,1fr)}}
 html.nx .nxh h2{white-space:nowrap}html.nx .nxh small{min-width:0}
+/* 12/4 府県くらべ（点の地図の代わり） */
+html.nx .nxpb{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px}
+html.nx .nxpb .pbh{margin:2px 2px 6px;font-size:12px;color:var(--sub)}
+html.nx .pbr{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;padding:9px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.nx .pbr:hover{background:rgba(127,140,170,.08)}
+html.nx .pbr.on{background:rgba(28,79,196,.08);box-shadow:inset 0 0 0 1.5px var(--ac)}
+html.nx .pbn{grid-row:1/3;font:600 15px/1.2 var(--sans)}
+html.nx .pbb{display:block;height:10px;border-radius:5px;background:rgba(127,140,170,.14);overflow:hidden}
+html.nx .pbb i{display:block;height:100%;border-radius:5px;background:var(--ac)}
+html.nx .pbb i.dn{background:#D98A78}
+html.nx .pbr b{font:600 15px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+html.nx .pbr b.up{color:#1F8A4C}html.nx .pbr b.dn{color:#C2553F}
+html.nx .pbr small{grid-column:2/4;font-size:11px;color:var(--sub);margin-top:3px}
+html.nx.nt .pbr.on{background:rgba(255,225,160,.10)}
+@media (min-width:900px){html.nx .nxie .nxsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}html.nx .nxie .nxpb{position:sticky;top:80px}}

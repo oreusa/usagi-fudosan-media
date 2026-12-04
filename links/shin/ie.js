@@ -7,7 +7,7 @@ var PC=D.pc||{"大阪":"#D9775A","京都":"#9C7BB8","兵庫":"#4F86C6","奈良":
 /* 12/4 owner「不動産・おかいもの・開店閉店はもっと使いやすくお洒落に・本気で工夫してやりかえろ」→ 新しい形（見本 ?nx=1・前の形 ?nx=0）。
    役目＝自分の街の値段がすぐ分かる。こだわり＝街の値段マップ（昼は瑠璃の濃さ・夜は街の灯り）。府県と並べ方の1組で、地図と一覧が一緒に動く */
 var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
-  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=5";document.head.appendChild(l)}}return on})("ie");
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=6";document.head.appendChild(l)}}return on})("ie");
 var TW=D.towns,PA=D.pa,BY={};TW.forEach(function(t,i){t.i=i;BY[t.id]=t});
 /* toLocaleString は遅い（205の街で約60ms）→ 自前で3桁ごとに「,」 */function cm(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function man(v){if(v==null)return "—";v=Math.round(v);return v>=10000?(Math.floor(v/10000)+"億"+(v%10000?cm(v%10000)+"万":"")):cm(v)+"万"}
@@ -44,10 +44,10 @@ if(NX){var MT=[["up","地価の動き"]].concat(avM?[["m","マンション"],["h
  S_.main.innerHTML='<div class="wrap nxw"><section class="hero"><h1 class="h1t">'+esc(RN+'の家と土地')+'</h1><p class="h1p">'+esc(TW.length+'の街の、実際に売れた値段と地価')+'</p>'+
  '<div class="fnd"><label class="fin">'+S_.IC.find+'<input id="q" type="search" placeholder="街の名前で探す（例：'+esc(D.ph||'吹田、すいた')+'）" autocomplete="off" enterkeyhint="search"></label>'+
  '<div class="sug" id="sug"></div><button class="geo" id="geo">'+S_.IC.map+'<span>いまいる場所の街を見る</span></button></div></section>'+
- '<div id="sent"></div><section class="nxp nxie"><div class="nxh"><h2>街の値段マップ</h2><small>点を押すと、その街の値段</small></div>'+
+ '<div id="sent"></div><section class="nxp nxie"><div class="nxh"><h2>街の値段マップ</h2><small>押すと、その府県の街だけ</small></div>'+
  '<div class="bar nxbar" id="bar"><div class="seg" id="seg"></div></div>'+
  '<div class="nxmt" id="mt" role="tablist">'+MT.map(function(m){return '<button type="button" data-o="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+
- '<div class="nxsp"><div class="nxmap"><svg id="msvg" role="img" aria-label="'+esc(RN)+'の街の値段の地図"></svg><div class="nxtip" id="mtip" hidden></div></div>'+
+ '<div class="nxsp"><div class="nxpb" id="pb"></div>'+
  '<div class="nxside"><div class="nxlg" id="mlg"></div><div class="cnt"><h3 id="ch"></h3><small id="cs"></small></div><ol class="rk nxl" id="rk"></ol><div id="mr"></div></div></div></section>'+
  (window.TN_IEG?'<section class="nxp nxgo"><div class="nxh"><h2>家のこと、ほかに</h2></div><nav class="nxt" aria-label="家と土地のほかのページ">'+[].concat.apply([],window.TN_IEG.map(function(g){return g.i})).filter(function(x){return !/^\/fudosan-list/.test(x[3])}).map(function(x){return '<a href="'+x[3]+'"><svg viewBox="0 0 24 24">'+(QI[x[2]]||QI.rank)+'</svg><b>'+esc(x[0])+'</b><small>'+esc(QD[x[3]]||"")+'</small></a>'}).join("")+'</nav></section>':'')+
  '<p class="upd nxu"><i class="dot"></i>'+esc(D.upd||'2026年の地価公示・2025年度に売れた家（レインズ）の数字')+'</p></div>'}
@@ -141,11 +141,14 @@ function nxGo(anim){var f=SORT[S.o]||SORT.up,L=TW.filter(function(t){return (!S.
   $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（残り'+(L.length-S.n)+'の街）</button>':"";
   if(anim)S_.countUp($("#ch b"));
   if(anim&&!RM)$$("#rk li").forEach(function(li,k){if(k<10)li.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:320,delay:k*22,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
-  var first=!MP;if(first)mapInit();mapPaint();
-  var v=MP?MP.full:null;if(MP&&S.p){var P=TW.filter(function(t){return t.p===S.p&&t.xy}),xs=P.map(function(t){return t.xy[0]}),ys=P.map(function(t){return t.xy[1]});
-    if(P.length){var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),w=Math.max(x1-x0,(y1-y0)*.9,16)*1.25,h=w/.9*(MP.full[3]/MP.full[2])*.9,cx=(x0+x1)/2,cy=(y0+y1)/2;h=Math.max(h,(y1-y0)*1.2);v=[cx-w/2,cy-h/2,w,h]}}
-  if(v&&(anim||first))zoomTo(v,first)}
-if(NX){$("#mt").addEventListener("click",function(e){var b=e.target.closest("button[data-o]");if(!b)return;S.o=b.dataset.o;S.n=10;sync();go(true)});S.n=10;if(!SORT[S.o])S.o="up"}
+  pbPaint(f)}
+/* 12/4 owner「不動産の新しいマップなに？見にくい」→ 点の地図をやめ、府県ごとの真ん中の値を横棒で並べる（押すとその府県の街だけ） */
+function pbPaint(f){var dv=S.o==="up"||S.o==="pop",R=PREF.map(function(p){var V=TW.filter(function(t){return t.p===p&&f[1](t)!=null}).sort(function(a,b){return f[1](a)-f[1](b)});if(!V.length)return null;
+    var md=V[(V.length-1)>>1],up=dv?V.filter(function(t){return f[1](t)>0}).length:0;return {p:p,t:md,v:f[1](md),n:V.length,up:up}}).filter(Boolean).sort(function(a,b){return b.v-a.v}),
+    mx=Math.max.apply(null,R.map(function(r){return Math.abs(r.v)}))||1;
+  $("#pb").innerHTML='<p class="pbh">'+esc(dv?(S.o==="up"?"街の地価の上がり幅（真ん中の街）":"5年の人の増減（真ん中の街）"):f[0].replace(/順$/,"")+"（真ん中の街）")+'</p>'+R.map(function(r){
+    return '<button type="button" class="pbr'+(S.p===r.p?" on":"")+'" data-p="'+esc(r.p)+'" aria-pressed="'+(S.p===r.p)+'"><span class="pbn">'+esc(r.p)+'</span><span class="pbb"><i class="'+(r.v<0?"dn":"")+'" style="width:'+Math.max(3,Math.abs(r.v)/mx*100).toFixed(1)+'%"></i></span><b class="'+(dv?(r.v>=0?"up":"dn"):"")+'">'+f[2](r.t)+'</b><small>'+r.n+'の街'+(dv&&S.o==="up"?'・上がった '+r.up:'')+'</small></button>'}).join("")}
+if(NX){$("#pb").addEventListener("click",function(e){var b=e.target.closest(".pbr");if(!b)return;var p=S.p===b.dataset.p?"":b.dataset.p,sb=$('#seg button[data-v="'+p+'"]');if(sb)sb.click()});$("#mt").addEventListener("click",function(e){var b=e.target.closest("button[data-o]");if(!b)return;S.o=b.dataset.o;S.n=10;sync();go(true)});S.n=10;if(!SORT[S.o])S.o="up"}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=NX?20:30;go(false)}});
 $("#rk").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(b)openTown(BY[b.dataset.id])});
 sync();go(false);
