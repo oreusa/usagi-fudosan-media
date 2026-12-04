@@ -186,6 +186,18 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     sp = {K['slug'](x) for x in K['SP']}
     GC = {'カフェ': '#8A5A3B', 'パン・スイーツ': '#C2557A', 'ごはん': '#C0532B', 'スーパー・コンビニ': '#2E8B6E', 'ドラッグ・薬': '#2F7D9A', '服・雑貨': '#5B4B8A',
           '美容・からだ': '#B7862A', '遊び・体験': '#3B5BA5', '車・家電': '#4F6681', '施設': '#6F8C68', 'その他': '#6E6E73'}
+    _op = os.path.join(R, 'tools/kaiten/ogp.json')
+    OGP = json.load(open(_op, encoding='utf-8')) if os.path.exists(_op) else {}
+    def _intro(d, n):
+        import unicodedata as _u
+        d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _u.normalize('NFKC', d or '')).strip()
+        d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
+        if len(d) < 20: return ''
+        out = ''
+        for z in re.split(r'(?<=[。！!])', d):
+            if len(out) + len(z) > 110: break
+            out += z
+        return (out or d[:100].rstrip('、 ') + '…').strip()
     kt = []
     for x in sorted(K['live'], key=lambda x: x['d']):
         b = K['bucket'](x); g, _ = K['genre'](x); h = K['hatsu'](x); v = K['vphoto'](x); d = datetime.date.fromisoformat(x['d'])
@@ -203,6 +215,12 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         elif x.get("end"):
             _e = datetime.date.fromisoformat(x["end"]); it["rows"][0][1] = it["rows"][0][1].replace("〜" + x["end"], f"〜{_e.month}月{_e.day}日")
         if v: it.update({'im': v['img'], 'cr': v['cr'], 'cu': v.get('page', '')})
+        # 12/4 owner「写真少なすぎ・紹介する気ある？一つ一つ」：公式の発表の絵と紹介文（tools/kaiten/ogp.py が集める）。場所の写真より店そのものの絵を先に
+        og = OGP.get(x['u']) or {}
+        if og.get('img'):
+            it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
+        intro = _intro(og.get('desc', ''), x['n'])
+        if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
         kt.append(it)
     # 12/4 同じ日・同じ店名（公式と PR TIMES の両方から入った物）は1つに。画面（list.js）だけで消していたので、上の件数・タブ・下の一覧の数が合わなかった
     def _nm(t):
