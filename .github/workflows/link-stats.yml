@@ -28,8 +28,9 @@ jobs:
         run: |
           # 11/12 1つの作る機械が止まっても、ほかと数字の保存は止めない（/kaitai の点検で止まり、数字が1日入らなかった）。
           # 止まった物の名前は stats/build-fail.txt に残し、学習の台帳（gakushu.py）が朝の指令のいちばん上に出す
+          # 12/4 実家ノート（towns.py）は手で回した時しか作り直されず、市の補助の直しが本番に出ていなかった → 毎朝ここで
           D="$(TZ=Asia/Tokyo date +%F)"; : > stats/build-fail.txt
-          for b in illumi/build.py hatsumode/build.py ranking/build.py kaitai/build.py kaitai/city.py kaiten/build.py; do
+          for b in illumi/build.py hatsumode/build.py ranking/build.py kaitai/build.py kaitai/city.py kaiten/build.py fudosan_list/towns.py; do
             python3 tools/$b "$D" || echo "$D tools/$b" >> stats/build-fail.txt
           done
           # 11/17 関東の /kaitai（to_life.py・city_life.py）も毎日ためしに作る。関東の住所の点検で 11/14〜11/17 止まっていたのに誰も気づかなかった。
