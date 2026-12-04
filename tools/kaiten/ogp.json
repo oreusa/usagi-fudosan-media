@@ -1,1 +1,1316 @@
-{}
+{
+"https://adesso-g.co.jp/shop/": {
+"desc": "ADESSOの店舗情報ページです。",
+"img": "https://adesso-g.co.jp/assets/media/28A6243.jpg",
+"site": "ADESSO",
+"tried": "2026-12-04"
+},
+"https://art.parco.jp/otherspace/detail/?id=2041": {
+"err": "HTTP Error 503: Service Temporarily Unavailable",
+"tried": "2026-12-04"
+},
+"https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257": {
+"err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
+"tried": "2026-12-04"
+},
+"https://corp.ankerjapan.com/news/661": {
+"desc": "",
+"img": "https://corp.ankerjapan.com/og-image/01M88MVJWJP3PA930TXD2M73QQ.jpg",
+"site": "アンカー・ジャパン株式会社",
+"tried": "2026-12-04"
+},
+"https://event.amnibus.com/kodocha-loft-vol2/": {
+"desc": "",
+"img": "https://img.event.amnibus.com/wp-content/uploads/b75c04e25e16b4bbc7356e9599bd2c6f.jpg",
+"site": "AMNIBUS |",
+"tried": "2026-12-04"
+},
+"https://gs-tea.jp/event/popup_hankyu_nishinomiya_2026": {
+"desc": "2026年12月2日（水）から8日（火）まで、西宮阪急 1階に George Steuart Tea が初出店…",
+"img": "https://gs-tea.jp/rwd/wp-content/uploads/2026/11/thumbnail-wordpress-nishinomiyahankyu-261202-v5.jpg",
+"site": "【紅茶ギフトにおすすめ】フレーバー多彩な高級ブランド｜ジョー",
+"tried": "2026-12-04"
+},
+"https://hivie-sakaihigashi.jp/event/detail/30": {
+"desc": "１階「ライフ」のオープンが２０２６年１２月９日に決定しました２０２７年春のグランドオープンに向け、出店店舗が続々決定！１階のスーパーマーケット「ライフ」のオープン日が２０２６年１２月９日（水）に決定し…",
+"img": "https://hivie-sakaihigashi.jp/ogp.jpg",
+"site": "HiViE堺東",
+"tried": "2026-12-04"
+},
+"https://ikedia.jp/": {
+"desc": "阪急池田駅直結。池田の新たなライフスタイルを提案する商業施設IKEDIA（イケディア）。 イケディアは「イケダ」ならではの新しいライフスタイルの「アイデア」を提供する、地域密着型のショッピングモールです。",
+"img": "",
+"site": "IKEDIA-阪急池田駅直結-",
+"tried": "2026-12-04"
+},
+"https://img.shimamura.gr.jp/shop/map_detail_7827.html": {
+"desc": "全国のしまむらグループのお店を検索できます。アベイル 御国野店",
+"img": "https://sslimg.shimamura.gr.jp/shop_1506/img/ogp/shop.jpg",
+"site": "しまむらグループ",
+"tried": "2026-12-04"
+},
+"https://immersivejourney.jp/locations/osaka/": {
+"desc": "イマーシブジャーニー 大阪（2026年12月19日(土)オープン予定）の店舗情報です。JR大阪駅 桜橋出口より徒歩約2分、四つ橋線 西梅田駅より徒歩すぐ。8Fまでプラザ専用エレベーターにてお越しください。",
+"img": "https://images.microcms-assets.io/assets/1e04d31448074437968f10130b69119e/0344278d93a1498f9ecb7edaaebd94e5/45020-58-7f74c7b35d0351142b1e23e182358ff1-3900x2601.jpg",
+"site": "IMMERSIVE JOURNEY",
+"tried": "2026-12-04"
+},
+"https://kamukura.co.jp/shop/osaka/": {
+"desc": "大阪・奈良・東京に店舗を置くラーメンレストラン 「どうとんぼり神座（かむくら）」",
+"img": "",
+"site": "kamukura.co.jp",
+"tried": "2026-12-04"
+},
+"https://komehyohds.com/ir/release.html": {
+"desc": "株式会社コメ兵ホールディングスの企業情報サイトです。リレーユースを思想から文化にするため、コメ兵はグループ一丸となって取り組みます。",
+"img": "https://komehyohds.com/assets/img/ogp.jpg",
+"site": "株式会社コメ兵ホールディングス",
+"tried": "2026-12-04"
+},
+"https://lifefit.tech/store/hanshinashiyaekimae/": {
+"desc": "30日3,278円（税込）〜で24h使い放題｜専用アプリですぐ始められる次世代フィットネスジム！",
+"img": "",
+"site": "LifeFit（ライフフィット）｜24時間・年中無休の本格フ",
+"tried": "2026-12-04"
+},
+"https://lifefit.tech/store/tennojiekikitaguchi/": {
+"desc": "30日3,278円（税込）〜で24h使い放題｜専用アプリですぐ始められる次世代フィットネスジム！",
+"img": "",
+"site": "LifeFit（ライフフィット）｜24時間・年中無休の本格フ",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3674597.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3674597/image1.jpg",
+"site": "ららぽーとEXPOCITY",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041/image1.jpg",
+"site": "ららぽーと和泉",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3657281.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3657281/image1.jpg",
+"site": "ららぽーと門真",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3680597.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3680597/image1.jpg",
+"site": "ららぽーと門真",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3690629.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3690629/image1.jpg",
+"site": "ららぽーと門真",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667145.html": {
+"desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
+"img": "",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3671429.html": {
+"desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
+"img": "",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3672665.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3672665/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683404.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683404/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683423.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683423/image1_2.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683478.html": {
+"desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
+"img": "",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3703111.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3703111/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3705449.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3705449/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://nikke-parktown.com/shop/pdfimage.jsp?id=310": {
+"desc": "",
+"img": "",
+"site": "nikke-parktown.com",
+"tried": "2026-12-04"
+},
+"https://onthepage.jp/ir/cms/wp-content/uploads/2026/11/2026%E5%B9%B412%E6%9C%88%E6%9C%9F-%E7%AC%AC3%E5%9B%9B%E5%8D%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E8%AA%AC%E6%98%8E%E8%B3%87%E6%96%99.pdf": {
+"desc": "",
+"img": "",
+"site": "onthepage.jp",
+"tried": "2026-12-04"
+},
+"https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
+"desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
+"img": "https://orylab.com/wp-content/uploads/TOP-1-2-1800x1200.jpg",
+"site": "OryLab（オリィ研究所）テクノロジーの力で「不可能を可能",
+"tried": "2026-12-04"
+},
+"https://page.line.me/970xtkcv": {
+"desc": "LINE公式アカウント「Flower shop Anthuréa」のプロフィールページです。友だち追加して最新情報を受け取ろう。",
+"img": "https://page-share.line.me//%40970xtkcv/global/og_image.png?ts=1796370505833",
+"site": "page.line.me",
+"tried": "2026-12-04"
+},
+"https://papabubble.co.jp/blogs/blog/umeda_papabubble": {
+"desc": "Craft Candy Theater「PAPABUBBLE／パパブブレ」は、2026年12月1日（火）、大阪・梅田の大丸梅田店 地1階西 和洋菓子売場に、全国25店舗目となる「PAPABUBBLE 大丸梅田店」をオープンいたします。",
+"img": "",
+"site": "PAPABUBBLE ONLINE",
+"tried": "2026-12-04"
+},
+"https://pilates-totoyase.com/organization/recruit-2/": {
+"desc": "RECRUITING 現在の募集店舗 営業中の店舗と、これからオープンする店舗で募集しています。 松江店（島根）11月22日 OPEN 弁天町店（大阪）2026年12月オープン予定 豊中店（大阪）2027年1月オープン予定 本八幡店（千葉）",
+"img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
+"site": "ピラティス・トトヤセ",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/a/?c=43078&f=d43078-258-a216ee9b7420c433e2c48931f5bb9dc8.pdf&r=258": {
+"desc": "",
+"img": "",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
+"desc": "",
+"img": "",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000185926.html": {
+"desc": "株式会社MuseMJのプレスリリース（2026年11月10日 15時44分）アーティストIPの可能性を広げる韓国発「MUSE M」、初の常設ショップを大阪・梅田「HEP FIVE」に11月18日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/185926/1/185926-1-b59b819fb937bc249f225e107d0f3018-1529x1070.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000190202.html": {
+"desc": "RR Donnelley Holdings Japan合同会社のプレスリリース（2026年11月5日 10時00分）「ESTHER BUNNY×My Melody POPUP STORE 〜After School Wonderland〜」開催決定！ルミネエスト新宿・ルクア大阪で会場限定グッズ全17アイテムを販売",
+"img": "https://prcdn.freetls.fastly.net/release_image/190202/1/190202-1-cf39f9556be18ab4c4c0d49f18fb7eb9-3900x2194.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000192463.html": {
+"desc": "株式会社Atonaのプレスリリース（2026年11月17日 10時00分）京都・祇園白川に「割烹 吾汝」と「吾座」が12月16日開業 11月17日より予約受付を開始",
+"img": "https://prcdn.freetls.fastly.net/release_image/192463/1/192463-1-19145924a53e122a145f718952b1bf40-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000193224.html": {
+"desc": "秀和株式会社のプレスリリース（2026年11月23日 10時00分）がま口の専門店「AYANOKOJI 岡崎本店」が2026年12月4日(金)リニューアルオープン！町家の趣を残し、より開放的な空間に",
+"img": "https://prcdn.freetls.fastly.net/release_image/193224/1/193224-1-e4b59ce536c54f5cbcf582aa7028554e-3182x2179.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000194284.html": {
+"desc": "株式会社シマドロボーのプレスリリース（2026年11月30日 11時00分）神戸・三宮に40基の土鍋が並ぶ、炊きたてご飯の専門店「KOME DOROBO」が11月8日オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/194284/1/194284-1-0b4273577006b3185f48c8c3de40d371-2000x1334.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000194660.html": {
+"desc": "合同会社ぽんとのプレスリリース（2026年11月23日 21時26分）[2026年11月29日オープン]琵琶湖の湖畔道路沿いに新たな立ち寄りスポット「Komorebi Garden」が誕生！近江牛バーガーなど飲食2店舗も同時OPEN。",
+"img": "https://prcdn.freetls.fastly.net/release_image/194660/1/194660-1-c969338622b9ea3e3823960210ce02fe-1408x768.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000195720.html": {
+"desc": "株式会社関西オハナのプレスリリース（2026年12月3日 09時18分）【ベーカリーズキッチンOhana木津川店】12月4日（金）グランドオープン！120種類以上のパンが並ぶ「ベーカリー界のセレクトショップ」関西初出店",
+"img": "https://prcdn.freetls.fastly.net/release_image/195720/1/195720-1-4c45c73a1897e1b57c994dfe428968c0-1693x929.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000004.000175509.html": {
+"desc": "株式会社アカリバグループのプレスリリース（2026年12月1日 15時30分）廃棄物処理から、捨てない仕組みづくりへ。京都府初の「ジモティースポット京都伏見店」を12月15日にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/175509/4/175509-4-831cfa8f7593f47ea3e9fcf98da89354-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000004.000192983.html": {
+"desc": "いっとく株式会社のプレスリリース（2026年11月30日 10時00分）【明日12/1グランドオープン】大阪・法善寺横丁『焼肉 とらちゃん 法善寺横丁』メディア・各国インフルエンサー試食会が大盛況で閉幕！職人手切り厳選和牛\u0000\u0000と、風情薫る120席の個室空間がついに一般開放",
+"img": "https://prcdn.freetls.fastly.net/release_image/192983/4/192983-4-16ff47838b09524ef106652043ac21cf-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000006.000182407.html": {
+"desc": "玉井家具株式会社のプレスリリース（2026年11月16日 10時38分）アウトレット家具専門店「ビッグウッド泉大津店」2026年11月27日(金) グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/182407/6/182407-6-efb4c652776b670b9effa5f259938d55-2000x1500.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000006.000190058.html": {
+"desc": "株式会社日常製作所のプレスリリース（2026年12月4日 08時30分）奈良県山添村に、里山アフタヌーンティーを味わう古民家カフェ「YOHAKU SALON」が2026年12月4日（金）グランドオープン クラウドファンディングは目標の130％で達成",
+"img": "https://prcdn.freetls.fastly.net/release_image/190058/6/190058-6-8bf7c39a45a73f286a6eb2c3a2c8adaa-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000007.000156110.html": {
+"desc": "株式会社WeBaseのプレスリリース（2026年11月9日 10時00分）「好きに狂えるほど、人生は長くない。」古都・奈良に、送らない手紙を書く場所が誕生。WeBase NARA、11月20日開業",
+"img": "https://prcdn.freetls.fastly.net/release_image/156110/7/156110-7-20ffb57548fc0656786e801c239ac418-3900x1950.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000008.000187004.html": {
+"desc": "株式会社 松原興産のプレスリリース（2026年11月24日 15時00分）クレーンプラネット高槻店とクレーンプラネットなんば店のグランドオープンが決定",
+"img": "https://prcdn.freetls.fastly.net/release_image/187004/8/187004-8-b4fc3d88244460b6241a7d999454163b-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000008.000193023.html": {
+"desc": "合同会社ロチャのプレスリリース（2026年11月25日 18時16分）冷麺もカルビも主役！「冷麺 to カルビ」2026年12月21日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/193023/8/193023-8-b4194bcfdad9482f8ef3c3f187b1cc82-834x834.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000009.000186121.html": {
+"desc": "スウォッチ グループ ジャパン 株式会社 オメガ事業本部のプレスリリース（2026年11月16日 13時31分）「オメガブティック神戸」11月14日(土) グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/186121/9/186121-9-ee2dfa7ab4e33273fb58742ffb3d533a-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000010.000152796.html": {
+"desc": "株式会社プラスのプレスリリース（2026年11月2日 14時51分）農水産物直売所「産直市場よってってクロスモール近江八幡店」2026年11月18日（水）グランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/152796/10/152796-10-0e8e22b8ae66d1fe090f6b4e3b5e4249-1102x827.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000012.000057207.html": {
+"desc": "株式会社創縁舎のプレスリリース（2026年12月2日 09時39分）【京都・入場無料】全国の絶品グルメが集結！「新春全国絶品グルメナンバーワン決定戦」2027年1月8日〜11日、京都パルスプラザで開催決定！赤穂の牡蠣や有名ブランド牛、季節の果実など多数出店",
+"img": "https://prcdn.freetls.fastly.net/release_image/57207/12/57207-12-9baa39a35f7f92546273833582612a97-1536x1024.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000013.000140728.html": {
+"desc": "株式会社心斎亭のプレスリリース（2026年11月27日 15時10分）【兵庫・芦屋】国産の活鰻を炭火で焼き上げる「うなぎ心斎亭」が11月20日オープン！関西伝統の“地焼き”を芦屋の街へ",
+"img": "https://prcdn.freetls.fastly.net/release_image/140728/13/140728-13-0436cf257d3e019208b7a76614e41e79-2400x1600.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000013.000170107.html": {
+"desc": "チームラボ バイオヴォルテックス 京都 有限責任事業組合のプレスリリース（2026年10月16日 13時00分）チームラボ京都に、茶寮「Teahouse in a Sea of Light 一滴庵」がオープン。11月20日(金)から。",
+"img": "https://prcdn.freetls.fastly.net/release_image/170107/13/170107-13-5638f38ed084bf8c8db353502b5700a3-3000x2000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000015.000123772.html": {
+"desc": "二色の浜リバイバル・プロジェクトグループのプレスリリース（2026年11月19日 14時00分）府営二色の浜公園の「牡蠣小屋ブルーテラス」11月28日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/123772/15/123772-15-856aa59ad2005a69de2f3e1e49f79365-1200x800.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000017.000131985.html": {
+"desc": "株式会社鎌倉パスタのプレスリリース（2026年11月27日 11時00分）【京都初出店】熱々鉄板×スパゲッティ専門「TEPPAN SPAGHETTI BOOKHOME店」12月4日(金)オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/131985/17/131985-17-8f76a117c844f94d6c12127e16616709-1599x723.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000018.000132186.html": {
+"desc": "ジーピーエム株式会社のプレスリリース（2026年9月7日 13時00分）【姫路城下町・野里の古民家再生へ】精密機器販売を主力とするジーピーエムが古民家オーベルジュ事業に挑戦。「ロ -ROオーベルジュ姫路-」を11月15日に先行開業",
+"img": "https://prcdn.freetls.fastly.net/release_image/132186/18/132186-18-f1ae200871be2e0909fd4db074620a77-3600x2025.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000018.000153182.html": {
+"desc": "一般社団法人うめきたＭＭＯのプレスリリース（2026年11月6日 14時00分）うめきたの森開園後初、拡大したうめきた公園で楽しむクリスマスイベント「GRAND GREEN HOLIDAY 2026」開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/153182/18/153182-18-aadcf318b59ef0adc5e364e3bc08316d-899x504.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000020.000036349.html": {
+"desc": "朝陽物産株式会社のプレスリリース（2026年12月1日 11時00分）【12月9日オープン】滋賀県守山市に「伝説のすた丼屋 守山店」誕生！オープン3日間は「すた丼肉50％増量」キャンペーン開催！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36349/20/36349-20-3f2aa1a4243e4d7fe8f07d4a9403ab44-1731x909.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000021.000171307.html": {
+"desc": "VRChat Inc.のプレスリリース（2026年11月20日 15時00分）VRChat初の公式ポップアップストアが京都に登場！ 人気ワールドの体験や新作公式グッズの先行販売を12月5日より開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/171307/21/171307-21-d9936f81bb3b61232bc8754479abc538-3840x2160.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000022.000041271.html": {
+"desc": "HYPE株式会社のプレスリリース（2026年9月28日 14時40分）平安神宮隣に新たなクリエイティブ拠点が誕生 次世代のライブハウス体験・音楽カルチャーを京都から発信「TOKIO KYOTO」 2027年1月オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/41271/22/41271-22-dfc3363a8263d3c9a50e4c5310f60b05-1774x887.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000024.000003557.html": {
+"desc": "株式会社元林のプレスリリース（2026年12月3日 16時58分）【神戸三宮】顔認証で未成年の入場を防ぐ、利用者登録制の無料喫煙所「SMOKERS' PLACE BRIQUET CONFORT」2号店が12月4日（金）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/3557/24/3557-24-56fcfb719624603a9b061b39dc21ef5d-1000x1000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000024.000172290.html": {
+"desc": "ＮＴＴ都市開発ホテルマネジメント株式会社 カペラ京都のプレスリリース（2026年11月27日 14時00分）カペラ京都、開業以来初となるアフタヌーンティーを、フレンチブラッスリー「Lanterne（ランテーヌ）」にて11月28日より提供開始",
+"img": "https://prcdn.freetls.fastly.net/release_image/172290/24/172290-24-82601b0a46bbc21fe84cfaacdb913c3c-1600x900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000028.000089901.html": {
+"desc": "一般財団法人 雑賀技術研究所のプレスリリース（2026年11月18日 12時00分）【新店】国産こだわり食品の無料試食店。持続可能な「食の3重丸」認定製品のみ取り扱い",
+"img": "https://prcdn.freetls.fastly.net/release_image/89901/28/89901-28-789d26311b4cbf869fbc77cf648fb832-1360x768.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000032.000130273.html": {
+"desc": "repilates株式会社のプレスリリース（2026年10月19日 11時00分）【リピラティス】日生中央に12月1日新店舗OPEN！11月7日から店舗見学＆無料マシンピラティス体験を開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/130273/32/130273-32-c6d4499412f4c2126554948d13cb6609-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000033.000009913.html": {
+"desc": "バイチャリ株式会社のプレスリリース（2026年11月27日 10時00分）バイチャリ、大阪・心斎橋に\"買取特化型\"店舗を12月5日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/9913/33/9913-33-9a29f96fdd2fe179d78e1bc89c632280-2880x1560.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000033.000100460.html": {
+"desc": "株式会社CREA WORKSのプレスリリース（2026年12月1日 10時00分）大阪にアートとものづくりの複合施設「CREA BASE」が登場！築55年の古ビルを一棟再生",
+"img": "https://prcdn.freetls.fastly.net/release_image/100460/33/100460-33-c9a040d79d000870527cd2bf7227b42e-3760x2507.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000034.000029563.html": {
+"desc": "株式会社THANN ナチュラルのプレスリリース（2026年11月13日 11時00分）「THANN(タン)」阪急うめだ本店に期間限定ポップアップストアをオープン＜11月18日～3月22日＞",
+"img": "https://prcdn.freetls.fastly.net/release_image/29563/34/29563-34-6d4f827091a5b3b92fe9c99de0d60c04-1280x720.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000034.000070211.html": {
+"desc": "株式会社近鉄リテーリングのプレスリリース（2026年11月17日 15時30分）【大和西大寺駅ナカ】シビレる辛さが人気の『幸福麻婆豆腐の店』が11月20日リニューアル！テーブル席新設で複数名でもゆったりお食事が可能に。自家製麻辣椒のシビレる辛さがクセになる「幸福麻辣唐揚」も新登場",
+"img": "https://prcdn.freetls.fastly.net/release_image/70211/34/70211-34-55ac5ba83bb8f4ddd843ce60ffa7541e-1920x1440.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000044.000093283.html": {
+"desc": "株式会社エムエスエンタープライズのプレスリリース（2026年11月19日 11時22分）クリスマスポップアップストア「IGIN APPLE HOLIDAY」大阪・東京で開催決定！11月20日(金)より入場整理券の先着受付開始",
+"img": "https://prcdn.freetls.fastly.net/release_image/93283/44/93283-44-1acf9181ddb037861e032a58279c5c67-3900x2600.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000048.000152950.html": {
+"desc": "株式会社天一食品商事のプレスリリース（2026年11月13日 10時00分）【天下一品】『天下一品 橿原曲川店』が2026年11⽉13日(金)にオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/152950/48/152950-48-ae17700d13667121eb19071b0a8ebfae-834x605.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000051.000033002.html": {
+"desc": "株式会社コズミックホールディングスのプレスリリース（2026年11月20日 13時56分）【NEW OPEN！】いつでもハイボール税込198円 × 鉄板料理！3種の「秘伝の調味料」で楽しむ『鉄板料理 まじめや 三宮センタープラザ店』が11月20日（金）16時オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/33002/51/33002-51-ccaed9b33850c62d12353ebc5d7ea1c4-960x720.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000052.000117222.html": {
+"desc": "voco大阪セントラルのプレスリリース（2026年11月24日 17時00分）【voco大阪セントラル】12月1日より「LOKAL HOUSE」ディナーメニューがリニューアル。「大阪らしさ×イタリアン」を自由に愉しむフリースタイルへ",
+"img": "https://prcdn.freetls.fastly.net/release_image/117222/52/117222-52-1ff3febe1ca592279fd3002fdc9eb6ce-1980x1151.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000052.000120926.html": {
+"desc": "株式会社中澤ホールディングスのプレスリリース（2026年11月13日 10時00分）＜神戸市 初出店＞スウェーデン発「BYREDO」が神戸BALに11月27日（金）OPEN",
+"img": "https://prcdn.freetls.fastly.net/release_image/120926/52/120926-52-723d377871a178238060d430938a75df-2160x2160.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000053.000033002.html": {
+"desc": "株式会社コズミックホールディングスのプレスリリース（2026年11月12日 11時58分）【肉のエサカ住道店】１１月２３日（月）閉店！！今までのご愛顧に感謝を込めて「閉店特価感謝セール」を11月13日(金)より10日間開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/33002/53/33002-53-f2ea111f0ac1a553ddcc052c9a473b12-3579x2552.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000054.000078354.html": {
+"desc": "株式会社モンシェールのプレスリリース（2026年11月25日 16時00分）モンシェールの新ブランド「堂島ロール Canvas」が大丸梅田店に12月1日グランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/78354/54/78354-54-2d94b634fadf5f992e841242305a665f-3900x3029.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000055.000033002.html": {
+"desc": "株式会社コズミックホールディングスのプレスリリース（2026年11月21日 10時30分）【11月23日オープン】海鮮居酒屋「魚舟」が大阪・京橋に初出店。名物「雲海造り盛り」と地酒を個室で",
+"img": "https://prcdn.freetls.fastly.net/release_image/33002/55/33002-55-e24532d93b8d6c262a83786999f48001-1200x675.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000057.000033002.html": {
+"desc": "株式会社コズミックホールディングスのプレスリリース（2026年11月22日 10時10分）親子で「飯汁魚でお腹いっぱいの幸せ」。みつぼしや アリオ八尾店、12月23日（水）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/33002/57/33002-57-9a4d4f98d266da1feed36edcda28f602-1200x675.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000058.000090064.html": {
+"desc": "有限会社フィルター・インクのプレスリリース（2026年11月18日 12時00分）TVアニメ「きみが死ぬまで恋をしたい」POP UP STORE 開催決定！",
+"img": "https://prcdn.freetls.fastly.net/release_image/90064/58/90064-58-5501998d6cdd7f987e4385bfc263a6fa-3900x2759.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000068.000185678.html": {
+"desc": "株式会社SAKIGAKEホールディングスのプレスリリース（2026年11月10日 10時00分）【ラーメン魁力屋】京都北白川 ラーメン魁力屋「神戸森友店」(兵庫県神戸市)が2026年11月17日(火)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/185678/68/185678-68-34fe240fd83c3a09f6985e522d1f99c8-800x410.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000069.000117228.html": {
+"desc": "株式会社メゾン・キツネ・ジャパンのプレスリリース（2026年11月27日 11時44分）【Café Kitsuné】 新業態「Matcha Kitsuné」日本初となる店舗が12月4日（金）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/117228/69/117228-69-eea1f1cce5a7c9d4c3a0a3f1587b94ed-3900x3120.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000072.000185678.html": {
+"desc": "株式会社SAKIGAKEホールディングスのプレスリリース（2026年11月12日 10時30分）【ラーメン魁力屋】京都北白川 ラーメン魁力屋「セブンパーク天美店」(大阪府松原市)が2026年11月19日(木)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/185678/72/185678-72-8b59154918b9fca031678778b3a37e6b-800x410.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000075.000030897.html": {
+"desc": "EXPO観覧車合同会社のプレスリリース（2026年11月18日 11時00分）＜営業再開日のご案内＞日本一の高さを誇る大観覧車「OSAKA WHEEL(オオサカホイール)」は、2026年12月15日（火）リニューアルオープンします",
+"img": "https://prcdn.freetls.fastly.net/release_image/30897/75/30897-75-b086688647115899324a2f0783a0c75e-2396x1568.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000077.000039334.html": {
+"desc": "株式会社エンリッション（ENRISSION Inc.）のプレスリリース（2026年11月25日 11時30分）同志社女子大学京田辺キャンパスに「知るカフェ」がオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/39334/77/39334-77-5664a458182bf31daaa27a103ac268b1-960x359.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000079.000086690.html": {
+"desc": "株式会社二葉企画のプレスリリース（2026年11月13日 18時00分）【情報解禁】「PUNKS△TRIANGLE」POP UP SHOPが東京・大阪の2箇所で開催決定！",
+"img": "https://prcdn.freetls.fastly.net/release_image/86690/79/86690-79-7dfd572da18589bec56a0bea44fc6489-1080x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000084.000085131.html": {
+"desc": "株式会社 保志のプレスリリース（2026年12月1日 12時00分）【大阪・あべのハルカス期間限定出店】会津の老舗が手掛ける、現代の暮らしに溶け込む新しい祈りのかたち「厨子屋 銀座本店」ポップアップストアを明日12月2日より開催。",
+"img": "https://prcdn.freetls.fastly.net/release_image/85131/84/85131-84-30a14b26e19ba991e53850883fa79295-2160x2700.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000098.000066920.html": {
+"desc": "PANDORA Jewelry Japan株式会社のプレスリリース（2026年11月17日 10時00分）パンドラ、12月1日（火）大阪・梅田に「Pandora Osaka LUCUA 1100店」をオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/66920/98/66920-98-fb91c0d09ced219b94106d1f70f78c5d-3000x2120.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000105.000140622.html": {
+"desc": "クラークスジャパン株式会社のプレスリリース（2026年11月19日 18時00分）西日本3店舗目となる新コンセプトストア「クラークス エキスポシティ店」2026年11月20日（金）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/140622/105/140622-105-21f851bae9f1e6f1a91c16cb7f559f9a-890x447.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000105.000143963.html": {
+"desc": "株式会社SENKAのプレスリリース（2026年11月24日 14時46分）【NEW OPEN】「買取専科 マックスバリュ瓢箪山店」が11月24日(火)にオープンいたしました！",
+"img": "https://prcdn.freetls.fastly.net/release_image/143963/105/143963-105-a147fdcc0d310cf935ca201b04307213-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000110.000054560.html": {
+"desc": "株式会社スタンドケイのプレスリリース（2026年11月25日 07時00分）阿倍野の街に、冬の海鮮フェスがやってきた！「出張牡蠣小屋 かき太鼓 あべのキューズモール店」が11月27日(金)冬季限定オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/54560/110/54560-110-e282771dfb1538ae66354c184b0a008d-1240x1753.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000110.000115219.html": {
+"desc": "東急リバブル株式会社のプレスリリース（2026年11月30日 14時00分）店舗の新規開設に関するお知らせ売買仲介店舗 『淀屋橋センター』を12月1日（火）にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/115219/110/115219-110-36f953c014f057300d98aea350d7a58d-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000111.000143963.html": {
+"desc": "株式会社SENKAのプレスリリース（2026年12月3日 11時20分）【NEW OPEN】「買取専科 コープみずほ台店」が12月3日(木)にオープンいたしました！",
+"img": "https://prcdn.freetls.fastly.net/release_image/143963/111/143963-111-cd8155f5e80acc79ed816b0fc64b4e5b-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000113.000019066.html": {
+"desc": "株式会社オリィ研究所のプレスリリース（2026年11月25日 11時00分）関西初「OrySNACK Kyoto」常設店が12月4日（金）オープン、予約受付スタート！",
+"img": "https://prcdn.freetls.fastly.net/release_image/19066/113/19066-113-a882bfd5ddb1f5efe0851fae61bcb767-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000117.000104161.html": {
+"desc": "株式会社カナダグースジャパンのプレスリリース（2026年11月24日 10時10分）カナダグース、大阪・心斎橋にフラッグシップストアをオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/104161/117/104161-117-15cb11dfd3acee5791f0aded35a4c965-1805x2257.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000128.000068880.html": {
+"desc": "株式会社IDEABLE WORKSのプレスリリース（2026年11月26日 12時00分）大阪駅直結ＫＩＴＴＥ 大阪２階 地域とつながる＠ＪＰ Ｃａｆｅに、アートとの出会いの場を。『NISHIUMEDA HACKK TAG GALLERY』が常設オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/68880/128/68880-128-85f1d53e9dd35edb1468bad72e4bf49d-2368x1412.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000136.000148433.html": {
+"desc": "メモリーテックつくば株式会社のプレスリリース（2026年11月27日 12時00分）昭和から令和まで“全女子”歓喜！ 京都ポルタで「サン宝石フェア」期間限定開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/148433/136/148433-136-c6cc8b9d02edc4860c6b81e049aaa696-1080x1350.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000142.000036360.html": {
+"desc": "グレイス株式会社のプレスリリース（2026年11月18日 11時00分）【新店舗オープン】台湾朝食専門店「wanna manna」待望の旗艦店が大阪・梅田に12月2日（水）グランドオープン。メディア向け試食会を12月1日（火）に開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/36360/142/36360-142-fba04004309ef252e3641e6811147834-2048x1426.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000145.000074811.html": {
+"desc": "株式会社Juiceのプレスリリース（2026年10月23日 12時00分）ちいかわパークストア、大阪・LUCUA SOUTHに2026年11月24日（火）GRAND OPEN！",
+"img": "https://prcdn.freetls.fastly.net/release_image/74811/145/74811-145-1d0a3f0a98148b0c738d8472a49d1683-1240x1240.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000146.000074811.html": {
+"desc": "株式会社Juiceのプレスリリース（2026年11月10日 18時30分）「ナガノマーケット UMEDA」大阪・LUCUA SOUTHに2026年11月24日（火）GRAND OPEN！",
+"img": "https://prcdn.freetls.fastly.net/release_image/74811/146/74811-146-cb67d2a31c52f7174a24bd9387ce24db-1240x1240.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000160.000076595.html": {
+"desc": "株式会社NANKAIのプレスリリース（2026年11月25日 14時41分）堺東駅直結の新たな商業施設「HiViE（ヒビエ）堺東」始動!１階「ライフ」のオープンが２０２６年１２月９日に決定しました-２０２７年春のグランドオープンに向け、出店店舗が続々決定-",
+"img": "https://prcdn.freetls.fastly.net/release_image/76595/160/76595-160-62df0a9ddde26e9d1382f6c0ec5bc8af-1500x1060.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000167.000045781.html": {
+"desc": "株式会社クリエイティブヨーコのプレスリリース（2026年11月16日 12時00分）TVアニメ放送で注目が高まる『しろたん』西日本初の旗艦店「しろたんふんわりストア ルクア サウス店」2026年11月24日（火）グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/45781/167/45781-167-c6f5fe761eaba7884fc480ee6038c48e-1280x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000168.000042376.html": {
+"desc": "株式会社七葉のプレスリリース（2026年11月12日 10時00分）日本発「もちバブルティー」って！？もちもち新食感の抹茶ラテが京都に登場！nana’s green teaの新ティースタンド「THIS IS MATCHA™」12月9日（水）京都駅前に1号店オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/42376/168/42376-168-52766b3067e6c5b651744433c9f2da3b-3900x2574.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000186.000035374.html": {
+"desc": "株式会社 寺子屋のプレスリリース（2026年10月28日 10時00分）テイクアウトショップ「ちいかわベビーカステラ 京都錦店」が11月18日(水)、錦市場にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/35374/186/35374-186-73b194c7bfc6c002210b06afc3cc0b45-1000x600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000189.000177867.html": {
+"desc": "株式会社クリエイト・レストランツ・ホールディングスのプレスリリース（2026年11月19日 14時00分）お得がいっぱい！浜焼き体験の新定番「魚串焼」が登場！11月24日（火）【磯丸水産】グランドメニューリニューアル",
+"img": "https://prcdn.freetls.fastly.net/release_image/177867/189/177867-189-83c032394763ecbea177aeb9416e270f-2576x1464.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000191.000049020.html": {
+"desc": "株式会社ギフトパッドのプレスリリース（2026年11月30日 13時30分）ほしいも王国・茨城が本気でやってきた！約100種類が集結する『ほしいもだっぺ。』12月1日（火）～Giftpad space@KITTE大阪に期間限定オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/49020/191/49020-191-edeb4285664693ceb82246705a375eb8-802x800.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000202.000049183.html": {
+"desc": "S.H.N株式会社のプレスリリース（2026年11月25日 11時00分）【大阪4号店】手羽先自慢のエンタメ系居酒屋『居酒屋革命 酔っ手羽』が12月3日（木）にJR高槻駅前にオープン！当日は生ビールが1円！",
+"img": "https://prcdn.freetls.fastly.net/release_image/49183/202/49183-202-4c5fbfa5a0ce7603cb8f504d6c64472b-1740x811.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000204.000081179.html": {
+"desc": "株式会社ワールドフィットのプレスリリース（2026年11月30日 19時00分）CRONOS、2026年12月1日（火）大阪・梅田「ルクア イーレ」に「CRONOS LUCUA 1100店」をグランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/81179/204/81179-204-73b4aa5e5ad397d6a42698640ea6940b-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000211.000036736.html": {
+"desc": "株式会社LAVA Internationalのプレスリリース（2026年11月25日 11時00分）【野田阪神駅7番出口徒歩4分の好立地】に新規出店！「マシンピラティススタジオRintosull野田店」が2027年2月1日(月)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36736/211/36736-211-597a5ff39a39547c68ef78419a2e2528-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000214.000036736.html": {
+"desc": "株式会社LAVA Internationalのプレスリリース（2026年11月25日 11時00分）【滋賀県野洲市に初出店】「マシンピラティススタジオRintosullアル・プラザ野洲店」が2027年2月1日(月)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36736/214/36736-214-597a5ff39a39547c68ef78419a2e2528-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000215.000036736.html": {
+"desc": "株式会社LAVA Internationalのプレスリリース（2026年11月25日 11時00分）【京都府亀岡市に初出店】「マシンピラティススタジオRintosullアル・プラザ亀岡店」が2027年2月1日(月)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36736/215/36736-215-597a5ff39a39547c68ef78419a2e2528-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000216.000036736.html": {
+"desc": "株式会社LAVA Internationalのプレスリリース（2026年11月25日 11時00分）【JR吹田駅直結】に新規出店！「マシンピラティススタジオRintosull吹田店」が2027年2月1日(月)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36736/216/36736-216-597a5ff39a39547c68ef78419a2e2528-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000217.000036736.html": {
+"desc": "株式会社LAVA Internationalのプレスリリース（2026年11月25日 11時00分）【無料駐車場完備、ビバモール美原南インター内】に新規出店！「マシンピラティススタジオRintosullビバモール美原南インター店」が2027年2月1日(月)にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/36736/217/36736-217-597a5ff39a39547c68ef78419a2e2528-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000226.000067867.html": {
+"desc": "株式会社グラニフのプレスリリース（2026年10月8日 12時00分）京都・四条河原町に、関西エリア初のグラニフ旗艦店が登場！「グラニフ京都」、2026年11月19日(木)グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/67867/226/67867-226-02c5c81171a44487b767eafbb6101b5b-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000232.000050120.html": {
+"desc": "株式会社カトープレジャーグループのプレスリリース（2026年11月27日 18時30分）光と⾳楽が融合する 京都・るり渓の共感覚イルミネーション「KYOTO ILLUMINATION SYNESTHESIA HILLS」が12⽉15⽇リニューアルオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/50120/232/50120-232-441a7d9f9edb13d7d582903a9c73442a-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000232.000058006.html": {
+"desc": "株式会社アップガレージグループのプレスリリース（2026年11月11日 10時00分）新店舗情報！「アップガレージライダースナップス東大阪店」2026年11月28日オープンのお知らせ",
+"img": "https://prcdn.freetls.fastly.net/release_image/58006/232/58006-232-9ca96d09dce02686093adcf4ef474bd3-1200x600.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000267.000030735.html": {
+"desc": "株式会社リカーマウンテンのプレスリリース（2026年11月19日 12時00分）大阪・難波エリアに酒類専門店「リカーマウンテン なんば店」が2026年12月10日(木)グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/30735/267/30735-267-46a361e69ed1e62341fd3410d6811f5b-640x426.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000269.000030735.html": {
+"desc": "株式会社リカーマウンテンのプレスリリース（2026年11月26日 12時00分）京都最大級の繫華街 四条通に酒類専門店「リカーマウンテン 京都四条通店」が2026年12月17日(木)グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/30735/269/30735-269-c06ac691d63c17bf63bb92b3254754dd-640x426.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000269.000054899.html": {
+"desc": "株式会社ビオスタイルのプレスリリース（2026年12月3日 11時06分）京都発のパティスリーブランド「RAU」店舗を12月8日にリニューアルオープン ～“日常に寄り添うブーランジェリー・パティスリー”へ進化～",
+"img": "https://prcdn.freetls.fastly.net/release_image/54899/269/54899-269-19466e225d6c9fe1771d3665059ccb40-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000288.000040849.html": {
+"desc": "ユーアールエー株式会社のプレスリリース（2026年11月17日 13時00分）看板メニューがお店の名前に。淡路島東海岸・waSTEP AWAJISHIMAの生パスタ専門店「釜玉カルボ」が、2026年11月20日(金)リニューアルオープン。",
+"img": "https://prcdn.freetls.fastly.net/release_image/40849/288/40849-288-3626658313ac8d9d4a73d1b363045f66-1500x1000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000306.000010635.html": {
+"desc": "合同会社 PVHジャパンのプレスリリース（2026年11月13日 15時00分）トミー ヒルフィガーが国内店舗として初となる新たなグローバルストアコンセプトを採用した店舗を大阪・心斎橋にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/10635/306/10635-306-5e0873fb3fe1afdba2ea5e2e1dd7b6a6-2024x2700.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000310.000059385.html": {
+"desc": "ファーストキッチン株式会社のプレスリリース（2026年11月27日 14時00分）ウェンディーズのコラボ店 神戸・三宮に初オープン！ウェンディーズ・ファーストキッチン神戸三宮店12/16開店",
+"img": "https://prcdn.freetls.fastly.net/release_image/59385/310/59385-310-a7ea1a5bda82fa15971ebdf991d4181a-840x507.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000321.000100939.html": {
+"desc": "株式会社ClaN Entertainmentのプレスリリース（2026年11月14日 22時30分）2026年12月1日(火)より、スマートフォンゲーム『リバースブルー×リバースエンド』のPOP UP SHOPが京都IP書店で開催決定！！",
+"img": "https://prcdn.freetls.fastly.net/release_image/100939/321/100939-321-6094f6045536213a18b43b147de9e4a1-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000335.000010893.html": {
+"desc": "株式会社ネクステージのプレスリリース（2026年12月2日 11時00分）奈良県内初の「総合店」を出店！ 「ネクステージ桜井店」が12月12日（土）グランドオープン ～奈良県内３店舗目となる店舗が桜井市に誕生～",
+"img": "https://prcdn.freetls.fastly.net/release_image/10893/335/10893-335-54f0243e32bcd0fad30752ace7f014f0-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000337.000045515.html": {
+"desc": "愛眼株式会社のプレスリリース（2026年11月20日 11時00分）「メガネの愛眼 イオンモール日根野店」が2026年11月20日(金)にリニューアルOPEN！",
+"img": "https://prcdn.freetls.fastly.net/release_image/45515/337/45515-337-eb00f38840c373b118ef4e488ed9dbaa-2000x1207.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000340.000086964.html": {
+"desc": "株式会社エルティーアールのプレスリリース（2026年11月26日 12時08分）TVアニメ『葬送のフリーレン』のテーマカフェが東京・大阪で開催決定！「葬送のフリーレンCafe ～Winter Journey～」期間限定オープン！！",
+"img": "https://prcdn.freetls.fastly.net/release_image/86964/340/86964-340-b81b97a655a236a08acfce55f8f81af2-1200x600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000350.000051381.html": {
+"desc": "株式会社ジーアイビーのプレスリリース（2026年12月1日 18時58分）【ブルースカイランドリー】2026年12月 全国11店舗を新規OPEN 全国450店舗突破へ",
+"img": "https://prcdn.freetls.fastly.net/release_image/51381/350/51381-350-e901890ba7ba53eae0a2127d9839db0e-1200x600.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000367.000010541.html": {
+"desc": "株式会社ムーンスターのプレスリリース（2026年11月12日 11時00分）関西初、ムーンスターの旗艦店「MOONSTAR KYOTO」が11月13日（金）にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/10541/367/10541-367-e1dfc9ea8198ee10dedbcad7e28fa620-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000436.000084599.html": {
+"desc": "株式会社ワッツのプレスリリース（2026年11月21日 10時00分）和歌山県和歌山市に新店舗オープン！「ワッツウィズ 和歌山北ディオ店」でお得な生活を。",
+"img": "https://prcdn.freetls.fastly.net/release_image/84599/436/84599-436-65f8f5b47df80304af491831d9a9520c-555x416.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000442.000038980.html": {
+"desc": "株式会社ビーケー・ジャパンのプレスリリース（2026年11月6日 11時00分）バーガーキング®が全国400店を突破！福島県に初上陸！11月27日オープンの福島県伊達市「イオンモール伊達店」含め11月から12月中旬に一挙16店を新規出店！2028年600店舗に向けて出店を加\u0000\u0000速！",
+"img": "https://prcdn.freetls.fastly.net/release_image/38980/442/38980-442-b2f89145c7bb0b03a20e8f0c95a9fdef-1280x720.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000450.000084599.html": {
+"desc": "株式会社ワッツのプレスリリース（2026年12月4日 10時00分）兵庫県加古川市に新店舗オープン！「ワッツウィズ 神野フーディーズ店」でお得な生活を。",
+"img": "https://prcdn.freetls.fastly.net/release_image/84599/450/84599-450-b0da008d0ed212c33639ca8a9558a636-555x416.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000460.000017032.html": {
+"desc": "株式会社TOAIのプレスリリース（2026年11月27日 13時00分）ジャンカラ運営のTOAI、全席加熱式タバコ喫煙可能のカフェ型ワークスペース「おしごとカフェ梅田店」を11月27日（金）に新規オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/17032/460/17032-460-a216baba94815b51031b25e358c07c31-2070x646.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000461.000021989.html": {
+"desc": "株式会社ジェイアール西日本伊勢丹のプレスリリース（2026年11月20日 10時30分）梅田の中心地で12月1日OPEN！ルクア大阪内 イセタン各ショップ 新規オープン＆リニューアル",
+"img": "https://prcdn.freetls.fastly.net/release_image/21989/461/21989-461-73cad1d80364e0f9fd89cc900917ab44-1459x1250.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000463.000025087.html": {
+"desc": "株式会社バルニバービのプレスリリース（2026年12月1日 11時00分）【淡路島最南端・本日12月1日開業】瀬戸内海を望む山頂に浮かぶ全14室の円環建築、南あわじの自然と食を味わう「BE WANDERLUST HOTEL」誕生",
+"img": "https://prcdn.freetls.fastly.net/release_image/25087/463/25087-463-3aa0087f6e997621b8516a4e1f045124-3900x2191.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000486.000010201.html": {
+"desc": "西川株式会社のプレスリリース（2026年11月27日 15時40分）オーダーメイドで理想の眠りを叶える、関西最大級ラグジュアリー旗艦店「nishikawa shop ヒルトンプラザ大阪イースト」11月28日(土)グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/10201/486/10201-486-bfe489212eb9b339d699513f388a61b6-1448x1086.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000502.000080252.html": {
+"desc": "株式会社いーふらんのプレスリリース（2026年11月20日 17時10分）【新店舗】高価買取おたからやが大阪府和泉市の「アクロスプラザ和泉観音寺」に進出！｜「高価買取おたからやアクロスプラザ和泉観音寺店」2026年11月20日（金）オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/80252/502/80252-502-8766bed5fb46d321997062d95d29a4ab-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000506.000080252.html": {
+"desc": "株式会社いーふらんのプレスリリース（2026年11月27日 10時40分）【新店舗】いーふらん、大阪府柏原市に「高価買取おたからや柏原本郷店」を出店！｜2026年11月23日（月）オープン！｜金・腕時計・ブランドバッグなどの査定・買取は「高価買取お\u0000たからや」へ！",
+"img": "https://prcdn.freetls.fastly.net/release_image/80252/506/80252-506-cf1a5b122f45e128977cdd64c946f72a-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000522.000066361.html": {
+"desc": "株式会社ナルミヤ・インターナショナルのプレスリリース（2026年10月30日 15時00分）ナルミヤキャラクターズの西日本フラッグシップストア「NARUMIYA HAPPY PARK」が2026年11月24日（火）LUCUA SOUTH（ルクア サウス）にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/66361/522/66361-522-d8902794f2f1e1cbcdf83acc681389ba-1080x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000524.000080252.html": {
+"desc": "株式会社いーふらんのプレスリリース（2026年12月4日 09時40分）【新店舗】高価買取おたからやが大阪府豊中市の「イオンタウン豊中緑丘」に進出！｜「高価買取おたからやイオンタウン豊中緑丘店」2026年11月28日（土）オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/80252/524/80252-524-67899af011ef21ad70987602e6a4192a-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000544.000159118.html": {
+"desc": "株式会社バンダイナムコエクスペリエンスのプレスリリース（2026年11月17日 10時00分）バンダイナムコグループ各社のオフィシャルショップ4店舗が大阪梅田に登場 LUCUA SOUTH（ルクア サウス）に12月4日(金)オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/159118/544/159118-544-f3e576765157fc243a1137bfd21acfdd-1531x1027.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000547.000159118.html": {
+"desc": "株式会社バンダイナムコエクスペリエンスのプレスリリース（2026年11月19日 13時00分）バンダイ公式の「ガシャポン®」大型専門店が登場 『ガシャポンバンダイオフィシャルショップ』イズミヤSC西神戸店 2026年11月20日(金)オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/159118/547/159118-547-b9bd59d55f23cac35b75334e50b3213a-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000563.000159118.html": {
+"desc": "株式会社バンダイナムコエクスペリエンスのプレスリリース（2026年12月2日 13時00分）バンダイ公式の「ガシャポン®」大型専門店 『ガシャポンバンダイオフィシャルショップ』ビバシティ彦根店 2026年12月4日(金)オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/159118/563/159118-563-2c4602665747aad0bd2f93a986fc8514-3000x2250.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000564.000159118.html": {
+"desc": "株式会社バンダイナムコエクスペリエンスのプレスリリース（2026年12月2日 11時00分）大阪・梅田に『namcoルクア サウス店』12月4日(金)オープン さまざまなキャラクターと出会えるクレーンゲームを展開",
+"img": "https://prcdn.freetls.fastly.net/release_image/159118/564/159118-564-b9961d0064574bb5b41f7a60dea0da06-1531x1027.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000569.000159118.html": {
+"desc": "株式会社バンダイナムコエクスペリエンスのプレスリリース（2026年12月4日 11時00分）バンダイ公式の「ガシャポン®」専門店が登場 『ガシャポンバンダイオフィシャルショップ』駿河屋 滋賀草津店 2026年12月11日(金)オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/159118/569/159118-569-1f652a2191c5d937b7f8ae1ad369a540-3000x2250.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000620.000003280.html": {
+"desc": "ソラーレ ホテルズ アンド リゾーツ株式会社のプレスリリース（2026年11月25日 15時00分）2027年2月1日開業、ソラーレホテルズ『BRACKETS edited by Kyoto Shijo』の宿泊予約受付を開始",
+"img": "https://prcdn.freetls.fastly.net/release_image/3280/620/3280-620-b4d0053731f384f1d0f5d48ab3c128f1-3900x2921.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000661.000003876.html": {
+"desc": "フェンディ・ジャパン合同会社のプレスリリース（2026年11月16日 18時00分）フェンディ、新旗艦店「フェンディ 心斎橋店」のグランドオープンを記念し、限定商品と特別なパーソナライゼーションサービスを展開",
+"img": "https://prcdn.freetls.fastly.net/release_image/3876/661/3876-661-68cefe776e674ad5e1a89c58200cf0a3-1383x641.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000666.000003876.html": {
+"desc": "フェンディ・ジャパン合同会社のプレスリリース（2026年11月30日 17時09分）フェンディ、大阪に旗艦店「フェンディ 心斎橋店」をグランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/3876/666/3876-666-de90cb67d2d8d9b1ab5ec1bf31258cfa-949x401.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000678.000040747.html": {
+"desc": "株式会社ヴァンドームヤマダのプレスリリース（2026年12月1日 18時50分）【LAH】大阪駅直結のファッションビル「ルクア イーレ」に12月1日(火)新店舗オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/40747/678/40747-678-a6aee9d4a9e42753b18548611a0e8e57-1200x1500.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000706.000073415.html": {
+"desc": "株式会社CRAZY BUMPのプレスリリース（2026年11月18日 12時00分）★イベント情報★今年も日本のどこかで“誰かの叫び”が残響するするする…。『伊藤潤二 POP UP STORE “残叫”』12月10日(木)よりハンズ心斎橋店、京阪百貨店守口店で狂おしいほどに開催決定！",
+"img": "https://prcdn.freetls.fastly.net/release_image/73415/706/73415-706-6be878087359d7667a296b91109130cc-1166x1649.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000807.000041274.html": {
+"desc": "カンロ株式会社のプレスリリース（2026年11月18日 14時00分）SNSで話題の次世代食感グミ「グミッツェル」など大人気商品を販売 カンロ直営店「ヒトツブカンロ」を大阪 梅田に期間限定オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/41274/807/41274-807-19c3beb3778b6d40c091ca39e190766c-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000853.000002319.html": {
+"desc": "エルソニック株式会社のプレスリリース（2026年11月27日 14時10分）和歌山県内初出店！全品390円（税込429円）でキャラクターの限定アイテムを展開する「サンキューマート」がイオンモール和歌山に期間限定オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/2319/853/2319-853-602688e044d407c0dadb862ddface170-1600x900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000922.000061261.html": {
+"desc": "株式会社エンドレスのプレスリリース（2026年11月20日 11時01分）イオンモール草津にアクセサリーショップ『LUNA EARTH』が2026年11月27日（金）オープン！330円（税込）から楽しめる、金具の素材やデザインにこだわったアクセサリーが豊富な全国展開",
+"img": "https://prcdn.freetls.fastly.net/release_image/61261/922/61261-922-e1b1d5b4cf37c3f52f92640947f7e55f-3900x2193.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000923.000017692.html": {
+"desc": "西日本鉄道株式会社のプレスリリース（2026年4月20日 18時51分）～「SOLARIA」ブランド大阪初進出～「ソラリア西鉄ホテル大阪本町」2026年12月18日開業",
+"img": "https://prcdn.freetls.fastly.net/release_image/17692/923/17692-923-531bfaf03f15b40f9b4eaa654aa23a4c-1657x949.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000924.000063811.html": {
+"desc": "Foot Locker atmos Japan合同会社のプレスリリース（2026年11月19日 12時32分）『atmosルクア大阪店』2026年11月19日にリニューアルオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/63811/924/63811-924-d9fc65d24dfb2248305fade6ef89673d-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000982.000099150.html": {
+"desc": "株式会社NIJINのプレスリリース（2026年12月1日 15時00分）【12月6日・兵庫県川西市】不登校支援のNIJIN、「学校以外の学びの価値」を伝えるブースを出店",
+"img": "https://prcdn.freetls.fastly.net/release_image/99150/982/99150-982-5dd5da7b9cbb6bc0e89285cb1a49e1e7-1672x941.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001019.000028066.html": {
+"desc": "株式会社カワサキモータースジャパンのプレスリリース（2026年12月2日 14時00分）「モノづくり」や「ラグビー」で有名な東大阪市にある「カワサキ プラザ東大阪」が2026年11月28日（土）にリニューアルオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/28066/1019/28066-1019-247c220f0616928093aa84a64610d9cc-3591x2693.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001027.000018225.html": {
+"desc": "株式会社ビーズインターナショナルのプレスリリース（2026年11月24日 09時00分）ヴィンテージTシャツとミリタリーの専門店「anytee」とウィメンズセレクトショップ「ROSE BUD」がコラボレーション",
+"img": "https://prcdn.freetls.fastly.net/release_image/18225/1027/18225-1027-83325a3b5a58d74beda786504e21f9d4-1080x1350.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001053.000007950.html": {
+"desc": "株式会社IBJのプレスリリース（2026年12月2日 10時45分）IBJ直営結婚相談所「IBJメンバーズ」、12月2日より「審査制×定員制」へ全面リニューアル",
+"img": "https://prcdn.freetls.fastly.net/release_image/7950/1053/7950-1053-f0a6773b7dc1bdd0086cc4884accdc4d-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001062.000055569.html": {
+"desc": "株式会社バンダイのプレスリリース（2026年11月13日 10時32分）「STRICT-G」が大阪・ルクア サウスに11月24日よりグランドオープン！限定品の販売や、プレゼントキャンペーンも実施",
+"img": "https://prcdn.freetls.fastly.net/release_image/55569/1062/55569-1062-0cfd395def6cd8aa521f17c7099c0c45-1950x1109.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001074.000122416.html": {
+"desc": "SRSホールディングス株式会社のプレスリリース（2026年11月25日 08時00分）【牛ノ福】「ビフテキ牛ノ福・厨房さと 東大阪店」を2026年11月25日（水）にグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/122416/1074/122416-1074-2c1e6dc733dc6d0035c312dd0b25a2ae-2400x1600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001084.000122416.html": {
+"desc": "SRSホールディングス株式会社のプレスリリース（2026年11月27日 08時00分）【玉子焼・お出汁ひまわり】京都エリアに新店舗！アルプラザ宇治東店を2026年11月28日（土）グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/122416/1084/122416-1084-a5495a59ce981940c8d99aee22ef4ea0-3900x2928.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001190.000014607.html": {
+"desc": "株式会社第一興商のプレスリリース（2026年11月26日 11時10分）創作料理と厳選した日本酒が堪能できる 全席個室「じぶんどき」神戸三宮駅前店を12月2日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/14607/1190/14607-1190-d62c1f01ce070b2d531ca89e638a8453-800x269.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001230.000034930.html": {
+"desc": "株式会社GENDA GiGO Entertainmentのプレスリリース（2026年11月17日 15時30分）関西初出店！「獲る楽しさ」が体感できるクレーンゲーム専門店「GiGOクレーンゲームオアシス ニッケパークタウン」2026年11月20日(金)グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/34930/1230/34930-1230-92aeafb4bb42e4f1e555529dff48a791-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001520.000006099.html": {
+"desc": "株式会社ジュンのプレスリリース（2026年11月11日 11時00分）「V.A. OSAKA」が2026年12月16日 (水) にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/6099/1520/6099-1520-cb26b6e7b754f80a9ab1fb5be06c5080-2032x1440.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001731.000018760.html": {
+"desc": "カルチュア・コンビニエンス・クラブ株式会社のプレスリリース（2026年11月24日 14時00分）サービスオフィス「AONA大阪梅田」が12月1日オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/18760/1731/18760-1731-89bd75a22ee0a5b29b7c5c9f32c8b83b-3900x2194.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001824.000018324.html": {
+"desc": "株式会社ロフトのプレスリリース（2026年9月3日 15時00分）【ロフト】2026年11月27日「イオンモールKYOTOロフト」オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/18324/1824/18324-1824-4cfe6841b580e8f573f3ba99e8704db4-700x700.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000001975.000009215.html": {
+"desc": "ワタミ株式会社のプレスリリース（2026年11月18日 11時00分）サブウェイ、地域に親しまれる「イオンモール神戸南」に出店！神戸市兵庫区の駅直結商業施設1階に『イオンモール神戸南店』11月25日（水）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/9215/1975/9215-1975-e66626343e773c6ac9c52bf7e638bca1-301x200.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002214.000025606.html": {
+"desc": "株式会社グレープストーンのプレスリリース（2026年11月27日 10時00分）【京都府初登場】「ちいかわ」×「東京ばな奈」のポップアップショップが期間限定OPEN！人気のバナナプリンケーキにエコバッグセットも",
+"img": "https://prcdn.freetls.fastly.net/release_image/25606/2214/25606-2214-bffa6d7b899fe8fc9ee9a3162c6d639a-1000x692.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002281.000022901.html": {
+"desc": "ベネリック株式会社のプレスリリース（2026年11月11日 13時00分）レゴⓇブロックの世界を体験できるブランドストアが大阪・ルクア サウスに出店！「レゴ®ストア 大阪 ルクア サウス店」が2026年11月24日(火)よりグランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/22901/2281/22901-2281-8749d8d2bb4fac782692553301e2387d-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002284.000022901.html": {
+"desc": "ベネリック株式会社のプレスリリース（2026年11月11日 12時00分）オフィシャルグッズがそろう「ハリー・ポッター マホウドコロ」関西初の常設店が誕生！「ハリー・ポッター マホウドコロ 大阪 ルクア サウス店」が2026年11月24日(火)よりオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/22901/2284/22901-2284-664057240d64b66884683554eb80c6bf-2000x825.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002417.000002734.html": {
+"desc": "株式会社テレビ東京ホールディングスのプレスリリース（2026年11月20日 13時00分）テレビ東京公式ショップが心斎橋PARCOに初登場！「テレ東本舗。with テレビ大阪」12月4日(金)より期間限定オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/2734/2417/2734-2417-f2e7047cdfa7bc56056bdad568eba2da-2000x2000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002481.000095753.html": {
+"desc": "西日本旅客鉄道株式会社のプレスリリース（2026年11月25日 15時06分）【(株)ジェイアール西日本デイリーサービスネット】12月２日（水）～12月15日（火）の期間、JR京都駅において「GOODSMILE POP UP STORE」を開催！",
+"img": "https://prcdn.freetls.fastly.net/release_image/95753/2481/95753-2481-c01e9bb9aa36b12f09db7ef8d8866e24-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002627.000005179.html": {
+"desc": "阪急阪神ホールディングス株式会社のプレスリリース（2026年11月20日 11時00分）大阪梅田で心ときめく、クリスマスを！ HEP FIVE × MOMOREI TWINKLE CHRISTMAS CAMPAIGN開催☆",
+"img": "https://prcdn.freetls.fastly.net/release_image/5179/2627/5179-2627-2fb40d9172f4763d985884645d37167f-567x400.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000002896.000020945.html": {
+"desc": "テレビ大阪株式会社のプレスリリース（2026年11月27日 13時00分）テレビ東京公式ショップが心斎橋PARCOに初登場！「テレ東本舗。with テレビ大阪 」12月 4日 (金)より期間限定オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/20945/2896/20945-2896-56522e2f5605dfa68658533e06f5f289-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000003571.000014431.html": {
+"desc": "株式会社阪急阪神百貨店のプレスリリース（2026年11月24日 14時00分）【阪急うめだ本店】ホリデーシーズンに着たい一式が揃う「ドルチェ&ガッバーナ」ポップアップストア “Hollywood & Diamonds” を12月2日(水)より開催",
+"img": "https://prcdn.freetls.fastly.net/release_image/14431/3571/14431-3571-ec339fd0d451eb2362b2a81e07438dfa-720x720.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000003998.000025003.html": {
+"desc": "株式会社 大丸松坂屋百貨店のプレスリリース（2026年10月13日 10時00分）★【続報】大阪初出店「ヤマダストアー大阪 梅田店」12月12日（土）オープン決定！大丸梅田店の地下2階に、約800坪の大型店舗が誕生！",
+"img": "https://prcdn.freetls.fastly.net/release_image/25003/3998/25003-3998-a5d83226178c6befedaec264bc464583-463x310.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000004032.000025003.html": {
+"desc": "株式会社 大丸松坂屋百貨店のプレスリリース（2026年11月13日 11時30分）★【大丸梅田店・食品フロアリニューアル、いよいよ完成へ】新しい大阪・梅田土産が続々オープン！ 注目の５店舗が12月1日（火）に勢ぞろい！～全国初の新ブランドや関西初常設店、実演型ショップも～",
+"img": "https://prcdn.freetls.fastly.net/release_image/25003/4032/25003-4032-3ec07c7162c6fe9cfd1f2b8e96310a47-900x600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000004647.000018505.html": {
+"desc": "株式会社マッシュホールディングスのプレスリリース（2026年11月13日 12時00分）Tug dress(タグドレス) 神戸阪急店が11月18日(水)オープン！限定アイテムやスペシャルノベルティをご用意！",
+"img": "https://prcdn.freetls.fastly.net/release_image/18505/4647/18505-4647-e27bfe8cab79094dc67a10c17523e976-650x239.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000006199.000007505.html": {
+"desc": "イオン株式会社のプレスリリース（2026年11月17日 10時00分）イオンイーハート 『おひつごはん四六時中』11月19日（木）「大日店」リニューアルオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/7505/6199/7505-6199-807bdf76c90325fd59bf6ec27870edbe-2292x625.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000006238.000007505.html": {
+"desc": "イオン株式会社のプレスリリース（2026年12月2日 10時00分）ペテモ ポップアップストア2号店が関西初上陸！「ペテモ POP UP STORE リンクス梅田」オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/7505/6238/7505-6238-a9f0e69a89cb5b622491b534b33d489f-1212x1706.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-04"
+},
+"https://rintosull.jp/shop/hyogo/": {
+"desc": "兵庫県のマシンピラティススタジオRintosull店舗一覧です。ピラティスマシン「リフォーマー」を使用するため、気になる部分に集中的にアプローチすることができます。各店でピラティス・マシンピラティスの無料体験会を受付中です。",
+"img": "https://rintosull.jp/common/images/sns_image.jpg",
+"site": "マシンピラティススタジオRintosull",
+"tried": "2026-12-04"
+},
+"https://shop.saizeriya.co.jp/sz_restaurant/spot/detail?code=1660": {
+"desc": "【店舗検索 | サイゼリヤ】サイゼリヤ イオン社の住所、電話番号、地図、詳細情報や店舗への行き方などを確認できます。",
+"img": "",
+"site": "shop.saizeriya.co.jp",
+"tried": "2026-12-04"
+},
+"https://store.lifecorp.jp/detail/west454/": {
+"desc": "ビオラル淀屋橋ゲートタワー店の営業時間、電話番号、アクセス、取扱商品、チラシ情報などがひと目で確認できます。",
+"img": "https://meocloud-image.can-ly.com/images/cms/managed/companies/1077/2024082815443620240718135140%E3%83%A9%E3%82%A4%E3%83%95_%E6%8A%95%E7%A8%BF.png",
+"site": "店舗検索｜ライフコーポレーション",
+"tried": "2026-12-04"
+},
+"https://subway.co.jp/news/ckwk5fgs1alu/": {
+"desc": "サブウェイ、地域に親しまれる「イオンモール神戸南」に出店！ 神戸市兵庫区の駅直結商業施設1階に 『イオンモール神戸南店』11月25日（水）オープンのページです。",
+"img": "",
+"site": "サブウェイ公式サイト",
+"tried": "2026-12-04"
+},
+"https://subway.osakametro.co.jp/news/news_release/20261030_shinnaniwadaisyokudo.php": {
+"desc": "Osakametroの時刻表、路線、乗換案内等、総合情報サイト。大阪市交通局はOsaka Metro（大阪市高速電気軌道株式会社）としてリスタートしました。「大阪メトロ」「大阪地下鉄」ではなく「Osaka Metro」と覚えてください！",
+"img": "https://www.osakametro.co.jp/common_all/img/og_image.png",
+"site": "Osaka Metro",
+"tried": "2026-12-04"
+},
+"https://sundrug-online.com/blogs/search-store/5101": {
+"desc": "郵便番号/住所 5730156 大阪府枚方市藤阪南町２丁目３０－８ 2-30-8 Fujisaka Minamimachi, Hirakata City, Osaka Prefecture (地図) 電話番号/FAX番号 電話 072-399-8734 FAX 営業時間 9：00～21：45 設備等 店舗でご利用いただける支払方法 最寄り駅 JR片町線 藤阪(210m) JR片町線 長尾(1580m) JR片町線 津田(1630m) チラシ 12月01日(火)～12月06日(日) 12月01日(火)～12月06日(日) 11月25日(水)～12月31日(木) お知らせ 備考 ・第一類医薬品は時",
+"img": "https://cdn.shopify.com/s/files/1/0655/7853/3098/files/sundrug.jpg?v=1679271060",
+"site": "サンドラッグ Online Store",
+"tried": "2026-12-04"
+},
+"https://tamashiiweb.com/store/osaka/": {
+"desc": "「TAMASHII NATIONS STORE OSAKA（魂ストア）」は、より多くの商品展示やイベントの拡充を通じて新たな感動体験を提供するとともに多くのファンの皆さまとつながる場として展開します。",
+"img": "",
+"site": "魂ウェブ",
+"tried": "2026-12-04"
+},
+"https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
+"err": "HTTP Error 405: Not Allowed",
+"tried": "2026-12-04"
+},
+"https://wanna-manna.com/archives/1741": {
+"desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",
+"img": "https://wanna-manna.com/wnmw3z/wp-content/uploads/2026/11/ebf1b63eb8cf3e2f0c5f395c8bb6e9f6.jpg",
+"site": "トピックス | wanna manna（ワナマナ）台灣早餐〜",
+"tried": "2026-12-04"
+},
+"https://www.24028.jp/tenpo/new.php": {
+"desc": "近日オープンの西松屋のご案内です。",
+"img": "https://nishimatsuya.local/tenpo/files/tenpo-ogp.jpg",
+"site": "西松屋",
+"tried": "2026-12-04"
+},
+"https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-04"
+},
+"https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-04"
+},
+"https://www.anytimefitness.co.jp/izumi26go/": {
+"desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
+"img": "https://www.anytimefitness.co.jp/wp/wp-content/uploads/2026/10/e604c686-b73d-44ae-8104-a64cf092f244.png",
+"site": "24時間営業のフィットネス ジム｜エニタイムフィットネス",
+"tried": "2026-12-04"
+},
+"https://www.atpress.ne.jp/news/652774": {
+"desc": "株式会社コメダ(本社：愛知県名古屋市、代表取締役社長：甘利 祐一)は、関西初出店となる「コメダ和喫茶 おかげ庵 箕面小野原店」を2026年12月1日(火)にオープンいたします。お抹茶や和甘味、おだんご...",
+"img": "https://www.atpress.ne.jp/releases/652774/img_652774_1.jpg",
+"site": "atpress.ne.jp",
+"tried": "2026-12-04"
+},
+"https://www.big-wood.co.jp/info/6801/": {
+"desc": "",
+"img": "",
+"site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
+"tried": "2026-12-04"
+},
+"https://www.books-ogaki.co.jp/post/70520": {
+"desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
+"img": "https://www.books-ogaki.co.jp/wp-content/uploads/2022/09/oogakishoten-2.jpg",
+"site": "大垣書店 - 麻布台ヒルズ店をはじめ全国にグループ50店舗以",
+"tried": "2026-12-04"
+},
+"https://www.chokipeta.com/news/20261120-4426/": {
+"desc": "今すぐ行ける！いつでもキレイ！チョキペタはいつものキレイを気軽にキープできるヘアメンテナンスサロンです",
+"img": "https://www.chokipeta.com/wp-content/uploads/2026/10/HP-NEWS用.jpg",
+"site": "カット＆カラー チョキペタ ChokiPeta",
+"tried": "2026-12-04"
+},
+"https://www.d-kintetsu.co.jp/corporate/ir/upload_file/m000-/20261124kintetsud_sweetsremodel_compressed.pdf": {
+"desc": "",
+"img": "",
+"site": "d-kintetsu.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
+"desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
+"img": "https://www.daimaru.co.jp/umedamise/images/ogp_comimg.png",
+"site": "大丸梅田店",
+"tried": "2026-12-04"
+},
+"https://www.gfo-sc.jp/shop-detail/akasakaumaya/": {
+"desc": "2026年12月15日 NEW OPEN 東京・赤坂の喧騒から一歩離れた路地裏に隠れ家風の一軒家で佇む赤坂うまや。 みつせ鶏の炭火焼きや黒豚しゃぶしゃぶ鍋など、赤坂うまやの名物料理と九州の地酒を 落ち着いた空間で提供します。",
+"img": "https://www.gfo-sc.jp/files/20261112/0540d069b4d56b1c24773916f4b7a6447514af0b.jpeg",
+"site": "GRAND FRONT OSAKA SHOPS & REST",
+"tried": "2026-12-04"
+},
+"https://www.gfo-sc.jp/shop-detail/panpuri/": {
+"desc": "★☆2026年12月1日 OPEN☆★ タイ発のウェルネス発想のフレグランスブランド『PAÑPURI（パンピューリ）』は、五感を満たすクリーンな体験を通じ、 一人ひとりが自分らしいウェルビーイングを叶える旅に寄り添うことを目指しています。 タイの伝統的なヒーリングの知恵と現代の知見を融合させた製品には、独自の「ZeroList™」基準に基づき、 持続可能な方法で調達された厳選原料のみを使用。 身体、心、そして精神の調和こそがウェルネスの真髄であるという信念のもと、現代の暮らしに豊かな調和をもたらします。",
+"img": "https://www.gfo-sc.jp/files/20261102/b1806a1f609a5953f5f8292d0126099f40cbfdd6.jpeg",
+"site": "GRAND FRONT OSAKA SHOPS & REST",
+"tried": "2026-12-04"
+},
+"https://www.gfo-sc.jp/shop-open/?page=1": {
+"desc": "グランフロント大阪ショップ＆レストランの新店舗情報をお届けします。期間限定店舗やリニューアル店舗など、多種多様な店舗をご案内いたします。",
+"img": "",
+"site": "GRAND FRONT OSAKA SHOPS & REST",
+"tried": "2026-12-04"
+},
+"https://www.h2o-retailing.co.jp/ja/news/news8468964508316914756/main/0/link/11.27_OAminoh.pdf": {
+"desc": "",
+"img": "",
+"site": "h2o-retailing.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
+"desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
+"img": "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/__icsFiles/afieldfile/2026/11/01/1216patiostage2_350.jpg",
+"site": "阪急百貨店",
+"tried": "2026-12-04"
+},
+"https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/12714948_1819.html": {
+"desc": "西宮阪急の各売場の最新情報をご覧いただけます。",
+"img": "https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/__icsFiles/afieldfile/2026/10/06/Christmassamuneiru_1.jpg",
+"site": "阪急百貨店",
+"tried": "2026-12-04"
+},
+"https://www.instagram.com/canvas_coffee_ashiya/": {
+"err": "HTTP Error 429: Too Many Requests",
+"tried": "2026-12-04"
+},
+"https://www.instagram.com/craneparkbb/": {
+"err": "HTTP Error 429: Too Many Requests",
+"tried": "2026-12-04"
+},
+"https://www.jrw-urban.co.jp/plico-rokkomichi/shopguide/787": {
+"desc": "【日々の暮らしのエッセンス】をコンセプトに暮らしに寄り添うセレクト雑貨やお洋服などを扱っています。お気に入りの雑貨を飾る楽しみ。大好きな食器で食事をする充実感。手の届く幸せ、温もりある楽しいライフスタ …",
+"img": "https://www.jrw-urban.co.jp/plico/plico-rokkomichi/ogp.png",
+"site": "プリコ六甲道 PLiCO ROKKOMICHI",
+"tried": "2026-12-04"
+},
+"https://www.kuzuha-mall.com/event/detail/?id=002841": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-04"
+},
+"https://www.le-sserafim.jp/news/281a764b180f": {
+"desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
+"img": "https://officialsite.cds-jp.online/prod/site/104/7b8b5102a06848219ad676df9ca08939.webp",
+"site": "LE SSERAFIM OFFICIAL SITE",
+"tried": "2026-12-04"
+},
+"https://www.loft.co.jp/newsrelease/0eb01491a9bf341a00eee43012222d7530fd2b64.pdf": {
+"desc": "",
+"img": "",
+"site": "loft.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.lucua.jp/shopguide/openclose/": {
+"desc": "ルクア大阪の新規オープン、リニューアルオープン、クローズする店舗をご案内します。",
+"img": "https://www.lucua.jp/assets/lucua/images/icon/ogp.png",
+"site": "LUCUA osaka",
+"tried": "2026-12-04"
+},
+"https://www.lucua.jp/special/south-open/": {
+"desc": "国内最大級のキャラクターゾーン「LUCUA キャラクターズワールド」が本格始動！2026年11月24日、JR大阪駅直結、大丸梅田店の上のフロアにルクア サウスが第2期オープン！10F～13Fに全32ブランドが新規オープン（一部12月オープン）。",
+"img": "https://www.lucua.jp/special/south-open/assets/images/ogp.jpg",
+"site": "LUCUA",
+"tried": "2026-12-04"
+},
+"https://www.mandai-net.co.jp/news/post-696.html": {
+"desc": "2026年12月5日（土）8時に万代栗東小柿店がグランドオープン致します。 「地...",
+"img": "https://www.mandai-net.co.jp/images/ogp.png",
+"site": "【公式】株式会社 万代",
+"tried": "2026-12-04"
+},
+"https://www.mandai-net.co.jp/news/post-697.html": {
+"desc": "2026年12月5日（土）8時に万代堅田店がグランドオープン致します。 「地域の...",
+"img": "https://www.mandai-net.co.jp/images/ogp.png",
+"site": "【公式】株式会社 万代",
+"tried": "2026-12-04"
+},
+"https://www.okuwa.net/kouhou/pdf/2026/release1127.pdf": {
+"desc": "",
+"img": "",
+"site": "okuwa.net",
+"tried": "2026-12-04"
+},
+"https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {
+"desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
+"img": "",
+"site": "sundi.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.sundi.co.jp/shop/details-iseda.html": {
+"desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
+"img": "",
+"site": "sundi.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.sundi.co.jp/shop/details-moriguchihashiba.html": {
+"desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
+"img": "",
+"site": "sundi.co.jp",
+"tried": "2026-12-04"
+},
+"https://www.toyoko-inn.com/campaign/open_soon/": {
+"desc": "東横インのおすすめ情報｜新規オープンホテル 。当サイトからの予約が最安値！会員登録や事前カード決済でさらにお得に！ビジネス出張、観光、 格安旅行など幅広い用途でご利用ください。",
+"img": "",
+"site": "toyoko-inn.com",
+"tried": "2026-12-04"
+},
+"https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
+"err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
+"tried": "2026-12-04"
+},
+"https://x.com/sukesan1976/status/2121043025430495479": {
+"desc": "#資さんうどん 滋賀県初出店📢 すかいらーく グループ「ステーキガスト大津瀬田店」が #資さんうどん に生まれ変わります。 「#資さんうどん 大津瀬田店」が2027月1月下旬（予定）グランドオープン🎊 滋賀県のみなさまに愛されるお店になれるよう、おいしいお食事、あたたかいサービスをご提供して参ります！",
+"img": "https://pbs.twimg.com/media/HW91YzRaYAARh7c?format=webp&name=large",
+"site": "X (formerly Twitter)",
+"tried": "2026-12-04"
+},
+"https://yotteba.co.jp/open_jr-takatsuki/": {
+"desc": "日頃より酔っ手羽をご愛顧いただきありがとうございます。 2026年12月3日(木)",
+"img": "https://yotteba.co.jp/yotteba/prd/wp/wp-content/themes/wp_imp/assets/images/ogp.jpg",
+"site": "【公式】居酒屋革命 酔っ手羽 - 笑って食べて、笑って飲める",
+"tried": "2026-12-04"
+}
+}
