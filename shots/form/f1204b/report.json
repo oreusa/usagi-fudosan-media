@@ -1,0 +1,358 @@
+[
+ {
+  "rg": "l",
+  "dv": "sp",
+  "ent": [
+   {
+    "page": "/",
+    "links": 2,
+    "visible": 0,
+    "first": null
+   },
+   {
+    "page": "/fudosan-list",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi",
+     "t": "無料の相談\n売却・査定・解体\n›",
+     "v": true
+    }
+   },
+   {
+    "page": "/ikura",
+    "links": 3,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/uru",
+    "links": 3,
+    "visible": 3,
+    "first": {
+     "h": "/moushikomi?lite=1&want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84",
+     "t": "いくらで売れそうか聞く\n無料・名字だけで​OK・約1分",
+     "v": true
+    }
+   },
+   {
+    "page": "/jikka/",
+    "links": 2,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/machi/osaka-01",
+    "links": 5,
+    "visible": 5,
+    "first": {
+     "h": "/moushikomi?want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84&machi=osaka-01",
+     "t": "いくらで売れるか無料で聞く\n（大阪市都島区）\n無料・​売る​",
+     "v": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "q": "/moushikomi",
+    "diag": [
+     "nm:324x52 inline-block/visible",
+     "em:358x52 inline-block/visible",
+     "pl:358x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:358x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   },
+   {
+    "q": "/moushikomi?lite=1",
+    "diag": [
+     "nm:324x52 inline-block/visible",
+     "em:358x52 inline-block/visible",
+     "pl:358x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:358x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "rg": "l",
+  "dv": "pc",
+  "ent": [
+   {
+    "page": "/",
+    "links": 2,
+    "visible": 0,
+    "first": null
+   },
+   {
+    "page": "/fudosan-list",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi",
+     "t": "無料の相談\n売却・査定・解体\n›",
+     "v": true
+    }
+   },
+   {
+    "page": "/ikura",
+    "links": 3,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/uru",
+    "links": 3,
+    "visible": 3,
+    "first": {
+     "h": "/moushikomi?lite=1&want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84",
+     "t": "いくらで売れそうか聞く\n無料・名字だけで​OK・約1分",
+     "v": true
+    }
+   },
+   {
+    "page": "/jikka/",
+    "links": 2,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/machi/osaka-01",
+    "links": 5,
+    "visible": 5,
+    "first": {
+     "h": "/moushikomi?want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84&machi=osaka-01",
+     "t": "いくらで売れるか無料で聞く\n（大阪市都島区）\n無料・​売る​",
+     "v": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "q": "/moushikomi",
+    "diag": [
+     "nm:0x0 inline-block/visible",
+     "em:728x52 inline-block/visible",
+     "pl:728x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:728x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   },
+   {
+    "q": "/moushikomi?lite=1",
+    "diag": [
+     "nm:0x0 inline-block/visible",
+     "em:728x52 inline-block/visible",
+     "pl:728x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:728x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "rg": "t",
+  "dv": "sp",
+  "ent": [
+   {
+    "page": "/",
+    "links": 2,
+    "visible": 0,
+    "first": null
+   },
+   {
+    "page": "/fudosan-list",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi",
+     "t": "無料の相談\n売却・査定・解体\n›",
+     "v": true
+    }
+   },
+   {
+    "page": "/ikura",
+    "links": 3,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/uru",
+    "links": 3,
+    "visible": 3,
+    "first": {
+     "h": "/moushikomi?lite=1&want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84",
+     "t": "人に無料で売却相談（名字だけでOK）\n約1分・​売る​か​決",
+     "v": true
+    }
+   },
+   {
+    "page": "/jikka/",
+    "links": 2,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/machi/chiba-01",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi?machi=chiba-01&want=%E7%9B%B8%E7%B6%9A%E3%81%97%E3%81%9F%E5%AE%B6%E3%81%AE%E3%81%93%E3%81%A8",
+     "t": "相続した家・古い家の相談\n再建築不可・​空き家も。​無料\n›",
+     "v": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "q": "/moushikomi",
+    "diag": [
+     "nm:324x52 inline-block/visible",
+     "em:358x52 inline-block/visible",
+     "pl:358x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:358x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   },
+   {
+    "q": "/moushikomi?lite=1",
+    "diag": [
+     "nm:324x52 inline-block/visible",
+     "em:358x52 inline-block/visible",
+     "pl:358x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:358x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "rg": "t",
+  "dv": "pc",
+  "ent": [
+   {
+    "page": "/",
+    "links": 2,
+    "visible": 0,
+    "first": null
+   },
+   {
+    "page": "/fudosan-list",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi",
+     "t": "無料の相談\n売却・査定・解体\n›",
+     "v": true
+    }
+   },
+   {
+    "page": "/ikura",
+    "links": 3,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/uru",
+    "links": 3,
+    "visible": 3,
+    "first": {
+     "h": "/moushikomi?lite=1&want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84",
+     "t": "人に無料で売却相談（名字だけでOK）\n約1分・​売る​か​決",
+     "v": true
+    }
+   },
+   {
+    "page": "/jikka/",
+    "links": 2,
+    "visible": 2,
+    "first": {
+     "h": "/moushikomi",
+     "t": "",
+     "v": true
+    }
+   },
+   {
+    "page": "/machi/chiba-01",
+    "links": 4,
+    "visible": 4,
+    "first": {
+     "h": "/moushikomi?machi=chiba-01&want=%E7%9B%B8%E7%B6%9A%E3%81%97%E3%81%9F%E5%AE%B6%E3%81%AE%E3%81%93%E3%81%A8",
+     "t": "相続した家・古い家の相談\n再建築不可・​空き家も。​無料\n›",
+     "v": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "q": "/moushikomi",
+    "diag": [
+     "nm:0x0 inline-block/visible",
+     "em:728x52 inline-block/visible",
+     "pl:728x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:728x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   },
+   {
+    "q": "/moushikomi?lite=1",
+    "diag": [
+     "nm:0x0 inline-block/visible",
+     "em:728x52 inline-block/visible",
+     "pl:728x52 inline-block/visible",
+     "ag:22x22 block/visible",
+     "sb:728x56 block/visible"
+    ],
+    "emptyErr": "メールアドレスか​電話番号の、​どちらかを​書いてください",
+    "err": "TimeoutError: page.fill: Timeout 8000ms exceeded."
+   }
+  ],
+  "errs": []
+ }
+]
