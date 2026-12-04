@@ -5,11 +5,11 @@
 // node tools/kyougou/run.js <N>
 const {chromium,devices}=require('playwright');const fs=require('fs');
 const N=+process.argv[2]||150, ST='stats/kyougou.json', OUT='shots/kyougou/latest';
-const OWN=[['表紙','関西','https://townnote.app/'],['表紙','関東','https://kanto.townnote.app/'],
- ['おでかけ','関西','https://townnote.app/odekake'],['おでかけ','関東','https://kanto.townnote.app/odekake'],
- ['家と土地','関西','https://townnote.app/fudosan-list'],['家と土地','関東','https://kanto.townnote.app/fudosan-list'],
- ['おかいもの','関西','https://townnote.app/okaimono'],['おかいもの','関東','https://kanto.townnote.app/okaimono'],
- ['開店閉店','関西','https://townnote.app/kaiten'],['開店閉店','関東','https://kanto.townnote.app/kaiten']];
+const OWN=[['表紙','関西','https://kansai.townnote.app/'],['表紙','関東','https://kanto.townnote.app/'],
+ ['おでかけ','関西','https://kansai.townnote.app/odekake'],['おでかけ','関東','https://kanto.townnote.app/odekake'],
+ ['家と土地','関西','https://kansai.townnote.app/fudosan-list'],['家と土地','関東','https://kanto.townnote.app/fudosan-list'],
+ ['おかいもの','関西','https://kansai.townnote.app/okaimono'],['おかいもの','関東','https://kanto.townnote.app/okaimono'],
+ ['開店閉店','関西','https://kansai.townnote.app/kaiten'],['開店閉店','関東','https://kanto.townnote.app/kaiten']];
 const L=fs.readFileSync('tools/kyougou/list.tsv','utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.split('\t')).filter(r=>/^https?:\/\//.test(r[3]||''));
 const S=fs.existsSync(ST)?JSON.parse(fs.readFileSync(ST,'utf8')):{site:{},own:{}};
 const pick=L.map(r=>({bu:r[0],rg:r[1],nm:r[2],u:r[3]})).sort((a,b)=>((S.site[a.u]||{}).at||'').localeCompare((S.site[b.u]||{}).at||'')).slice(0,N);
