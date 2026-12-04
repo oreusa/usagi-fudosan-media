@@ -229,9 +229,7 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w
   return KC[key]={sky:sky,ci:ci,far:far,near:near,SP:KC.sp,P:P,t:0,sea:SC.sea,G:SC.sea?scGlints(nt?90:160):null}}
 /* 傾き・マウスで景色が少しずれる（奥ほど動かない） */
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
-addEventListener("deviceorientation",function(e){if(e.gamma==null)return;YK.tx=Math.max(-1,Math.min(1,e.gamma/25));YK.ty=Math.max(-1,Math.min(1,(e.beta-45)/30))},{passive:true});
-/* 12/2 owner「動作許可やめよう」：傾きの許可は聞かない。iPhone は指でなぞった位置で動かす */addEventListener("touchmove",function(e){var t=e.touches&&e.touches[0];if(!t)return;YK.tx=(t.clientX/innerWidth-.5)*2;YK.ty=(t.clientY/innerHeight-.5)*.8},{passive:true});
-addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+/* 12/4 owner「背景さわったら雪が動く・重い・ウザイ」：指・傾き・マウスで空と雪を動かすのをやめた（景色は止まったまま、雪だけ静かに降る） */
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});
 function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
