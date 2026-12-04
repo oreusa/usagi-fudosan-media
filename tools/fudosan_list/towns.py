@@ -703,6 +703,28 @@ def _a8k(mat, k, label, sm, cls="jb"):
             f'<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat={mat}" alt="" style="position:absolute;width:1px;height:1px;opacity:0">')
 
 
+def machi_nums_of(t):
+    """12/4 薄いページ対策：街のページ（/machi/…）の説明文にある数字（令和8年地価公示・人口）だけを、そのまま1〜2行に。
+    言い方と読み方は tools/kaiten/build.py の machi_nums と同じ。数字が無い街は空（欄ごと出さない）"""
+    try:
+        h = open(os.path.join(ROOT, "links/machi", t["id"] + ".html"), encoding="utf-8").read(3000)
+    except Exception:
+        return ""
+    m = re.search(r"<title>([^<｜|]*?)の地価", h)
+    dm = re.search(r'<meta name="description" content="([^"]*)"', h)
+    if not m or not dm:
+        return ""
+    k = m.group(1); de = html.unescape(dm.group(1))
+    s = []
+    m = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−±]?[\d.]+%)", de)
+    if m:
+        s.append(f"{k}の住宅地の地価は、{m.group(1)}で前の年から{m.group(2)}。")
+    m = re.search(r"人口([\d,]+人)（5年で([+\-−±]?[\d.]+%)）", de)
+    if m:
+        s.append(f"人口は{m.group(1)}（5年で{m.group(2)}）。")
+    return "".join(s)
+
+
 def jikka_page(t):
     pf, fn, en, col, sname, surl, pfull = PI[t["p"]]
     n = t["n"]
@@ -734,6 +756,9 @@ def jikka_page(t):
     jn = sorted([a for a in JT if a is not t], key=lambda a: (a["lat"] - t["lat"]) ** 2 + ((a["lon"] - t["lon"]) * 0.82) ** 2)[:6]
     jn_h = ('<p class="mk3">NEAR</p><h2 class="jh">近くの街の実家・空き家ノート</h2>' + "".join(
         f'<a class="jl" href="/jikka/{a["id"]}" data-k="実家｜近くの街｜{E(a["n"])}" style="margin-top:0;border-top:0">{E(a["n"])}<i>→</i></a>' for a in jn)) if jn else ""
+    nums = machi_nums_of(t)
+    nums_h = (f'<p class="mk3">NUMS</p><h2 class="jh">この街の数字</h2><p style="font-size:15px;line-height:1.9;margin:6px 0 0">{E(nums)}</p>'
+              f'<p class="src">出典：令和8年地価公示（国土交通省）・国勢調査（総務省）。<a href="/machi/{t["id"]}" data-k="実家｜この街の数字｜{E(n)}">{E(n)}の地価と相場を見る →</a></p>') if nums else ""
     cn, crows = city_of_town(n)
     city_h = ""
     if crows:
@@ -754,7 +779,7 @@ def jikka_page(t):
 <p class="mk3" id="steps">STEPS</p><h2 class="jh">迷ったら、この順で</h2>
 {steps}
 {tk_h}
-{city_h}<p class="mk3">NEXT</p><h2 class="jh">次にできること</h2>
+{nums_h}{city_h}<p class="mk3">NEXT</p><h2 class="jh">次にできること</h2>
 <a class="jb b1" href="/moushikomi?machi={t["id"]}&amp;want={_q("相続した家のこと")}" data-k="実家｜売却の相談｜{E(n)}">この家の売却を相談する<small>無料・約1分</small></a>{(chr(10) + _a8k(A8_ZAKU_K, f"実家｜AI査定｜{E(n)}", "この家がいくらで売れそうか、AIで見る", "無料・電話ラッシュなし（ざっくりAI査定＋）")) if A8_ZAKU_K else ""}
 {_a8k(A8_POI_K, f"実家｜片付けの一括見積り｜{E(n)}", "片付け・不用品回収の見積りをくらべる", "無料・まとめて見積り（ぽいみつ）") if A8_POI_K else f'<a class="jb" href="/moushikomi?lite=1&amp;machi={t["id"]}&amp;want={_q("片付け・遺品整理の見積り")}" data-k="実家｜片付けの見積り｜{E(n)}">片付け・遺品整理の見積りを頼む<small>無料・約1分</small></a>'}
 <a class="jb" href="/moushikomi?lite=1&amp;machi={t["id"]}&amp;want={_q("解体の見積り")}" data-k="実家｜解体の見積り｜{E(n)}">解体費用の見積りを頼む<small>無料・約1分</small></a>
