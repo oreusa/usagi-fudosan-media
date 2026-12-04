@@ -24,7 +24,7 @@ function draw(){
  bc.innerHTML=D.bud.map(function(v){return '<button type="button" data-b="'+v+'" aria-pressed="'+(v===st.b)+'">'+v.toLocaleString()+'<small>万円まで</small></button>'}).join("");
  var A=R.filter(function(t){return t[st.k]!=null&&t[st.k]<=st.b}),c={};A.forEach(function(t){c[t.p]=(c[t.p]||0)+1});
  cnt(A.length);
- $("#pf").innerHTML='<button type="button" data-p="" aria-pressed="'+(!st.p)+'">ぜんぶ '+A.length+'</button>'+D.ord.map(function(p){return '<button type="button" data-p="'+p+'" aria-pressed="'+(st.p===p)+'">'+p+' '+(c[p]||0)+'</button>'}).join("");
+ $("#pf").innerHTML='<button type="button" data-p="" aria-pressed="'+(!st.p)+'">ぜんぶ '+A.length+'</button>'+D.ord.filter(function(p){return c[p]||st.p===p}).map(function(p){return '<button type="button" data-p="'+p+'" aria-pressed="'+(st.p===p)+'">'+p+' '+(c[p]||0)+'</button>'}).join("");
  var L=A.filter(function(t){return !st.p||t.p===st.p});
  L.sort(st.s==="up"?function(a,b){return b.r-a.r}:st.s==="cheap"?function(a,b){return a[st.k]-b[st.k]}:function(a,b){return b.o.length-a.o.length||b.r-a.r});
  tl.innerHTML=L.length?L.slice(0,st.n).map(function(t,i){return '<li><span class="n">'+(i+1)+'</span><a href="'+esc(yu(t))+'" rel="nofollow sponsored noopener" target="_blank" data-k="家を探す｜Yahoo!不動産｜'+esc(t.n)+'"><b>'+esc(t.n)+'</b><small>'+esc(t.p)+(st.k==="l"&&t.la?'・平均'+t.la+'㎡':'')+'<em class="'+(t.r>0?"u":t.r<0?"d":"")+'">地価 '+(t.r>0?"+":"")+t.r.toFixed(1)+'%</em></small>'+

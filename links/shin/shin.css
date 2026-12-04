@@ -1298,7 +1298,7 @@ html.rkm #grid{display:none!important}
 html.rkm .hero .dl,html.rkm #main .cnt{display:none!important}
 html.rkm #main .lnote{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.rkm #sellc{margin:2px 0 4px;padding:11px 40px 11px 16px;border-radius:14px}
-html.rkm #sellc b{font-size:14.5px!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.rkm #sellc b span{font-size:12.5px!important}
+html.rkm #sellc b{font-size:14.5px!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.rkm #sellc b span{display:none}
 html.rkm #chips{gap:5px}html.rkm #chips .chip{padding:0 10px!important;font-size:13px!important}
 html.rkm #sellc small{display:none}
 html.rkm #sellc i{right:14px;font-size:20px}
@@ -1431,3 +1431,5 @@ html.nt .kt-ci a{background:rgba(255,255,255,.06)!important;border-color:rgba(25
 /* 12/3 owner「PC用もできてる？全部100パーみて」→ パソコン（1100px〜）は一覧だけ幅を広げて列を増やす。読む文のページは760pxのまま（1行が長すぎると読みにくい）。カードの content-visibility は全ページ撮影でカード9枚が白く抜けたので外した（24枚だけなので軽さは変わらない） */
 @media (min-width:1100px){body:has(#grid) .wrap,body:has(.kg) .wrap,body:has(#grid) .ix,body:has(.kg) .ix{max-width:1080px}.wrap .ix{max-width:none}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}.kg{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media (min-width:1000px){body:has(.sods) .wrap,body:has(.sods) .ix{max-width:1000px}}
+/* 12/4 表の金額（130万円 など）が「円」だけ次の行に落ちていた */
+table td>b{white-space:nowrap}

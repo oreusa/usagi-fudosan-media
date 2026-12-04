@@ -282,7 +282,7 @@ f.onsubmit=function(e){e.preventDefault();var v=q.value.trim();if(!v)return;var 
 
 
 def otoku():
-    tiles = [['日用品の値段くらべ', '/okaimono', '水・お米・洗剤など21種類の最安'], ['本当に安い？', '/nesage', 'ふだんより安くなった物'], ['セールの買いまわり', '/kaimawari', '楽天の1,000〜1,199円・送料込み'],
+    tiles = [['日用品の値段くらべ', '/okaimono', '水・お米・洗剤・おむつなど 毎日使う物の最安'], ['本当に安い？', '/nesage', 'ふだんより安くなった物'], ['セールの買いまわり', '/kaimawari', '楽天の1,000〜1,199円・送料込み'],
              ['ふるさと納税', '/furusato', '寄付1万円あたりの量でくらべる'], ['泊まりの宿', '/tomari', '遠くのおでかけと近くの宿'], ['開店・閉店', '/kaiten', '新しいお店・閉まるお店']]
     html_ = ('<section class="dsec"><h2>探したい物から</h2><form class="otq" id="kqf" role="search"><input class="din" id="kq" type="search" placeholder="例：トイレットペーパー・ふるさと納税" aria-label="探したい物を入れる" enterkeyhint="search">'
              '<button type="submit" class="dbtn">探す</button></form><p class="dhint">入れた言葉に合うページを開きます。</p></section>'
