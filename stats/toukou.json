@@ -6287,7 +6287,7 @@
    "head": "大阪・阪神梅田本店に「ヒトツブカンロ」、きょう12/2（水）から",
    "kata": "そのほか",
    "pic": true,
-   "views": 1360,
+   "views": 1717,
    "likes": 0,
    "replies": 0
   },
@@ -6323,7 +6323,7 @@
    "head": "京都・新風館に「Matcha Kitsuné」、12/4（金）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 9,
+   "views": 74,
    "likes": 0,
    "replies": 0
   },
@@ -6335,7 +6335,7 @@
    "head": "京都・河原町の京都髙島屋S.C.に「VRChat」の公式ポップアップ、12/5（土）から",
    "kata": "そのほか",
    "pic": true,
-   "views": 109,
+   "views": 126,
    "likes": 0,
    "replies": 0
   },
@@ -6359,7 +6359,7 @@
    "head": "京都・二条城の「二条城まつり2026」ライトアップ、12/5（土）まで",
    "kata": "そのほか",
    "pic": true,
-   "views": 46,
+   "views": 55,
    "likes": 0,
    "replies": 0
   },
@@ -6407,7 +6407,7 @@
    "head": "滋賀・米原市に「ローソン 米原野一色店」、12/3（木）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 125,
+   "views": 208,
    "likes": 0,
    "replies": 0
   },
@@ -6431,8 +6431,8 @@
    "head": "大阪・高槻に「居酒屋革命 酔っ手羽 JR高槻店」、12/3（木）17時オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 37,
-   "likes": 0,
+   "views": 52,
+   "likes": 1,
    "replies": 0
   },
   {
@@ -6455,7 +6455,7 @@
    "head": "大阪・天王寺MIOに「葬送のフリーレンCafe」、12/17（木）から",
    "kata": "そのほか",
    "pic": true,
-   "views": 25,
+   "views": 56,
    "likes": 0,
    "replies": 0
   },
@@ -6491,7 +6491,7 @@
    "head": "京都駅に「GOODSMILE POP UP STORE」、12/15（火）まで開催中",
    "kata": "駅・路線の順位",
    "pic": true,
-   "views": 12,
+   "views": 56,
    "likes": 0,
    "replies": 0
   },
@@ -6503,7 +6503,7 @@
    "head": "神戸・三宮に「ウェンディーズ・ファーストキッチン」、12/16（水）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 4,
+   "views": 39,
    "likes": 0,
    "replies": 0
   },
@@ -6527,7 +6527,7 @@
    "head": "吹田・EXPOCITYの「OSAKA WHEEL」、12/15（火）に営業を再開",
    "kata": "防犯・火事の数字",
    "pic": true,
-   "views": 0,
+   "views": 22,
    "likes": 0,
    "replies": 0
   },
@@ -6575,7 +6575,7 @@
    "head": "大阪・ルクア サウスに「SQUARE ENIX NEXUS」、12/23（水）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 0,
+   "views": 53,
    "likes": 0,
    "replies": 0
   },
@@ -6608,6 +6608,127 @@
    "type": "hitoeki",
    "head": "京都・四条に「リカーマウンテン 京都四条通店」、12/17（木）14時オープン",
    "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 216,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "07:00",
+   "type": "rank",
+   "head": "和歌山大学前駅は1日9,480人。12年前の約3.5倍になりました。",
+   "kata": "駅・路線の順位",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "x",
+   "slot": "07:00",
+   "type": "rank",
+   "head": "大阪・ルクア大阪に「THE★JOJO WORLD OSAKA」、きょう12/4（金）オープン",
+   "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 29,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "08:00",
+   "type": "jikka",
+   "head": "神戸市の中古マンション、7〜9月の平均は2,691万円でした。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "09:00",
+   "type": "odekake",
+   "head": "御堂筋が12/31（木）まで、夜に光っています。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "x",
+   "slot": "09:00",
+   "type": "odekake",
+   "head": "京都駅前・京都ヨドバシに「THIS IS MATCHA」、12/9（水）オープン",
+   "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "x",
+   "slot": "09:30",
+   "type": "sokuhou",
+   "head": "姫路・イオンモール姫路大津に「ケンタッキー」、12/5（土）オープン",
+   "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "12:00",
+   "type": "dekiru",
+   "head": "きょう12/4（金）、高槻市にクレーンゲーム310台の店が開きます。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "13:00",
+   "type": "odekake",
+   "head": "二条城の夜のライトアップは、あす12/5（土）が最後の日です。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "15:00",
+   "type": "odekake",
+   "head": "亀岡・ききょうの里の夢ナリエ、12/26（土）まで夜17時から。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "threads",
+   "slot": "18:00",
+   "type": "dekiru",
+   "head": "きょう12/4（金）、彦根のビバシティにガシャポンの公式ショップ。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-04",
+   "svc": "x",
+   "slot": "18:00",
+   "type": "dekiru",
+   "head": "彦根・ビバシティ彦根に「ガシャポンバンダイオフィシャルショップ」、きょう12/4（金）",
+   "kata": "そのほか",
    "pic": true,
    "views": 0,
    "likes": 0
@@ -7171,12 +7292,18 @@
    }
   },
   "2026-12-04": {
-   "Threads": {},
-   "X": {}
+   "Threads": {
+    "そのほか": 6,
+    "駅・路線の順位": 1
+   },
+   "X": {
+    "そのほか": 1,
+    "できる・開く（新駅・開業・完成）": 3
+   }
   }
  },
  "machine": {
-  "at": "2026-12-04T06:14:34+09:00",
+  "at": "2026-12-04T19:53:05+09:00",
   "by": "tools/book/metrics.py",
   "metric_types": [
    "clicks",
