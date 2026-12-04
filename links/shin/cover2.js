@@ -92,3 +92,17 @@ if(KN&&KS){var cn=$(".kscnt");if(cn&&!RM){var N=+cn.dataset.n,t0=0;cn.textConten
   setTimeout(function(){var b=$(".ksbr");if(b)b.classList.add("on")},RM?0:250)}
 S_.ready();
 })();
+/* 12/4 owner（表紙の扉を見て）「お買い物、閉店開店もお洒落にしようよ？なんだこれ？」→ 新しい形（?nx=1）：
+   おかいものの扉＝その日いちばん安い品物の写真3つと値段。開店閉店の扉＝次に開くお店の写真（おでかけの扉と同じ写真の扉）。 */
+(function(){var on=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")==="1"}catch(e){on=/[?&]nx=1/.test(location.search)}
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=1";document.head.appendChild(l)}}return on})("cover");if(!on)return;var D_=(window.SHIN||{}).data||{};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fix(){var ka=document.querySelector('.sod[href="/okaimono"]'),kt=document.querySelector('.sod[href="/kaiten"]');if(!ka||!kt)return false;
+  var ks=(D_.kau&&D_.kau.ks)||[];if(ks.length){var c=ka.querySelector("canvas");if(c)c.remove();ka.classList.add("nxka");
+    ka.insertAdjacentHTML("afterbegin",'<span class="nxsh" aria-hidden="true">'+ks.slice(0,3).map(function(k){return '<span class="nxsi"><span class="nxpt">'+(k.img?'<img src="'+esc(k.img)+'" alt="" loading="lazy" onerror="this.remove()">':'<svg viewBox="0 0 24 24">'+(k.ic||"")+'</svg>')+'</span><b>'+esc(k.nm)+'</b><small>'+Math.round(k.u).toLocaleString("ja-JP")+'円</small></span>'}).join("")+'</span>')}
+  var x=D_.kai&&D_.kai.x;if(x&&x.im){var c2=kt.querySelector("canvas");if(c2)c2.remove();kt.classList.add("nxkd");
+    kt.insertAdjacentHTML("afterbegin",'<img class="sop" src="'+(x.im.indexOf("/")>=0?esc(x.im):"/assets/ph/m/"+esc(x.im))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"><i class="nxov"></i>');
+    var p=kt.querySelector("p");if(p)p.innerHTML='次に開く：<b>'+esc(x.t)+'</b>（'+esc((x.d||"").replace(/（.*$/,""))+'・'+esc(x.p||"")+'）'}
+  return true}
+if(!fix()){var mo=new MutationObserver(function(){if(fix())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}
+})();
