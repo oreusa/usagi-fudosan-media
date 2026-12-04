@@ -95,7 +95,7 @@ S_.ready();
 /* 12/4 owner（表紙の扉を見て）「お買い物、閉店開店もお洒落にしようよ？なんだこれ？」→ 新しい形（?nx=1）：
    おかいものの扉＝その日いちばん安い品物の写真3つと値段。開店閉店の扉＝次に開くお店の写真（おでかけの扉と同じ写真の扉）。 */
 (function(){var on=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
-  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=9";document.head.appendChild(l)}}return on})("cover");if(!on)return;var D_=(window.SHIN||{}).data||{};
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=10";document.head.appendChild(l)}}return on})("cover");if(!on)return;var D_=(window.SHIN||{}).data||{};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fix(){var ka=document.querySelector('.sod[href="/okaimono"]'),kt=document.querySelector('.sod[href="/kaiten"]');if(!ka||!kt)return false;
   var ks=(D_.kau&&D_.kau.ks)||[];if(ks.length){var c=ka.querySelector("canvas");if(c)c.remove();ka.classList.add("nxka");
@@ -103,6 +103,10 @@ function fix(){var ka=document.querySelector('.sod[href="/okaimono"]'),kt=docume
   var x=D_.kai&&D_.kai.x;if(x&&x.im){var c2=kt.querySelector("canvas");if(c2)c2.remove();kt.classList.add("nxkd");
     kt.insertAdjacentHTML("afterbegin",'<img class="sop" src="'+(x.im.indexOf("/")>=0?esc(x.im):"/assets/ph/m/"+esc(x.im))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"><i class="nxov"></i>');
     var p=kt.querySelector("p");if(p)p.innerHTML='次に開く：<b>'+esc(x.t)+'</b>（'+esc((x.d||"").replace(/（.*$/,""))+'・'+esc(x.p||"")+'）'}
+  /* 12/4 競合くらべ「表紙の写真が競合の真ん中（6枚）に負け」→ 扉の下に「いま見頃」の写真カード5つ（1枚目は扉と同じ写真なので2枚目から＋紅葉の見頃・押すとその催しの1件ページ） */
+  var ph=((D_.od||{}).ph||[]).slice(1,5).concat(D_.ko&&D_.ko.im?[D_.ko]:[]),sd=kt.parentNode;if(ph.length&&sd&&!document.getElementById("nxmg")){var t0=new Date(new Date().getTime()+9*36e5).toISOString().slice(0,10);
+    var lf=function(e){if(!e)return "";var n=Math.round((Date.parse(e)-Date.parse(t0))/864e5);return n<=0?"きょうまで":n<=7?"あと"+n+"日":(+e.slice(5,7))+"/"+(+e.slice(8,10))+"まで"};
+    sd.insertAdjacentHTML("afterend",'<section class="nxmg" id="nxmg"><h2>いま見頃<a href="/odekake">ぜんぶ見る</a></h2><div class="nxmgg">'+ph.map(function(o){return '<a class="nxmgc" href="'+(o.o?"/o/"+esc(o.o):"/odekake")+'"><span class="nxmgi"><img src="/assets/ph/m/'+esc(o.im)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"></span><b>'+esc(o.t)+'</b><small>'+esc(o.p||"")+(o.e?"・"+lf(o.e):"")+'</small></a>'}).join("")+'</div></section>')}
   return true}
 if(!fix()){var mo=new MutationObserver(function(){if(fix())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}
 })();
