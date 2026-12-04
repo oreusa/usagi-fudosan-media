@@ -92,6 +92,13 @@ ITEMS = [
  ("大阪","竹あかりと紅葉のライトアップ","河内長野市｜大阪府立花の文化園","2026-12-05","2026-12-06",False,"https://hanabun-osaka.witc-pm.jp/event/2026momiji/",None),  # 12/4 夜：公式は11/28・29・12/5・6の4日だけ。前半は終わったので残り2日
  ("大阪","阪急うめだ本店 ミラーボールツリー","大阪市北区｜阪急うめだ本店 9階 祝祭広場","2026-11-18","2026-12-25",True,"https://www.hankyu-dept.co.jp/honten/event/",None),
 ]
+# 12/4 【夜 冬の催し】のイルミ・ライトアップ（kanri/yoru/illumi_add.py が毎時 yoru.json へ。同じ名前・会場は足さない）
+import json as _j, os as _o
+try:
+    ITEMS += [tuple(x) for x in _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "yoru.json"), encoding="utf-8"))]
+except FileNotFoundError:
+    pass
+
 
 # 関西の紅葉ライトアップ2026（11/2 確認。全部 公式ページで日程・時間・料金を確かめた物。公式に書いていない所は書かない）
 # (府県, 名前, 市町村｜会場, 始まり, 終わり, 開く日, 時間, 料金, URL, 公式に日程が読めないときの一言)
