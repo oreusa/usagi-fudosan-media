@@ -1,0 +1,65 @@
+# 分野	地域	名前	URL	足した元
+# 12/4 競合の表。夜の【夜 競合】分野｜地域｜名前｜URL が毎時の回で足される（kanri/yoru/kyougou_add.py）。分野＝表紙・おでかけ・家と土地・おかいもの・開店閉店
+開店閉店	関西	いこーよ 開店ニュース 大阪	https://report.iko-yo.net/trend/open?prefecture=27	月
+開店閉店	関西	MapFan 近日オープン 大阪	https://mapfan.com/future-info/facility/27/upcoming/spots	月
+開店閉店	関西	号外NET 大阪市北区	https://osakakita.goguynet.jp/	月
+開店閉店	関西	号外NET 神戸市	https://kobe.goguynet.jp/	月
+開店閉店	関西	号外NET 京都市	https://kyoto.goguynet.jp/	月
+開店閉店	全国	開店閉店.com	https://kaiten-heiten.com/	月
+開店閉店	全国	流通ニュース 大阪	https://www.ryutsuu.biz/tag/osaka	月
+開店閉店	関東	いこーよ 開店ニュース 東京	https://report.iko-yo.net/trend/open?prefecture=13	月
+開店閉店	関東	MapFan 近日オープン 東京	https://mapfan.com/future-info/facility/13/upcoming/spots	月
+開店閉店	関東	号外NET 渋谷区	https://shibuya.goguynet.jp/	月
+開店閉店	関東	号外NET 横浜市	https://yokohama.goguynet.jp/	月
+開店閉店	関東	Tokyo Walker 新店	https://www.walkerplus.com/article/category/tokyo/	月
+開店閉店	全国	PR TIMES 新店舗	https://prtimes.jp/topics/keywords/%E6%96%B0%E5%BA%97%E8%88%97	月
+開店閉店	全国	食べログマガジン	https://magazine.tabelog.com/	月
+開店閉店	全国	ヒトサラ マガジン	https://magazine.hitosara.com/	月
+家と土地	全国	土地代データ 大阪	https://tochidai.info/osaka/	月
+家と土地	全国	土地代データ 東京	https://tochidai.info/tokyo/	月
+家と土地	全国	地価ランキング（ダイヤモンド）	https://diamond-fudosan.jp/category/realestate-chika-ranking	月
+家と土地	関西	HOME'S 相場 大阪	https://www.homes.co.jp/souba/osaka/	月
+家と土地	関東	HOME'S 相場 東京	https://www.homes.co.jp/souba/tokyo/	月
+家と土地	全国	SUUMO 相場	https://suumo.jp/edit/kakaku_souba/	月
+家と土地	全国	東急リバブル 地価	https://www.livable.co.jp/l-note/news/g70116/	月
+家と土地	全国	土地価格相場が分かる土地代データ	https://www.land-price.info/	月
+家と土地	全国	イエウール 相場	https://ieul.jp/column/	月
+家と土地	全国	マンションレビュー	https://www.mansion-review.jp/	月
+家と土地	全国	ふじたろう（国の取引）	https://www.reinfolib.mlit.go.jp/	月
+家と土地	全国	住まいサーフィン	https://www.sumai-surfin.com/	月
+家と土地	全国	LIFULL 不動産査定	https://www.homes.co.jp/satei/	月
+おでかけ	関西	ウォーカープラス 大阪 イベント	https://www.walkerplus.com/event_list/ar0727/	月
+おでかけ	関西	いこーよ 大阪	https://iko-yo.net/regions/27	月
+おでかけ	関西	じゃらん 大阪 イベント	https://www.jalan.net/event/270000/	月
+おでかけ	関西	OSAKA INFO	https://osaka-info.jp/	月
+おでかけ	関西	ことりっぷ 大阪	https://co-trip.jp/area/osaka/	月
+おでかけ	関西	Leaf KYOTO	https://www.leafkyoto.net/	月
+おでかけ	関西	京都観光Navi	https://ja.kyoto.travel/	月
+おでかけ	関西	Kiss PRESS	https://kisspress.jp/	月
+おでかけ	関東	レッツエンジョイ東京	https://www.enjoytokyo.jp/event/	月
+おでかけ	関東	ウォーカープラス 東京 イベント	https://www.walkerplus.com/event_list/ar0313/	月
+おでかけ	関東	いこーよ 東京	https://iko-yo.net/regions/13	月
+おでかけ	関東	Time Out 東京	https://www.timeout.jp/tokyo/ja	月
+おでかけ	関東	Hanako	https://hanako.tokyo/	月
+おでかけ	関東	ことりっぷ 東京	https://co-trip.jp/area/tokyo/	月
+おでかけ	全国	RETRIP	https://retrip.jp/	月
+おでかけ	全国	aumo	https://aumo.jp/	月
+おかいもの	全国	価格.com	https://kakaku.com/	月
+おかいもの	全国	mybest	https://my-best.com/	月
+おかいもの	全国	ヨドバシ	https://www.yodobashi.com/	月
+おかいもの	全国	楽天 ランキング	https://ranking.rakuten.co.jp/	月
+おかいもの	全国	Yahoo!ショッピング	https://shopping.yahoo.co.jp/	月
+おかいもの	全国	LOHACO	https://lohaco.yahoo.co.jp/	月
+おかいもの	全国	トクバイ	https://tokubai.co.jp/	月
+おかいもの	全国	Shufoo!	https://www.shufoo.net/	月
+おかいもの	全国	ネットスーパー比較 ビズ	https://hikaku.kakaku.com/	月
+おかいもの	全国	マイナビおすすめナビ	https://best.mynavi.jp/	月
+表紙	関西	TANOSU	https://tanosu.com/	月
+表紙	関西	いこーよ	https://iko-yo.net/	月
+表紙	関西	Leaf KYOTO	https://www.leafkyoto.net/	月
+表紙	関西	リビング大阪Web	https://mrs.living.jp/osaka	月
+表紙	関西	ジモティー 大阪	https://jmty.jp/osaka	月
+表紙	関東	Time Out 東京	https://www.timeout.jp/tokyo/ja	月
+表紙	関東	号外NET 全国	https://goguynet.jp/	月
+表紙	関東	ことりっぷ	https://co-trip.jp/	月
+表紙	全国	Yahoo!くらし	https://kurashi.yahoo.co.jp/	月
