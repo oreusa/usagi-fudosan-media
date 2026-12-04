@@ -1,28 +1,28 @@
-# 競合くらべ（2026-12-04 13:13 UTC・tools/kyougou/run.js）
+# 競合くらべ（2026-12-04 22:04 UTC・tools/kyougou/run.js）
 
 競合の表 770件・測れた 759件（目標 2000）。✕＝競合の真ん中に負け、△＝上位1/4に届かない。月の朝の回は ✕ を上から直す。
 
-## 開店閉店（競合 198件）
+## 開店閉店（競合 197件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 16 | 17 | ✕ 13 | △ 16 |
-| 1画面目の写真の広さ | 0.496 | 0.515 | ○ 0.941 | ○ 1 |
-| 3画面までの写真つきの入口 | 9 | 10 | ○ 15 | ○ 18 |
-| 開くまでの時間(ms) | 2435 | 1329 | ○ 805 | ○ 697 |
+| 3画面までの写真の数 | 16 | 17 | ✕ 12 | △ 16 |
+| 1画面目の写真の広さ | 0.497 | 0.516 | ○ 0.806 | ○ 1 |
+| 3画面までの写真つきの入口 | 9 | 11 | ○ 13 | ○ 18 |
+| 開くまでの時間(ms) | 1758 | 1329 | ○ 449 | ○ 522 |
 
-見た目の強い競合（写真の広さ＋入口の数）：ヒトサラ マガジン（shots/kyougou/latest/722.jpg）、食べログマガジン（shots/kyougou/latest/721.jpg）、いこーよ 開店ニュース 大阪（shots/kyougou/latest/001.jpg）、いこーよ 奈良県オープン情報（shots/kyougou/latest/645.jpg）、いこーよ 滋賀県オープン情報（shots/kyougou/latest/647.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：ヒトサラ マガジン（shots/kyougou/latest/014.jpg）、食べログマガジン（shots/kyougou/latest/013.jpg）、いこーよ 開店ニュース 大阪（shots/kyougou/latest/001.jpg）、いこーよ 奈良県オープン情報（shots/kyougou/latest/645.jpg）、いこーよ 滋賀県オープン情報（shots/kyougou/latest/647.jpg）
 
 ## 家と土地（競合 224件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 1 | 3 | ✕ 0 | ✕ 0 |
+| 3画面までの写真の数 | 1 | 3 | ○ 6 | ○ 7 |
 | 1画面目の写真の広さ | 0 | 0.098 | △ 0 | △ 0 |
 | 3画面までの写真つきの入口 | 0 | 0 | ○ 6 | ○ 7 |
-| 開くまでの時間(ms) | 1313 | 321 | △ 579 | △ 401 |
+| 開くまでの時間(ms) | 1322 | 329 | △ 359 | △ 330 |
 
-見た目の強い競合（写真の広さ＋入口の数）：住まいサーフィン（shots/kyougou/latest/734.jpg）、イエウール 相場（shots/kyougou/latest/731.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/534.jpg）、SUUMO さいたま市中央区土地相場（shots/kyougou/latest/535.jpg）、SUUMO 熊谷市土地相場（shots/kyougou/latest/536.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：住まいサーフィン（shots/kyougou/latest/026.jpg）、イエウール 相場（shots/kyougou/latest/023.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/534.jpg）、SUUMO さいたま市中央区土地相場（shots/kyougou/latest/535.jpg）、SUUMO 熊谷市土地相場（shots/kyougou/latest/536.jpg）
 
 ## おでかけ（競合 115件）
 
@@ -31,30 +31,30 @@
 | 3画面までの写真の数 | 7 | 11 | ○ 18 | ○ 18 |
 | 1画面目の写真の広さ | 0.072 | 0.216 | ○ 0.228 | ○ 0.228 |
 | 3画面までの写真つきの入口 | 1 | 8 | ○ 18 | ○ 18 |
-| 開くまでの時間(ms) | 1679 | 1316 | ○ 333 | ○ 477 |
+| 開くまでの時間(ms) | 1679 | 1316 | ○ 367 | ○ 323 |
 
-見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/308.jpg）、OSAKA INFO（shots/kyougou/latest/739.jpg）、Hanako（shots/kyougou/latest/748.jpg）、レッツエンジョイ ニュース（shots/kyougou/latest/298.jpg）、RETRIP（shots/kyougou/latest/750.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/308.jpg）、OSAKA INFO（shots/kyougou/latest/031.jpg）、Hanako（shots/kyougou/latest/040.jpg）、レッツエンジョイ ニュース（shots/kyougou/latest/298.jpg）、RETRIP（shots/kyougou/latest/042.jpg）
 
 ## 表紙（競合 115件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
 | 3画面までの写真の数 | 16 | 20 | ✕ 9 | ✕ 9 |
-| 1画面目の写真の広さ | 0.507 | 1 | ✕ 0.315 | ✕ 0.315 |
+| 1画面目の写真の広さ | 0.513 | 1 | ✕ 0.315 | ✕ 0.315 |
 | 3画面までの写真つきの入口 | 10 | 14 | △ 10 | △ 10 |
-| 開くまでの時間(ms) | 2300 | 1504 | ○ 387 | ○ 565 |
+| 開くまでの時間(ms) | 2285 | 1504 | ○ 746 | ○ 628 |
 
 見た目の強い競合（写真の広さ＋入口の数）：まいぷれ 京都市西京区・南区（shots/kyougou/latest/156.jpg）、まいぷれ 朝霞・志木・新座・和光（shots/kyougou/latest/172.jpg）、まいぷれ 千葉市（shots/kyougou/latest/165.jpg）、まいぷれ 杉並区（shots/kyougou/latest/175.jpg）、まいぷれ 京都市伏見区（shots/kyougou/latest/161.jpg）
 
-## おかいもの（競合 107件）
+## おかいもの（競合 108件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 10 | 12 | △ 11 | △ 11 |
-| 1画面目の写真の広さ | 0.125 | 0.266 | ✕ 0.106 | ✕ 0.106 |
-| 3画面までの写真つきの入口 | 10 | 12 | △ 11 | △ 11 |
-| 開くまでの時間(ms) | 2115 | 946 | ○ 561 | ○ 578 |
+| 3画面までの写真の数 | 10 | 12 | ○ 12 | ○ 12 |
+| 1画面目の写真の広さ | 0.125 | 0.266 | △ 0.198 | △ 0.198 |
+| 3画面までの写真つきの入口 | 10 | 12 | ○ 12 | ○ 12 |
+| 開くまでの時間(ms) | 2102 | 943 | ○ 450 | ○ 389 |
 
-見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/627.jpg）、Yahoo!ショッピング（shots/kyougou/latest/756.jpg）、LOHACO（shots/kyougou/latest/757.jpg）、トクバイ（shots/kyougou/latest/758.jpg）、価格.com（shots/kyougou/latest/752.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/627.jpg）、LOHACO（shots/kyougou/latest/049.jpg）、Yahoo!ショッピング（shots/kyougou/latest/048.jpg）、トクバイ（shots/kyougou/latest/050.jpg）、価格.com（shots/kyougou/latest/044.jpg）
 
 開けなかった競合：9件（3回続いたら表から外す候補）
