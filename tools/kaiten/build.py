@@ -589,10 +589,10 @@ def machi_nums(pl2):
     k = max(ks, key=len); u = _MACHI[k]
     de = _MDESC.get(u, "")
     s = []
-    m = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−]?[\d.]+%)", de)
+    m = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−±]?[\d.]+%)", de)
     if m:
         s.append(f"{k}の住宅地の地価は、{m.group(1)}で前の年から{m.group(2)}。")
-    m = re.search(r"人口([\d,]+人)（5年で([+\-−]?[\d.]+%)）", de)
+    m = re.search(r"人口([\d,]+人)（5年で([+\-−±]?[\d.]+%)）", de)
     if m:
         s.append(f"人口は{m.group(1)}（5年で{m.group(2)}）。")
     return k, u, "".join(s)
