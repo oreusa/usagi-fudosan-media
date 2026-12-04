@@ -1,6 +1,6 @@
 """12/4 検索の表示が 11/22 から ほぼ0（Google 11月のコアアップデート：同じ型を何百枚も繰り返すページが落ちた）。
 その街だけの中身が無い型ページは検索に出さない（noindex,follow）・サイトマップから外す。ページは残す（人は今まで通り開ける・リンクも辿れる）。
-  実家ノート /jikka/<街>：市の補助・空き家バンクの欄（CITY）が無い＝どの街も同じ文 → 外す
+  実家ノート /jikka/<街>：市の補助・空き家バンクの欄（CITY）も、この街の数字の欄（NUMS：地価公示・人口）も無い＝どの街も同じ文 → 外す
   街の値段 /machi/<街>：売れた平均（レインズ）が無い＝地価の1行だけ → 外す
 中身が足りて CITY や売れた平均が入れば、次に回した時に自動で戻る（毎朝 link-stats の最後）。"""
 import os, re, sys
@@ -9,7 +9,7 @@ META = '<meta name="robots" content="noindex,follow">'
 def thin():
     out = []
     for f in sorted(os.listdir(os.path.join(L, 'jikka'))):
-        if re.match(r'^[a-z]+-\d+\.html$', f) and 'class="mk3">CITY' not in open(os.path.join(L, 'jikka', f), encoding='utf-8').read():
+        if re.match(r'^[a-z]+-\d+\.html$', f) and not any(x in open(os.path.join(L, 'jikka', f), encoding='utf-8').read() for x in ('class="mk3">CITY', 'class="mk3">NUMS')):
             out.append('jikka/' + f[:-5])
     for f in sorted(os.listdir(os.path.join(L, 'machi'))):
         if re.match(r'^[a-z]+-\d+\.html$', f) and '売れた平均' not in open(os.path.join(L, 'machi', f), encoding='utf-8').read():
