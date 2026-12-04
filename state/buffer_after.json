@@ -1,6 +1,12 @@
 {
- "at": "2026-12-04T09:24:56+09:00",
+ "at": "2026-12-04T17:26:16+09:00",
  "error": [
+  {
+   "id": "6b11e295d64d2c0bdde1c064",
+   "channelService": "twitter",
+   "dueAt": "2026-12-04T03:00:00.000Z",
+   "status": "error"
+  },
   {
    "id": "6b1090cdbc894017f4cba099",
    "channelService": "threads",
@@ -9,8 +15,8 @@
   }
  ],
  "count": {
-  "scheduled": 9,
-  "sent": 19,
-  "error": 1
+  "scheduled": 4,
+  "sent": 23,
+  "error": 2
  }
 }
