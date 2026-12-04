@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-04 16:54 JST・2411件・HPの全ページ）
+# リンクの確かめ（2026-12-04 16:56 JST・2411件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 824／3・紅葉 16／2・イルミ 103／6・初もうで 30／0・おでかけ 848／39・ほか 590／90
+種類ごと（見た数／開けない数）：不動産 824／3・紅葉 16／2・イルミ 103／6・初もうで 30／0・おでかけ 848／41・ほか 590／90
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -18,6 +18,8 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/86f8db7f.html）404 https://yamatoji.nara-kankou.or.jp/02nature/02kougen/03east_area/sonikogen/event/jkknnajnf9/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/91d32b91.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
+- ✗ [おでかけ] 交野タイムズ（CC BY-SA 4.0・Wikimedia Commons）（links/o/ce921417.html）429 https://commons.wikimedia.org/wiki/File:Hoshinoburanko.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/cf0f8d64.html）429 https://commons.wikimedia.org/wiki/File:250504_Asahi_beer_Oyamazaki_Villa_Museum_%C5%8Cyamazaki_Kyoto_pref_Japan01s3.jpg
 - ✗ [おでかけ] Haruno Akiha（CC BY-SA 3.0・Wikimedia Comm（links/o/d21bfbe1.html）429 https://commons.wikimedia.org/wiki/File:JR_Kusatsu_Station_West_Side.jpg
 - ✗ [おでかけ] 掬茶（CC BY-SA 4.0・Wikimedia Commons）（links/o/d2fc6591.html）429 https://commons.wikimedia.org/wiki/File:View_of_Uji_River_from_Uji_Bridge_20260922b.jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d2fc6591.html）404 https://www.city.uji.kyoto.jp/site/murasaki/104428.html
@@ -42,7 +44,7 @@
 - ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] Yasuo Ogiuchi（CC BY-SA 2.0・Wikimedia Com（links/o/fe5bfdc1.html）429 https://commons.wikimedia.org/wiki/File:Umeda_buildings_2023-02-05.jpg
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
