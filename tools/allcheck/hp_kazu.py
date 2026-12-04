@@ -15,11 +15,12 @@ SITES = {"関西": "https://kansai.townnote.app", "関東": "https://lifenote-ka
 MAPS = ["/sitemap-main.xml", "/sitemap-all.xml"]
 # 目標の数（足りなければ「足りない」× ＝足す仕事。12/4 owner「足りてないもの追加するものとか仕組みとして」）
 # おかいもの=家で買う物を一回り・開店閉店=1か月先まで・おでかけ=府県ごと・泊まる=人気の宿
-MOKU = {"/kau": 100, "/okaimono": 100, "/nesage": 300, "/kaiten": 300, "/odekake": 250, "/ima": 200,
+MOKU = {"/okaimono": 100, "/nesage": 300, "/kaiten": 300, "/odekake": 250, "/ima": 200,
         "/tomari": 120, "/illumination": 80, "/ranking": 60, "/nenmatsu": 40, "/hatsumode": 40,
         "/christmas": 30, "/hatsuuri": 40, "/toshikoshi": 20}
 # 元から数が決まっていて増えなくてよいページ（町・市の一覧・説明だけのページ）
 KOTEI = re.compile(r"^/(kaitai|chika|gyosha|ie|fudosan-list|jikka|akiya-ranking|kaitai-ranking|about|contact|ikura|uru|index|furusato-tp|furusato-rice|404)")
+EXTRA = ["/okaimono", "/nesage", "/kaimawari", "/tomari", "/kaiten", "/odekake"]
 UA = "Mozilla/5.0 (hp-kazu; townnote check)"
 JST = dt.timezone(dt.timedelta(hours=9))
 
@@ -56,7 +57,7 @@ def one(base, path):
 def sokutei():
     day = dt.datetime.now(JST).date().isoformat()
     allr = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
-    today = {}
+    today, nosm = {}, []
     for site, base in SITES.items():
         locs = set()
         for mp in MAPS:
@@ -68,11 +69,17 @@ def sokutei():
                 dirs[seg[0]] = dirs.get(seg[0], 0) + 1
             elif seg:
                 tops.append("/" + seg[0].replace(".html", ""))
+        # サイトマップに無くても MENU から行くページ（12/4 関西の /okaimono・/nesage がサイトマップに無かった）
+        for p in EXTRA:
+            if p not in tops:
+                tops.append(p)
+                nosm.append(f"{site} {p}")
         pages = {}
         with cf.ThreadPoolExecutor(8) as ex:
             for p, r in ex.map(lambda p: one(base, p), sorted(set(tops))):
                 pages[p] = r
         today[site] = {"pages": pages, "dirs": dirs, "sitemap": len(locs)}
+    today["_nosm"] = nosm
     allr[day] = today
     for k in sorted(allr)[:-60]:
         del allr[k]
@@ -91,7 +98,10 @@ def hyou(allr):
     age = (dt.datetime.now(JST).date() - dt.date.fromisoformat(last)).days
     if age > 1:
         bad.append(f"× HPの数え：最後 {last}（{age}日前）→ Actions hp-kazu が止まっている")
-    now = allr[last]
+    now = {k: v for k, v in allr[last].items() if not k.startswith("_")}
+    for x in allr[last].get("_nosm", []):
+        if (now.get(x.split()[0], {}).get("pages", {}).get(x.split()[1]) or {}).get("n"):
+            bad.append(f"× {x} は中身があるのにサイトマップに無い → 検索に出ない（sitemap に足す）")
     for site, v in now.items():
         for p, r in sorted(v["pages"].items()):
             nm = f"{site} {p}"
@@ -105,7 +115,7 @@ def hyou(allr):
                     bad.append(f"× {nm} 中身が古い：{r['at']}（{a}日前）→ 作る機械が止まっていないか")
             if n is None:
                 continue
-            past = [allr[d][site]["pages"].get(p, {}).get("n") for d in days[-8:-1] if site in allr[d]]
+            past = [allr[d].get(site, {}).get("pages", {}).get(p, {}).get("n") for d in days[-8:-1] if site in allr[d]]
             past = [x for x in past if x]
             if past and n < 0.8 * max(past):
                 bad.append(f"× {nm} 件数が減った：{max(past)}→{n}")
