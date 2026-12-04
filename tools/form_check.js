@@ -24,14 +24,18 @@ for(const [rg,host] of SITES){for(const [dv,w,h] of [['sp',390,844],['pc',1280,8
   await p.goto(host+q,{waitUntil:'domcontentloaded',timeout:40000});await p.waitForTimeout(1500);
   await p.screenshot({path:`${out}/${rg}-${dv}${q.includes('lite')?'-lite':''}-0.jpg`,fullPage:true,type:'jpeg',quality:60});
   const has=await p.$('#mf');if(!has){r.steps.push({q,err:'フォームが無い'});continue}
-  await p.click('#sb');await p.waitForTimeout(400);const e0=await p.textContent('#er');
-  await p.fill('#nm','テスト 点検');await p.fill('#em','test@example.com');await p.fill('#pl',rg==='l'?'大阪府吹田市':'神奈川県横浜市');
+  const diag=await p.evaluate(()=>['nm','em','pl','ag','sb'].map(i=>{const e=document.getElementById(i);if(!e)return i+':なし';const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return i+':'+Math.round(r.width)+'x'+Math.round(r.height)+' '+cs.display+'/'+cs.visibility+(e.disabled?' disabled':'')+(e.readOnly?' ro':'')}));
+  const st={q,diag};r.steps.push(st);
+  try{
+  await p.click('#sb',{timeout:8000});await p.waitForTimeout(400);st.emptyErr=await p.textContent('#er');
+  await p.fill('#nm','テスト 点検',{timeout:8000});await p.fill('#em','test@example.com',{timeout:8000});await p.fill('#pl',rg==='l'?'大阪府吹田市':'神奈川県横浜市',{timeout:8000});
   for(const n of ['kind','want']){const x=await p.$(`input[name="${n}"]`);if(x&&await x.isVisible())await x.check()}
   const ag=await p.$('#ag');if(ag)await ag.check();
   await p.click('#sb');await p.waitForTimeout(2500);
   const done=await p.$eval('#done',d=>getComputedStyle(d).display!=='none').catch(()=>false);
   await p.screenshot({path:`${out}/${rg}-${dv}${q.includes('lite')?'-lite':''}-1.jpg`,fullPage:false,type:'jpeg',quality:60});
-  r.steps.push({q,emptyErr:e0,done,er:await p.textContent('#er').catch(()=>''),sent:sent.splice(0).map(s=>s.u)});
+  Object.assign(st,{done,er:await p.textContent('#er').catch(()=>''),sent:sent.splice(0).map(s=>s.u)});
+  }catch(x){st.err=String(x).split('\n')[0].slice(0,200);await p.screenshot({path:`${out}/${rg}-${dv}${q.includes('lite')?'-lite':''}-err.jpg`,fullPage:false,type:'jpeg',quality:60}).catch(()=>{})}
  }
  r.errs=errs;rep.push(r);console.log(JSON.stringify(r));await c.close();}}
 fs.writeFileSync(out+'/report.json',JSON.stringify(rep,null,1));await b.close();})();
