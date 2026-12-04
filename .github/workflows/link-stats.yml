@@ -98,11 +98,14 @@ jobs:
       - name: SNS の絵（og:image）を分野ごとの夜空に
         # 12/2 owner「夜空で全部そろえる」：どの作り方のページも最後に分野の絵・大きい絵の札（tools/shin/og_sec.py）
         run: python3 tools/shin/og_sec.py links || true
+      - name: 薄い型ページを検索に出さない
+        # 12/4 検索の表示が11/22から0（Google 11月コアアップデート＝同じ型の大量ページ）。街だけの中身が無い 実家・街 は noindex＋サイトマップから外す（tools/seo/usuku.py）
+        run: python3 tools/seo/usuku.py links || true
       - name: commit
         run: |
           git config user.name "link-stats bot"
           git config user.email "actions@users.noreply.github.com"
-          git add stats/build-fail.txt stats/link.json stats/link-30.json stats/funnel.md stats/funnel.json stats/seichou.md stats/seichou.json links/illumination*.html links/koyo*.html links/hatsumode.html links/ranking.html links/kaiten.html links/kaitai.html links/kaitai-*.html links/index.html links/shin links/odekake-*.html links/o links/assets/mihon.json links/assets/ph tools/new tools/photo/venues.json links/sitemap.xml links/sitemap-all.xml links/sitemap-main.xml stats/sitemap-dates.json stats/hp-learning.json links/kansai-yado.json tools/kaiten/ogp.json links/tomari.html stats/linkcheck.md stats/fudosan-shinchaku.md stats/fudosan-watch.json links/assets/cover.json stats/room.json stats/room-fail.txt stats/gakushu.md stats/gakushu.json stats/kimari.json stats/shirei.json stats/manabi.json stats/yatta.json
+          git add links/jikka links/machi stats/build-fail.txt stats/link.json stats/link-30.json stats/funnel.md stats/funnel.json stats/seichou.md stats/seichou.json links/illumination*.html links/koyo*.html links/hatsumode.html links/ranking.html links/kaiten.html links/kaitai.html links/kaitai-*.html links/index.html links/shin links/odekake-*.html links/o links/assets/mihon.json links/assets/ph tools/new tools/photo/venues.json links/sitemap.xml links/sitemap-all.xml links/sitemap-main.xml stats/sitemap-dates.json stats/hp-learning.json links/kansai-yado.json tools/kaiten/ogp.json links/tomari.html stats/linkcheck.md stats/fudosan-shinchaku.md stats/fudosan-watch.json links/assets/cover.json stats/room.json stats/room-fail.txt stats/gakushu.md stats/gakushu.json stats/kimari.json stats/shirei.json stats/manabi.json stats/yatta.json
           git diff --cached --quiet && exit 0
           git commit -q -m "stats + illumination rebuild: $(TZ=Asia/Tokyo date +%F)"
           # 11/12 ほかの保存と重なると push が断られ、その日の数字と台帳がまるごと消えていた → やり直す（ぶつかった所は、いま作った物を残す）
