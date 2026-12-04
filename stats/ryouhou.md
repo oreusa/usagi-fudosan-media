@@ -1,7 +1,13 @@
-# 関西と関東の並べ（2026-12-04 22:18UTC）
+# 関西と関東の並べ（2026-12-04 11:44UTC）
 
 
-**違い 0 件**
+**違い 6 件**
+- × ページの種類「jikka/」が関東に無い（関西111・関東0）
+- × ページの種類「otoku」が関東に無い（関西1・関東0）
+- × 「kaimawari」のページ：構造化 関西 ／関東 FAQPage
+- × 「kaiten/」のページ：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 BreadcrumbList,Organization,Place
+- × 「o/」のページ：構造化 関西 BreadcrumbList,Event,FAQPage,Place／関東 BreadcrumbList,Event,Place
+- × 「固定 /kaimawari」のページ：構造化 関西 ／関東 FAQPage
 
 ## 1. ページの種類（sitemap-all）
 
@@ -10,7 +16,7 @@
 - christmas：関西 1・関東 1
 - christmas/：関西 38・関東 38
 - fudosan-*：関西 1・関東 1
-- furusato：関西 0・関東 1（ふるさと納税は関東が作り、関西からはリンク）
+- furusato：関西 1・関東 1
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
 - gyosha：関西 1・関東 0（関西だけの業者の窓口（11/23 決め））
 - gyosha-*：関西 5・関東 0（関西だけの業者の窓口（11/23 決め））
@@ -23,25 +29,26 @@
 - illumination-*：関西 7・関東 8
 - ima：関西 1・関東 1
 - jikka：関西 1・関東 1
-- jikka/：関西 201・関東 329
-- kaimawari：関西 0・関東 1（両方にある（関西は shin/））
+- × jikka/：関西 111・関東 0
+- kaimawari：関西 1・関東 1
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 290・関東 449
+- kaiten/：関西 298・関東 470
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 5
-- machi/：関西 205・関東 329
+- machi/：関西 172・関東 329
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 60・関東 83
-- nesage：関西 0・関東 1（おかいもの（関東））
-- o/：関西 277・関東 276
+- nesage：関西 1・関東 1
+- o/：関西 278・関東 281
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
-- okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
-- okaimono-*：関西 0・関東 21（おかいものは関東が作り、関西からはリンク）
+- okaimono：関西 1・関東 1
+- okaimono-*：関西 0・関東 68（おかいものは関東が作り、関西からはリンク）
+- × otoku：関西 1・関東 0
 - privacy：関西 0・関東 1（）
 - ranking：関西 1・関東 1
 - sagasu：関西 1・関東 1
@@ -59,6 +66,7 @@
 - christmas：同じ
 - christmas/：同じ
 - fudosan-*：同じ
+- furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
 - hatsuuri：同じ
@@ -68,11 +76,11 @@
 - illumination-*：同じ
 - ima：同じ
 - jikka：同じ
-- jikka/：同じ
+- × kaimawari：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/kaimawari ／ https://kanto.townnote.app/kaimawari）
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- kaiten/：同じ
+- × kaiten/：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 BreadcrumbList,Organization,Place（例 https://kansai.townnote.app/kaiten/20261216-be363a ／ https://kanto.townnote.app/kaiten/20261209-4bc3e7）
 - kawaru：同じ
 - kawaru/：同じ
 - koyo：同じ
@@ -80,10 +88,12 @@
 - machi/：同じ
 - nenmatsu：同じ
 - nenmatsu/：同じ
-- o/：同じ
+- nesage：同じ
+- × o/：構造化 関西 BreadcrumbList,Event,FAQPage,Place／関東 BreadcrumbList,Event,Place（例 https://kansai.townnote.app/o/002e0464 ／ https://kanto.townnote.app/o/c080728e）
 - odekake：同じ
 - odekake-*：同じ
-- ranking：同じ（量だけ違う：字の量 関西 2490／関東 719（関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）））
+- okaimono：同じ
+- ranking：同じ
 - sagasu：同じ
 - tomari：同じ
 - toshikoshi：同じ
@@ -102,7 +112,7 @@
 - 固定 /tomari：同じ
 - 固定 /ima：同じ
 - 固定 /hatsumode：同じ
-- 固定 /kaimawari：同じ
+- × 固定 /kaimawari：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/kaimawari ／ https://kanto.townnote.app/kaimawari）
 - 固定 /chika-kansai|/chika-kanto：同じ
 
 ## 3. 無いアドレスが 404 を返すか（200 だと Google に中身の無いページと見られる）
@@ -122,4 +132,4 @@
 ## 5. その日の動画のファイル
 
 - 2026-12-04：関西 あり・関東 あり
-- 2026-12-05：関西 なし・関東 なし
+- 2026-12-05：関西 あり・関東 あり

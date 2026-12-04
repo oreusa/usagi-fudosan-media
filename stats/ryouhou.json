@@ -1,4 +1,11 @@
 {
 "day": "2026-12-04",
-"bad": []
+"bad": [
+"ページの種類「jikka/」が関東に無い（関西111・関東0）",
+"ページの種類「otoku」が関東に無い（関西1・関東0）",
+"「kaimawari」のページ：構造化 関西 ／関東 FAQPage",
+"「kaiten/」のページ：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 BreadcrumbList,Organization,Place",
+"「o/」のページ：構造化 関西 BreadcrumbList,Event,FAQPage,Place／関東 BreadcrumbList,Event,Place",
+"「固定 /kaimawari」のページ：構造化 関西 ／関東 FAQPage"
+]
 }
