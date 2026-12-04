@@ -1,0 +1,25 @@
+name: kazu
+# 12/4 オーナー「お買い物21種類？少なすぎない？」「徹底的に仕組みかえろ」→ HP の全ページの中身の数を毎朝数える（tools/kazu.py）。
+# 結果は stats/kazu.md。朝の回（kanri/teiki/asa.md）のいちばん上で !! を全部その回に直す。
+on:
+  schedule:
+    - cron: "50 22 * * *"   # 7:50 JST（朝の回の前）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kazu
+jobs:
+  kazu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/kazu.py
+      - name: save
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/kazu.json stats/kazu.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "中身の数（kazu）"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep $((i*5)); done
