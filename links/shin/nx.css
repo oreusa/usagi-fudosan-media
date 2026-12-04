@@ -265,3 +265,11 @@ html.nx .nxdpS .nxdc:nth-child(3):last-child{grid-column:1/3;display:grid;grid-t
 html.nx .nxdpS .nxdc:nth-child(3):last-child .nxph{grid-row:1/3;width:96px;margin:0}
 html.nx .nxdpS .nxdc:nth-child(3):last-child b{align-self:end}
 html.nx .nxdpS .nxdc:nth-child(3):last-child small{align-self:start}}
+/* 12/5 競合くらべ：表紙の写真が3画面までに9枚（競合の真ん中16枚）→ スマホは「いま見頃」「もうすぐ開くお店」を横に流れる1列に（下まで行かなくても写真が見える） */
+@media (max-width:599px){html.nx .nxmgg{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 0 4px;scrollbar-width:none}
+html.nx .nxmgg::-webkit-scrollbar{display:none}
+html.nx .nxmgc{flex:0 0 44%;scroll-snap-align:start}
+html.nx .nxmg .nxmgc:first-child .nxmgi,html.nx .nxmg .nxmgi{aspect-ratio:auto;height:124px}
+html.nx .nxmg:not(.nxmsx) .nxmgg:not(.nxms) .nxmgc:first-child{flex-basis:70%}}
+/* 12/5 おかいもの1画面目の写真の広さ 0.106（真ん中 0.125）→ 値下がりの品物の写真の余白を細く */
+html.nx .nxdpS .nxph img{inset:4%;width:92%;height:92%}
