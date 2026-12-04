@@ -204,6 +204,18 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             _e = datetime.date.fromisoformat(x["end"]); it["rows"][0][1] = it["rows"][0][1].replace("〜" + x["end"], f"〜{_e.month}月{_e.day}日")
         if v: it.update({'im': v['img'], 'cr': v['cr'], 'cu': v.get('page', '')})
         kt.append(it)
+    # 12/4 同じ日・同じ店名（公式と PR TIMES の両方から入った物）は1つに。画面（list.js）だけで消していたので、上の件数・タブ・下の一覧の数が合わなかった
+    def _nm(t):
+        import unicodedata as _u
+        return re.sub(r'店$', '', re.sub(r'[\s・]', '', _u.normalize('NFKC', str(t or '')))).lower()
+    _seen, _out = {}, []
+    for _x in kt:
+        _k = (str(_x.get('id', ''))[:8], _x['w'], _nm(_x['t']))
+        _o = _seen.get(_k)
+        if not _o: _seen[_k] = _x; _out.append(_x); continue
+        if not _o.get('im') and _x.get('im'): _o.update({k: _x[k] for k in ('im', 'cr', 'cu', 'th') if k in _x})
+        if len(_x.get('hk') or '') > len(_o.get('hk') or '') and not str(_x.get('hk')).startswith('同じ日に'): _o['hk'] = _x['hk']
+    kt = _out
     kt = _kt_group(kt)
     kt.reverse()
     cn = {k: sum(1 for x in kt if x['w'] == k) for k in ('soon', 'done', 'close')}
