@@ -23,7 +23,7 @@ async function measure(b,u,shot){const c=await b.newContext({...devices['iPhone 
    const im=[...document.images].filter(i=>i.naturalWidth>0&&!/\.svg(\?|$)/.test(i.currentSrc||i.src)&&vis(i)).map(i=>i.getBoundingClientRect()).concat(bg);
    const area1=im.filter(r=>r.top<H&&r.bottom>0).reduce((s,r)=>s+Math.max(0,Math.min(r.bottom,H)-Math.max(r.top,0))*Math.min(r.width,W),0)/(W*H);const _a1=Math.min(1,area1);
    const txt=(document.body.innerText||'').replace(/\s+/g,'');
-   const cards=[...document.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.top<H*3&&r.height>=60&&a.querySelector('img')}).length;
+   const cards=[...document.querySelectorAll('a,button')].filter(a=>{const r=a.getBoundingClientRect();return r.top<H*3&&r.height>=60&&(a.querySelector('img')||[...a.querySelectorAll('*')].some(e=>getComputedStyle(e).backgroundImage.indexOf('url(')>=0))}).length;
    return {img3:im.filter(r=>r.top<H*3).length,area1:+_a1.toFixed(3),cards3:cards,chars:txt.length,h:document.body.scrollHeight,
      search:!!document.querySelector('input[type=search],input[name*=q],input[placeholder*="探"],input[placeholder*="検索"]'),
      map:!!document.querySelector('.leaflet-container,.mapboxgl-map,.gm-style,svg[aria-label*="地図"]'),title:document.title.slice(0,80)}});
