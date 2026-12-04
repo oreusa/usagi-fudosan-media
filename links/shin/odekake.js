@@ -129,7 +129,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   var old={};if(anim&&!RM)$$(".cd",grid).forEach(function(c){old[c.dataset.i]=c.getBoundingClientRect()});
   var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
   if(!L.length)grid.innerHTML='<div class="none" style="grid-column:1/-1">この条件のおでかけは、いまはありません</div>';
-  $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（残り'+(L.length-S.n)+'件）</button>':"";
+  $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+'件を表示中）</button>':"";
   if(anim&&!RM)$$(".cd",grid).forEach(function(c,k){var o=old[c.dataset.i],n=c.getBoundingClientRect();
     if(o){var dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)c.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.9,.25,1)"})}
     else if(n.top<innerHeight+40)c.animate([{opacity:0,transform:"translateY(14px) scale(.98)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*35,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
@@ -144,7 +144,7 @@ grid.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")lit(e
 /* 1件の板 */
 function openItem(x,from){if(!x)return;var tot=Math.max(1,diff(x.s,x.e)),gone=Math.max(0,Math.min(tot,diff(x.s,TD))),pc=x.st==="now"?gone/tot:0,mq=encodeURIComponent((x.v||"")+" "+(x.a||x.p));
   S_.sheet('<div class="pim" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img src="'+img(x)+'" alt="">':tile(x))+'</div><div class="bd" style="--gc:'+x.g[1]+'">'+
-   '<div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'・'+esc(x.a)+'</span></div><h2>'+esc(x.t)+'</h2>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':"")+
+   '<div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'・'+esc(x.a)+'</span></div><h2>'+esc(x.t)+'</h2>'+(x.o?'<a class="hdl" href="/o/'+x.o+'" style="display:inline-block;margin:-2px 0 8px;font-size:13px;font-weight:600;color:var(--gc);text-decoration:underline;text-underline-offset:3px">くわしいページを開く ›</a>':"")+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':"")+
    '<div class="per"><div class="row"><span>'+md(x.s)+'</span><span>'+md(x.e)+'</span></div><div class="tr"><i data-w="'+pc.toFixed(3)+'" style="background:'+x.g[1]+'"></i>'+(x.st==="now"?'<b style="left:'+(pc*100)+'%;border-color:'+x.g[1]+'"></b>':"")+'</div>'+
    '<div class="big">'+(x.sh==="休みの日"&&nx(x)?"きょうはお休み・次は "+(diff(TD,nx(x))===1?"あした ":"")+md(nx(x))+"（"+wdj(nx(x))+"）":x.sh?(x.sh==="休みの日"?"きょうはお休み":"きょうは"+x.sh)+"・終わりまで あと"+x.left+"日":x.pk?(x.st==="up"?"見頃の時期まで あと"+diff(TD,x.s)+"日":"いまが見頃の時期です"):x.st==="up"?"あと"+diff(TD,x.s)+"日で始まります":x.left===0?"きょうまで":"終わりまで あと"+x.left+"日")+'</div></div>'+
    '<dl class="kv">'+(x.v?'<dt>会場</dt><dd>'+esc(x.v)+'</dd>':"")+'<dt>場所</dt><dd>'+esc(x.a||x.p)+'</dd>'+(x.h?'<dt>時間</dt><dd>'+esc(x.h)+'</dd>':"")+(x.fe?'<dt>料金</dt><dd>'+esc(x.fe)+'</dd>':x.f?'<dt>料金</dt><dd>無料</dd>':"")+(x.pk?'<dt>見頃</dt><dd>'+esc(x.pk)+'</dd>':"")+'</dl>'+
