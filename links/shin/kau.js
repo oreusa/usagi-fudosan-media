@@ -5,7 +5,7 @@
 var S_=window.SHIN,$=S_.$,$$=S_.$$,esc=S_.esc,RM=S_.RM,D=S_.data;
 /* 12/4 owner「お買い物もお洒落に・もっと使いやすく」→ 新しい形（?nx=1）：品物の写真の棚。いちばん安い品物の写真・同じ量あたりの値段・どこが安いか、を1枚に。 */
 var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")==="1"}catch(e){on=/[?&]nx=1/.test(location.search)}
-  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=3";document.head.appendChild(l)}}return on})("kau");
+  if(on){var H=document.documentElement;H.classList.add("nx","nx-"+pg);if(!document.getElementById("nxcss")){var l=document.createElement("link");l.id="nxcss";l.rel="stylesheet";l.href="/shin/nx.css?v=4";document.head.appendChild(l)}}return on})("kau");
 var SC={"楽天":"#BF0000","Yahoo!":"#6B3FD4","Amazon":"#E38800"};
 var MYK="kau_my",MY=[];try{MY=JSON.parse(localStorage.getItem(MYK)||"[]")}catch(e){MY=[]}
 function saveMy(){try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){}}
@@ -70,10 +70,10 @@ myBox();
 function pimg(o,c){return o&&o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy" decoding="async" onload="this.classList.add(\x27ld\x27);this.parentNode.classList.add(\x27hasim\x27)" onerror="this.remove()">':""}
 function nxCard(c){var b=c.best,sh=c.sh,ot=["楽天","Yahoo!"].filter(function(w){return w!==b.w&&sh[w]})[0],d=drop(b);
   return '<button class="kc nxk" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(b,c)+(c.dr?'<span class="nxdr">値下がり</span>':"")+'</span>'+
-   '<span class="nxkb"><b class="knm">'+esc(c.nm)+'</b><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span><u>円</u></strong><small class="nxtt">'+esc(b.a)+'で'+Math.round(b.p).toLocaleString("ja-JP")+'円</small>'+
+   '<span class="nxkb"><b class="knm'+(c.nm.length>=8?' nxlg':'')+'">'+esc(c.nm)+'</b><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span><u>円</u></strong><small class="nxtt">'+esc(b.a)+'で'+Math.round(b.p).toLocaleString("ja-JP")+'円</small>'+
    '<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+'が安い</span>'+(ot?'<span class="nxot">'+ot+'は'+Math.round(sh[ot].u).toLocaleString("ja-JP")+'円</span>':'<span class="nxot">'+["楽天","Yahoo!"].filter(function(w){return w!==b.w})[0]+'は見つからず</span>')+'</span></button>'}
-function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var o=c.best,d=drop(o);if(d)L.push([c,o,d])});L.sort(function(a,b){return b[2]-a[2]});
-  x.innerHTML=L.length?'<section class="nxp nxdp"><div class="nxh"><h2>いま値下がり中</h2><small>この30日でいちばん安い</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
+function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var m=null,md=0;c.o.forEach(function(o){var d=drop(o);if(d>md){md=d;m=o}});if(m)L.push([c,m,md])});L.sort(function(a,b){return b[2]-a[2]});
+  x.innerHTML=L.length?'<section class="nxp nxdp'+(L.length<4?' nxdpS':'')+'"><div class="nxh"><h2>いま値下がり中</h2><small>この30日でいちばん安い・'+L.length+'種類</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
     return '<button class="kc nxdc" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yen(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
 function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});
   return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(c.dr?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
