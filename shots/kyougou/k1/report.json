@@ -1,0 +1,288 @@
+{
+ "kaiten-ikoyo": {
+  "u": "https://report.iko-yo.net/trend/open?prefecture=27",
+  "title": "【大阪府】オープン情報 - 子供が喜ぶ遊び場・おでかけガイド | いこーよニュース",
+  "h": 8748,
+  "img": 33,
+  "imgTop3": 15,
+  "links": 143,
+  "h1": "大阪府の新オープン・リニューアル",
+  "fonts": [
+   "16.64px",
+   "14.56px",
+   "18.72px"
+  ]
+ },
+ "kaiten-mapfan": {
+  "u": "https://mapfan.com/future-info/facility/27/upcoming/spots",
+  "err": "Error: page.screenshot: Expected options.clip.height not to be 0."
+ },
+ "kaiten-goguynet": {
+  "u": "https://osakakita.goguynet.jp/category/open/",
+  "title": "",
+  "h": 507,
+  "img": 2,
+  "imgTop3": 2,
+  "links": 3,
+  "h1": "",
+  "fonts": [
+   "12px"
+  ]
+ },
+ "kaiten-kaitenheiten": {
+  "u": "https://kaiten-heiten.com/",
+  "title": "開店閉店.com – 日本中の開店と閉店についての情報を集めたサイト",
+  "h": 7808,
+  "img": 1,
+  "imgTop3": 1,
+  "links": 117,
+  "h1": "日本中の開店と閉店についての情報を集めたサイト",
+  "fonts": [
+   "24px",
+   "10px",
+   "13px",
+   "16px"
+  ]
+ },
+ "kaiten-ryutsuu": {
+  "u": "https://www.ryutsuu.biz/tag/osaka",
+  "title": "大阪府 に関するニュース一覧 | 流通ニュース",
+  "h": 9064,
+  "img": 52,
+  "imgTop3": 16,
+  "links": 266,
+  "h1": "大阪府に関するニュース一覧",
+  "fonts": [
+   "16px",
+   "15px",
+   "18px",
+   "14.4px",
+   "14px"
+  ]
+ },
+ "kaiten-pretimes": {
+  "u": "https://prtimes.jp/topics/keywords/%E6%96%B0%E5%BA%97%E8%88%97",
+  "title": "新店舗に関するプレスリリース・ニュースリリースのPR TIMES",
+  "h": 664,
+  "img": 0,
+  "imgTop3": 0,
+  "links": 82,
+  "h1": "",
+  "fonts": [
+   "0px",
+   "12px",
+   "15px",
+   "14px"
+  ]
+ },
+ "ie-tochidai": {
+  "u": "https://tochidai.info/osaka/",
+  "title": "大阪府の土地価格相場・公示地価・基準地価マップ・坪単価ランキング・不動産査定｜2026年［令和8年］",
+  "h": 34640,
+  "img": 10,
+  "imgTop3": 1,
+  "links": 196,
+  "h1": "大阪府",
+  "fonts": [
+   "16px",
+   "12px",
+   "25px",
+   "15px",
+   "24px",
+   "14px",
+   "13px"
+  ]
+ },
+ "ie-diamond": {
+  "u": "https://diamond-fudosan.jp/category/realestate-chika-ranking",
+  "title": "地価・坪単価ランキング[2026年]｜ダイヤモンド不動産研究所",
+  "h": 21769,
+  "img": 45,
+  "imgTop3": 1,
+  "links": 550,
+  "h1": "地価・坪単価ランキング[2026年]",
+  "fonts": [
+   "14px",
+   "16px",
+   "10px",
+   "25px"
+  ]
+ },
+ "ie-homes": {
+  "u": "https://www.homes.co.jp/souba/osaka/",
+  "title": "",
+  "h": 1602,
+  "img": 3,
+  "imgTop3": 3,
+  "links": 71,
+  "h1": "",
+  "fonts": [
+   "16px",
+   "14px",
+   "18px",
+   "12px"
+  ]
+ },
+ "ie-suumo": {
+  "u": "https://suumo.jp/edit/kakaku_souba/",
+  "title": "【SUUMO】 ページが見つかりません。",
+  "h": 646,
+  "img": 1,
+  "imgTop3": 1,
+  "links": 55,
+  "h1": "",
+  "fonts": [
+   "12px",
+   "13px",
+   "22px",
+   "15px"
+  ]
+ },
+ "ie-livable": {
+  "u": "https://www.livable.co.jp/l-note/news/g70116/",
+  "title": "2026年基準地価、5年連続の上昇。伸びは一服も都心から郊外へ上昇が波及 - Lnote(エルノート) Presented by 東急リバブル",
+  "h": 26332,
+  "img": 3,
+  "imgTop3": 3,
+  "links": 354,
+  "h1": "2026年基準地価、5年連続の上昇。伸びは一服も都心から郊外へ上昇が波及",
+  "fonts": [
+   "16px",
+   "8px",
+   "12px",
+   "14px",
+   "13px"
+  ]
+ },
+ "ie-landprice": {
+  "u": "https://www.land-price.info/",
+  "err": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.land-price.info/\nCall log:\n  - navigating to \"https://www.la"
+ },
+ "odekake-walker": {
+  "u": "https://www.walkerplus.com/event_list/ar0727/",
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to l"
+ },
+ "odekake-ikoyo": {
+  "u": "https://iko-yo.net/regions/27",
+  "title": "お探しのページが見つかりません｜子供とお出かけ情報「いこーよ」",
+  "h": 1210,
+  "img": 2,
+  "imgTop3": 2,
+  "links": 18,
+  "h1": "ページが見つかりませんでした",
+  "fonts": [
+   "14px",
+   "20px",
+   "16px",
+   "12px"
+  ]
+ },
+ "odekake-jalan": {
+  "u": "https://www.jalan.net/event/270000/",
+  "title": "大阪のイベントランキング - じゃらんnet",
+  "h": 10521,
+  "img": 38,
+  "imgTop3": 10,
+  "links": 126,
+  "h1": "大阪のイベントランキング",
+  "fonts": [
+   "12px",
+   "14px",
+   "16px",
+   "0px",
+   "11px",
+   "10px"
+  ]
+ },
+ "odekake-letsenjoy": {
+  "u": "https://www.enjoytokyo.jp/event/",
+  "title": "レッツエンジョイ東京 | エラーページ",
+  "h": 669,
+  "img": 0,
+  "imgTop3": 0,
+  "links": 12,
+  "h1": "ページが見つかりません",
+  "fonts": [
+   "16px",
+   "18px",
+   "14px",
+   "12px"
+  ]
+ },
+ "okai-kakaku": {
+  "u": "https://kakaku.com/",
+  "title": "価格.com - 「買ってよかった」をすべてのひとに。",
+  "h": 7240,
+  "img": 57,
+  "imgTop3": 26,
+  "links": 304,
+  "h1": "",
+  "fonts": [
+   "14px",
+   "10px",
+   "18px",
+   "12px",
+   "11.2px",
+   "15px",
+   "13px"
+  ]
+ },
+ "okai-mybest": {
+  "u": "https://my-best.com/",
+  "title": "マイベスト - おすすめ商品比較サービス",
+  "h": 10231,
+  "img": 52,
+  "imgTop3": 12,
+  "links": 215,
+  "h1": "",
+  "fonts": [
+   "14px",
+   "20px"
+  ]
+ },
+ "okai-kurashiru": {
+  "u": "https://www.kurashiru.com/",
+  "title": "クラシル | 料理レシピ動画サービス",
+  "h": 8067,
+  "img": 34,
+  "imgTop3": 16,
+  "links": 182,
+  "h1": "",
+  "fonts": [
+   "16px",
+   "14px",
+   "15px"
+  ]
+ },
+ "top-tanosu": {
+  "u": "https://tanosu.com/",
+  "title": "TANOSU [タノス]｜兵庫県はりまエリア(姫路・加古川など)の地域情報サイト",
+  "h": 7314,
+  "img": 77,
+  "imgTop3": 46,
+  "links": 155,
+  "h1": "兵庫県はりまエリアの“楽しい”をチョイスする地域情報サイト TANOSU [タノス]",
+  "fonts": [
+   "12px",
+   "13px",
+   "15px",
+   "14px"
+  ]
+ },
+ "top-ikoyo": {
+  "u": "https://iko-yo.net/",
+  "title": "いこーよ｜子どもとおでかけ情報",
+  "h": 8750,
+  "img": 36,
+  "imgTop3": 12,
+  "links": 162,
+  "h1": "Opt out of the sale or sharing of personal information",
+  "fonts": [
+   "14px",
+   "11px",
+   "12px",
+   "18px",
+   "16px"
+  ]
+ }
+}
