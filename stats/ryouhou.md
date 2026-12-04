@@ -1,13 +1,9 @@
-# 関西と関東の並べ（2026-12-04 11:44UTC）
+# 関西と関東の並べ（2026-12-04 14:49UTC）
 
 
-**違い 6 件**
+**違い 2 件**
 - × ページの種類「jikka/」が関東に無い（関西111・関東0）
 - × ページの種類「otoku」が関東に無い（関西1・関東0）
-- × 「kaimawari」のページ：構造化 関西 ／関東 FAQPage
-- × 「kaiten/」のページ：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 BreadcrumbList,Organization,Place
-- × 「o/」のページ：構造化 関西 BreadcrumbList,Event,FAQPage,Place／関東 BreadcrumbList,Event,Place
-- × 「固定 /kaimawari」のページ：構造化 関西 ／関東 FAQPage
 
 ## 1. ページの種類（sitemap-all）
 
@@ -23,7 +19,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 30・関東 20
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 21・関東 23
+- hatsuuri/：関西 23・関東 27
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 7・関東 8
@@ -34,16 +30,16 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 298・関東 470
+- kaiten/：関西 298・関東 469
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
 - koyo-*：関西 6・関東 5
 - machi/：関西 172・関東 329
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 60・関東 83
+- nenmatsu/：関西 61・関東 85
 - nesage：関西 1・関東 1
-- o/：関西 278・関東 281
+- o/：関西 275・関東 279
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -56,7 +52,7 @@
 - tomari：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
-- toshikoshi/：関西 37・関東 25
+- toshikoshi/：関西 38・関東 26
 - uru：関西 1・関東 1
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
@@ -76,11 +72,11 @@
 - illumination-*：同じ
 - ima：同じ
 - jikka：同じ
-- × kaimawari：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/kaimawari ／ https://kanto.townnote.app/kaimawari）
+- kaimawari：同じ
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- × kaiten/：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 BreadcrumbList,Organization,Place（例 https://kansai.townnote.app/kaiten/20261216-be363a ／ https://kanto.townnote.app/kaiten/20261209-4bc3e7）
+- kaiten/：同じ
 - kawaru：同じ
 - kawaru/：同じ
 - koyo：同じ
@@ -89,7 +85,7 @@
 - nenmatsu：同じ
 - nenmatsu/：同じ
 - nesage：同じ
-- × o/：構造化 関西 BreadcrumbList,Event,FAQPage,Place／関東 BreadcrumbList,Event,Place（例 https://kansai.townnote.app/o/002e0464 ／ https://kanto.townnote.app/o/c080728e）
+- o/：同じ
 - odekake：同じ
 - odekake-*：同じ
 - okaimono：同じ
@@ -112,7 +108,7 @@
 - 固定 /tomari：同じ
 - 固定 /ima：同じ
 - 固定 /hatsumode：同じ
-- × 固定 /kaimawari：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/kaimawari ／ https://kanto.townnote.app/kaimawari）
+- 固定 /kaimawari：同じ
 - 固定 /chika-kansai|/chika-kanto：同じ
 
 ## 3. 無いアドレスが 404 を返すか（200 だと Google に中身の無いページと見られる）
@@ -127,7 +123,7 @@
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
 - 2026-12-04：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 7}／関東 {'本数': 15, 'HPへのリンク': 14, '1件ページへ': 9}
-- 2026-12-05：まだ（関西 なし・関東 なし）
+- 2026-12-05：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
 
 ## 5. その日の動画のファイル
 
