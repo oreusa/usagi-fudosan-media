@@ -220,7 +220,10 @@ if FX=='midori':
         return f
 YO,XO=np.mgrid[0:OH,0:OW].astype(np.float32)
 YS=np.random.default_rng(3).uniform(ys[0]-30 if ys else 200,(ys[-1]+30) if ys else 400,18)
-_sm=np.zeros((H,W),np.float32); cv2.line(_sm,(R-12,T+20),(R-12,B-20),1,6); cv2.line(_sm,(HX+20,B-6),(R-20,B-6),1,5); cv2.line(_sm,(HX+20,T+6),(R-20,T+6),1,5)
+# 12/4 14:00 owner「開く時上下の光？」→ 光は開く側（右の小口）のすきまからだけ。上下の辺は右の角の近くだけ、角から離れるほど消える
+_sm=np.zeros((H,W),np.float32); cv2.line(_sm,(R-12,T+14),(R-12,B-14),1,6)
+_tb=np.zeros((H,W),np.float32); cv2.line(_tb,(R-160,B-6),(R-14,B-6),1,4); cv2.line(_tb,(R-160,T+6),(R-14,T+6),1,4)
+_xr=np.clip(1-(R-14-np.arange(W,dtype=np.float32))/150,0,1)**2; _sm=np.maximum(_sm,_tb*_xr[None,:]*0.55)
 SEAMG=cv2.GaussianBlur(_sm,(0,0),8)*2.0+cv2.GaussianBlur(_sm,(0,0),46)*1.6
 # 12/4 11:48 owner「開く時の光急に消えてる・もっと工夫して」：開く時の光は消さずに、すきまの光→光の筋→ページのまわりのやわらかい光へ つないで残す
 OFX=C.get('open_fx',1 if FX=='midori' else 0)
