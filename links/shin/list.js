@@ -132,7 +132,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   if(KT){kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+' に開くお店だけ<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?"この日に開くお店の発表は、まだありません":esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
   else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
   if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
-  $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（残り'+(L.length-S.n)+(PG.cnt||"件")+'）</button>':"";
+  $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+(PG.cnt||"件")+'を表示中）</button>':"";
   if(anim&&!RM)$$(".cd,.lr,.kgp",grid).forEach(function(c,k){var n=c.getBoundingClientRect();if(n.top<innerHeight+40)c.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,delay:Math.min(k,8)*30,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
   if(anim){var top=$("#sent").getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top,behavior:"smooth"})}
   first=false}
