@@ -478,21 +478,149 @@ def shop_links(x):
 
 # 11/27 月：1店のページから、その街の「家と土地の相場」（/machi/…）へ1本。検索の帳面で開店ページが一番見られている→街のページへ道を作る（Google が街のページを見つけやすく・売る相談への道）
 _MACHI = None
+_MDESC = {}  # 12/4 街のページの説明文（地価公示・人口の数字）。1店のページの「この街の数字」に使う
 def machi_link(pl2):
     global _MACHI
     if _MACHI is None:
         _MACHI = {}
         import glob
-        for f in glob.glob(os.path.join("links/machi", "*.html")):
+        for f in glob.glob(os.path.join(ROOT, "links/machi", "*.html")):
             try:
-                m = re.search(r"<title>([^<｜|]*?)の地価", open(f, encoding="utf-8").read(3000))
+                h = open(f, encoding="utf-8").read(3000)
+                m = re.search(r"<title>([^<｜|]*?)の地価", h)
             except Exception:
                 m = None
-            if m: _MACHI[m.group(1)] = "/machi/" + os.path.basename(f)[:-5]
+            if m:
+                _MACHI[m.group(1)] = "/machi/" + os.path.basename(f)[:-5]
+                dm = re.search(r'<meta name="description" content="([^"]*)"', h)
+                _MDESC[_MACHI[m.group(1)]] = html.unescape(dm.group(1)) if dm else ""
     ks = [k for k in _MACHI if pl2 and pl2.startswith(k)]
     if not ks: return ""
     k = max(ks, key=len)
     return f'<p class="sp-more"><a href="{_MACHI[k]}" data-k="1店｜この街の相場">{E(k)}の家と土地の相場も見る →</a></p>'
+
+# 12/4 検索の表示が 11/22 から ほぼ0（Google 11月のコアアップデート：同じ型の薄いページが落ちた）。
+# 1店のページに「そのお店だけの中身」を足す。決まり：データ（kansai.json・ogp.json・venue_match.json・街のページ）にある事実だけ。
+# 分からない物（時間・値段・駐車場など）は書かない・欄ごと出さない。
+try:
+    OGP = json.load(open(os.path.join(HERE, "ogp.json"), encoding="utf-8"))
+except Exception:
+    OGP = {}
+
+
+def og_intro(d):
+    """公式の発表の紹介文（ogp.json の desc）を短く。tools/shin/lists.py の _intro と同じ掃除
+    （【】・PR TIMES の「〇〇のプレスリリース（日時）」・頭の「株式会社〇〇は、」を外し、文の切れ目で 110字まで）。"""
+    d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _ud.normalize('NFKC', d or '')).strip()
+    d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', d)
+    d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
+    if len(d) < 20:
+        return ''
+    out = ''
+    for z in re.split(r'(?<=[。！!])', d):
+        if len(out) + len(z) > 110:
+            break
+        out += z
+    return (out or d[:100].rstrip('、 ') + '…').strip()
+
+
+def venue(x):
+    """お店の入る建物（venue_match.json の決まり）。写真の有る無しに関係なく、名前だけ"""
+    t = (x.get("pl") or "") + " " + x["n"]
+    for rx, k, lab in VMATCH:
+        if rx.search(t):
+            return k, lab
+    return "", ""
+
+
+_STN = re.compile(r"(?:「([^」]{1,12})」駅|([一-龥ァ-ヶーA-Za-z0-9・]{1,14}駅))(?:の)?\s*(?:から|より)?\s*(?:(?:徒歩|歩いて)\s*約?\s*(\d{1,2})\s*分|(直結|すぐ|直通))")
+
+
+def stations(x):
+    """最寄りの駅：場所の欄（「〇〇駅から徒歩N分」）と、公式の発表の文（pt・ogp の紹介文）に書いてある物だけ"""
+    out = []
+    src = " ".join([x.get("pl") or "", _ud.normalize("NFKC", x.get("pt") or ""), _ud.normalize("NFKC", (OGP.get(x["u"]) or {}).get("desc", ""))])
+    for m in _STN.finditer(src):
+        nm = (m.group(1) + "駅") if m.group(1) else m.group(2)
+        nm = re.sub(r"^.*(線|ライン|・|電鉄|電鐵|メトロ|同店は)", "", nm)
+        if len(nm) < 2 or nm == "駅":
+            continue
+        how = f"徒歩{m.group(3)}分" if m.group(3) else {"直結": "直結", "直通": "直結", "すぐ": "すぐ"}[m.group(4)]
+        if not any(nm == a for a, _ in out):
+            out.append((nm, how))
+    return out[:3]
+
+
+def _plc(x):
+    PF = {"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県")
+    pl2 = re.sub(r"・?[^・]{1,14}駅から徒歩\d+分", "", (x.get("pl") or "").strip("・ ")).strip("・ ")
+    pl2 = pl2[len(PF):] if pl2.startswith(PF) else pl2
+    city = (re.match(r"(.{1,5}?市[^市・\d]{1,4}?区|.{1,6}?[市区町村])", pl2) or [None, ""])[1] if pl2 else ""
+    return pl2, city
+
+
+def _bld(pl2):  # 同じ建物かを見る言葉（番地より後ろ・階は外す）
+    m = re.search(r"\d[\d\-－丁目番地号]*\s*([^\d・、（）()\s][^・、（）()]{2,30}?)(?:\s*(?:\d+|地下\d+|B\d+)[階F]|$|・)", pl2 or "")
+    return re.sub(r"\s", "", m.group(1)) if m else ""
+
+
+def same_time(x, pool):
+    """同じ建物・同じ市区町村で、前後30日に開く（開いた）お店。kansai.json から数える"""
+    d = day(x); vk, vl = venue(x); pl2, city = _plc(x); b = _bld(pl2)
+    same_b, same_c = [], []
+    for y in pool:
+        if y is x or y["k"] == "close" or abs((day(y) - d).days) > 30 or y["n"] == x["n"]:
+            continue
+        yk, _ = venue(y); ypl, yc = _plc(y)
+        if (vk and yk == vk) or (b and _bld(ypl) == b):
+            same_b.append(y)
+        elif city and yc == city and y["p"] == x["p"]:
+            same_c.append(y)
+    k = lambda y: (abs((day(y) - d).days), y["n"])
+    return vl or b, sorted(same_b, key=k), city, sorted(same_c, key=k)
+
+
+def machi_nums(pl2):
+    """街のページ（/machi/…）の説明文にある数字（令和8年地価公示・人口）だけを、そのまま1〜2行に"""
+    machi_link(pl2)  # _MACHI を作る
+    ks = [k for k in _MACHI if pl2 and pl2.startswith(k)]
+    if not ks:
+        return "", "", ""
+    k = max(ks, key=len); u = _MACHI[k]
+    de = _MDESC.get(u, "")
+    s = []
+    m = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−]?[\d.]+%)", de)
+    if m:
+        s.append(f"{k}の住宅地の地価は、{m.group(1)}で前の年から{m.group(2)}。")
+    m = re.search(r"人口([\d,]+人)（5年で([+\-−]?[\d.]+%)）", de)
+    if m:
+        s.append(f"人口は{m.group(1)}（5年で{m.group(2)}）。")
+    return k, u, "".join(s)
+
+
+def intro_html(x, g, dl, srcname, stn):
+    """どんなお店？：データの事実で1文＋公式の発表の紹介文（短く引用）＋初出店など。2〜4文"""
+    d = day(x); fz = x.get("fuzzy"); past = d <= TODAY and not fz
+    vk, vl = venue(x); pl2, city = _plc(x)
+    where = (f"{city}の{vl}" if city and vl else vl) or city or x["p"]
+    # ジャンルは名前から当てた物（違うことがある）なので、ここの文には書かない
+    if x["k"] == "close":
+        s1 = f"{x['n']}（{where}）は、{dl}に閉店{'しました' if past else 'します'}。"
+    else:
+        pop = "期間限定で" if x["k"] == "pop" else ""
+        s1 = f"{x['n']}は、{dl}{'予定' if fz else ''}に{where}で{pop}オープン{'しました' if past else 'します'}。"
+    out = [s1]
+    og = og_intro((OGP.get(x["u"]) or {}).get("desc", ""))
+    pt = ptc(x)
+    if og and og[:20] not in pt and pt[:20] not in og:
+        out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
+    h = hatsu(x)
+    if h and h not in s1 and h not in "".join(out[1:]):
+        out.append(f"発表には「{h}」とあります。")
+    if stn:
+        out.append("最寄りは" + "・".join(f"{a}（{b}）" for a, b in stn) + "です。")
+    return "".join(out), bool(og)
+
 
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
@@ -546,13 +674,39 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
+    # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
+    stn = stations(x)
+    itx, has_og = intro_html(x, g, dl, srcname, stn)
+    body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
+    vk, vl = venue(x)
+    if stn:
+        rr = ([("建物", E(vl))] if vl else []) + ([("住所", E(x["p"] + "・" + pl2))] if pl2 else []) + [("駅から", E(f"{a} {b}")) for a, b in stn]
+        body += ('<section class="sp-sec"><h2>行き方</h2><dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rr) + "</dl>"
+                 + (f'<p class="sp-chk">駅からの道のりは{E(srcname)}の発表に書いてある物です。</p>' if stn else "") + "</section>")
+    bl, sb, cty, sc = same_time(x, SP)
+    shown = set()
+    if sb or sc:
+        body += '<section class="sp-sec"><h2>同じ建物・近くで同じ時期に開くお店</h2>'
+        lead = []
+        if sb: lead.append(f"{bl}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
+        if sc: lead.append(f"{cty}では、同じ時期にほかに{len(sc)}店。")
+        body += f'<p class="sp-chk">{E("".join(lead))}関西の開店・閉店ニュースの記録（各社の公式の発表）から数えています。</p>'
+        for y in (sb[:6] + sc[:max(0, 8 - min(len(sb), 6))]):
+            body += card(y); shown.add(id(y))
+        body += "</section>"
+    mk, mu, mn = machi_nums(pl2)
+    if mn:
+        body += (f'<section class="sp-sec"><h2>この街の数字</h2><p class="sp-chk">{E(mn)}（国の地価公示などの公式の数字）</p>'
+                 f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場も見る →</a></p></section>')
     body += shop_links(x)
+    near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     if near:
         body += (f'<section class="sp-sec"><h2>{E(x["p"])}のほかの新しいお店</h2>' + "".join(near) + "</section>")
     pk = {"大阪": "osaka", "京都": "kyoto", "兵庫": "hyogo", "奈良": "nara", "滋賀": "shiga", "和歌山": "wakayama"}.get(x["p"])
     if pk:  # 下の「あわせて見る」は一覧と同じ物がそのまま付くので、ここは府県のおでかけへの1本だけ
         body += f'<p class="sp-more"><a href="/odekake-{pk}" data-k="1店｜府県のおでかけ">{E(x["p"])}のおでかけ先も見る →</a></p>'
-    body += machi_link(pl2)
+    if not mn:
+        body += machi_link(pl2)
     url = BASE + "kaiten/" + slug(x)
     ldj = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": title[:110], "description": desc,
             "datePublished": (x.get("added") or x["d"]) + "T07:00:00+09:00", "dateModified": (x.get("checked") or x.get("added") or x["d"]) + "T07:00:00+09:00",
@@ -561,6 +715,15 @@ def store_page(x, shell, near):
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                {"@type": "ListItem", "position": 1, "name": "関西の開店・閉店ニュース", "item": BASE + "kaiten"},
                {"@type": "ListItem", "position": 2, "name": x["n"], "item": url}]}]
+    # 12/4 よくある問い（ページに書いてある事実だけ：日・場所・駅・時間・いつまで）
+    qa = [(f"{x['n']}の{'閉店' if x['k'] == 'close' else 'オープン'}日はいつですか？", f"{when}です（{srcname}の発表による）。"),
+          (f"{x['n']}の場所はどこですか？", x["p"] + ("・" + pl2 if pl2 else "") + "です。")]
+    if stn: qa.append((f"{x['n']}の最寄り駅は？", "・".join(f"{a}から{b}" for a, b in stn) + "です（発表による）。"))
+    if x.get("tm"): qa.append((f"{x['n']}の営業時間は？", x["tm"].lstrip("は") + "です（発表による）。"))
+    if x.get("end"): qa.append((f"{x['n']}はいつまでですか？", wdate(datetime.date.fromisoformat(x["end"])) + "までの期間限定です。"))
+    ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
+    thin = (not fz and (TODAY - d).days > 45 and not has_og and not stn and not sb and not sc and not ptc(x))
     t = shell
     t = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", t, count=1)
     for prop in ('<meta name="description" content="', '<meta property="og:description" content="'):
@@ -568,6 +731,8 @@ def store_page(x, shell, near):
     t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(x["n"] + "｜" + when), t, count=1)
     t = t.replace(f'"{BASE}kaiten"', f'"{url}"')
     t = re.sub(r'<script type="application/ld\+json">.*?</script>', "", t, flags=re.S)
+    if thin:  # 12/4 開いてから45日より前で、発表の紹介文も駅も同じ時期のお店も無い＝型だけのページ → 検索に出さない（tools/seo/usuku.py と同じ印）
+        t = t.replace("</head>", '<meta name="robots" content="noindex,follow">' + "</head>", 1)
     t = t.replace("</head>", SCSS + "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in ldj) + "</head>", 1)
     a = t.index('<div class="head">'); b = t.index('</main>') + len('</main>')
     t = t[:a] + body + t[b:]
@@ -600,13 +765,18 @@ for f in os.listdir(SPD):  # 一覧から外れたお店の古いページは消
         os.remove(os.path.join(SPD, f))
 SHELL = open(os.environ.get("KAITEN_OUT") or os.path.join(ROOT, "links", "kaiten.html"), encoding="utf-8").read()
 made = []
+noidx = []  # 12/4 検索に出さない1店（サイトマップに入れない）
 for x in SP:
     nb = [y for y in live if y is not x and y["p"] == x["p"] and not is_chain(y) and bucket(y) in ("soon", "done")]
     nb.sort(key=lambda y: (bucket(y) != "soon", abs((datetime.date.fromisoformat(y["d"]) - datetime.date.fromisoformat(x["d"])).days)))
-    near = [card(y) for y in nb[:5]]
+    near = [(card(y), y) for y in nb[:12]]
     out = os.path.join(os.environ.get("KAITEN_SP_DIR") or os.path.join(ROOT, "links", "kaiten"), slug(x) + ".html")
-    open(out, "w", encoding="utf-8").write(store_page(x, SHELL, near))
-    made.append(slug(x))
+    _pg = store_page(x, SHELL, near)
+    open(out, "w", encoding="utf-8").write(_pg)
+    if 'name="robots" content="noindex' in _pg[:_pg.index("</head>")]:
+        noidx.append(slug(x))
+    else:
+        made.append(slug(x))
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):
@@ -616,4 +786,4 @@ for sm in ("sitemap.xml", "sitemap-all.xml"):
         t = t.replace("</urlset>", add + "</urlset>", 1)
         if t != t0:
             open(p, "w", encoding="utf-8").write(t)
-print("kaiten 1店のページ", len(made))
+print("kaiten 1店のページ", len(made) + len(noidx), "（うち検索に出さない", len(noidx), "）")

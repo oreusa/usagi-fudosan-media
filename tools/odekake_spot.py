@@ -28,12 +28,18 @@ yjs = open("links/assets/yado.js", encoding="utf-8").read()
 m = re.search(r"var T=(\{.*?\]\]\});", yjs, re.S)
 TK = json.loads(m.group(1)) if m else {}
 # 街のページ（地価）: 市区町村の名前 → /machi/xxx。場所の地図もそこから借りる（市区町村に色とピンがついた府県の地図）
-MACHI, MAPS = {}, {}
+MACHI, MAPS, MNUM = {}, {}, {}
 for f in glob.glob("links/machi/*.html"):
     h = open(f, encoding="utf-8").read()
     t = re.search(r"<title>(.*?)の地価", h)
     if t:
         MACHI[t.group(1)] = "/machi/" + os.path.basename(f)[:-5]
+        # 12/4 「この街の数字」：街のページの説明文にある数字（令和8年地価公示・人口）だけをそのまま使う
+        _de = html.unescape((re.search(r'<meta name="description" content="([^"]*)"', h) or [None, ""])[1])
+        _a = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−]?[\d.]+%)", _de)
+        _b = re.search(r"人口([\d,]+人)（5年で([+\-−]?[\d.]+%)）", _de)
+        MNUM[t.group(1)] = ((f"{t.group(1)}の住宅地の地価は、{_a.group(1)}で前の年から{_a.group(2)}。" if _a else "")
+                            + (f"人口は{_b.group(1)}（5年で{_b.group(2)}）。" if _b else ""))
         mp = re.search(r'<div class="mp nofilt">(<svg.*?</svg>)', h, re.S)
         if mp: MAPS[t.group(1)] = mp.group(1)
 
@@ -214,7 +220,14 @@ for sp in spots:
         {"@type": "ListItem", "position": 1, "name": "関西おでかけリスト", "item": BASE + "/odekake"},
         {"@type": "ListItem", "position": 2, "name": f"{p}おでかけリスト", "item": f"{BASE}/odekake-{SLUG[p]}"},
         {"@type": "ListItem", "position": 3, "name": nm, "item": canon}]}
-    ld = json.dumps({"@context": "https://schema.org", "@graph": [ev, bc]}, ensure_ascii=False).replace("</", "<\\/")
+    # 12/4 よくある問い（このページに書いてある事実だけ：日程・場所・入場・時間・料金）
+    _wh = where if where.startswith(fu) else fu + where
+    qa = [(f"{nm}の日程は？", f"{when}です。"), (f"{nm}の場所は？", f"{_wh}です。")]
+    if sp["free"]: qa.append((f"{nm}は入場無料？", "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"))
+    if mo.get("time"): qa.append((f"{nm}の時間は？", f"{mo['time']}です。"))
+    if mo.get("price"): qa.append((f"{nm}の料金は？", f"{mo['price']}です。"))
+    fq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa]}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [ev, bc, fq]}, ensure_ascii=False).replace("</", "<\\/")
     big = f'<div class="w"><span>日程</span><b>{e(when)}</b></div>'
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
@@ -248,14 +261,33 @@ for sp in spots:
         ads = True
         li = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener sponsored">{e(h["n"])}<span>{"すぐそば" if h["km"] < 0.1 else str(h["km"]) + "km"}{"・★" + str(h["r"]) if h.get("r") else ""}{"・" + format(int(h["min"]), ",") + "円〜" if h.get("min") else ""}</span></a></li>' for h in yado[sp["key"]][:3])
         yh = f'<h2>近くの宿</h2><p class="cap">楽天トラベルの評価3.5以上を、ここからの近さで選びました（PR）</p><ul class="yl">{li}</ul>'
-    near = [o for o in spots if o is not sp and o["pref"] == p and o["city"] == sp["city"]][:4]
-    near += [o for o in spots if o is not sp and o["pref"] == p and o not in near][:6 - len(near)]
+    # 12/4 同じ街で同じ時期に開かれるおでかけ（一覧の日程が重なる物だけ数える）
+    def _ov(o):
+        if not (re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"] or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", o["st"] or "")): return False
+        a1, a2 = sp["st"], sp["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") else sp["st"]
+        b1, b2 = o["st"], o["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", o["en"] or "") else o["st"]
+        return a1 <= b2 and b1 <= a2 and b2 >= TODAY
+    ovl = [o for o in spots if o is not sp and o["pref"] == p and o["city"] == sp["city"] and _ov(o)]
+    oh = ""
+    if ovl:
+        oh = (f'<h2>{e(tw if (tw := town(sp["city"])) else p)}で同じ時期に開かれるおでかけ</h2><p class="cap">日程が重なる物が、ほかに{len(ovl)}件あります（関西おでかけリストの日程から）。</p>'
+              + "".join(f'<a class="fc" href="/o/{o["id"]}" data-s="{o["st"]}" data-e="{o["en"] or o["st"]}"><small>{e(o["city"])}{"｜" + e(o["place"]) if o["place"] else ""}</small><b>{e(o["name"])}</b><span>{e(jd(o["st"]) + ("〜" + jd(o["en"]) if o["en"] and o["en"] != o["st"] else ""))}</span></a>' for o in ovl[:6]))
+    _sh = {id(o) for o in ovl[:6]}
+    near = [o for o in spots if o is not sp and id(o) not in _sh and o["pref"] == p and o["city"] == sp["city"]][:4]
+    near += [o for o in spots if o is not sp and id(o) not in _sh and o["pref"] == p and o not in near][:6 - len(near)]
     nh = "".join(f'<a class="fc" href="/o/{o["id"]}"' + (f' data-s="{o["st"]}" data-e="{o["en"] or o["st"]}"' if o["st"] else "") + f'><small>{e(o["city"])}{"｜" + e(o["place"]) if o["place"] else ""}</small><b>{e(o["name"])}</b><span>{e(jd(o["st"]) + ("〜" + jd(o["en"]) if o["en"] and o["en"] != o["st"] else "") if o["st"] else o["dline"])}</span></a>' for o in near)
     tw = town(sp["city"])
     lbl = sp["place"] if sp["place"] and len(sp["place"]) < 16 else tw
     msvg = spot_map.render(p, nm, sp["city"], lbl)
     mapd = f'<div class="tmap">{msvg}<p>会場は、{e(tw)}のこのあたりです</p></div>' if msvg else ""
     mh = f'<a class="fc" href="{MACHI[sp["city"]]}"><small>街のこと</small><b>{e(sp["city"])}の地価 2026</b><span>国の地価公示の数字で、住宅地の1年の動きを見ます。</span></a>' if sp["city"] in MACHI else ""
+    mnh = ""
+    if mh and MNUM.get(sp["city"]):  # 12/4 この街の数字（街のページの数字をそのまま・1〜2行）
+        mnh = f'<h2>この街の数字</h2><p class="cap">{e(MNUM[sp["city"]])}（国の地価公示などの公式の数字）</p>{mh}'; mh = ""
+    # 12/4 行き方：公式で確かめた欄（odekake_more の note・カードのメモ）に駅・バスの道のりが書いてある時だけ
+    _src = " ".join(x for x in (mo.get("note") or "", kv.get("メモ") or "") if x)
+    _acc = [z for z in re.split(r"(?<=。)", _src) if re.search(r"駅|バス|シャトル|行き方", z) and len(z) < 160]
+    ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
@@ -266,8 +298,8 @@ for sp in spots:
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
 <div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if yr in nm else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
-<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{yh}
-<h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}
+<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ah}{yh}{oh}
+<h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
 <div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}</div>
 <div class="ft">TOWN NOTE ─ 関西おでかけリスト</div></div>
