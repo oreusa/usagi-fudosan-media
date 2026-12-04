@@ -3,9 +3,8 @@
 import json, os, sys, urllib.request
 
 LIVE = 'https://kanto.townnote.app/okai-shin.json'
-GROUPS = [('赤ちゃん', ['diaper', 'wipes']), ('紙・日用品', ['tp', 'tissue', 'trash', 'mask', 'battery']),
-          ('洗濯・お風呂', ['detergent', 'softener', 'shampoo', 'bodysoap', 'dish']),
-          ('飲み物・食べ物', ['water', 'tea', 'soda', 'coffee', 'beans', 'rice', 'pasta']), ('ペット', ['dogfood', 'catfood'])]
+# 12/4 33種類足した（燈 scripts/okai_v4.py の GROUPS と同じ）
+GROUPS = [('赤ちゃん', ['diaper', 'wipes', 'powdermilk']), ('紙・日用品', ['tp', 'tissue', 'wettissue', 'trash', 'trash70', 'freezer', 'gloves', 'mask', 'kairo', 'battery', 'battery4']), ('洗濯・掃除', ['detergent', 'softener', 'bleach', 'toiletclean', 'alcohol']), ('お風呂・洗面', ['shampoo', 'conditioner', 'bodysoap', 'handsoap', 'toothpaste', 'toothbrush', 'mouthwash', 'menbou', 'napkin', 'adultdiaper']), ('台所', ['dish', 'soy', 'oil', 'sugar', 'flour']), ('飲み物', ['water', 'tea', 'mugicha', 'soda', 'cola', 'sports', 'vjuice', 'soymilk', 'coffee', 'instcoffee', 'beans', 'greentea']), ('食べ物', ['rice', 'pasta', 'noodle', 'oatmeal', 'nuts', 'protein']), ('ペット', ['dogfood', 'catfood', 'catlitter', 'petsheet'])]
 
 
 def load(R):
@@ -33,10 +32,14 @@ def build(write, L, R):
     have = {c['k'] for c in d['cats']}
     d['ic'] = {k: v for k, v in ICON.items() if k in have}
     d['groups'] = [[g, [k for k in ks if k in have]] for g, ks in GROUPS]
+    _rest = sorted(have - {k for _, ks in GROUPS for k in ks})
+    if _rest:  # 分けていない種類も出す
+        d['groups'].append(['ほか', _rest])
+    d['groups'] = [g for g in d['groups'] if g[1]]
     d['live'] = LIVE
     cfg = {'nav': [{'t': '品物', 'ic': 'find', 'a': 'find'}, {'t': '値下がり', 'ic': 'down', 'a': 'drop'}, {'t': 'いつもの物', 'ic': 'star', 'a': 'my'}, {'t': 'ふるさと納税', 'ic': 'gift', 'href': '/furusato'}],
            'menu': {'k': 'Shopping', 'items': [['日用品の値段くらべ', '/okaimono', 1], ['ふるさと納税', '/furusato'], ['本当に安い？', '/nesage'], ['今までのおかいものの画面', '/okaimono']]},
            'foot': '値段：楽天市場・Yahoo!ショッピングで調べた送料込みの値段（調べた時のもの。お店で変わることがあります）。Amazonは値段を自動で調べられないため、押すとAmazonの検索が開きます。<br>このページのお店へのリンクは広告（PR）です。'}
-    cfg['desc'] = 'ティッシュ・トイレットペーパー・おむつ・洗剤・水・お米など21種類を、楽天とYahoo!ショッピングの送料込みの値段で、1Lあたり・1枚あたりに直して比べています。Amazonも同じ画面から見られます。広告（PR）を含みます。'
+    cfg['desc'] = 'ティッシュ・トイレットペーパー・おむつ・洗剤・水・お米など' + str(len(d['cats'])) + '種類を、楽天とYahoo!ショッピングの送料込みの値段で、1Lあたり・1枚あたりに直して比べています。Amazonも同じ画面から見られます。広告（PR）を含みます。'
     write('kau', '日用品の値段くらべ（楽天・Yahoo!・Amazon）｜TOWN NOTE', cfg, d)
     print('kau', len(d['cats']), '種類', sum(len(c['o']) for c in d['cats']), '件')
