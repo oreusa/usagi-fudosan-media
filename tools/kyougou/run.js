@@ -18,11 +18,13 @@ async function measure(b,u,shot){const c=await b.newContext({...devices['iPhone 
  try{return await race((async()=>{const t0=Date.now();await p.goto(u,{waitUntil:'domcontentloaded',timeout:25000});const dcl=Date.now()-t0;await p.waitForTimeout(3000);
   await p.evaluate(async()=>{for(let y=0;y<2600;y+=650){scrollTo(0,y);await new Promise(r=>setTimeout(r,150))}scrollTo(0,0)});await p.waitForTimeout(500);
   const m=await p.evaluate(()=>{const H=innerHeight,W=innerWidth;const vis=e=>{const r=e.getBoundingClientRect();return r.width>=56&&r.height>=40?r:null};
-   const im=[...document.images].filter(i=>i.naturalWidth>0&&vis(i)).map(i=>i.getBoundingClientRect());
-   const area1=im.filter(r=>r.top<H&&r.bottom>0).reduce((s,r)=>s+Math.max(0,Math.min(r.bottom,H)-Math.max(r.top,0))*Math.min(r.width,W),0)/(W*H);
+   // 12/4 背景の写真（CSS の background-image: url()）も写真として数える（表紙の扉など。<img> だけだと少なく出た）
+   const bg=[...document.querySelectorAll('body *')].filter(e=>{const b=getComputedStyle(e).backgroundImage;return b&&b.indexOf('url(')>=0&&!/\.svg|data:image\/svg/.test(b)&&vis(e)}).map(e=>e.getBoundingClientRect());
+   const im=[...document.images].filter(i=>i.naturalWidth>0&&!/\.svg(\?|$)/.test(i.currentSrc||i.src)&&vis(i)).map(i=>i.getBoundingClientRect()).concat(bg);
+   const area1=im.filter(r=>r.top<H&&r.bottom>0).reduce((s,r)=>s+Math.max(0,Math.min(r.bottom,H)-Math.max(r.top,0))*Math.min(r.width,W),0)/(W*H);const _a1=Math.min(1,area1);
    const txt=(document.body.innerText||'').replace(/\s+/g,'');
    const cards=[...document.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect();return r.top<H*3&&r.height>=60&&a.querySelector('img')}).length;
-   return {img3:im.filter(r=>r.top<H*3).length,area1:+area1.toFixed(3),cards3:cards,chars:txt.length,h:document.body.scrollHeight,
+   return {img3:im.filter(r=>r.top<H*3).length,area1:+_a1.toFixed(3),cards3:cards,chars:txt.length,h:document.body.scrollHeight,
      search:!!document.querySelector('input[type=search],input[name*=q],input[placeholder*="探"],input[placeholder*="検索"]'),
      map:!!document.querySelector('.leaflet-container,.mapboxgl-map,.gm-style,svg[aria-label*="地図"]'),title:document.title.slice(0,80)}});
   if(shot){await p.screenshot({path:shot,type:'jpeg',quality:50,clip:{x:0,y:0,width:390,height:844}})}
