@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-05",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "日根野と上野芝、1日の差はたった25人。日根野が抜いて8位に。",
+   "bad": [],
+   "warn": [],
+   "digest": "7a950be451882d35",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪駅・ルクア イーレに「OSHMAN'S」の新しい店、12/12（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "c68ed4b94435c60c",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "奈良県の中古の一戸建て、7〜9月の平均は1,771万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "6bf5f617d6d7ea69",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "談山神社の紅葉ライトアップは、あす12/6（日）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "8f627106a43c15a1",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "紀の川・貴志川町に「マクドナルド 貴志川店」、12/18（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "b88c31c8438d56c6",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "丹波篠山・東吹に「マクドナルド 篠山店」、12/16（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "69063a8a32f163c9",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/11（金）、京都・四条に「酒と盃」の店「今未」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "bc53bd14c5a6823d",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "なんば・戎橋筋に屋内のふれあい動物園「アニタッチ」、12/21（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "a00777f6ac5e885e",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "紀の川市の貴志川イルミネーション、きょう12/5（土）から。",
+   "bad": [],
+   "warn": [],
+   "digest": "b3f3f3daf30c90d7",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "神戸の新港町あたりが、2/7まで毎晩17時から光ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "3888133b71ae157d",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "なんばに屋内のふれあい動物園「アニタッチ」、12/21（月）に開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "59f8e1adbddf6883",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "京都・四条柳馬場に「今未（IMAMI）」、12/11（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "f0abe2cead703835",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "高槻市の商業地の土地、1㎡いくら？ 紺屋町の公示地は540,000円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "206000af4ea38cde",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "京都・向島に「ジモティースポット京都伏見店」、12/15（火）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "1f9f4d9ae18f64f6",
+   "x": true,
+   "th": false
+  }
+ }
+}
