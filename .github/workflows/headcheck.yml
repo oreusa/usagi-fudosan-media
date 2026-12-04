@@ -19,14 +19,17 @@ jobs:
           out=stats/headcheck.txt; : > $out
           echo "見た時刻 $(TZ=Asia/Tokyo date '+%F %H:%M')" >> $out
           G="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          # 12/4 検索の表示が 11/23 から ほぼ0（関西 週2,289→1）。Google が人を送っていた 1件ページ（開店・おでかけ・紅葉・イルミ・街）も見る
           for site in https://kansai.townnote.app https://kanto.townnote.app; do
-            for p in /robots.txt /sitemap.xml /sitemap-all.xml /sitemap-main.xml / /kaitai-ranking /odekake; do
+            P="/kaiten/20261108-b25e95 /o/002e0464 /koyo-nara /illumination-wakayama /machi/osaka-43"
+            [ "$site" = https://kanto.townnote.app ] && P="/kaiten/20261015-d19bda /o/00e54d6e /illumination-tokyo /machi/chiba-01"
+            for p in /robots.txt /sitemap.xml /sitemap-all.xml /sitemap-main.xml / /kaitai-ranking /odekake $P; do
               for ua in "ふつう" "Googlebot"; do
                 a="Mozilla/5.0"; [ "$ua" = "Googlebot" ] && a="$G"
                 h=$(curl -s -m 20 -D - -o /tmp/body -A "$a" "$site$p" | tr -d '\r')
                 st=$(echo "$h" | head -1); ct=$(echo "$h" | grep -i '^content-type:' | head -1); xr=$(echo "$h" | grep -i '^x-robots-tag:' | head -1); loc=$(echo "$h" | grep -i '^location:' | head -1)
-                sz=$(wc -c < /tmp/body); first=$(head -c 60 /tmp/body | tr '\n' ' '); meta=$(grep -io '<meta name="robots"[^>]*>' /tmp/body | head -1)
-                echo "$site$p｜$ua｜$st｜$ct｜${xr:-x-robots-tag なし}｜${loc:-}｜${sz}字｜$first｜${meta:-}" >> $out
+                sz=$(wc -c < /tmp/body); first=$(head -c 60 /tmp/body | tr '\n' ' '); meta=$(grep -io '<meta name="robots"[^>]*>' /tmp/body | head -1); can=$(grep -io '<link rel="canonical"[^>]*>' /tmp/body | head -1); ttl=$(grep -o '<title>[^<]*' /tmp/body | head -1)
+                echo "$site$p｜$ua｜$st｜$ct｜${xr:-x-robots-tag なし}｜${loc:-}｜${sz}字｜$first｜${meta:-}｜${can:-canonical なし}｜${ttl:-}" >> $out
               done
             done
           done
