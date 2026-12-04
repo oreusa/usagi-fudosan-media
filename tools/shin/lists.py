@@ -338,7 +338,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         D2 = {'od': {'n': n_od, 'ph': pick_ph(lambda x: True, 5)},
                'ie': {'n': len(ie['towns']), 'tw': [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in tw]},
                'kau': {'n': len(kau['cats']), 'ks': ks},
-               'kai': {'n': cn['soon'], 'x': ka},
+               'kai': {'n': cn['soon'], 'x': ka, 'l': [{k: x[k] for k in ('t', 'd', 'im', 'sp', 'p', 'big') if k in x} for x in reversed(kt) if x['w'] == 'soon' and x.get('im') and x.get('sp') and (not ka or x.get('sp') != ka.get('sp'))][:6]},  # 12/4 競合くらべ：表紙に「もうすぐ開くお店」の写真6つ
                'ko': (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
                'ft': [['おでかけ', [['関西のおでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まりで行く', '/tomari'], ['初詣', '/hatsumode']]],
                       ['家と土地', [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['家を買いたい', '/sagasu'], ['実家・空き家ノート', '/jikka/'], ['3問でわかる実家の診断', '/jikka/shindan/'], ['解体・片付けの費用', '/kaitai'], ['解体の補助金', '/kaitai-ranking'], ['空き家が多い街', '/akiya-ranking']]],
