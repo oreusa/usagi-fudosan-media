@@ -229,9 +229,7 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w
   return KC[key]={sky:sky,ci:ci,far:far,near:near,SP:KC.sp,P:P,t:0,sea:SC.sea,G:SC.sea?scGlints(nt?90:160):null}}
 /* 傾き・マウスで景色が少しずれる（奥ほど動かない） */
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
-addEventListener("deviceorientation",function(e){if(e.gamma==null)return;YK.tx=Math.max(-1,Math.min(1,e.gamma/25));YK.ty=Math.max(-1,Math.min(1,(e.beta-45)/30))},{passive:true});
-/* 12/2 owner「動作許可やめよう」：傾きの許可は聞かない。iPhone は指でなぞった位置で動かす */addEventListener("touchmove",function(e){var t=e.touches&&e.touches[0];if(!t)return;YK.tx=(t.clientX/innerWidth-.5)*2;YK.ty=(t.clientY/innerHeight-.5)*.8},{passive:true});
-addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;YK.tx=(e.clientX/innerWidth-.5)*2;YK.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+/* 12/4 owner「背景さわったら雪が動く・重い・ウザイ」：指・傾き・マウスで空と雪を動かすのをやめた（景色は止まったまま、雪だけ静かに降る） */
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});
 function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
@@ -356,8 +354,8 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all(
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
 /* 空は文字より遅く動く（遠くの物はゆっくり） */
 /* 12/1 owner「この変なのは直せよ」：府県の帯の地が空を横一線で切っていた・札が重なっていた → 帯は貼り付くまで透かす */
-var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(b){var t=parseFloat(getComputedStyle(b).top)||0;b.classList.toggle("sostk",b.getBoundingClientRect().top<=t+1&&scrollY>40)})}
-addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;box.style.transform="translate3d(0,"+(Math.min(scrollY,1200)*.45)+"px,0)";stk()})},{passive:true});
+var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(b){var t=b._st!=null?b._st:(b._st=parseFloat(getComputedStyle(b).top)||0);b.classList.toggle("sostk",b.getBoundingClientRect().top<=t+1&&scrollY>40)})}
+/* 12/4 owner「下に下ろす時の背景スムーズじゃないの嫌」：空を JS で毎コマ動かしていたので、指の速さに遅れてガタついた（iPhone はスクロール中の JS が遅れる）。→ 空の遅い動きはブラウザ自身のスクロール連動（animation-timeline）に任せ、使えない端末では空は文字と一緒に動く（ガタつかない）。JS は帯の透かしだけ */var STT=null;addEventListener("scroll",function(){if(pq||!box)return;pq=1;requestAnimationFrame(function(){pq=0;stk()})},{passive:true});css.textContent+="\n@supports (animation-timeline:scroll()){@keyframes soPx{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,540px,0)}}#sora{animation:soPx linear both;animation-timeline:scroll(root);animation-range:0 1200px}}@media (prefers-reduced-motion:reduce){#sora{animation:none!important}}";
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth!==W0)paint()},250)});
 if(RM)css.textContent+="\n#sora canvas.cl{animation:none}";
 })();
