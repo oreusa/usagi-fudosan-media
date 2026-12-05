@@ -5,19 +5,19 @@
    "type": "入口",
    "ext7": 4,
    "ext_prev7": 4,
-   "views7": 52
+   "views7": 54
   },
   {
    "type": "おでかけ",
    "ext7": 0,
    "ext_prev7": 1,
-   "views7": 23
+   "views7": 25
   },
   {
    "type": "1件ページ",
-   "ext7": 22,
+   "ext7": 26,
    "ext_prev7": 5,
-   "views7": 28
+   "views7": 38
   },
   {
    "type": "イルミ",
@@ -35,7 +35,7 @@
    "type": "不動産リスト",
    "ext7": 0,
    "ext_prev7": 0,
-   "views7": 17
+   "views7": 19
   },
   {
    "type": "地価ランキング",
