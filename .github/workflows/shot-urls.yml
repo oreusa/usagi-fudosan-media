@@ -1,0 +1,22 @@
+name: shot-urls
+# 12/5 足した・直した所を本番で撮る（tools/shot_urls.js）。probe 枝の shots/urls/<名>/ に置く
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "フォルダ名", required: true}
+      urls: {description: "URL（空白で区切る）", required: true}
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: node tools/shot_urls.js /tmp/out ${{ inputs.urls }}
+      - run: |
+          git config user.name "shot bot"; git config user.email "actions@users.noreply.github.com"
+          cp tools/shot_urls.js /tmp/
+          if git fetch -q origin probe; then git checkout -qB probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rfq .; fi
+          mkdir -p shots/urls/${{ inputs.name }} && cp /tmp/out/* shots/urls/${{ inputs.name }}/
+          git add -f shots/urls && git commit -qm "shot-urls ${{ inputs.name }}" && for i in 1 2 3 4; do git pull -q --rebase origin probe 2>/dev/null || true; git push origin probe && break; sleep 7; done
