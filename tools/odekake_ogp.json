@@ -1,4 +1,16 @@
 {
+"http://ibaraki-akari.osaka.jp/": {
+"desc": "いばらきイルミフェスタ灯(AKARI)は「まち」「ひと」「灯り」をテーマにいばらきのまちを明るく彩る、冬のイルミネーションイベントです。",
+"img": "",
+"site": "ibaraki-akari.osaka.jp",
+"tried": "2026-12-05"
+},
+"http://notomatikyo.com/": {
+"desc": "私たちのまち能登川は、穏やかな気候と豊かな水、緑に恵まれた美しい地域です。",
+"img": "",
+"site": "notomatikyo.com",
+"tried": "2026-12-05"
+},
 "https://area.jaf.or.jp/drive/stamp-rally/kansai/shiga_stamprally_no1650": {
 "desc": "東近江市といなべ市をドライブで巡りながらスタンプを集めて、地域の特産品が当たる抽選に応募しよう！",
 "img": "https://area.jaf.or.jp/-/media/3/473/474/3801/qXTIU9Z8dbZR.jpg?rev=1de99397d99b46258fd9723b78a9854e&hash=5FE1D94081F8BD4FBF388DA46EF2CAE2",
@@ -17,6 +29,12 @@
 "site": "awaji-botanicalgarden.com",
 "tried": "2026-12-05"
 },
+"https://biwako-otsukan.jp/": {
+"desc": "きらめく琵琶湖とイングリッシュガーデンに囲まれた、歴史ある旧琵琶湖ホテル本館のびわ湖大津館です。",
+"img": "",
+"site": "biwako-otsukan.jp",
+"tried": "2026-12-05"
+},
 "https://eigamura.com/": {
 "desc": "江戸時代の京へ、迷い込む。 “大人の没入体験パーク”太秦映画村。江戸の町並みでライブショーや食べ歩き、文化体験を楽しむ、五感で味わう非日常体験を。",
 "img": "",
@@ -33,6 +51,12 @@
 "desc": "大阪市立美術館で開催する360°没入型・音と光のスペクタクルショー。ヨーロッパ各地を魅了し、絶賛を浴びてきた『ENLIGHTENMENT（エンライトメント）』が、日本初上陸。第一期公演：2026年10月10日（土）～2027年1月11日（月）チケット発売中。",
 "img": "https://storage.googleapis.com/production-os-assets/assets/514a9425-eeaa-4c72-9fb8-e2f5f59561e9",
 "site": "ENLIGHTENMENT JAPAN",
+"tried": "2026-12-05"
+},
+"https://farm.or.jp/illumination_2026": {
+"desc": "【ハーベストの丘で今年も開催！】樹木や地形を包み込む幻想的な光と、カピバラや羊など人気の動物たちをモチーフにしたイルミネーションが広がる「Wonder Night Hill」。昼間の賑やかさとは一味違う、光輝く丘の魅力にあふれた特別な夜をお届けします。【2月14日までの特定日開催】",
+"img": "https://farm.or.jp/wp-content/themes/harvest_renew/assets/img/illumination_2026/ogp.jpg",
+"site": "farm.or.jp",
 "tried": "2026-12-05"
 },
 "https://festaluce.jp/": {
@@ -59,6 +83,12 @@
 "site": "GOOD NATURE STATION",
 "tried": "2026-12-05"
 },
+"https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/": {
+"desc": "…",
+"img": "https://hakubutu.wakayama.jp/cms/hakubutsu-management/contents/themes/hakubutsu-theme/tmpl-img/ogp.png?v=20261205173333",
+"site": "和歌山県立博物館",
+"tried": "2026-12-05"
+},
 "https://hakubutu.wakayama.jp/exhibit/": {
 "desc": "県立博物館では、和歌山県における原始・古代から近現代までの3万年の歴史を紹介する「常設展」をはじめ「屋外展示」「ギャラリー展示」を行っており、特に近世文人画の作品や紀州3大窯にかかわる陶磁器は大きなコレクションとなっています。",
 "img": "https://hakubutu.wakayama.jp/cms/hakubutsu-management/contents/themes/hakubutsu-theme/tmpl-img/ogp.png?v=20261205165902",
@@ -77,6 +107,12 @@
 "site": "浜寺公園 | 大阪府堺市",
 "tried": "2026-12-05"
 },
+"https://hanabun-osaka.witc-pm.jp/event/2026momiji/": {
+"desc": "",
+"img": "",
+"site": "hanabun-osaka.witc-pm.jp",
+"tried": "2026-12-05"
+},
 "https://harborland.co.jp/": {
 "desc": "ショッピング・グルメ・アミューズメント・ウエディング・シネマエンターテイメント＆ホテル 神戸の楽しみが光りきらめく街 神戸ハーバーランド",
 "img": "",
@@ -84,6 +120,12 @@
 "tried": "2026-12-05"
 },
 "https://hikari-kyoen.com/core/midosuji": {
+"desc": "",
+"img": "https://test.hikari-kyoen.com/wp-content/uploads/2026/10/ogp.jpg",
+"site": "大阪・光の饗宴2026",
+"tried": "2026-12-05"
+},
+"https://hikari-kyoen.com/core/renaissance": {
 "desc": "",
 "img": "https://test.hikari-kyoen.com/wp-content/uploads/2026/10/ogp.jpg",
 "site": "大阪・光の饗宴2026",
@@ -103,6 +145,12 @@
 "desc": "",
 "img": "",
 "site": "hosotsuji-ihee-museum.com",
+"tried": "2026-12-05"
+},
+"https://illuminagegroup.com/ja/events/osaka": {
+"desc": "大阪城イルミナージュ2026は大阪城西の丸庭園で2026年11月20日〜2027年2月14日に開催。テーマは「天下一統 光の章」。大阪城天守閣を背景に、豊臣秀吉の物語をLEDとネオンで描く歴史イルミネーション。",
+"img": "https://illuminagegroup.com/assets/img/osaka-castle-illuminage-2026-og.jpg",
+"site": "ILLUMINAGE ｜ イルミナージュ 公式サイト",
 "tried": "2026-12-05"
 },
 "https://immersivejourney.jp/": {
@@ -159,10 +207,32 @@
 "site": "jellyroom.jp",
 "tried": "2026-12-05"
 },
+"https://kansai-tourism-amagasaki.jp/event/21665/": {
+"desc": "みんなで楽しむ光のお祭りが、阪神大物駅徒歩すぐにある「ゼロカーボンベースボールパーク」で今年も開催！【ランタンの光の回廊】をはじめ、【ゲームコーナー】や【∞キャップバザー】などのコンテンツが盛り沢山！心に灯りをともす素敵な時間を家族みんなで過ごしませんか？みなさんの笑顔が集まるゼロカーボンベースボールパークにてお待ちしています！",
+"img": "https://kansai-tourism-amagasaki.jp/wp-content/uploads/2026/10/05148da53522941b578c0714d21726b4.jpg",
+"site": "あまがさき観光局【公式】",
+"tried": "2026-12-05"
+},
 "https://kashibun.jp/kb-event/kb-event-17049/": {
 "desc": "",
 "img": "https://kashibun.jp/wp/wp-content/uploads/2026/09/20261226Ensemble-Gala.jpg",
 "site": "奈良県橿原文化会館",
+"tried": "2026-12-05"
+},
+"https://kashiharajingu.or.jp/news/%E5%88%9D%E8%A9%A3%E6%83%85%E5%A0%B1/14655.html": {
+"desc": "橿原神宮の公式ホームページです。橿原神宮は、奈良県橿原市にあり、御祭神として日本の初代天皇・神武天皇（じんむてんのう）と媛蹈鞴五十鈴媛皇后（ひめたたらいすずひめこうごう）をお祀りしております。ホームページでは、当宮の御由緒、歴史、祭事・行事、境内のみどころなどをご紹介しております。※掲載の情報は予告なく変更となる場合がございます。※掲載の情報は令和8年12月2日時点の内容です。決...",
+"img": "",
+"site": "kashiharajingu.or.jp",
+"tried": "2026-12-05"
+},
+"https://katsuo-ji-temple.or.jp/autumn/": {
+"err": "<urlopen error timed out>",
+"tried": "2026-12-05"
+},
+"https://keyaki-light-parade.jp/": {
+"desc": "今年は点灯エリアも拡大。全長約3.5km、約500本の街路樹を彩る「世界一のイルミネーションストリート」が誕生！",
+"img": "https://keyaki-light-parade.jp/wp-content/uploads/2026/11/img_hero_lg_2026b_pc-scaled.jpg",
+"site": "和歌山けやき大通りイルミネーション｜「街路イルミネーションで",
 "tried": "2026-12-05"
 },
 "https://kinoshita-circus.co.jp/index.htm": {
@@ -213,6 +283,18 @@
 "site": "教林坊公式ホームページ",
 "tried": "2026-12-05"
 },
+"https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/": {
+"desc": "守山駅前の冬を彩るイルミネーション「もりやま冬ホタル2026」の点灯にあわせて、11月27日(金)に「点灯カウ…",
+"img": "https://moriyama-cci.or.jp/wp/wp-content/uploads/2026/10/もりやま冬ホタル2026_チラシ.jpg",
+"site": "守山商工会議所",
+"tried": "2026-12-05"
+},
+"https://nakanoshima-west.jp/information/fuyumonogatari/": {
+"desc": "中之島ウエストものがたり中之島ウエスト・冬ものがたり水辺のまち中之島ウエストならではの水と光とクルーズ船がコラ…",
+"img": "https://nakanoshima-west.jp/wordpress/wp-content/uploads/2020/08/fuyumonogatari-scaled.jpg",
+"site": "中之島ウエスト・エリアプロモーション連絡会",
+"tried": "2026-12-05"
+},
 "https://nakka-art.jp/": {
 "desc": "大阪中之島美術館の公式サイトです。",
 "img": "https://nakka-art.jp/wp10/wp-content/themes/nakka-art-ticket/images/out2.jpg",
@@ -223,6 +305,12 @@
 "desc": "",
 "img": "https://nakka-art.jp/wp10/wp-content/uploads/2026/09/women100years_banner_260914_MV.jpg",
 "site": "大阪中之島美術館 |",
+"tried": "2026-12-05"
+},
+"https://nanzenji.or.jp/": {
+"desc": "臨済宗大本山 南禅寺 公式サイト",
+"img": "",
+"site": "臨済宗大本山 南禅寺",
 "tried": "2026-12-05"
 },
 "https://narashikanko.or.jp/event/detail_10161.html": {
@@ -375,9 +463,27 @@
 "site": "ninnaji.jp",
 "tried": "2026-12-05"
 },
+"https://o-wonderforest.com/hoshida/": {
+"desc": "クライミングウォールや吊り橋、展望スポット、小屋など遊べるスポット盛りだくさんの森。公共交通機関でお越しください。",
+"img": "",
+"site": "大阪府民の森",
+"tried": "2026-12-05"
+},
+"https://osaka-christmasmarket.com/": {
+"desc": "クリスマスマーケット in 大阪 てんしば 2026 公式サイト。【入場無料】2025年11月28日（金）～12月25日（木）まで、大阪 天王寺公園・天王寺動物園 「てんしば」「てんしばi:na」にて開催！",
+"img": "https://osaka-christmasmarket.com/images/ogp.png",
+"site": "クリスマスマーケット in 大阪 てんしば 2026 公式サ",
+"tried": "2026-12-05"
+},
 "https://osaka-info.jp/event/hosodagenten-osaka/": {
 "desc": "2026年10月28日〜2027年1月4日、グランフロント大阪で「細田守の原点/展」開催！『時をかける少女』公開20年を記念し、過去最大規模で実施。『サマーウォーズ』などの貴重な絵コンテや原画、背景美術が一堂に集結します。あの夏の感動をもう一度！",
 "img": "https://osaka-info.jp/event/assets_c/2026/08/tizu_ex_kv_yoko_2%20%281%29-thumb-500xauto-12736.jpg",
+"site": "OSAKA INFO",
+"tried": "2026-12-05"
+},
+"https://osaka-info.jp/special/events-maple-autumn/": {
+"desc": "大阪観光で訪れたい人気の紅葉名所を特集。万博記念公園、箕面大滝、勝尾寺など、ライトアップが楽しめる寺院や絶景の吊り橋まで、最新の見頃時期や料金情報を網羅。あざやかな秋の彩りを満喫するための完全ガイドです。",
+"img": "https://s3-ap-northeast-1.amazonaws.com/content.osaka-info.jp/events/2020-october/ushitaki.jpeg",
 "site": "OSAKA INFO",
 "tried": "2026-12-05"
 },
@@ -393,16 +499,46 @@
 "site": "【公式】ナッツベリーリゾート大阪",
 "tried": "2026-12-05"
 },
+"https://osakastationcity.com/event/6459/": {
+"desc": "大阪ステーションシティ公式WEBサイト。広場・農園をはじめとして、各所で行うイベントでお楽しみください。",
+"img": "https://osakastationcity.com/common/img/thumb_fb.png",
+"site": "大阪ステーションシティ",
+"tried": "2026-12-05"
+},
+"https://otsu.or.jp/events/hello_christmas/": {
+"desc": "街がクリスマスなムードになると、なんだか心が躍り出します。 １２月６日。クリスマスまであともう少し！ クリスマスの時期になると、小人の妖精゛トントゥ（tonttu）”がなにやらクリスマスの準備をはじめています。 クリスマスまでのクリスマスを、もう少しだけ楽しんでみられるような場を浜大津で。",
+"img": "https://otsu.or.jp/wp2/wp-content/uploads/2026/11/cc7ed332a22b5d01469c09c8ef2ccd2c-1200x630.jpg",
+"site": "びわ湖大津トラベルガイド",
+"tried": "2026-12-05"
+},
 "https://p-con.iroawase.jp/hikonyan/": {
 "desc": "ひこにゃんと一緒に、国宝彦根城に眠る謎に挑戦！城内の歴史や景色を巡りながら解き進む周遊型謎解きです。制限時間なし・ヒントありで、謎解きが初めての方やお子さまも安心。2026年10月1日〜2027年3月31日、彦根城にて開催中。",
 "img": "https://p-con.iroawase.jp/hikonyan/assets/images/hikonyan-ogp.png",
 "site": "ひこにゃん 滋賀魅力発見なぞとき",
 "tried": "2026-12-05"
 },
+"https://prtimes.jp/main/html/rd/p/000000822.000009047.html": {
+"desc": "三菱地所・サイモン株式会社のプレスリリース（2026年11月27日 14時00分）サンタクロースと楽しむプレミアム・アウトレットのクリスマス きらめくイルミネーションのもと、記念撮影やギフト探しで心弾むひとときを",
+"img": "https://prcdn.freetls.fastly.net/release_image/9047/822/9047-822-8ccd4eacfed27ca1e132cb2275c4a391-2267x1239.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-05"
+},
 "https://realdgame.jp/s/conan2026/events/yomiuri.html": {
 "desc": "コナン脱出の特設サイト。映画の興奮、その先へ。歴代最高動員を記録し続ける「コナン脱出」最新作が登場。コナン達と共に、横浜を襲う危機に立ち向かえ！",
 "img": "",
 "site": "realdgame.jp",
+"tried": "2026-12-05"
+},
+"https://saimyouji.com/flower/": {
+"desc": "湖東三山西明寺の公式ホームページ - 湖東三山のひとつ西明寺は、国宝の本堂や三重塔の建造物をはじめ、迫力の二大天王や十二神将といった重要文化財の数々があります。また紅葉と苔が美しい庭園が名所の西明寺は、西国薬師四十九霊場の第三十二番札所でもある。",
+"img": "",
+"site": "saimyouji.com",
+"tried": "2026-12-05"
+},
+"https://sakai-machi.com/illumination/": {
+"desc": "堺イルミネーション2026は堺東-大小路-堺駅をあたたかなシャンパンゴールドの灯りで繋ぎます。プロジェクションマッピング、スタンプラリー、こどもたちの作品展、点灯式を開催予定！",
+"img": "https://sakai-machi.com/illumination/wp-content/uploads/2026/10/ogp.jpg",
+"site": "堺イルミネーション2025",
 "tried": "2026-12-05"
 },
 "https://sakishima-observatory.com/topics/2026/11/25/2027_sunrise/": {
@@ -415,6 +551,12 @@
 "desc": "これだけの秋が「町の一角」にある。それだけで贅沢でした。",
 "img": "https://souda-kyoto.jp/other/autumn2026/_img/ogp.jpg",
 "site": "そうだ 京都、行こう。 | 京都への旅行、観光スポットで京都",
+"tried": "2026-12-05"
+},
+"https://takanohara-nigiwai.jp/event/takanohara-illumination25-26/": {
+"desc": "10年目を迎えるたかのはらイルミネーション。今年のテーマは「みんなで灯す未来への光」。近鉄高の原駅を降りて大階段を上ると、パステルカラーを基調としたメルヘンチックな光の世界が広がります",
+"img": "https://takanohara-nigiwai.jp/wp-content/uploads/2025/10/IMG_8126.jpeg",
+"site": "高の原にぎわいづくり実行委員会",
 "tried": "2026-12-05"
 },
 "https://tanzan.or.jp/info/jinja_news/%e8%ab%87%e5%b1%b1%e7%a5%9e%e7%a4%be%e3%80%8c%e7%b4%85%e8%91%89%e3%81%be%e3%81%a4%e3%82%8a%e3%80%8d/": {
@@ -451,10 +593,32 @@
 "site": "【公式】トーベとムーミン展　～とっておきのものを探しに～",
 "tried": "2026-12-05"
 },
+"https://toyosato-kanko.jp/event/event-3859/": {
+"desc": "魅力がたっぷり詰まった滋賀県一小さな町「豊郷町」 観光協会WEBサイト",
+"img": "https://toyosato-kanko.jp/asset2024/images/ogp.jpg",
+"site": "豊郷町観光協会",
+"tried": "2026-12-05"
+},
+"https://umedameetsheart.com/": {
+"err": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+"tried": "2026-12-05"
+},
 "https://umie.jp/news": {
 "desc": "神戸ハーバーランド 大型商業施設「ウミエ」",
 "img": "",
 "site": "umie.jp",
+"tried": "2026-12-05"
+},
+"https://wakayamajo.jp/": {
+"desc": "",
+"img": "",
+"site": "wakayamajo.jp",
+"tried": "2026-12-05"
+},
+"https://www.abenoharukas-300.jp/": {
+"desc": "地上300m超高層ビル「あべのハルカス」公式サイト。（大阪市阿倍野区）｜百貨店・展望台・美術館・ホテルなど多彩な店舗が出店",
+"img": "",
+"site": "abenoharukas-300.jp",
 "tried": "2026-12-05"
 },
 "https://www.abenoharukas-300.jp/observatory/index.html": {
@@ -509,6 +673,18 @@
 "site": "滋賀観光",
 "tried": "2026-12-05"
 },
+"https://www.biwako-visitors.jp/spot/detail/1259/?active=hana&hana_kinds=4": {
+"desc": "湖東三山の一つで、奈良時代に聖武（しょうむ）天皇の勅願により行基が開山した天台宗の寺院。本尊は行基...",
+"img": "https://www.biwako-visitors.jp/assets/img/ogp.jpg",
+"site": "滋賀観光",
+"tried": "2026-12-05"
+},
+"https://www.blumenooka.jp/": {
+"desc": "滋賀県・日野町にある、四季折々の花や自然体験プログラム・アウトドアが楽しめる体験型農業公園、「滋賀農業公園ブルーメの丘」の公式サイトです。「馬のえさやり体験」、カンガルーやカピバラと触れ合えるイベントなど、動物たちと一緒に過ごす時間は気持ちを和やかにしてくれると人気です。合計72個のアトラクションのなかから自由に選んで進めるアルプスジムやゴーカートといった、大人から子どもまで楽しめるアクティビティが揃っております。農村レストランの「旬菜バイキング」では自家製パンやチーズ入りソーセージなど、園内の加工房で作られた逸品を味えます。体を動かしたあとに是非ご利用ください。",
+"img": "",
+"site": "blumenooka.jp",
+"tried": "2026-12-05"
+},
 "https://www.chion-in.or.jp/": {
 "desc": "知恩院は浄土宗の開祖、法然上人がお念仏のみ教えを広め、入寂された遺跡に建つ京都の由緒ある寺院です。正式名称は華頂山知恩教院大谷寺という、浄土宗の総本山です。",
 "img": "https://www.chion-in.or.jp/img/og_img.jpg?1540975790",
@@ -533,6 +709,12 @@
 "site": "city.asago.hyogo.jp",
 "tried": "2026-12-05"
 },
+"https://www.city.daito.lg.jp/soshiki/56/65351.html": {
+"desc": "",
+"img": "",
+"site": "city.daito.lg.jp",
+"tried": "2026-12-05"
+},
 "https://www.city.himeji.lg.jp/kanko/0000033468.html": {
 "desc": "令和8年10月に開館する大和工業アリーナ姫路の記念事業についてお知らせします。",
 "img": "https://www.city.himeji.lg.jp/design_img/og_image.png",
@@ -549,6 +731,12 @@
 "desc": "",
 "img": "https://www.city.joyo.kyoto.jp/design_img/og_image.png",
 "site": "城陽市",
+"tried": "2026-12-05"
+},
+"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html": {
+"desc": "毎年12月から1月の2か月間にわたり、近鉄大和八木駅周辺で開催されるイルミネーションです。今年7月の「飛鳥・藤原の宮都」の世界遺産登録を記念し、大和八木駅南側のロータリーを中心に、17万球以上の電球が皆さまを神秘的な光の世界に誘います。ロータリーの南側にはハートの撮影スポットや光のトンネルと顔出しパネルを設置、市内小学6年生の夢と希望を書いたハートの絵馬を飾ります。さらに、子どもたちと奈良芸術短期大学が描くライブペイントが開催されます。また、大和八木マルシェも同時開催されます。是非、イルミネーションinかしはらにお越しください。 【ライブペイント】令和8年12月5日 土曜日 10時から・子供た",
+"img": "",
+"site": "city.kashihara.nara.jp",
 "tried": "2026-12-05"
 },
 "https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/11_night/38_kyoryuchi.html": {
@@ -569,14 +757,38 @@
 "site": "city.kusatsu.shiga.jp",
 "tried": "2026-12-05"
 },
+"https://www.city.kusatsu.shiga.jp/kurashi/toshikeikaku/chushinkasseika/event/kusatsumachiillumi13.files/chirashi2026.pdf": {
+"desc": "",
+"img": "",
+"site": "city.kusatsu.shiga.jp",
+"tried": "2026-12-05"
+},
+"https://www.city.kusatsu.shiga.jp/kusatsujuku/honjin/honjin_2026winter.html": {
+"desc": "",
+"img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
+"site": "city.kusatsu.shiga.jp",
+"tried": "2026-12-05"
+},
 "https://www.city.osaka.lg.jp/hodoshiryo/osakatokei/0000677513.html": {
 "desc": "問合せ先：大阪都市計画局拠点開発室広域拠点開発課（06-6210-9327）、建設局公園緑化部調整課（06-6615-6600） 令和8年4月23日 11時発表 同時資料提供：大阪府政記者会 うめきた2期区域では、大阪府・大阪市・UR都..",
 "img": "https://www.city.osaka.lg.jp/main/css/img/ogp_image.png",
 "site": "大阪市",
 "tried": "2026-12-05"
 },
+"https://www.city.sakurai.lg.jp/": {
+"desc": "",
+"img": "",
+"site": "city.sakurai.lg.jp",
+"tried": "2026-12-05"
+},
 "https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf": {
 "err": "HTTP Error 404: Not Found",
+"tried": "2026-12-05"
+},
+"https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html": {
+"desc": "天理の冬を彩る風物詩「光の祭典」をが天理駅西側の田井庄池公園を会場として今年も開催します。県下最大級のイルミネーションが天理のまちを鮮やかに彩る様子をお楽しみください。イベント初日の12月6日(日曜日)はオープニングイベントと点灯式（注）を行います。（注）雨天の場合は中止 開催日時：令和8年12月6日(日曜日)から令和9年1月16日(土曜日)開催場所：田井庄池公園関連リンク先：天理市商工会 https://tenshoko.com問合せ先：産業振興課（電話番号：0743-63-1001 内線286）",
+"img": "",
+"site": "city.tenri.nara.jp",
 "tried": "2026-12-05"
 },
 "https://www.city.wakayama.wakayama.jp/kankou/1010182/1065599.html": {
@@ -585,10 +797,58 @@
 "site": "和歌山市",
 "tried": "2026-12-05"
 },
+"https://www.daigoji.or.jp/event/detail7.html": {
+"desc": "世界遺産醍醐寺。真言宗醍醐派總本山。京都市伏見区。国宝五重塔をはじめ数々の国宝・重要文化財を蔵する醍醐寺の境内、行事、略縁起などを紹介。",
+"img": "",
+"site": "daigoji.or.jp",
+"tried": "2026-12-05"
+},
+"https://www.daisenteien.jp/": {
+"desc": "大仙公園日本庭園は、昭和64年の堺市制100周年記念事業として昭和60年から昭和63年にかけて作庭され、平成元年3月に開園しました。古い歴史と新しい文化の融合を目指す庭園の中に、日本の文化や伝統を継承し、新しい文化、教養施設として多くの方に来園・利用していただける文化創造の中心として大仙公園日本庭園として位置付けられています。",
+"img": "",
+"site": "daisenteien.jp",
+"tried": "2026-12-05"
+},
+"https://www.diamor.jp/": {
+"desc": "阪神梅田駅、大阪市営地下鉄各線梅田駅、JR大阪駅、JR北新地駅を相互に結ぶ、公共地下通路と一体化した地下街。",
+"img": "",
+"site": "ディアモール大阪",
+"tried": "2026-12-05"
+},
+"https://www.eco-hyogo.jp/files/9317/9333/6577/R9_123.pdf": {
+"desc": "",
+"img": "",
+"site": "eco-hyogo.jp",
+"tried": "2026-12-05"
+},
+"https://www.eikando.or.jp/lp/2026/index.html": {
+"desc": "浄土宗西山禅林寺派総本山永観堂禅林寺 秋の永観堂 特別寺宝展 11月11日から12月6日 京都 紅葉も見どころ 夜もライトアップで見学できます。",
+"img": "https://www.eikando.or.jp/lp/2026/2026_eikando_autumnExhibition.jpg",
+"site": "京都 秋の永観堂 特別寺宝展 特設サイト",
+"tried": "2026-12-05"
+},
 "https://www.expo70-park.jp/event/77654/": {
 "desc": "1970年に開催された日本万国博覧会、当時の先端技術を駆使して建てられたパビリオンが林立する未来都市空間。さまざまな樹木や草花を植え、太陽の塔を中心に、自然の森、そして新たな緑の公園として再生しました。",
 "img": "https://www.expo70-park.jp/sys/wp-content/uploads/donguri-fes_omote-640x853.jpg",
 "site": "万博記念公園",
+"tried": "2026-12-05"
+},
+"https://www.expo70-park.jp/event/78001/": {
+"desc": "1970年に開催された日本万国博覧会、当時の先端技術を駆使して建てられたパビリオンが林立する未来都市空間。さまざまな樹木や草花を植え、太陽の塔を中心に、自然の森、そして新たな緑の公園として再生しました。",
+"img": "https://www.expo70-park.jp/sys/wp-content/uploads/29f250197d361b372220ba0b4cad8e7e-640x473.png",
+"site": "万博記念公園",
+"tried": "2026-12-05"
+},
+"https://www.feel-kobe.jp/feature/kobe-autumn-leaves/": {
+"desc": "神戸では、市街地、六甲山・摩耶山、有馬温泉など、様々なエリアに美しい紅葉を鑑賞できるスポットがあります。それぞれの場所で環境が異なり、見頃の時期もずれるので、長期にわたって紅葉を楽しむことができるのが、神戸の紅葉の魅力。神戸にあるオススメの紅葉スポットと、紅葉に合わせて開催されるイベントをご紹介します。",
+"img": "https://www.feel-kobe.jp/wp-content/uploads/紅葉2024-1.png",
+"site": "Feel KOBE 神戸公式観光サイト",
+"tried": "2026-12-05"
+},
+"https://www.festival-city.jp/": {
+"desc": "大阪・中之島に、ビジネス、音楽、芸術、食文化が集う CREATIVE（クリエーティブ）が生まれる”まち”「フェスティバルシティ」が誕生します。",
+"img": "",
+"site": "CREATIVEが生まれる”まち”「フェスティバルシティ」誕",
 "tried": "2026-12-05"
 },
 "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/": {
@@ -597,10 +857,22 @@
 "site": "大ゴッホ展 公式サイト",
 "tried": "2026-12-05"
 },
+"https://www.grandfront-osaka.jp/": {
+"desc": "大阪の玄関口に広がる大きな未来。世界のとなり、未来のちかく、グランフロント大阪の公式サイトです。",
+"img": "",
+"site": "グランフロント大阪｜GRAND FRONT OSAKA",
+"tried": "2026-12-05"
+},
 "https://www.hakodateyama.com/winter/slope/": {
 "desc": "",
 "img": "",
 "site": "hakodateyama.com",
+"tried": "2026-12-05"
+},
+"https://www.hankyu-dept.co.jp/honten/event/": {
+"desc": "大阪・梅田の阪急百貨店、阪急うめだ本店の英国フェアやハワイフェアなど海外フェアや、北海道や九州など日本各地の物産展のほか催し・イベントスケジュールをお届け。9階 催場、祝祭広場、阪急うめだホール、1階 コトコトステージ11など。",
+"img": "",
+"site": "阪急百貨店",
 "tried": "2026-12-05"
 },
 "https://www.hasedera.or.jp/": {
@@ -621,6 +893,18 @@
 "site": "heijo-park.jp",
 "tried": "2026-12-05"
 },
+"https://www.hepfive.jp/": {
+"err": "<urlopen error timed out>",
+"tried": "2026-12-05"
+},
+"https://www.herbis.jp/": {
+"err": "<urlopen error timed out>",
+"tried": "2026-12-05"
+},
+"https://www.hhp.co.jp/": {
+"err": "<urlopen error timed out>",
+"tried": "2026-12-05"
+},
 "https://www.hidenaga-yamatokoriyama.jp/exhibition/": {
 "desc": "「豊臣兄弟！大和郡山 大河ドラマ館」のご案内と、歴史が息づくまちの魅力を発信する、奈良県大和郡山市の公式サイトです。",
 "img": "https://www.hidenaga-yamatokoriyama.jp/assets/img/ogp.png",
@@ -631,6 +915,12 @@
 "desc": "真宗大谷派（東本願寺）の公式サイトの「【10/31～12/6】『NAKED GARDEN NIGHTS 東本願寺・渉成園』を開催します」ページです。京都にある東本願寺は浄土真宗・真宗大谷派の本山で、宗祖親鸞聖人の御真影を安置している寺院です。法要や行事などの最新情報はこちらからご確認いただけます。",
 "img": "",
 "site": "higashihonganji.or.jp",
+"tried": "2026-12-05"
+},
+"https://www.higashiomi.net/media/annual_events/eastrainbow": {
+"desc": "東近江市の誕生を機に始まったイルミネーション 八日市駅前～東近江市役所前あたりまでのグリーンロードや...",
+"img": "https://www.higashiomi.net/dcms_media/image/C25_eastreinbo.jpg",
+"site": "higashiomi.net",
 "tried": "2026-12-05"
 },
 "https://www.himeji-machishin.jp/ryokka/kokoen/info_detail.php?eid=00303": {
@@ -645,10 +935,32 @@
 "site": "ひらかたパーク",
 "tried": "2026-12-05"
 },
+"https://www.hirakatapark.co.jp/attractions/illumination/": {
+"desc": "ひらかたパーク（通称：ひらパー）は、各種アトラクションやイベントのほか、夏はプール、秋はイルミネーション、冬はスケートなど、小さなお子さまから大人まで一年中楽しめるテーマパークです。",
+"img": "https://www.hirakatapark.co.jp/wp-content/uploads/2024/12/ogp.jpg",
+"site": "ひらかたパーク",
+"tried": "2026-12-05"
+},
 "https://www.hotel.kyoto/okura/event/": {
 "desc": "ホテルオークラ京都へのイベントのご案内。京都市の中心部河原町御池に位置し、東山三十六峰の山並みが一望できる好ロケーション。国内外の賓客を数多くお迎えしてきた京都で最も歴史あるホテル。地下鉄東西線「京都市役所前駅」と直結。ホテル周辺には先斗町や鴨川、錦市場など徒歩圏内に見どころも多く、京都の観光、ショッピングにも便利。",
 "img": "https://www.hotel.kyoto/okura/wp-content/uploads/sites/2/2018/04/okura_ogp.png",
 "site": "ホテルオークラ京都【公式】 -京都市役所前・河原町御池",
+"tried": "2026-12-05"
+},
+"https://www.hyakusaiji.jp/": {
+"err": "<urlopen error [Errno 111] Connection refused>",
+"tried": "2026-12-05"
+},
+"https://www.illumi.rb-tawada.com/": {
+"desc": "関西最大級規模を誇る自然派イルミネーション『HIKARIUM』が今年も開幕！光の魔法が満ちる、冬のファンタジーガーデン。",
+"img": "https://www.illumi.rb-tawada.com/wp-content/uploads/2026/08/sam03.jpg",
+"site": "HIKARIUM -ヒカリウム- | ローザンベリー多和田",
+"tried": "2026-12-05"
+},
+"https://www.ishiyamadera.or.jp/flower/autumn": {
+"desc": "石山寺の秋 | 大本山石山寺（滋賀県大津市）は奈良時代創建の安産・福徳・厄除・縁結に霊験あらたかな観音霊場として信仰を集めるお寺。西国三十三所第13番札所、紫式部が源氏物語を起筆した寺、また花の寺としても知られています。HPでは観光情報も案内しております。",
+"img": "https://www.ishiyamadera.or.jp/cmscp/wp-content/themes/mymall/img/common/parts/ogp.png",
+"site": "ishiyamadera.or.jp",
 "tried": "2026-12-05"
 },
 "https://www.jb-honshi.co.jp/customer_index/kanko_event/lightup/lightup-akashi.html": {
@@ -661,6 +973,12 @@
 "desc": "",
 "img": "",
 "site": "jonangu.com",
+"tried": "2026-12-05"
+},
+"https://www.kaiyukan.com/": {
+"desc": "大阪にある世界最大級の水族館「海遊館」。大きなジンベエザメたちが悠々と泳ぐ巨大な水槽や、自然を体感するエリアなどで、たくさんの感動に出会えます。ダイナミックな太平洋をめぐる旅へ出かけましょう。",
+"img": "",
+"site": "海遊館",
 "tried": "2026-12-05"
 },
 "https://www.kaiyukan.com/program/night/": {
@@ -685,6 +1003,12 @@
 "desc": "松伯美術館では上村松園・松篁・淳之三代にわたる作品を中心に、日本画の普及、作家の育成を図るため、特別展や公募展等の展覧会を定期的に開催しています。出品作品は、都合により変更する場合があります。",
 "img": "",
 "site": "kintetsu-g-hd.co.jp",
+"tried": "2026-12-05"
+},
+"https://www.kiyomizudera.or.jp/": {
+"desc": "京都府京都市。「清水の舞台」で知られる寺院。北法相宗の本山（一寺一宗）。縁起、年中行事、境内案内。",
+"img": "https://www.kiyomizudera.or.jp/ogp.jpg",
+"site": "音羽山 清水寺",
 "tried": "2026-12-05"
 },
 "https://www.kobe-park.or.jp/rikyu/event/event-27232/": {
@@ -747,6 +1071,12 @@
 "site": "神戸布引ハーブ園／ロープウェイ",
 "tried": "2026-12-05"
 },
+"https://www.kodaiji.com/": {
+"desc": "",
+"img": "",
+"site": "kodaiji.com",
+"tried": "2026-12-05"
+},
 "https://www.kodaiji.com/entoku-in/": {
 "desc": "",
 "img": "",
@@ -757,6 +1087,12 @@
 "desc": "",
 "img": "",
 "site": "kodaiji.com",
+"tried": "2026-12-05"
+},
+"https://www.koyasan.or.jp/sp/news/2026/10/14/7626/": {
+"desc": "高野山真言宗 総本山金剛峯寺の公式ウェブサイトです。令和5年（2023年）は宗祖弘法大師空海御生誕1250年の記念するべき年です",
+"img": "",
+"site": "koyasan.or.jp",
 "tried": "2026-12-05"
 },
 "https://www.kunigikankounouen.com/fruit": {
@@ -789,6 +1125,10 @@
 "site": "kyoto-artbox.jp",
 "tried": "2026-12-05"
 },
+"https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf": {
+"err": "HTTP Error 404: Not Found",
+"tried": "2026-12-05"
+},
 "https://www.kyoto-station-building.co.jp/events/ksb-christmas/": {
 "desc": "京都駅ビル公式サイト。京都駅ビルのカフェやレストランなどのグルメ情報や、イベント情報、駐車場、周辺案内など最新情報をご紹介！",
 "img": "https://www.kyoto-station-building.co.jp/app/themes/kyoto-station-building/common/images/ogp.jpg",
@@ -819,6 +1159,18 @@
 "site": "minabe-kanko.jp",
 "tried": "2026-12-05"
 },
+"https://www.mino-park.jp/event/art/1087/": {
+"desc": "「明治の森箕面国定公園もみじまつり2026」の期間中箕面大滝や滝道沿い、周辺寺社などがライトアップされます昼と",
+"img": "https://www.mino-park.jp/cmswp/wp-content/uploads/2024/01/ogp.jpg",
+"site": "箕面公園【公式サイト】 - 大阪府営箕面公園",
+"tried": "2026-12-05"
+},
+"https://www.mino-park.jp/koyo/": {
+"desc": "2026年12月4日（金）更新（最終）例年、箕面公園の紅葉見ごろは11月中旬～12月初旬ですが、年ごとの天候、",
+"img": "https://www.mino-park.jp/cmswp/wp-content/uploads/2024/01/ogp.jpg",
+"site": "箕面公園【公式サイト】 - 大阪府営箕面公園",
+"tried": "2026-12-05"
+},
 "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html": {
 "err": "The read operation timed out",
 "tried": "2026-12-05"
@@ -847,6 +1199,12 @@
 "site": "nabunken.go.jp",
 "tried": "2026-12-05"
 },
+"https://www.nankai.co.jp/news/261030.html": {
+"desc": "",
+"img": "",
+"site": "南海電気鉄道株式会社",
+"tried": "2026-12-05"
+},
 "https://www.nankai.co.jp/traffic/digital/nazotoki_2026.html": {
 "desc": "南海電鉄の鉄道情報。列車運行状況、ダイヤ検索、路線図、関西空港アクセスガイド、特急券、お得なきっぷ、バリアフリー情報などをご紹介しています。",
 "img": "",
@@ -863,6 +1221,12 @@
 "desc": "<p>「2027南京町春節祭」は、下記の日程で開催します！</p><br /> <br /> <p>&nbsp;</p><br /> <br /> <p>2027年2月7日(日・旧暦元日）、11日(木祝)～14日(日) 合計5日間</p><br /> <br /> <p>※中国の2027年の旧暦元日【春節】は2月6日</p><br /> <br /> <p>&nbsp;</p><br /> <br /> <p>旧暦では新月になった日をその月の1日(ついたち・朔)とします。</p><br /> <br /> <p>中国と日本では1時間の時差があるので、新月になる瞬間の時刻によって日本と中国で一日",
 "img": "https://www.nankinmachi.or.jp/common/img/ogp.jpg",
 "site": "神戸の中華街・南京町へようこそ！",
+"tried": "2026-12-05"
+},
+"https://www.nankishirahama.jp/news/19718/": {
+"desc": "",
+"img": "https://www.nankishirahama.jp/wp-content/uploads/6fdf689332339091dbd8fe3f0aa19c8a-1.png",
+"site": "南紀白浜観光協会",
 "tried": "2026-12-05"
 },
 "https://www.nankishirahama.jp/news/19801/": {
@@ -907,10 +1271,18 @@
 "site": "東条湖おもちゃ王国【公式】 | 見て、触れて、体験できる「お",
 "tried": "2026-12-05"
 },
+"https://www.osaka-airport.co.jp/": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-05"
+},
 "https://www.osaka-art-museum.jp/special_exhibition/mindai": {
 "desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
 "img": "https://www.osaka-art-museum.jp/themes/custom/osaka_museum/images/ogp.jpg",
 "site": "大阪市立美術館",
+"tried": "2026-12-05"
+},
+"https://www.pref.nara.jp/67882.htm": {
+"err": "HTTP Error 403: Forbidden",
 "tried": "2026-12-05"
 },
 "https://www.pref.nara.lg.jp/n008/p164026.html": {
@@ -973,6 +1345,12 @@
 "site": "六甲山スノーパーク/ 神戸 |",
 "tried": "2026-12-05"
 },
+"https://www.sakai-tcb.or.jp/spot/detail/125": {
+"desc": "",
+"img": "https://www.sakai-tcb.or.jp/assets/img/ogp.png",
+"site": "堺観光ガイド",
+"tried": "2026-12-05"
+},
 "https://www.sccp.jp/exhibitions/toigeikan-exhibition/": {
 "desc": "滋賀県立陶芸の森は、やきものを素材に創造・研修・展示など多様な機能を持つ公園として、また、人・物・情報の交流をとおして地域産業の振興や新しい文化創造の場とするとともに、滋賀から世界へ情報を発信することを目的に整備され、平成２年６月に竣工、開設されました。大きく分けて4つのエリアから構成され、目的に合わせて、コンセプトの異なるそれぞれのエリアを楽しんでいただけます。文化・芸術の発信地として、園内にはいたるところに陶芸家の作品を屋外展示、また自然豊かな公園としてもご利用いただけます。",
 "img": "",
@@ -983,6 +1361,18 @@
 "desc": "京都市東山区粟田口に位置する天台宗の門跡寺院、青蓮院門跡。拝観案内、夜間拝観の他、飛地境内「将軍塚」、国宝「青不動尊」の紹介等。",
 "img": "",
 "site": "shorenin.com",
+"tried": "2026-12-05"
+},
+"https://www.skybldg.co.jp/event/xmas/": {
+"desc": "ワンダースクエア、空中庭園展望台、滝見小路など、梅田スカイビルのクリスマス情報をご紹介します。クリスマス限定の謎解きも登場！",
+"img": "https://www.skybldg.co.jp/event/xmas/asset/img/ogp.png",
+"site": "【公式】梅田スカイビル・空中庭園展望台",
+"tried": "2026-12-05"
+},
+"https://www.skybldg.co.jp/event/xmas/02.html": {
+"desc": "ワンダースクエア、空中庭園展望台、滝見小路など、梅田スカイビルのクリスマス情報をご紹介します。クリスマス限定の謎解きも登場！",
+"img": "https://www.skybldg.co.jp/event/xmas/asset/img/ogp.png",
+"site": "【公式】梅田スカイビル・空中庭園展望台",
 "tried": "2026-12-05"
 },
 "https://www.superblue.com/": {
@@ -1003,8 +1393,20 @@
 "site": "和歌山県 田辺観光協会",
 "tried": "2026-12-05"
 },
+"https://www.teamlab.art/jp/e/botanicalgarden/": {
+"desc": "2022.7.29(金) - 常設 大阪市立長居植物園, 大阪",
+"img": "https://teamlab-site.imagewave.pictures/b5EBo9Uo-OK6SM09ZTkEZQ/9cf18fad-ce15-4688-c57a-4c886f573f00/width=1200,format=jpeg",
+"site": "teamLab / チームラボ",
+"tried": "2026-12-05"
+},
 "https://www.tennoji-park.jp/event/detail/dd2f82b9-280e-4e35-92e6-39564f794961": {
 "err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-05"
+},
+"https://www.tenryuji.com/": {
+"desc": "臨済宗大本山「天龍寺」の公式ホームページです。天龍寺の参拝・交通案内、境内・山内案内、行事案内などを掲載しています。天龍寺は京都屈指の観光地、嵯峨嵐山に建つ臨済宗の禅刹。曹源池庭園は、国の史跡・特別名勝第一号に指定され、1994年世界文化遺産に登録されてます。",
+"img": "",
+"site": "tenryuji.com",
 "tried": "2026-12-05"
 },
 "https://www.tokitokievent.com/dawn2026": {
@@ -1013,10 +1415,22 @@
 "site": "TokiToki event",
 "tried": "2026-12-05"
 },
+"https://www.tryhardjapanevent.com/sennan-park-light-up": {
+"desc": "「Sennan Park Light up」は、泉南市の地域活性化及び冬季の海辺の魅力づくりを目的とした冬の一大イベントです。恋人の聖地としても名高いこの場所で、幻想的なイルミネーションが美しく輝き、訪れる人々に温かいひとときを提供し、冬の夜を彩る光のアートとともに愛と絆を感じられる特別なひとときをお届けします。地域の魅力にも触れながら、心温まる冬の夜をお楽しみください。",
+"img": "https://storage.googleapis.com/production-os-assets/assets/986da900-735f-4213-80c2-2647e1129275",
+"site": "トライハードイベント情報",
+"tried": "2026-12-05"
+},
 "https://www.tsukashin.com/": {
 "desc": "尼崎市北部の大型ショッピングセンター。アル・プラザと約150の専門店をはじめ、天然温泉、スポーツクラブなどの施設があります。街の中心を伊丹川が流れ憩いのガーデンスペースを有する一日中楽しめる商業施設です。",
 "img": "",
 "site": "つかしん",
+"tried": "2026-12-05"
+},
+"https://www.tsutenkaku.co.jp/": {
+"desc": "女子や子供も楽しく面白い大阪観光地人気ランキングの穴場デートスポット。幸福の神様ビリケンが鎮座する黄金の展望台からは夜景が綺麗。名物通天閣パフェのマザー牧場カフェ･大阪観光お土産店･お菓子や食品のアンテナショップ(森永･グリコ･日清)など話題沸騰中！",
+"img": "",
+"site": "tsutenkaku.co.jp",
 "tried": "2026-12-05"
 },
 "https://www.tv-osaka.co.jp/event/gacha/": {
@@ -1031,10 +1445,40 @@
 "site": "UCC上島珈琲",
 "tried": "2026-12-05"
 },
+"https://www.uda-kankou.jp/navigation/1324": {
+"desc": "室生寺 | 探訪ナビゲーション | うだ探訪ナビ",
+"img": "",
+"site": "uda-kankou.jp",
+"tried": "2026-12-05"
+},
 "https://www.umeda-gospel.com/": {
 "desc": "阪急電鉄が主催する音楽イベント｢梅田ゴスペルフェスティバル｣の公式サイトです。",
 "img": "",
 "site": "umeda-gospel.com",
+"tried": "2026-12-05"
+},
+"https://www.usj.co.jp/": {
+"desc": "異なる表情を持つさまざまなエリアは、感動がいっぱいの別世界。ハリウッドの超大作映画をテーマにした興奮のライドや人気キャラクターたちのショーなど、子どもから大人まで楽しめる、ワールドクラスのエンターテイメントを集めたテーマパーク。",
+"img": "",
+"site": "Universal Studios Japan",
+"tried": "2026-12-05"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3027.html": {
+"desc": "新宮市こども家庭センター横の花壇「タウンガーデン」にて花壇を管理するボランティア団体・タウンガーデンとタウンガーデンクリスマスイルミネーション点灯式実行委員会により、イルミネーションが設置されます。約18年前より始まったイルミネーションは、…",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3027/3027_1_l.jpg",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-05"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3873.html": {
+"desc": "紀州徳川家初代藩主頼宣が築造したとされる西の丸庭園は、昔から「紅葉渓」の名で親しまれ、その名の通り紅葉がひときわ美しい名園です。庭園内には、和歌山市の名誉市民・故松下幸之助氏より寄贈された茶室 紅松庵があり、渓流のひびきに耳を傾けながら点出…",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3873/3873_1_l.jpg",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-05"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3972.html": {
+"desc": "御坊駅前広場を囲むように青色の光でライトアップされます。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3972/3972_1_l.jpg",
+"site": "和歌山県公式観光サイト",
 "tried": "2026-12-05"
 },
 "https://www.wakayama-kanko.or.jp/events/detail_4396.html": {
@@ -1046,6 +1490,18 @@
 "https://www.wakayama-kanko.or.jp/events/detail_4410.html": {
 "desc": "「歩くたび、出会う。味わうたび、好きになる」雄大な自然に抱かれた那智勝浦町で、心と身体を整えるガストロノミーウォーキング。今回で5回目を迎え、世界遺産・補陀洛山寺や弁天島、お蛇浦から望む那智の滝など、歴史と絶景を巡るコースをご用意しました。…",
 "img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/4410/4410_1_l.png",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-05"
+},
+"https://www.wakayama-kanko.or.jp/features/detail_224.html": {
+"desc": "秋の訪れとともに、和歌山県内の名所が鮮やかな紅葉に彩られる季節がやってきました。今年の紅葉狩りは、歴史ある寺社や、自然あふれるハイキングスポットで楽しみませんか？高野山や根来寺の荘厳な紅葉風景、赤く染まる玉川峡の渓谷美、そして金色に輝く福…",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/article/0000/0224/224_1_l.jpg",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-05"
+},
+"https://www.wakayama-kanko.or.jp/features/detail_236.html": {
+"desc": "冬の夜のお楽しみ！和歌山のイルミネーション11選をご紹介。駅前でのイルミネーション、お城・テーマパーク・観光施設でのイベントやライトアップなど、各地でイルミネーション・ライトアップを楽しむことができます。事前に情報をチェックのうえ和歌山の冬…",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/article/0000/0236/236_1_l.png",
 "site": "和歌山県公式観光サイト",
 "tried": "2026-12-05"
 },
@@ -1089,6 +1545,12 @@
 "desc": "淡路夢舞台は、兵庫県淡路市にある自然豊かなリゾート施設。温室植物園、野外劇場、レストラン、国際会議場、ホテルなどがあり、子供とのお出かけにやデートスポットにオススメです。",
 "img": "",
 "site": "yumebutai.co.jp",
+"tried": "2026-12-05"
+},
+"https://yamatoji.nara-kankou.or.jp/page/page_20.html": {
+"desc": "奈良の紅葉スポット情報！「奈良 紅葉の名所」。山々や渓谷を色とりどりに染めあげる自然の紅葉スポットから、紅葉で有名な神社・仏閣など、秋の見どころをご紹介。紅葉まつりや夜のライトアップが楽しめるスポットも。ぜひ見ごろ時期をチェックして、奈良大和路の秋をご満喫ください！紅葉観賞には便利な“奈良大和路からの紅葉だより”をご利用ください。奈良県の主要紅葉スポットの紅葉状況を随時更新しています。",
+"img": "",
+"site": "奈良県観光[公式サイト] あをによし なら旅ネット",
 "tried": "2026-12-05"
 },
 "https://yamayaki.pref.nara.lg.jp/": {
