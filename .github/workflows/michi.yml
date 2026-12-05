@@ -1,0 +1,12 @@
+name: michi
+# 12/5 作ったのに入口から行けないページを探す（tools/seo/michi.js）。手で動かす
+on:
+  workflow_dispatch:
+jobs:
+  michi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node tools/seo/michi.js
