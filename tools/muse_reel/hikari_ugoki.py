@@ -1,10 +1,12 @@
 # hikari_ugoki.py <絵.png> <秒> <出力.mp4> [seed]
+# 横長（1920×1080）: HU_W=1920 HU_H=1080 python3 hikari_ugoki.py ...
 # 止め絵を「動いて見える」1カットにする：灯り（明るい点）だけが波のように明るくなり、1粒ずつまたたく。
 # カメラはゆっくり寄る（ずっと同じ速さで、急に止まらない）。絵の形は変えない（灯り以外はそのまま）。
 import sys, subprocess, numpy as np, cv2, math
 src, dur, out = sys.argv[1], float(sys.argv[2]), sys.argv[3]
 seed = int(sys.argv[4]) if len(sys.argv) > 4 else 7
-W, H, FPS = 1080, 1920, 30
+import os
+W, H, FPS = int(os.environ.get("HU_W", 1080)), int(os.environ.get("HU_H", 1920)), 30  # 横長は HU_W=1920 HU_H=1080
 img = cv2.imread(src, cv2.IMREAD_COLOR)
 img = cv2.resize(img, (W, H), interpolation=cv2.INTER_LANCZOS4) if img.shape[:2] != (H, W) else img
 # 余白を持たせて大きめに（寄っても端が出ないように）

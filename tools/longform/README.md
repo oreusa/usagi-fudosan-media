@@ -13,3 +13,8 @@
 - q：問い2行。chapters[2]：name・short・video（縦のリールmp4）・open[冒頭に使う秒2つ・物が映らない所]・jp[2行]・en・info[[見出し,値]4つ]
 - bridge：つなぎ2行。compare：[見出し,A,B] 6行。conclusion：1行のまとめ（事実だけ）
 - 声3文：①問い＋「2か所を続けて見ていきます」②つなぎ（事実だけ）③くらべのまとめ＋「保存して…」
+
+## 横長の絵から作る形（12/5〜・閃を使わない）
+- owner 12/4「長尺横画面できないの？」「使用がきつい」→ 夜（GPT）が横16:9の絵を場所ごと6枚 → 月が動かす。
+- 章：`python3 tools/longform/yoko_ch.py <章.json> <作業dir> <章.mp4>`（章.json＝voice_dir と segs[{img, lines, seed}]。1枚ずつ hikari_ugoki.py を HU_W=1920 HU_H=1080 で）。声はリールの13文をそのまま使い、その日に古くなる文（「12月5日は〜」等）は外して lf-MMDD の4文目以降で言い直す。
+- spec に "landscape": 1 と、chapters[].video に章.mp4 → lf.py は両わきの案内の代わりに、左の章の札（最初7秒）と下の案内の帯（最後16秒）を重ねる。見本 lf1206。

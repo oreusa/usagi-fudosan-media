@@ -10,7 +10,8 @@ W,H=1920,1080; GOLD=(232,201,138); WH=(248,244,236)
 def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{f}"',shell=True))
 S=json.load(open(sys.argv[1])); D=sys.argv[2]; OUT=sys.argv[3]; os.makedirs(D,exist_ok=True); os.chdir(D)
-LS='split[a][b];[a]scale=1920:-2,crop=1920:1080,gblur=sigma=40,eq=brightness=-0.22:saturation=1.1[bg];[b]scale=-2:1080:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0,fps=30,format=yuv420p'
+YOKO=S.get('landscape',0)  # 1＝章の動画が横長（yoko_ch.py で絵から作った物）。両わきの案内の代わりに、左の章の札と下の案内の帯
+LS='scale=1920:1080:flags=lanczos,fps=30,format=yuv420p' if YOKO else 'split[a][b];[a]scale=1920:-2,crop=1920:1080,gblur=sigma=40,eq=brightness=-0.22:saturation=1.1[bg];[b]scale=-2:1080:flags=lanczos[fg];[bg][fg]overlay=(W-w)/2:0,fps=30,format=yuv420p'
 def ctext(d,y,s,f,sz,fill,sp=0,cx=W/2):
     F=ImageFont.truetype(f,sz); w=sum(d.textlength(ch,font=F) for ch in s)+sp*(len(s)-1); x=cx-w/2
     for ch in s: d.text((x,y),ch,font=F,fill=fill); x+=d.textlength(ch,font=F)+sp
@@ -46,7 +47,27 @@ d.line([(X0,y-14),(W-170,y-14)],fill=GOLD,width=1)
 ctext(d,y+30,S['conclusion'],M,40,WH)
 ctext(d,y+110,'内容は変わることがあります。出かける前に公式サイトで確かめてください',G,24,(200,196,188)); c.save('compare.png')
 # 両わきの案内
-for i,ch in enumerate(S['chapters']):
+def grad(w,h,horiz,a0):
+    g=Image.new('L',(w,h)); px=g.load()
+    for u in range(w if horiz else h):
+        v=int(a0*max(0,1-u/((w if horiz else h)*0.95))**1.4) if horiz else int(a0*(u/h)**0.7)
+        for q in range(h if horiz else w):
+            if horiz: px[u,q]=v
+            else: px[q,u]=v
+    return g
+for i,ch in enumerate(S['chapters']) if YOKO else []:
+    cd=dur(ch['video'])
+    im=Image.new('RGBA',(W,H),(4,6,18,0)); im.putalpha(grad(W,H,True,195)); d=ImageDraw.Draw(im); cx=430
+    ctext(d,330,f'CHAPTER  {i+1}',G,26,GOLD,6,cx); rule(d,392,260,cx)
+    ctext(d,440,ch['jp'][0],M,96 if len(ch['jp'][0])<=4 else 72,WH,0,cx); ctext(d,570,ch['jp'][1],M,52,WH,0,cx); ctext(d,660,ch['en'],G,22,GOLD,4,cx)
+    im.save(f'k{i}.png')
+    im=Image.new('RGBA',(W,H),(4,6,18,0)); g=Image.new('L',(W,H),0); g.paste(grad(W,330,False,225),(0,H-330)); im.putalpha(g); d=ImageDraw.Draw(im)
+    for j,(k,v) in enumerate(ch['info']):
+        x=240+480*j; ctext(d,872,k,G,30,(240,214,156),3,x); ctext(d,926,v,G,34 if len(v)<=11 else 28,WH,0,x)
+        if j: d.line([(x-240,890),(x-240,980)],fill=GOLD,width=1)
+    im.save(f'n{i}.png')
+    sh(f'ffmpeg -v error -y -i "{ch["video"]}" -loop 1 -i k{i}.png -loop 1 -i n{i}.png -filter_complex "[0:v]{LS}[v];[1]format=rgba,fade=in:st=0.4:d=0.9:alpha=1,fade=out:st=7:d=0.9:alpha=1[k];[2]format=rgba,fade=in:st={cd-16}:d=0.9:alpha=1,fade=out:st={cd-1.4}:d=0.9:alpha=1[n];[v][k]overlay=0:0:shortest=1[v2];[v2][n]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 21 -preset veryfast -c:a aac -b:a 192k -ar 48000 -ac 2 C{i}.mp4')
+for i,ch in enumerate(S['chapters']) if not YOKO else []:
     im=Image.new('RGBA',(W,H),(0,0,0,0)); s=ImageDraw.Draw(im)
     s.rectangle([0,0,656,H],fill=(4,6,18,95)); s.rectangle([1264,0,W,H],fill=(4,6,18,95)); d=s; cx=328
     ctext(d,330,f'CHAPTER  {i+1}',G,26,GOLD,6,cx); rule(d,392,260,cx)
