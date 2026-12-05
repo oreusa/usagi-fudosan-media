@@ -9,7 +9,7 @@
 "err": "HTTP Error 503: Service Temporarily Unavailable",
 "tried": "2026-12-04"
 },
-"https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257": {
+"https://www.2ndstreet.jp/shop/details?shopsId=32257": {
 "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
 "tried": "2026-12-04"
 },
@@ -1159,7 +1159,7 @@
 },
 "https://www.24028.jp/tenpo/new.php": {
 "desc": "近日オープンの西松屋のご案内です。",
-"img": "https://nishimatsuya.local/tenpo/files/tenpo-ogp.jpg",
+"img": "",
 "site": "西松屋",
 "tried": "2026-12-04"
 },
