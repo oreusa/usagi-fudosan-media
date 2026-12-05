@@ -37,7 +37,35 @@ def fix(h, url_base, path):
     h2 = h2.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
     if 'property="og:image"' in h2 and 'name="twitter:card"' not in h2:
         h2 = h2.replace('<meta property="og:image"', '<meta name="twitter:card" content="summary_large_image"><meta property="og:image"', 1)
+    # 12/5 Googleニュース・Discover の準備：1件ページ（開店1店など）は、ページの中の店の写真を表紙の絵に。大きい写真を見せてよい印も全ページに
+    h2 = big(h2, url_base, path)
     return h2
+
+
+IMG1 = re.compile(r'<img[^>]+src="((?:https://prcdn\.freetls\.fastly\.net/release_image/|/assets/ph/)[^"]+)"')
+
+
+def big(h, url_base, path):
+    # name="robots" は使わない（検索から外す機械が「robots が有る＝済み」と見て noindex を入れなくなる）→ Google だけに効く googlebot で
+    if 'name="googlebot"' not in h and '<head>' in h:
+        h = h.replace('<head>', '<head><meta name="googlebot" content="max-image-preview:large">', 1)
+    p = '/' + re.sub(r'\.html$', '', path.replace('\\', '/')).strip('/')
+    if not re.match(r'^/(shin/)?(kaiten/\d{8}-|o/[0-9a-f]|hatsumode/|christmas/|hatsuuri/|toshikoshi/|kawaru/)', p):
+        return h
+    m = IMG1.search(h)
+    if not m:
+        return h
+    im = m.group(1).replace('/assets/ph/s/', '/assets/ph/').replace('/assets/ph/m/', '/assets/ph/')
+    im = re.sub(r'width=\d+&height=\d+', 'width=1200&height=900', im)
+    if im.startswith('/'):
+        im = url_base + im
+    im = im.replace('&', '&amp;') if '&amp;' not in im else im
+    h = re.sub(r'<meta property="og:image" content="[^"]*/assets/og/[a-z]+\.jpg">', f'<meta property="og:image" content="{im}">', h)
+    h = re.sub(r'<meta name="twitter:image" content="[^"]*/assets/og/[a-z]+\.jpg">', f'<meta name="twitter:image" content="{im}">', h)
+    h = h.replace('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">', '')
+    if '"@type": "NewsArticle"' in h and '"image":' not in h.split('"@type": "NewsArticle"', 1)[1][:3000]:
+        h = h.replace('"@type": "NewsArticle", ', '"@type": "NewsArticle", "image": ["' + im.replace('&amp;', '&') + '"], ', 1)
+    return h
 
 
 def run(root, url_base):
