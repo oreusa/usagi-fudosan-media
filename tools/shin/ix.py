@@ -80,6 +80,24 @@ def ix_html(name, data, root):
                 sub = "・".join(v for v in (sub, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "",
                                             ("見ごろ " + str(x["pk"])) if x.get("pk") else "", (x.get("ds") or "")[:90]) if v)
             rows.append(_li(href, t, sub))
+    elif isinstance(data.get("cats"), list) and data["cats"] and isinstance(data["cats"][0], dict):
+        # 12/5 日用品の値段くらべ・ふるさと納税は HTML の字が題だけ（37字・49字）で検索に「薄い」と見られていた
+        # → 画面のカードと同じ事実（種類・くらべた数・安い順の上位3つの名前と値段）を HTML にも。お金のリンクは足さない（画面の1か所のまま）
+        fur = data.get("kind") == "furu" or "title" in data["cats"][0]
+        label = "ふるさと納税の返礼品くらべの一覧" if fur else "日用品の値段くらべの一覧（送料込みの安い順）"
+        for c in data["cats"]:
+            nm = c.get("title") if fur else c.get("nm")
+            if not nm: continue
+            top = (c.get("top") if fur else c.get("o")) or []
+            bits = []
+            for x in top[:3]:
+                n = re.sub(r"\s+", " ", str(x.get("name") if fur else x.get("n") or "")).strip()[:46]
+                pr = x.get("price") if fur else x.get("p")
+                per = x.get("per") if fur else x.get("u")
+                if not n or not pr: continue
+                bits.append(f"{n} {int(pr):,}円" + (f"（{c.get('unit')}あたり{per:g}{'%' if fur else '円'}）" if per and not fur else (f"（寄付1万円あたり{per:g}{c.get('unit', '')}）" if per and fur else "")))
+            sub = "・".join(v for v in ((f"{c['seen']}件をくらべた" if c.get("seen") else ""), " ／ ".join(bits)) if v)
+            rows.append(_li("", nm, sub))
     elif data.get("kind") == "honto" and isinstance(data.get("rows"), list):
         # 11/22 本当に安い？：品名と、記録の事実の1文
         label = "記録している日用品の一覧"
