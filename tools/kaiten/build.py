@@ -622,6 +622,28 @@ def intro_html(x, g, dl, srcname, stn):
     return "".join(out), bool(og)
 
 
+_SHOSAI = None
+
+
+def shosai(n, d=""):
+    """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
+    global _SHOSAI
+    import unicodedata
+    if _SHOSAI is None:
+        try:
+            _SHOSAI = json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"]
+        except Exception:
+            _SHOSAI = {}
+    k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
+    k = re.sub(r"（.*?）|\(.*?\)", "", k)
+    if k in _SHOSAI:
+        return _SHOSAI[k]
+    for a, b in _SHOSAI.items():
+        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3]):
+            return b
+    return {}
+
+
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
     g, ic = genre(x)
@@ -658,6 +680,16 @@ def store_page(x, shell, near):
     if x.get("end"):
         e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e))))
     rows.append(("ジャンル", E(g)))
+    # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
+    _sh = shosai(x["n"], x.get("d", ""))
+    if _sh.get("tm") and not x.get("tm"):
+        rows.insert(-1, ("営業時間", E(_sh["tm"])))
+    if _sh.get("perk"):
+        rows.append(("オープン記念", E(_sh["perk"])))
+    if _sh.get("park"):
+        rows.append(("駐車場", E(_sh["park"] if re.search(r"[台し]", _sh["park"]) else _sh["park"] + "台")))
+    if _sh.get("flyer"):
+        rows.append(("チラシ", f'<a href="{E(_sh["flyer"])}" target="_blank" rel="noopener" data-k="1店｜チラシ">オープンのチラシを見る ↗</a>'))
     rows.append(("元の発表", f'<a href="{E(x["u"])}" target="_blank" rel="noopener" data-k="1店｜公式の発表">{E(srcname)} ↗</a>'))
     chk = datetime.date.fromisoformat(x.get("checked") or x.get("added") or TODAY.isoformat())
     body = (f'<nav class="sp-bc" aria-label="現在地"><a href="/kaiten">関西の開店・閉店ニュース</a> › <a href="/kaiten#p={E(x["p"])}">{E(x["p"])}</a> › {E(x["n"])}</nav>'
