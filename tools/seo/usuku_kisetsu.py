@@ -25,6 +25,16 @@ for seg in SEGS:
             else:
                 keep.add(u)
                 if META in s: open(p, "w", encoding="utf-8").write(s.replace(META, ""))
+# 12/5 府県ごとの紅葉・イルミの一覧（/koyo-nara 等）も、載る物が1〜2件だと本文が175〜560字で薄い → 同じ扱い（親の /koyo・/illumination は外さない）
+for sd, f in [(d, f) for d in (R, os.path.join(R, "shin")) if os.path.isdir(d) for f in sorted(os.listdir(d))]:  # 関西は links/shin/・関東は site/ の直下
+    if not re.fullmatch(r"(koyo|illumination)-[a-z]+\.html", f) or f == "illumination-muryo.html": continue
+    p = os.path.join(sd, f); s = open(p, encoding="utf-8").read(); u = f[:-5]
+    if text_len(s.replace(META, "")) < MIN:
+        thin.add(u)
+        if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
+    else:
+        keep.add(u)
+        if META in s: open(p, "w", encoding="utf-8").write(s.replace(META, ""))
 rm = 0
 for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
     p = os.path.join(R, sm)
