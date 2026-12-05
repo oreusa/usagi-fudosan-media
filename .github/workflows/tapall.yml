@@ -1,0 +1,41 @@
+name: tapall
+# 12/6 HP の全ページを本当に押して確かめる（関西・関東 × スマホ・PC）。tools/livetest/tapall.js → tapall ブランチの out/<日付>/
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 20 * * *"
+permissions:
+  contents: write
+concurrency: {group: tapall, cancel-in-progress: false}
+jobs:
+  tap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [k, t]
+        v: [sp, pc]
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: node tools/livetest/tapall.js out ${{ matrix.r }} ${{ matrix.v }} || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "tap-${{ matrix.r }}-${{ matrix.v }}", path: out, retention-days: 7}
+  save:
+    needs: tap
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/art}
+      - run: |
+          d=$(TZ=Asia/Tokyo date +%m%d-%H%M)
+          mkdir -p /tmp/o/$d && for x in /tmp/art/*; do cp -r $x/. /tmp/o/$d/; done
+          python3 tools/livetest/tapsum.py /tmp/o/$d > /tmp/o/$d/sum.md || true
+          git config user.name "tapall bot" && git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin tapall && git checkout -q -B tapall FETCH_HEAD || (git checkout -q --orphan tapall && git rm -rqf .)
+          mkdir -p out && rm -rf out/$d && cp -r /tmp/o/$d out/$d && cp /tmp/o/$d/sum.md out/latest.md
+          ls -d out/*/ | sort | head -n -7 | xargs -r rm -rf
+          git add -A out && git commit -qm "[CF-Pages-Skip] [skip ci] tapall $d" && git push -q origin tapall

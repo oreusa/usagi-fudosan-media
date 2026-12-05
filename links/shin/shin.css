@@ -47,8 +47,8 @@ html.nt #sky .au,html.nt #sky .gr,html.nt #sky .fade,html.nt #sky .fade2{opacity
 .shoot.big{height:2px}.shoot.big::after{width:6px;height:6px;margin-top:-3px;box-shadow:0 0 12px 4px rgba(255,236,200,.9)}
 @keyframes shoot{0%{opacity:0;translate:0 0}12%{opacity:1}70%{opacity:1}100%{opacity:0;translate:calc(cos(var(--a)) * var(--d) * -1) calc(sin(var(--a)) * var(--d))}}
 /* 明るい星だけ静かにまたたく */
-.tw{position:absolute;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin:calc(var(--s) * -1.5) 0 0 calc(var(--s) * -1.5);border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 18%,transparent 62%);opacity:0;animation:twk 4s ease-in-out infinite;pointer-events:none}
-html:not(.nt) .tw{display:none}
+i.tw{position:absolute;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin:calc(var(--s) * -1.5) 0 0 calc(var(--s) * -1.5);border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 18%,transparent 62%);opacity:0;animation:twk 4s ease-in-out infinite;pointer-events:none}
+html:not(.nt) i.tw{display:none}
 @keyframes twk{0%,100%{opacity:.25}35%{opacity:.95}50%{opacity:.5}70%{opacity:.85}}
 
 #app{position:relative;z-index:1;padding-bottom:calc(110px + var(--safe))}
@@ -1019,6 +1019,8 @@ html.m2op #tb{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.pin .pc,.me::after{animation:none}}
 /* 11/20 1件の板の「終わりまで あと◯日」が2つの欄に割れて「日」だけ次の行に落ちていた（不動産の数字の箱 .big の決まりが当たっていた） */
 html body .per .big{display:block!important;margin-top:10px;border:0!important;font-size:20px;line-height:1.4}
+/* 12/6 街の板（都島など）の「3,383 万円」が2つの欄に割れて「万円」が離れていた（.big の欄の決まりが当たっていた） */
+html body .pc .big{display:block!important;margin-top:8px!important;padding:0!important;border:0!important;font:600 34px/1 var(--sans)!important}html body .pc .big>*{display:inline!important}
 .mcd~.m2e{flex:0 0 62%;align-self:center;padding:10px 8px;font-size:12px}
 /* 全体の時の府県ごとの数（名前と数を1つの札に） */
 .pin.pref .pc{display:flex;align-items:baseline;gap:6px;padding:7px 12px 7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--m-pb);box-shadow:0 4px 14px -6px rgba(0,0,0,.3);transform:translate(-50%,-50%);white-space:nowrap}
