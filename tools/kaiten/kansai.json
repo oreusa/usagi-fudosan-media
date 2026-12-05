@@ -3864,6 +3864,20 @@
    "tm": "11:00〜21:00（受付は20:30まで）",
    "u": "https://prtimes.jp/main/html/rd/p/000000307.000038159.html",
    "added": "2026-12-05"
+  },
+  {
+   "d": "2026-12-05",
+   "k": "open",
+   "p": "大阪",
+   "n": "DAISO コーナン泉北店",
+   "pt": "新しく開いたお店（大創産業の NEW SHOP のお知らせより）。",
+   "pl": "",
+   "tm": "",
+   "u": "https://www.daiso-sangyo.co.jp/shop/detail/5277",
+   "added": "2026-12-05",
+   "src": "daiso",
+   "auto": 1,
+   "g": "100円ショップ"
   }
  ]
 }
