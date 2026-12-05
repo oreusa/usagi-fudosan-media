@@ -191,7 +191,7 @@ if FX=='midori':
             br=0.8+0.2*math.sin(t*1.3); u=(xxF*0.8+yyF*0.6)/1000.0; beam=np.exp(-((u-0.95-0.03*math.sin(t*0.5))**2)/0.03)*np.clip(1-yyF/1700,0,1)
             f=f*(1+0.22*beam[...,None]*br)+beam[...,None]*BEAMC*br*0.45
             mo=np.zeros((H,W),np.float32)
-            for k in range(220):
+            for k in (range(220) if C.get('motes',1) else []):
                 x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.9-t*(4+8*PD[k,3]))%H)
                 cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
             f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.4)[...,None]*DUSTC
@@ -267,7 +267,7 @@ for i in range(N):
             br=0.75+0.25*math.sin(t*1.3); u=(xxF*0.8+yyF*0.6)/1000.0; beam=np.exp(-((u-0.55-0.04*math.sin(t*0.5))**2)/0.02)*np.clip(1-yyF/1500,0,1)
             f=f*(1+0.25*beam[...,None]*br)+beam[...,None]*np.array([40,90,140])*br*0.5
             mo=np.zeros((H,W),np.float32)
-            for k in range(220):
+            for k in (range(220) if C.get('motes',1) else []):
                 x=int((PD[k,0]*W+t*(6+10*PD[k,2])+12*math.sin(t*0.7+k))%W); y=int((PD[k,1]*H*0.85-t*(4+8*PD[k,3]))%H)
                 cv2.circle(mo,(x,y),1 if PD[k,4]<0.8 else 2,0.4+0.6*abs(math.sin(t*2+k)),-1)
             f=f+(cv2.GaussianBlur(mo,(0,0),0.9)*beam*2.2)[...,None]*np.array([170,215,255])
@@ -379,7 +379,7 @@ for i in range(N):
             f=f+(rays(src4)*(1-0.85*PGM)*rs*80)[...,None]*np.array(C.get('ray_col',[110,190,255]),np.float32)/255*2.0
             # 開くすきまから金の粒が舞い上がる
             sp=np.zeros((H,W),np.float32); x1=float(q[1][0])
-            for k_ in range(len(SPK)):
+            for k_ in (range(len(SPK)) if C.get('spk',1) else []):
                 age=(t-tO0)*(0.6+0.8*SPK[k_,2])-SPK[k_,0]*0.9
                 if age<0: continue
                 age=age%2.6; xb=x1+(R-x1)*SPK[k_,1]; x=xb+age*(60+90*SPK[k_,3])*(1 if SPK[k_,4]>0.35 else -0.6); y=T+(B-T)*(0.15+0.75*SPK[k_,4])-age*(110+120*SPK[k_,3])
