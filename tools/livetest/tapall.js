@@ -7,10 +7,12 @@ const {chromium,devices}=require('playwright');const fs=require('fs');
 const [out,R,V]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
 const base=process.env.TA_BASE||(R==='t'?'https://kanto.townnote.app':'https://kansai.townnote.app');
 const SKIP=/^\/(o|machi|jikka|kaiten|townnotes|card|promo|kyu|stats|c|wx|api|shin|assets|okaimono-[a-z0-9]+)(\/|$)./;
-const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
+const MAXP=+process.env.TA_MAX||150,MAXCLICK=V==='sp'?40:20;
 (async()=>{const b=await chromium.launch();
  const ctxo=V==='sp'?{...devices['iPhone 13']}:{viewport:{width:1366,height:860},deviceScaleFactor:1};
  const ctx=await b.newContext(ctxo);
+ // 12/6 数える窓口（/c・/wx・/stats・/api）は呼ばない＝Cloudflare の無料枠を食わない・来た人の数を汚さない
+ await ctx.route(u=>{try{const x=new URL(u);return /townnote\.app$/.test(x.hostname)&&/^\/(c|wx|stats|api)(\/|$|\?)/.test(x.pathname)}catch(e){return false}},r=>r.abort());
  await ctx.addInitScript(()=>{try{localStorage.setItem('usagi_owner','1')}catch(e){}
   window.__cls=0;window.__lt=0;window.__lcp=0;
   try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}
