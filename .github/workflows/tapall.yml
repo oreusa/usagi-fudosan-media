@@ -3,7 +3,7 @@ name: tapall
 on:
   workflow_dispatch:
   schedule:
-    - cron: "50 20 * * *"
+    - cron: "50 20 * * 6"   # 12/6 毎日→週1（日曜 5:50 JST）。Cloudflare の無料枠（1日10万回）を点検で使い切り、両方のHPが止まったため
 permissions:
   contents: write
 concurrency: {group: tapall, cancel-in-progress: false}
