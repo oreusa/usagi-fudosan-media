@@ -101,6 +101,8 @@ jobs:
       - name: 薄い型ページを検索に出さない
         # 12/4 検索の表示が11/22から0（Google 11月コアアップデート＝同じ型の大量ページ）。街だけの中身が無い 実家・街 は noindex＋サイトマップから外す（tools/seo/usuku.py）
         run: python3 tools/seo/usuku.py links || true
+      - name: 薄い季節の1件ページを検索に出さない（12/5 sm-status で本文600字未満が関西144。tools/seo/usuku_kisetsu.py）
+        run: python3 tools/seo/usuku_kisetsu.py links kansai.townnote.app || true
       - name: commit
         run: |
           git config user.name "link-stats bot"
