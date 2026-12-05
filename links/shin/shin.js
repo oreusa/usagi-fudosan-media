@@ -331,3 +331,19 @@ function largeTitle(){var h=$(".h1t");if(!h)return;var tb=document.createElement
     document.getElementById("kmr").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;inp.value=b.dataset.q;inp.dispatchEvent(new Event("input"));inp.scrollIntoView({block:"center",behavior:"smooth"})});
     return true};
   if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}}catch(e){}})();
+/* 12/5 「今週末の天気」：おでかけの一覧の上に、土日の天気・気温・雨の確率（Open-Meteo・鍵なし）。雨が50%以上の日があれば「雨の日も行ける所」へ */
+(function(){try{var p=location.pathname.replace(/\.html$/,"").replace(/^\/shin\//,"/");if(p!=="/odekake")return;
+  var K=/kanto|life/.test(location.hostname),LA=K?35.68:34.69,LO=K?139.69:135.50,CT=K?"東京":"大阪";
+  var W=function(c){return c<=1?"晴れ":c<=3?"くもり":c<=48?"きり":c<=67||(c>=80&&c<=82)?"雨":c<=77||(c>=85&&c<=86)?"雪":"雷雨"};
+  var go=function(){if(document.getElementById("tnk"))return true;var h=document.querySelector("main h1,#main h1,h1");if(!h)return false;
+    h.insertAdjacentHTML("afterend",'<div id="tnk" aria-live="polite"><style>#tnk{margin:10px 0 4px;font-size:13px;line-height:1.5}#tnk .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#tnk b{font-weight:700}#tnk span.d{padding:6px 10px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.3))}#tnk a{color:inherit}#tnk small{opacity:.65;font-size:11px}</style></div>');
+    var box=document.getElementById("tnk");
+    fetch("https://api.open-meteo.com/v1/forecast?latitude="+LA+"&longitude="+LO+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=8").then(function(r){return r.json()}).then(function(j){
+      var d=j.daily,out=[],rain=false;for(var i=0;i<d.time.length&&out.length<2;i++){var w=new Date(d.time[i]+"T12:00:00Z").getUTCDay();if(w!==6&&w!==0)continue;
+        var pr=d.precipitation_probability_max[i];if(pr>=50)rain=true;out.push('<span class="d">'+(w===6?"土":"日")+" "+(+d.time[i].slice(5,7))+"/"+(+d.time[i].slice(8))+' <b>'+W(d.weather_code[i])+'</b> '+Math.round(d.temperature_2m_max[i])+"°/"+Math.round(d.temperature_2m_min[i])+"° 雨"+pr+"%</span>")}
+      if(!out.length){box.remove();return}
+      box.innerHTML=box.innerHTML+'<div class="r"><span>今週末の天気（'+CT+'）</span>'+out.join("")+(rain?'<a href="#" id="tnka" data-k="おでかけ｜天気→雨の日も">雨の日も行ける所 →</a>':"")+'</div><small>天気：Open-Meteo</small>';
+      var a=document.getElementById("tnka");if(a)a.onclick=function(e){e.preventDefault();var b=[].filter.call(document.querySelectorAll("#st button"),function(x){return /雨の日も/.test(x.textContent)})[0];if(b)b.click()};
+    }).catch(function(){box.remove()});
+    return true};
+  if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}}catch(e){}})();
