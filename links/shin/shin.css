@@ -1435,3 +1435,9 @@ html.nt .kt-ci a{background:rgba(255,255,255,.06)!important;border-color:rgba(25
 @media (min-width:1000px){body:has(.sods) .wrap,body:has(.sods) .ix{max-width:1000px}}
 /* 12/4 表の金額（130万円 など）が「円」だけ次の行に落ちていた */
 table td>b{white-space:nowrap}
+
+/* 12/6 全部押す点検：PCで開いた後に画面がずれる（CLS 0.15〜0.9）→ ①「‹ ホーム」の帯の場所を先に空ける ②中身が後から入っても足（ft）が画面の中で跳ねないよう本文に高さ */
+html.sow:not(:has(.soh)) header.top{margin-bottom:40px}#main{min-height:100vh}
+/* 12/6 全部押す点検：1件ページ（おでかけ・開店）の写真が、一覧カード用の .kph（高さ146px・はみ出し隠す）に当たり、写真の上下が切れて「写真：〇〇（CC BY）」の表記が写真の下に隠れていた（表記は必ず見せる約束）→ figure は 4:3 の写真＋下に表記 */
+html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}html body figure.kph>img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}html body figure.kph>figcaption{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.5}html body figure.kph>figcaption a{color:inherit}
+@media (min-width:900px){html body figure.kph>img{max-height:460px}}
