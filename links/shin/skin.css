@@ -115,6 +115,7 @@ html.nt .skc .mu li.mg{color:#9AA3B5}
 .skc .dqz .twl p{font-size:13px;color:var(--sub);margin:6px 2px}
 .skc{--kf:#7B4FD0;--kfs:color-mix(in srgb,var(--kf) 11%,var(--card))}
 html.nt .skc{--kf:#B79BF2}
+.skc html.sow:not(:has(.soh)) header.top{margin-bottom:40px}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}

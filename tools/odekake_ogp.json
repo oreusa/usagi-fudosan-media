@@ -53,6 +53,12 @@
 "site": "ENLIGHTENMENT JAPAN",
 "tried": "2026-12-05"
 },
+"https://event.nsa.pref.nara.jp/events/01M8R5YMDXKA19N41KEWAQXG4B": {
+"desc": "当サイトは、県をはじめとした公的機関や民間団体等のホームページ及びソーシャルネットワーキングサービス等によりＷｅｂ上で掲載・発信されている、奈良県内のイベント情報を自動的に集約し、奈良県民や県外からの観光客等がアクセスしやすいサイトとして提供することで、奈良県で開催されるイベント情報の効率的な周知を目的に開設しております。 なお、自動集約にあたってはＡＩ技術を活用し、機械的に収集しているものとなりますので、このサイトに掲載されているイベント情報は必ずしも奈良県が推奨しているものとは限りません。",
+"img": "",
+"site": "event.nsa.pref.nara.jp",
+"tried": "2026-12-05"
+},
 "https://farm.or.jp/illumination_2026": {
 "desc": "【ハーベストの丘で今年も開催！】樹木や地形を包み込む幻想的な光と、カピバラや羊など人気の動物たちをモチーフにしたイルミネーションが広がる「Wonder Night Hill」。昼間の賑やかさとは一味違う、光輝く丘の魅力にあふれた特別な夜をお届けします。【2月14日までの特定日開催】",
 "img": "https://farm.or.jp/wp-content/themes/harvest_renew/assets/img/illumination_2026/ogp.jpg",
@@ -1345,6 +1351,12 @@
 "site": "六甲山スノーパーク/ 神戸 |",
 "tried": "2026-12-05"
 },
+"https://www.rokkosan.com/ski/pickup/2776/": {
+"desc": "六甲山スノーパークで行われる、楽しいイベント情報を随時アップしています。六甲山へお越しの際はぜひこちらのページをチェックしてください。",
+"img": "https://www.rokkosan.com/ski/wp-content/uploads/sites/24/2023/09/ogp.jpg",
+"site": "六甲山スノーパーク/ 神戸 |",
+"tried": "2026-12-05"
+},
 "https://www.sakai-tcb.or.jp/spot/detail/125": {
 "desc": "",
 "img": "https://www.sakai-tcb.or.jp/assets/img/ogp.png",
@@ -1461,6 +1473,18 @@
 "desc": "異なる表情を持つさまざまなエリアは、感動がいっぱいの別世界。ハリウッドの超大作映画をテーマにした興奮のライドや人気キャラクターたちのショーなど、子どもから大人まで楽しめる、ワールドクラスのエンターテイメントを集めたテーマパーク。",
 "img": "",
 "site": "Universal Studios Japan",
+"tried": "2026-12-05"
+},
+"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders": {
+"desc": "異なる表情を持つさまざまなエリアは、感動がいっぱいの別世界。ハリウッドの超大作映画をテーマにした興奮のライドや人気キャラクターたちのショーなど、子どもから大人まで楽しめる、ワールドクラスのエンターテイメントを集めたテーマパーク。",
+"img": "",
+"site": "Universal Studios Japan",
+"tried": "2026-12-05"
+},
+"https://www.vill.kamikitayama.nara.jp/soshiki/kikakuseisakuka/eventjouhou/1046.html": {
+"desc": "冬期通行止めの大台ヶ原ドライブウェイを本ツアー開催のため、特別に除雪し、普段は入山することのできない大台ヶ原に、大台ヶ原登録ガイドの案内で行く1泊2日冬山登山ツアーです。 一昨年は奈良交通株式会社と上北山村が共同で実施しておりましたが、大型バスで通行する際の道路の除雪幅確保の難しさが明確となったことから、今年度は大台ヶ原登録ガイドの車両でのツアー実施となります。 本ツアーは今年度、全7回（令和9年1月31日（日曜日）～令和9年2月19日（金曜日））の開催を予定しており、各回あたりの定員は最大約20名の予定です。 募集については、受入定員に空きがあるガイドのみを下記に掲載しておりますので参加をご",
+"img": "",
+"site": "vill.kamikitayama.nara.jp",
 "tried": "2026-12-05"
 },
 "https://www.wakayama-kanko.or.jp/events/detail_3027.html": {

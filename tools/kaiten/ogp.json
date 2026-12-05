@@ -9,10 +9,6 @@
 "err": "HTTP Error 503: Service Temporarily Unavailable",
 "tried": "2026-12-04"
 },
-"https://www.2ndstreet.jp/shop/details?shopsId=32257": {
-"err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
-"tried": "2026-12-04"
-},
 "https://corp.ankerjapan.com/news/661": {
 "desc": "",
 "img": "https://corp.ankerjapan.com/og-image/01M88MVJWJP3PA930TXD2M73QQ.jpg",
@@ -1161,6 +1157,10 @@
 "desc": "近日オープンの西松屋のご案内です。",
 "img": "",
 "site": "西松屋",
+"tried": "2026-12-04"
+},
+"https://www.2ndstreet.jp/shop/details?shopsId=32257": {
+"err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
 "tried": "2026-12-04"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
