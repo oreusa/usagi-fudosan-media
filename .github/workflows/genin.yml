@@ -1,0 +1,11 @@
+name: genin
+# 12/5 検索が落ちた原因を種類ごとに全部洗い出す（tools/seo/genin.py）。手で動かす
+on:
+  workflow_dispatch:
+jobs:
+  genin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/seo/genin.py
