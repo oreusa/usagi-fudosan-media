@@ -341,6 +341,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         c['foot'] = 'おでかけの券・宿と、おかいものリストのリンクには広告（PR）があります。'
         c['desc'] = '関西の不動産屋が、街を調べて見つけたことをまとめています。開催中のおでかけ・イベント、205の街の家と土地の値段、日用品の値段くらべ、開店・閉店を、公式の発表と数字で。'
         URL['cover'] = '/'
+        URL['cover1'] = URL['cover2'] = '/'  # 12/6 AdSense 審査：表紙の写し（/shin/cover1・cover2）が自分を正のページにしていた→表紙へ
         write('cover1', 'TOWN NOTE（タウンノート）｜関西のおでかけと、家と土地の値段（前の表紙）', c,
               {'pc': pc, 'top': top, 'go': go, 'more': more, 'map': MAP,
                'sns': [['Instagram', 'https://www.instagram.com/fudousan_ai_si/'], ['Threads', 'https://www.threads.com/@fudousan_ai_si'], ['X', 'https://x.com/fudosan_ai_si']]}, js='cover')
