@@ -1,15 +1,14 @@
-# 関西と関東の並べ（2026-12-05 00:24UTC）
+# 関西と関東の並べ（2026-12-05 02:49UTC）
 
 
-**違い 1 件**
-- × ページの種類「otoku」が関東に無い（関西1・関東0）
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
 - akiya-*：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 38・関東 38
+- christmas/：関西 38・関東 37
 - fudosan-*：関西 1・関東 1
 - furusato：関西 1・関東 1
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
@@ -29,7 +28,7 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 299・関東 469
+- kaiten/：関西 299・関東 470
 - kawaru：関西 1・関東 1
 - kawaru/：関西 17・関東 20
 - koyo：関西 1・関東 1
@@ -43,7 +42,7 @@
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
 - okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
-- × otoku：関西 1・関東 0
+- otoku：関西 1・関東 1
 - privacy：関西 0・関東 1（）
 - ranking：関西 1・関東 1
 - sagasu：関西 1・関東 1
@@ -89,6 +88,7 @@
 - odekake：同じ
 - odekake-*：同じ
 - okaimono：同じ
+- otoku：同じ
 - ranking：同じ
 - sagasu：同じ
 - tomari：同じ
