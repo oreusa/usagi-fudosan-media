@@ -1,7 +1,17 @@
 # tapall の4つの結果（k-sp k-pc t-sp t-pc）を1枚の表に（✕ だけ）
 import json,sys,os,glob
 d=sys.argv[1];print('# HPを全部押した結果\n')
+import statistics as S
+def med(rows,k):
+    v=[(r.get('perf') or {}).get(k) for r in rows if r.get('st')==200 and (r.get('perf') or {}).get(k) is not None];return round(S.median(v),3) if v else '-'
+allr={os.path.basename(f)[:-5]:json.load(open(f)) for f in glob.glob(d+'/*.json')}
+if any(k.startswith('c-') for k in allr):
+    print('## 動きの速さを他社とくらべる（真ん中の値・小さいほど良い）\n\n| | 開く(ms) | LCP(ms) | 表示のずれ CLS | 重い処理(ms) |\n|---|---|---|---|---|')
+    for k in sorted(allr):
+        rr=allr[k];print(f"| {k} | {med([dict(r,perf=dict(r.get('perf') or {},load=r.get('load'))) for r in rr],'load')} | {med(rr,'lcp')} | {med(rr,'cls')} | {med(rr,'long')} |")
+    print()
 for f in sorted(glob.glob(d+'/*.json')):
+    if os.path.basename(f).startswith('c-'):continue
     rows=json.load(open(f));nm=os.path.basename(f)[:-5];x=[]
     for r in rows:
         p=[]
