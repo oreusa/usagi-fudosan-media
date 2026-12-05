@@ -35,6 +35,31 @@ for sd, f in [(d, f) for d in (R, os.path.join(R, "shin")) if os.path.isdir(d) f
     else:
         keep.add(u)
         if META in s: open(p, "w", encoding="utf-8").write(s.replace(META, ""))
+# 12/5 総点検：同じ店の開店1店ページが2枚ずつ（公式と PR TIMES の両方から入る）＝同じ題。古い方（番号の小さい方）を残し、ほかは noindex・サイトマップから外す
+seen = {}
+for d in (os.path.join(R, "kaiten"), os.path.join(R, "shin", "kaiten")):
+    if not os.path.isdir(d): continue
+    for f in sorted(os.listdir(d)):
+        if not re.fullmatch(r"\d{8}-[0-9a-f]{6}\.html", f): continue
+        p = os.path.join(d, f); s = open(p, encoding="utf-8").read()
+        m = re.search(r"<title>([^<]+)</title>", s); u = "kaiten/" + f[:-5]
+        if not m: continue
+        k = m.group(1).strip()
+        if seen.get(k, u) != u:
+            thin.add(u)
+            if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
+        else:
+            seen[k] = u
+# 12/5 総点検＋owner「月が決めろ」：街・実家の型ページ（関西374・関東659＝全体の約4割）は国の統計を入れ替えた同じ型で、検索から来た人はほぼ0。
+# Google 11月コアアップデートで落ちる型 → 全部 noindex,follow・サイトマップから外す（人は今までどおり開ける）。戻す時は KATA_OFF = True
+KATA_OFF = False
+for seg in (() if KATA_OFF else ("machi", "jikka")):
+    for d in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
+        if not os.path.isdir(d): continue
+        for f in os.listdir(d):
+            if not re.fullmatch(r"[a-z]+-\d+\.html", f): continue
+            p = os.path.join(d, f); s = open(p, encoding="utf-8").read(); thin.add(f"{seg}/{f[:-5]}")
+            if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
 rm = 0
 for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
     p = os.path.join(R, sm)
