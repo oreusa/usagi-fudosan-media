@@ -60,8 +60,10 @@ function sunset(){var d=dd(TD),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))
   de=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+n)/365),ha=Math.acos((Math.sin(-0.833*Math.PI/180)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)))*180/Math.PI,
   b=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),t=12+ha/15-(lo-135)/15-eot/60;var h=Math.floor(t),m=Math.round((t-h)*60);if(m===60){h++;m=0}return h+":"+(m<10?"0":"")+m}
 
+/* 12/5 雨の日でも行ける（屋根の下の所だけ）：美術館・博物館・水族館・ホールなど。紅葉・花・外の光は入れない */
+function AME(x){return x.k!=="koyo"&&x.k!=="flower"&&x.k!=="light"&&/美術館|博物館|水族館|ミュージアム|科学館|プラネタリウム|館内|ホール|ドーム|屋内|室内|ギャラリー|記念館|資料館|文学館/.test((x.v||"")+" "+(x.t||""))}
 function pick(){var L=IT.filter(function(x){
-  if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(S.k==="_fav"&&FAV[x.id||x.t]))return false;
+  if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(S.k==="_fav"&&FAV[x.id||x.t])&&!(S.k==="_ame"&&AME(x)))return false;
   if(S.w&&PG.tabs){var tb=PG.tabs.filter(function(t){return t[0]===S.w})[0];if(tb&&tb[2]&&x[tb[2]]!==tb[3])return false}
   if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない */if(S.m&&(x.mn==null||x.mn>S.m))return false}
   return true});
@@ -101,7 +103,7 @@ if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,
 var KC={};
 function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||(x.w===S.w&&(S.d==null||kday(x)))))c[x.k]=(c[x.k]||0)+1});KC=c;return Object.keys(K).filter(function(k){return c[k]||(KT&&S.k===k)})}
 function drawChips(){var ks=kinds(),fv=PG.fav&&Object.keys(FAV).length;$("#chips").style.display=ks.length<2&&!fv?"none":"";
-  $("#chips").innerHTML='<button class="chip'+(S.k?"":" on")+'" data-g="">すべて</button>'+(fv?'<button class="chip'+(S.k==="_fav"?" on":"")+'" data-g="_fav">'+S_.IC.star+'保存</button>':"")+
+  $("#chips").innerHTML='<button class="chip'+(S.k?"":" on")+'" data-g="">すべて</button>'+(fv?'<button class="chip'+(S.k==="_fav"?" on":"")+'" data-g="_fav">'+S_.IC.star+'保存</button>':"")+(function(){if(KT)return "";var n=IT.filter(function(x){return (!S.p||x.p===S.p)&&AME(x)}).length;return n>=4?'<button class="chip'+(S.k==="_ame"?" on":"")+'" data-g="_ame" data-k="おでかけ｜雨の日も">雨の日も行ける<em>'+n+'</em></button>':""})()+
    ks.map(function(k){return '<button class="chip'+(S.k===k?" on":"")+'" data-g="'+k+'" style="--c:'+K[k][1]+'"><i></i>'+esc(K[k][0])+(KT?'<em>'+(KC[k]||0)+'</em>':"")+'</button>'}).join("")}
 $("#chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;S.k=b.dataset.g;S.n=24;sync();go(true)});
 var qk=$(".tiles.qk");if(qk)qk.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k!=null)S.k=b.dataset.k;if(b.dataset.w!=null){S.w=b.dataset.w;var t=$("#tab");if(t)$$("button",t).forEach(function(x){if(x.dataset.v===S.w)x.click()})}if(b.dataset.p!=null){S.p=b.dataset.p}
