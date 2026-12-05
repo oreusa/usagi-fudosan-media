@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T19:45+09:00",
+ "at": "2026-12-06T07:33+09:00",
  "followers": {
   "2026-11-11": 2,
   "2026-11-12": 2,
@@ -25,10 +25,23 @@
   "2026-12-02": 4,
   "2026-12-03": 4,
   "2026-12-04": 4,
-  "2026-12-05": 4
+  "2026-12-05": 4,
+  "2026-12-06": 4
  },
- "media_count": 10,
+ "media_count": 11,
  "reels": [
+  {
+   "at": "2026-12-06 07:33",
+   "title": "日本で一番高い木の建物は、京都・東寺の五重塔です",
+   "url": "https://www.instagram.com/reel/DglXA3LTP0h/",
+   "views": null,
+   "reach": null,
+   "avg_sec": null,
+   "saved": null,
+   "shares": null,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "at": "2026-12-05 07:33",
    "title": "25mのツリーが、毎晩、物語を語ります。梅田スカイビルのクリスマスです",
@@ -50,7 +63,7 @@
    "avg_sec": null,
    "saved": null,
    "shares": null,
-   "likes": 2,
+   "likes": 3,
    "comments": 0
   },
   {
