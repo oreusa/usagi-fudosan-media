@@ -82,6 +82,13 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
   const row=Object.assign({r:R,v:V,u,st,load,er:[...new Set(er)].slice(0,6),bad:[...new Set(bad)].slice(0,6)},m,{clicks:process.env.TA_ALL?clicks:clicks.filter(c=>c.bad.length),nclick:clicks.length});
   rep.push(row);console.log(R,V,u,st,load+'ms','err',row.er.length,'bad',row.bad.length,'click✕',row.clicks.length+'/'+clicks.length);
   await p.close();return links};
+ // 他社くらべ（R=c）：競合の表から分野ごとに8件、同じ物差し（開く・LCP・ずれ・重い処理）だけ測る
+ if(R==='c'){const L=fs.readFileSync('tools/kyougou/list.tsv','utf8').split('\n').filter(x=>x&&!x.startsWith('#')).map(x=>x.split('\t'));const by={};
+  for(const [f,,nm,u] of L){by[f]=by[f]||[];if(by[f].length<8&&/^https:/.test(u||''))by[f].push([nm,u])}
+  for(const f in by)for(const [nm,u] of by[f]){const p=await ctx.newPage();const t0=Date.now();let st=0;try{const x=await p.goto(u,{waitUntil:'load',timeout:30000});st=x?x.status():0}catch(e){}
+   const load=Date.now()-t0;await p.waitForTimeout(2500);const pf=await p.evaluate(()=>({lcp:Math.round(window.__lcp),cls:+window.__cls.toFixed(3),long:Math.round(window.__lt)})).catch(()=>({}));
+   rep.push({r:'c',v:V,f,nm,u,st,load,perf:pf});console.log(f,nm,st,load,JSON.stringify(pf));await p.close()}
+  fs.writeFileSync(`${out}/c-${V}.json`,JSON.stringify(rep,null,1));await b.close();return}
  while(q.length&&n<MAXP){const u=q.shift();if(seen.has(u))continue;seen.add(u);n++;
   const links=await visit(u);
   for(const h of links){if(!h||/^(https?:|mailto:|tel:|#|javascript|data:)/.test(h))continue;let x=h.split('#')[0].split('?')[0].replace(/\.html$/,'');if(!x.startsWith('/'))continue;if(x.length>1)x=x.replace(/\/$/,'');
