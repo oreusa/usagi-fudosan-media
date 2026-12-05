@@ -690,6 +690,8 @@ def store_page(x, shell, near):
         rows.append(("駐車場", E(_sh["park"] if re.search(r"[台し]", _sh["park"]) else _sh["park"] + "台")))
     if _sh.get("flyer"):
         rows.append(("チラシ", f'<a href="{E(_sh["flyer"])}" target="_blank" rel="noopener" data-k="1店｜チラシ">オープンのチラシを見る ↗</a>'))
+    if _sh.get("job"):  # 12/5 夜が公式の求人ページを確かめた店だけ（【夜 外 見本】・【夜 開店 詳しく】9つ目）
+        rows.append(("求人", f'<a href="{E(_sh["job"])}" target="_blank" rel="noopener" data-k="1店｜求人">このお店のスタッフ募集（公式） ↗</a>'))
     rows.append(("元の発表", f'<a href="{E(x["u"])}" target="_blank" rel="noopener" data-k="1店｜公式の発表">{E(srcname)} ↗</a>'))
     chk = datetime.date.fromisoformat(x.get("checked") or x.get("added") or TODAY.isoformat())
     body = (f'<nav class="sp-bc" aria-label="現在地"><a href="/kaiten">関西の開店・閉店ニュース</a> › <a href="/kaiten#p={E(x["p"])}">{E(x["p"])}</a> › {E(x["n"])}</nav>'
