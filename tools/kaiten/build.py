@@ -514,7 +514,7 @@ def og_intro(d):
     d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _ud.normalize('NFKC', d or '')).strip()
     d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', d)
     d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
-    if len(d) < 20:
+    if len(d) < 20 or re.search(r'(?i)not found|404|ページが見つかりません|お探しのページ|ページは存在しません|エラーが発生|javascript|cookie|アクセスが集中|ログインしてください|ブラウザ', d):  # 12/5 「Not found.」等の読み取り失敗を引用しない
         return ''
     out = ''
     for z in re.split(r'(?<=[。！!])', d):
