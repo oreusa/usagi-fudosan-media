@@ -66,7 +66,7 @@ for i,ch in enumerate(S['chapters']) if YOKO else []:
         x=240+480*j; ctext(d,872,k,G,30,(240,214,156),3,x); ctext(d,926,v,G,34 if len(v)<=11 else 28,WH,0,x)
         if j: d.line([(x-240,890),(x-240,980)],fill=GOLD,width=1)
     im.save(f'n{i}.png')
-    sh(f'ffmpeg -v error -y -i "{ch["video"]}" -loop 1 -i k{i}.png -loop 1 -i n{i}.png -filter_complex "[0:v]{LS}[v];[1]format=rgba,fade=in:st=0.4:d=0.9:alpha=1,fade=out:st=7:d=0.9:alpha=1[k];[2]format=rgba,fade=in:st={cd-16}:d=0.9:alpha=1,fade=out:st={cd-1.4}:d=0.9:alpha=1[n];[v][k]overlay=0:0:shortest=1[v2];[v2][n]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 21 -preset veryfast -c:a aac -b:a 192k -ar 48000 -ac 2 C{i}.mp4')
+    sh(f'ffmpeg -v error -y -i "{ch["video"]}" -loop 1 -i k{i}.png -loop 1 -i n{i}.png -filter_complex "[0:v]{LS}[v];[1]format=rgba,fade=in:st=0.4:d=0.9:alpha=1,fade=out:st=7:d=0.9:alpha=1[k];[2]format=rgba,fade=in:st={cd-16}:d=0.9:alpha=1,fade=out:st={cd-1.4}:d=0.9:alpha=1[n];[v][k]overlay=0:0:shortest=1[v2];[v2][n]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 17 -preset veryfast -c:a aac -b:a 192k -ar 48000 -ac 2 C{i}.mp4')
 for i,ch in enumerate(S['chapters']) if not YOKO else []:
     im=Image.new('RGBA',(W,H),(0,0,0,0)); s=ImageDraw.Draw(im)
     s.rectangle([0,0,656,H],fill=(4,6,18,95)); s.rectangle([1264,0,W,H],fill=(4,6,18,95)); d=s; cx=328
@@ -76,7 +76,7 @@ for i,ch in enumerate(S['chapters']) if not YOKO else []:
     for k,v in ch['info']:
         ctext(d,y,k,G,24,GOLD,0,1592); y+=40; ctext(d,y,v,G,34 if len(v)<=12 else 28,WH,0,1592); y+=78
     im.save(f'p{i}.png')
-    sh(f'ffmpeg -v error -y -i "{ch["video"]}" -loop 1 -i p{i}.png -filter_complex "[0:v]{LS}[v];[1]format=rgba[p];[v][p]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 21 -preset veryfast -c:a aac -b:a 192k -ar 48000 -ac 2 C{i}.mp4')
+    sh(f'ffmpeg -v error -y -i "{ch["video"]}" -loop 1 -i p{i}.png -filter_complex "[0:v]{LS}[v];[1]format=rgba[p];[v][p]overlay=0:0:shortest=1,format=yuv420p" -c:v libx264 -crf 17 -preset veryfast -c:a aac -b:a 192k -ar 48000 -ac 2 C{i}.mp4')
 # 冒頭の4場面（A,B,A,B）
 ts=[(A['video'],A['open'][0]),(B['video'],B['open'][0]),(A['video'],A['open'][1]),(B['video'],B['open'][1])]
 for i,(v,t) in enumerate(ts): sh(f'ffmpeg -v error -y -ss {t} -t 3.5 -i "{v}" -filter_complex "[0:v]{LS}" -an -c:v libx264 -crf 18 -preset veryfast m{i}.mp4')
@@ -90,7 +90,7 @@ def mix(v,vo,d,st,out):
     sh(f'ffmpeg -v error -y -i {v} -i {vo} -i bg_{out}.wav -filter_complex "[1:a]aresample=48000,adelay={st}s:all=1[vo];[2:a]aresample=48000,volume=0.35,afade=in:d=0.8,afade=out:st={d-1.2}:d=1.2[bg];[vo][bg]amix=inputs=2:normalize=0:duration=longest,volume=9dB,alimiter=limit=0.89,atrim=0:{d},aformat=channel_layouts=stereo[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -ar 48000 -t {d} {out}')
 mix('open.mp4',V+'/20-00.wav',12.466,1.4,'sOpen.mp4'); mix('bridge.mp4',V+'/20-01.wav',bd,0.6,'sBr.mp4'); mix('end.mp4',V+'/20-02.wav',ed,1.2,'sEnd.mp4')
 open('list.txt','w').write(''.join(f"file '{f}'\n" for f in ['sOpen.mp4','C0.mp4','sBr.mp4','C1.mp4','sEnd.mp4']))
-sh(f'ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -crf 22 -preset veryfast -c:a aac -b:a 192k -ar 48000 -movflags +faststart "{OUT}"')
+sh(f'ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -crf 20 -preset medium -c:a aac -b:a 192k -ar 48000 -movflags +faststart "{OUT}"')
 sh(f'ffmpeg -v error -y -ss 4 -i "{OUT}" -frames:v 1 -vf scale=1280:-2 "{os.path.splitext(OUT)[0]}-poster.jpg"')
 o=dur('sOpen.mp4'); c0=dur('C0.mp4'); b_=dur('sBr.mp4'); c1=dur('C1.mp4')
 mm=lambda t:f'{int(t//60)}:{int(t%60):02d}'
