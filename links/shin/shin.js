@@ -306,3 +306,14 @@ function largeTitle(){var h=$(".h1t");if(!h)return;var tb=document.createElement
       ol.innerHTML=r.length?r.map(function(x){var u=x.sp||(/^\d{8}-[0-9a-f]{6}$/.test(x.id||"")?"/kaiten/"+x.id:x.u||"#");return '<li><a href="'+E(u)+'" data-k="開店｜店名で探す"><b>'+E(x.t)+'</b><small>'+E(x.d||"")+(x.a?"・"+E(x.a):"")+'</small></a></li>'}).join(""):'<li><a href="#" onclick="return false"><small>見つかりませんでした。別の言い方でも試してください。</small></a></li>'});
     return true};
   if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}}catch(e){}})();
+/* 12/5 「帰省した時の実家どうする」：年末年始は家族が実家に集まる数少ない時期。実家・空き家と売る前にのページの上に、話しておく5つ（12/1〜1/10だけ） */
+(function(){try{var p=location.pathname.replace(/\.html$/,"").replace(/^\/shin\//,"/");if(!/^\/(jikka\/?|uru)$/.test(p))return;
+  var md=new Date(new Date().getTime()+9*36e5).toISOString().slice(5,10);if(!(md>="12-01"||md<="01-10"))return;
+  var go=function(){if(document.getElementById("kis"))return true;var h=document.querySelector("main h1,#main h1,h1");if(!h)return false;
+    var Q=[["名義はだれ？","親の家の名義を確かめておく。相続した家の名義の書き換え（相続登記）は2024年4月から義務になり、相続を知ってから3年以内です。"],
+      ["だれも住まなくなったら？","売る・貸す・そのまま持つ、の3つ。家族の考えを一度だけでも聞いておくと、あとで揉めにくくなります。"],
+      ["空き家のままだと税金は？","手入れされない空き家と市に決められると、土地の税金の軽くなる分が外れることがあります（2023年12月から対象が広がりました）。"],
+      ["片付けはいつ・だれが？","荷物の量と、だれが・いつ手を付けるかだけ決めておく。年末の大掃除のついでに、1部屋だけ見ておくのもおすすめです。"],
+      ["今いくらくらい？","売るか決めていなくても、今の値段の目安を知っておくと話が進みます。相続した空き家を売る時は、条件を満たすと税金が軽くなる特例もあります。"]];
+    h.insertAdjacentHTML("afterend",'<section id="kis" aria-label="帰省した時に話しておくこと"><style>#kis{margin:14px 0 18px;padding:16px 16px 12px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:16px}#kis h2{margin:0 0 4px;font-size:17px;line-height:1.4}#kis>p{margin:0 0 10px;font-size:13px;opacity:.8}#kis ol{margin:0;padding:0 0 0 1.3em}#kis li{margin:0 0 9px;font-size:14px;line-height:1.6}#kis li b{display:block}#kis a.kisb{display:inline-block;margin:4px 0 2px;padding:10px 14px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font-size:14px}</style><h2>年末年始、実家に帰ったら話しておく5つ</h2><p>家族がそろう時期だからこそ、5分だけ。</p><ol>'+Q.map(function(q){return '<li><b>'+q[0]+'</b>'+q[1]+'</li>'}).join("")+'</ol><a class="kisb" href="/ikura" data-k="帰省｜いくら">今の値段の目安を見る（30秒）</a></section>');return true};
+  if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}}catch(e){}})();
