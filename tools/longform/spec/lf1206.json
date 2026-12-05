@@ -1,7 +1,7 @@
 {
  "id": "lf1206",
  "region": "kanto",
- "landscape": 1,
+ "landscape": 0,
  "title_en": "KANTO  WINTER  LIGHTS  2026",
  "q": [
   "この冬、関東で",
@@ -12,12 +12,12 @@
   {
    "name": "横浜赤レンガ倉庫",
    "short": "赤レンガ",
-   "video": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/lf1206/chA.mp4",
+   "video": "/home/user/usagi-fudosan-media/media/mihon/1204h/akarenga.mp4",
    "open": [
-    2,
-    60
+    6,
+    49
    ],
-   "bg_t": 2,
+   "bg_t": 6,
    "jp": [
     "赤レンガ",
     "本物の木のツリー"
@@ -45,12 +45,12 @@
   {
    "name": "さがみ湖イルミリオン",
    "short": "さがみ湖",
-   "video": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/lf1206/chB.mp4",
+   "video": "/tmp/claude-0/-home-user/26a03ff5-4665-5ecb-80de-75bf562d97ce/scratchpad/lf1206/sg-cut.mp4",
    "open": [
-    2,
-    22
+    11,
+    36
    ],
-   "bg_t": 22,
+   "bg_t": 11,
    "jp": [
     "さがみ湖",
     "空から見る600万の光"
