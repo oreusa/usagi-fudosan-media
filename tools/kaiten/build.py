@@ -739,6 +739,9 @@ def store_page(x, shell, near):
         body += f'<p class="sp-more"><a href="/odekake-{pk}" data-k="1店｜府県のおでかけ">{E(x["p"])}のおでかけ先も見る →</a></p>'
     if not mn:
         body += machi_link(pl2)
+    # 12/5 お店の方への窓口（地域サイトは開店・PR記事で1本1万〜33万円＝お店は載せたい。まずは無料で受けて実績を作る）
+    body += ('<section class="sp-sec"><h2>このお店の方へ</h2><p class="sp-chk">写真・オープン記念の特典・チラシを載せたい時や、日付・場所の訂正は、'
+             'お問い合わせからお送りください（無料で載せます）。</p><p class="sp-more"><a href="/contact" data-k="1店｜お店の方へ">お問い合わせへ →</a></p></section>')
     url = BASE + "kaiten/" + slug(x)
     ldj = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": title[:110], "description": desc,
             "datePublished": (x.get("added") or x["d"]) + "T07:00:00+09:00", "dateModified": (x.get("checked") or x.get("added") or x["d"]) + "T07:00:00+09:00",
