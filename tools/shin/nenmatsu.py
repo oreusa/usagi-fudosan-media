@@ -281,6 +281,16 @@ PRESENT_RAW = "https://raw.githubusercontent.com/oreusa/akari-auto/main/data/pre
 PCOL = ["#C0504D", "#D9775A", "#E09A3E", "#5FA06A", "#4F86C6", "#8A6BB8", "#B5553C", "#3E6A8A"]
 
 
+def _pname(n):
+    """楽天の長い商品名（検索の言葉の並び）を、見て分かる短い名前に"""
+    n = re.sub(r"＼[^／]{0,40}／|《[^》]{0,40}》|★[^★]{0,40}★|〈[^〉]{0,30}〉|楽天\d+位|送料無料|期間限定|あす楽|ポイント\d+倍|クーポン|\d+%OFF|SALE|セール|即納|公式", " ", n)
+    out = ""
+    for w in n.split():
+        if len(out) + len(w) > 26 and out: break
+        out += (" " if out else "") + w
+    return out or n[:26]
+
+
 def present(jpath, region, site):
     """[(name, url, title, desc, page, items)]。json が無い・少ない時は作らない"""
     import json
@@ -298,7 +308,7 @@ def present(jpath, region, site):
         K[c["key"]] = [c["title"], PCOL[i % len(PCOL)]]
         for x in c["items"]:
             pr = f"{int(x['price']):,}円"; rv = f"★{x['av']:.1f}（{int(x['rc']):,}件）"
-            its.append({"t": x["name"], "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）",
+            its.append({"t": _pname(x["name"]), "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）",
                         "id": hashlib.sha1((c["key"] + x.get("plain", x["name"])).encode()).hexdigest()[:6],
                         "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{c['title']}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
     if len(its) < 12:
