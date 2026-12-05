@@ -65,7 +65,7 @@ def _og_intro(d, nm):
     _J = re.compile(r"サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●|特集|ガイド|スポット情報|ご利用ください|チェック")
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
-    if any(int(y) not in (_yr - 1, _yr, _yr + 1) for y in re.findall(r"(20\d\d)年", d)): return ""
+    if any(int(y) not in (_yr, _yr + 1) for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
     d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
     if len(re.findall(r"[A-Za-z]", d)) > len(d) * .3: return ""
@@ -147,6 +147,9 @@ CSS += """.act{display:grid;gap:8px;margin:22px 0 0}.act a{display:block;text-al
 .tmap svg{display:block;width:100%;height:auto}.tmap p{margin:0;padding:10px 14px 12px;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#8C7B6E}""" + spot_map.night_css()
 
 os.makedirs("links/o", exist_ok=True)
+# 12/5 同じ紹介文（県の観光サイトのまとめページ等）が何枚にも出ると同じ文の量産になる→2か所以上で同じ文は使わない
+from collections import Counter as _Cn
+_OGN = _Cn(((_OGP.get(_s["url"]) or {}).get("desc") or "")[:60] for _s in spots)
 json.dump([{"u": sp["url"]} for sp in spots if (sp.get("url") or "").startswith("http")], open("tools/odekake_urls.json", "w", encoding="utf-8"), ensure_ascii=False)
 # 11/25 夜：終わった催しの1件ページを消すと、保存や検索から来た人が何の説明もなく一覧へ飛ばされていた
 # → 終わった物は「終わりました」の札を付けて90日残す（検索には出さない noindex）。開催中の物はこのあと作り直す
@@ -324,6 +327,7 @@ for sp in spots:
     _acc = [z for z in re.split(r"(?<=。)", _src) if re.search(r"駅|バス|シャトル|行き方", z) and len(z) < 160]
     _o = _OGP.get(sp["url"]) or {}
     _oi = _og_intro(_o.get("desc", ""), nm)
+    if _OGN.get((_o.get("desc") or "")[:60], 0) > 1: _oi = ""
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
     ih = (f'<h2>公式ページの紹介</h2><p class="lead">{e(_sn(_o.get("site")))}では「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_sn(_o.get("site")))}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
     ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
