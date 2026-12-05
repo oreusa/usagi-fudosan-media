@@ -44,6 +44,27 @@ for f in glob.glob("links/machi/*.html"):
         if mp: MAPS[t.group(1)] = mp.group(1)
 
 
+# 12/5 夜の行のメモには書き手向けの決まり（「〜と書かない」「断定しない」等）が混ざる→その文はお客さんに出さない
+_MEMO_NG = re.compile(r"(と|とは)書かない|断定しない|追記候補|個別URL|既報|と区別|記事への|要確認|固定ではない|公式には.{0,3}まで")
+def _memo_clean(s):
+    return "".join(t for t in re.split(r"(?<=。)", s or "") if t and not _MEMO_NG.search(t))
+
+# 12/5 owner「対策できることは全てやれ」：検索に載らない（薄い）→ 公式ページの紹介文を短く引用して「どんな催し？」に（出典つき）。
+# 集めるのは tools/kaiten/ogp.py（KAITEN_OGP=tools/odekake_ogp.json）。ここは前の回に集めた物を使い、次の回の URL の表を書く。
+import unicodedata as _ud
+try: _OGP = json.load(open("tools/odekake_ogp.json", encoding="utf-8"))
+except Exception: _OGP = {}
+def _og_intro(d, nm):
+    d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", d or "")).strip()
+    d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
+    if len(d) < 30 or re.search(r"公式(サイト|ホームページ|ウェブサイト)です。?$|へようこそ|Official|オフィシャルサイト|ページが見つかりません|404|cookie|Cookie|JavaScript", d) and len(d) < 80: return ""
+    out = ""
+    for z in re.split(r"(?<=[。！!])", d):
+        if len(out) + len(z) > 120: break
+        out += z
+    out = (out or d[:110].rstrip("、 ") + "…").strip()
+    return out.replace("「", "『").replace("」", "』")
+
 def tint(h, a):  # 府県の色を白に寄せる（a=白の割合）
     r, g, b = (int(h[i:i + 2], 16) for i in (1, 3, 5))
     return "#%02X%02X%02X" % tuple(round(x + (255 - x) * a) for x in (r, g, b))
@@ -114,6 +135,7 @@ CSS += """.act{display:grid;gap:8px;margin:22px 0 0}.act a{display:block;text-al
 .tmap svg{display:block;width:100%;height:auto}.tmap p{margin:0;padding:10px 14px 12px;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#8C7B6E}""" + spot_map.night_css()
 
 os.makedirs("links/o", exist_ok=True)
+json.dump([{"u": sp["url"]} for sp in spots if (sp.get("url") or "").startswith("http")], open("tools/odekake_urls.json", "w", encoding="utf-8"), ensure_ascii=False)
 # 11/25 夜：終わった催しの1件ページを消すと、保存や検索から来た人が何の説明もなく一覧へ飛ばされていた
 # → 終わった物は「終わりました」の札を付けて90日残す（検索には出さない noindex）。開催中の物はこのあと作り直す
 _live = {sp["id"] for sp in spots}
@@ -204,6 +226,7 @@ for sp in spots:
     if mo.get("time"): lead += f"時間は{mo['time']}です。"
     if mo.get("price"): lead += f"料金は{mo['price']}です。"
     if mo.get("park"): lead += f"駐車場は{mo['park']}です。"
+    if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
     title = f"{nm if yr in nm else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
@@ -287,6 +310,10 @@ for sp in spots:
     # 12/4 行き方：公式で確かめた欄（odekake_more の note・カードのメモ）に駅・バスの道のりが書いてある時だけ
     _src = " ".join(x for x in (mo.get("note") or "", kv.get("メモ") or "") if x)
     _acc = [z for z in re.split(r"(?<=。)", _src) if re.search(r"駅|バス|シャトル|行き方", z) and len(z) < 160]
+    _o = _OGP.get(sp["url"]) or {}
+    _oi = _og_intro(_o.get("desc", ""), nm)
+    if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
+    ih = (f'<h2>{e(nm)}は、どんな催し？</h2><p class="lead">公式ページでは「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_o.get("site") or "公式ページ")}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
     ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -298,7 +325,7 @@ for sp in spots:
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
 <div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if yr in nm else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
-<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ah}{yh}{oh}
+<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{yh}{oh}
 <h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
 <div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}</div>
