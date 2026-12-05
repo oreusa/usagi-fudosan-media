@@ -8,9 +8,9 @@ const {chromium}=require('playwright');const fs=require('fs');
   try{await p.goto(u,{waitUntil:'networkidle',timeout:45000})}catch(e){log.push(`${i} ${u} ${dv}${nt} 開けない ${e.message.slice(0,60)}`);await p.close();continue}
   await p.waitForTimeout(1500);
   await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)});await p.waitForTimeout(600);
-  const m=await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,broken:[...document.querySelectorAll('img')].filter(i=>i.offsetParent&&i.complete&&!i.naturalWidth).length,
+  const m=await p.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,broken:[...document.querySelectorAll('img')].filter(i=>i.offsetParent&&i.complete&&!i.naturalWidth).map(i=>i.src.slice(0,90)),
     ny:!!document.getElementById('nxny'),fkn:!!document.getElementById('fkn'),title:document.title.slice(0,40),h:document.documentElement.scrollHeight}));
-  log.push(`${i} ${dv}${nt} ${u} はみ出し${m.over} 壊れた絵${m.broken} 年末年始${m.ny?'○':'-'} 府県${m.fkn?'○':'-'} 高さ${m.h} ${m.title}`);
+  log.push(`${i} ${dv}${nt} ${u} はみ出し${m.over} 壊れた絵${m.broken.length}${m.broken.length?'['+m.broken.join(' ')+']':''} 年末年始${m.ny?'○':'-'} 府県${m.fkn?'○':'-'} 高さ${m.h} ${m.title}`);
   await p.screenshot({path:`${out}/${i}-${dv}${nt}.png`,fullPage:true});
   // 新しく足した所だけを大きく
   for(const sel of ['#nxny','#fkn']){const e=await p.$(sel);if(e){await e.scrollIntoViewIfNeeded();await e.screenshot({path:`${out}/${i}-${dv}${nt}-${sel.slice(1)}.png`}).catch(()=>{})}}
