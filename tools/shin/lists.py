@@ -86,6 +86,17 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
 
     # ---------- 11/27 年末年始の2枚：/hatsuuri（おかいもの）・/nenmatsu（おでかけ）。中身は tools/shin/nenmatsu.py（関東と同じ） ----------
     _nm = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))
+    # 12/5 owner「10も」：クリスマスプレゼントを年齢で（/present・中身は燈の data/present.json）
+    try:
+        for nm_, url_, ti_, de_, pg_, its_ in _nm['present'](os.environ.get('AKARI_DATA') and os.path.join(os.environ['AKARI_DATA'], 'present.json'), '関西', 'TOWN NOTE'):
+            c = copy.deepcopy(cfg); c['desc'] = de_
+            c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': 'プレゼント', 'ic': 'gift', 'href': '/present', 'cur': 1}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri'}]
+            c['menu'] = {'k': 'Shopping', 'items': [['クリスマスプレゼント', '/present', 1]]}
+            pg_.setdefault('also', [['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['日用品の値段くらべ', '/okaimono']])
+            URL[nm_] = url_
+            write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
+    except Exception as _e:
+        print('present: 作らない', repr(_e))
     # 11/27 12月の2枚 /christmas・/toshikoshi も同じ作り（夜の行が5件そろうまでは作らない）
     for nm_, url_, ti_, de_, pg_, its_ in _nm['pages']('関西', 'TOWN NOTE', os.path.join(R, 'tools/nenmatsu/hatsuuri.tsv'), os.path.join(R, 'tools/nenmatsu/gomi.tsv')) + \
             _nm['pages2']('関西', 'TOWN NOTE', os.path.join(R, 'tools/nenmatsu/christmas.tsv'), os.path.join(R, 'tools/nenmatsu/toshikoshi.tsv')):

@@ -274,3 +274,37 @@ def details(name, items, region, site, machi=None, today=None):
                   + "".join(f'<a href="{u}" data-k="あわせて：{_e(l)}">{_e(l)}</a>' for l, u in rel) + "</div></section>")
         out.append((f"{name}/{it['id']}", it["sp"], title, desc, {"h1": n, "sub": sub, "html": html_, "js": ""}))
     return out
+
+
+# ---------- 12/5 owner「10も」：クリスマスプレゼントを年齢で（/present）。中身は燈の data/present.json（楽天市場・レビューが多く評価の高い物） ----------
+PRESENT_RAW = "https://raw.githubusercontent.com/oreusa/akari-auto/main/data/present.json"
+PCOL = ["#C0504D", "#D9775A", "#E09A3E", "#5FA06A", "#4F86C6", "#8A6BB8", "#B5553C", "#3E6A8A"]
+
+
+def present(jpath, region, site):
+    """[(name, url, title, desc, page, items)]。json が無い・少ない時は作らない"""
+    import json
+    try:
+        if jpath and os.path.exists(jpath):
+            d = json.load(open(jpath, encoding="utf-8"))
+        else:
+            import urllib.request
+            with urllib.request.urlopen(PRESENT_RAW, timeout=20) as r:
+                d = json.loads(r.read().decode("utf-8"))
+    except Exception as e:
+        print("present: 読めない", repr(e)); return []
+    its, K = [], {}
+    for i, c in enumerate(d.get("cats", [])):
+        K[c["key"]] = [c["title"], PCOL[i % len(PCOL)]]
+        for x in c["items"]:
+            pr = f"{int(x['price']):,}円"; rv = f"★{x['av']:.1f}（{int(x['rc']):,}件）"
+            its.append({"t": x["name"], "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）",
+                        "id": hashlib.sha1((c["key"] + x.get("plain", x["name"])).encode()).hexdigest()[:6],
+                        "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{c['title']}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
+    if len(its) < 12:
+        return []
+    n = len(its)
+    return [("present", "/present", f"クリスマスプレゼント2026 年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い{n}品）｜{site}",
+             f"クリスマスプレゼントを年齢と相手で選べるように、楽天市場でレビューが多く評価の高い物を{n}品集めました。値段の安い順。毎日しらべ直しています。",
+             {"h1": "クリスマスプレゼント", "sub": f"年齢と相手で選ぶ・レビューの多い{n}品", "K": K, "cnt": "品", "unit": "品", "view": "list",
+              "note": "値段とレビューは楽天市場で調べた時のものです（変わることがあります）。このページの商品へのリンクは広告（PR）です。"}, its)]
