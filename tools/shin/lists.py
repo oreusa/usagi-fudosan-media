@@ -92,7 +92,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             c = copy.deepcopy(cfg); c['desc'] = de_
             c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': 'プレゼント', 'ic': 'gift', 'href': '/present', 'cur': 1}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri'}]
             c['menu'] = {'k': 'Shopping', 'items': [['クリスマスプレゼント', '/present', 1]]}
-            pg_.setdefault('also', [['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['日用品の値段くらべ', '/okaimono']])
+            pg_.setdefault('also', [['クリスマスケーキ予約の締切', '/cake'], ['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['日用品の値段くらべ', '/okaimono']])
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
     except Exception as _e:
@@ -114,9 +114,10 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
         else:
-            pg_.setdefault('also', {'christmas': [['関西のイルミネーション', '/illumination'], ['除夜の鐘・年越し', '/toshikoshi'], ['関西のおでかけ・イベント', '/odekake']],
+            pg_.setdefault('also', {'christmas': [['クリスマスケーキ予約の締切', '/cake'], ['関西のイルミネーション', '/illumination'], ['除夜の鐘・年越し', '/toshikoshi'], ['関西のおでかけ・イベント', '/odekake']],
                                     'toshikoshi': [['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['クリスマスの催し', '/christmas']],
-                                    'kawaru': [['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['関西のおでかけ・イベント', '/odekake']]}.get(nm_,
+                                    'kawaru': [['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['関西のおでかけ・イベント', '/odekake']],
+                                    'cake': [['クリスマスの催し', '/christmas'], ['クリスマスプレゼント', '/present'], ['関西のイルミネーション', '/illumination']]}.get(nm_,
                                    [['初売り・福袋2027', '/hatsuuri'], ['関西の初詣', '/hatsumode'], ['関西のおでかけ・イベント', '/odekake']]))
             ode(nm_, url_, ti_, de_, pg_, its_, url_)
         if _dt:

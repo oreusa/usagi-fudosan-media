@@ -149,6 +149,34 @@ def kawaru(path, region, today=None):
     return its
 
 
+RAKUTEN_CAKE = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25AD%2F"
+
+
+def cake(path, region, today=None):
+    """12/6 月：クリスマスケーキの予約の締切（夜の【夜 ケーキ締切】）。列：地域・名前・締切・受け取り・ネット・公式URL。
+    地域が「全国」の行は両方に出す。締切の早い順・締切が過ぎた行は外す・12/26から全部消す"""
+    today = today or datetime.date.today(); its = []
+    if not os.path.exists(path) or (today.month == 12 and today.day >= 26) or today.month < 11: return its
+    for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
+        if len(r) < 6 or r[0] not in (region, "全国"): continue
+        rg, n, sime, uke, net, urls = r[:6]
+        mm = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?", sime)
+        if not mm: continue
+        dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
+        if dl < today: continue
+        left = (dl - today).days
+        us = urls.split()
+        it = {"t": n, "p": "全国" if rg == "全国" else region, "a": "全国チェーン" if rg == "全国" else region, "v": "", "k": "cake", "u": us[0] if us else "", "ub": "公式の予約ページを見る",
+              "id": hashlib.sha1(n.encode()).hexdigest()[:6],
+              "rows": [["予約の締切", clean(sime)], ["受け取り", clean(uke)], ["ネット予約", clean(net)]],
+              "s": today.isoformat(), "e": dl.isoformat(), "d": f"締切 {mm.group(1)}/{mm.group(2)}",
+              "bg": "きょう締切" if left == 0 else (f"あと{left}日" if left <= 7 else ""), "bgc": "" if left <= 3 else "off",
+              "hk": f"締切 {clean(sime)}", "mq": n, "_o": dl.isoformat() + (mm.group(3) or "99").zfill(2)}
+        its.append(it)
+    its.sort(key=lambda x: x.pop("_o"))
+    return its
+
+
 def pages2(region, site, cpath, tpath):
     """12月の2枚：/christmas と /toshikoshi。5件未満なら作らない（夜の行が入るまで出さない）"""
     out = []
@@ -173,6 +201,13 @@ def pages2(region, site, cpath, tpath):
                     f"{region}で、これから変わる駅の改札・バスの乗り場や路線・道路の規制{len(k)}件を、鉄道会社・バス会社・国や市の公式のお知らせからまとめました。いつから、どう変わるかを1件ずつ。",
                     {"h1": f"{region}の道と電車が変わる日", "sub": f"駅・バス・道路・{len(k)}件", "K": {"kawa": ["変わる日", "#3E6A8A"]}, "cnt": "件", "unit": "件", "view": "list",
                      "note": "鉄道会社・バス会社・国や市の公式のお知らせです。変わることがあるので、使う前に公式のお知らせを確かめてください。"}, k))
+    ck = cake(os.path.join(os.path.dirname(tpath), "cake.tsv"), region)
+    if len(ck) >= 5:
+        out.append(("cake", "/cake", f"{region}のクリスマスケーキ予約の締切2026｜百貨店・人気店の締切日と受け取り日（{len(ck)}件）｜{site}",
+                    f"{region}の百貨店と人気店のクリスマスケーキ{len(ck)}件の、予約の締切・受け取り日・ネット予約の有無を、各店の公式ページからまとめました。締切の早い順。締切が過ぎた店は自動で外します。",
+                    {"h1": f"{region}のクリスマスケーキ 予約の締切", "sub": f"2026・締切の早い順・{len(ck)}件", "K": {"cake": ["ケーキ", "#B0485A"]}, "cnt": "件", "unit": "件", "view": "list",
+                     "note": "締切・受け取り日は各店の公式の案内です。商品ごとに締切が違う店があります。予約の前に公式ページで確かめてください。",
+                     "pr": {"h": "締切に間に合わなかったら", "t": "楽天市場のクリスマスケーキ（お取り寄せ）を見る", "u": RAKUTEN_CAKE, "n": "楽天市場の検索ページです（広告・PR）。"}}, ck))
     return out
 
 
@@ -218,6 +253,7 @@ def _e(s):
 def details(name, items, region, site, machi=None, today=None):
     """一覧の行 → [(path, url, title, desc, data)]。一覧の行には it["sp"]（くわしいページ）を足す"""
     import urllib.parse as _up
+    if name == "cake": return []  # 12/6 ケーキの締切は一覧だけ（1件ページは作らない）
     today = today or datetime.date.today()
     machi = machi or {}
     LBL = {"hatsumode": "初詣2027", "hatsuuri": "初売り・福袋2027", "nenmatsu": "年末年始のごみ・役所", "christmas": "クリスマスの催し", "toshikoshi": "除夜の鐘・年越し", "kawaru": "道と電車が変わる日"}[name]
