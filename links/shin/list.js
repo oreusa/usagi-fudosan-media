@@ -39,7 +39,7 @@ function kmd(t){var d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+
 function kpl(x){var a=(x.a||"").replace(/^(大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県|東京都|神奈川県|埼玉県|千葉県|茨城県|栃木県|群馬県|山梨県)/,""),m=a.match(/^(.{1,6}?[市区町村])/);return (x.p||"")+(m&&m[1]!==x.p?"・"+m[1]:"")}
 function ksp(x){return x.bg&&/^[^を]{0,5}(初出店|初|1号店)$/.test(x.bg)}
 function khd(t){return (t||"").replace(/^[「『（(【\[\s]+/,"").charAt(0)}
-function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.g[1]+'">'+kic(x)+'</span>';return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+(c==="kph"?img(x):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
+function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.g[1]+'">'+kic(x)+'</span>';return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+(c==="kph"?img(x):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
@@ -116,10 +116,10 @@ function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'
 var cache={};
 function card(x){var key=x.i+(PG.near?"|"+S.o[0]:"");if(cache[key])return cache[key];var a;
   var hr=x.o?"/o/"+x.o:x.sp?x.sp:(x.u||"#");
-  if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'"></span>':"")+
+  if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'"></span>':"")+
    '<span class="lb2"><span class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</span><b>'+esc(x.t)+'</b>'+(x.hk?'<small class="hk1">'+esc(x.hk)+'</small>':"")+
    '<small>'+[when(x),sub(x)].filter(Boolean).join("・")+'</small></span><i class="ch">›</i></a>');
-  else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+'</div>'+
+  else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'">':tile(x))+'</div>'+
    '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[key]=a}
