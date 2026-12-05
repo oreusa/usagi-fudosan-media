@@ -55,8 +55,15 @@ import unicodedata as _ud
 try: _OGP = json.load(open("tools/odekake_ogp.json", encoding="utf-8"))
 except Exception: _OGP = {}
 def _og_intro(d, nm):
-    d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", d or "")).strip()
+    d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(d or "")))).strip()
+    # 12/5 見直し：サイト全体の決まり文句（「〜の情報サイト」「掲載しています」）・別の年の回・※の注意書きは使わない
+    _J = re.compile(r"サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●")
+    d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
+    _yr = datetime.date.today().year
+    if any(int(y) not in (_yr - 1, _yr, _yr + 1) for y in re.findall(r"(20\d\d)年", d)): return ""
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
+    d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
+    if len(re.findall(r"[A-Za-z]", d)) > len(d) * .3: return ""
     if len(d) < 30 or re.search(r"公式(サイト|ホームページ|ウェブサイト)です。?$|へようこそ|Official|オフィシャルサイト|ページが見つかりません|404|cookie|Cookie|JavaScript", d) and len(d) < 80: return ""
     out = ""
     for z in re.split(r"(?<=[。！!])", d):
@@ -313,7 +320,7 @@ for sp in spots:
     _o = _OGP.get(sp["url"]) or {}
     _oi = _og_intro(_o.get("desc", ""), nm)
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
-    ih = (f'<h2>{e(nm)}は、どんな催し？</h2><p class="lead">公式ページでは「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_o.get("site") or "公式ページ")}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
+    ih = (f'<h2>公式ページの紹介</h2><p class="lead">{e(_o.get("site") or "公式ページ")}では「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_o.get("site") or "公式ページ")}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
     ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
