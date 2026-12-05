@@ -5,7 +5,7 @@
 try{(function(){var q=location.search.match(/[?&]mihon=([03])\b/);if(q)q[1]==="3"?localStorage.setItem("tn_mirai","1"):localStorage.removeItem("tn_mirai");if(localStorage.getItem("tn_mirai")!=="1"||window.__mrl)return;window.__mrl=1;var D=document,st=D.createElement("style");st.textContent="@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root){animation:mr-out .28s ease both}::view-transition-new(root){animation:mr-in .36s cubic-bezier(.2,.8,.2,1) both}::view-transition-old(mrhero),::view-transition-new(mrhero){height:100%;object-fit:cover}@keyframes mr-out{to{opacity:0;transform:scale(.985)}}@keyframes mr-in{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}";D.head.appendChild(st);addEventListener("pagereveal",function(e){var s="";try{s=sessionStorage.getItem("mr_vt")||"";sessionStorage.removeItem("mr_vt")}catch(x){}if(!e.viewTransition||!s)return;var t=s.split("/").pop().split("?")[0],x=D.querySelectorAll("img"),h=null,i;for(i=0;i<x.length;i++)if(t&&(x[i].currentSrc||x[i].getAttribute("src")||"").indexOf(t)>=0){h=x[i];break}if(!h)for(i=0;i<x.length;i++)if(x[i].getAttribute("fetchpriority")==="high"){h=x[i];break}if(h){h.style.viewTransitionName="mrhero";e.viewTransition.finished.then(function(){h.style.viewTransitionName=""})}});var m=D.createElement("script");m.src="/shin/mirai.js?v=2";m.defer=true;D.head.appendChild(m)})()}catch(e){}
 /* 12/1 owner「4分野ごっちゃ・戻り方が分からない・幻想的に」→ 見本 ?mihon=4（この端末で覚える・?mihon=0 で外す）→ sora.js：4冊のノートの空と色・いまここ・バーにホーム */
 /* 12/1 23:45 owner「本番は？」→ 季節の空を全員のふだんの形に（tn_sora2・"0" の時だけ外す）。?mihon=0 で前の形・?mihon=4 で戻す */
-try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}if(v==="0"||window.__sorl)return;window.__sorl=1;var s=document.createElement("script");s.src="/shin/sora.js?v=13";document.head.appendChild(s)})()}catch(e){}
+try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}if(v==="0"||window.__sorl)return;window.__sorl=1;/* 12/6 全部押す点検：「‹ ホーム｜家と土地」の帯が後から入り、PCで画面が40pxずれていた（CLS）→ 入る場所を先に空けておく */try{var _p=location.pathname.replace(/\.html$/,"").replace(/^\/shin(?=\/)/,"");if(/^\/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|o\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kaiten|nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|ranking|ie\b)/.test(_p))document.documentElement.classList.add("sow")}catch(e){}var s=document.createElement("script");s.src="/shin/sora.js?v=13";document.head.appendChild(s)})()}catch(e){}
 (function(){
 "use strict";
 /* 11/20 19:20 見た目の見本 ?look=a|b|c（この端末で覚える・?look=0 で外す）→ look.css・look.js */
@@ -137,7 +137,7 @@ function sheet(html,from,after){var go2=function(){shc.innerHTML=html;$(".pn",sh
   if(!shOpen)history.pushState({sh:1},"");shOpen=true;
   if(from&&document.startViewTransition&&!RM){from.style.viewTransitionName="ph";sh.classList.add("nov");
     var t=document.startViewTransition(function(){from.style.viewTransitionName="";go2();var p=$(".pim",shc);if(p)p.style.viewTransitionName="ph"});
-    t.finished.then(function(){var p=$(".pim",shc);if(p)p.style.viewTransitionName="";sh.classList.remove("nov")})}
+    var _fz=function(){var p=$(".pim",shc);if(p)p.style.viewTransitionName="";sh.classList.remove("nov")};t.finished.then(_fz,_fz)}
   else go2()}
 function closeSheet(back){if(!shOpen)return;shOpen=false;sh.classList.remove("op");sh.setAttribute("aria-hidden","true");document.body.style.overflow="";if(back!==false&&history.state&&history.state.sh)history.back()}
 addEventListener("popstate",function(){if(shOpen)closeSheet(false)});
@@ -208,8 +208,8 @@ $("#tg").addEventListener("click",function(e){var n=!H.classList.contains("nt");
   if(!document.startViewTransition||RM){apply(n);return}
   var kr=$("#tg .kn").getBoundingClientRect(),x=kr.left+kr.width/2+(n?34:-34),y=kr.top+kr.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));H.classList.add("vtt");
   var t=document.startViewTransition(function(){apply(n)});
-  t.ready.then(function(){H.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+r+"px at "+x+"px "+y+"px)"]},{duration:760,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})});
-  t.finished.then(function(){H.classList.remove("vtt")})});
+  /* 12/6 全部押す点検：続けて押すと前の移りが飛ばされ「Transition was skipped」のエラーが出ていた→受け止める */t.ready.then(function(){H.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+r+"px at "+x+"px "+y+"px)"]},{duration:760,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+  var _rv=function(){H.classList.remove("vtt")};t.finished.then(_rv,_rv)});
 addEventListener("load",function(){drawn=0;if(H.classList.contains("nt"))stars()});
 
 window.SHIN={reg:REG,$:$,$$:$$,el:el,esc:esc,TD:TD,shut:shut,HOL:HOL,seed:seed,diff:diff,md:md,dd:dd,IC:IC,RM:RM,countUp:countUp,counts:counts,bars:bars,sheet:sheet,closeSheet:closeSheet,seg:seg,
@@ -305,7 +305,7 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
     var inp=document.getElementById("kssi"),ol=document.getElementById("ksso");
     inp.addEventListener("input",function(){var q=N(inp.value);if(!q){ol.innerHTML="";return}
       var r=D.filter(function(x){return x._n.indexOf(q)>=0}).slice(0,8);
-      ol.innerHTML=r.length?r.map(function(x){var u=x.sp||(/^\d{8}-[0-9a-f]{6}$/.test(x.id||"")?"/kaiten/"+x.id:x.u||"#");return '<li><a href="'+E(u)+'" data-k="開店｜店名で探す"><b>'+E(x.t)+'</b><small>'+E(x.d||"")+(x.a?"・"+E(x.a):"")+'</small></a></li>'}).join(""):'<li><a href="#" onclick="return false"><small>見つかりませんでした。別の言い方でも試してください。</small></a></li>'});
+      ol.innerHTML=r.length?r.map(function(x){var u=x.sp||x.u||"#";/* 12/6 1店ページの無い店（チェーンのコンビニ等）を /kaiten/印 へ飛ばして 404 になっていた */return '<li><a href="'+E(u)+'" data-k="開店｜店名で探す"><b>'+E(x.t)+'</b><small>'+E(x.d||"")+(x.a?"・"+E(x.a):"")+'</small></a></li>'}).join(""):'<li><a href="#" onclick="return false"><small>見つかりませんでした。別の言い方でも試してください。</small></a></li>'});
     return true};
   if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}}catch(e){}})();
 /* 12/5 「帰省した時の実家どうする」：年末年始は家族が実家に集まる数少ない時期。実家・空き家と売る前にのページの上に、話しておく5つ（12/1〜1/10だけ） */

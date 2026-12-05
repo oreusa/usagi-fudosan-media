@@ -26,7 +26,7 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
   const load=Date.now()-t0;await p.waitForTimeout(2000);
   let m={};try{m=await p.evaluate((sp)=>{const H=document.documentElement,vis=e=>{const r=e.getBoundingClientRect();const cs=getComputedStyle(e);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.opacity!=='0'};
    const T=s=>(s||'').trim().replace(/\s+/g,' ');
-   const fixedUp=e=>{for(;e&&e!==document.body;e=e.parentElement){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')return true}return false};
+   const fixedUp=e=>{for(;e&&e!==document.body;e=e.parentElement){const p=getComputedStyle(e).position;if(p==='fixed')return true}return false};/* 12/6 貼り付く(sticky)物は一番上では普通に流れる＝下のバーの後ろを通るだけ */
    // 押せる物：隠れて押せない・小さすぎ・近すぎ
    const tg=[...document.querySelectorAll('a[href],button,[role=button],input,select,summary,label[for]')].filter(e=>vis(e)&&!e.closest('[aria-hidden=true],.sh:not(.op),#mu:not(.op)'));
    const hid=[],small=[],near=[];const lab=e=>(T(e.getAttribute('aria-label')||e.textContent||e.value||e.getAttribute('href')||e.tagName)).slice(0,24);
@@ -41,7 +41,7 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
    return {title:document.title.slice(0,60),txt:document.body.innerText.length,over:H.scrollWidth-innerWidth,
     broken:[...document.querySelectorAll('img')].filter(i=>vis(i)&&i.complete&&!i.naturalWidth).map(i=>(i.currentSrc||i.src).slice(-60)).slice(0,5),
     imgs:[...document.querySelectorAll('img')].filter(vis).length,
-    parts:{top:!!document.querySelector('#tb,.tb,header'),bar:!!document.querySelector('#bar,.tnbar,#v2bar,.bb,nav.nb'),menu:!!document.querySelector('#mu,.mn,[aria-label*=MENU],[aria-label*=メニュー]'),foot:!!document.querySelector('.ft,footer'),h1:document.querySelectorAll('h1').length,
+    parts:{top:!!document.querySelector('#tb,.tb,header'),bar:!!document.querySelector('#nav,#bar,.tnbar,#v2bar,.bb,nav.nb'),menu:!!document.querySelector('#mu,.mn,[aria-label*=MENU],[aria-label*=メニュー]'),foot:!!document.querySelector('.ft,footer'),h1:document.querySelectorAll('h1').length,
      shin:!!document.querySelector('link[href*="/shin/shin.css"]'),look:((document.querySelector('link[href*="look.css"]')||{}).href||'').replace(/.*\?/,''),nx:((document.querySelector('#nxcss')||{}).href||'').replace(/.*\?/,'')},
     hid:[...new Set(hid)].slice(0,8),small:[...new Set(small)].slice(0,8),near:[...new Set(near)].slice(0,8),
     perf:{dcl:Math.round(nav.domContentLoadedEventEnd||0),lcp:Math.round(window.__lcp),cls:+window.__cls.toFixed(3),long:Math.round(window.__lt),kb:Math.round(performance.getEntriesByType('resource').reduce((s,x)=>s+(x.transferSize||0),0)/1024)},
@@ -51,7 +51,7 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
   const TAG=()=>p.evaluate(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};
     let k=0;const o=[],seen=new Set();
     for(const e of document.querySelectorAll('button,[role=button],summary,a[href^="#"],a[href=""],[data-id],[onclick]')){
-     if(!vis(e)||e.closest('.sh,#mu,[aria-hidden=true]'))continue;if(e.matches('a[href]:not([href^="#"]):not([href=""])'))continue;
+     if(!vis(e)||e.closest('.sh,#mu,[aria-hidden=true]'))continue;/* 本物の送信はしない約束（申し込み・声） */if(e.closest('form')&&(e.type==='submit'||e.matches('input[type=submit]')))continue;if(e.matches('a[href]:not([href^="#"]):not([href=""])'))continue;
      const s=(e.className&&String(e.className).split(' ')[0]||'')+'|'+(e.parentElement&&e.parentElement.id||e.parentElement&&String(e.parentElement.className).split(' ')[0]||'')+'|'+e.tagName;
      const t=(e.getAttribute('aria-label')||e.textContent||'').trim().replace(/\s+/g,' ').slice(0,20);
      const key=s+(e.closest('#rk,.rk,ol,ul')?'':t);if(seen.has(key))continue;seen.add(key);k++;e.setAttribute('data-ta',key);o.push([key,t])}return o});
@@ -59,7 +59,7 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
    for(const [k,t] of sigs.slice(0,MAXCLICK)){const ec=er.length;const url0=p.url();
     const before=await p.evaluate(()=>{window.__fx=new Set([...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().width*e.getBoundingClientRect().height>=innerWidth*innerHeight*.5&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'));window.__mut=0;if(!window.__mo){window.__mo=new MutationObserver(l=>{window.__mut+=l.length});window.__mo.observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true})}return scrollY});
     let ok=true,why='';await TAG().catch(()=>{});const L=p.locator('[data-ta]').filter({has:p.locator(':scope')}).and(p.locator(`[data-ta=${JSON.stringify(k)}]`)).first();const live=await L.evaluate(e=>{const cs=getComputedStyle(e);let o=1;for(let x=e;x;x=x.parentElement)o*=+getComputedStyle(x).opacity;return o>.1&&cs.pointerEvents!=='none'&&e.getBoundingClientRect().width>0},null,{timeout:1500}).catch(()=>false);if(!live)continue;
-    try{await L.scrollIntoViewIfNeeded({timeout:2000});await L.click({timeout:3000})}catch(e){ok=false;why=String(e.message).match(/intercepts pointer events|not visible|outside of the viewport|detached|Timeout/)||['?'];why=why[0]}
+    try{await L.scrollIntoViewIfNeeded({timeout:2000});await L.click({timeout:3000})}catch(e){ok=false;const em=String(e.message);const hm=em.match(/<([a-z]+)[^>]*?(?:id="([^"]+)")?[^>]*?(?:class="([^"]+)")?[^>]*>[^\n]*intercepts pointer events/);why=hm?'かぶっている '+hm[1]+(hm[2]?'#'+hm[2]:'')+(hm[3]?'.'+hm[3].split(' ')[0]:''):(em.match(/not visible|outside of the viewport|detached|Timeout/)||['?'])[0]}
     await p.waitForTimeout(800);
     let res={};const pn=x=>{try{return new URL(x).pathname.replace(/\.html$/,'')}catch(e){return x}};if(pn(p.url())!==pn(url0)){res={nav:p.url().replace(base,'')}}
     else res=await p.evaluate((y0)=>{const sh=document.querySelector('#sh.op');let sheet=null;
@@ -67,16 +67,18 @@ const MAXP=+process.env.TA_MAX||400,MAXCLICK=V==='sp'?40:20;
        sheet={h:Math.round(r.height),first:f?getComputedStyle(f).display+'/'+Math.round(f.getBoundingClientRect().height):'none',txt:c?c.innerText.trim().length:0}}
       // 開いた覆い（固定で画面の半分以上）で中身の字が少ない＝空の板
       let empty=null;for(const e of document.querySelectorAll('body *')){const cs=getComputedStyle(e);if(window.__fx.has(e)||cs.pointerEvents==='none'||cs.position!=='fixed'||cs.visibility==='hidden'||cs.display==='none')continue;const r=e.getBoundingClientRect();if(r.width*r.height<innerWidth*innerHeight*.5)continue;if(+cs.opacity<.1)continue;const t=e.innerText.trim().length;if(t<15&&!e.querySelector('img,canvas,svg,iframe,video')){empty=(e.id?'#'+e.id:'.'+String(e.className).split(' ')[0])}}
-      return {mut:window.__mut,dy:Math.round(scrollY-y0),sheet,empty}},before);
+      // 12/6 開いた覆いの「閉じる」が他の物（上の題の帯など）に隠れて押せない
+      let noclose=null;for(const e of document.querySelectorAll('body *')){const cs=getComputedStyle(e);if(window.__fx.has(e)||cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.1)continue;const r=e.getBoundingClientRect();if(r.width*r.height<innerWidth*innerHeight*.5)continue;const x=e.querySelector('[aria-label="閉じる"],.x,.close');if(!x)continue;const q=x.getBoundingClientRect();if(!q.width)continue;/* 下へ動かした時だけ出る帯（上の題の帯など）も出した形で確かめる */const fx=[...document.querySelectorAll('body *')].filter(z=>z!==e&&!e.contains(z)&&!z.contains(e)&&getComputedStyle(z).position==='fixed'&&getComputedStyle(z).display!=='none');const sv=fx.map(z=>z.getAttribute('style'));fx.forEach(z=>z.style.cssText+=';opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important');const h=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);fx.forEach((z,i)=>{if(sv[i]==null)z.removeAttribute('style');else z.setAttribute('style',sv[i])});if(h&&h!==x&&!x.contains(h))noclose=(e.id?'#'+e.id:'.'+String(e.className).split(' ')[0])+' ← '+(h.id?'#'+h.id:h.tagName.toLowerCase()+'.'+String(h.className).split(' ')[0])}
+      return {mut:window.__mut,dy:Math.round(scrollY-y0),sheet,empty,noclose}},before);
     const bad=[];if(!ok)bad.push('押せない（'+why+'）');if(er.length>ec)bad.push('エラー '+er.slice(ec).join(' / ').slice(0,100));
     if(res.sheet&&(res.sheet.h<120||res.sheet.txt<20||/^none/.test(res.sheet.first)))bad.push('空の板 '+JSON.stringify(res.sheet));
-    if(res.empty)bad.push('空の覆い '+res.empty);
+    if(res.empty)bad.push('空の覆い '+res.empty);if(res.noclose)bad.push('閉じるが押せない '+res.noclose);
     if(ok&&!res.nav&&!res.sheet&&!res.mut&&!res.dy)bad.push('押しても何も起きない');
     clicks.push({t,bad,nav:res.nav||'',sheet:!!res.sheet});
     if(bad.length&&clicks.filter(c=>c.bad.length).length<=3){try{await p.screenshot({path:`${out}/${R}${V}_${(u.replace(/[^a-z0-9]+/gi,'_')||'top').slice(0,40)}_${clicks.length}.jpg`,type:'jpeg',quality:45})}catch(e){}}
     // 元へ戻す
     if(res.nav){try{await p.goBack({waitUntil:'load',timeout:15000});await p.waitForTimeout(700)}catch(e){}}
-    else{await p.evaluate(()=>{try{if(window.SHIN&&SHIN.closeSheet)SHIN.closeSheet()}catch(e){}const m=document.querySelector('#mu.op .x,#mu.op [aria-label="閉じる"]');if(m)m.click()}).catch(()=>{});await p.keyboard.press('Escape').catch(()=>{});await p.waitForTimeout(300)}}
+    else{await p.evaluate(()=>{try{if(window.SHIN&&SHIN.closeSheet)SHIN.closeSheet()}catch(e){}const m=document.querySelector('#mu.op .x,#mu.op [aria-label="閉じる"]');if(m)m.click();for(const e of document.querySelectorAll('body *')){const cs=getComputedStyle(e);if(window.__fx&&window.__fx.has(e)||cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;const r=e.getBoundingClientRect();if(r.width*r.height<innerWidth*innerHeight*.5)continue;const x=e.querySelector('[aria-label="閉じる"]');if(x)x.click()}}).catch(()=>{});await p.keyboard.press('Escape').catch(()=>{});await p.waitForTimeout(300)}}
   }catch(e){er.push('click '+String(e.message).slice(0,80))}
   const links=m.links||[];delete m.links;
   const row=Object.assign({r:R,v:V,u,st,load,er:[...new Set(er)].slice(0,6),bad:[...new Set(bad)].slice(0,6)},m,{clicks:process.env.TA_ALL?clicks:clicks.filter(c=>c.bad.length),nclick:clicks.length});

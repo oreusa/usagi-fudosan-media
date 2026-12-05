@@ -75,10 +75,10 @@ function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+"　
   if(svA)svA.cancel();var b=$$(".bars b",sv)[svI];svA=b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:5200,fill:"forwards"});svA.onfinish=function(){svGo(1)}}
 function svGo(d){var n=svI+d;if(n<0){if(svS>0){svGrp(-1);return}n=0}if(n>=ST[svS].l.length){if(svS<ST.length-1){svGrp(1);return}svClose();return}svI=n;svShow()}
 /* 11/21 ストーリー：最後まで見たら次の輪へ・横にはらうと前後の輪へ（インスタと同じ） */function svGrp(d){var g=svS+d;if(g<0||g>=ST.length){if(d>0)svClose();return}svS=g;svI=0;svShow()}
-function svOpen(i){svS=i;svI=0;sv.classList.add("op");document.body.style.overflow="hidden";svShow()}
+/* 12/6 全部押す点検：#app（z-index:1）の中にいたため、下へ動かした後に開くと上の題の帯が「×」にかぶり閉じられなかった→開く時に body の直下へ。PC は Esc で閉じ・←→で前後 */function svOpen(i){if(sv.parentNode!==document.body)document.body.appendChild(sv);svS=i;svI=0;sv.classList.add("op");document.body.style.overflow="hidden";svShow()}
 function svClose(){if(svA)svA.cancel();sv.classList.remove("op");document.body.style.overflow=""}
 $("#st").addEventListener("click",function(e){var b=e.target.closest("button");if(b)svOpen(+b.dataset.s)});
-$(".tp.l",sv).onclick=function(){svGo(-1)};$(".tp.r",sv).onclick=function(){svGo(1)};$(".hd button",sv).onclick=svClose;
+$(".tp.l",sv).onclick=function(){svGo(-1)};$(".tp.r",sv).onclick=function(){svGo(1)};$(".hd button",sv).onclick=svClose;addEventListener("keydown",function(e){if(!sv.classList.contains("op"))return;if(e.key==="Escape")svClose();else if(e.key==="ArrowRight")svGo(1);else if(e.key==="ArrowLeft")svGo(-1)});
 $(".tx",sv).addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){svClose();openItem(BYI[b.dataset.i])}});
 var sy0=null,sx0=null,svT=0;sv.addEventListener("touchstart",function(e){sy0=e.touches[0].clientY;sx0=e.touches[0].clientX;svT=Date.now();if(svA)svA.pause()},{passive:true});
 sv.addEventListener("touchend",function(e){var t=e.changedTouches[0],dy=t.clientY-(sy0||0),dx=t.clientX-(sx0||0);if(dy>90&&Math.abs(dy)>Math.abs(dx))svClose();else if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))svGrp(dx<0?1:-1);else if(svA)svA.play()},{passive:true});
