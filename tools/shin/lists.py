@@ -260,6 +260,24 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
           {'items': kt, 'icons': icons, 'page': {'h1': '関西の開店・閉店', 'sub': '新しいお店・閉まるお店を、公式の発表で', 'view': 'list', 'K': gk, 'fav': 1, 'id': 'kaiten',
                                                  'dl': f'毎日更新・<b>{len(kt)}</b>件', 'tabs': [['soon', f'これから {cn["soon"]}', 'w', 'soon'], ['done', f'開いた {cn["done"]}', 'w', 'done'], ['close', f'閉まる {cn["close"]}', 'w', 'close']]}}, js='list')
 
+    # 12/5 今週オープンのお店（きょうから7日・週ごとの1ページ）：「今週 オープン 大阪」で探す人へ。3店より少ない週は作らない
+    try:
+        _t0 = datetime.date.today(); _t1 = _t0 + datetime.timedelta(days=6)
+        kw = [x for x in kt if x['w'] == 'soon' and re.match(r'\d{8}', str(x.get('id', ''))) and _t0.strftime('%Y%m%d') <= str(x['id'])[:8] <= _t1.strftime('%Y%m%d')]
+        kw.sort(key=lambda x: str(x['id'])[:8])
+        if len(kw) >= 3:
+            _r = f"{_t0.month}/{_t0.day}〜{_t1.month}/{_t1.day}"
+            c = copy.deepcopy(cfg)
+            c['nav'] = [{'t': '開店閉店', 'ic': 'now', 'href': '/kaiten'}, {'t': '今週', 'ic': 'we', 'href': '/kaiten-week', 'cur': 1}]
+            c['menu'] = {'k': 'New Shops', 'items': [['関西の開店・閉店', '/kaiten'], ['今週オープンのお店', '/kaiten-week', 1]]}
+            c['desc'] = f'関西6府県で今週（{_r}）オープンするお店{len(kw)}店を、日付順に。各社の公式の発表から毎日集めています。'
+            URL['kaiten-week'] = '/kaiten-week'
+            write('kaiten-week', f'今週オープンのお店（{_r}）｜関西の新しいお店{len(kw)}店｜TOWN NOTE', c,
+                  {'items': kw, 'icons': icons, 'page': {'h1': '今週オープンのお店', 'sub': f'関西・{_r}・{len(kw)}店', 'view': 'list', 'K': gk, 'fav': 1, 'id': 'kaiten-week',
+                                                         'dl': '毎日更新', 'also': [['関西の開店・閉店（すべて）', '/kaiten']]}}, js='list')
+    except Exception as _e:
+        print('kaiten-week: 作らない', repr(_e))
+
     # ---------- まちランキング ----------
     rk = json.load(open(os.path.join(R, 'tools/ranking/data.json'), encoding='utf-8'))['items']
     towns = json.load(open(os.path.join(L, 'assets', 'towns.json'), encoding='utf-8'))
