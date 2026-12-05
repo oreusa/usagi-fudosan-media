@@ -5,6 +5,8 @@ on:
     inputs:
       name: {description: "フォルダ名", required: true}
       urls: {description: "URL（空白で区切る）", required: true}
+permissions:
+  contents: write
 jobs:
   shot:
     runs-on: ubuntu-latest
