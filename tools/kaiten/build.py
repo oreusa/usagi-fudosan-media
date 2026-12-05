@@ -756,6 +756,9 @@ def store_page(x, shell, near):
     if stn: qa.append((f"{x['n']}の最寄り駅は？", "・".join(f"{a}から{b}" for a, b in stn) + "です（発表による）。"))
     if x.get("tm"): qa.append((f"{x['n']}の営業時間は？", x["tm"].lstrip("は") + "です（発表による）。"))
     if x.get("end"): qa.append((f"{x['n']}はいつまでですか？", wdate(datetime.date.fromisoformat(x["end"])) + "までの期間限定です。"))
+    # 12/5 行く前の質問（【夜 開店 詳しく】の駐車場・オープン記念。表に出している物だけ）
+    if _sh.get("park"): qa.append((f"{x['n']}に駐車場はありますか？", ("ありません" if re.match(r"なし|無", _sh["park"]) else "あります（" + _sh["park"] + ("" if re.search(r"[台し]", _sh["park"]) else "台") + "）") + "。公式の発表によります。"))
+    if _sh.get("perk"): qa.append((f"{x['n']}のオープン記念は？", _sh["perk"].rstrip("。") + "（公式の発表による。数や条件は公式でご確認ください）。"))
     ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     thin = (not fz and (TODAY - d).days > 45 and not has_og and not stn and not sb and not sc and not ptc(x))
