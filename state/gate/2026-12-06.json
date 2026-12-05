@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-06",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "徳庵が2駅を抜いて7位に。河内磐船との差は52人。",
+   "bad": [],
+   "warn": [],
+   "digest": "e432ef49bc5e1686",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "大阪駅・ルクア サウスに「SQUARE ENIX NEXUS」、12/23（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "5abdecfef803c310",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "滋賀県の中古マンション、7〜9月の平均は2,488万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "1fc4c109b2e02fe7",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "きょう12/6（日）だけ、草津の琵琶湖博物館で「エコ活体験まつり」。",
+   "bad": [],
+   "warn": [],
+   "digest": "dca15d8f9955648d",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "心斎橋・南船場に「カナダグース」の旗艦店、12/11（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "d653db5960fc0e09",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "なんば・千日前に「クレーンプラネット なんば店」、12/9（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "9894da46bc90bd80",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/15（火）、EXPOCITYの観覧車「OSAKA WHEEL」が営業を再開します。",
+   "bad": [],
+   "warn": [],
+   "digest": "9d82143587c3f169",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "守山・吉身に「伝説のすた丼屋 守山店」、12/9（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "1c57215ba0fbf286",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "12/16（水）、神戸・三宮に「ウェンディーズ・ファーストキッチン」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "262d751d6c6d8118",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "永観堂の夜の紅葉、ライトアップはきょう12/6（日）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "b3206922bfaba35b",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "12/11（金）、ガーデンシティ草津にガシャポンの公式ショップが開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "8f1e5f82d26459f2",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "心斎橋PARCOに「伊藤潤二 POP UP STORE 残叫」、12/10（木）から",
+   "bad": [],
+   "warn": [],
+   "digest": "7e6b51f7a17a3413",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "亀岡駅の乗客は1年で314万人。となりの馬堀の約2倍です。",
+   "bad": [],
+   "warn": [],
+   "digest": "1a2f6aea8cfdf340",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "姫路・山陽百貨店に「岡田謹製 あんバタ屋」、12/9（水）から期間限定",
+   "bad": [],
+   "warn": [],
+   "digest": "577161966739224e",
+   "x": true,
+   "th": false
+  }
+ }
+}
