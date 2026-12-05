@@ -542,16 +542,16 @@
 "_nosm": [],
 "関東": {
 "dirs": {
-"christmas": 38,
+"christmas": 37,
 "hatsumode": 20,
 "hatsuuri": 27,
 "jikka": 329,
-"kaiten": 469,
+"kaiten": 471,
 "kawaru": 20,
 "machi": 329,
 "nenmatsu": 85,
 "o": 280,
-"toshikoshi": 26
+"toshikoshi": 27
 },
 "pages": {
 "/akiya-ranking": {
@@ -568,7 +568,7 @@
 },
 "/christmas": {
 "k": "items",
-"n": 38
+"n": 37
 },
 "/fudosan-list": {
 "k": "towns",
@@ -682,7 +682,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 487
+"n": 489
 },
 "/kawaru": {
 "k": "items",
@@ -780,7 +780,9 @@
 "/okaimono-detergent": {},
 "/okaimono-diaper": {},
 "/okaimono-dish": {},
+"/okaimono-dishwasher": {},
 "/okaimono-dogfood": {},
+"/okaimono-dogtreat": {},
 "/okaimono-floorsheet": {},
 "/okaimono-floss": {},
 "/okaimono-gelball": {},
@@ -826,6 +828,7 @@
 "/okaimono-water": {},
 "/okaimono-wettissue": {},
 "/okaimono-wipes": {},
+"/otoku": {},
 "/privacy": {},
 "/ranking": {
 "k": "items",
@@ -842,11 +845,11 @@
 },
 "/toshikoshi": {
 "k": "items",
-"n": 26
+"n": 27
 },
 "/uru": {}
 },
-"sitemap": 1786
+"sitemap": 1791
 },
 "関西": {
 "dirs": {
@@ -854,11 +857,11 @@
 "hatsumode": 30,
 "hatsuuri": 23,
 "jikka": 201,
-"kaiten": 298,
+"kaiten": 299,
 "kawaru": 17,
 "machi": 172,
 "nenmatsu": 61,
-"o": 275,
+"o": 273,
 "toshikoshi": 38
 },
 "pages": {
@@ -936,7 +939,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 162
+"n": 167
 },
 "/jikka": {
 "k": "tw",
@@ -986,7 +989,7 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 298
+"n": 299
 },
 "/kawaru": {
 "k": "items",
@@ -1065,7 +1068,7 @@
 "/otoku": {},
 "/ranking": {
 "k": "items",
-"n": 66
+"n": 67
 },
 "/sagasu": {
 "k": "rows",
@@ -1081,7 +1084,7 @@
 },
 "/uru": {}
 },
-"sitemap": 1245
+"sitemap": 1244
 }
 }
 }
