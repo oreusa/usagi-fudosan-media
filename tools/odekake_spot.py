@@ -44,6 +44,11 @@ for f in glob.glob("links/machi/*.html"):
         if mp: MAPS[t.group(1)] = mp.group(1)
 
 
+# 12/5 夜の行のメモには書き手向けの決まり（「〜と書かない」「断定しない」等）が混ざる→その文はお客さんに出さない
+_MEMO_NG = re.compile(r"(と|とは)書かない|断定しない|追記候補|個別URL|既報|と区別|記事への|要確認|固定ではない|公式には.{0,3}まで")
+def _memo_clean(s):
+    return "".join(t for t in re.split(r"(?<=。)", s or "") if t and not _MEMO_NG.search(t))
+
 def tint(h, a):  # 府県の色を白に寄せる（a=白の割合）
     r, g, b = (int(h[i:i + 2], 16) for i in (1, 3, 5))
     return "#%02X%02X%02X" % tuple(round(x + (255 - x) * a) for x in (r, g, b))
@@ -204,6 +209,7 @@ for sp in spots:
     if mo.get("time"): lead += f"時間は{mo['time']}です。"
     if mo.get("price"): lead += f"料金は{mo['price']}です。"
     if mo.get("park"): lead += f"駐車場は{mo['park']}です。"
+    if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
     title = f"{nm if yr in nm else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
