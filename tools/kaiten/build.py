@@ -569,7 +569,7 @@ def same_time(x, pool):
     d = day(x); vk, vl = venue(x); pl2, city = _plc(x); b = _bld(pl2)
     same_b, same_c = [], []
     for y in pool:
-        if y is x or y["k"] == "close" or abs((day(y) - d).days) > 30 or y["n"] == x["n"]:
+        if y is x or y["k"] == "close" or abs((day(y) - d).days) > 30 or y["n"] == x["n"] or (y["d"] == x["d"] and re.sub(r"\s", "", y["n"])[:3] == re.sub(r"\s", "", x["n"])[:3]):  # 12/5 同じ店の2件目（店名の書き方違い）は出さない
             continue
         yk, _ = venue(y); ypl, yc = _plc(y)
         if (vk and yk == vk) or (b and _bld(ypl) == b):
@@ -805,7 +805,7 @@ SHELL = open(os.environ.get("KAITEN_OUT") or os.path.join(ROOT, "links", "kaiten
 made = []
 noidx = []  # 12/4 検索に出さない1店（サイトマップに入れない）
 for x in SP:
-    nb = [y for y in live if y is not x and y["p"] == x["p"] and not is_chain(y) and bucket(y) in ("soon", "done")]
+    nb = [y for y in live if y is not x and y["p"] == x["p"] and not is_chain(y) and bucket(y) in ("soon", "done") and not (y["d"] == x["d"] and re.sub(r"\s", "", y["n"])[:3] == re.sub(r"\s", "", x["n"])[:3])]
     nb.sort(key=lambda y: (bucket(y) != "soon", abs((datetime.date.fromisoformat(y["d"]) - datetime.date.fromisoformat(x["d"])).days)))
     near = [(card(y), y) for y in nb[:12]]
     out = os.path.join(os.environ.get("KAITEN_SP_DIR") or os.path.join(ROOT, "links", "kaiten"), slug(x) + ".html")
