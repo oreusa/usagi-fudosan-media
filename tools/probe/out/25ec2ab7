@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><head><meta name="googlebot" content="max-image-preview:large"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>運営者情報｜LIFE NOTE</title><meta name="description" content="LIFE NOTEは関東（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）のおでかけ・家と土地・おかいもの・開店閉店を、公式の情報をもとにまとめる地域の情報サイトです。運営の方針と情報の確かめ方。">
+<link rel="canonical" href="https://kanto.townnote.app/about">
+<link rel="icon" href="/logo-s.png"><link rel="apple-touch-icon" href="/logo-s.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style data-kyu-old media="not all">
+:root{--ink:#1C1C1C;--sub:#6B6B6B;--line:#E2E2E2;--chip:#F1F1F1;--acc:#3A2F28}
+body{margin:0;background:#FFFFFF;font-family:"Zen Kaku Gothic New",sans-serif;color:#2B2622}
+.wrap{max-width:440px;margin:0 auto;padding:0 16px 40px}
+.head{text-align:center;margin:0 -16px;padding:30px 16px 22px;background:radial-gradient(circle at 14% 26%,rgba(242,214,194,.55) 0 74px,transparent 75px),radial-gradient(circle at 88% 16%,rgba(205,224,236,.6) 0 54px,transparent 55px),radial-gradient(circle at 80% 88%,rgba(214,228,205,.6) 0 48px,transparent 49px),#FFFFFF}
+.head img{width:60px;height:60px}
+.en{font-family:Jost;font-weight:300;font-size:10px;letter-spacing:.42em;color:#8C7B6E;margin-top:10px}
+h1{font-family:"Shippori Mincho",serif;font-weight:600;font-size:24px;line-height:1.5;letter-spacing:.12em;color:#231E1B;margin:14px 0 10px;font-feature-settings:"palt"}
+.sub{font-size:13px;line-height:2;color:#6B6058;margin:0;text-wrap:balance}
+.pp{margin:8px 0 0}.pp h2{font-family:"Shippori Mincho",serif;font-weight:600;font-size:16px;letter-spacing:.06em;color:#231E1B;margin:28px 0 8px;padding-top:18px;border-top:1px solid #E2E2E2}
+.pp p{font-size:13.5px;line-height:2;color:#3A332E;margin:0 0 10px}.pp a{color:#2B2622}
+.pp .dt{text-align:right;font-size:12px;color:#8C7B6E;margin-top:24px}
+.back{display:block;text-align:center;margin:28px 0 0;padding:14px;border:1px solid #D4D4D4;border-radius:999px;font-size:13px;font-weight:700;color:#2B2622;text-decoration:none}
+.ft{text-align:center;font-family:Jost;font-size:11px;letter-spacing:.2em;color:#8C7B6E;margin:22px 0 90px}
+</style><script src="assets/night.js?v=18"></script><script src="assets/menu.js?v=46" defer></script><script src="assets/v2sub.js?v=17" defer></script><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>
+<script>document.documentElement.dataset.k="about"</script><style data-kyu="keep"></style><link rel="stylesheet" href="/shin/kyu.css?v=3"><script>document.documentElement.classList.add("sk");try{if(localStorage.getItem("usagi_theme")==="night")document.documentElement.classList.add("nt")}catch(e){}</script><link rel="stylesheet" href="/shin/skin.css"><script src="/shin/skin.js" defer></script><script>try{if(localStorage.getItem("tn_ty2")!=="0"&&!/[?&]ty=0/.test(location.search))document.documentElement.classList.add("lk-t1")}catch(e){}try{var v=localStorage.getItem("tn_lk2")||"f",m=location.search.match(/[?&]look=([abcdef0])/);if(m){v=m[1];localStorage.setItem("tn_lk2",v)}if(v!=="0"){var h=document.documentElement;h.classList.add("lk","lk-"+v);if(v==="d"||v==="e"||v==="f")h.classList.add("lk-a","lk-d");if(v==="f")h.classList.add("lk-e")}}catch(e){}</script><link rel="stylesheet" href="/shin/look.css?v=40" id="lkcss"><script src="/shin/look.js?v=37" defer></script><script>document.documentElement.classList.add("sk");try{if(localStorage.getItem("usagi_theme")==="night")document.documentElement.classList.add("nt")}catch(e){}</script><link rel="stylesheet" href="/shin/skin.css"><script src="/shin/skin.js" defer></script><meta name="google-adsense-account" content="ca-pub-7967681108376417"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417" crossorigin="anonymous"></script></head><body><div class="wrap">
+<div class="head"><img src="/logo-s.png" width="60" height="60" alt="ロゴ"><div class="en">ABOUT</div>
+<h1>運営者情報</h1><p class="sub">LIFE NOTEがどんなサイトで、<br>どう作っているか。</p></div>
+<section class="pp">
+<h2>LIFE NOTEについて</h2>
+<p>LIFE NOTEは、関東（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）の暮らしとおでかけの情報を1か所にまとめた、地域の情報サイトです。「いつ・どこで・いくら・どう行く」が1ページで分かることを大切にしています。</p>
+<h2>4つのノート</h2>
+<p><b>おでかけ</b>：催し・イルミネーション・紅葉・季節の行事。開催日・時間・料金・場所・行き方を1件ずつのページにまとめています。<br><b>家と土地</b>：街ごとの地価や相場、実家・空き家の片付けや解体の補助金。<br><b>おかいもの</b>：本当に安いかを確かめた品物。<br><b>開店・閉店</b>：街のお店の新しい開店と閉店。</p>
+<h2>情報の確かめ方</h2>
+<p>のせる情報は、主催者・施設・自治体の公式ページや、国や自治体が公開している統計をもとにしています。それぞれのページに出典と確かめた日をのせ、終わった催しは一覧から外します。情報集めと文章づくりにはAIも使っていますが、のせる前に公式の情報と照らして確かめています。</p>
+<p>まちがいを見つけたときは、<a href="/contact">お問い合わせ</a>からお知らせください。確かめて直します。</p>
+<h2>更新</h2>
+<p>催し・開店閉店の情報は毎日更新しています。</p>
+<h2>運営</h2>
+<p>サイト名：LIFE NOTE<br>運営：LIFE NOTE 編集部<br>対象の地域：関東（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）<br>姉妹サイト：<a href="https://kansai.townnote.app/">TOWN NOTE（関西版）</a></p>
+<h2>広告について</h2>
+<p>当サイトはアフィリエイトプログラムと Google AdSense の広告を利用しています。くわしくは<a href="/privacy">プライバシーポリシーと広告について</a>をご覧ください。</p>
+<p><a href="/about">運営者情報</a>・<a href="/contact">お問い合わせ</a>・<a href="/privacy">プライバシーポリシーと広告について</a></p>
+</section>
+<a class="back" href="/">LIFE NOTE へ戻る</a>
+<div class="ft">LIFE NOTE</div></div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"99e19166905143da8e37c005b0a5b884","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>
