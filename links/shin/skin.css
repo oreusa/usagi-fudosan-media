@@ -9,8 +9,8 @@ html.nt .skc #stars{opacity:1;animation:drift 150s linear infinite alternate}
 .skc .shoot::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(220,232,255,.9)}
 .skc .shoot.big{height:2px}
 .skc .shoot.big::after{width:6px;height:6px;margin-top:-3px;box-shadow:0 0 12px 4px rgba(255,236,200,.9)}
-.skc .tw{position:absolute;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin:calc(var(--s) * -1.5) 0 0 calc(var(--s) * -1.5);border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 18%,transparent 62%);opacity:0;animation:twk 4s ease-in-out infinite;pointer-events:none}
-html:not(.nt) .skc .tw{display:none}
+.skc i.tw{position:absolute;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin:calc(var(--s) * -1.5) 0 0 calc(var(--s) * -1.5);border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 18%,transparent 62%);opacity:0;animation:twk 4s ease-in-out infinite;pointer-events:none}
+html:not(.nt) .skc i.tw{display:none}
 .skc .top{display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px}
 .skc .brand{display:flex;align-items:center;gap:10px}
 .skc .brand img{width:40px;height:40px}
