@@ -319,7 +319,7 @@ css.textContent+="\n"+[
 ".sodr{position:relative;z-index:2;padding:0 16px;max-width:560px;margin:0 auto}",
 ".soe{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.9;text-shadow:0 0 6px var(--sora-halo),0 0 2px var(--sora-halo)}",
 ".soh1{font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.25;margin:0;text-shadow:0 0 18px var(--sora-halo)}",
-".sold{margin:10px 0 0;font-size:14px;opacity:.85;text-shadow:0 0 14px var(--sora-halo)}",
+".sodr .sold{margin:10px 0 0;font-size:14px;opacity:.85;text-shadow:0 0 14px var(--sora-halo)}",
 ".sods{display:grid;gap:14px;margin-top:22px}",
 "@media (min-width:1000px){.sodr{max-width:1000px}.sods{grid-template-columns:1fr 1fr;gap:18px}.sods .sod{min-height:230px}}",
 ".sod{--a:#E0613A;position:relative;display:block;border-radius:26px;overflow:hidden;min-height:184px;padding:20px;color:#fff!important;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -22px var(--a);transition:transform .35s cubic-bezier(.2,.8,.2,1)}",
