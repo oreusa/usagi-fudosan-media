@@ -121,6 +121,7 @@ def christmas(path, region, today=None):
         else: it["d"] = clean(per)
         it["hk"] = "／".join(x for x in (clean(tm) if clean(tm) != "公式で確認" else "", fe if fe != "公式で確認" else "") if x) or clean(mie)
         if fe.startswith("無料"): it["f"] = 1
+        if any(x.get("id") == it.get("id") and x.get("p") == it.get("p") for x in its): continue  # 12/6 同じ催しの2行目は出さない
         its.append(it)
     return its
 
@@ -139,6 +140,7 @@ def toshikoshi(path, region, today=None):
               "rows": [["12/31の時間", clean(tm)], ["人数・料金", clean(ppl)], ["案内", "例年の案内（2026年の案内が出たら書き換えます）" if rei else "2026年の案内"]],
               "bg": "例年の案内" if rei else "2026年の案内", "bgc": "off" if rei else "", "d": "12/31〜元日", "e": end, "mq": f"{place or n} {pf}"}
         it["hk"] = clean(tm) if clean(tm) != "公式で確認" else clean(ppl)
+        if any(x.get("id") == it.get("id") and x.get("p") == it.get("p") for x in its): continue  # 12/6 同じ催しの2行目は出さない
         its.append(it)
     return its
 
@@ -314,7 +316,13 @@ def details(name, items, region, site, machi=None, today=None):
             html_ += (f'<section class="dsec"><h2>ネットで買える福袋</h2><div class="oact"><a class="dbtn2" href="{_e(RAKUTEN)}" target="_blank" rel="noopener sponsored" data-k="1件｜楽天 福袋">楽天市場の福袋2027を見る ↗</a></div>'
                       '<p class="dnote">楽天市場の検索ページです（広告・PR）。</p></section>')
         mk = max((k for k in machi if n.startswith(k) or (it.get("v") or "").startswith(k)), key=len, default="")
-        sibs = [x for x in items if x is not it and x.get("p") == it.get("p")][:8]
+        # 12/6 同じ名前の催しが別の元（odekake_more）からも来て2回並んだ → 名前で1つに
+        _sn, sibs = {re.sub(r"\s", "", it.get("t", ""))}, []
+        for x in items:
+            k_ = re.sub(r"\s", "", x.get("t", ""))
+            if x is it or x.get("p") != it.get("p") or k_ in _sn: continue
+            _sn.add(k_); sibs.append(x)
+        sibs = sibs[:8]
         if sibs:
             html_ += (f'<section class="dsec"><h2>{_e(it["p"])}のほかの{_e({"nenmatsu": "市区", "hatsumode": "初詣", "kawaru": "変わる予定"}.get(name, LBL.split("・")[0]))}</h2><div class="drel">'
                       + "".join(f'<a href="{x["sp"]}" data-k="1件｜同じ府県">{_e(x["t"])}<small>{_e(x.get("hk", ""))[:40]}</small></a>' for x in sibs) + "</div></section>")
