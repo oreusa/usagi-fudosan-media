@@ -1,0 +1,29 @@
+name: kyougou-tansaku
+# 12/6 owner「競合調査めちゃくちゃ件数」：競合のトップから外へのリンクをたどって競合の表を増やす（tools/kyougou/tansaku.py）。うちのサイトには当てない。
+on:
+  schedule:
+    - cron: "40 20 * * *"
+  workflow_dispatch:
+    inputs:
+      n: {description: "開くサイト数", required: false, default: "200"}
+      add: {description: "足す上限", required: false, default: "300"}
+permissions:
+  contents: write
+concurrency: {group: kyougou, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          N: ${{ inputs.n || '200' }}
+          ADD: ${{ inputs.add || '300' }}
+        run: |
+          case "$N$ADD" in *[!0-9]*|"") echo "bad"; exit 1;; esac
+          python3 tools/kyougou/tansaku.py "$N" "$ADD"
+      - run: |
+          git config user.name "page-shot bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/kyougou/list.tsv
+          git diff --cached --quiet || (git commit -q -m "[CF-Pages-Skip] [skip ci] kyougou: リンクから競合を足した" && for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash -q && git push -q && break; sleep $((i*5)); done)
