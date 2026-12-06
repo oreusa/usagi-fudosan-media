@@ -32,7 +32,7 @@ SKIP_DIR = {"shin", "stats", "c", "wx", "api", "assets", "townnotes"}
 # → 前のページの見た目（<style>）は止めて（消さずに media="not all" で眠らせる）、新しい土台の見た目 /shin/kyu.css で描き直す。
 #   開く・閉じる・タブなど動きに要る規則（display:none や .on の時の表示）だけは残す。
 KYUMARK = 'data-kyu'
-KYUV = "4"
+KYUV = "5"
 import re as _re
 _FN = _re.compile(r"\.(on|open|show|active|sel|cur|hide|hidden|is-[\w-]+)\b|\[open\]|:checked|\[hidden\]|\[aria-[\w-]+")
 
