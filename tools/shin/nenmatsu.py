@@ -26,7 +26,14 @@ def clean(v):
 def _rows(path, region):
     if not os.path.exists(path): return []
     rr = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
-    return [r for r in rr if len(r) >= 8 and r[0] == region]
+    # 12/6 見た目の総点検：クリスマスに同じ催し（京都駅ビルのサンタ）が2行あり「ほかの催し」に2回並んだ・同じ id のページになる → 同じ府県・同じ名前は先の1行だけ
+    seen, out = set(), []
+    for r in rr:
+        if len(r) < 8 or r[0] != region: continue
+        k = (r[1], re.sub(r"\s", "", r[2]))
+        if k in seen: continue
+        seen.add(k); out.append(r)
+    return out
 
 
 def _pf(x): return re.sub(r"(都|府|県)$", "", x)
@@ -79,6 +86,9 @@ def gomi(path, region):
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": "市の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
                     "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]],
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
+        # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
+        _y = clean(yaku)
+        if _y and _y != "公式で確認" and len(_y) <= 18: its[-1]["d"] = "役所の休み " + _y
         its[-1]["hk"] = ("ごみ " + clean(sh)) if clean(sh) != "公式で確認" else ("役所の休み " + clean(yaku))
     return its
 
