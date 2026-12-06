@@ -1,0 +1,24 @@
+name: mine-probe
+# 12/6 わたしの街・まとめて検索・保存・カレンダーを本番で押して撮る（tools/mine_probe.js）。probe 枝の shots/mine/<名>/
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "フォルダ名", required: true}
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: |
+          node tools/mine_probe.js /tmp/out/kansai https://kansai.townnote.app/ 大阪市北区 大阪 || true
+          node tools/mine_probe.js /tmp/out/kanto https://kanto.townnote.app/ 千代田区 東京 || true
+      - run: |
+          git config user.name "shot bot"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin probe; then git checkout -qB probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rfq .; fi
+          mkdir -p shots/mine/${{ inputs.name }} && cp -r /tmp/out/* shots/mine/${{ inputs.name }}/
+          git add -f shots/mine && git commit -qm "mine-probe ${{ inputs.name }}" && for i in 1 2 3 4; do git pull -q --rebase origin probe 2>/dev/null || true; git push origin probe && break; sleep 7; done
