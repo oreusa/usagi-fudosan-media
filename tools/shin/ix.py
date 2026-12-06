@@ -146,6 +146,12 @@ def ix_html(name, data, root):
                 try: tt = html.unescape(re.search(r"<title>([^<｜]*)", open(os.path.join(root, ("shin" + pth) if os.path.exists(os.path.join(root, "shin" + pth + ".html")) else pth.strip("/")) + ".html", encoding="utf-8").read()).group(1)).strip()
                 except Exception: tt = "業者さま・士業の先生方へ"
                 rows.append(_li(pth, tt, "業者さま・士業の先生方へ"))
+    # 12/6 関連（page.also）も HTML でリンク（JS だけで、/cake が迷子だった）
+    _pg = data.get("page") if isinstance(data.get("page"), dict) else {}
+    _done = set(re.findall(r'href="([^"]+)"', "".join(rows)))
+    for _a in (_pg.get("also") or []):
+        if isinstance(_a, (list, tuple)) and len(_a) >= 2 and str(_a[1]).startswith("/") and _a[1] not in _done and has(_a[1]):
+            rows.append(_li(_a[1], _a[0], "関連のページ")); _done.add(_a[1])
     if not rows: return ""
     # 11/30 ページの題・見出しの1文（画面の一番上と同じ）も一覧の頭に HTML で
     pg = data.get("page") if isinstance(data.get("page"), dict) else {}

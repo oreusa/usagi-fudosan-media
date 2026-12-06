@@ -95,6 +95,12 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             pg_.setdefault('also', [['クリスマスケーキ予約の締切', '/cake'], ['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['日用品の値段くらべ', '/okaimono']])
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
+            # 12/6 ryouhou ×「present が関西に無い」：サイトマップに足す（関東と同じ）
+            for sm in ('sitemap.xml', 'sitemap-all.xml'):
+                _p = os.path.join(L, sm)
+                if os.path.exists(_p):
+                    _x = open(_p, encoding='utf-8').read()
+                    if f'{url_}<' not in _x: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', f'<url><loc>https://kansai.townnote.app{url_}</loc><lastmod>{TD}</lastmod></url>\n</urlset>', 1))
     except Exception as _e:
         print('present: 作らない', repr(_e))
     # 11/27 12月の2枚 /christmas・/toshikoshi も同じ作り（夜の行が5件そろうまでは作らない）
