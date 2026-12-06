@@ -83,7 +83,7 @@ h1{font-family:"Noto Sans JP";font-weight:900;letter-spacing:.005em;line-height:
  <h1 style="font-size:${x.hs || 25}px;margin-top:6px">${br(x.title)}</h1>
  <div style="font:500 12.5px 'Noto Sans JP';color:#3a3a3f;margin-top:8px;line-height:1.55">${esc(x.sub)}</div>
 </div>
-<div style="position:absolute;left:26px;right:26px;bottom:22px;border-top:1px solid #ececf0;padding-top:12px;display:flex;justify-content:space-between"><span class="q">${esc(x.q)}</span><span style="font:600 10px Inter;letter-spacing:.24em;color:#8e8e93">KANSAI</span></div>`;
+<div style="position:absolute;left:26px;right:26px;bottom:22px;border-top:1px solid #ececf0;padding-top:12px;display:flex;justify-content:space-between"><span class="q">${esc(x.q)}</span><span style="font:600 10px Inter;letter-spacing:.24em;color:#8e8e93">${esc(x.region||'KANSAI')}</span></div>`;
   if (L === 'night') return head + `
 <div class="ph" style="inset:0;filter:brightness(.62) saturate(1.1)"></div>
 <div style="position:absolute;inset:0;background:radial-gradient(70% 50% at 20% 0%,#B7A4F299,transparent 70%),radial-gradient(60% 45% at 100% 30%,#2EC4B666,transparent 70%),linear-gradient(180deg,rgba(10,14,40,.15),rgba(10,14,40,.75))"></div>
