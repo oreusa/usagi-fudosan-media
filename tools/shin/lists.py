@@ -400,6 +400,9 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         try:
             import mine as _mine
             print('mine', _mine.build(dj('odekake')['items'], kt, ie['towns'], TD, os.path.join(L, 'shin', 'mine.json')))
+            try: _gm = dj('nenmatsu')['items']
+            except Exception: _gm = []
+            print('q', _mine.build_q(dj('odekake')['items'], kt, ie['towns'], _gm, TD, os.path.join(L, 'shin', 'q.json')))
         except Exception as _e: print('mine', _e)
         # 11/19 23:15 owner「朝9時には反映」→ この形を表紙（/）に。前の表紙は /shin/cover1 に残す
         c2['desc'] = f'関西（大阪・京都・兵庫・奈良・滋賀・和歌山）の開催中のおでかけ・イベント{n_od}件、もうすぐ開く新しいお店、街の地価と家の値段、日用品のいちばん安い値段を、公式の発表と数字で毎日更新。'  # 11/25 関東と同じく入口にも説明文
