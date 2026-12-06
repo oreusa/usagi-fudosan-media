@@ -12,6 +12,12 @@ def _norm(a):
     return re.sub(PF, "", (a or "").strip())
 
 
+def _short(a):
+    a = _norm(a)
+    m = re.match(r"^(.+?市.{1,4}?区|.+?[市区町村])", a)
+    return m.group(1) if m and len(m.group(1)) <= 10 else a[:10]
+
+
 def _city(n):
     m = re.match(r"^(.+?市)(.+区)$", n or "")
     return m.group(1) if m else None
@@ -57,3 +63,25 @@ def build(od_items, kai_items, towns, td, path):
     tw = [[t["n"], t["p"], t.get("id", ""), t.get("r8")] for t in towns]
     json.dump({"td": td, "tw": tw, "d": D}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return len(D)
+
+
+def build_q(od_items, kai_items, towns, gomi, td, path):
+    """12/6 まとめて検索：店・おでかけ・街・年末年始のごみを1つの箱で探す（/shin/q.json）。
+    行＝[種類, 名前, 一言, リンク, 読み・場所（探す時だけ使う）]。種類 k=店 o=おでかけ m=街 g=ごみ"""
+    Q = []
+    WN = {"soon": "これから開く", "done": "開いた", "close": "閉店"}
+    RK = {"soon": 0, "close": 1, "done": 2}
+    for x in sorted(kai_items, key=lambda x: (RK.get(x.get("w"), 3), x.get("id", "") if x.get("w") != "done" else "~" + "".join(chr(255 - ord(c)) if c.isdigit() else c for c in x.get("id", "")))):
+        if not x.get("sp"): continue
+        Q.append(["k", x["t"], (WN.get(x.get("w"), "") + "・" + (x.get("d") or "")).strip("・") + "・" + _short(x.get("a") or x.get("p", "")), x["sp"], (x.get("a") or "") + " " + x.get("p", "") + " " + (x.get("k") or "")])
+    for x in od_items:
+        if not x.get("o") or (x.get("e") or "") < td: continue
+        s = x.get("s") or ""
+        when = (f"{int(x['e'][5:7])}/{int(x['e'][8:10])}まで" if s <= td else f"{int(s[5:7])}/{int(s[8:10])}から") if x.get("e") else ""
+        Q.append(["o", x["t"], when + ("・" + x["v"][:18] if x.get("v") else ""), "/o/" + x["o"], (x.get("a") or "") + " " + x.get("p", "") + " " + (x.get("hk") or "")])
+    for t in towns:
+        if t.get("id"): Q.append(["m", t["n"], t["p"] + "・家と土地の値段" + (f"・地価 {'+' if t['r8'] > 0 else ''}{t['r8']}%" if t.get("r8") is not None else ""), "/machi/" + t["id"], (t.get("k") or "") + " " + (t.get("s") or "")])
+    for x in gomi or []:
+        if x.get("sp"): Q.append(["g", x["t"] + "の年末年始", "ごみの収集・役所の休み", x["sp"], x.get("p", "") + " ごみ 役所 ねんまつ"])
+    json.dump({"td": td, "q": Q}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return len(Q)
