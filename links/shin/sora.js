@@ -171,6 +171,9 @@ function scFir(x,X,Y,s,C,r){var th=s*3.1,n=5+(r()*3|0),t;x.fillStyle=C[0];x.fill
     x.fillStyle=C[t%2?0:1];x.beginPath();x.moveTo(X,ty-tt*.4);x.quadraticCurveTo(X+tw*.5,ty+tt*.18,X+tw,ty+tt*.6);x.lineTo(X+tw*.3,ty+tt*.5);x.lineTo(X-tw*.3,ty+tt*.52);x.lineTo(X-tw,ty+tt*.6);x.quadraticCurveTo(X-tw*.5,ty+tt*.18,X,ty-tt*.4);x.fill();
     x.fillStyle=C[2];x.beginPath();x.moveTo(X,ty-tt*.4);x.quadraticCurveTo(X+tw*.48,ty+tt*.12,X+tw*.96,ty+tt*.52);x.quadraticCurveTo(X+tw*.5,ty+tt*.3,X+tw*.05,ty-tt*.12);x.quadraticCurveTo(X-tw*.35,ty+tt*.24,X-tw*.8,ty+tt*.48);x.quadraticCurveTo(X-tw*.42,ty+tt*.08,X,ty-tt*.4);x.fill()}}
 function scFirs(x,W,Y,seed,s0,s1,gap,cols,skip){var r=rnd(seed);for(var X=r()*gap;X<W;X+=gap*(.35+r()*1.1)){if(skip&&skip(X,r))continue;scFir(x,X,Y[Math.min(W,X|0)]+1+r()*2,s0+(s1-s0)*r(),cols[r()*cols.length|0],r)}}
+function TL(nx,W,h,Yn){/* 山すその街の灯（TOWN NOTE の「街」）：ところどころ集まって、あたたかい色で小さく光る */var rl=rnd(91);nx.save();nx.globalCompositeOperation="lighter";
+      for(var lx=0;lx<W;lx+=3){var den=NZ(lx*.008,4,2);if(den<.38||rl()>(den-.3)*1.3)continue;var ly=Yn[Math.min(Yn.length-1,lx|0)]-3-rl()*rl()*h*.07,lr=.5+rl()*.8,lc=rl()<.8?"255,200,130":"210,225,255";
+        var lg=nx.createRadialGradient(lx,ly,0,lx,ly,lr*7);lg.addColorStop(0,"rgba("+lc+",.3)");lg.addColorStop(1,"rgba("+lc+",0)");nx.fillStyle=lg;nx.fillRect(lx-lr*7,ly-lr*7,lr*14,lr*14);nx.fillStyle="rgba("+lc+",.95)";nx.beginPath();nx.arc(lx,ly,lr*.7,0,6.283);nx.fill()}nx.restore()}
 function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc(W,h),near=lowc(W,h),fx=far.getContext("2d"),nx=near.getContext("2d"),sea=null,X;
   if(season==="fuyu"){/* 12/6 owner「季節のやつもっとリアルでお洒落に」：雪山は1点ずつ（日の当たる面・青い影・岩の筋・奥ほど空にかすむ）、木は段になった針葉樹に雪 */
     var FC=nt?[26,44,82]:[214,226,243];
@@ -187,9 +190,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     scRim(nx,Yn,rg,nt,.7,0);
     scFirs(fx,W,Y2.map(function(v){return v+h*.012}),31,1.6,2.6,4,TFar,function(X){return NZ(X*.015,3,2)<.5});
     scFirs(nx,W,Yn,4,4,8.5,8,TF,function(X){return NZ(X*.02,1,2)<.4});scFirs(nx,W,Yn.map(function(v){return v+6}),6,6,12,11,TF,function(X){return NZ(X*.022,5,2)<.52})
-    if(S3&&nt){/* 山すその街の灯（TOWN NOTE の「街」）：ところどころ集まって、あたたかい色で小さく光る */var rl=rnd(91);nx.save();nx.globalCompositeOperation="lighter";
-      for(var lx=0;lx<W;lx+=3){var den=NZ(lx*.008,4,2);if(den<.38||rl()>(den-.3)*1.3)continue;var ly=Yn[Math.min(Yn.length-1,lx|0)]-3-rl()*rl()*h*.07,lr=.5+rl()*.8,lc=rl()<.8?"255,200,130":"210,225,255";
-        var lg=nx.createRadialGradient(lx,ly,0,lx,ly,lr*7);lg.addColorStop(0,"rgba("+lc+",.3)");lg.addColorStop(1,"rgba("+lc+",0)");nx.fillStyle=lg;nx.fillRect(lx-lr*7,ly-lr*7,lr*14,lr*14);nx.fillStyle="rgba("+lc+",.95)";nx.beginPath();nx.arc(lx,ly,lr*.7,0,6.283);nx.fill()}nx.restore()}}
+    if(S3&&nt)TL(nx,W,h,Yn)}
   else if(season==="haru"){var F=nt?"#262A48":"#F3E4EC";
     scLayer(fx,W,h,scRidge(W,h,7,.6,.08,"mtn"),nt?"#3E4466":"#C8CBE4",nt?"#2E3454":"#DCD6EA",{rim:nt?"rgba(220,210,240,.25)":"rgba(255,255,255,.6)",mist:[F,.07]});
     var Ym=scRidge(W,h,13,.68,.045,"roll");scLayer(fx,W,h,Ym,nt?"#3A3650":"#E6CDDC",nt?"#2A2840":"#EBD9E3",{rim:nt?"rgba(230,210,235,.25)":"rgba(255,255,255,.7)",mist:[F,.05]});
@@ -197,7 +198,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     scRow(fx,W,Ym,21,2,3.2,5,"saku",SK,1,function(X){return NZ(X*.03,2,2)<.45});
     var Yn=scRidge(W,h,31,.76,.03,"roll");scLayer(nx,W,h,Yn,nt?"#2A3040":"#D3E2BC",nt?"#1F2434":"#BBD0A6",{rim:nt?"rgba(230,230,240,.2)":"rgba(255,255,255,.8)"});
     var GR=nt?[["#1A2030","#222A3A","#14181F"]]:[["#93B27E","#A9C592","#5F6E52"]];
-    scRim(nx,Yn,rg,nt,.75,0);scRow(nx,W,Yn,8,4.5,8,11,"saku",SK,2,function(X,r){return r()<.12});scRow(nx,W,Yn,9,3.5,5.5,26,"ki",GR,2.5)}
+    scRim(nx,Yn,rg,nt,.75,0);scRow(nx,W,Yn,8,4.5,8,11,"saku",SK,2,function(X,r){return r()<.12});scRow(nx,W,Yn,9,3.5,5.5,26,"ki",GR,2.5);if(S3&&nt)TL(nx,W,h,Yn)}
   else if(season==="natsu"){var hz=Math.round(h*(.64-SC_UP)),x=fx,r=rnd(77);
     if(!nt){/* 入道雲：ノイズで形を作る（上はもくもく・底は平ら）。光は右上から、底は青い影 */
       var cw=Math.round(W*.42),ch=Math.round(h*.2),cl=lowc(cw,ch),cx=cl.getContext("2d"),im=cx.createImageData(cw,ch),A=im.data;
@@ -210,14 +211,14 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     var sg=x.createLinearGradient(0,hz,0,h);if(nt){sg.addColorStop(0,"#26395F");sg.addColorStop(.25,"#14264A");sg.addColorStop(1,"#0A1530")}else{sg.addColorStop(0,"#A9CDEA");sg.addColorStop(.1,"#6BA6D8");sg.addColorStop(.45,"#3079BC");sg.addColorStop(1,"#2163A6")}x.fillStyle=sg;x.fillRect(0,hz,W,h-hz);
     for(var k=0;k<70;k++){var tt=Math.pow(k/70,1.8),yy=hz+2+tt*(h-hz),aa=(nt?.05:.13)*(.4+tt);x.fillStyle=nt?"rgba(160,180,230,"+aa+")":"rgba(255,255,255,"+aa+")";for(var s=0;s<8;s++){var sw=6+r()*36*(.3+tt);x.fillRect(r()*W,yy,sw,.5+tt*1.1)}}
     var hl=x.createLinearGradient(0,hz-3,0,hz+6);hl.addColorStop(0,"rgba(255,255,255,0)");hl.addColorStop(.5,nt?"rgba(150,170,220,.22)":"rgba(255,255,255,.6)");hl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=hl;x.fillRect(0,hz-3,W,9);
-    var Yh=[];for(X=0;X<=W;X++)Yh.push(hz);scRim(nx,Yh,rg,nt,.75);sea={hz:hz,gx:nt?w*.87:w*.78}}
+    var Yh=[];for(X=0;X<=W;X++)Yh.push(hz);scRim(nx,Yh,rg,nt,.75);if(S3&&nt)TL(nx,W,h,Yh.map(function(v){return v-2}));sea={hz:hz,gx:nt?w*.87:w*.78}}
   else{var F=nt?"#1B2648":"#ECEFF4";
     scLayer(fx,W,h,scRidge(W,h,9,.58,.09,"mtn"),nt?"#34416A":"#B3BED3",nt?"#26304F":"#CDD4E2",{rim:nt?"rgba(200,210,240,.25)":"rgba(255,255,255,.55)",mist:[F,.06]});
     var Ym=scRidge(W,h,15,.66,.07,"mtn");scLayer(fx,W,h,Ym,nt?"#3A2E44":"#C98F72",nt?"#2A2236":"#D9B49C",{rim:nt?"rgba(230,200,200,.2)":"rgba(255,236,220,.6)",mist:[F,.05,"B0"]});
     var Yn=scRidge(W,h,23,.74,.05,"mtn");var fg=nx.createLinearGradient(0,0,W,0);if(nt){fg.addColorStop(0,"#2A1E2C");fg.addColorStop(1,"#22202E")}else{fg.addColorStop(0,"#8A4436");fg.addColorStop(.35,"#94583C");fg.addColorStop(.65,"#864234");fg.addColorStop(1,"#946640")}
     scLayer(nx,W,h,Yn,"#000","#000",{});nx.globalCompositeOperation="source-atop";nx.fillStyle=fg;nx.fillRect(0,0,W,h);var dg=nx.createLinearGradient(0,Math.min.apply(null,Yn),0,h*.95);dg.addColorStop(0,"rgba(60,20,20,0)");dg.addColorStop(1,nt?"rgba(10,8,16,.6)":"rgba(70,32,28,.6)");nx.fillStyle=dg;nx.fillRect(0,0,W,h);nx.globalCompositeOperation="source-over";
     var AK=nt?[["#1C1420","#2A1E2C","#120C14","#3A2A3A"],["#1A1620","#28222E","#120C14","#383040"]]:[["#93362A","#B44A36","#4E2A22","#D97A5E"],["#A2552C","#C46E3A","#4E2A22","#E29A68"],["#A27A36","#C49A4C","#4E3622","#E2C07A"],["#4E5A3A","#626E46","#3A3020","#86955E"]];
-    scRim(nx,Yn,rg,nt,.8,0);scRow(nx,W,Yn,11,3.5,6.5,6,"ki",AK,2);scRow(nx,W,Yn,12,4,7,7,"ki",AK,8);scRow(nx,W,Yn,13,4.5,8,8,"ki",AK,15)}
+    scRim(nx,Yn,rg,nt,.8,0);scRow(nx,W,Yn,11,3.5,6.5,6,"ki",AK,2);scRow(nx,W,Yn,12,4,7,7,"ki",AK,8);scRow(nx,W,Yn,13,4.5,8,8,"ki",AK,15);if(S3&&nt)TL(nx,W,h,Yn)}
   SC_UP=0;return {far:scUp(far,W,h),near:scUp(near,W,h),sea:sea}}
 /* 夏の海の光る波：太陽（夜は月）の真下に、きらっと光っては消える短い光（奥ほど細かく・手前ほど広く） */
 function scGlints(n){var r=rnd(3),G=[];for(var i=0;i<n;i++){var u=r()+r()+r()-1.5;G.push({t:r(),o:u,f:1.2+r()*2.4,p:r()*6.283})}return G}
@@ -231,10 +232,10 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?
   var sky=lowc(w*NBD,h*NBD),sx=sky.getContext("2d");sx.scale(NBD,NBD);var g=sx.createLinearGradient(0,0,0,h);(nt?Z.n:Z.d).forEach(function(s){g.addColorStop(s[0],s[1])});sx.fillStyle=g;sx.fillRect(0,0,w,h);
   var hx0=w*.78,hy0=h*.08;
   if(nt){for(i=0;i<w*h/900;i++){var m=Math.pow(r(),3);sx.fillStyle="rgba(225,235,255,"+((.25+m*.7)*(1-.7*r()))+")";sx.beginPath();sx.arc(r()*w,Math.pow(r(),1.4)*h*.6,.25+m*.9,0,6.283);sx.fill()}
-    var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,60);mg.addColorStop(0,"rgba(230,236,255,.25)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);if(!(S3&&SEASON==="fuyu")){sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}else{
-      /* オーロラの帯：細い縦の光を、ゆるい波の上に重ねる（緑→上は紫） */
-      sx.save();sx.globalCompositeOperation="lighter";for(var ax=0;ax<w;ax+=1.5){var u=ax/w,cy=h*(.26+.05*Math.sin(u*5.2+1)+.025*Math.sin(u*13)),st=Math.pow(NZ(u*6,2,3),1.4)*(.45+.55*Math.sin(u*3.1416)),ln=h*(.07+.08*NZ(u*9,7,2));if(st<.05)continue;
-        var ag=sx.createLinearGradient(0,cy-ln,0,cy+ln*.35);ag.addColorStop(0,"rgba(150,110,255,0)");ag.addColorStop(.35,"rgba(140,120,255,"+(.16*st)+")");ag.addColorStop(.78,"rgba(90,235,190,"+(.5*st)+")");ag.addColorStop(1,"rgba(90,235,190,0)");sx.fillStyle=ag;sx.fillRect(ax,cy-ln,1.6,ln*1.35)}sx.restore();
+    var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,60);mg.addColorStop(0,"rgba(230,236,255,.25)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);if(!S3){sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}else{
+      /* オーロラの帯：細い縦の光を、ゆるい波の上に重ねる（緑→上は紫）・冬だけ */
+      if(SEASON==="fuyu"){sx.save();sx.globalCompositeOperation="lighter";for(var ax=0;ax<w;ax+=1.5){var u=ax/w,cy=h*(.26+.05*Math.sin(u*5.2+1)+.025*Math.sin(u*13)),st=Math.pow(NZ(u*6,2,3),1.4)*(.45+.55*Math.sin(u*3.1416)),ln=h*(.07+.08*NZ(u*9,7,2));if(st<.05)continue;
+        var ag=sx.createLinearGradient(0,cy-ln,0,cy+ln*.35);ag.addColorStop(0,"rgba(150,110,255,0)");ag.addColorStop(.35,"rgba(140,120,255,"+(.16*st)+")");ag.addColorStop(.78,"rgba(90,235,190,"+(.5*st)+")");ag.addColorStop(1,"rgba(90,235,190,0)");sx.fillStyle=ag;sx.fillRect(ax,cy-ln,1.6,ln*1.35)}sx.restore()}
       var mx=w*.8,my=h*.13,mh=sx.createRadialGradient(mx,my,0,mx,my,130);mh.addColorStop(0,"rgba(240,236,220,.38)");mh.addColorStop(.12,"rgba(220,228,255,.16)");mh.addColorStop(1,"rgba(220,228,255,0)");sx.fillStyle=mh;sx.fillRect(0,0,w,h*.6);
       var mm=sx.createRadialGradient(mx-4,my-4,1,mx,my,15);mm.addColorStop(0,"#FFFDF4");mm.addColorStop(1,"#E9E3CF");sx.fillStyle=mm;sx.beginPath();sx.arc(mx,my,15,0,6.283);sx.fill();
       sx.fillStyle="rgba(150,140,120,.18)";[[-5,-3,3.5],[4,4,2.6],[-2,6,1.8],[6,-6,1.6]].forEach(function(c){sx.beginPath();sx.arc(mx+c[0],my+c[1],c[2],0,6.283);sx.fill()})}}
@@ -254,7 +255,7 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?
     KC.sp={cb:bl(cr),pb:bl(pe),mb:bl(mo),c:cr,cd:crd,p:pe,pn:dk(pe),m:mo,mn:dk(mo),ho:glowDot(40,"#CFF27A"),mote:glowDot(20,"#FFF6D8"),sd:softDot(32),sb:fl(softDot(64),"blur(3px)")}}
   var P=[],SZ={sn:[1.1,3.4],c:[3.2,5.5],p:[3,4],m:[4,5],ho:[3.5,4],mote:[1.5,2.5]},VV={f:6,f2:4,sn:14,c:11,p:10,m:12,ho:0,mote:-2.5};
   Z.parts.forEach(function(q){var kd=q[0],per=q[1]*(kd==="f"||kd==="f2"?.8:.55);if(kd==="ho"&&!nt)return;if(kd==="mote"&&nt)return;
-    var n=Math.round(w*h/per);for(var i=0;i<n;i++){var z=r(),s2=SZ[kd];P.push({x:r()*w,y:kd==="ho"?h*(.5+r()*.35):r()*h,z:z,kind:kd,s:s2?s2[0]+z*s2[1]:.4+z*.9,v:VV[kd]*(.6+z),sp:r()*6.28,ss:(r()-.5)*1.6,ph:r()*6.28,ci:r()*5|0,bl:r()*6.28})}});
+    var n=Math.round(w*h/per*.6);for(var i=0;i<n;i++){var z=r(),s2=SZ[kd];P.push({x:r()*w,y:kd==="ho"?h*(.5+r()*.35):r()*h,z:z,kind:kd,s:s2?s2[0]+z*s2[1]:.4+z*.9,v:VV[kd]*(.6+z),sp:r()*6.28,ss:(r()-.5)*1.6,ph:r()*6.28,ci:r()*5|0,bl:r()*6.28})}});
   return KC[key]={sky:sky,ci:ci,far:far,near:near,SP:KC.sp,P:P,t:0,sea:SC.sea,G:SC.sea?scGlints(nt?90:160):null}}
 /* 傾き・マウスで景色が少しずれる（奥ほど動かない） */
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
@@ -285,8 +286,8 @@ function cPut(ck,Y){if(!window.caches||!Y.sky.toBlob)return;try{caches.open(CN).
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） */if((!KS.lt||s-KS.lt>=.03||RM)&&(RM||!SCR||Date.now()-SCR>180)){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
-function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.05,s-Y.t):0;Y.t=s;
+  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） *//* 12/6 22:02 owner「動かした時に止まるからラグい」：スクロール中に雪を止めるのをやめ、止まらず軽く降らせる（粒は下で減らした） */var sc=SCR&&Date.now()-SCR<180;if(!KS.lt||s-KS.lt>=(sc?.075:.03)||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
+function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.1,s-Y.t):0;Y.t=s;
   var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
   function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
   function tr(el,d){var p=L(d);el.style.transform="translate3d("+p[0].toFixed(2)+"px,"+p[1].toFixed(2)+"px,0)"}tr(KS.ci,.15);tr(KS.far,.3);tr(KS.near,.55);
