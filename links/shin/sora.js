@@ -81,6 +81,9 @@ function home(){var nv=D.getElementById("nav");if(!nv||nv.querySelector(".soho")
    月で季節が変わる（12〜2冬・3〜5春・6〜8夏・9〜11秋）。?kisetsu=haru などで見比べ（この端末で覚える）。夜は同じ景色の夜（星・月）。
    空が画面の外・タブが裏・動きを減らす設定の時は粒を止める */
 var SEASON=(function(){var m=new Date().getMonth()+1;return m<=2||m===12?"fuyu":m<=5?"haru":m<=8?"natsu":"aki"})();
+/* 12/6 21:45 owner「季節のやつ もっとオシャレに作り直してみせろ」「ロゴ暗くない？」→ 見本 ?sora3=1（この端末で覚える・?sora3=0 で外す）：
+   空を「冬の朝（青→淡い桃）」「冬の夜（オーロラの帯・大きな月・山すその街の灯）」に、雪を半分の細かさに、トップは景色を見せる余白と季節の一文、ロゴは白い丸の上に */
+var S3=0;try{var q3=location.search.match(/[?&]sora3=(0|1)/);if(q3)localStorage.setItem("tn_sora3",q3[1]);S3=localStorage.getItem("tn_sora3")==="1"}catch(e){}if(S3)H.classList.add("s3");
 try{(function(){var q=location.search.match(/[?&]kisetsu=(haru|natsu|aki|fuyu)/);if(q)localStorage.setItem("tn_kisetsu",q[1]);var v=localStorage.getItem("tn_kisetsu");if(v)SEASON=v})()}catch(e){}
 var SZN={
  fuyu:{d:[[0,'#6F98D3'],[.38,'#A9C4E8'],[.7,'#DCE7F5'],[1,'#F4F7FB']],n:[[0,'#03060F'],[.45,'#0A1530'],[.75,'#16284D'],[1,'#22385F']],
@@ -93,6 +96,7 @@ var SZN={
    far:['#B4BCC9','#ECEFF3'],near:['#9A9196','#E8E3E1'],farN:['#3A4868','#283450'],nearN:['#2A2230','#1E1A26'],cap:'#FBF3EA',capN:'#C8C0D8',cir:170,parts:[['m',9000],['f2',8000]]}};
 /* ノートの色：近い山のふちの細い線だけ（左→右に2色） */
 var RG={top:['#7FE0C8','#B7A4F2'],od:['#F6C66B','#F29E4C'],ie:['#2BB3A3','#3A86C8'],ka:['#9BE27A','#2BB38A'],kt:['#C9A8FF','#8F6BE8']};
+if(S3){SZN.fuyu.d=[[0,'#7EA2D6'],[.32,'#B3CAEA'],[.6,'#E2E6F3'],[.8,'#F5E3E7'],[1,'#FBF3F1']];SZN.fuyu.n=[[0,'#02061A'],[.42,'#0A1636'],[.72,'#182A57'],[1,'#2E3C6C']];SZN.fuyu.parts=[['f',1800],['sn',7600]]}
 var NBD=1;
 function lowc(w,h){var c=D.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 function rnd(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -182,7 +186,10 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     var TF=nt?[["#0B1426","#122039","#6F82B0"]]:[["#1E3440","#2B4552","#FFFFFF"],["#21383F","#2F4A4E","#F6F9FF"]],TFar=nt?[["#1A2847","#22325A","#5A6C98"]]:[["#7D93AC","#8FA4BA","#F2F6FC"]];
     scRim(nx,Yn,rg,nt,.7,0);
     scFirs(fx,W,Y2.map(function(v){return v+h*.012}),31,1.6,2.6,4,TFar,function(X){return NZ(X*.015,3,2)<.5});
-    scFirs(nx,W,Yn,4,4,8.5,8,TF,function(X){return NZ(X*.02,1,2)<.4});scFirs(nx,W,Yn.map(function(v){return v+6}),6,6,12,11,TF,function(X){return NZ(X*.022,5,2)<.52})}
+    scFirs(nx,W,Yn,4,4,8.5,8,TF,function(X){return NZ(X*.02,1,2)<.4});scFirs(nx,W,Yn.map(function(v){return v+6}),6,6,12,11,TF,function(X){return NZ(X*.022,5,2)<.52})
+    if(S3&&nt){/* 山すその街の灯（TOWN NOTE の「街」）：ところどころ集まって、あたたかい色で小さく光る */var rl=rnd(91);nx.save();nx.globalCompositeOperation="lighter";
+      for(var lx=0;lx<W;lx+=3){var den=NZ(lx*.008,4,2);if(den<.38||rl()>(den-.3)*1.3)continue;var ly=Yn[Math.min(Yn.length-1,lx|0)]-3-rl()*rl()*h*.07,lr=.5+rl()*.8,lc=rl()<.8?"255,200,130":"210,225,255";
+        var lg=nx.createRadialGradient(lx,ly,0,lx,ly,lr*7);lg.addColorStop(0,"rgba("+lc+",.3)");lg.addColorStop(1,"rgba("+lc+",0)");nx.fillStyle=lg;nx.fillRect(lx-lr*7,ly-lr*7,lr*14,lr*14);nx.fillStyle="rgba("+lc+",.95)";nx.beginPath();nx.arc(lx,ly,lr*.7,0,6.283);nx.fill()}nx.restore()}}
   else if(season==="haru"){var F=nt?"#262A48":"#F3E4EC";
     scLayer(fx,W,h,scRidge(W,h,7,.6,.08,"mtn"),nt?"#3E4466":"#C8CBE4",nt?"#2E3454":"#DCD6EA",{rim:nt?"rgba(220,210,240,.25)":"rgba(255,255,255,.6)",mist:[F,.07]});
     var Ym=scRidge(W,h,13,.68,.045,"roll");scLayer(fx,W,h,Ym,nt?"#3A3650":"#E6CDDC",nt?"#2A2840":"#EBD9E3",{rim:nt?"rgba(230,210,235,.25)":"rgba(255,255,255,.7)",mist:[F,.05]});
@@ -218,13 +225,19 @@ function scGlint(BX,sea,w,h,s,nt,G){for(var i=0;i<G.length;i++){var g=G[i],t=Mat
   var wd=2+t*12;BX.globalAlpha=a*(nt?.7:.95)*(1-.4*t);BX.fillStyle=nt?"#E6ECFF":"#FFFFFF";BX.fillRect(x-wd/2,y,wd,.7+t*1.3)}BX.globalAlpha=1}
 
 var KC={};
-function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(nt?"n":"d")+K+w+"x"+h;if(KC[key])return KC[key];var r=rnd(42),i,j;
+function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?"n":"d")+K+w+"x"+h;if(KC[key])return KC[key];var r=rnd(42),i,j;
   /* 12/2 owner「HP最初開いた時にラグい」：前に描いた空の4枚（スマホに覚えさせた物）があれば、描き直さずにそのまま使う */
   if(C){var bm=function(b){var o=lowc(b.width,b.height);o.getContext("2d").drawImage(b,0,0);return o},sky=bm(C.sky),ci=bm(C.ci),far=bm(C.far),near=bm(C.near),SC={far:far,near:near,sea:null}}else{
   var sky=lowc(w*NBD,h*NBD),sx=sky.getContext("2d");sx.scale(NBD,NBD);var g=sx.createLinearGradient(0,0,0,h);(nt?Z.n:Z.d).forEach(function(s){g.addColorStop(s[0],s[1])});sx.fillStyle=g;sx.fillRect(0,0,w,h);
   var hx0=w*.78,hy0=h*.08;
   if(nt){for(i=0;i<w*h/900;i++){var m=Math.pow(r(),3);sx.fillStyle="rgba(225,235,255,"+((.25+m*.7)*(1-.7*r()))+")";sx.beginPath();sx.arc(r()*w,Math.pow(r(),1.4)*h*.6,.25+m*.9,0,6.283);sx.fill()}
-    var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,60);mg.addColorStop(0,"rgba(230,236,255,.25)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}
+    var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,60);mg.addColorStop(0,"rgba(230,236,255,.25)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);if(!(S3&&SEASON==="fuyu")){sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}else{
+      /* オーロラの帯：細い縦の光を、ゆるい波の上に重ねる（緑→上は紫） */
+      sx.save();sx.globalCompositeOperation="lighter";for(var ax=0;ax<w;ax+=1.5){var u=ax/w,cy=h*(.26+.05*Math.sin(u*5.2+1)+.025*Math.sin(u*13)),st=Math.pow(NZ(u*6,2,3),1.4)*(.45+.55*Math.sin(u*3.1416)),ln=h*(.07+.08*NZ(u*9,7,2));if(st<.05)continue;
+        var ag=sx.createLinearGradient(0,cy-ln,0,cy+ln*.35);ag.addColorStop(0,"rgba(150,110,255,0)");ag.addColorStop(.35,"rgba(140,120,255,"+(.16*st)+")");ag.addColorStop(.78,"rgba(90,235,190,"+(.5*st)+")");ag.addColorStop(1,"rgba(90,235,190,0)");sx.fillStyle=ag;sx.fillRect(ax,cy-ln,1.6,ln*1.35)}sx.restore();
+      var mx=w*.8,my=h*.13,mh=sx.createRadialGradient(mx,my,0,mx,my,130);mh.addColorStop(0,"rgba(240,236,220,.38)");mh.addColorStop(.12,"rgba(220,228,255,.16)");mh.addColorStop(1,"rgba(220,228,255,0)");sx.fillStyle=mh;sx.fillRect(0,0,w,h*.6);
+      var mm=sx.createRadialGradient(mx-4,my-4,1,mx,my,15);mm.addColorStop(0,"#FFFDF4");mm.addColorStop(1,"#E9E3CF");sx.fillStyle=mm;sx.beginPath();sx.arc(mx,my,15,0,6.283);sx.fill();
+      sx.fillStyle="rgba(150,140,120,.18)";[[-5,-3,3.5],[4,4,2.6],[-2,6,1.8],[6,-6,1.6]].forEach(function(c){sx.beginPath();sx.arc(mx+c[0],my+c[1],c[2],0,6.283);sx.fill()})}}
   else{var hg=sx.createRadialGradient(hx0,hy0,0,hx0,hy0,w*.75);hg.addColorStop(0,"rgba(255,255,255,.95)");hg.addColorStop(.06,"rgba(255,253,245,.55)");hg.addColorStop(.35,"rgba(255,250,240,.12)");hg.addColorStop(1,"rgba(255,250,240,0)");sx.fillStyle=hg;sx.fillRect(0,0,w,h);
     if(Z.glare){var gg=sx.createRadialGradient(hx0,hy0,0,hx0,hy0,w*.5);gg.addColorStop(0,"rgba(255,255,255,1)");gg.addColorStop(.1,"rgba(255,255,255,.5)");gg.addColorStop(1,"rgba(255,255,255,0)");sx.fillStyle=gg;sx.fillRect(0,0,w,h)}
     if(Z.haze){var hz=sx.createLinearGradient(0,h*.45,0,h*.75);hz.addColorStop(0,"rgba(250,226,234,0)");hz.addColorStop(1,"rgba(250,226,234,.35)");sx.fillStyle=hz;sx.fillRect(0,h*.45,w,h*.3)}}
@@ -262,7 +275,7 @@ function build(w,h,nt,C,ck){box.innerHTML="";
   if(!raf)raf=requestAnimationFrame(tick)}
 /* 空の4枚をスマホに覚えさせる（Cache Storage・その日・季節・昼夜・ページの種類・画面の幅ごと。日が変わったら古い物は消す） */
 var PT=0,CN="sora-v2",LAYS=["sky","ci","far","near"];
-function SCK(w,h,nt){var d=new Date();return "/__sora/"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+"/"+SEASON+(nt?"n":"d")+"-"+K+"-"+w+"x"+h+"@"+NBD}
+function SCK(w,h,nt){var d=new Date();return "/__sora/"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+"/"+SEASON+(S3?"3":"")+(nt?"n":"d")+"-"+K+"-"+w+"x"+h+"@"+NBD}
 function cGet(ck,cb){var done=0,fin=function(C){if(!done){done=1;cb(C)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},700);
   try{caches.open(CN).then(function(c){return Promise.all(LAYS.map(function(n){return c.match(ck+"/"+n)}))}).then(function(R){if(R.some(function(x){return !x}))return null;
     return Promise.all(R.map(function(x){return x.blob()})).then(function(B){return Promise.all(B.map(function(b){return createImageBitmap(b)}))}).then(function(I){var C={};LAYS.forEach(function(n,i){C[n]=I[i]});return C})}).then(fin,function(){fin(null)})}catch(e){fin(null)}}
@@ -396,7 +409,8 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
   var d=S_.data,rn=(S_.reg&&S_.reg.n)||"関西",ph=(d.od.ph||[])[0],AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
    wd=["SUN","MON","TUE","WED","THU","FRI","SAT"],t=new Date(),dt=wd[t.getDay()]+" "+(t.getMonth()+1)+"."+t.getDate()+" — "+(rn==="関西"?"KANSAI":"KANTO");
   function door(k,en,ttl,line,live,href,bg){return '<a class="sod" href="'+href+'" style="--a:'+COL[k][0]+'">'+bg+'<i class="sog"></i><span class="son"><i></i>'+en+'</span><h3>'+ttl+'</h3><p>'+line+'</p><span class="sol"><span>'+live+'</span><span class="sga">'+AR+'</span></span></a>'}
-  var h='<section class="sodr"><p class="soe">'+dt+'</p><h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div></div><div class="smn" id="smn"></div><div class="sods">'+
+  var SQ={fuyu:["冬の"+rn+"、","今週はどこへ。"],haru:["春の"+rn+"、","今週はどこへ。"],natsu:["夏の"+rn+"、","今週はどこへ。"],aki:["秋の"+rn+"、","今週はどこへ。"]}[SEASON];
+  var h='<section class="sodr"><p class="soe">'+dt+'</p>'+(S3?'<p class="soq">'+SQ[0]+'<br>'+SQ[1]+'</p>':'')+'<h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div></div><div class="smn" id="smn"></div><div class="sods">'+
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
    door("ka","SHOPPING","おかいもの","水・お米・洗剤を、いちばん安い店で買う","<b>"+d.kau.n+"</b>種類 ・ 楽天 Yahoo! Amazon","/okaimono",'<canvas data-s="ka"></canvas>')+
@@ -410,6 +424,10 @@ css.textContent+="\n"+[
 "html.sotop #main>*:not(.sodr):not(.ix){display:none}",
 ".sodr{position:relative;z-index:2;padding:0 16px;max-width:560px;margin:0 auto}",
 ".soe{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.9;text-shadow:0 0 6px var(--sora-halo),0 0 2px var(--sora-halo)}",
+/* 見本 ?sora3=1：景色を見せる余白・季節の一文（明朝）・ロゴは丸い白地の上に */
+"html.s3 .soe{margin-top:44px}html.s3 .soq{margin:4px 0 132px;font:500 30px/1.32 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.06em;color:#1d1d1f;text-shadow:0 1px 18px rgba(255,255,255,.9)}html.nt.s3 .soq{color:#f5f5f7;text-shadow:0 0 22px rgba(120,160,255,.45)}",
+"@media (min-width:1000px){html.s3 .soe{margin-top:60px}html.s3 .soq{font-size:42px;margin-bottom:70px}}",
+"html.s3 .brand img{box-sizing:border-box;width:44px!important;height:44px!important;padding:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#fff 62%,#FFF4EC 100%);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 18px -6px rgba(40,60,120,.45)}html.nt.s3 .brand img{content:url(/assets/logo-s.png?v=2);box-shadow:0 0 0 1px rgba(255,236,210,.8),0 0 22px 2px rgba(255,214,160,.45)}",
 ".soh1{font-weight:600;font-size:clamp(24px,7vw,30px);line-height:1.25;margin:0;text-shadow:0 0 18px var(--sora-halo)}",
 ".sodr .sold{margin:10px 0 0;font-size:14px;opacity:.85;text-shadow:0 0 14px var(--sora-halo)}",
 ".sods{display:grid;gap:14px;margin-top:22px}",
@@ -435,7 +453,7 @@ css.textContent+="\n"+[
 ".svw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:10px 0 4px}.svw .svb{margin:0}",
 ".svc{position:relative}.svc summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(127,127,140,.35);background:rgba(255,255,255,.9);color:#1d1d1f;font-size:14px;font-weight:600;cursor:pointer}.svc summary::-webkit-details-marker{display:none}",
 ".svc>summary{height:40px!important;min-height:0!important;margin:0!important;padding:0 16px!important;border:1px solid rgba(127,127,140,.35)!important;box-shadow:none!important}.svc>summary::after,.svc>summary::before{display:none!important;content:none!important}",
-".svc>div a{color:#1d1d1f!important;opacity:1!important}html.nt .svc>div a{color:#f5f5f7!important}",
+".svc>div a,html body .svw .svc>div a{color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;opacity:1!important}html.nt .svc>div a,html.nt body .svw .svc>div a{color:#f5f5f7!important;-webkit-text-fill-color:#f5f5f7!important}",
 ".svc summary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}",
 ".svc>div{position:absolute;z-index:30;left:0;top:46px;min-width:220px;padding:8px;border-radius:16px;background:#fff;color:#1d1d1f;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);display:flex;flex-direction:column}",
 ".svc>div a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:inherit!important;text-decoration:none;font-size:15px;font-weight:600}.svc>div a:active{background:rgba(127,127,140,.12)}.svc>div small{padding:6px 12px 4px;font-size:12px;opacity:.65;line-height:1.5}",
