@@ -561,3 +561,9 @@ e6a2715a	200	6850	text/html; charset=utf-8	https://kansai.townnote.app/about
 c947e81e	ERR	HTTP Error 429: Too Many Requests		https://kanto.townnote.app/cake
 8e42bfa2	ERR	HTTP Error 429: Too Many Requests		https://kansai.townnote.app/christmas
 024d4691	ERR	HTTP Error 429: Too Many Requests		https://kanto.townnote.app/hatsuuri
+0c945b43	200	59	text/plain; charset=utf-8	https://townnote.pages.dev/ads.txt
+1cb7a401	200	59	text/plain; charset=utf-8	https://lifenote-kanto.pages.dev/ads.txt
+409f0097	200	53	text/html; charset=utf-8	https://townnote.pages.dev/google89ea47473ae57497.html
+303b489a	200	13061	text/html; charset=utf-8	https://kansai.townnote.app/cake
+b08a85e8	200	192611	text/html; charset=utf-8	https://kanto.townnote.app/odekake
+72789fd8	200	59	text/plain; charset=utf-8	https://kansai.townnote.app/ads.txt
