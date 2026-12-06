@@ -1091,17 +1091,21 @@
 "_nosm": [],
 "関東": {
 "dirs": {
-"christmas": 20,
+"christmas": 19,
 "hatsuuri": 2,
-"kaiten": 461,
+"kaiten": 462,
 "nenmatsu": 69,
-"o": 286,
+"o": 290,
 "toshikoshi": 20
 },
 "pages": {
 "/akiya-ranking": {
 "k": "rows",
 "n": 289
+},
+"/cake": {
+"k": "items",
+"n": 10
 },
 "/chika-kanto": {
 "k": "rows",
@@ -1113,7 +1117,7 @@
 },
 "/christmas": {
 "k": "items",
-"n": 37
+"n": 36
 },
 "/fudosan-list": {
 "k": "towns",
@@ -1132,36 +1136,36 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 27
+"n": 29
 },
 "/ikura": {},
 "/illumination": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/illumination-chiba": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/illumination-kanagawa": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/illumination-muryo": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/illumination-saitama": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/illumination-tokyo": {
 "k": "items",
-"n": 97
+"n": 98
 },
 "/ima": {
 "k": "items",
-"n": 218
+"n": 221
 },
 "/jikka": {
 "k": "tw",
@@ -1215,7 +1219,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 482
+"n": 483
 },
 "/kawaru": {
 "k": "items",
@@ -1244,35 +1248,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 180
+"n": 184
 },
 "/okaimono": {
 "at": "2026-12-06",
@@ -1367,7 +1371,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 126
+"n": 128
 },
 "/toshikoshi": {
 "k": "items",
@@ -1375,13 +1379,13 @@
 },
 "/uru": {}
 },
-"sitemap": 1020
+"sitemap": 1025
 },
 "関西": {
 "dirs": {
 "christmas": 26,
 "jikka": 1,
-"kaiten": 273,
+"kaiten": 275,
 "nenmatsu": 49,
 "o": 271,
 "toshikoshi": 2
@@ -1390,6 +1394,10 @@
 "/akiya-ranking": {
 "k": "rows",
 "n": 181
+},
+"/cake": {
+"k": "items",
+"n": 7
 },
 "/chika-kansai": {
 "k": "rows",
@@ -1401,7 +1409,7 @@
 },
 "/christmas": {
 "k": "items",
-"n": 38
+"n": 37
 },
 "/fudosan-list": {
 "k": "towns",
@@ -1424,28 +1432,28 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 23
+"n": 24
 },
 "/ikura": {},
 "/illumination": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/illumination-hyogo": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/illumination-kyoto": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/illumination-muryo": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/illumination-osaka": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/ima": {
 "k": "items",
@@ -1499,7 +1507,7 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 290
+"n": 291
 },
 "/kawaru": {
 "k": "items",
@@ -1553,12 +1561,12 @@
 "/okaimono": {
 "at": "2026-12-06",
 "k": "cats",
-"n": 81
+"n": 82
 },
 "/otoku": {},
 "/ranking": {
 "k": "items",
-"n": 67
+"n": 68
 },
 "/sagasu": {
 "k": "rows",
@@ -1566,7 +1574,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 89
+"n": 88
 },
 "/toshikoshi": {
 "k": "items",
@@ -1574,7 +1582,7 @@
 },
 "/uru": {}
 },
-"sitemap": 707
+"sitemap": 710
 }
 }
 }
