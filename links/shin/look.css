@@ -644,3 +644,14 @@ html.lk-a .mu .pn{background:#FBFBFD!important;-webkit-backdrop-filter:none!impo
 html.lk-a.nt .mu .pn{background:#0E1424!important}
 /* 12/4 owner「夜に変えて朝に戻したらバグる・昔のグラデーションの背景まだ残ってるの？」：空（sora）のあるページでは昔のぼかしの色の玉（.lk-bg）を出さない（重さも減る） */
 html.sora .lk-bg{display:none!important}
+
+/* 12/6 owner「PCもお洒落に見やすく」：PCではスマホ用の下の黒いバーが画面の下の真ん中に浮いていた → 横1000以上は上の横一列のすりガラスのメニューに（ロゴと昼夜の間）。前の土台のページ（html.sk・横680の1列）は上に置くとロゴに重なるので下のまま */
+@media (min-width:1000px){
+ html:not(.sk) .nav{top:12px;bottom:auto;max-width:660px;height:46px;padding:4px;border-radius:16px;background:rgba(22,19,15,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+ html:not(.sk) .nav.hide{transform:translateY(calc(-100% - 24px))}
+ html:not(.sk) .nav>a{flex:1 1 auto!important;flex-direction:row!important;gap:7px;height:38px;white-space:nowrap;min-width:0;padding:0 10px!important}
+ html:not(.sk) .nav>a svg{width:17px;height:17px;flex:none}
+ html:not(.sk) .nav>a span{font-size:13px!important;white-space:nowrap}
+ html:not(.sk) .nav .mn{flex:none!important;flex-direction:row!important;gap:7px;height:38px;width:auto!important;padding:0 14px!important;border-radius:12px!important}
+ html:not(.sk) .nav .mn span{font-size:12px!important}
+}
