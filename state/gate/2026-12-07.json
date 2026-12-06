@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-07",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "平野と志紀、1日の差は133人。1年で100人縮まりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "466d868b2c7f655b",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "心斎橋PARCOに「LE SSERAFIM」のポップアップ、12/9（水）〜12/20（日）",
+   "bad": [],
+   "warn": [],
+   "digest": "19ce44732e859653",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "京都市の中古一戸建て、7〜9月の平均は3,090万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "09b41cad516487d5",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "今夜12/7（月）も、和歌山マリーナシティが17時から光ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "d89aedf504679f0c",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "梅田・グラングリーン大阪に「COACH」のホリデーポップアップ、12/16（水）〜12/27（日）",
+   "bad": [],
+   "warn": [],
+   "digest": "305f26405c63d85d",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "神戸・JR六甲道駅直結のプリコ六甲道に「暮らしの雑貨店 LEAF」、12/11（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "b883b29840257d22",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/15（火）、グランフロント大阪の南館7階に「赤坂うまや」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "075c895819d56531",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "神戸阪急に「リサとガスパール」の期間限定ショップ、12/16（水）〜12/25（金）",
+   "bad": [],
+   "warn": [],
+   "digest": "2b449d81eb62bc83",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "12/11（金）、JR六甲道駅直結のプリコ六甲道に「LEAF」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "684f167779df398b",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "今週末も、心斎橋PARCOで「LE SSERAFIM」のポップアップ。",
+   "bad": [],
+   "warn": [],
+   "digest": "f4517d1b65cada0b",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "12/19（土）、ヒルトンプラザ イーストに「イマーシブジャーニー」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "af44e68d379f0dad",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "和歌山・イオンモール和歌山に「サンキューマート」、12/12（土）〜12/29（火）の期間限定",
+   "bad": [],
+   "warn": [],
+   "digest": "2b3b2e952ff41c49",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "近鉄郡山の乗り降りは1日1万5,929人。となりの九条の約4倍です。",
+   "bad": [],
+   "warn": [],
+   "digest": "1a240d513908efa0",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "大阪・あべのハルカスの「ミズノショップ近鉄あべのハルカス」が、12/25（金）で閉店",
+   "bad": [],
+   "warn": [],
+   "digest": "e3cb0c909ac61bcc",
+   "x": true,
+   "th": false
+  }
+ }
+}
