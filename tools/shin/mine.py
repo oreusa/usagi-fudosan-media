@@ -61,7 +61,13 @@ def build(od_items, kai_items, towns, td, path):
         for x in L:
             add(x, kind, [x["t"], x.get("sp") or "/kaiten", x.get("d", "")], cap)
     tw = [[t["n"], t["p"], t.get("id", ""), t.get("r8")] for t in towns]
-    json.dump({"td": td, "tw": tw, "d": D}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # 12/6 1件ページの「この近くで、ほかに」：ページ → 街（無ければ府県）
+    W = {}
+    for x in kai_items:
+        if x.get("sp"): W[x["sp"]] = town(x) or ("@" + x.get("p", ""))
+    for x in od_items:
+        if x.get("o"): W["/o/" + x["o"]] = town(x) or ("@" + x.get("p", ""))
+    json.dump({"td": td, "tw": tw, "d": D, "w": W}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return len(D)
 
 
