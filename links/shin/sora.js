@@ -328,7 +328,15 @@ function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten
  var b=D.createElement("button");b.type="button";b.className="svb";
  function on(){return svGet().some(function(x){return x.u===p})}
  function draw(){var o=on();b.classList.toggle("on",o);b.setAttribute("aria-pressed",o);b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>'+(o?"保存しました（トップに出ます）":"保存する")+'</span>'}
- b.onclick=function(){var L=svGet().filter(function(x){return x.u!==p});if(!on())L.push(it);svPut(L);draw()};draw();h.insertAdjacentElement("afterend",b)}
+ b.onclick=function(){var L=svGet().filter(function(x){return x.u!==p});if(!on())L.push(it);svPut(L);draw()};draw();
+ /* 12/6 カレンダーに入れる：7日までの催しは期間ごと・長い催しは最終日に「きょうまで」・お店は開店の日 */
+ var W=D.createElement("span");W.className="svw";W.appendChild(b);
+ if(it.s&&it.e&&it.e>=new Date().toISOString().slice(0,10)){var ds=function(x){return x.replace(/-/g,"")},nx=function(x){var d=new Date(x+"T00:00:00");d.setDate(d.getDate()+1);return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)},
+  long=(new Date(it.e)-new Date(it.s))/864e5>7,s0=long?it.e:it.s,tt=it.t+(it.k==="k"?" 開店":long?"（最終日）":""),
+  url=location.origin+p,gq="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(tt)+"&dates="+ds(s0)+"/"+nx(it.e)+"&details="+encodeURIComponent(url);
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//note//cal//JA","BEGIN:VEVENT","UID:"+p.replace(/\W/g,"")+"@note","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+ds(s0),"DTEND;VALUE=DATE:"+nx(it.e),"SUMMARY:"+tt.replace(/[,;]/g," "),"DESCRIPTION:"+url,"URL:"+url,"BEGIN:VALARM","TRIGGER:-PT15H","ACTION:DISPLAY","DESCRIPTION:"+tt.replace(/[,;]/g," "),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var c=D.createElement("details");c.className="svc";c.innerHTML='<summary><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>カレンダーに入れる</span></summary><div><a href="'+gq+'" target="_blank" rel="noopener">Googleカレンダー</a><a href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)+'" download="'+p.split("/").pop()+'.ics">iPhone・そのほか</a><small>'+(long?"長い催しなので、最終日に入ります。前の日の夕方にお知らせが出ます。":"前の日の夕方にお知らせが出ます。")+'</small></div>';W.appendChild(c)}
+ h.insertAdjacentElement("afterend",W)}
 function saved(){var M=D.querySelector(".sodr");if(!M)return;var T=new Date(),f=function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)},td=f(T),tm=f(new Date(T.getTime()+864e5));
  var L=svGet().filter(function(x){return !x.e||x.e>=td});if(!L.length)return;L.sort(function(a,b){return(a.s&&a.s>td?a.s:td).localeCompare(b.s&&b.s>td?b.s:td)||(a.e||"").localeCompare(b.e||"")});
  function md(s){return +s.slice(5,7)+"/"+(+s.slice(8,10))}
@@ -412,6 +420,14 @@ css.textContent+="\n"+[
 ".sga svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
 ".sohi{margin:18px 0 8px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid rgba(29,29,31,.1);font-size:13px;line-height:1.7}",
 "html.nt .sohi{background:rgba(22,22,34,.62);border-color:rgba(255,255,255,.12)}",
+".svw{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:10px 0 4px}.svw .svb{margin:0}",
+".svc{position:relative}.svc summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(127,127,140,.35);background:rgba(255,255,255,.9);color:#1d1d1f;font-size:14px;font-weight:600;cursor:pointer}.svc summary::-webkit-details-marker{display:none}",
+".svc>summary{height:40px!important;min-height:0!important;margin:0!important;padding:0 16px!important;border:1px solid rgba(127,127,140,.35)!important;box-shadow:none!important}.svc>summary::after,.svc>summary::before{display:none!important;content:none!important}",
+".svc>div a{color:#1d1d1f!important;opacity:1!important}html.nt .svc>div a{color:#f5f5f7!important}",
+".svc summary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}",
+".svc>div{position:absolute;z-index:30;left:0;top:46px;min-width:220px;padding:8px;border-radius:16px;background:#fff;color:#1d1d1f;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);display:flex;flex-direction:column}",
+".svc>div a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:inherit!important;text-decoration:none;font-size:15px;font-weight:600}.svc>div a:active{background:rgba(127,127,140,.12)}.svc>div small{padding:6px 12px 4px;font-size:12px;opacity:.65;line-height:1.5}",
+"html.nt .svc summary{background:rgba(20,20,32,.8);color:#f5f5f7}html.nt .svc>div{background:#1c1c28;color:#f5f5f7}",
 ".svb{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(224,69,123,.45);background:rgba(255,255,255,.9);color:#B0245A;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}",
 ".svb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.svb.on{background:#E0457B;border-color:#E0457B;color:#fff}.svb.on svg{fill:currentColor}",
 "html.nt .svb{background:rgba(20,20,32,.8);color:#FF8FB5;border-color:rgba(255,143,181,.5)}html.nt .svb.on{background:#E0457B;color:#fff}",
