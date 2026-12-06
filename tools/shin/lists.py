@@ -206,6 +206,9 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
           '美容・からだ': '#B7862A', '遊び・体験': '#3B5BA5', '車・家電': '#4F6681', '施設': '#6F8C68', 'その他': '#6E6E73'}
     _op = os.path.join(R, 'tools/kaiten/ogp.json')
     OGP = json.load(open(_op, encoding='utf-8')) if os.path.exists(_op) else {}
+    # 12/6 PC で見たら「店舗検索」の文字だけの絵（サイト共通の絵）が開店の写真に出ていた → サイト全体で使い回しの絵（ogp.png・shop.jpg・logo など）や、2店以上で同じ絵は使わない
+    import collections as _co; _ogc = _co.Counter(v.get('img') for v in OGP.values() if isinstance(v, dict) and v.get('img'))
+    OGP = {k: v for k, v in OGP.items() if isinstance(v, dict) and v.get('img') and _ogc[v['img']] < 2 and not re.search(r'/(common|shared|share|icon|logo)[^/]*/|/(shop|logo|default|noimage|no_image|ogp_comimg)[^/]*\.(png|jpe?g|webp|gif)(\?|$)', v['img'], re.I)}
     def _intro(d, n):
         import unicodedata as _u
         d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _u.normalize('NFKC', d or '')).strip()
