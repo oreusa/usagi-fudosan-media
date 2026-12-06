@@ -318,6 +318,25 @@ function doorSkyC(c){var r=c.getBoundingClientRect(),W=r.width,H=r.height,dp=Mat
   cOne(ck,function(b){if(b){var x=size(c,W,H,dp);x.drawImage(b,0,0,W,H)}else{doorSky(c);setTimeout(function(){if(c.toBlob&&window.caches)c.toBlob(function(bl){if(bl)caches.open(CN).then(function(q){q.put(ck,new Response(bl,{headers:{"Content-Type":"image/png"}}))}).catch(function(){})},"image/png")},900)}})}
 function cOne(ck,cb){var done=0,fin=function(v){if(!done){done=1;cb(v)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},500);
   try{caches.open(CN).then(function(c){return c.match(ck)}).then(function(r){return r?r.blob().then(function(b){return createImageBitmap(b)}):null}).then(fin,function(){fin(null)})}catch(e){fin(null)}}
+/* 12/6 保存したもの：1件ページ（/o/・/kaiten/）の「保存」→ トップに 近い日順で「あしたから・あしたまで・あした開店」（この端末だけ・tn_saved） */
+function svGet(){try{return JSON.parse(localStorage.getItem("tn_saved")||"[]")}catch(e){return[]}}
+function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80)))}catch(e){}}
+function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/([\w-]+)$/.exec(p),h=D.querySelector("h1");if(!m||!h||D.querySelector(".svb"))return;
+ var it={u:p,t:((h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent)||"").replace(/\s*(\d{4}\s*)?日程・場所.*$/,"").trim().slice(0,60),k:m[1]==="o"?"o":"k"};
+ if(it.k==="k"){var d=/^(\d{4})(\d{2})(\d{2})/.exec(m[2]);if(d)it.s=it.e=d[1]+"-"+d[2]+"-"+d[3]}
+ else[].some.call(D.querySelectorAll('script[type="application/ld+json"]'),function(sc){try{var j=JSON.parse(sc.textContent),g=j["@graph"]||[j];return g.some(function(x){if(x["@type"]==="Event"&&x.startDate){it.s=x.startDate.slice(0,10);it.e=(x.endDate||x.startDate).slice(0,10);return true}})}catch(e){}});
+ var b=D.createElement("button");b.type="button";b.className="svb";
+ function on(){return svGet().some(function(x){return x.u===p})}
+ function draw(){var o=on();b.classList.toggle("on",o);b.setAttribute("aria-pressed",o);b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>'+(o?"保存しました（トップに出ます）":"保存する")+'</span>'}
+ b.onclick=function(){var L=svGet().filter(function(x){return x.u!==p});if(!on())L.push(it);svPut(L);draw()};draw();h.insertAdjacentElement("afterend",b)}
+function saved(){var M=D.querySelector(".sodr");if(!M)return;var T=new Date(),f=function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)},td=f(T),tm=f(new Date(T.getTime()+864e5));
+ var L=svGet().filter(function(x){return !x.e||x.e>=td});if(!L.length)return;L.sort(function(a,b){return(a.s&&a.s>td?a.s:td).localeCompare(b.s&&b.s>td?b.s:td)||(a.e||"").localeCompare(b.e||"")});
+ function md(s){return +s.slice(5,7)+"/"+(+s.slice(8,10))}
+ function tag(x){if(x.k==="k")return x.s===td?["きょう開店",1]:x.s===tm?["あした開店",1]:x.s>td?[md(x.s)+" 開店",0]:["開店しました",0];
+  if(x.s&&x.s===tm)return["あしたから",1];if(x.e===td)return["きょうまで",1];if(x.e===tm)return["あしたまで",1];if(x.s&&x.s>td)return[md(x.s)+"から",0];return[x.e?md(x.e)+"まで":"開催中",0]}
+ var E=function(z){return String(z||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var h='<div class="smh"><span class="son"><i style="--a:#E0457B"></i>SAVED</span><span class="svn">'+L.length+'件</span></div><h2 class="smn1">保存したもの</h2>'+L.slice(0,6).map(function(x){var g=tag(x);return '<a class="smr" href="'+E(x.u)+'"><span><b>'+E(x.t)+'</b><small>'+(x.k==="k"?"お店":"おでかけ")+'</small></span><em class="svt'+(g[1]?" hot":"")+'">'+g[0]+'</em></a>'}).join("")+'<p class="svp">この端末だけに残ります。前の日になると「あしたから」と出ます。</p>';
+ var B=D.createElement("div");B.className="smn svd";B.innerHTML=h;var mn=D.getElementById("smn");mn?mn.insertAdjacentElement("afterend",B):M.appendChild(B)}
 /* 12/6 まとめて検索：店・おでかけ・街・年末年始のごみを1つの箱で（/shin/q.json は押した時だけ読む） */
 function qbox(){var W=D.getElementById("sq");if(!W)return;var I=W.querySelector("input"),R=W.querySelector(".sqr"),Q=null,ld=0,tm=0;
  var KN={k:["お店",COL.kt[0]],o:["おでかけ",COL.od[0]],m:["街の家と土地",COL.ie[0]],g:["年末年始のごみ",COL.ka[0]]};
@@ -364,7 +383,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",'<canvas data-s="kt"></canvas>')+
    '</div><div class="sohi"><b>はじめての方へ</b><br>'+S_.reg.brand+' は、'+rn+'のくらしを4冊のノートにまとめたサイトです。空は季節で変わります。迷ったら、下のバーの「ホーム」でいつでもここに戻れます。</div></section>';
   M.insertBefore(D.createRange().createContextualFragment(h),M.firstChild);H.classList.add("sotop");
-  try{mine()}catch(e){}try{qbox()}catch(e){}
+  try{mine()}catch(e){}try{qbox()}catch(e){}try{saved()}catch(e){}
   [].forEach.call(D.querySelectorAll(".sod canvas"),doorSkyC);
   D.addEventListener("pointerdown",function(e){var o=e.target.closest&&e.target.closest(".sod");if(!o)return;var r=o.getBoundingClientRect();o.style.setProperty("--mx",(e.clientX-r.left)+"px");o.style.setProperty("--my",(e.clientY-r.top)+"px");o.classList.add("lit");setTimeout(function(){o.classList.remove("lit")},420)})}
 css.textContent+="\n"+[
@@ -393,6 +412,12 @@ css.textContent+="\n"+[
 ".sga svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
 ".sohi{margin:18px 0 8px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid rgba(29,29,31,.1);font-size:13px;line-height:1.7}",
 "html.nt .sohi{background:rgba(22,22,34,.62);border-color:rgba(255,255,255,.12)}",
+".svb{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(224,69,123,.45);background:rgba(255,255,255,.9);color:#B0245A;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}",
+".svb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.svb.on{background:#E0457B;border-color:#E0457B;color:#fff}.svb.on svg{fill:currentColor}",
+"html.nt .svb{background:rgba(20,20,32,.8);color:#FF8FB5;border-color:rgba(255,143,181,.5)}html.nt .svb.on{background:#E0457B;color:#fff}",
+".svd{margin-top:14px}.svn{font-size:12px;opacity:.6}.svt{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(127,127,140,.12)}.svt.hot{background:#E0457B;color:#fff}",
+".svp{margin:8px 0 0;font-size:12px;opacity:.6}",
+"@media (min-width:1000px){.svd{display:block}}",
 ".sq{position:relative;margin:0 0 14px}",
 ".sqb{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(29,29,31,.08);box-shadow:0 14px 34px -24px rgba(20,20,60,.55);color:#1d1d1f;cursor:text}",
 "html.nt .sqb{background:rgba(20,20,32,.74);border-color:rgba(255,255,255,.14);color:#f5f5f7}",
@@ -436,7 +461,7 @@ css.textContent+="\n"+[
 "html.sora .lrs{background:rgba(255,255,255,.95);border-radius:20px;padding:0 14px;position:relative;z-index:1}",
 "html.sora.nt .lrs{background:rgba(16,16,26,.93)}"
 ].join("\n");
-function all(){strip();home();doors();/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
+function all(){strip();home();doors();try{savebtn()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
