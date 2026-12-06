@@ -382,6 +382,11 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                       ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten']]],
                       ['このサイト', [['相談・申し込み', '/moushikomi'], ['リクエスト・感想', '/koe'], ['プライバシーポリシー', '/privacy'], ['運営者情報', '/about'], ['お問い合わせ', '/contact']]]],
                'sns': [['Instagram', 'https://www.instagram.com/fudousan_ai_si/'], ['Threads', 'https://www.threads.com/@fudousan_ai_si'], ['X', 'https://x.com/fudosan_ai_si']]}
+        # 12/6 トップが Google に未登録（HTML の字 507字）→ 今週の中身を HTML にも（ix.week）
+        try:
+            from ix import week as _week
+            D2['wk'] = _week(items, kt, [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in sorted([t_ for t_ in ie['towns'] if t_.get('r8') is not None], key=lambda t_: -t_['r8'])[:5]], kau['cats'], TD, '関西')
+        except Exception as _e: print('wk', _e)
         # 11/19 23:15 owner「朝9時には反映」→ この形を表紙（/）に。前の表紙は /shin/cover1 に残す
         c2['desc'] = '関西のくらしで見つけたことを、ノートにまとめています。開催中のおでかけ・イベント、街の家と土地の値段、日用品の値段くらべ、開店・閉店を、公式の発表と数字で。'  # 11/25 関東と同じく入口にも説明文
         write('cover', 'TOWN NOTE（タウンノート）｜関西のおでかけと、家と土地の値段', copy.deepcopy(c2), D2, js='cover2')

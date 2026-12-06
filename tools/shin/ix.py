@@ -39,7 +39,7 @@ def _li(href, t, sub):
     return f"<li>{a}{('<span>' + E(sub) + '</span>') if sub else ''}</li>"
 
 
-def ix_html(name, data, root):
+def _ix_body(name, data, root):
     """root＝公開フォルダ（links か site）。リンク先のファイルがある時だけリンクにする"""
     if not isinstance(data, dict): return ""
     has = lambda p: os.path.exists(os.path.join(root, p.strip("/") + ".html")) or os.path.exists(os.path.join(root, "shin", p.strip("/") + ".html"))  # 11/30 新しい土台だけにある1件ページ（/christmas/<id> など）
@@ -166,6 +166,63 @@ def ix_html(name, data, root):
     return (f'<section class="{cls}" aria-label="{E(label)}"><details><summary>{E(label)}（{len(rows)}件）</summary>'
             f'{head if items else ""}<ul>{"".join(rows)}</ul></details></section>')
 
+
+
+def week(items, kt, tw, cats, td, area):
+    """12/6 Search Console：両方のトップが「Google に登録されていない」。トップの HTML の字は 500字ほど（リンクの一覧だけ）で、
+    中身は全部 JS の絵とボタン → 今週の中身（週末のおでかけ・もうすぐ開く店・地価・日用品の値段）を、画面と同じ事実で HTML にも。
+    items＝おでかけ（s・e・t・p・v・o・h・f・ds）、kt＝開店（w・t・d・p・a・sp・hk）、tw＝地価の上がった街（n・r・id）、cats＝日用品（nm・unit・seen・o[n,p]）"""
+    import datetime as _d
+    try: t0 = _d.date.fromisoformat(td)
+    except Exception: t0 = _d.date.today()
+    sat = t0 + _d.timedelta(days=(5 - t0.weekday()) % 7)
+    if t0.weekday() == 6: sat = t0 - _d.timedelta(days=1)
+    sun = sat + _d.timedelta(days=1)
+    S, U = sat.isoformat(), sun.isoformat()
+    md = lambda d: f"{d.month}/{d.day}"
+    g = []
+    ev = [x for x in (items or []) if x.get("t") and x.get("s") and x.get("e") and x["s"] <= U and x["e"] >= S]
+    ev.sort(key=lambda x: (-(x.get("vb") or 0), x["e"]))
+    rows, seen = [], set()
+    for x in ev:
+        if x["t"] in seen: continue
+        seen.add(x["t"])
+        when = (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
+        sub = "・".join(v for v in (x.get("p", ""), (x.get("v") or x.get("a") or "")[:30], when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", (x.get("ds") or "")[:70]) if v)
+        rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub])
+        if len(rows) >= 24: break
+    if rows: g.append([f"今週末（{md(sat)}・{md(sun)}）に行ける{area}のおでかけ", f"{len(ev)}件のうち、人気の順に{len(rows)}件。日と時間は公式の発表から。", rows])
+    rows = []
+    for x in sorted((kt or []), key=lambda x: str(x.get("id") or x.get("sp") or "")):
+        if x.get("w") != "soon" or not x.get("t"): continue
+        rows.append([x["t"], x.get("sp") or "", "・".join(v for v in (x.get("d", ""), x.get("p", ""), (x.get("a") or "")[:30], (x.get("hk") or "")[:70]) if v)])
+        if len(rows) >= 20: break
+    if rows: g.append([f"もうすぐ開く{area}のお店", f"これから開店・期間限定で開くお店 {sum(1 for x in (kt or []) if x.get('w') == 'soon')}件から、日が近い順に。", rows])
+    rows = [[f"{i + 1}位 {t['n']}", ("/machi/" + t["id"]) if t.get("id") else "", f"住宅地の地価 1年で {t['r']:+g}%"] for i, t in enumerate((tw or [])[:5]) if t.get("n") and t.get("r") is not None]
+    if rows: g.append([f"{area}で地価が上がった街", "令和8年地価公示（2026年1月1日時点）の住宅地の平均の変動率。", rows])
+    rows = []
+    for c in (cats or []):
+        o = (c.get("o") or [None])[0]
+        if not c.get("nm") or not o or not o.get("p"): continue
+        n = re.sub(r"\s+", " ", str(o.get("n") or "")).strip()[:40]
+        rows.append([c["nm"], "/okaimono", f"いちばん安かった物 {int(o['p']):,}円（送料込み）" + (f"・{c['unit']}あたり{o['u']:g}円" if o.get("u") and c.get("unit") else "") + (f"・{n}" if n else "") + (f"・{c['seen']}件をくらべた" if c.get("seen") else "")])
+        if len(rows) >= 12: break
+    if rows: g.append(["日用品のいちばん安い値段（送料込み）", "楽天・Yahoo!・Amazon を毎日くらべた結果から。", rows])
+    return {"h": f"今週の{area}のまとめ（{md(t0)} 更新）", "g": g} if g else None
+
+
+def _wk_html(wk, root):
+    if not isinstance(wk, dict) or not wk.get("g"): return ""
+    has = lambda p: bool(p) and (p == "/okaimono" or os.path.exists(os.path.join(root, p.strip("/") + ".html")) or os.path.exists(os.path.join(root, "shin", p.strip("/") + ".html")))
+    out = []
+    for lab, lead, rows in wk["g"]:
+        out.append(f"<h3>{E(lab)}</h3><p>{E(lead)}</p><ul>" + "".join(_li(h if has(h) else "", html.unescape(str(t)), html.unescape(str(sub))) for t, h, sub in rows) + "</ul>")
+    return f'<section class="ix wk" aria-label="{E(wk["h"])}"><details><summary>{E(wk["h"])}</summary>{"".join(out)}</details></section>'
+
+
+def ix_html(name, data, root):
+    wk = _wk_html(data.get("wk"), root) if isinstance(data, dict) else ""
+    return wk + _ix_body(name, data, root)
 
 def pre_html(data):
     """読み物のページ（data に html がある物）は、#app の中に同じ文を HTML のまま置く（JS が描くと入れ替わる）"""
