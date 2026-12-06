@@ -394,8 +394,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             D2['wk'] = _week(items, kt, [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in sorted([t_ for t_ in ie['towns'] if t_.get('r8') is not None], key=lambda t_: -t_['r8'])[:5]], kau['cats'], TD, '関西')
         except Exception as _e: print('wk', _e)
         # 11/19 23:15 owner「朝9時には反映」→ この形を表紙（/）に。前の表紙は /shin/cover1 に残す
-        c2['desc'] = '関西のくらしで見つけたことを、ノートにまとめています。開催中のおでかけ・イベント、街の家と土地の値段、日用品の値段くらべ、開店・閉店を、公式の発表と数字で。'  # 11/25 関東と同じく入口にも説明文
-        write('cover', 'TOWN NOTE（タウンノート）｜関西のおでかけと、家と土地の値段', copy.deepcopy(c2), D2, js='cover2')
+        c2['desc'] = f'関西（大阪・京都・兵庫・奈良・滋賀・和歌山）の開催中のおでかけ・イベント{n_od}件、もうすぐ開く新しいお店、街の地価と家の値段、日用品のいちばん安い値段を、公式の発表と数字で毎日更新。'  # 11/25 関東と同じく入口にも説明文
+        write('cover', 'TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地の値段', copy.deepcopy(c2), D2, js='cover2')
         write('cover2', 'TOWN NOTE（タウンノート）｜関西のおでかけと、家と土地の値段', c2, D2, js='cover2')
 
 
