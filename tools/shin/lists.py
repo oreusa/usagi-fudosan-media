@@ -282,6 +282,12 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             write('kaiten-week', f'今週オープンのお店（{_r}）｜関西の新しいお店{len(kw)}店｜TOWN NOTE', c,
                   {'items': kw, 'icons': icons, 'page': {'h1': '今週オープンのお店', 'sub': f'関西・{_r}・{len(kw)}店', 'view': 'list', 'K': gk, 'fav': 1, 'id': 'kaiten-week',
                                                          'dl': '毎日更新', 'also': [['関西の開店・閉店（すべて）', '/kaiten']]}}, js='list')
+            # 12/6 /kaiten-week が作られているのにサイトマップにもトップにも無く、どこからも HTML でたどれなかった
+            for sm in ('sitemap.xml', 'sitemap-all.xml'):
+                _p = os.path.join(L, sm)
+                if os.path.exists(_p):
+                    _x = open(_p, encoding='utf-8').read()
+                    if '/kaiten-week<' not in _x: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', f'<url><loc>https://kansai.townnote.app/kaiten-week</loc><lastmod>{TD}</lastmod></url>\n</urlset>', 1))
     except Exception as _e:
         print('kaiten-week: 作らない', repr(_e))
 
@@ -379,7 +385,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                'ko': (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
                'ft': [['おでかけ', [['関西のおでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まりで行く', '/tomari'], ['初詣', '/hatsumode']]],
                       ['家と土地', [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['家を買いたい', '/sagasu'], ['実家・空き家ノート', '/jikka/'], ['3問でわかる実家の診断', '/jikka/shindan/'], ['解体・片付けの費用', '/kaitai'], ['解体の補助金', '/kaitai-ranking'], ['空き家が多い街', '/akiya-ranking']]],
-                      ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten']]],
+                      ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten'], ['今週オープンのお店', '/kaiten-week']]],
                       ['このサイト', [['相談・申し込み', '/moushikomi'], ['リクエスト・感想', '/koe'], ['プライバシーポリシー', '/privacy'], ['運営者情報', '/about'], ['お問い合わせ', '/contact']]]],
                'sns': [['Instagram', 'https://www.instagram.com/fudousan_ai_si/'], ['Threads', 'https://www.threads.com/@fudousan_ai_si'], ['X', 'https://x.com/fudosan_ai_si']]}
         # 12/6 トップが Google に未登録（HTML の字 507字）→ 今週の中身を HTML にも（ix.week）
