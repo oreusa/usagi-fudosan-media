@@ -1,0 +1,598 @@
+[
+ {
+  "u": "https://kanto.townnote.app/present",
+  "v": "sp",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010201/show_ads_impl_fy2021.js",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/list.js?v=6b9faa36",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 18,
+    "y": 596,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 72,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 131,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 189,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 248,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 306,
+    "y": 596,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/kaiten-week",
+  "v": "sp",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010301/show_ads_impl_fy2021.js?bust=122882363",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/list.js?v=6b9faa36",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 sow iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 18,
+    "y": 596,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 72,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 131,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 189,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 248,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 306,
+    "y": 596,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kansai.townnote.app/nenmatsu/0d4c8b",
+  "v": "sp",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612030101/show_ads_impl_fy2021.js?bust=122882388",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/doc.js?v=7584729c",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 sow iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 18,
+    "y": 596,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 72,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 131,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 189,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 248,
+    "y": 596,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 306,
+    "y": 596,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/nenmatsu/0d4c8b",
+  "v": "sp",
+  "st": 404,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010201/show_ads_impl_fy2021.js",
+   "/shin/skin.js",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/bx.js?v=1",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "sk lk-t1 lk lk-f lk-a lk-d lk-e iro lk-kn lk-e1 lk-h4 lk-s1 sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 18,
+    "y": 590,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 72,
+    "y": 590,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><"
+   },
+   {
+    "t": "家と土地",
+    "x": 131,
+    "y": 590,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 189,
+    "y": 590,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\""
+   },
+   {
+    "t": "開店閉店",
+    "x": 248,
+    "y": 590,
+    "w": 57,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><sp"
+   },
+   {
+    "t": "MENU",
+    "x": 306,
+    "y": 590,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/present",
+  "v": "pc",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010401/show_ads_impl.js?bust=122882367",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/list.js?v=6b9faa36",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 429,
+    "y": 792,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 483,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 580,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 677,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 774,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 871,
+    "y": 792,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/kaiten-week",
+  "v": "pc",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612030101/show_ads_impl.js?bust=122882388",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/list.js?v=6b9faa36",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 sow iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 429,
+    "y": 792,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 483,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 580,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 677,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 774,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 871,
+    "y": 792,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kansai.townnote.app/nenmatsu/0d4c8b",
+  "v": "pc",
+  "st": 200,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010301/show_ads_impl.js?bust=122882363",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/shin.js?v=af8f88a7",
+   "/shin/doc.js?v=7584729c",
+   "/shin/bx.js?v=1",
+   "/shin/ip.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 sow iro lk-kn sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 429,
+    "y": 792,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 483,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg>"
+   },
+   {
+    "t": "家と土地",
+    "x": 580,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 677,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></"
+   },
+   {
+    "t": "開店閉店",
+    "x": 774,
+    "y": 792,
+    "w": 95,
+    "h": 50,
+    "own": true,
+    "hit": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg>"
+   },
+   {
+    "t": "MENU",
+    "x": 871,
+    "y": 792,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/nenmatsu/0d4c8b",
+  "v": "pc",
+  "st": 404,
+  "scripts": [
+   "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612010301/show_ads_impl.js?bust=122882360",
+   "/shin/skin.js",
+   "/shin/look.js?v=37",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376417",
+   "/shin/sora.js?v=13",
+   "/shin/bx.js?v=1",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "html": "sk lk-t1 lk lk-f lk-a lk-d lk-e iro lk-kn lk-e1 lk-h4 lk-s1 sora",
+  "nav": [
+   {
+    "t": "ホーム",
+    "x": 423,
+    "y": 786,
+    "w": 52,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a>"
+   },
+   {
+    "t": "おでかけ",
+    "x": 477,
+    "y": 786,
+    "w": 98,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><"
+   },
+   {
+    "t": "家と土地",
+    "x": 577,
+    "y": 786,
+    "w": 98,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a>"
+   },
+   {
+    "t": "おかいもの",
+    "x": 677,
+    "y": 786,
+    "w": 98,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\""
+   },
+   {
+    "t": "開店閉店",
+    "x": 777,
+    "y": 786,
+    "w": 98,
+    "h": 50,
+    "own": true,
+    "hit": "<a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><sp"
+   },
+   {
+    "t": "MENU",
+    "x": 877,
+    "y": 786,
+    "w": 66,
+    "h": 50,
+    "own": true,
+    "hit": "<button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button>"
+   }
+  ],
+  "navHtml": "<nav class=\"nav\" id=\"nav\" aria-label=\"すぐ移動\"><a href=\"/\" class=\"soho\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 11.5 12 4l9 7.5\"></path><path d=\"M5.5 10v9.5h13V10\"></path></svg><span>ホーム</span></a><a href=\"/odekake\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z\"></path><circle cx=\"12\" cy=\"11\" r=\"2.2\"></circle></svg><span>おでかけ</span></a><a href=\"/fudosan-list\" class=\"cur\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 11l8-6 8 6v9H4z\"></path><path d=\"M10 20v-5h4v5\"></path></svg><span>家と土地</span></a><a href=\"/okaimono\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.2 1.2 0 0 1 0 1.7l-7 7a1.2 1.2 0 0 1-1.7 0z\"></path><circle cx=\"8\" cy=\"8\" r=\"1.6\"></circle></svg><span>おかいもの</span></a><a href=\"/kaiten\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z\"></path><path d=\"M9 7a3 3 0 0 1 6 0\"></path></svg><span>開店閉店</span></a><button class=\"mn\" id=\"mnb\" aria-label=\"メニュー\"><em></em><span>MENU</span></button></nav>",
+  "er": []
+ }
+]
