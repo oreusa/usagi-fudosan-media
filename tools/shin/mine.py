@@ -60,7 +60,7 @@ def build(od_items, kai_items, towns, td, path):
         L = sorted([x for x in kai_items if x.get("w") == w], key=lambda x: x.get("id", ""))
         for x in L:
             add(x, kind, [x["t"], x.get("sp") or "/kaiten", x.get("d", "")], cap)
-    tw = [[t["n"], t["p"], t.get("id", ""), t.get("r8")] for t in towns]
+    tw = [[t["n"], t["p"], t.get("id", ""), t.get("r8"), t.get("xy")] for t in towns]  # 12/6 xy＝空の「街の灯」の位置
     # 12/6 1件ページの「この近くで、ほかに」：ページ → 街（無ければ府県）
     W = {}
     for x in kai_items:
