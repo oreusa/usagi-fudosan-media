@@ -40,7 +40,7 @@ const MAXP=+process.env.TA_MAX||150,MAXCLICK=V==='sp'?40:20;
     for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i][1],c=rs[j][1];if(rs[i][0].contains(rs[j][0])||rs[j][0].contains(rs[i][0]))continue;
      if(fixedUp(rs[i][0])!==fixedUp(rs[j][0]))continue;const ov=!(a.right<=c.left+1||c.right<=a.left+1||a.bottom<=c.top+1||c.bottom<=a.top+1);if(ov&&rs[i][0].getAttribute('href')!==rs[j][0].getAttribute('href'))near.push(lab(rs[i][0])+' ⇄ '+lab(rs[j][0]))}}
    const nav=performance.getEntriesByType('navigation')[0]||{};
-   return {title:document.title.slice(0,60),txt:document.body.innerText.length,over:H.scrollWidth-innerWidth,
+   return {title:document.title.slice(0,60),txt:document.body.innerText.length,over:Math.max(H.scrollWidth-innerWidth,sp?innerWidth-screen.width:0)/* 12/6 長いURLでスマホの画面ごと広がると scrollWidth では見えない */,
     broken:[...document.querySelectorAll('img')].filter(i=>vis(i)&&i.complete&&!i.naturalWidth).map(i=>(i.currentSrc||i.src).slice(-60)).slice(0,5),
     imgs:[...document.querySelectorAll('img')].filter(vis).length,
     parts:{top:!!document.querySelector('#tb,.tb,header'),bar:!!document.querySelector('#nav,#bar,.tnbar,#v2bar,.bb,nav.nb'),menu:!!document.querySelector('#mu,.mn,[aria-label*=MENU],[aria-label*=メニュー]'),foot:!!document.querySelector('.ft,footer'),h1:document.querySelectorAll('h1').length,

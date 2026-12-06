@@ -1441,3 +1441,5 @@ html.sow:not(:has(.soh)) header.top{margin-bottom:40px}#main{min-height:100vh}
 /* 12/6 全部押す点検：1件ページ（おでかけ・開店）の写真が、一覧カード用の .kph（高さ146px・はみ出し隠す）に当たり、写真の上下が切れて「写真：〇〇（CC BY）」の表記が写真の下に隠れていた（表記は必ず見せる約束）→ figure は 4:3 の写真＋下に表記 */
 html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}html body figure.kph>img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}html body figure.kph>figcaption{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.5}html body figure.kph>figcaption a{color:inherit}
 @media (min-width:900px){html body figure.kph>img{max-height:460px}}
+/* 12/6 全部押す点検：1件ページの欄に切れ目の無い長い字（URLなど）が入ると、スマホの画面が725pxに広がり、字が右で切れて MENU が画面の外へ出ていた → どこでも折り返す */
+html body .big b,html body .dsec p,html body .dsec li{overflow-wrap:anywhere;word-break:normal}
