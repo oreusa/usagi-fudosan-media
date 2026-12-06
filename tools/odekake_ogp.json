@@ -183,6 +183,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=15597": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15597-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-06"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=15862": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/15862-1.jpg",
@@ -1432,6 +1438,12 @@
 "img": "https://storage.googleapis.com/production-os-assets/assets/986da900-735f-4213-80c2-2647e1129275",
 "site": "トライハードイベント情報",
 "tried": "2026-12-05"
+},
+"https://www.tsubosaka1300.or.jp/events.html": {
+"desc": "壷阪寺の行事一覧です。壷阪寺（南法華寺）は、奈良県高市郡高取町にある西国三十三所第六番札所の寺院。春の桜大仏をはじめ四季折々のお花や景色が楽しめます。眼の病に霊験あらたかな本尊を祀り、眼病封じのお寺ともよばれます。",
+"img": "",
+"site": "tsubosaka1300.or.jp",
+"tried": "2026-12-06"
 },
 "https://www.tsukashin.com/": {
 "desc": "尼崎市北部の大型ショッピングセンター。アル・プラザと約150の専門店をはじめ、天然温泉、スポーツクラブなどの施設があります。街の中心を伊丹川が流れ憩いのガーデンスペースを有する一日中楽しめる商業施設です。",
