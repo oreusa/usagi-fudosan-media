@@ -71,6 +71,10 @@ def _gan(t):
 def gomi(path, region):
     its = []
     for _, pf, n, sh, sodai, mochi, yaku, urls in (r[:8] for r in _rows(path, region)):
+        # 12/6 全部押す点検：南丹市は欄が1つ右へずれ「役所の休み」にURLがそのまま出ていた → 字の欄にURLが来たら出さずに知らせる
+        _x = [sh, sodai, mochi, yaku]
+        if any(re.match(r"\s*https?://", v or "") for v in _x):
+            print("!! nenmatsu gomi 欄ずれ", n); sh, sodai, mochi, yaku = [("公式で確認" if re.match(r"\s*https?://", v or "") else v) for v in _x]
         us = urls.split()
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": "市の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
                     "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]],
