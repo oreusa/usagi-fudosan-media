@@ -423,6 +423,8 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
 css.textContent+="\n"+[
 "html.sotop #main>*:not(.sodr):not(.ix){display:none}",
 ".sodr{position:relative;z-index:2;padding:0 16px;max-width:560px;margin:0 auto}",
+/* 12/6 owner「なんなんこの上のやつ」：街ページ（main.m2）は位置が無く、空の絵（z0）の下に題が隠れていた */
+"html.sora main.m2{position:relative;z-index:1}",
 ".soe{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.9;text-shadow:0 0 6px var(--sora-halo),0 0 2px var(--sora-halo)}",
 /* 見本 ?sora3=1：景色を見せる余白・季節の一文（明朝）・ロゴは丸い白地の上に */
 "html.s3 .soe{margin-top:44px}html.s3 .soq{margin:4px 0 132px;font:500 30px/1.32 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.06em;color:#1d1d1f;text-shadow:0 1px 18px rgba(255,255,255,.9)}html.nt.s3 .soq{color:#f5f5f7;text-shadow:0 0 22px rgba(120,160,255,.45)}",
