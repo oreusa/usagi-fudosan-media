@@ -1,14 +1,10 @@
-# 関西と関東の並べ（2026-12-06 00:25UTC）
+# 関西と関東の並べ（2026-12-06 04:16UTC）
 
 
-**違い 7 件**
+**違い 3 件**
 - × ページの種類「hatsuuri/」が関西に無い（関西0・関東2）
 - × ページの種類「jikka/」が関東に無い（関西1・関東0）
 - × ページの種類「present」が関西に無い（関西0・関東1）
-- × 関西 https://kansai.townnote.app/nenmatsu が 500
-- × 関西 https://kansai.townnote.app/nenmatsu/b17594 が 500
-- × 関西 https://kansai.townnote.app/nenmatsu/02497f が 500
-- × 関西 https://kansai.townnote.app/nenmatsu/0b41c8 が 500
 
 ## 1. ページの種類（sitemap-all）
 
@@ -16,7 +12,7 @@
 - cake：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 27・関東 20
+- christmas/：関西 27・関東 19
 - fudosan-*：関西 1・関東 1
 - furusato：関西 1・関東 1
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
@@ -35,7 +31,7 @@
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
-- kaiten/：関西 275・関東 460
+- kaiten/：関西 275・関東 462
 - kawaru：関西 1・関東 1
 - koyo：関西 1・関東 1
 - koyo-*：関西 1・関東 2
@@ -83,6 +79,8 @@
 - kawaru：同じ
 - koyo：同じ
 - koyo-*：同じ
+- nenmatsu：同じ
+- nenmatsu/：同じ
 - nesage：同じ
 - o/：同じ
 - odekake：同じ
@@ -113,12 +111,12 @@
 
 ## 3. 無いアドレスが 404 を返すか（200 だと Google に中身の無いページと見られる）
 
-- × /o/zzzz0000：関西 429・関東 429
-- × /kaiten/20260101-zzzz：関西 429・関東 429
-- × /machi/zzzz-99：関西 429・関東 429
-- × /jikka/zzzz-99：関西 429・関東 429
-- × /kaitai-zzzz：関西 429・関東 429
-- × /zzzz-nothing：関西 429・関東 429
+- /o/zzzz0000：関西 404・関東 404
+- /kaiten/20260101-zzzz：関西 404・関東 404
+- /machi/zzzz-99：関西 404・関東 404
+- /jikka/zzzz-99：関西 404・関東 404
+- /kaitai-zzzz：関西 404・関東 404
+- /zzzz-nothing：関西 404・関東 404
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
