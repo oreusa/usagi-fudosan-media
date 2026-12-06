@@ -273,3 +273,11 @@ html.nx .nxmg .nxmgc:first-child .nxmgi,html.nx .nxmg .nxmgi{aspect-ratio:auto;h
 html.nx .nxmg:not(.nxmsx) .nxmgg:not(.nxms) .nxmgc:first-child{flex-basis:70%}}
 /* 12/5 おかいもの1画面目の写真の広さ 0.106（真ん中 0.125）→ 値下がりの品物の写真の余白を細く */
 html.nx .nxdpS .nxph img{inset:4%;width:92%;height:92%}
+
+/* 12/6 owner「背景と同化して見えにくい文字も見ること」→ axe の色の差（4.5 未満）を全部ふさぐ */
+html.nx-kt.nt .kbg{background:#211835;color:#D9C8FF;box-shadow:0 0 0 1px rgba(194,166,255,.35)}
+html.nx-kt:not(.nt) .kl.hot,html.nx-kt:not(.nt) .kcn,html.nx-kt:not(.nt) .kpo.ksp,html.nx-kt:not(.nt) .ktx .ksp{color:#6A3EC0}
+html.nx .nxdr{background:#0E7A5B}html.nx.nt .nxdr{background:#5FD3AE}
+html.nx:not(.nt) .pbr b.up,html.nx:not(.nt) .nxl strong.up{color:#13703F}
+html.nx.nt .pbr b.up,html.nx.nt .nxl strong.up{color:#7EDBA6}
+html.nx.nt .pbr b.dn{color:#FF9C8C}

@@ -163,6 +163,9 @@ html.tk2 .kmap.tk-has .lb>g:not(.tk-sel){opacity:.5}
   html.night.tk2 body{background:#F1EFEA!important}
   html.night.tk2 body::before{opacity:.45}
   html.tk2 .wrap{background:#fff;min-height:100vh;box-sizing:border-box;box-shadow:0 0 0 1px rgba(20,30,60,.05),0 40px 90px -30px rgba(30,40,80,.35)}
+  /* 12/6 PCの夜：1件ページの中の白い板に白い字が乗って読めなかった（スマホは無し）→ 夜は板を透かして星空の上に字 */
+  html.nt.tk2 .wrap,html.night.tk2 .wrap{background:rgba(8,11,22,.55);box-shadow:0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  html.nt.tk2 body,html.night.tk2 body{background:transparent!important}
 }
 
 
