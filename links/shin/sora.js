@@ -318,6 +318,18 @@ function doorSkyC(c){var r=c.getBoundingClientRect(),W=r.width,H=r.height,dp=Mat
   cOne(ck,function(b){if(b){var x=size(c,W,H,dp);x.drawImage(b,0,0,W,H)}else{doorSky(c);setTimeout(function(){if(c.toBlob&&window.caches)c.toBlob(function(bl){if(bl)caches.open(CN).then(function(q){q.put(ck,new Response(bl,{headers:{"Content-Type":"image/png"}}))}).catch(function(){})},"image/png")},900)}})}
 function cOne(ck,cb){var done=0,fin=function(v){if(!done){done=1;cb(v)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},500);
   try{caches.open(CN).then(function(c){return c.match(ck)}).then(function(r){return r?r.blob().then(function(b){return createImageBitmap(b)}):null}).then(fin,function(){fin(null)})}catch(e){fin(null)}}
+/* 12/6 1件ページの下「この近くで、ほかに」：開店のページには近くのおでかけ、おでかけのページには近くの新しいお店（/shin/mine.json の w）。街ならワンタップで「わたしの街」に */
+function near(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/[\w-]+$/.exec(p);if(!m||D.querySelector(".nrx"))return;
+ fetch("/shin/mine.json").then(function(r){return r.json()}).then(function(J){var key=J.w&&J.w[p];if(!key)return;
+  var E=function(z){return String(z||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},AR='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  var cm=/^(.+?市)(.+区)$/.exec(key),pf=key.charAt(0)==="@"?key.slice(1):null,t=null;J.tw.forEach(function(x){if(x[0]===key)t=x});if(!pf&&t)pf=t[1];
+  function pick(k,cap){var L=[],u={},sc="";[key,cm&&cm[1],pf&&"@"+pf].forEach(function(q,i){if(!q||L.length>=cap)return;((J.d[q]||{})[k]||[]).forEach(function(x){if(L.length<cap&&!u[x[0]]&&x[1]!==p){u[x[0]]=1;L.push(x);if(i&&!sc)sc=i===1?cm[1]:pf+"ぜんたい"}})});return{L:L,sc:sc}}
+  function sec(k,ttl,cap,col){var r=pick(k,cap);if(!r.L.length)return"";return '<div class="sms" style="--a:'+col+'"><p class="smt"><i></i>'+ttl+(r.sc?'<small>'+E(r.sc)+'もふくむ</small>':'')+'</p>'+r.L.map(function(x){return '<a class="smr" href="'+E(x[1])+'"><span><b>'+E(x[0])+'</b><small>'+E(x[2])+'</small></span>'+AR+'</a>'}).join("")+'</div>'}
+  var nm=key.charAt(0)==="@"?key.slice(1):key,h=m[1]==="kaiten"?sec("o","この近くの今週のおでかけ",3,COL.od[0])+sec("k","この近くのほかの新しいお店",3,COL.kt[0]):sec("k","この近くのもうすぐ開くお店",3,COL.kt[0])+sec("o","この近くのほかのおでかけ",2,COL.od[0]);
+  if(!h)return;var me=null;try{me=JSON.parse(localStorage.getItem("tn_mine")||"null")}catch(e){}
+  var B=D.createElement("section");B.className="smn nrx";B.innerHTML='<div class="smh"><span class="son"><i style="--a:'+COL.ie[0]+'"></i>NEARBY</span></div><h2 class="smn1">'+E(nm)+'の近くで、ほかに</h2>'+h+(t&&!(me&&me[0]===t[0])?'<button type="button" class="smb nrb">'+E(t[0])+'を「わたしの街」にする</button><p class="svp">トップに、この街の新しいお店とおでかけが毎日出ます。</p>':'');
+  var hh=D.querySelector("h1"),host=(hh&&hh.closest(".wrap"))||D.getElementById("main")||D.body;host.appendChild(B);
+  var nb=B.querySelector(".nrb");if(nb)nb.onclick=function(){try{localStorage.setItem("tn_mine",JSON.stringify([t[0],t[1]]))}catch(e){}nb.outerHTML='<p class="svp">「わたしの街」にしました。トップに出ます。</p>'}}).catch(function(){})}
 /* 12/6 保存したもの：1件ページ（/o/・/kaiten/）の「保存」→ トップに 近い日順で「あしたから・あしたまで・あした開店」（この端末だけ・tn_saved） */
 function svGet(){try{return JSON.parse(localStorage.getItem("tn_saved")||"[]")}catch(e){return[]}}
 function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80)))}catch(e){}}
@@ -431,6 +443,8 @@ css.textContent+="\n"+[
 ".svb{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(224,69,123,.45);background:rgba(255,255,255,.9);color:#B0245A;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}",
 ".svb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.svb.on{background:#E0457B;border-color:#E0457B;color:#fff}.svb.on svg{fill:currentColor}",
 "html.nt .svb{background:rgba(20,20,32,.8);color:#FF8FB5;border-color:rgba(255,143,181,.5)}html.nt .svb.on{background:#E0457B;color:#fff}",
+".nrx{display:block!important;margin:32px 0 24px!important;text-align:left}.nrx .smb{margin-top:14px}.nrx .smh{min-height:0}.nrx .smn1{margin-top:8px}",
+"@media (min-width:1000px){.nrx .sms{display:inline-block;vertical-align:top;width:calc(50% - 14px);margin-right:14px}}",
 ".svd{margin-top:14px}.svn{font-size:12px;opacity:.6}.svt{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(127,127,140,.12)}.svt.hot{background:#E0457B;color:#fff}",
 ".svp{margin:8px 0 0;font-size:12px;opacity:.6}",
 "@media (min-width:1000px){.svd{display:block}}",
@@ -453,7 +467,7 @@ css.textContent+="\n"+[
 ".smn .son i{background:var(--a);box-shadow:none}",
 ".smn1{font-size:22px;font-weight:600;margin:10px 0 6px;letter-spacing:.01em;text-wrap:balance}.smn1 small{font-size:13px;font-weight:500;opacity:.6;margin-left:8px}",
 ".smp{margin:0 0 4px;font-size:14px;line-height:1.7;opacity:.85}",
-".smb{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:99px;background:#1d1d1f;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}html.nt .smb{background:#f5f5f7;color:#1d1d1f}",
+".smb{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:99px;background:#1d1d1f;color:#fff!important;font-size:15px!important;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer}html.nt .smb{background:#f5f5f7;color:#1d1d1f!important}",
 ".smx{border:1px solid rgba(127,127,140,.35);background:transparent;color:inherit;border-radius:99px;font:500 12px/1 inherit;font-family:inherit;padding:8px 12px;min-height:32px;cursor:pointer}",
 ".sms{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,140,.2)}",
 ".smt{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em}.smt i{width:8px;height:8px;border-radius:9px;background:var(--a)}.smt small{font-weight:500;opacity:.6;margin-left:auto}",
@@ -477,7 +491,7 @@ css.textContent+="\n"+[
 "html.sora .lrs{background:rgba(255,255,255,.95);border-radius:20px;padding:0 14px;position:relative;z-index:1}",
 "html.sora.nt .lrs{background:rgba(16,16,26,.93)}"
 ].join("\n");
-function all(){strip();home();doors();try{savebtn()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
+function all(){strip();home();doors();try{savebtn()}catch(e){}try{near()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
