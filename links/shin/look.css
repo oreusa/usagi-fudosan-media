@@ -649,6 +649,9 @@ html.sora .lk-bg{display:none!important}
 @media (min-width:1000px){
  html:not(.sk) .nav{top:12px;bottom:auto;max-width:660px;height:46px;padding:4px;border-radius:16px;background:rgba(22,19,15,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
  html:not(.sk) .nav.hide{transform:translateY(calc(-100% - 24px))}
+ html:not(.sk) .nav{max-width:min(660px,calc(100vw - 380px))}
+ /* 12/6 見た目の総点検：家と土地など横760の土台はロゴが上のバーの下に隠れていた → 上の帯だけ横1048に広げて真ん中に（ロゴは他のページと同じ左の位置） */
+ html:not(.sk) .wrap>header.top,html:not(.sk) .wrap>.soh{width:min(1048px,calc(100vw - 48px));max-width:none;margin-left:50%;transform:translateX(-50%)}
  html:not(.sk) .nav>a{flex:1 1 auto!important;flex-direction:row!important;gap:7px;height:38px;white-space:nowrap;min-width:0;padding:0 10px!important}
  html:not(.sk) .nav>a svg{width:17px;height:17px;flex:none}
  html:not(.sk) .nav>a span{font-size:13px!important;white-space:nowrap}
