@@ -82,6 +82,7 @@ def build_q(od_items, kai_items, towns, gomi, td, path):
     for t in towns:
         if t.get("id"): Q.append(["m", t["n"], t["p"] + "・家と土地の値段" + (f"・地価 {'+' if t['r8'] > 0 else ''}{t['r8']}%" if t.get("r8") is not None else ""), "/machi/" + t["id"], (t.get("k") or "") + " " + (t.get("s") or "")])
     for x in gomi or []:
-        if x.get("sp"): Q.append(["g", x["t"] + "の年末年始", "ごみの収集・役所の休み", x["sp"], x.get("p", "") + " ごみ 役所 ねんまつ"])
+        sp = x.get("sp") or ("/nenmatsu/" + x["id"] if x.get("id") else "")
+        if sp: Q.append(["g", x["t"] + "の年末年始", "ごみの収集・役所の休み", sp, x.get("p", "") + " ごみ 役所 ねんまつ"])
     json.dump({"td": td, "q": Q}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return len(Q)
