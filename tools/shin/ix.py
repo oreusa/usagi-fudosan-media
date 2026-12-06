@@ -127,6 +127,8 @@ def _ix_body(name, data, root):
         for oid, (t, fu) in sorted(_all_o(root).items(), key=lambda kv: kv[1][0]):
             if oid in done or (pf and not fu.startswith(pf)): continue
             rows.append(_li("/o/" + oid, t, fu))
+    # 12/6 開店の一覧から「今週オープンのお店」へ（JS の上のボタンだけで、HTML からたどれなかった）
+    if name.split(".")[0] == "kaiten" and has("/kaiten-week"): rows.insert(0, _li("/kaiten-week", "今週オープンのお店", "日付順のまとめ"))
     # 11/30 開店の一覧には、一覧から外れた（日が過ぎた）けれど検索に出している1店ページも
     if name.split(".")[0] == "kaiten":
         done = set(re.findall(r'href="/kaiten/([0-9]{8}-[0-9a-f]{6})"', "".join(rows)))
