@@ -155,7 +155,7 @@ RAKUTEN_CAKE = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872
 def cake(path, region, today=None):
     """12/6 月：クリスマスケーキの予約の締切（夜の【夜 ケーキ締切】）。列：地域・名前・締切・受け取り・ネット・公式URL。
     地域が「全国」の行は両方に出す。締切の早い順・締切が過ぎた行は外す・12/26から全部消す"""
-    today = today or datetime.date.today(); its = []
+    today = today or (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date(); its = []  # 「あと◯日」は日本の日付で
     if not os.path.exists(path) or (today.month == 12 and today.day >= 26) or today.month < 11: return its
     for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 6 or r[0] not in (region, "全国"): continue
