@@ -76,7 +76,8 @@ def main(day):
     # 3 関西と関東の投稿は同じ型・同じ本数（関東は＋PR1本）
     cfg = load(R("tools", "book", "config.json"), {})
     tab = next((t for t in cfg.get("tables", []) if t.get("from", "0") <= day <= t.get("to", "9")), cfg.get("base", {}))
-    kansai_n = len([k for k, v in tab.get("slots", {}).items() if v.get("th") is not False])  # X だけの枠（x07〜）は別に数える
+    kansai_n = len([k for k, v in tab.get("slots", {}).items() if v.get("th") is not False
+                    and ("days" not in v or date.fromisoformat(day).weekday() in v["days"])])  # days＝その曜日だけの枠（家の道 火・金）  # X だけの枠（x07〜）は別に数える
     ks = akari(f"schedule/{day}.json")
     if ks is None:
         rule("投稿の本数（関西と関東）", "両方で同じ型を回して、くらべて学ぶ", "関東は関西と同じ型・同じ本数＋PR1本（11/13 オーナー「一緒で、ってお願いしたはず」）", None, "関東の予定表が読めない", "akari schedule/きょう.json を見る")
