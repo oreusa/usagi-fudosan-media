@@ -275,6 +275,12 @@ if st: st = {k2: v2 for k, v in st.items() for k2, v2 in ([("連絡先の画面�
 sent = st.get("送信した（反響）", 0); sent_old = ago("lead_sent")
 ln = rung(sent, [1, 3, 10, 20, 40])
 item("lead", "申し込み（反響）", "・".join(f"{k} {v}" for k, v in st.items()) or "未確認", f"次の段：送信 {ln}件（その先 月40件＝500万円の線）", "当たり" if sent >= 1 and sent > (sent_old or 0) else "外れ", "テストは stats/tests.json で引いた後の数", sent * 100 + st.get("書きはじめた", 0))
+# 7' 12/7 買うまでの道（owner が貼った文章「売れる導線は数字で詰まりを見る」）：SNS→1件ページ→次の一歩→申し込み→送信を段で並べ、一番減る段だけ直す
+_sns = sum(v for k, v in _src.items() if k in ("Threads", "X", "インスタ"))
+_fl = [("SNSから来た", _sns), ("1件ページ（外から）", tot(lambda k: k == "表示：1件ページ（外から）")), ("次の一歩を押した", tot(lambda k: k == "次の一歩：わたしの街")),
+       ("申し込みを開いた", st.get("申し込みページを開いた", 0)), ("送信", sent)]
+_dr = min(((b / a if a else 0, f"{x}→{y}") for (x, a), (y, b) in zip(_fl, _fl[1:]) if a), default=(0, "まだ数が無い"))
+item("michi", "買うまでの道（SNS→送信・7日）", " → ".join(f"{a} {b}" for a, b in _fl), "どの段も前の段の1割以上", "当たり" if _dr[0] >= .1 else "外れ", f"一番減る段：{_dr[1]}（ここだけ直す）", _fl[2][1])
 hist.setdefault("lead_sent", []).append([today.isoformat(), sent])
 # いちばん人が落ちている段を機械が選び、その段だけを直す指令にする（お金にいちばん近いので、毎朝の1番）
 names = list(st.keys()); drop = None
