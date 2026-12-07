@@ -2532,6 +2532,33 @@
    "note": "2027/1/9 13:30〜15:30、参加無料（一部は観覧料が必要）。12/14〜1/4は施設の休館で催し日とは別。演目・対象は各プログラムの表示を確認。",
    "day": "2026-12-07",
    "src": "https://www.hyogo-koukohaku.jp/modules/event/index.php?action=PageView&page_id=380"
+  },
+  "和歌山・橋本市 クリスマスマーケット 王様の木のしたで": {
+   "time": "12/19 15:00〜20:00",
+   "note": "休み：単日。会場は旧橋本小学校跡地の東家体育館。",
+   "day": "2026-12-07",
+   "src": "https://www.city.hashimoto.lg.jp/guide/sogoseisakubu/tiikisinkou/hagukumujourei/pratica/xmas2026.html"
+  },
+  "和歌山・新宮市タウンガーデン イルミネーション": {
+   "time": "12/6〜2027/1/10",
+   "park": "なし",
+   "price": "無料",
+   "note": "こども家庭センター横、JR新宮駅から徒歩約8分。点灯式の日程を常設の点灯時刻と扱わない。",
+   "day": "2026-12-07",
+   "src": "https://www.wakayama-kanko.or.jp/events/detail_3027.html"
+  },
+  "京都・Re.Nova北山 Kyoto Kitayama Christmas Park 2026": {
+   "time": "12/11・18・24・25は15:00〜21:00、12/12・19は11:00〜21:00（マーケット）",
+   "price": "入場無料",
+   "note": "北山駅から約1分。全体の開催期間12/11〜25とマーケット実施6日を混同しない。",
+   "day": "2026-12-07",
+   "src": "https://ja.kyoto.travel/event/single.php?event_id=16052"
+  },
+  "兵庫・ピオレ姫路 Stellar Christmas 2026": {
+   "time": "11/20〜12/28、点灯17:00〜22:00（初日は17:45）",
+   "note": "屋上の点灯と施設・飲食店舗の営業時間は別。",
+   "day": "2026-12-07",
+   "src": "https://www.jrw-urban.co.jp/piole-himeji/lp/illumination2026/"
   }
  }
 }
