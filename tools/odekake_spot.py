@@ -144,8 +144,19 @@ CSS += """.act{display:grid;gap:8px;margin:22px 0 0}.act a{display:block;text-al
 .yl{list-style:none;margin:0;padding:0}.yl li{border-bottom:1px solid #ECECEC}.yl a{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;text-decoration:none;color:#2B2622;font-size:13.5px;font-weight:700}
 .yl a span{font-size:11.5px;color:#8C7B6E;font-weight:500;white-space:nowrap}.pr{font-size:11px;color:#8C7B6E;margin:6px 0 0}.wrap{padding-bottom:120px}
 .tmap{margin:14px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(43,38,34,.05),0 6px 18px rgba(43,38,34,.06);background:#fff}
-.tmap svg{display:block;width:100%;height:auto}.tmap p{margin:0;padding:10px 14px 12px;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#8C7B6E}""" + spot_map.night_css()
+.tmap svg{display:block;width:100%;height:auto}.tmap p{margin:0;padding:10px 14px 12px;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#8C7B6E}
+.nx1{margin:30px 0 0;padding:18px 16px 16px;border-radius:18px;background:#fff;border:1px solid #E6E2DC}.nx1 h2{margin:0 0 6px!important}.nx1 p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#5A4F47}
+.nx1 button{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#3A2F28;color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.nx1 .ok{margin:10px 0 0;font-size:13px;color:#2B2622;font-weight:700}""" + spot_map.night_css()
 
+# 12/7 次の一歩（owner が貼った「買うまでの道」）：1件ページの最後に、その街を「わたしの街」にするボタンを1つ。トップの「わたしの街」と同じ tn_mine に入れる
+try: _MINE = {t[0]: t[1] for t in json.load(open("links/shin/mine.json", encoding="utf-8"))["tw"]}
+except Exception: _MINE = {}
+def nx1(city):
+    tw = town(city) if city else ""
+    if tw not in _MINE: return ""
+    t, pf = e(tw), e(_MINE[tw])
+    return (f'<section class="nx1"><h2>次の一歩</h2><p>{t}を「わたしの街」にすると、トップに{t}の新しいお店・閉まるお店・おでかけが毎日出ます。</p>'
+            f'<button type="button" data-n="{t}" data-p="{pf}" onclick="try{{localStorage.setItem(\'tn_mine\',JSON.stringify([this.dataset.n,this.dataset.p]))}}catch(x){{}};location.href=\'/?f=nx1\'">{t}を「わたしの街」にする</button></section>')
 os.makedirs("links/o", exist_ok=True)
 # 12/5 同じ紹介文（県の観光サイトのまとめページ等）が何枚にも出ると同じ文の量産になる→2か所以上で同じ文は使わない
 from collections import Counter as _Cn
@@ -342,7 +353,7 @@ for sp in spots:
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
 <div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if yr in nm else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
 <div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{yh}{oh}
-<h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}
+<h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}{nx1(sp["city"])}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
 <div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}</div>
 <div class="ft">TOWN NOTE ─ 関西おでかけリスト</div></div>
