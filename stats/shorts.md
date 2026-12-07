@@ -31,3 +31,6 @@
 2026-12-01｜関西｜京都駅ビル｜TikTok｜213｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7714312375536520456
 2026-12-01｜関西｜東寺｜TikTok｜98｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7714267303172476168
 # 12/4 写し：夜の表（12/3 10:30）から。再生は 12/3 時点の累計。強い：石山寺1003・大山寺841・北野658・永観堂529（見頃の紅葉の寺）／弱い：中之島4・よみうり41・大阪城64（イルミ・街）。
+2026-12-04｜関東｜横浜赤レンガ｜TikTok｜176｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7715352959483219208
+2026-12-04｜関西｜京都駅｜TikTok｜52｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7715352739940715794
+2026-12-05｜関西｜梅田｜TikTok｜52｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7715457901070060808
