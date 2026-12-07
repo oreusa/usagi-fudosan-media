@@ -1,0 +1,53 @@
+"""12/8 owner「仕事の幅を増やせ」：夜の【夜 アクセス】【夜 よくある質問】を1件ページに足す（本文が厚くなり、薄いページの noindex も外れる）。
+データ：<データ json>（kanri/yoru/tsuika_add.py が毎時作る）。公式URLが同じページ、無ければ h1 が名前と同じページに入れる。
+何度回しても同じ（前に入れた data-tsuika の節を外してから入れる）。usuku_kisetsu.py より前に回す。
+使い方: python3 tsuika.py <links か site> <データ json>
+関西 usagi tools/seo/tsuika.py ＝ 関東 akari scripts/tsuika.py（写し。片方を直したら cp）"""
+import html, json, os, re, sys
+R, D = sys.argv[1], sys.argv[2]
+if not os.path.exists(D): sys.exit(0)
+data = json.load(open(D, encoding="utf-8"))  # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
+SEGS = ("o", "hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
+norm = lambda u: re.sub(r"^https?://(www\.)?|/$|#.*$", "", (u or "").strip()).lower()
+nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", html.unescape(s or ""))
+by_url, by_name = {}, {}
+for r in data.get("rows", []):
+    if r.get("url"): by_url.setdefault(norm(r["url"]), r)
+    if r.get("name"): by_name.setdefault(nk(r["name"]), r)
+OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script type="application/ld\+json" data-tsuika="1">.*?</script>)?', re.S)
+n = 0
+def block(r):
+    out = []
+    a = r.get("access") or {}
+    if any(a.values()):
+        rows = "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in (("最寄り駅", a.get("eki", "")), ("駅から", a.get("toho", "")), ("駐車場", a.get("p", ""))) if v)
+        out.append(f'<h2>アクセス</h2><div class="big">{rows}</div>')
+    faq = [x for x in (r.get("faq") or []) if x[0] and x[1]][:5]
+    if faq:
+        out.append("<h2>よくある質問</h2>" + "".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq))
+    if not out: return ""
+    s = f'<section class="dsec" data-tsuika="1">{"".join(out)}<p class="dnote">公式の案内をもとにしています（{html.escape(r.get("day", ""))}時点）。</p></section>'
+    if faq:
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        s += f'<script type="application/ld+json" data-tsuika="1">{json.dumps(ld, ensure_ascii=False)}</script>'
+    return s
+for seg in SEGS:
+    for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
+        if not os.path.isdir(base): continue
+        for f in os.listdir(base):
+            if not f.endswith(".html") or f == "index.html": continue
+            p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = OLD.sub("", s0)
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+            if not m: continue
+            r = None
+            for u in re.findall(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', s):
+                r = by_url.get(norm(html.unescape(u)))
+                if r: break
+            r = r or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))
+            b = block(r) if r else ""
+            if b:
+                i = s.find("</section>", m.end())
+                s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
+            if s != s0:
+                open(p, "w", encoding="utf-8").write(s); n += 1 if b else 0
+print(f"足した中身（アクセス・よくある質問） {n}ページ")
