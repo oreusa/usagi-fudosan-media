@@ -24,6 +24,7 @@ OK = {
     "odekake": ("/koyo", "/illumination", "/hatsumode", "/odekake", "/o/", "/ima"),
     "dekiru": ("/kaiten", "/odekake", "/ima", "/koyo", "/illumination", "/hatsumode", "/o/", "/machi/"),
     "nesage": ("/nesage",),
+    "iedo": ("/jikka/", "/machi/", "/kaitai", "/uru", "/akiya", "/hojo", "/moushikomi"),  # 12/8〜 家の道（火・金 20:00 n9）
 }
 
 # 見出し（1行目）の言葉 → 行き先はこのどれかでないといけない

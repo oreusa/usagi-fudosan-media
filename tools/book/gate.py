@@ -35,10 +35,10 @@ MARK_RE = re.compile(r"^(th|x|ig)-([a-z0-9]+)-(\d{4})([a-z]+\d*)$")
 
 def table_for(d):
     """その日の枠の表（config.json の tables のうち、from <= d <= to に当たる物。無ければ base）"""
-    for t in CFG["tables"]:
-        if t.get("from", "0000") <= d <= t.get("to", "9999"):
-            return t
-    return CFG["base"]
+    t = next((t for t in CFG["tables"] if t.get("from", "0000") <= d <= t.get("to", "9999")), CFG["base"])
+    # days＝その枠を出す曜日（月0〜日6）。書いてない枠は毎日。12/8〜 家の道 n9 は火・金だけ
+    wd = date.fromisoformat(d).weekday()
+    return dict(t, slots={k: v for k, v in t["slots"].items() if "days" not in v or wd in v["days"]})
 
 
 def x_len(text):
