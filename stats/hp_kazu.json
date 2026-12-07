@@ -1591,7 +1591,7 @@
 "dirs": {
 "christmas": 19,
 "hatsuuri": 2,
-"kaiten": 473,
+"kaiten": 480,
 "nenmatsu": 69,
 "o": 266,
 "toshikoshi": 20
@@ -1615,7 +1615,7 @@
 },
 "/christmas": {
 "k": "items",
-"n": 36
+"n": 33
 },
 "/fudosan-list": {
 "k": "towns",
@@ -1717,11 +1717,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 492
+"n": 499
 },
 "/kaiten-week": {
 "k": "items",
-"n": 100
+"n": 103
 },
 "/kawaru": {
 "k": "items",
@@ -1880,15 +1880,15 @@
 },
 "/uru": {}
 },
-"sitemap": 1012
+"sitemap": 1019
 },
 "関西": {
 "dirs": {
 "christmas": 22,
 "jikka": 1,
-"kaiten": 285,
+"kaiten": 283,
 "nenmatsu": 49,
-"o": 271,
+"o": 256,
 "toshikoshi": 2
 },
 "pages": {
@@ -1910,14 +1910,14 @@
 },
 "/christmas": {
 "k": "items",
-"n": 36
+"n": 34
 },
 "/fudosan-list": {
 "k": "towns",
 "n": 205
 },
 "/furusato": {
-"at": "2026-12-06",
+"at": "2026-12-07",
 "k": "cats",
 "n": 3
 },
@@ -1938,27 +1938,27 @@
 "/ikura": {},
 "/illumination": {
 "k": "items",
-"n": 61
+"n": 60
 },
 "/illumination-hyogo": {
 "k": "items",
-"n": 61
+"n": 60
 },
 "/illumination-kyoto": {
 "k": "items",
-"n": 61
+"n": 60
 },
 "/illumination-muryo": {
 "k": "items",
-"n": 61
+"n": 60
 },
 "/illumination-osaka": {
 "k": "items",
-"n": 61
+"n": 60
 },
 "/ima": {
 "k": "items",
-"n": 169
+"n": 142
 },
 "/jikka": {
 "k": "tw",
@@ -2008,11 +2008,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 299
+"n": 297
 },
 "/kaiten-week": {
 "k": "items",
-"n": 38
+"n": 37
 },
 "/kawaru": {
 "k": "items",
@@ -2020,51 +2020,51 @@
 },
 "/koyo": {
 "k": "items",
-"n": 47
+"n": 33
 },
 "/koyo-kyoto": {
 "k": "items",
-"n": 47
+"n": 33
 },
 "/nenmatsu": {
 "k": "items",
 "n": 63
 },
 "/nesage": {
-"at": "2026-12-06",
+"at": "2026-12-07",
 "k": "rows",
-"n": 244
+"n": 243
 },
 "/odekake": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-nara": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 218
+"n": 204
 },
 "/okaimono": {
-"at": "2026-12-06",
+"at": "2026-12-07",
 "k": "cats",
 "n": 81
 },
@@ -2075,7 +2075,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 68
+"n": 69
 },
 "/sagasu": {
 "k": "rows",
@@ -2083,7 +2083,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 88
+"n": 79
 },
 "/toshikoshi": {
 "k": "items",
@@ -2091,7 +2091,7 @@
 },
 "/uru": {}
 },
-"sitemap": 718
+"sitemap": 701
 }
 }
 }
