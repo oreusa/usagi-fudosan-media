@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-07 13:16 JST・2453件・HPの全ページ）
+# リンクの確かめ（2026-12-07 13:17 JST・2453件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 827／3・紅葉 17／2・イルミ 88／5・初もうで 30／0・おでかけ 887／42・ほか 604／92
+種類ごと（見た数／開けない数）：不動産 827／3・紅葉 17／2・イルミ 88／5・初もうで 30／0・おでかけ 887／43・ほか 604／92
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -36,7 +36,7 @@
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/e67e3cf6.html）429 https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg
 - ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
 - ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
+- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
 - ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f70361c4.html）404 https://www.city.iwade.lg.jp/soshiki/16/1603.html
