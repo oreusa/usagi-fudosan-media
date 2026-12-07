@@ -145,8 +145,7 @@ CSS += """.act{display:grid;gap:8px;margin:22px 0 0}.act a{display:block;text-al
 .yl a span{font-size:11.5px;color:#8C7B6E;font-weight:500;white-space:nowrap}.pr{font-size:11px;color:#8C7B6E;margin:6px 0 0}.wrap{padding-bottom:120px}
 .tmap{margin:14px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(43,38,34,.05),0 6px 18px rgba(43,38,34,.06);background:#fff}
 .tmap svg{display:block;width:100%;height:auto}.tmap p{margin:0;padding:10px 14px 12px;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#8C7B6E}
-.nx1{margin:30px 0 0;padding:18px 16px 16px;border-radius:18px;background:#fff;border:1px solid #E6E2DC}.nx1 h2{margin:0 0 6px!important}.nx1 p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#5A4F47}
-.nx1 button{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#3A2F28;color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.nx1 .ok{margin:10px 0 0;font-size:13px;color:#2B2622;font-weight:700}""" + spot_map.night_css()
+.nx1{margin:26px 0 0}""" + spot_map.night_css()
 
 # 12/7 次の一歩（owner が貼った「買うまでの道」）：1件ページの最後に、その街を「わたしの街」にするボタンを1つ。トップの「わたしの街」と同じ tn_mine に入れる
 try: _MINE = {t[0]: t[1] for t in json.load(open("links/shin/mine.json", encoding="utf-8"))["tw"]}
@@ -155,8 +154,8 @@ def nx1(city):
     tw = town(city) if city else ""
     if tw not in _MINE: return ""
     t, pf = e(tw), e(_MINE[tw])
-    return (f'<section class="nx1"><h2>次の一歩</h2><p>{t}を「わたしの街」にすると、トップに{t}の新しいお店・閉まるお店・おでかけが毎日出ます。</p>'
-            f'<button type="button" data-n="{t}" data-p="{pf}" onclick="try{{localStorage.setItem(\'tn_mine\',JSON.stringify([this.dataset.n,this.dataset.p]));navigator.sendBeacon(\'/c\',JSON.stringify({{k:\'次の一歩：わたしの街\'}}))}}catch(x){{}};location.href=\'/?f=nx1\'">{t}を「わたしの街」にする</button></section>')
+    return (f'<section class="nx1"><h2>次の一歩</h2><a class="fc" href="/?f=nx1" data-n="{t}" data-p="{pf}" onclick="try{{localStorage.setItem(\'tn_mine\',JSON.stringify([this.dataset.n,this.dataset.p]));navigator.sendBeacon(\'/c\',JSON.stringify({{k:\'次の一歩：わたしの街\'}}))}}catch(x){{}}">'
+            f'<small>わたしの街</small><b>{t}を「わたしの街」にする</b><span>トップに{t}の新しいお店・閉まるお店・おでかけが毎日出ます。</span></a></section>')
 os.makedirs("links/o", exist_ok=True)
 # 12/5 同じ紹介文（県の観光サイトのまとめページ等）が何枚にも出ると同じ文の量産になる→2か所以上で同じ文は使わない
 from collections import Counter as _Cn
