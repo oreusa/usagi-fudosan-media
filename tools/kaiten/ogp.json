@@ -7,7 +7,13 @@
 },
 "https://art.parco.jp/otherspace/detail/?id=2041": {
 "err": "HTTP Error 503: Service Temporarily Unavailable",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
+},
+"https://bandainamco-am.co.jp/others/capsule-toy-store/store/nambaparks/": {
+"desc": "ガシャポンのデパートなんばパークス店の店舗情報、取り扱いアイテム、住所、営業時間、電話番号をご紹介します。また、取り扱いアイテムの最新在庫状況もご確認頂けるので、お求めのアイテムがあれば事前にご確認頂けます。",
+"img": "https://bandainamco-am.co.jp/images/others/capsule-toy-store/common/gasha_ogp.png",
+"site": "ガシャポンのデパート",
+"tried": "2026-12-07"
 },
 "https://corp.ankerjapan.com/news/661": {
 "desc": "",
@@ -51,6 +57,12 @@
 "site": "IMMERSIVE JOURNEY",
 "tried": "2026-12-04"
 },
+"https://jpn.mizuno.com/shop/news/information/20261125": {
+"desc": "ミズノショップ近鉄あべのハルカス閉店セール。総合スポーツブランド、ミズノ株式会社の公式ウェブサイトです。ミズノの製品情報のチェックおよび商品の購入は【ミズノ公式通販】をご利用ください。",
+"img": "",
+"site": "ミズノ公式オンライン",
+"tried": "2026-12-07"
+},
 "https://kamukura.co.jp/shop/osaka/": {
 "desc": "大阪・奈良・東京に店舗を置くラーメンレストラン 「どうとんぼり神座（かむくら）」",
 "img": "",
@@ -62,6 +74,18 @@
 "img": "https://komehyohds.com/assets/img/ogp.jpg",
 "site": "株式会社コメ兵ホールディングス",
 "tried": "2026-12-04"
+},
+"https://kusatsu.aeonmall.jp/news/renewal/dfdfed9c-d5e3-4351-b4d8-09a9ae25f540": {
+"desc": "2F ライトオンは2027年1月17日(日)をもちまして閉店いたします。 永らくご愛顧賜りまして誠にありがとうございました。 【閉店後のお問い合わせ先】 ライトオン ピエリ守山店 電話番号：077-599-0697",
+"img": "https://image-cdn.aeonmall.jp/uploads/d02fa537-59b9-49c8-97aa-64f3bb27a465.jpg?width=1200&height=630&fit=bounds&canvas=1200,630&bg-color=ffffff",
+"site": "イオンモール草津",
+"tried": "2026-12-07"
+},
+"https://kyotofamily.com/shopnews/11666/": {
+"desc": "いつもe.r.g*京都ファミリー店をご利用いただき、誠にありがとうございます。",
+"img": "https://kyotofamily.com/wp-content/uploads/2026/12/erg_閉店売りつくし_1203.jpg",
+"site": "京都ファミリー",
+"tried": "2026-12-07"
 },
 "https://lifefit.tech/store/hanshinashiyaekimae/": {
 "desc": "30日3,278円（税込）〜で24h使い放題｜専用アプリですぐ始められる次世代フィットネスジム！",
@@ -153,11 +177,15 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-04"
 },
+"https://nambaparks.com/shopnews/31883": {
+"err": "HTTP Error 404: Not Found",
+"tried": "2026-12-07"
+},
 "https://nikke-parktown.com/shop/pdfimage.jsp?id=310": {
 "desc": "",
 "img": "",
 "site": "nikke-parktown.com",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://ok-corporation.jp/news/entry-3548.html": {
 "desc": "オーケーの最新情報をご案内いたします。新店情報、メディア掲載情報、催事・イベント情報、営業時間に関する情報などをご覧いただけます。",
@@ -169,7 +197,7 @@
 "desc": "",
 "img": "",
 "site": "onthepage.jp",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
 "desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
@@ -199,7 +227,7 @@
 "desc": "",
 "img": "",
 "site": "PR TIMES",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
 "desc": "",
@@ -1119,6 +1147,12 @@
 "site": "shop.saizeriya.co.jp",
 "tried": "2026-12-04"
 },
+"https://store.joshin.co.jp/detail/1555/news/2023183/": {
+"desc": "家電・PC・ホビーの大型専門店ジョーシン三宮1ばん館の最新情報詳細ページです。店舗ごとの最新情報を随時更新中です。",
+"img": "https://meocloud-image.can-ly.com/images/cms/managed/companies/1025/20240708115704%E3%83%86%E3%82%99%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88.png",
+"site": "店舗検索｜ジョーシン（Joshin）",
+"tried": "2026-12-07"
+},
 "https://store.lifecorp.jp/detail/west454/": {
 "desc": "ビオラル淀屋橋ゲートタワー店の営業時間、電話番号、アクセス、取扱商品、チラシ情報などがひと目で確認できます。",
 "img": "https://meocloud-image.can-ly.com/images/cms/managed/companies/1077/2024082815443620240718135140%E3%83%A9%E3%82%A4%E3%83%95_%E6%8A%95%E7%A8%BF.png",
@@ -1151,7 +1185,7 @@
 },
 "https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
 "err": "HTTP Error 405: Not Allowed",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://wanna-manna.com/archives/1741": {
 "desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",
@@ -1166,16 +1200,16 @@
 "tried": "2026-12-04"
 },
 "https://www.2ndstreet.jp/shop/details?shopsId=32257": {
-"err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn",
-"tried": "2026-12-04"
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-07"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.anytimefitness.co.jp/izumi26go/": {
 "desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
@@ -1193,7 +1227,7 @@
 "desc": "",
 "img": "",
 "site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.books-ogaki.co.jp/post/70520": {
 "desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
@@ -1211,7 +1245,7 @@
 "desc": "",
 "img": "",
 "site": "d-kintetsu.co.jp",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
 "desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
@@ -1241,7 +1275,7 @@
 "desc": "",
 "img": "",
 "site": "h2o-retailing.co.jp",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
@@ -1257,11 +1291,11 @@
 },
 "https://www.instagram.com/canvas_coffee_ashiya/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.instagram.com/craneparkbb/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.jrw-urban.co.jp/plico-rokkomichi/shopguide/787": {
 "desc": "【日々の暮らしのエッセンス】をコンセプトに暮らしに寄り添うセレクト雑貨やお洋服などを扱っています。お気に入りの雑貨を飾る楽しみ。大好きな食器で食事をする充実感。手の届く幸せ、温もりある楽しいライフスタ …",
@@ -1269,15 +1303,27 @@
 "site": "プリコ六甲道 PLiCO ROKKOMICHI",
 "tried": "2026-12-04"
 },
+"https://www.kitanomoore.com/cafe/news/close/": {
+"desc": "平素より「北野異人館 旧ムーア邸」をご愛顧いただき、誠にありがとうございます。 明治31年築の白亜の洋館にて、2020年のカフェオープン以来、看板メニューの「苺のミルフィーユ」をはじめとするスイーツとともに、北野異人館街の",
+"img": "https://www.kitanomoore.com/cafe/wp/wp-content/uploads/2022/05/9B19F2D7-80E5-4076-83E0-967D5BCE11FF.jpeg",
+"site": "北野異人館旧ムーア邸｜カフェ",
+"tried": "2026-12-07"
+},
 "https://www.kuzuha-mall.com/event/detail/?id=002841": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.le-sserafim.jp/news/281a764b180f": {
 "desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
 "img": "https://officialsite.cds-jp.online/prod/site/104/7b8b5102a06848219ad676df9ca08939.webp",
 "site": "LE SSERAFIM OFFICIAL SITE",
 "tried": "2026-12-04"
+},
+"https://www.llbean.co.jp/news/info-20261128-1.html": {
+"desc": "オンラインストア・店舗 閉店スケジュールについて",
+"img": "",
+"site": "llbean.co.jp",
+"tried": "2026-12-07"
 },
 "https://www.loft.co.jp/newsrelease/0eb01491a9bf341a00eee43012222d7530fd2b64.pdf": {
 "desc": "",
@@ -1309,11 +1355,17 @@
 "site": "【公式】株式会社 万代",
 "tried": "2026-12-04"
 },
+"https://www.maru-jyu.com/information/4816/": {
+"desc": "【あまがさきキューズモール店】閉店のお知らせ ｜ 手芸の丸十は、関西を中心に全国で61店舗を展開しています。「あなたの近くにある手芸屋さん」として、地域に寄り添いながら、手芸材料や手芸キット、生地・布などの手芸用品を販売しています。",
+"img": "https://www.maru-jyu.com/wp-content/uploads/2026/11/d979220afee21f336826b9c65635da34.png",
+"site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
+"tried": "2026-12-07"
+},
 "https://www.okuwa.net/kouhou/pdf/2026/release1127.pdf": {
 "desc": "",
 "img": "",
 "site": "okuwa.net",
-"tried": "2026-12-04"
+"tried": "2026-12-07"
 },
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {
 "desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
@@ -1338,6 +1390,10 @@
 "img": "",
 "site": "toyoko-inn.com",
 "tried": "2026-12-04"
+},
+"https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
+"err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
+"tried": "2026-12-07"
 },
 "https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",

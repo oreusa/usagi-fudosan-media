@@ -863,6 +863,10 @@
 "site": "CREATIVEが生まれる”まち”「フェスティバルシティ」誕",
 "tried": "2026-12-05"
 },
+"https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/": {
+"err": "'ascii' codec can't encode character '\\u7b2c' in position 11: ordinal not in ran",
+"tried": "2026-12-07"
+},
 "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/": {
 "desc": "「大ゴッホ展」を2025年から、神戸・福島・東京で開催します。オランダのクレラー＝ミュラー美術館のコレクションから、フィンセント・ファン・ゴッホ（1853〜1890）の作品を中心に紹介する展覧会です。",
 "img": "https://www.grand-van-gogh.com/ogp.png?2nd",
@@ -1293,6 +1297,12 @@
 "site": "大阪市立美術館",
 "tried": "2026-12-05"
 },
+"https://www.pref.kyoto.jp/kyotoyamashirokanko/event/r8december.html": {
+"desc": "",
+"img": "",
+"site": "京都府",
+"tried": "2026-12-07"
+},
 "https://www.pref.nara.jp/67882.htm": {
 "err": "HTTP Error 403: Forbidden",
 "tried": "2026-12-05"
@@ -1314,6 +1324,12 @@
 "img": "",
 "site": "奈良県",
 "tried": "2026-12-05"
+},
+"https://www.pref.nara.lg.jp/site/bunkamura/michinoeki/event/xmasconcert1220.html": {
+"desc": "",
+"img": "",
+"site": "pref.nara.lg.jp",
+"tried": "2026-12-07"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o070080/prs_51258.html": {
 "desc": "",
@@ -1432,6 +1448,12 @@
 "img": "https://static.wixstatic.com/media/2e43c3_060c9ed33cca4e02b15f6f8891fe03cb~mv2.png/v1/fill/w_2500,h_1815,al_c/2e43c3_060c9ed33cca4e02b15f6f8891fe03cb~mv2.png",
 "site": "TokiToki event",
 "tried": "2026-12-05"
+},
+"https://www.town.ide.kyoto.jp/event_boshu/4902.html": {
+"desc": "「いでミラクルinゆるやさの里」2026開催のお知らせ！！",
+"img": "",
+"site": "town.ide.kyoto.jp",
+"tried": "2026-12-07"
 },
 "https://www.tryhardjapanevent.com/sennan-park-light-up": {
 "desc": "「Sennan Park Light up」は、泉南市の地域活性化及び冬季の海辺の魅力づくりを目的とした冬の一大イベントです。恋人の聖地としても名高いこの場所で、幻想的なイルミネーションが美しく輝き、訪れる人々に温かいひとときを提供し、冬の夜を彩る光のアートとともに愛と絆を感じられる特別なひとときをお届けします。地域の魅力にも触れながら、心温まる冬の夜をお楽しみください。",

@@ -1153,5 +1153,35 @@
    "awaji_yumebutai"
   ],
   "auto": 1
+ },
+ "大雛曼荼羅": {
+  "acc": [
+   "tsubosakadera"
+  ],
+  "auto": 1
+ },
+ "Christmas Concert 2026: Gospel and Others": {
+  "acc": [
+   "nara_bunkamura"
+  ],
+  "auto": 1
+ },
+ "夜の特別拝観・漆黒に浮かび上がる国宝を抱く紅龍": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "ソリごたつ・スノーボウリング": {
+  "acc": [
+   "rokkosan_snow_park"
+  ],
+  "auto": 1
+ },
+ "Wonder Night Hill 2026–2027": {
+  "acc": [
+   "harvesthill_sakai"
+  ],
+  "auto": 1
  }
 }
