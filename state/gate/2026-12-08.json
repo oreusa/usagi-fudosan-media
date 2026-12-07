@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-08",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "六甲ライナー6駅、1年でいちばん伸びたのは住吉。+13万3千人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "6024d512235d6d9e",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "梅田・ルクア イーレに「ESTHER BUNNY×マイメロディ」のポップアップ、12/25（金）〜1/7（木）",
+   "bad": [],
+   "warn": [],
+   "digest": "921e5fed120cfcce",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "大阪市の中古マンション、7〜9月の平均は4,294万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "36fe3cc67f1772ea",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "きょう12/8（火）も、京都駅ビルの駅前広場にクリスマスツリー。",
+   "bad": [],
+   "warn": [],
+   "digest": "00b7df9d10084112",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "梅田・イノゲート大阪に「餃子酒飯 大阪王」、12/15（火）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "16dbba9447381ebb",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "神戸・垂水のマリンピア神戸に「Anker Store」、12/25（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "aa2c7e8d8352aa6d",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "12/15（火）、イノゲート大阪の5階に「大阪王」の新しい店が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "09161c07b90dd6e9",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "心斎橋PARCOに「The Stellar Holiday Co.」の期間店、12/18（金）〜12/27（日）",
+   "bad": [],
+   "warn": [],
+   "digest": "b55293a4ff62c7d4",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "12/25（金）、マリンピア神戸の2階に「Anker Store」が開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "785196a1702f1ba5",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "今週末12/12（土）・13（日）も、御堂筋の約4kmが光ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "e0e67c97faa3584f",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "12/15（火）、京都・るり渓に「SYNESTHESIA HILLS」が新しくなって開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "2d199213d4b441eb",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "京都・南丹市のるり渓に「SYNESTHESIA HILLS」、12/15（火）リニューアルオープン",
+   "bad": [],
+   "warn": [],
+   "digest": "77edb396c2fb671a",
+   "x": true,
+   "th": false
+  },
+  "n9": {
+   "ok": true,
+   "time": "20:00",
+   "head": "誰も住んでいない実家にも、固定資産税は毎年かかります。",
+   "bad": [],
+   "warn": [],
+   "digest": "3711b4b5272b2812",
+   "x": false,
+   "th": true
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "草津駅の乗客は1日3万648人。となりの南草津より約3千人多い。",
+   "bad": [],
+   "warn": [],
+   "digest": "2f5fa07beb8af30d",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "神戸・北野の「北野異人館 旧ムーア邸」のカフェが、12/27（日）で営業を終えます",
+   "bad": [],
+   "warn": [],
+   "digest": "6b954ea4bfd2d4ba",
+   "x": true,
+   "th": false
+  }
+ }
+}
