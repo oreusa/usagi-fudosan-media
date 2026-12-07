@@ -2,22 +2,21 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 23564 |
-| 🔗 Unique      | 3731  |
-| ✅ Successful  | 8966  |
-| ⏳ Timeouts    | 6     |
-| 🔀 Redirected  | 807   |
-| 👻 Excluded    | 13988 |
+| 🔍 Total       | 24116 |
+| 🔗 Unique      | 3809  |
+| ✅ Successful  | 9202  |
+| ⏳ Timeouts    | 7     |
+| 🔀 Redirected  | 816   |
+| 👻 Excluded    | 14286 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 58    |
-| ⛔ Unsupported | 546   |
+| 🚫 Errors      | 55    |
+| ⛔ Unsupported | 566   |
 
 ## Errors per input
 
 ### Errors in links/kaiten/20261118-e29e58.html
 
-* [ERROR] <https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257> (at 67:4530) | SSL certificate error. Check certificate validity
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:11510) | Rejected status code: 405 Method Not Allowed
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:11499) | Rejected status code: 405 Method Not Allowed
 
 ### Errors in links/kaiten/20261127-1df98b.html
 
@@ -25,11 +24,11 @@
 
 ### Errors in links/kaiten/20261127-38ac61.html
 
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:12833) | Error (cached)
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:12557) | Error (cached)
 
 ### Errors in links/kaiten/20261127-86541a.html
 
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:13035) | Error (cached)
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:12759) | Error (cached)
 
 ### Errors in links/kaiten/20261129-190dde.html
 
@@ -37,18 +36,16 @@
 
 ### Errors in links/kaiten/20261201-08d520.html
 
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:15335) | Error (cached)
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:15059) | Error (cached)
 
-### Errors in links/kaiten/20261204-082f02.html
+### Errors in links/kaiten/20261204-25b398.html
 
-* [404] <https://www.watts-jp.com/store-news/%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA-%E7%A5%9E%E9%87%8E%E3%83%95%E3%83%BC%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BA%E5%BA%97%EF%BC%88%E5%85%B5%E5%BA%AB%E7%9C%8C%EF%BC%8912-4%E9%87%91open/> (at 67:1115) | Rejected status code: 404 Not Found
-* [404] <https://www.watts-jp.com/store-news/%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA-%E7%A5%9E%E9%87%8E%E3%83%95%E3%83%BC%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BA%E5%BA%97%EF%BC%88%E5%85%B5%E5%BA%AB%E7%9C%8C%EF%BC%8912-4%E9%87%91open/> (at 67:930) | Rejected status code: 404 Not Found
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:6858) | Error (cached)
 
-### Errors in links/kaiten/20261204-199730.html
+### Errors in links/kaiten/20261204-29fd23.html
 
-* [ERROR] <https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257> (at 67:1292) | Error (cached)
-* [ERROR] <https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257> (at 67:1487) | Error (cached)
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:6910) | Error (cached)
+* [404] <https://www.watts-jp.com/shop/54455/%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA-%E7%A5%9E%E9%87%8E%E3%83%95%E3%83%BC%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BA%E5%BA%97%EF%BC%88%E5%85%B5%E5%BA%AB%E7%9C%8C%EF%BC%8912-4%E9%87%91open/> (at 67:1115) | Rejected status code: 404 Not Found
+* [404] <https://www.watts-jp.com/shop/54455/%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA-%E7%A5%9E%E9%87%8E%E3%83%95%E3%83%BC%E3%83%87%E3%82%A3%E3%83%BC%E3%82%BA%E5%BA%97%EF%BC%88%E5%85%B5%E5%BA%AB%E7%9C%8C%EF%BC%8912-4%E9%87%91open/> (at 67:930) | Rejected status code: 404 Not Found
 
 ### Errors in links/kaiten/20261204-37f2b4.html
 
@@ -56,7 +53,6 @@
 
 ### Errors in links/kaiten/20261204-393f77.html
 
-* [ERROR] <https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257> (at 67:14733) | Error (cached)
 * [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:8226) | Error (cached)
 
 ### Errors in links/kaiten/20261205-133e64.html
@@ -120,23 +116,23 @@
 
 * [503] <https://art.parco.jp/otherspace/detail/?id=2041> (at 67:4901) | Error (cached)
 
-### Errors in links/kaiten/20261224-9007c1.html
-
-* [ERROR] <https://nishimatsuya.local/tenpo/files/tenpo-ogp.jpg> (at 67:709) | Connection failed. Check network connectivity and firewall settings
-
-### Errors in links/kaiten/20261224-b0aed6.html
-
-* [ERROR] <https://nishimatsuya.local/tenpo/files/tenpo-ogp.jpg> (at 67:612) | Error (cached)
-
 ### Errors in links/kaiten/20270101-09eaf5.html
 
-* [ERROR] <https://cdn.2ndstreet.jp.akadns.net/shop/details?shopsId=32257> (at 67:5010) | Error (cached)
 * [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1362) | Error (cached)
 * [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1549) | Error (cached)
 
 ### Errors in links/kaiten/20270101-9ce63a.html
 
 * [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:9001) | Error (cached)
+
+### Errors in links/kaiten/20270105-d01fe2.html
+
+* [404] <https://nambaparks.com/shopnews/31883> (at 67:1400) | Rejected status code: 404 Not Found
+* [404] <https://nambaparks.com/shopnews/31883> (at 67:1557) | Rejected status code: 404 Not Found
+
+### Errors in links/kaiten/20270117-8ec143.html
+
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:6520) | Error (cached)
 
 ### Errors in links/kaiten/20270201-be1ab6.html
 
@@ -145,6 +141,10 @@
 ### Errors in links/o/080c01f2.html
 
 * [404] <https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr> (at 55:52634) | Rejected status code: 404 Not Found
+
+### Errors in links/o/0b08c4ee.html
+
+* [404] <https://www.kobe-park.or.jp/rikyu/event/event-27324/> (at 55:52579) | Rejected status code: 404 Not Found
 
 ### Errors in links/o/14952151.html
 
@@ -158,6 +158,10 @@
 
 * [404] <https://www.city.takasago.lg.jp/soshikikarasagasu/citypromotionshitsu/kanko_tokusan/2/13744.html> (at 55:52622) | Rejected status code: 404 Not Found
 
+### Errors in links/o/22bd55f9.html
+
+* [404] <https://www.kobe-park.or.jp/rikyu/event/event-27232/> (at 55:53383) | Rejected status code: 404 Not Found
+
 ### Errors in links/o/2485277c.html
 
 * [ERROR] <https://www.hyakusaiji.jp/> (at 55:39608) | Connection refused - server may be down or port blocked
@@ -165,10 +169,6 @@
 ### Errors in links/o/24fad350.html
 
 * [404] <https://www.kiboupark-shiga.or.jp/important/156423.html> (at 55:40450) | Rejected status code: 404 Not Found
-
-### Errors in links/o/2de3620a.html
-
-* [404] <https://katsuo-ji-temple.or.jp/autumn/> (at 55:51425) | Rejected status code: 404 Not Found
 
 ### Errors in links/o/4ac964dd.html
 
@@ -216,13 +216,17 @@
 
 ### Errors in links/o/f362acc9.html
 
-* [404] <https://www.afpbb.com/articles/-/3648165> (at 55:51294) | Rejected status code: 404 Not Found
+* [404] <https://www.afpbb.com/articles/-/3648165> (at 55:51464) | Rejected status code: 404 Not Found
 
 ### Errors in links/o/f70361c4.html
 
 * [404] <https://www.city.iwade.lg.jp/soshiki/16/1603.html> (at 55:46797) | Rejected status code: 404 Not Found
 
 ## Timeouts per input
+
+### Timeouts in links/o/2de3620a.html
+
+* [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 55:51425) | Request timed out
 
 ### Timeouts in links/o/45a97cd8.html
 
@@ -238,7 +242,7 @@
 
 ### Timeouts in links/o/b30179c7.html
 
-* [TIMEOUT] <https://hogonin.jp/> (at 55:47843) | Request timed out
+* [TIMEOUT] <https://hogonin.jp/> (at 55:47987) | Request timed out
 
 ### Timeouts in links/o/c3ec0737.html
 
@@ -248,4 +252,4 @@
 
 * [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 55:47826) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/47543488475?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/47733017529?check_suite_focus=true)
