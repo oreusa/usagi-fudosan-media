@@ -18,7 +18,7 @@ OK = {
     "rank": ("/ranking",),
     "kata": ("/ranking", "/illumination", "/kaitai", "/machi/"),
     "hitoeki": ("/machi/",),
-    "jikka": ("/jikka/", "/machi/", "/kaitai"),
+    "jikka": ("/jikka/", "/machi/", "/kaitai", "/moushikomi"),  # 12/8〜 土の S1 は販売（無料で相場を聞く）
     "kaitai": ("/kaitai", "/hojo"),
     "hojo": ("/hojo", "/kaitai"),
     "odekake": ("/koyo", "/illumination", "/hatsumode", "/odekake", "/o/", "/ima"),
