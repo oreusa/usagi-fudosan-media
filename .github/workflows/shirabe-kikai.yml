@@ -1,0 +1,41 @@
+name: shirabe-kikai
+# 12/7 しらべ 機械の段：地域サイトのサイトマップとRSSだけを読んで1行ずつ集める（tools/shirabe/kikai.py）。
+# 結果は shirabe ブランチ out/<日>/（rows.csv・sections.csv）。うちのHPは開かない。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 15 * * *"   # 毎日 0:10 JST
+permissions:
+  contents: write
+concurrency: {group: shirabe, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/o && python3 tools/shirabe/kikai.py tools/shirabe/sites.txt /tmp/o ${{ matrix.part }} 4
+      - uses: actions/upload-artifact@v4
+        with: {name: "p${{ matrix.part }}", path: /tmp/o}
+  save:
+    needs: run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/a}
+      - run: |
+          d=$(TZ=Asia/Tokyo date +%m%d)
+          git config user.name "shirabe bot" && git config user.email "actions@users.noreply.github.com"
+          (git fetch -q origin shirabe && git checkout -q -B shirabe FETCH_HEAD) || git checkout -q --orphan shirabe
+          git rm -rqf --cached . >/dev/null 2>&1 || true
+          mkdir -p out/$d
+          echo '番号,係,種類,地域,媒体,サイト名・アカウント名,URL,題・1行目（30字まで）,形,数字,日付,なぜ使われる・伸びた（1行）,うちで使える手（1行）,集めた日' > out/$d/rows.csv
+          cat /tmp/a/*/rows-*.csv >> out/$d/rows.csv
+          echo 'サイト,節,ページ数' > out/$d/sections.csv
+          cat /tmp/a/*/sections-*.csv >> out/$d/sections.csv
+          n=$(($(wc -l < out/$d/rows.csv)-1)); echo "$d $n 行" >> out/kazu.txt
+          ls -d out/*/ | sort | head -n -3 | xargs -r rm -rf
+          git add out && git commit -qm "[CF-Pages-Skip] [skip ci] shirabe $d $n" && git push -q origin HEAD:shirabe
