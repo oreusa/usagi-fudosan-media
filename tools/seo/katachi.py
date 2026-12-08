@@ -1,0 +1,250 @@
+"""12/8 owner「進展なさすぎ」→ 1件ページの形をそろえる（12/9 の一新の計画の1つ目）。
+季節の1件ページ（初詣・年越し・クリスマス・初売り・年末年始・変わる日）の一番上の表を、
+どのページも同じ順「いつ・時間・料金・予約・最寄り駅・駐車場・終わる日」にそろえ、
+はじめの説明文・カレンダーに入れる・よくある質問・次の一歩（わたしの街）を足す。
+分からない欄は「公式で確認」（うすい字）。数字や時間はページにある物と夜の【夜 アクセス】等（tsuika.py が入れた節）からだけ取る。作らない。
+ページは <article> と <script id="d">（doc.js が開いた時にこちらで描き直す）の2か所に同じ中身があるので両方を直す。
+何度回しても同じ（元の表は section の data-o に持つ）。tsuika.py のあと、usuku（薄いページ）の前に回す。
+使い方: python3 katachi.py <links か site>
+関西 usagi tools/seo/katachi.py ＝ 関東 akari scripts/katachi.py（写し。片方を直したら cp）"""
+import html, json, os, re, sys, urllib.parse as up
+
+R = sys.argv[1]
+E = lambda s: html.escape(str(s or ""), quote=True)
+NA = "公式で確認"
+SEGS = ("hatsumode", "toshikoshi", "christmas", "hatsuuri", "nenmatsu", "kawaru")
+PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
+LBL = {"hatsumode": "初詣", "toshikoshi": "年越し・除夜の鐘", "christmas": "クリスマスの催し", "hatsuuri": "初売り・福袋", "nenmatsu": "年末年始のごみと役所", "kawaru": "変わる予定"}
+SITE = "TOWN NOTE" if os.path.basename(os.path.abspath(R)) == "links" else "LIFE NOTE"
+HOST = "https://kansai.townnote.app" if SITE == "TOWN NOTE" else "https://kanto.townnote.app"
+try:
+    _m = json.load(open(os.path.join(R, "shin", "mine.json"), encoding="utf-8"))["tw"]
+    MINE = sorted(((t[0], t[1]) for t in _m), key=lambda x: -len(x[0]))
+except Exception:
+    MINE = []
+
+SEC = re.compile(r'<section class="dsec osp"( data-kt="1" data-o="[^"]*")?>(.*?)</section>', re.S)
+BIG = re.compile(r'<div class="big">((?:<div class="w[^"]*"[^>]*><span>.*?</span><b>.*?</b></div>)*)</div>', re.S)
+ROW = re.compile(r'<div class="w[^"]*"[^>]*><span>(.*?)</span><b>(.*?)</b></div>', re.S)
+KT = re.compile(r'<p class="dtx olead kt">.*?</p>|<a class="dbtn2 kt"[^>]*>.*?</a>|<section class="dsec" data-kt="(faq|nx)">.*?</section>(<script type="application/ld\+json" data-kt="1">.*?</script>)?', re.S)
+un = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def cl(v):
+    """「不明」「当年条件」の区切りは外す（分からない事は書かない）"""
+    if not v or "不明" not in v: return v
+    return "、".join(c for c in re.split(r"[、]", v) if not re.search(r"不明", c)).strip("、 ") or NA
+
+
+def known(v): return bool(v) and NA not in v[:6] and v not in ("不明", "-", "—")
+
+
+def clause(v, pat):
+    """v の中で pat を含む区切り（、。・/）を1つ返す"""
+    for c in re.split(r"[、。；;/]", v or ""):
+        if re.search(pat, c): return c.strip()
+    return ""
+
+
+def md(v):
+    m = re.findall(r"(?:(20\d\d)/)?(\d{1,2})/(\d{1,2})", v or "")
+    return [(int(y) if y else None, int(a), int(b)) for y, a, b in m if 1 <= int(a) <= 12 and 1 <= int(b) <= 31]
+
+
+def access(frag):
+    """tsuika.py が入れた節から 最寄り駅・駅から・駐車場・年末年始 を取る"""
+    out = {}
+    for t in re.findall(r'<section class="dsec" data-tsuika="1">(.*?)</section>', frag, re.S):
+        for k, v in ROW.findall(t): out.setdefault(un(k), un(v))
+    return out, ('data-tsuika="1"' in frag and "<h2>よくある質問</h2>" in frag)
+
+
+def std(seg, rv, ac):
+    """そろえた7つの欄 [(名前, 値)] と、表に残す元の欄"""
+    g = lambda *ks: next((rv[k] for k in ks if known(rv.get(k))), "")
+    used = set()
+    def take(*ks):
+        used.update(ks)
+        return next((rv[k] for k in ks if known(rv.get(k))), "")
+    itsu = jikan = ryo = yoyaku = owari = ""
+    ryo_l = "料金"
+    allv = "、".join(rv.values())
+    if seg == "christmas":
+        itsu = take("期間"); jikan = take("時間"); ryo = take("入場料")
+        d = md(itsu)
+        if len(d) >= 2: owari = f"{d[-1][1]}/{d[-1][2]}"
+        elif re.search(r"〜\s*(\d{1,2})日?$", itsu) and d: owari = f"{d[0][1]}/{re.search(r'〜\s*(\d{1,2})', itsu).group(1)}"
+    elif seg == "hatsumode":
+        jikan = take("時間")
+        itsu = "大晦日（12/31）の夜から" if re.search(r"12/31|大晦日|除夜", allv) else "元日（1/1）から"
+        owari = "決まりなし（混むのは三が日）"
+        p = clause(allv, r"駐車|駐車場|車")
+        p = cl(p)
+        if known(p) and not known(ac.get("駐車場")): ac = dict(ac, 駐車場=p); used.add("車・混雑")
+    elif seg == "toshikoshi":
+        jikan = take("12/31の時間"); itsu = "大晦日（12/31）の夜"
+        nr = rv.get("人数・料金", "")
+        ryo = clause(nr, r"円|無料|自由|志納") ; yoyaku = clause(nr, r"予約|整理券|申込|申し込み|先着|抽選")
+        if ryo or yoyaku: used.add("人数・料金")
+        owari = "元日（1/1）の朝まで" if re.search(r"1/1|0:\d\d|元日|元旦", jikan) else ("12/31" if jikan else "")
+    elif seg == "hatsuuri":
+        ryo_l = "福袋"
+        h = take("初売り"); ryo = take("福袋"); used.add("閉店時刻")
+        x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、]*(.*)", h)
+        itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
+        if known(rv.get("閉店時刻")): jikan = (jikan + "・" if jikan else "") + "閉店 " + rv["閉店時刻"]
+        yoyaku = clause(ryo, r"予約|抽選|整理券|申込")
+    if not yoyaku:
+        y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
+        yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
+    if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
+        ryo = clause(allv, r"無料|自由参拝")
+    eki = ac.get("最寄り駅", "")
+    if eki and known(ac.get("駅から")): eki = f"{eki}（{ac['駅から']}）"
+    rows = [("いつ", itsu), ("時間", jikan), (ryo_l, ryo), ("予約", yoyaku), ("最寄り駅", eki), ("駐車場", ac.get("駐車場", "")), ("終わる日", owari)]
+    rest = [(k, v) for k, v in rv.items() if k not in used and not (k == "案内" and re.fullmatch(r"20\d\d年の案内", v))]
+    return rows, rest
+
+
+def lead(seg, h1, pf, rows):
+    d = dict(rows)
+    s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
+    i_, j_ = known(d.get("いつ")), known(d.get("時間"))
+    if i_ and j_: s += f"日にちは{d['いつ']}、時間は{d['時間']}。"
+    elif i_: s += f"日にちは{d['いつ']}。"
+    elif j_: s += f"時間は{d['時間']}。"
+    for k in ("料金", "福袋"):
+        if known(d.get(k)): s += f"{k}は{d[k]}。"
+    if known(d.get("最寄り駅")): s += f"最寄り駅は{d['最寄り駅']}。"
+    if known(d.get("駐車場")): s += f"駐車場は{d['駐車場']}。"
+    n = sum(1 for k, v in rows if not known(v))
+    if n: s += f"下の表で「{NA}」の所は、まだ公式の案内で確かめられていない所です。"
+    return re.sub(r"。+", "。", s)
+
+
+def cal(seg, h1, pf, rows, url, path):
+    d = dict(rows)
+    if seg == "christmas":
+        x = md(d.get("いつ"))
+        if not x or not known(d.get("終わる日")): return ""
+        y, m, dd = x[-1] if len(x) >= 2 else (None, *map(int, d["終わる日"].split("/")))
+        y = y or (2027 if m <= 4 else 2026)
+        a = f"{y}{m:02d}{dd:02d}"; lbl = f"{m}/{dd}までをカレンダーに入れる"; t = f"{h1}（きょうまで）"
+    elif seg == "hatsumode": a, lbl, t = "20270101", "元日の初詣をカレンダーに入れる", f"初詣：{h1}"
+    elif seg == "toshikoshi": a, lbl, t = "20261231", "大晦日をカレンダーに入れる", h1
+    elif seg == "hatsuuri":
+        x = md(d.get("いつ"))
+        if not x: return ""
+        _, m, dd = x[0]; a = f"2027{m:02d}{dd:02d}"; lbl = f"{m}/{dd}の初売りをカレンダーに入れる"; t = f"初売り：{h1}"
+    else: return ""
+    import datetime as dt
+    b = (dt.date(int(a[:4]), int(a[4:6]), int(a[6:])) + dt.timedelta(days=1)).strftime("%Y%m%d")
+    det = (f"公式ページ：{url}\n" if url else "") + (f"{SITE}：{HOST}{path}" if HOST else SITE)
+    q = up.urlencode({"action": "TEMPLATE", "text": t, "dates": f"{a}/{b}", "ctz": "Asia/Tokyo", "location": f"{h1} {pf}".strip(), "details": det}, quote_via=up.quote)
+    return f'<a class="dbtn2 kt" href="https://calendar.google.com/calendar/render?{E(q)}" target="_blank" rel="noopener" data-k="1件｜カレンダー">{E(lbl)}</a>'
+
+
+def faq(seg, h1, rows):
+    d = dict(rows); qa = []
+    if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
+    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(("いつ開かれる？", d["いつ"]))
+    if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
+    if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
+    if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))
+    if known(d.get("最寄り駅")): qa.append(("最寄り駅は？", d["最寄り駅"]))
+    if known(d.get("駐車場")): qa.append(("駐車場はある？", d["駐車場"]))
+    if known(d.get("終わる日")) and seg == "christmas": qa.append(("いつまで？", d["終わる日"] + "まで"))
+    return qa[:6] if len(qa) >= 2 else []
+
+
+def town(txt):
+    for t, p in MINE:
+        if t in txt: return t, p
+    return None
+
+
+def fix(frag, seg, h1, pf, path):
+    frag = KT.sub("", frag)
+    m = SEC.search(frag)
+    if not m: return frag, None
+    inner = m.group(2)
+    if m.group(1):
+        rv = dict(json.loads(html.unescape(re.search(r'data-o="([^"]*)"', m.group(1)).group(1))))
+    else:
+        b = BIG.search(inner)
+        if not b: return frag, None
+        rv = {un(k): un(v) for k, v in ROW.findall(b.group(1))}
+    rv = {k: cl(v) for k, v in rv.items()}
+    ac, has_faq = access(frag)
+    ac = {k: cl(v) for k, v in ac.items()}
+    u = re.search(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', inner)
+    url = html.unescape(u.group(1)) if u else ""
+    if seg in PLACE:
+        rows, rest = std(seg, rv, ac)
+    else:
+        rows, rest = list(rv.items()), []
+    def cell(k, v):
+        if not known(v):
+            return f'<div class="w" style="grid-column:auto;opacity:.55"><span>{E(k)}</span><b>{NA}</b></div>'
+        st = ' style="grid-column:auto"' if len(v) <= 12 else ""
+        return f'<div class="w"{st}><span>{E(k)}</span><b>{E(v)}</b></div>'
+    rest = [(k, v) for k, v in rest if known(v)]
+    big = '<div class="big">' + "".join(cell(k, v) for k, v in rows) + "".join(cell(k, v) for k, v in rest) + "</div>"
+    ld = lead(seg, h1, pf, rows) if seg in PLACE else ""
+    ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE else ""
+    inner2 = BIG.sub(lambda _: big, inner, count=1)
+    if ca:
+        inner2 = re.sub(r'(<a class="dbtn2" [^>]*data-k="1件｜地図")', ca.replace("\\", "\\\\") + r"\1", inner2, count=1) if 'data-k="1件｜地図"' in inner2 else inner2.replace("</div><p class=\"dnote\">", ca + "</div><p class=\"dnote\">", 1)
+    head = f'<p class="dtx olead kt">{E(ld)}</p>' if ld else ""
+    o = E(json.dumps(list(rv.items()), ensure_ascii=False))
+    sec = f'<section class="dsec osp" data-kt="1" data-o="{o}">{head}{inner2}</section>'
+    frag = frag[:m.start()] + sec + frag[m.end():]
+    q = [] if (has_faq or seg not in PLACE) else faq(seg, h1, rows)
+    add, ldj = "", None
+    if q:
+        add += '<section class="dsec" data-kt="faq"><h2>よくある質問</h2>' + "".join(f"<details><summary>{E(a)}</summary><p>{E(b)}</p></details>" for a, b in q) + "</section>"
+        ldj = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
+    tw = town(h1 + " " + up.unquote(html.unescape(re.search(r'query=([^"&]*)', inner).group(1))) if re.search(r'query=([^"&]*)', inner) else h1) if MINE else None
+    if tw and "data-n=" not in frag:
+        t, p = E(tw[0]), E(tw[1])
+        add += (f'<section class="dsec" data-kt="nx"><h2>次の一歩</h2><div class="drel"><a href="/?f=nx1" data-n="{t}" data-p="{p}" data-k="1件｜わたしの街" '
+                f'onclick="try{{localStorage.setItem(\'tn_mine\',JSON.stringify([this.dataset.n,this.dataset.p]))}}catch(x){{}}">{t}を「わたしの街」にする<small>トップに{t}の新しいお店・閉まるお店・おでかけが毎日出ます。</small></a></div></section>')
+    if add:
+        i = frag.find('<section class="dsec"><h2>あわせて見る</h2>')
+        frag = frag[:i] + add + frag[i:] if i >= 0 else frag + add
+    return frag, ldj
+
+
+n = 0
+for seg in SEGS:
+    for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
+        if not os.path.isdir(base): continue
+        for f in sorted(os.listdir(base)):
+            if not f.endswith(".html") or f == "index.html": continue
+            p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = s0
+            am = re.search(r'<article class="pre"><h1>(.*?)</h1>(.*?)</article>', s, re.S)
+            dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
+            if not am: continue
+            h1 = un(am.group(1))
+            D = json.loads(dm.group(2)) if dm else None
+            pf = ((D or {}).get("sub") or "").split("・")[0]
+            path = f"/{seg}/{f[:-5]}"
+            art = re.sub(r'<script type="application/ld\+json" data-kt="1">.*?</script>', "", am.group(2), flags=re.S)
+            art, ldj = fix(art, seg, h1, pf, path)
+            if ldj: art += f'<script type="application/ld+json" data-kt="1">{json.dumps(ldj, ensure_ascii=False)}</script>'
+            s = s[:am.start(2)] + art + s[am.end(2):]
+            if D is not None:
+                # tsuika.py は article にだけ入れていた → D にも写す（doc.js が D で描き直すので、写さないと人には見えない）
+                ts = "".join(re.findall(r'<section class="dsec" data-tsuika="1">.*?</section>', art, re.S))
+                h = re.sub(r'<section class="dsec" data-tsuika="1">.*?</section>', "", D.get("html", ""), flags=re.S)
+                if ts:
+                    i = h.find("</section>")
+                    h = h[:i + 10] + ts + h[i + 10:]
+                h, _ = fix(h, seg, h1, pf, path)
+                D["html"] = h
+                dj = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
+                dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
+                s = s[:dm.start(2)] + dj + s[dm.end(2):]
+            if s != s0:
+                open(p, "w", encoding="utf-8").write(s); n += 1
+print(f"1件ページの形をそろえた {n}ページ")
