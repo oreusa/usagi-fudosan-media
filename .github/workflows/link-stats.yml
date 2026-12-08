@@ -105,6 +105,8 @@ jobs:
         run: python3 tools/seo/usuku.py links || true
       - name: 夜のアクセス・よくある質問を1件ページへ（12/8・tsuika.py。薄いページの前に）
         run: python3 tools/seo/tsuika.py links tools/yoru_tsuika.json || true
+      - name: 1件ページの形をそろえる（12/8 owner OK・tools/seo/katachi.py）
+        run: python3 tools/seo/katachi.py links || true
       - name: 薄い季節の1件ページを検索に出さない（12/5 sm-status で本文600字未満が関西144。tools/seo/usuku_kisetsu.py）
         run: python3 tools/seo/usuku_kisetsu.py links kansai.townnote.app || true
       - name: commit
