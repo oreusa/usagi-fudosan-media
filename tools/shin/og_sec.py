@@ -52,7 +52,11 @@ def big(h, url_base, path):
     p = '/' + re.sub(r'\.html$', '', path.replace('\\', '/')).strip('/')
     if not re.match(r'^/(shin/)?(kaiten/\d{8}-|o/[0-9a-f]|hatsumode/|christmas/|hatsuuri/|toshikoshi/|kawaru/)', p):
         return h
-    m = IMG1.search(h)
+    src = h
+    if re.match(r'^/(shin/)?kaiten/', p):  # 12/9 1店ページは本文の主写真（sp-ph）だけ。下の「同じ時期のお店」の写真（別の駅）を拾っていた
+        mm = re.search(r'<figure class="sp-ph">.*?</figure>', h, re.S)
+        src = mm.group(0) if mm else ''
+    m = IMG1.search(src)
     if not m:
         return h
     im = m.group(1).replace('/assets/ph/s/', '/assets/ph/').replace('/assets/ph/m/', '/assets/ph/')
