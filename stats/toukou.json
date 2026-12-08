@@ -7127,7 +7127,7 @@
    "head": "平野と志紀、1日の差は133人。1年で100人縮まりました。",
    "kata": "そのほか",
    "pic": true,
-   "views": 31,
+   "views": 47,
    "likes": 0,
    "replies": 0
   },
@@ -7135,11 +7135,11 @@
    "day": "2026-12-07",
    "svc": "x",
    "slot": "07:00",
-   "type": "sokuhou",
+   "type": "rank",
    "head": "心斎橋PARCOに「LE SSERAFIM」のポップアップ、12/9（水）〜12/20（日）",
    "kata": "そのほか",
    "pic": true,
-   "views": 36,
+   "views": 51,
    "likes": 0,
    "replies": 0
   },
@@ -7163,7 +7163,7 @@
    "head": "今夜12/7（月）も、和歌山マリーナシティが17時から光ります。",
    "kata": "日付つきの催し",
    "pic": true,
-   "views": 37,
+   "views": 38,
    "likes": 0,
    "replies": 0
   },
@@ -7171,11 +7171,11 @@
    "day": "2026-12-07",
    "svc": "x",
    "slot": "09:00",
-   "type": "sokuhou",
+   "type": "odekake",
    "head": "梅田・グラングリーン大阪に「COACH」のホリデーポップアップ、12/16（水）〜12/27（日）",
    "kata": "そのほか",
    "pic": true,
-   "views": 57,
+   "views": 76,
    "likes": 0,
    "replies": 0
   },
@@ -7187,7 +7187,7 @@
    "head": "神戸・JR六甲道駅直結のプリコ六甲道に「暮らしの雑貨店 LEAF」、12/11（金）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 50,
+   "views": 59,
    "likes": 0,
    "replies": 0
   },
@@ -7199,7 +7199,7 @@
    "head": "12/15（火）、グランフロント大阪の南館7階に「赤坂うまや」が開きます。",
    "kata": "日付つきの催し",
    "pic": true,
-   "views": 91,
+   "views": 93,
    "likes": 0,
    "replies": 0
   },
@@ -7207,11 +7207,11 @@
    "day": "2026-12-07",
    "svc": "x",
    "slot": "12:00",
-   "type": "sokuhou",
+   "type": "dekiru",
    "head": "神戸阪急に「リサとガスパール」の期間限定ショップ、12/16（水）〜12/25（金）",
    "kata": "そのほか",
    "pic": true,
-   "views": 44,
+   "views": 53,
    "likes": 0,
    "replies": 0
   },
@@ -7223,7 +7223,7 @@
    "head": "12/11（金）、JR六甲道駅直結のプリコ六甲道に「LEAF」が開きます。",
    "kata": "駅・路線の順位",
    "pic": true,
-   "views": 38,
+   "views": 39,
    "likes": 0,
    "replies": 0
   },
@@ -7235,7 +7235,7 @@
    "head": "今週末も、心斎橋PARCOで「LE SSERAFIM」のポップアップ。",
    "kata": "そのほか",
    "pic": true,
-   "views": 18,
+   "views": 20,
    "likes": 0,
    "replies": 0
   },
@@ -7247,7 +7247,7 @@
    "head": "12/19（土）、ヒルトンプラザ イーストに「イマーシブジャーニー」が開きます。",
    "kata": "日付つきの催し",
    "pic": true,
-   "views": 42,
+   "views": 43,
    "likes": 0,
    "replies": 0
   },
@@ -7255,11 +7255,11 @@
    "day": "2026-12-07",
    "svc": "x",
    "slot": "18:00",
-   "type": "sokuhou",
+   "type": "dekiru",
    "head": "和歌山・イオンモール和歌山に「サンキューマート」、12/12（土）〜12/29（火）の期間限定",
    "kata": "防犯・火事の数字",
    "pic": true,
-   "views": 36,
+   "views": 44,
    "likes": 0,
    "replies": 0
   },
@@ -7271,7 +7271,7 @@
    "head": "近鉄郡山の乗り降りは1日1万5,929人。となりの九条の約4倍です。",
    "kata": "駅・路線の順位",
    "pic": true,
-   "views": 24,
+   "views": 28,
    "likes": 0,
    "replies": 0
   },
@@ -7279,11 +7279,11 @@
    "day": "2026-12-07",
    "svc": "x",
    "slot": "21:00",
-   "type": "sokuhou",
+   "type": "hitoeki",
    "head": "大阪・あべのハルカスの「ミズノショップ近鉄あべのハルカス」が、12/25（金）で閉店",
    "kata": "そのほか",
    "pic": true,
-   "views": 21,
+   "views": 32,
    "likes": 0,
    "replies": 0
   },
@@ -7295,7 +7295,7 @@
    "head": "六甲ライナー6駅、1年でいちばん伸びたのは住吉。+13万3千人でした。",
    "kata": "駅・路線の順位",
    "pic": true,
-   "views": 0,
+   "views": 14,
    "likes": 0,
    "replies": 0
   },
@@ -7303,11 +7303,11 @@
    "day": "2026-12-08",
    "svc": "x",
    "slot": "07:00",
-   "type": "sokuhou",
+   "type": "rank",
    "head": "梅田・ルクア イーレに「ESTHER BUNNY×マイメロディ」のポップアップ、12/25（金）〜1/7（木）",
    "kata": "そのほか",
    "pic": true,
-   "views": 0,
+   "views": 48,
    "likes": 0,
    "replies": 0
   },
@@ -7319,8 +7319,8 @@
    "head": "大阪市の中古マンション、7〜9月の平均は4,294万円でした。",
    "kata": "そのほか",
    "pic": true,
-   "views": 0,
-   "likes": 0,
+   "views": 19,
+   "likes": 1,
    "replies": 0
   },
   {
@@ -7331,7 +7331,7 @@
    "head": "きょう12/8（火）も、京都駅ビルの駅前広場にクリスマスツリー。",
    "kata": "駅・路線の順位",
    "pic": true,
-   "views": 0,
+   "views": 23,
    "likes": 0,
    "replies": 0
   },
@@ -7339,11 +7339,11 @@
    "day": "2026-12-08",
    "svc": "x",
    "slot": "09:00",
-   "type": "sokuhou",
+   "type": "odekake",
    "head": "梅田・イノゲート大阪に「餃子酒飯 大阪王」、12/15（火）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 0,
+   "views": 32,
    "likes": 0,
    "replies": 0
   },
@@ -7355,7 +7355,7 @@
    "head": "神戸・垂水のマリンピア神戸に「Anker Store」、12/25（金）オープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 0,
+   "views": 24,
    "likes": 0,
    "replies": 0
   },
@@ -7367,20 +7367,20 @@
    "head": "12/15（火）、イノゲート大阪の5階に「大阪王」の新しい店が開きます。",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 0,
-   "likes": 0,
+   "views": 51,
+   "likes": 1,
    "replies": 0
   },
   {
    "day": "2026-12-08",
    "svc": "x",
    "slot": "12:00",
-   "type": "sokuhou",
+   "type": "dekiru",
    "head": "心斎橋PARCOに「The Stellar Holiday Co.」の期間店、12/18（金）〜12/27（日）",
    "kata": "そのほか",
    "pic": true,
-   "views": 0,
-   "likes": 0,
+   "views": 112,
+   "likes": 1,
    "replies": 0
   },
   {
@@ -7391,7 +7391,7 @@
    "head": "12/25（金）、マリンピア神戸の2階に「Anker Store」が開きます。",
    "kata": "日付つきの催し",
    "pic": true,
-   "views": 0,
+   "views": 23,
    "likes": 0,
    "replies": 0
   },
@@ -7403,7 +7403,7 @@
    "head": "今週末12/12（土）・13（日）も、御堂筋の約4kmが光ります。",
    "kata": "そのほか",
    "pic": true,
-   "views": 0,
+   "views": 18,
    "likes": 0,
    "replies": 0
   },
@@ -7415,7 +7415,7 @@
    "head": "12/15（火）、京都・るり渓に「SYNESTHESIA HILLS」が新しくなって開きます。",
    "kata": "日付つきの催し",
    "pic": true,
-   "views": 0,
+   "views": 50,
    "likes": 0,
    "replies": 0
   },
@@ -7423,11 +7423,11 @@
    "day": "2026-12-08",
    "svc": "x",
    "slot": "18:00",
-   "type": "sokuhou",
+   "type": "dekiru",
    "head": "京都・南丹市のるり渓に「SYNESTHESIA HILLS」、12/15（火）リニューアルオープン",
    "kata": "できる・開く（新駅・開業・完成）",
    "pic": true,
-   "views": 0,
+   "views": 31,
    "likes": 0,
    "replies": 0
   },
@@ -7439,9 +7439,53 @@
    "head": "誰も住んでいない実家にも、固定資産税は毎年かかります。",
    "kata": "実家・お金の知識",
    "pic": true,
-   "views": 0,
+   "views": 10,
    "likes": 0,
    "replies": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "threads",
+   "slot": "21:00",
+   "type": "hitoeki",
+   "head": "草津駅の乗客は1日3万648人。となりの南草津より約3千人多い。",
+   "kata": "駅・路線の順位",
+   "pic": true,
+   "views": 65,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "x",
+   "slot": "21:00",
+   "type": "hitoeki",
+   "head": "神戸・北野の「北野異人館 旧ムーア邸」のカフェが、12/27（日）で営業を終えます",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 24,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-09",
+   "svc": "threads",
+   "slot": "07:00",
+   "type": "rank",
+   "head": "叡山電鉄の京都市内の駅、1年で836万5千人が乗りました。",
+   "kata": "駅・路線の順位",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-09",
+   "svc": "x",
+   "slot": "07:00",
+   "type": "rank",
+   "head": "加古川駅の近く、ニッケパークタウンに「丸亀製麺」が12/18（金）オープン",
+   "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 0,
+   "likes": 0
   }
  ],
  "followers": [
@@ -8050,20 +8094,28 @@
   },
   "2026-12-08": {
    "Threads": {
-    "駅・路線の順位": 2,
+    "駅・路線の順位": 3,
     "そのほか": 2,
     "できる・開く（新駅・開業・完成）": 1,
     "日付つきの催し": 2,
     "実家・お金の知識": 1
    },
    "X": {
-    "そのほか": 2,
+    "そのほか": 3,
     "できる・開く（新駅・開業・完成）": 3
+   }
+  },
+  "2026-12-09": {
+   "Threads": {
+    "駅・路線の順位": 1
+   },
+   "X": {
+    "できる・開く（新駅・開業・完成）": 1
    }
   }
  },
  "machine": {
-  "at": "2026-12-08T16:19:16+09:00",
+  "at": "2026-12-09T07:26:31+09:00",
   "by": "tools/book/metrics.py",
   "metric_types": [
    "clicks",
