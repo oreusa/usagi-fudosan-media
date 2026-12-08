@@ -2,40 +2,43 @@
  "n1": {
   "time": "07:00",
   "digest": "2b8a9b8bc1c663e9",
-  "at": "2026-12-09T06:30:50+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-09T06:35:42+09:00",
+  "threads": "6b18782f935b6cbd93298f19",
+  "threads_img": 1
  },
  "x07": {
   "time": "07:00",
   "digest": "b391f3d1c4d8e44f",
-  "at": "2026-12-09T06:30:50+09:00",
+  "at": "2026-12-09T06:35:42+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b1878306176b6b8640fda53"
  },
  "S1": {
   "time": "08:00",
   "digest": "8384a038801d6095",
-  "at": "2026-12-09T06:30:50+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-09T06:35:42+09:00",
+  "threads": "6b187830368c47974a0ee112",
+  "threads_img": 1
  },
  "n2": {
   "time": "09:00",
   "digest": "61661766814d51be",
-  "at": "2026-12-09T06:30:50+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-09T06:35:42+09:00",
+  "threads": "6b1878310ab8b19f2614bf9b",
+  "threads_img": 1
  },
  "x09": {
   "time": "09:00",
   "digest": "0118e1c38a478c34",
-  "at": "2026-12-09T06:30:50+09:00",
+  "at": "2026-12-09T06:35:42+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b187831d03b47c2831476e8"
  },
  "x0930": {
   "time": "09:30",
   "digest": "632f340e4d414b45",
-  "at": "2026-12-09T06:30:50+09:00",
+  "at": "2026-12-09T06:35:42+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b187831696dd8524cf20d2f"
  }
 }
