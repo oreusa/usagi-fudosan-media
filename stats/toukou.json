@@ -7350,6 +7350,50 @@
    "pic": true,
    "views": 0,
    "likes": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "threads",
+   "slot": "12:00",
+   "type": "dekiru",
+   "head": "12/15（火）、イノゲート大阪の5階に「大阪王」の新しい店が開きます。",
+   "kata": "できる・開く（新駅・開業・完成）",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "x",
+   "slot": "12:00",
+   "type": "dekiru",
+   "head": "心斎橋PARCOに「The Stellar Holiday Co.」の期間店、12/18（金）〜12/27（日）",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "threads",
+   "slot": "13:00",
+   "type": "dekiru",
+   "head": "12/25（金）、マリンピア神戸の2階に「Anker Store」が開きます。",
+   "kata": "日付つきの催し",
+   "pic": true,
+   "views": 0,
+   "likes": 0
+  },
+  {
+   "day": "2026-12-08",
+   "svc": "threads",
+   "slot": "15:00",
+   "type": "odekake",
+   "head": "今週末12/12（土）・13（日）も、御堂筋の約4kmが光ります。",
+   "kata": "そのほか",
+   "pic": true,
+   "views": 0,
+   "likes": 0
   }
  ],
  "followers": [
@@ -7959,16 +8003,18 @@
   "2026-12-08": {
    "Threads": {
     "駅・路線の順位": 2,
-    "そのほか": 1
+    "そのほか": 2,
+    "日付つきの催し": 1,
+    "できる・開く（新駅・開業・完成）": 1
    },
    "X": {
-    "そのほか": 1,
+    "そのほか": 2,
     "できる・開く（新駅・開業・完成）": 2
    }
   }
  },
  "machine": {
-  "at": "2026-12-08T09:34:28+09:00",
+  "at": "2026-12-08T16:19:16+09:00",
   "by": "tools/book/metrics.py",
   "metric_types": [
    "clicks",
