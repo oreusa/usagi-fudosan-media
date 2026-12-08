@@ -2100,9 +2100,9 @@
 "dirs": {
 "christmas": 19,
 "hatsuuri": 2,
-"kaiten": 485,
+"kaiten": 499,
 "nenmatsu": 69,
-"o": 276,
+"o": 279,
 "toshikoshi": 20
 },
 "pages": {
@@ -2131,7 +2131,7 @@
 "n": 329
 },
 "/furusato": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "cats",
 "n": 3
 },
@@ -2172,7 +2172,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 196
+"n": 197
 },
 "/jikka": {
 "k": "tw",
@@ -2226,11 +2226,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 504
+"n": 519
 },
 "/kaiten-week": {
 "k": "items",
-"n": 104
+"n": 106
 },
 "/kawaru": {
 "k": "items",
@@ -2253,46 +2253,46 @@
 "n": 91
 },
 "/nesage": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "rows",
-"n": 243
+"n": 240
 },
 "/odekake": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 173
+"n": 176
 },
 "/okaimono": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "cats",
-"n": 81
+"n": 82
 },
 "/okaimono-adultdiaper": {},
 "/okaimono-alcohol": {},
@@ -2343,7 +2343,6 @@
 "/okaimono-petsheet": {},
 "/okaimono-powderdet": {},
 "/okaimono-powdermilk": {},
-"/okaimono-protein": {},
 "/okaimono-rice": {},
 "/okaimono-sesameoil": {},
 "/okaimono-shampoo": {},
@@ -2364,6 +2363,7 @@
 "/okaimono-water": {},
 "/okaimono-wettissue": {},
 "/okaimono-wipes": {},
+"/okaimono-x80d883": {},
 "/otoku": {},
 "/present": {
 "k": "items",
@@ -2381,7 +2381,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 120
+"n": 124
 },
 "/toshikoshi": {
 "k": "items",
@@ -2389,13 +2389,13 @@
 },
 "/uru": {}
 },
-"sitemap": 1034
+"sitemap": 1051
 },
 "関西": {
 "dirs": {
 "christmas": 22,
 "jikka": 1,
-"kaiten": 287,
+"kaiten": 289,
 "nenmatsu": 49,
 "o": 256,
 "toshikoshi": 2
@@ -2426,7 +2426,7 @@
 "n": 205
 },
 "/furusato": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "cats",
 "n": 3
 },
@@ -2517,11 +2517,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 301
+"n": 302
 },
 "/kaiten-week": {
 "k": "items",
-"n": 39
+"n": 40
 },
 "/kawaru": {
 "k": "items",
@@ -2540,9 +2540,9 @@
 "n": 63
 },
 "/nesage": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "rows",
-"n": 243
+"n": 240
 },
 "/odekake": {
 "k": "items",
@@ -2573,9 +2573,9 @@
 "n": 187
 },
 "/okaimono": {
-"at": "2026-12-07",
+"at": "2026-12-08",
 "k": "cats",
-"n": 81
+"n": 82
 },
 "/otoku": {},
 "/present": {
@@ -2584,7 +2584,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 69
+"n": 70
 },
 "/sagasu": {
 "k": "rows",
@@ -2600,7 +2600,7 @@
 },
 "/uru": {}
 },
-"sitemap": 705
+"sitemap": 707
 }
 }
 }
