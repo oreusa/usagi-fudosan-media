@@ -1,0 +1,21 @@
+name: research-10k
+# 12/8 owner「お出かけ動画も10000本くらいリサーチ」：tools/research/q10k.txt の検索ごとにショート200本の数字を集めて shots/research/10k/rows.csv に
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/research/q10k.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp
+      - run: mkdir -p shots/research/10k && python3 tools/research/yt10k.py tools/research/q10k.txt shots/research/10k/rows.csv
+      - run: |
+          git config user.name "research bot"; git config user.email "actions@users.noreply.github.com"
+          git add shots/research/10k; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] research-10k: ショートの数字"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; sleep $((i*5)); done
