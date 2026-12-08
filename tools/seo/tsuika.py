@@ -56,6 +56,16 @@ for seg in SEGS:
             if b:
                 i = s.find("</section>", m.end())
                 s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
+            # 12/8 doc.js は開いた時に <script id="d"> の html で描き直す → そちらにも入れないと人には見えない
+            dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
+            if dm:
+                D = json.loads(dm.group(2)); h = OLD.sub("", D.get("html", ""))
+                if b:
+                    j = h.find("</section>")
+                    h = h[:j + 10] + b + h[j + 10:] if j > 0 else h + b
+                if h != D.get("html"):
+                    D["html"] = h
+                    s = s[:dm.start(2)] + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + s[dm.end(2):]
             if s != s0:
                 open(p, "w", encoding="utf-8").write(s); n += 1 if b else 0
 print(f"足した中身（見どころ・行く前に・アクセス・よくある質問） {n}ページ")
