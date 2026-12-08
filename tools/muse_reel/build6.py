@@ -35,6 +35,14 @@ for i,s in enumerate(segs):
             k+=1; open(f'{tmp}/c{k}.txt','w').write(c)
             p=f"min(1,max(0,(t-{t0:.3f})/0.8))"; q=f"min(1,max(0,(t-{a1-0.45:.3f})/0.45))"
             dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:y_align=font:fontsize=19:fontcolor=0xF2E3BC:borderw={spec.get('cap_bw',2)-1}:bordercolor=black@{max(0.35,spec.get('cap_b',0.28))}:shadowcolor=black@0.7:shadowx=0:shadowy=2:x=w/2+({x:.1f}):y='h*{Y}+{int(fs*1.5)}-14*{q}':alpha='{p}*(1-{q})*0.95':enable='between(t,{t0:.2f},{a1:.2f})'")
+# 12/9 冒頭B：1カット目に大きな問いの字（spec["hook"]=[["行1",大きさ],...]・"hook_en"・"hook_t"秒）
+for hi,(txt,hfs) in enumerate(spec.get('hook',[])):
+    k+=1; open(f'{tmp}/c{k}.txt','w').write(txt); ht=spec.get('hook_t',2.8); yy=0.40+hi*0.075
+    q=f"min(1,max(0,(t-{ht-0.3:.2f})/0.3))"
+    dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:fontsize={hfs}:fontcolor=white:borderw=5:bordercolor=black@0.55:shadowcolor=black@0.8:shadowx=0:shadowy=5:x=(w-text_w)/2:y=h*{yy:.3f}:alpha='1-{q}':enable='between(t,0,{ht:.2f})'")
+if spec.get('hook_en'):
+    k+=1; open(f'{tmp}/c{k}.txt','w').write(spec['hook_en']); ht=spec.get('hook_t',2.8); yy=0.40+len(spec.get('hook',[]))*0.075+0.01
+    dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:fontsize=34:fontcolor=0xF2E3BC:borderw=3:bordercolor=black@0.55:x=(w-text_w)/2:y=h*{yy:.3f}:enable='between(t,0,{ht:.2f})'")
 inp+=['-loop','1','-i','tools/muse_reel/a/grad.png']; GI=len(segs); fc.append(f'[{cur}][{GI}:v]overlay=0:0:shortest=1[g]' if not spec.get('grad2') else f'[{GI}:v]split[ga][gb];[{cur}][ga]overlay=0:0:shortest=1[g0];[g0][gb]overlay=0:0:shortest=1[g]'); fc.append('[g]'+(','.join(dt) if dt else 'null')+'[v]')
 bgm=out+'.bgm.wav'; subprocess.run(['python3','tools/brand/bgm_bed.py',str(L+0.2),bgm],check=True)
 inp+=['-i',bgm]
