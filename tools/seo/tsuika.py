@@ -18,6 +18,14 @@ OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script t
 n = 0
 def block(r):
     out = []
+    miru = [x for x in (r.get("miru") or []) if x][:3]
+    if miru:
+        li = "".join(f"<li>{html.escape(x)}</li>" for x in miru)
+        ex = "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in (("所要", r.get("jikan", "")), ("おすすめの時間", r.get("osusume", ""))) if v)
+        out.append(f'<h2>見どころ</h2><ul>{li}</ul>' + (f'<div class="big">{ex}</div>' if ex else ""))
+    info = [(k, v) for k, v in (("年末年始", r.get("nen", "")), ("雨の日", r.get("ame", ""))) if v]
+    if info:
+        out.append("<h2>行く前に</h2><div class=\"big\">" + "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in info) + "</div>")
     a = r.get("access") or {}
     if any(a.values()):
         rows = "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in (("最寄り駅", a.get("eki", "")), ("駅から", a.get("toho", "")), ("駐車場", a.get("p", ""))) if v)
@@ -50,4 +58,4 @@ for seg in SEGS:
                 s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
             if s != s0:
                 open(p, "w", encoding="utf-8").write(s); n += 1 if b else 0
-print(f"足した中身（アクセス・よくある質問） {n}ページ")
+print(f"足した中身（見どころ・行く前に・アクセス・よくある質問） {n}ページ")
