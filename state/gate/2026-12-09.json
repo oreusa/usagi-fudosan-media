@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "bad": 8,
+ "bad": 0,
  "slots": {
   "n1": {
    "ok": true,
@@ -63,98 +63,82 @@
    "th": false
   },
   "n3": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "南草津に、天ぷら定食の「まきの」が12月11日（金）にできます。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "e8da7a26245e2d66",
    "x": false,
    "th": true
   },
   "x12": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "堺東駅直結の新しい商業施設「HiViE（ヒビエ）堺東」、1階の「ライフ」がきょう12/9（水）オープン",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "4d07f63819e0a0a5",
    "x": true,
    "th": false
   },
   "n8": {
-   "ok": false,
+   "ok": true,
    "time": "13:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "祇園白川に、割烹「吾汝」と「吾座」が12月16日（水）開業します。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "4b47f17bba0330d4",
    "x": false,
    "th": true
   },
   "n5": {
-   "ok": false,
+   "ok": true,
    "time": "15:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "神戸市北区の道の駅「神戸フルーツ・フラワーパーク大沢」で、神戸イルミナージュをやっています。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "3dc39c7f2c03990a",
    "x": false,
    "th": true
   },
   "n6": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "阪神芦屋駅の前に、24時間のジム「LifeFit」が12月11日（金）にできます。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "ede77ac095d2f85f",
    "x": false,
    "th": true
   },
   "x18": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "アリオ八尾の3階に、焼き魚の定食「飯・汁・魚 みつぼしや」が12/23（水）オープン",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "a149525b511d9ac7",
    "x": true,
    "th": false
   },
   "n7": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "加古川駅の乗客は1日2万2,885人。JR西日本で41位の駅です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "d99bbc2bb03cf809",
    "x": false,
    "th": true
   },
   "x21": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "尼崎・あまがさきキューズモールの「手芸の丸十」が、12/20（日）で閉店します",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "5bd239e67cb75188",
    "x": true,
    "th": false
   }
