@@ -133,6 +133,10 @@ def check_one(dr, d, tab, seen_heads):
     bad += pl_bad
     # 1本目の最後の行（決まりの1行）
     line = tab.get("last_line_override") or CFG.get("last_line")
+    # 12/9〜 素の形の試し：config.json の free_style（from・slots）の枠は決まりの最後の行を求めない（Threads 11/27〜 全部の型で約1/5・同じ型の文の続きを疑う）
+    fs = CFG.get("free_style") or {}
+    if d >= fs.get("from", "9999") and (dr.get("slot") in fs.get("slots", [])):
+        line = None
     if want and line and th_on:
         body = th[0].rstrip()
         last = body.splitlines()[-1] if body else ""
