@@ -1,10 +1,11 @@
-# 関西と関東の並べ（2026-12-08 08:33UTC）
+# 関西と関東の並べ（2026-12-09 22:06UTC）
 
 
-**違い 3 件**
-- × ページの種類「hatsuuri/」が関西に無い（関西0・関東2）
+**違い 4 件**
 - × ページの種類「jikka/」が関東に無い（関西1・関東0）
-- × 「kaiten-*」のページ：字の量 関西 2107／関東 5567・内リンク 関西 40／関東 109・1件へのリンク 関西 35／関東 104
+- × ページの種類「kawaru/」が関東に無い（関西8・関東0）
+- × 「kaiten-*」のページ：字の量 関西 2107／関東 5274・内リンク 関西 40／関東 104・1件へのリンク 関西 35／関東 99
+- × 「nenmatsu/」のページ：構造化 関西 FAQPage／関東 
 
 ## 1. ページの種類（sitemap-all）
 
@@ -12,15 +13,16 @@
 - cake：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 22・関東 19
+- christmas/：関西 33・関東 32
 - fudosan-*：関西 1・関東 1
 - furusato：関西 1・関東 1
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
 - gyosha：関西 1・関東 0（関西だけの業者の窓口（11/23 決め））
 - gyosha-*：関西 5・関東 0（関西だけの業者の窓口（11/23 決め））
 - hatsumode：関西 1・関東 1
+- hatsumode/：関西 25・関東 4
 - hatsuuri：関西 1・関東 1
-- × hatsuuri/：関西 0・関東 2
+- hatsuuri/：関西 23・関東 23
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 4・関東 5
@@ -32,18 +34,19 @@
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 289・関東 499
+- kaiten/：関西 289・関東 500
 - kawaru：関西 1・関東 1
+- × kawaru/：関西 8・関東 0
 - koyo：関西 1・関東 1
 - koyo-*：関西 1・関東 2
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 49・関東 69
+- nenmatsu/：関西 59・関東 78
 - nesage：関西 1・関東 1
 - o/：関西 256・関東 279
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
-- okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
+- okaimono-*：関西 0・関東 69（おかいものは関東が作り、関西からはリンク）
 - otoku：関西 1・関東 1
 - present：関西 1・関東 1
 - privacy：関西 0・関東 1（）
@@ -53,7 +56,7 @@
 - tomari：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
-- toshikoshi/：関西 2・関東 20
+- toshikoshi/：関西 38・関東 24
 - uru：関西 1・関東 1
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
@@ -66,7 +69,9 @@
 - fudosan-*：同じ
 - furusato：同じ
 - hatsumode：同じ
+- hatsumode/：同じ
 - hatsuuri：同じ
+- hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
@@ -76,13 +81,13 @@
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- × kaiten-*：字の量 関西 2107／関東 5567・内リンク 関西 40／関東 109・1件へのリンク 関西 35／関東 104（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
+- × kaiten-*：字の量 関西 2107／関東 5274・内リンク 関西 40／関東 104・1件へのリンク 関西 35／関東 99（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
 - kaiten/：同じ
 - kawaru：同じ
 - koyo：同じ
 - koyo-*：同じ
 - nenmatsu：同じ
-- nenmatsu/：同じ
+- × nenmatsu/：構造化 関西 FAQPage／関東 （例 https://kansai.townnote.app/nenmatsu/de384b ／ https://kanto.townnote.app/nenmatsu/22e0cf）
 - nesage：同じ
 - o/：同じ
 - odekake：同じ
@@ -123,10 +128,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-08：関西 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 10}／関東 {'本数': 16, 'HPへのリンク': 15, '1件ページへ': 10}
-- 2026-12-09：まだ（関西 なし・関東 なし）
+- 2026-12-09：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 11}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 11}
+- 2026-12-10：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-12-08：関西 あり・関東 あり
 - 2026-12-09：関西 あり・関東 あり
+- 2026-12-10：関西 なし・関東 なし
