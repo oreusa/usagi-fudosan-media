@@ -90,7 +90,7 @@ def std(seg, rv, ac):
     elif seg == "hatsuuri":
         ryo_l = "福袋"
         h = take("初売り"); ryo = take("福袋"); used.add("閉店時刻")
-        x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、]*(.*)", h)
+        x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
         if known(rv.get("閉店時刻")): jikan = (jikan + "・" if jikan else "") + "閉店 " + rv["閉店時刻"]
         yoyaku = clause(ryo, r"予約|抽選|整理券|申込")
