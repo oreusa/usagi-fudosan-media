@@ -113,6 +113,7 @@ def lead(seg, h1, pf, rows):
     def sh(v):
         if not known(v): return ""
         v = re.sub(r"（ほかは公式で確認）", "", v)
+        v = re.sub(r"^[はがもを：:・、\s]+", "", v).strip()  # 「時間はは」防止（値が「は全館…」で始まる時）
         if len(v) <= 32: return v
         c = re.split(r"[、。]", v)[0]
         return c if len(c) <= 32 else ""
