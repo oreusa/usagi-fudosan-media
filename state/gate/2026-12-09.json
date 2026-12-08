@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-09",
+ "bad": 8,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "叡山電鉄の京都市内の駅、1年で836万5千人が乗りました。",
+   "bad": [],
+   "warn": [],
+   "digest": "2b8a9b8bc1c663e9",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "加古川駅の近く、ニッケパークタウンに「丸亀製麺」が12/18（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "b391f3d1c4d8e44f",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "このアカウントの数字は、全部「公式の発表」からです。",
+   "bad": [],
+   "warn": [],
+   "digest": "8384a038801d6095",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "阪急うめだ本店の9階、毎時ちょうどにミラーボールのツリーが光ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "61661766814d51be",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "本町駅の2番出口直結、「ソラリア西鉄ホテル大阪本町」が12/18（金）開業",
+   "bad": [],
+   "warn": [],
+   "digest": "0118e1c38a478c34",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "京都・紫野に、自家発酵のヨーグルト専門店「京都ヨーグルト発酵所raku」が12/12（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "632f340e4d414b45",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": false,
+   "time": "13:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
