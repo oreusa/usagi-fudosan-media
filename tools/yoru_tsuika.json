@@ -1,1 +1,20 @@
-{"rows": []}
+{
+"rows": [
+{
+"name": "大阪ステーションシティ Twilight Fantasy 2026 MIRACLE CHRISTMAS",
+"url": "https://www.osakastationcity.com/map/car/",
+"access": {
+"eki": "JR大阪駅",
+"toho": "徒歩0分（駅直結）",
+"p": "駐車場 有約640台（大阪ステーションシティ駐車場。6:00〜24:00は30分310円）"
+},
+"faq": [
+[
+"館内にペットを連れて行ける？",
+"ケースに入れて可。店舗ごとの扱いは要確認。"
+]
+],
+"day": "12/8"
+}
+]
+}
