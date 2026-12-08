@@ -1,10 +1,10 @@
-# 関西と関東の並べ（2026-12-08 23:08UTC）
+# 関西と関東の並べ（2026-12-08 00:00UTC）
 
 
 **違い 3 件**
 - × ページの種類「hatsuuri/」が関西に無い（関西0・関東2）
 - × ページの種類「jikka/」が関東に無い（関西1・関東0）
-- × 「kaiten-*」のページ：字の量 関西 2059／関東 5433・内リンク 関西 39／関東 107・1件へのリンク 関西 34／関東 102
+- × 「kaiten-*」のページ：字の量 関西 2059／関東 5094・内リンク 関西 39／関東 100・1件へのリンク 関西 34／関東 95
 
 ## 1. ページの種類（sitemap-all）
 
@@ -32,7 +32,7 @@
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 287・関東 485
+- kaiten/：関西 287・関東 488
 - kawaru：関西 1・関東 1
 - koyo：関西 1・関東 1
 - koyo-*：関西 1・関東 2
@@ -43,7 +43,7 @@
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
-- okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
+- okaimono-*：関西 0・関東 69（おかいものは関東が作り、関西からはリンク）
 - otoku：関西 1・関東 1
 - present：関西 1・関東 1
 - privacy：関西 0・関東 1（）
@@ -76,7 +76,7 @@
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- × kaiten-*：字の量 関西 2059／関東 5433・内リンク 関西 39／関東 107・1件へのリンク 関西 34／関東 102（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
+- × kaiten-*：字の量 関西 2059／関東 5094・内リンク 関西 39／関東 100・1件へのリンク 関西 34／関東 95（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
 - kaiten/：同じ
 - kawaru：同じ
 - koyo：同じ
