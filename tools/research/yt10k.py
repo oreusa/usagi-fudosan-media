@@ -4,8 +4,10 @@ qs = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith('#'
 N = int(os.environ.get('PERQ', '200'))
 seen = {}; rows = []
 for q in qs:
-    for suf in ('#shorts',):
-        r = subprocess.run(['yt-dlp', '--flat-playlist', '-J', '--extractor-args', 'youtube:lang=ja', f'ytsearch{N}:{q} {suf}'], capture_output=True, text=True, timeout=900)
+    for suf in ('',):
+        import urllib.parse
+        u = 'https://www.youtube.com/results?search_query=' + urllib.parse.quote(q) + '&sp=EgIYAQ%253D%253D'  # 4分未満だけ（12/9 1回目は #shorts を付けても8割が長い動画だった）
+        r = subprocess.run(['yt-dlp', '--flat-playlist', '-J', '-I', f'1:{N}', '--extractor-args', 'youtube:lang=ja', u], capture_output=True, text=True, timeout=900)
         try: es = json.loads(r.stdout).get('entries') or []
         except Exception: es = []
         n = 0
