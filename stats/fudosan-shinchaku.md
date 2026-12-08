@@ -3,7 +3,9 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（53件）
+## 候補（55件）
+- 2026-12-08｜奈良県｜[seido] 令和8年度公立学校施設の耐震改修状況フォローアップ調査の結果（文部科学省資料抜粋）｜https://www.pref.nara.lg.jp/n164/p118013.html
+- 2026-12-08｜大阪市｜[seido] 2026年12月8日 港区役所協働まちづくり推進課 業務委託等公募型比較見積案件について【港区弁天花広場ビニールハウス修繕業務】｜https://www.city.osaka.lg.jp/minato/page/0000691562.html
 - 2026-12-07｜JR西日本 ニュースリリース｜[dekiru] 京都鉄道博物館 VR館開業日等決定のお知らせ（京都鉄道博物館）｜https://www.westjr.co.jp/press/article/2026/12/07/page_31259.html
 - 2026-12-04｜滋賀県｜[seido] 土地利用に関する指導要綱の届出書等は令和8年（2026年）12月4日より電子メールで提出可能となります｜https://www.pref.shiga.lg.jp/cd00/press-release/35239.html
 - 2026-12-04｜大阪市｜[seido] 2026年12月4日 【浪速区役所公募型比較見積】 安全・安心なまちづくり推進事業用カラーコーンほか1点 買入｜https://www.city.osaka.lg.jp/naniwa/page/0000692865.html
