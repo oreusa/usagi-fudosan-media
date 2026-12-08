@@ -25,14 +25,14 @@ def block(r):
         out.append(f'<h2>見どころ</h2><ul>{li}</ul>' + (f'<div class="big">{ex}</div>' if ex else ""))
     info = [(k, v) for k, v in (("年末年始", r.get("nen", "")), ("雨の日", r.get("ame", ""))) if v]
     if info:
-        out.append("<h2>行く前に</h2><div class=\"big\">" + "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in info) + "</div>")
+        out.append('<h2 style="margin-top:32px">行く前に</h2><div class="big">' + "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in info) + "</div>")
     a = r.get("access") or {}
     if any(a.values()):
         rows = "".join(f'<div class="w"><span>{k}</span><b>{html.escape(v)}</b></div>' for k, v in (("最寄り駅", a.get("eki", "")), ("駅から", a.get("toho", "")), ("駐車場", a.get("p", ""))) if v)
-        out.append(f'<h2>アクセス</h2><div class="big">{rows}</div>')
+        out.append(f'<h2 style="margin-top:32px">アクセス</h2><div class="big">{rows}</div>')
     faq = [x for x in (r.get("faq") or []) if x[0] and x[1]][:5]
     if faq:
-        out.append("<h2>よくある質問</h2>" + "".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq))
+        out.append('<h2 style="margin-top:32px">よくある質問</h2>' + "".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq))
     if not out: return ""
     s = f'<section class="dsec" data-tsuika="1">{"".join(out)}<p class="dnote">公式の案内をもとにしています（{html.escape(r.get("day", ""))}時点）。</p></section>'
     if faq:

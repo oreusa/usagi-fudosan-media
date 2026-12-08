@@ -56,7 +56,7 @@ def access(frag):
     out = {}
     for t in re.findall(r'<section class="dsec" data-tsuika="1">(.*?)</section>', frag, re.S):
         for k, v in ROW.findall(t): out.setdefault(un(k), un(v))
-    return out, ('data-tsuika="1"' in frag and "<h2>よくある質問</h2>" in frag)
+    return out, ('data-tsuika="1"' in frag and bool(re.search(r"<h2[^>]*>よくある質問</h2>", frag)))
 
 
 def std(seg, rv, ac):
@@ -99,6 +99,7 @@ def std(seg, rv, ac):
         yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
     if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
         ryo = clause(allv, r"無料|自由参拝")
+        if ryo and ryo in jikan: ryo = ""  # 時間の欄と同じ文なら料金には書かない
     eki = ac.get("最寄り駅", "")
     if eki and known(ac.get("駅から")): eki = f"{eki}（{ac['駅から']}）"
     rows = [("いつ", itsu), ("時間", jikan), (ryo_l, ryo), ("予約", yoyaku), ("最寄り駅", eki), ("駐車場", ac.get("駐車場", "")), ("終わる日", owari)]
@@ -107,18 +108,24 @@ def std(seg, rv, ac):
 
 
 def lead(seg, h1, pf, rows):
+    """表の言い写しにしない：短く切った値だけを、読める順に。同じ中身は2回言わない"""
     d = dict(rows)
+    def sh(v):
+        if not known(v): return ""
+        v = re.sub(r"（ほかは公式で確認）", "", v)
+        if len(v) <= 32: return v
+        c = re.split(r"[、。]", v)[0]
+        return c if len(c) <= 32 else ""
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
-    i_, j_ = known(d.get("いつ")), known(d.get("時間"))
-    if i_ and j_: s += f"日にちは{d['いつ']}、時間は{d['時間']}。"
-    elif i_: s += f"日にちは{d['いつ']}。"
-    elif j_: s += f"時間は{d['時間']}。"
-    for k in ("料金", "福袋"):
-        if known(d.get(k)): s += f"{k}は{d[k]}。"
-    if known(d.get("最寄り駅")): s += f"最寄り駅は{d['最寄り駅']}。"
-    if known(d.get("駐車場")): s += f"駐車場は{d['駐車場']}。"
-    n = sum(1 for k, v in rows if not known(v))
-    if n: s += f"下の表で「{NA}」の所は、まだ公式の案内で確かめられていない所です。"
+    i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
+    if i_: s += f"日にちは{i_}。"
+    if j_: s += f"時間は{j_}。"
+    seen = s
+    for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
+        v = sh(d.get(k))
+        if v and v not in seen:
+            s += "予約はいりません。" if k == "予約" and v.startswith("予約なし") else f"{k}は{v}。"; seen += v
+    if seg == "christmas" and known(d.get("終わる日")): s += f"{d['終わる日']}までです。"
     return re.sub(r"。+", "。", s)
 
 
@@ -176,6 +183,9 @@ def fix(frag, seg, h1, pf, path):
         rv = {un(k): un(v) for k, v in ROW.findall(b.group(1))}
     rv = {k: cl(v) for k, v in rv.items()}
     ac, has_faq = access(frag)
+    if seg in PLACE:  # 駅・駐車場は上の表に出すので、下のアクセスの節は外す（同じ事を2回出さない）
+        frag = re.sub(r'<h2[^>]*>アクセス</h2><div class="big">.*?</div>(?=<h2|<p class="dnote">)', "", frag, flags=re.S)
+        m = SEC.search(frag); inner = m.group(2)
     ac = {k: cl(v) for k, v in ac.items()}
     u = re.search(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', inner)
     url = html.unescape(u.group(1)) if u else ""
@@ -183,15 +193,24 @@ def fix(frag, seg, h1, pf, path):
         rows, rest = std(seg, rv, ac)
     else:
         rows, rest = list(rv.items()), []
-    def cell(k, v):
-        if not known(v):
-            return f'<div class="w" style="grid-column:auto;opacity:.55"><span>{E(k)}</span><b>{NA}</b></div>'
-        st = ' style="grid-column:auto"' if len(v) <= 12 else ""
-        return f'<div class="w"{st}><span>{E(k)}</span><b>{E(v)}</b></div>'
     rest = [(k, v) for k, v in rest if known(v)]
-    big = '<div class="big">' + "".join(cell(k, v) for k, v in rows) + "".join(cell(k, v) for k, v in rest) + "</div>"
+    if seg in PLACE:
+        # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
+        allr = rows + rest
+        sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16]
+        lo = [(k, v) for k, v in allr if known(v) and len(v) > 16]
+        na = [k for k, v in rows if not known(v)]
+        if len(sh) % 2: lo = [sh.pop()] + lo  # 2列がそろうように
+        big = '<!--kt-->'
+        if sh: big += '<div class="big">' + "".join(f'<div><span>{E(k)}</span><b style="font-size:17px">{E(v)}</b></div>' for k, v in sh) + "</div>"
+        if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in lo) + "</div>"
+        if na: big += f'<p class="dnote" style="margin-top:10px">まだ確かめられていない所（公式の案内で確認してください）：{"・".join(E(k) for k in na)}</p>'
+        big += "<!--/kt-->"
+    else:
+        big = '<!--kt--><div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v) if known(v) else NA}</b></div>' for k, v in rows) + "</div><!--/kt-->"
     ld = lead(seg, h1, pf, rows) if seg in PLACE else ""
     ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE else ""
+    inner = re.sub(r'<!--kt-->.*?<!--/kt-->', '<div class="big"></div>', inner, count=1, flags=re.S)
     inner2 = BIG.sub(lambda _: big, inner, count=1)
     if ca:
         inner2 = re.sub(r'(<a class="dbtn2" [^>]*data-k="1件｜地図")', ca.replace("\\", "\\\\") + r"\1", inner2, count=1) if 'data-k="1件｜地図"' in inner2 else inner2.replace("</div><p class=\"dnote\">", ca + "</div><p class=\"dnote\">", 1)
@@ -230,12 +249,12 @@ for seg in SEGS:
             pf = ((D or {}).get("sub") or "").split("・")[0]
             path = f"/{seg}/{f[:-5]}"
             art = re.sub(r'<script type="application/ld\+json" data-kt="1">.*?</script>', "", am.group(2), flags=re.S)
+            ts = "".join(re.findall(r'<section class="dsec" data-tsuika="1">.*?</section>', art, re.S))  # アクセスを外す前の形で D に写す
             art, ldj = fix(art, seg, h1, pf, path)
             if ldj: art += f'<script type="application/ld+json" data-kt="1">{json.dumps(ldj, ensure_ascii=False)}</script>'
             s = s[:am.start(2)] + art + s[am.end(2):]
             if D is not None:
                 # tsuika.py は article にだけ入れていた → D にも写す（doc.js が D で描き直すので、写さないと人には見えない）
-                ts = "".join(re.findall(r'<section class="dsec" data-tsuika="1">.*?</section>', art, re.S))
                 h = re.sub(r'<section class="dsec" data-tsuika="1">.*?</section>', "", D.get("html", ""), flags=re.S)
                 if ts:
                     i = h.find("</section>")
