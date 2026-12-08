@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12/7 リール見本</title>
+<title>12/9 リール見本</title>
 <style>
 :root{--bg:#101014;--fg:#f2eee6;--mu:#a9a39a;--ac:#d9b56c}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
@@ -11,16 +11,16 @@ h1{font-size:22px;margin:0 0 6px}p.lead{color:var(--mu);font-size:14px;margin:0 
 .dl{display:block;width:100%;border:0;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--ac);color:#101014;text-align:center;font-weight:700;text-decoration:none;font-size:15px}
 .how{background:#1a1a20;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.8;color:var(--fg);margin:0 0 20px}
 </style></head><body>
-<h1>12/7 朝7:30 のリール2本（見本）</h1>
-<p class="lead">仁和寺は「雲の海に浮かぶお寺」→答えは雲海の国宝・金堂、今年はあと3晩。東京メガイルミは「この冬で見納め」→今季でファイナル。今回の改善：関東は最初の2カットを本物の動画（桜のトンネル・競馬場）に並べ替え、最後の「もう一度トンネルへ」も動画にしました。2本とも1分22秒・音つき。</p>
+<h1>12/9 朝7:30 のリール2本（見本）</h1>
+<p class="lead">摩耶山は「1月から春まで、乗れなくなる夜景」→答えは掬星台。表参道は「27日で消える、1キロの光の並木」。台本で変えた所：最後の2文に「見る人が得する1つ」（摩耶山＝平日でも夕方の青い夜景に間に合う最終便／表参道＝点いてすぐの空が青い時間）。2本とも1分22秒・音つき。</p>
 <div class="how">写真に保存：ボタンが「写真に保存」に変わったら押す →「ビデオを保存」を押すと、写真 App に入ります（読み込みに少しかかります）。</div>
 <div class="g">
-<div class="c"><video src="ninnaji.mp4" poster="ninnaji.jpg" controls playsinline preload="metadata"></video><div class="t"><b>関西</b><h2>仁和寺 紅葉雲海ライトアップ</h2><p>1分22秒・12カット（動画9・止め絵を動かした3：4・5・10カット目）</p><button class="dl" data-f="ninnaji.mp4" disabled>読み込み中…</button></div></div>
-<div class="c"><video src="megaillumi.mp4" poster="megaillumi.jpg" controls playsinline preload="metadata"></video><div class="t"><b>関東</b><h2>東京メガイルミ ファイナル</h2><p>1分22秒・12カット（動画7・止め絵を動かした5：3・5・6・8・9カット目）</p><button class="dl" data-f="megaillumi.mp4" disabled>読み込み中…</button></div></div>
+<div class="c"><video src="maya.mp4" poster="maya.jpg" controls playsinline preload="metadata"></video><div class="t"><b>関西</b><h2>摩耶山 掬星台（神戸）</h2><p>1分22秒・12カット（動画8・止め絵を動かした4：4・5・7・10カット目）</p><button class="dl" data-f="maya.mp4" disabled>読み込み中…</button></div></div>
+<div class="c"><video src="omotesando.mp4" poster="omotesando.jpg" controls playsinline preload="metadata"></video><div class="t"><b>関東</b><h2>表参道イルミネーション</h2><p>1分22秒・12カット（動画9・止め絵を動かした3：7・8・12カット目）</p><button class="dl" data-f="omotesando.mp4" disabled>読み込み中…</button></div></div>
 </div><script>
 document.querySelectorAll('button.dl').forEach(async b=>{
   const f=b.dataset.f; let file=null;
-  try{const r=await fetch(f);const bl=await r.blob();file=new File([bl],f.replace('.mp4','-1207.mp4'),{type:'video/mp4'});}catch(e){}
+  try{const r=await fetch(f);const bl=await r.blob();file=new File([bl],f.replace('.mp4','-1209.mp4'),{type:'video/mp4'});}catch(e){}
   const ok=file&&navigator.canShare&&navigator.canShare({files:[file]});
   b.disabled=false; b.textContent=ok?'写真に保存':'動画を開く（共有→ビデオを保存）';
   b.onclick=()=>{ if(ok){navigator.share({files:[file]}).catch(()=>{});} else {location.href=f;} };
