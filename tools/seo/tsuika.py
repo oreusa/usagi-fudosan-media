@@ -15,8 +15,16 @@ for r in data.get("rows", []):
     if r.get("url"): by_url.setdefault(norm(r["url"]), r)
     if r.get("name"): by_name.setdefault(nk(r["name"]), r)
 OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script type="application/ld\+json" data-tsuika="1">.*?</script>)?', re.S)
+# 12/8 ngcheck：夜の行の書き手向けメモ（「断定しない」等）がページに出た → その文だけ外す
+MEMO = re.compile(r"[^。]*(断定し|と書かない|書かないこと|書き手|月へ|夜へ)[^。]*。?")
+def _clean(v):
+    if isinstance(v, str): return MEMO.sub("", v).strip()
+    if isinstance(v, list): return [_clean(x) for x in v]
+    if isinstance(v, dict): return {k: _clean(x) for k, x in v.items()}
+    return v
 n = 0
 def block(r):
+    r = _clean(r)
     out = []
     miru = [x for x in (r.get("miru") or []) if x][:3]
     if miru:
