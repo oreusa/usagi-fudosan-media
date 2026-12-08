@@ -17,6 +17,7 @@ jobs:
       # 11/19 新しい土台の /kaiten（links/shin/kaiten.html）も同じ回で作り直す。止まっても集めた物は保存する
       - run: python3 tools/shin/build.py || echo "$(TZ=Asia/Tokyo date "+%F %H:%M") kaiten-collect tools/shin/build.py" >> stats/build-fail.txt
       - run: python3 tools/seo/tsuika.py links tools/yoru_tsuika.json || true
+      - run: python3 tools/seo/katachi.py links || true  # 12/8 1件ページの形をそろえる（owner OK）
       - run: python3 tools/seo/usuku_kisetsu.py links kansai.townnote.app || true
       - run: python3 tools/shin/og_sec.py links || true  # 12/5 開店1店ページの表紙の絵を店の写真に・大きい写真の印（Googleニュース・Discover）
       - name: save
