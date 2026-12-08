@@ -1,0 +1,21 @@
+name: research-deep-tt
+# 12/9 owner「まずは動画を調べ尽くせ」：rows.csv の上位200本と下位200本を落として中身を測る → shots/research/deep/
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/research/tt_accts.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -U yt-dlp
+      - run: python3 tools/research/deep_tt.py tools/research/tt_accts.txt shots/research/deep_tt
+      - run: |
+          git config user.name "research bot"; git config user.email "actions@users.noreply.github.com"
+          git add shots/research/deep_tt; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] research-deep-tt: TikTok 同じ作り手の上下"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; sleep $((i*5)); done
