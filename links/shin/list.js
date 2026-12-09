@@ -43,7 +43,7 @@ function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
-/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?img(x):"/assets/ph/m/"+x.im}
+/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?px(img(x)):"/assets/ph/m/"+x.im}/* 12/10 owner「画像の読み込み遅い」：PR TIMES の発表の絵（prcdn.freetls.fastly.net/release_image）は幅2000px・約200KBのまま出ていた（表示は幅108〜232）→ PR TIMES の幅の指定で720に */function px(u){return /\/release_image\//.test(u)&&/[?&]width=/.test(u)?u.replace(/width=\d+/,"width=720").replace(/height=\d+/,"height=720"):u}
 function tile(x){return '<div class="tile" style="--gc:'+x.g[1]+';--gt:color-mix(in srgb,'+x.g[1]+' 9%,#fff)"><svg viewBox="0 0 24 24">'+(D.icons&&(D.icons[x.k]||D.icons._)||"")+'</svg><b>'+esc(x.g[0]||PG.h1)+'</b></div>'}
 var FK="ls_fav_"+(PG.id||location.pathname),FAV={};try{FAV=JSON.parse(localStorage.getItem(FK)||"{}")}catch(e){}
 function favSave(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}}
@@ -115,13 +115,13 @@ function badge(x){if(x.bg)return '<span class="lt'+(x.bgc?" "+x.bgc:"")+'">'+esc
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left!=null&&x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';if(x.st==="now")return '<span class="lt now">開催中</span>';return ""}
 function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
 function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(x.a||x.p):esc(x.a||x.p)}
-var cache={};
-function card(x){var key=x.i+(PG.near?"|"+S.o[0]:"");if(cache[key])return cache[key];var a;
+var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
+function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(PG.near?"|"+S.o[0]:"");if(cache[key])return cache[key];var a;
   var hr=x.o?"/o/"+x.o:x.sp?x.sp:(x.u||"#");
-  if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="lazy" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'"></span>':"")+
+  if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="'+LZ+'" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'"></span>':"")+
    '<span class="lb2"><span class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</span><b>'+esc(x.t)+'</b>'+(x.hk?'<small class="hk1">'+esc(x.hk)+'</small>':"")+
    '<small>'+[when(x),sub(x)].filter(Boolean).join("・")+'</small></span><i class="ch">›</i></a>');
-  else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'">':tile(x))+'</div>'+
+  else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="'+LZ+'" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'">':tile(x))+'</div>'+
    '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[key]=a}

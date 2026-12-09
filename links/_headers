@@ -1,5 +1,9 @@
 # 11/19 無料の上限（1日10万回）で止まった→写真・部品は1時間ためて、ページを移るたびに取りに来ないようにする
 /assets/*
   Cache-Control: public, max-age=3600
+# 12/10 owner「画像の読み込み遅い」：写真は名前が変わらない限り中身も同じ→7日ためる（1時間ごとに Cloudflare が取り直していた＝EXPIRED/REVALIDATED）
+/assets/ph/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
 /townnotes/*
   Cache-Control: public, max-age=3600
