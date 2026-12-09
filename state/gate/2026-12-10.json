@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-10",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "嵐電の京都市内22駅、1年で836万5千人が乗りました。",
+   "bad": [],
+   "warn": [],
+   "digest": "643e4aea54b5d59c",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "吹田・イズミヤ千里丘に「ケンタッキーフライドチキン」がきょう12/10（木）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "eb7deadbabd197b6",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "明石市の中古一戸建て、昨年度の平均は2,159万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "617e4704ad8cbda9",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "万博記念公園で、太陽の塔に映像を映す「イルミナイト万博」が今週末12/11〜13にあります。",
+   "bad": [],
+   "warn": [],
+   "digest": "6963f0de4753518f",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "なんば駅から歩いて1分、「リカーマウンテン なんば店」がきょう12/10（木）13時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "72397928cf78b9bf",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "高砂市に「西松屋 コープ高砂店」が12/24（木）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "550c6b794347b6ef",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "大阪・堂島に、パンとデリの店「日と々と」がきょう12月10日（木）にできました。",
+   "bad": [],
+   "warn": [],
+   "digest": "f376e45954a2b625",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "天王寺駅北口から歩いて1分、24時間のジム「LifeFit 天王寺駅北口店」が12/18（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "8e087a1188d78bcf",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "京都高島屋の1階で、自分用のハンドクリームをその場で作れます。",
+   "bad": [],
+   "warn": [],
+   "digest": "ed216107c296c126",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "城陽市の総合運動公園で、光のページェント「TWINKLE JOYO」をやっています。",
+   "bad": [],
+   "warn": [],
+   "digest": "c36f3e3ae1a48cdc",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "和歌山市小豆島に、24時間のコインランドリーが12月11日（金）にできます。",
+   "bad": [],
+   "warn": [],
+   "digest": "60031793db5e86ee",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "堺市美原区の木材通に「どうとんぼり神座」が12/24（木）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "773cd11fb3af7e17",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "西明石駅の乗客は1日3万471人。となりの明石駅は4万7,626人です。",
+   "bad": [],
+   "warn": [],
+   "digest": "b55df9d787f1844d",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "ららぽーと和泉の3階に「Anker Store Select」が12/24（木）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "f0b98ba2670b1a3d",
+   "x": true,
+   "th": false
+  }
+ }
+}
