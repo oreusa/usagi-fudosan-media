@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, '..', 'fonts')
-FPS = 30; W, H = 1080, 1920; X = 0.6  # 重なり（押し抜け）の秒
+FPS = 30; W, H = 1080, 1920; X = 0.4  # 重なり（押し抜け）の秒
 
 def ease(t): t = min(max(t, 0), 1); return t * t * (3 - 2 * t)
 def eout(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
@@ -43,7 +43,7 @@ def render_scene(a):
             p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
         p.stdin.close(); p.wait(); os.remove(tmp)
         return out
-    MOVE = sc.get('move', 'push'); AMT = float(sc.get('amt', 1.0)); DIR = float(sc.get('dir', 1))
+    MOVE = sc.get('move', 'push'); AMT = float(sc.get('amt', 1.0)); DIR = float(sc.get('dir', 1)); RAMP = float(sc.get('ramp', 0.55))
     im = cv2.resize(cv2.imread(sc['img']), (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)
     dd0 = cv2.imread(sc['dep'], cv2.IMREAD_UNCHANGED).astype(np.float32); dd0 /= max(dd0.max(), 1)
     dd0 = cv2.resize(dd0, (W, H)); dd0 = cv2.dilate(dd0, np.ones((7, 7), np.uint8)); dd0 = cv2.GaussianBlur(dd0, (0, 0), 4)
@@ -56,7 +56,7 @@ def render_scene(a):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for i in range(N):
-        t = i / max(N - 1, 1); s = 0.35 * t + 0.65 * (0.5 - 0.5 * math.cos(math.pi * t))  # ほぼ一定の速さ（止まらない）
+        t = i / max(N - 1, 1); s = t + RAMP * math.sin(2 * math.pi * t) / (2 * math.pi)  # 替わり目で速く・真ん中でゆっくり（止まらない）
         mx, my = xx, yy
         for _ in range(3):
             dv = cv2.remap(dd0, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
@@ -142,6 +142,15 @@ class Motes:
         ov = cv2.GaussianBlur(ov, (0, 0), 5); ov = cv2.resize(ov, (W, H))
         fr[:] = 255 - (255 - fr) * (255 - ov) / 255
 
+def zblur(g, z, spread):
+    # 寄りながら放射にブレる（カメラが飛び込む感じ）
+    acc = None; n = 5 if spread > 0.004 else 1
+    for q in range(n):
+        zz = z * (1 + spread * q / max(n - 1, 1)); M = cv2.getRotationMatrix2D((W / 2, H * 0.45), 0, zz)
+        w = cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        acc = w if acc is None else acc + w
+    return acc / n
+
 def grade(fr, lift):
     # 明るく（暗い所を持ち上げ・光は飛ばさない）＋光のにじみ
     x = fr / 255.0
@@ -153,6 +162,8 @@ def grade(fr, lift):
     x = 1 - (1 - x) * (1 - bl * 0.42)
     g = x.mean(axis=2, keepdims=True); x = g + (x - g) * 1.12
     return np.clip(x * 255, 0, 255)
+
+def n_in(ins): return sum(1 for x in ins if x == '-i') - 1
 
 def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; wd = spec['wd']; os.makedirs(wd, exist_ok=True)
@@ -172,13 +183,23 @@ def main():
         st.append(nb if abs(nb - b) < 0.35 else b)
     st.append(body)
     dur = [st[i + 1] - st[i] for i in range(len(scenes))]
-    jobs = []
+    # 1場面を2ショット（同じ場所を別の角度で）に分ける。分け目は拍に合わせる。閃の動画は1ショット
+    COMP = {'push': ('arc', 1), 'arc': ('push', 1), 'rise': ('push', 1), 'pull': ('arc', -1)}
+    shots = []
     for i, s in enumerate(scenes):
-        f = f'{wd}/s{i:02d}.mp4'; s['f'] = f
-        if not os.path.exists(f) or spec.get('force'): jobs.append((s, dur[i] + X, f))
-    # 最後の札の地＝最後の場面をそのまま伸ばす
-    endsc = dict(spec['end_img'])
-    endsc['move'] = 'push'; endsc['amt'] = 0.5; ef = f'{wd}/end.mp4'
+        if s.get('clip') or dur[i] < 3.2:
+            shots.append((dict(s), st[i], dur[i])); continue
+        m = st[i] + dur[i] / 2; nb = beats[np.argmin(abs(beats - m))] if len(beats) else m
+        m = nb if abs(nb - m) < 0.4 else m
+        a = dict(s); a['amt'] = s.get('amt', 1.0) * spec.get('amp', 2.2)
+        b = dict(s); mv, dr = COMP.get(s.get('move', 'push'), ('arc', 1)); b['move'] = mv; b['dir'] = -s.get('dir', 1) if mv == 'arc' else dr; b['amt'] = a['amt']
+        if s.get('img2'): b['img'], b['dep'] = s['img2'], s['dep2']
+        shots.append((a, st[i], m - st[i])); shots.append((b, m, st[i] + dur[i] - m))
+    jobs = []
+    for j, (s, s0, d) in enumerate(shots):
+        f = f'{wd}/h{j:02d}.mp4'; s['f'] = f
+        if not os.path.exists(f) or spec.get('force'): jobs.append((s, d + X, f))
+    endsc = dict(spec['end_img']); endsc['move'] = 'push'; endsc['amt'] = 0.6; endsc['ramp'] = 0; ef = f'{wd}/end.mp4'
     if not os.path.exists(ef) or spec.get('force'): jobs.append((endsc, endd + X, ef))
     with Pool(4) as pl: pl.map(render_scene, jobs)
     print('scenes ok', [round(d, 2) for d in dur])
@@ -209,8 +230,8 @@ def main():
         x, y = mpts[ix]; dy = -44 if y > box[1] + 70 else 44
         labs.append((ix, Cap([(txt, flab, (255, 255, 255), 1)], y + dy, cx=min(max(x, 120 + len(txt) * 19), W - 120 - len(txt) * 19))))
     motes = Motes(); lift = spec.get('lift', 1.25)
-    caps_v = [cv2.VideoCapture(s['f']) for s in scenes] + [cv2.VideoCapture(ef)]
-    starts = st[:-1] + [body]; durs = dur + [endd]
+    caps_v = [cv2.VideoCapture(s['f']) for s, _, _ in shots] + [cv2.VideoCapture(ef)]
+    starts = [a for _, a, _ in shots] + [body]; durs = [d for _, _, d in shots] + [endd]
     total = int(round(T * FPS))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', wd + '/v.mp4'], stdin=subprocess.PIPE)
@@ -227,12 +248,10 @@ def main():
             g = get(k); lt = t - starts[k]
             if lt > durs[k]:  # 出ていく：寄りながらボケる
                 u = ease((lt - durs[k]) / X)
-                z = 1 + 0.10 * u * u; M = cv2.getRotationMatrix2D((W / 2, H * 0.45), 0, z); g = cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-                if u > 0.03: g = cv2.GaussianBlur(g, (0, 0), 0.5 + 10 * u)
+                z = 1 + 0.28 * u * u; g = zblur(g, z, 0.06 * u)
             if lt < X and k > 0:  # 入ってくる：少し寄った所からボケが取れる
                 v = ease(lt / X)
-                z = 1.06 - 0.06 * v; M = cv2.getRotationMatrix2D((W / 2, H * 0.45), 0, z); g = cv2.warpAffine(g, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-                if v < 0.97: g = cv2.GaussianBlur(g, (0, 0), 0.5 + 8 * (1 - v))
+                z = 0.86 + 0.14 * v; g = zblur(g, 1 / z if False else 1.0 + 0.0, 0) if False else zblur(g, 1.0 + 0.16 * (1 - v) ** 2, 0.05 * (1 - v))
                 fr = g if fr is None else fr * (1 - v) + g * v
             else:
                 fr = g if fr is None else fr
@@ -273,6 +292,17 @@ def main():
     for i, s in enumerate(scenes):
         if s.get('vo'):
             ins += ['-i', s['vo']]; ms = int((starts[i] + (0.45 if i else 0.3)) * 1000); fc += f'[{n + 2}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
+    import wave
+    sr = 48000; L = int(T * sr); wz = np.zeros(L, np.float32); rng = np.random.default_rng(1)
+    for a in starts[1:]:
+        n = int(0.55 * sr); x = rng.standard_normal(n).astype(np.float32)
+        tt = np.linspace(0, 1, n); env = np.sin(np.pi * tt) ** 2 * np.exp(-2 * tt)
+        x = np.convolve(x, np.ones(6) / 6, 'same')  # 少し丸い音
+        i0 = int((a - 0.3) * sr)
+        if 0 <= i0 < L - n: wz[i0:i0 + n] += x * env * 0.09
+    with wave.open(wd + '/wz.wav', 'wb') as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((np.clip(wz, -1, 1) * 32767).astype(np.int16).tobytes())
+    ins += ['-i', wd + '/wz.wav']; fc += f'[{n_in(ins)}:a]aresample=48000[v{n}];'; n += 1
     if spec.get('end_vo'):
         ins += ['-i', spec['end_vo']]; ms = int((body + 0.4) * 1000); fc += f'[{n + 2}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
     fc += ''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0[vo];[1:a]atrim=0:{T},afade=t=out:st={T - 1.5}:d=1.5,volume=0.20,aresample=48000[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
