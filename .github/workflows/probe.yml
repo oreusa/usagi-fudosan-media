@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       urls: {description: "空白区切りのURL", required: true}
-      kind: {description: "probe＝数ページを詳しく / flicker＝読み込み・スクロール・MENU・昼夜を全コマ撮る / try＝この枝の links/shin の shin・sora・look.js を本番に差し込んで同じ点検（12/9）", required: false, default: "probe"}
+      kind: {description: "probe＝数ページを詳しく / flicker＝読み込み・スクロール・MENU・昼夜を全コマ撮る / img＝画像1枚ずつの速さ（iPhone 4G・12/10）/ try＝この枝の links/shin の shin・sora・look.js を本番に差し込んで同じ点検（12/9）", required: false, default: "probe"}
 permissions:
   contents: write
 concurrency: {group: tapall, cancel-in-progress: false}
@@ -17,7 +17,7 @@ jobs:
       - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
       - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
       - env: {URLS: "${{ inputs.urls }}", FLICK: "${{ (inputs.kind == 'flicker' || inputs.kind == 'try') && '1' || '' }}", TRY: "${{ inputs.kind == 'try' && '1' || '' }}"}
-        run: if [ -n "$FLICK" ]; then [ -n "$TRY" ] && export OVR=$PWD/links/shin; timeout 1000 node tools/livetest/flicker.js /tmp/pr $URLS || true; else node tools/livetest/probe.js /tmp/pr $URLS || true; fi
+        run: if [ "${{ inputs.kind }}" = img ]; then node tools/livetest/imgspeed.js /tmp/pr $URLS || true; elif [ -n "$FLICK" ]; then [ -n "$TRY" ] && export OVR=$PWD/links/shin; timeout 1000 node tools/livetest/flicker.js /tmp/pr $URLS || true; else node tools/livetest/probe.js /tmp/pr $URLS || true; fi
       - run: |
           d=$(TZ=Asia/Tokyo date +%m%d-%H%M)
           git config user.name "tapall bot" && git config user.email "actions@users.noreply.github.com"
