@@ -6,7 +6,7 @@ const slug=u=>u.replace(/^https?:\/\//,'').replace(/[^a-z0-9]+/gi,'_').slice(0,5
 (async()=>{const b=await chromium.launch();const rep=[];
 for(const v of ['sp','pc'])for(const u of urls){
  const ctx=await b.newContext(v==='sp'?{...devices['iPhone 13']}:{viewport:{width:1366,height:860}});
- if(process.env.OVR){for(const f of ['shin.js','sora.js','look.js','odekake.js','shin.css']){await ctx.route(new RegExp('/shin/'+f.replace('.','\\.')+'(\\?|$)'),rt=>rt.fulfill({status:200,contentType:f.endsWith('.css')?'text/css':'application/javascript',body:fs.readFileSync(process.env.OVR+'/'+f)}))}}
+ if(process.env.OVR){for(const f of ['shin.js','sora.js','look.js','odekake.js','shin.css','list.js','ie.js','kau.js']){await ctx.route(new RegExp('/shin/'+f.replace('.','\\.')+'(\\?|$)'),rt=>rt.fulfill({status:200,contentType:f.endsWith('.css')?'text/css':'application/javascript',body:fs.readFileSync(process.env.OVR+'/'+f)}))}}
  await ctx.addInitScript(()=>{try{localStorage.setItem('usagi_owner','1')}catch(e){}
   window.__ls=[];window.__lt=[];window.__lcp=[];window.__mut=[];
   try{new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__ls.push({t:Math.round(e.startTime),v:+e.value.toFixed(4),src:(e.sources||[]).map(s=>{const n=s.node;return n?(n.nodeName+(n.id?'#'+n.id:'')+(n.className&&typeof n.className=='string'?'.'+n.className.trim().split(/\s+/).join('.'):'')):'?'}).slice(0,4)})}}).observe({type:'layout-shift',buffered:true})}catch(e){}

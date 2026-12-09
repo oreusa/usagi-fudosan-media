@@ -156,7 +156,7 @@ if(NX){$("#pb").addEventListener("click",function(e){var b=e.target.closest(".pb
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=NX?20:30;go(false)}});
 $("#rk").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(b)openTown(BY[b.dataset.id])});
 sync();go(false);
-new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting)}).observe($("#sent"));
+/* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 
 /* 1つの街（4つの数をセットで：平均・件数・広さ・築年） */
 function cmp(v,a,lab){if(v==null||!a)return "";var mx=Math.max(v,a),d=Math.round(v-a);

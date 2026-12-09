@@ -90,7 +90,7 @@ function grid(anim){var ks=cur?D.groups.filter(function(g){return g[0]===cur})[0
   if(anim){var top=$("#sent").getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top,behavior:"smooth"})}}
 grid(false);S_.bars($("#myx"));
 document.addEventListener("click",function(e){var b=e.target.closest(".kc");if(b)openKind(BY[b.dataset.k])});
-new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting)}).observe($("#sent"));
+/* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 
 /* 値段の線（30日） */
 function spark(h){if(!h||h.length<3)return "";var mx=Math.max.apply(null,h),mn=Math.min.apply(null,h),r=mx-mn||1,W=100,H=28;

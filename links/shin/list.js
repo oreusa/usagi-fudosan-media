@@ -162,7 +162,7 @@ if(KT){$("#kcal").addEventListener("click",function(e){var b=e.target.closest(".
   grid.addEventListener("click",function(e){if(e.target.closest(".kclr")){S.d=null;S.n=24;sync();go(true)}});
   $("#kft").addEventListener("click",function(e){var a=e.target.closest(".kfc");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".kph",a))})}
 sync();go(false);
-new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting)}).observe($("#sent"));
+/* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 
 /* 1件の板 */
 function openItem(x,from){if(!x)return;var mq=encodeURIComponent(x.mq||((x.v||x.t)+" "+(x.a||x.p))),big="";
