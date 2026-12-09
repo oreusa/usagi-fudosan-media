@@ -142,8 +142,17 @@ def emit(p, f, k, mist, trgb, ta, t_to, _n, spec):
     if mist is not None:
         m = mist.get(t)
         f = f * (1 - m) + m * 0.82
+    # 12/9 測った結果：参考は光の芯が白に近く（白の点190〜220）・細部はやわらかい（くっきり度300〜600）。AIの絵は光が眠く・ざらざら
+    if spec.get('look', 1):
+        sf = spec.get('soft', 1.5)
+        if sf > 0: f = cv2.addWeighted(f, 0.45, cv2.GaussianBlur(f, (0, 0), sf), 0.55, 0)
+        L = f.max(axis=2, keepdims=True)
+        m = np.clip((L - 0.30) / 0.40, 0, 1); m = m * m * (3 - 2 * m)
+        f = f * (1 + spec.get('hi', 0.7) * m)
+        g = cv2.GaussianBlur(f * m, (0, 0), 18)
+        f = 1 - (1 - f) * (1 - spec.get('glow', 0.4) * g)
     # 少しだけ持ち上げる（暗部を潰さない）
-    f = np.clip(f * spec.get('gain', 1.04) + spec.get('lift', 0.012), 0, 1)
+    f = np.clip(f * spec.get('gain', 1.0) + spec.get('lift', 0.0), 0, 1)
     if t < t_to:
         a = min(1, max(0, (t - 0.4) / 0.9)) * min(1, max(0, (t_to - t) / 0.8))
         rise = (1 - min(1, max(0, (t - 0.4) / 0.9))) * 10
