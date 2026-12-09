@@ -24,7 +24,7 @@ def render_scene(a):
         cl = sc['clip']; L = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cl]).decode())
         # 24コマ→30コマは動きを補って作る（混ぜる・zoompan は小刻みに揺れるので使わない）。寄りは小数の位置で
         tmp = out + '.mi.mp4'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', cl, '-vf', f'scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1',
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', cl, '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1',
                         '-an', '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-pix_fmt', 'yuv420p', tmp], check=True)
         cap = cv2.VideoCapture(tmp); fr = None; frs = []
         while True:
@@ -33,12 +33,16 @@ def render_scene(a):
             frs.append(f)
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-        k = min(1.0, (len(frs) - 1) / max(N - 1, 1))  # 足りない時だけ少しゆっくり（最大 1/0.87）
-        k = max(k, 0.87)
+        # 速さの山（替わり目で速く・真ん中でゆっくり）。元の長さが足りない時は全体を少しゆっくり（最大 1/0.87）
+        RAMP = float(sc.get('ramp', 0.45)); L0 = len(frs) - 1
+        use = min(L0, max(N - 1, 1) * float(sc.get('speed', 1.0)))
+        if use < (N - 1) * 0.87: use = L0
+        off = (L0 - use) * float(sc.get('src_pos', 0.5))
         for i in range(N):
-            q = min(i * k, len(frs) - 1); j = int(q); w = q - j
+            t = i / max(N - 1, 1); u = t + RAMP * math.sin(2 * math.pi * t) / (2 * math.pi)
+            q = min(off + u * use, L0); j = int(q); w = q - j
             f = frs[j].astype(np.float32) if w < 1e-3 or j + 1 >= len(frs) else frs[j] * (1 - w) + frs[j + 1].astype(np.float32) * w
-            z = 1.0 + 0.07 * i / N; M = cv2.getRotationMatrix2D((W / 2, H * 0.45), 0, z)
+            z = 1.0 + float(sc.get('zoom', 0.07)) * i / N; M = cv2.getRotationMatrix2D((W / 2, H * 0.45), 0, z)
             f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
             p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
         p.stdin.close(); p.wait(); os.remove(tmp)
@@ -291,7 +295,7 @@ def main():
     ins = ['-i', wd + '/v.mp4', '-i', spec['bgm']]; fc = ''; n = 0
     for i, s in enumerate(scenes):
         if s.get('vo'):
-            ins += ['-i', s['vo']]; ms = int((starts[i] + (0.45 if i else 0.3)) * 1000); fc += f'[{n + 2}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
+            ins += ['-i', s['vo']]; ms = int((starts[i] + (0.45 if i else 0.3)) * 1000); fc += f'[{n_in(ins)}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
     import wave
     sr = 48000; L = int(T * sr); wz = np.zeros(L, np.float32); rng = np.random.default_rng(1)
     for a in starts[1:]:
@@ -304,7 +308,7 @@ def main():
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((np.clip(wz, -1, 1) * 32767).astype(np.int16).tobytes())
     ins += ['-i', wd + '/wz.wav']; fc += f'[{n_in(ins)}:a]aresample=48000[v{n}];'; n += 1
     if spec.get('end_vo'):
-        ins += ['-i', spec['end_vo']]; ms = int((body + 0.4) * 1000); fc += f'[{n + 2}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
+        ins += ['-i', spec['end_vo']]; ms = int((body + 0.4) * 1000); fc += f'[{n_in(ins)}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
     fc += ''.join(f'[v{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0[vo];[1:a]atrim=0:{T},afade=t=out:st={T - 1.5}:d=1.5,volume=0.20,aresample=48000[b];[b][vo]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(T), '-movflags', '+faststart', out], check=True)
     print('ok', out)
