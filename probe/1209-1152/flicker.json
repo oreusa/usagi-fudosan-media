@@ -1,0 +1,2301 @@
+[
+ {
+  "u": "https://kanto.townnote.app/",
+  "v": "sp",
+  "st": 200,
+  "load": 2862,
+  "paint": [
+   [
+    "first-paint",
+    593
+   ],
+   [
+    "first-contentful-paint",
+    593
+   ]
+  ],
+  "res": [
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612070101/show_ads_imp",
+    "t": "script",
+    "kb": 174,
+    "d": 971,
+    "s": 1244
+   },
+   {
+    "n": "/assets/ph/b3670135.webp",
+    "t": "img",
+    "kb": 151,
+    "d": 1050,
+    "s": 1095
+   },
+   {
+    "n": "/assets/ph/3f053e76.webp",
+    "t": "img",
+    "kb": 142,
+    "d": 1015,
+    "s": 1095
+   },
+   {
+    "n": "/assets/ph/1c9117a7.webp",
+    "t": "img",
+    "kb": 142,
+    "d": 1016,
+    "s": 1095
+   },
+   {
+    "n": "/assets/ph/903aad09.webp",
+    "t": "img",
+    "kb": 108,
+    "d": 804,
+    "s": 1096
+   },
+   {
+    "n": "/logo-s.png",
+    "t": "img",
+    "kb": 67,
+    "d": 286,
+    "s": 897
+   },
+   {
+    "n": "/assets/ph/0b6fb4e8.webp",
+    "t": "img",
+    "kb": 67,
+    "d": 287,
+    "s": 945
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376",
+    "t": "script",
+    "kb": 57,
+    "d": 566,
+    "s": 279
+   },
+   {
+    "n": "/shin/shin.css?v=c14abb5e",
+    "t": "link",
+    "kb": 39,
+    "d": 254,
+    "s": 277
+   },
+   {
+    "n": "/shin/sora.js?v=30",
+    "t": "script",
+    "kb": 37,
+    "d": 203,
+    "s": 819
+   },
+   {
+    "n": "/assets/ph/m/3a1880bc.webp",
+    "t": "img",
+    "kb": 34,
+    "d": 366,
+    "s": 1766
+   },
+   {
+    "n": "/shin/shin.js?v=0265c757",
+    "t": "script",
+    "kb": 27,
+    "d": 527,
+    "s": 280
+   },
+   {
+    "n": "/shin/look.css?v=42",
+    "t": "link",
+    "kb": 21,
+    "d": 228,
+    "s": 278
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk",
+    "t": "xmlhttprequest",
+    "kb": 14,
+    "d": 190,
+    "s": 2857
+   },
+   {
+    "n": "/shin/bx.js?v=1",
+    "t": "script",
+    "kb": 12,
+    "d": 489,
+    "s": 280
+   },
+   {
+    "n": "/shin/cover2.js?v=2732a2d8",
+    "t": "script",
+    "kb": 9,
+    "d": 476,
+    "s": 280
+   },
+   {
+    "n": "/shin/nx.css?v=14",
+    "t": "link",
+    "kb": 8,
+    "d": 184,
+    "s": 944
+   },
+   {
+    "n": "/shin/look.js?v=38",
+    "t": "script",
+    "kb": 6,
+    "d": 388,
+    "s": 279
+   },
+   {
+    "n": "/shin/ip.js",
+    "t": "script",
+    "kb": 5,
+    "d": 175,
+    "s": 281
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/html/r20261208/r20190131/zrt_lookup_fy2021.html",
+    "t": "iframe",
+    "kb": 4,
+    "d": 8,
+    "s": 2655
+   },
+   {
+    "n": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873017920",
+    "t": "script",
+    "kb": 0,
+    "d": 207,
+    "s": 281
+   },
+   {
+    "n": "https://item-shopping.c.yimg.jp/i/g/aizu-crops_4562129938962",
+    "t": "img",
+    "kb": 0,
+    "d": 767,
+    "s": 1765
+   },
+   {
+    "n": "https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/jishahin49/imgrc01026819",
+    "t": "img",
+    "kb": 0,
+    "d": 517,
+    "s": 1765
+   },
+   {
+    "n": "https://thumbnail.image.rakuten.co.jp/@0_mall/tsubonoya/cabinet/09088927/imgrc0166079281.j",
+    "t": "img",
+    "kb": 0,
+    "d": 514,
+    "s": 1766
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/gen_204?id=ach_evt&tn=NAV&id=nav&cls=nav&ign=",
+    "t": "img",
+    "kb": 0,
+    "d": 153,
+    "s": 2677
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-7967681108376417&output=html&",
+    "t": "iframe",
+    "kb": 0,
+    "d": 68,
+    "s": 2713
+   },
+   {
+    "n": "/cdn-cgi/rum?",
+    "t": "xmlhttprequest",
+    "kb": 0,
+    "d": 161,
+    "s": 2865
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2.js",
+    "t": "script",
+    "kb": 0,
+    "d": 181,
+    "s": 3054
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html",
+    "t": "iframe",
+    "kb": 0,
+    "d": 71,
+    "s": 3243
+   },
+   {
+    "n": "https://www.google.com/recaptcha/api2/aframe",
+    "t": "iframe",
+    "kb": 0,
+    "d": 82,
+    "s": 3255
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=257&t=2&li=gda_r20261208&jk=1",
+    "t": "img",
+    "kb": 0,
+    "d": 173,
+    "s": 4675
+   }
+  ],
+  "dom": {
+   "nodes": 763,
+   "h": 3071,
+   "cls": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 iro lk-kn lk-ks nx nx-cover sora sotop sorv"
+  },
+  "geo": [
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 500,
+    "H": 3071,
+    "#sora": [
+     225,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1000,
+    "H": 3071,
+    "#sora": [
+     450,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1500,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2000,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2407,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2407,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2407,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2407,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1907,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1407,
+    "H": 3071,
+    "#sora": [
+     540,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 907,
+    "H": 3071,
+    "#sora": [
+     408,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 407,
+    "H": 3071,
+    "#sora": [
+     183,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3071,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2776,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   }
+  ],
+  "navTo": "/ima",
+  "ls": [],
+  "lt": [
+   {
+    "t": 495,
+    "d": 98
+   },
+   {
+    "t": 619,
+    "d": 50
+   },
+   {
+    "t": 672,
+    "d": 173
+   },
+   {
+    "t": 961,
+    "d": 55
+   },
+   {
+    "t": 1430,
+    "d": 259
+   }
+  ],
+  "lcp": [
+   {
+    "t": 544,
+    "el": "SUMMARY."
+   },
+   {
+    "t": 1202,
+    "el": "H1.h1t"
+   }
+  ],
+  "frames": 420,
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/shin/odekake",
+  "v": "sp",
+  "st": 404,
+  "load": 1762,
+  "paint": [
+   [
+    "first-paint",
+    507
+   ],
+   [
+    "first-contentful-paint",
+    507
+   ]
+  ],
+  "res": [
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612070101/show_ads_imp",
+    "t": "script",
+    "kb": 174,
+    "d": 390,
+    "s": 823
+   },
+   {
+    "n": "/logo-s.png",
+    "t": "img",
+    "kb": 67,
+    "d": 263,
+    "s": 557
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376",
+    "t": "script",
+    "kb": 57,
+    "d": 454,
+    "s": 239
+   },
+   {
+    "n": "/shin/sora.js?v=30",
+    "t": "script",
+    "kb": 37,
+    "d": 258,
+    "s": 503
+   },
+   {
+    "n": "/shin/look.css?v=42",
+    "t": "link",
+    "kb": 21,
+    "d": 221,
+    "s": 239
+   },
+   {
+    "n": "/shin/skin.js",
+    "t": "script",
+    "kb": 15,
+    "d": 223,
+    "s": 239
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk",
+    "t": "xmlhttprequest",
+    "kb": 14,
+    "d": 190,
+    "s": 1757
+   },
+   {
+    "n": "/shin/bx.js?v=1",
+    "t": "script",
+    "kb": 12,
+    "d": 196,
+    "s": 509
+   },
+   {
+    "n": "/shin/skin.css",
+    "t": "link",
+    "kb": 8,
+    "d": 183,
+    "s": 238
+   },
+   {
+    "n": "/shin/look.js?v=38",
+    "t": "script",
+    "kb": 6,
+    "d": 347,
+    "s": 239
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/html/r20261208/r20190131/zrt_lookup_fy2021.html",
+    "t": "iframe",
+    "kb": 4,
+    "d": 7,
+    "s": 1577
+   },
+   {
+    "n": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873017920",
+    "t": "script",
+    "kb": 0,
+    "d": 203,
+    "s": 240
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/gen_204?id=ach_evt&tn=NAV&id=nav&cls=nav&ign=",
+    "t": "img",
+    "kb": 0,
+    "d": 153,
+    "s": 1596
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-7967681108376417&output=html&",
+    "t": "iframe",
+    "kb": 0,
+    "d": 71,
+    "s": 1643
+   },
+   {
+    "n": "/cdn-cgi/rum?",
+    "t": "xmlhttprequest",
+    "kb": 0,
+    "d": 158,
+    "s": 1765
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2.js",
+    "t": "script",
+    "kb": 0,
+    "d": 182,
+    "s": 1952
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html",
+    "t": "iframe",
+    "kb": 0,
+    "d": 66,
+    "s": 2142
+   },
+   {
+    "n": "https://www.google.com/recaptcha/api2/aframe",
+    "t": "iframe",
+    "kb": 0,
+    "d": 110,
+    "s": 2158
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=257&t=2&li=gda_r20261208&jk=1",
+    "t": "img",
+    "kb": 0,
+    "d": 181,
+    "s": 3558
+   }
+  ],
+  "dom": {
+   "nodes": 158,
+   "h": 813,
+   "cls": "sk lk-t1 lk lk-f lk-a lk-d lk-e iro lk-kn lk-e1 lk-h4 lk-s1 sora"
+  },
+  "geo": [
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 149,
+    "H": 813,
+    "#sora": [
+     67,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 813,
+    "#sora": [
+     0,
+     560,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   }
+  ],
+  "ls": [
+   {
+    "t": 560,
+    "v": 0.0911,
+    "src": [
+     "DIV.w"
+    ]
+   },
+   {
+    "t": 868,
+    "v": 0.0173,
+    "src": [
+     "A.b",
+     "A.b",
+     "A.b",
+     "A.b"
+    ]
+   },
+   {
+    "t": 927,
+    "v": 0.0737,
+    "src": [
+     "DIV.w"
+    ]
+   }
+  ],
+  "lt": [
+   {
+    "t": 498,
+    "d": 59
+   },
+   {
+    "t": 715,
+    "d": 119
+   },
+   {
+    "t": 994,
+    "d": 345
+   },
+   {
+    "t": 1482,
+    "d": 177
+   },
+   {
+    "t": 13835,
+    "d": 53
+   },
+   {
+    "t": 13888,
+    "d": 58
+   },
+   {
+    "t": 13962,
+    "d": 211
+   }
+  ],
+  "lcp": [
+   {
+    "t": 507,
+    "el": "H1."
+   }
+  ],
+  "frames": 355,
+  "er": [
+   "console Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ },
+ {
+  "u": "https://kanto.townnote.app/",
+  "v": "pc",
+  "st": 200,
+  "load": 673,
+  "paint": [
+   [
+    "first-paint",
+    184
+   ],
+   [
+    "first-contentful-paint",
+    184
+   ]
+  ],
+  "res": [
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612030101/show_ads_imp",
+    "t": "script",
+    "kb": 195,
+    "d": 37,
+    "s": 340
+   },
+   {
+    "n": "/assets/ph/b3670135.webp",
+    "t": "img",
+    "kb": 151,
+    "d": 79,
+    "s": 297
+   },
+   {
+    "n": "/assets/ph/1c9117a7.webp",
+    "t": "img",
+    "kb": 142,
+    "d": 79,
+    "s": 297
+   },
+   {
+    "n": "/assets/ph/3f053e76.webp",
+    "t": "img",
+    "kb": 142,
+    "d": 79,
+    "s": 297
+   },
+   {
+    "n": "/assets/ph/903aad09.webp",
+    "t": "img",
+    "kb": 108,
+    "d": 69,
+    "s": 297
+   },
+   {
+    "n": "/assets/ph/m/b3670135.webp",
+    "t": "img",
+    "kb": 82,
+    "d": 48,
+    "s": 409
+   },
+   {
+    "n": "/assets/ph/m/3f053e76.webp",
+    "t": "img",
+    "kb": 80,
+    "d": 55,
+    "s": 409
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376",
+    "t": "script",
+    "kb": 67,
+    "d": 140,
+    "s": 96
+   },
+   {
+    "n": "/logo-s.png",
+    "t": "img",
+    "kb": 67,
+    "d": 97,
+    "s": 261
+   },
+   {
+    "n": "/assets/ph/0b6fb4e8.webp",
+    "t": "img",
+    "kb": 67,
+    "d": 72,
+    "s": 274
+   },
+   {
+    "n": "/assets/ph/m/903aad09.webp",
+    "t": "img",
+    "kb": 59,
+    "d": 41,
+    "s": 409
+   },
+   {
+    "n": "/assets/ph/m/1c9117a7.webp",
+    "t": "img",
+    "kb": 44,
+    "d": 84,
+    "s": 409
+   },
+   {
+    "n": "/shin/shin.css?v=c14abb5e",
+    "t": "link",
+    "kb": 39,
+    "d": 61,
+    "s": 96
+   },
+   {
+    "n": "/shin/sora.js?v=30",
+    "t": "script",
+    "kb": 37,
+    "d": 74,
+    "s": 244
+   },
+   {
+    "n": "/assets/ph/m/3a1880bc.webp",
+    "t": "img",
+    "kb": 34,
+    "d": 73,
+    "s": 409
+   },
+   {
+    "n": "/assets/ph/m/0b6fb4e8.webp",
+    "t": "img",
+    "kb": 28,
+    "d": 47,
+    "s": 409
+   },
+   {
+    "n": "/shin/shin.js?v=0265c757",
+    "t": "script",
+    "kb": 27,
+    "d": 128,
+    "s": 96
+   },
+   {
+    "n": "/shin/look.css?v=42",
+    "t": "link",
+    "kb": 21,
+    "d": 56,
+    "s": 96
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk",
+    "t": "xmlhttprequest",
+    "kb": 14,
+    "d": 46,
+    "s": 669
+   },
+   {
+    "n": "/shin/bx.js?v=1",
+    "t": "script",
+    "kb": 12,
+    "d": 138,
+    "s": 96
+   },
+   {
+    "n": "/shin/cover2.js?v=2732a2d8",
+    "t": "script",
+    "kb": 9,
+    "d": 134,
+    "s": 96
+   },
+   {
+    "n": "/shin/nx.css?v=14",
+    "t": "link",
+    "kb": 8,
+    "d": 55,
+    "s": 274
+   },
+   {
+    "n": "/shin/look.js?v=38",
+    "t": "script",
+    "kb": 6,
+    "d": 138,
+    "s": 96
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/html/r20261208/r20190131/zrt_lookup.html",
+    "t": "iframe",
+    "kb": 5,
+    "d": 28,
+    "s": 442
+   },
+   {
+    "n": "/shin/ip.js",
+    "t": "script",
+    "kb": 4,
+    "d": 68,
+    "s": 96
+   },
+   {
+    "n": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873017920",
+    "t": "script",
+    "kb": 0,
+    "d": 28,
+    "s": 96
+   },
+   {
+    "n": "https://item-shopping.c.yimg.jp/i/g/aizu-crops_4562129938962",
+    "t": "img",
+    "kb": 0,
+    "d": 455,
+    "s": 408
+   },
+   {
+    "n": "https://thumbnail.image.rakuten.co.jp/@0_mall/irisplaza-r/cabinet/jishahin49/imgrc01026819",
+    "t": "img",
+    "kb": 0,
+    "d": 21,
+    "s": 408
+   },
+   {
+    "n": "https://thumbnail.image.rakuten.co.jp/@0_mall/tsubonoya/cabinet/09088927/imgrc0166079281.j",
+    "t": "img",
+    "kb": 0,
+    "d": 22,
+    "s": 408
+   },
+   {
+    "n": "https://mitsui-shopping-park.com/lalaport/hiratsuka/openrenewal/3689345/image1.jpg",
+    "t": "img",
+    "kb": 0,
+    "d": 150,
+    "s": 409
+   },
+   {
+    "n": "https://prcdn.freetls.fastly.net/release_image/38475/80/38475-80-b27df896ac06f75b6b90a6a43",
+    "t": "img",
+    "kb": 0,
+    "d": 24,
+    "s": 409
+   },
+   {
+    "n": "https://prcdn.freetls.fastly.net/release_image/70988/429/70988-429-37806ffc4ea45b4c24e6ef5",
+    "t": "img",
+    "kb": 0,
+    "d": 21,
+    "s": 409
+   },
+   {
+    "n": "https://prcdn.freetls.fastly.net/release_image/135515/177/135515-177-fd03d2a3b81af30a76731",
+    "t": "img",
+    "kb": 0,
+    "d": 25,
+    "s": 409
+   },
+   {
+    "n": "https://prcdn.freetls.fastly.net/release_image/18848/127/18848-127-6557341e05e06d4a01be84d",
+    "t": "img",
+    "kb": 0,
+    "d": 23,
+    "s": 410
+   },
+   {
+    "n": "https://prcdn.freetls.fastly.net/release_image/10686/1409/10686-1409-59a5c168594e0465a89c3",
+    "t": "img",
+    "kb": 0,
+    "d": 23,
+    "s": 410
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-7967681108376417&output=html&",
+    "t": "iframe",
+    "kb": 0,
+    "d": 69,
+    "s": 592
+   },
+   {
+    "n": "/cdn-cgi/rum?",
+    "t": "xmlhttprequest",
+    "kb": 0,
+    "d": 31,
+    "s": 672
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2.js",
+    "t": "script",
+    "kb": 0,
+    "d": 33,
+    "s": 717
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html",
+    "t": "iframe",
+    "kb": 0,
+    "d": 25,
+    "s": 1083
+   },
+   {
+    "n": "https://www.google.com/recaptcha/api2/aframe",
+    "t": "iframe",
+    "kb": 0,
+    "d": 73,
+    "s": 1087
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=257&t=2&li=gda_r20261208&jk=6",
+    "t": "img",
+    "kb": 0,
+    "d": 40,
+    "s": 1786
+   }
+  ],
+  "dom": {
+   "nodes": 763,
+   "h": 3058,
+   "cls": "lk-t1 lk lk-f lk-a lk-d lk-e lk-e1 lk-h4 lk-s1 iro lk-kn lk-ks nx nx-cover sora sotop sorv"
+  },
+  "geo": [
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 700,
+    "H": 3058,
+    "#sora": [
+     315,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1400,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2100,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2198,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2198,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2198,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2198,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 2198,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 1498,
+    "H": 3058,
+    "#sora": [
+     540,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 798,
+    "H": 3058,
+    "#sora": [
+     359,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 98,
+    "H": 3058,
+    "#sora": [
+     44,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   },
+   {
+    "y": 0,
+    "H": 3058,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "s"
+    ],
+    ".ix": [
+     2784,
+     55,
+     "s"
+    ],
+    "cls": "sorv"
+   }
+  ],
+  "navTo": "/ima",
+  "ls": [],
+  "lt": [
+   {
+    "t": 178,
+    "d": 63
+   },
+   {
+    "t": 441,
+    "d": 87
+   },
+   {
+    "t": 556,
+    "d": 283
+   }
+  ],
+  "lcp": [],
+  "frames": 235,
+  "er": []
+ },
+ {
+  "u": "https://kanto.townnote.app/shin/odekake",
+  "v": "pc",
+  "st": 404,
+  "load": 797,
+  "paint": [
+   [
+    "first-paint",
+    204
+   ],
+   [
+    "first-contentful-paint",
+    204
+   ]
+  ],
+  "res": [
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612080101/show_ads_imp",
+    "t": "script",
+    "kb": 198,
+    "d": 27,
+    "s": 244
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7967681108376",
+    "t": "script",
+    "kb": 67,
+    "d": 104,
+    "s": 104
+   },
+   {
+    "n": "/logo-s.png",
+    "t": "img",
+    "kb": 67,
+    "d": 95,
+    "s": 179
+   },
+   {
+    "n": "/shin/sora.js?v=30",
+    "t": "script",
+    "kb": 37,
+    "d": 78,
+    "s": 156
+   },
+   {
+    "n": "/shin/look.css?v=42",
+    "t": "link",
+    "kb": 21,
+    "d": 49,
+    "s": 104
+   },
+   {
+    "n": "/shin/skin.js",
+    "t": "script",
+    "kb": 14,
+    "d": 44,
+    "s": 104
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/getconfig/sodar?sv=200&tid=gda&tv=r20261208&st=env&sjk",
+    "t": "xmlhttprequest",
+    "kb": 14,
+    "d": 51,
+    "s": 786
+   },
+   {
+    "n": "/shin/bx.js?v=1",
+    "t": "script",
+    "kb": 12,
+    "d": 71,
+    "s": 157
+   },
+   {
+    "n": "/shin/skin.css",
+    "t": "link",
+    "kb": 8,
+    "d": 46,
+    "s": 104
+   },
+   {
+    "n": "/shin/look.js?v=38",
+    "t": "script",
+    "kb": 6,
+    "d": 125,
+    "s": 104
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/html/r20261208/r20190131/zrt_lookup.html",
+    "t": "iframe",
+    "kb": 5,
+    "d": 26,
+    "s": 437
+   },
+   {
+    "n": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d873017920",
+    "t": "script",
+    "kb": 0,
+    "d": 32,
+    "s": 104
+   },
+   {
+    "n": "https://pagead2.googlesyndication.com/pagead/gen_204?id=ach_evt&tn=NAV&id=nav&cls=nav&ign=",
+    "t": "img",
+    "kb": 0,
+    "d": 16,
+    "s": 448
+   },
+   {
+    "n": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-7967681108376417&output=html&",
+    "t": "iframe",
+    "kb": 0,
+    "d": 161,
+    "s": 461
+   },
+   {
+    "n": "/cdn-cgi/rum?",
+    "t": "xmlhttprequest",
+    "kb": 0,
+    "d": 42,
+    "s": 788
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2.js",
+    "t": "script",
+    "kb": 0,
+    "d": 40,
+    "s": 839
+   },
+   {
+    "n": "https://ep2.adtrafficquality.google/sodar/sodar2/257/runner.html",
+    "t": "iframe",
+    "kb": 0,
+    "d": 18,
+    "s": 882
+   },
+   {
+    "n": "https://www.google.com/recaptcha/api2/aframe",
+    "t": "iframe",
+    "kb": 0,
+    "d": 60,
+    "s": 886
+   },
+   {
+    "n": "https://ep1.adtrafficquality.google/pagead/sodar?id=sodar2&v=257&t=2&li=gda_r20261208&jk=7",
+    "t": "img",
+    "kb": 0,
+    "d": 40,
+    "s": 1542
+   }
+  ],
+  "dom": {
+   "nodes": 158,
+   "h": 860,
+   "cls": "sk lk-t1 lk lk-f lk-a lk-d lk-e iro lk-kn lk-e1 lk-h4 lk-s1 sora"
+  },
+  "geo": [
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   },
+   {
+    "y": 0,
+    "H": 860,
+    "#sora": [
+     0,
+     705,
+     "a"
+    ],
+    "header": [
+     0,
+     62,
+     "r"
+    ],
+    "cls": ""
+   }
+  ],
+  "ls": [
+   {
+    "t": 284,
+    "v": 0.011,
+    "src": [
+     "DIV.w",
+     "A",
+     "A",
+     "A"
+    ]
+   }
+  ],
+  "lt": [
+   {
+    "t": 291,
+    "d": 119
+   },
+   {
+    "t": 413,
+    "d": 52
+   },
+   {
+    "t": 515,
+    "d": 228
+   },
+   {
+    "t": 14102,
+    "d": 201
+   },
+   {
+    "t": 15468,
+    "d": 84
+   },
+   {
+    "t": 15581,
+    "d": 88
+   }
+  ],
+  "lcp": [
+   {
+    "t": 204,
+    "el": "H1."
+   }
+  ],
+  "frames": 188,
+  "er": [
+   "console Failed to load resource: the server responded with a status of 404 ()"
+  ]
+ }
+]
