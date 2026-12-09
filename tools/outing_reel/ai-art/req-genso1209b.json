@@ -1,0 +1,88 @@
+{
+ "provider": "pollinations",
+ "model": "flux",
+ "steps": 28,
+ "style": "Cinematic ultra-detailed photorealistic night photograph, epic fantastical atmosphere, deep sapphire blue-hour sky full of countless small stars and a faint Milky Way, volumetric light rays, thin glowing mist, floating golden bokeh, wet reflective ground mirroring the lights, vivid saturated pink violet and gold illumination, wide-angle 16mm lens, dramatic perspective, high dynamic range, award-winning travel photography, vertical 9:16, no text, no letters, no logos",
+ "items": [
+  {
+   "name": "hp-a1",
+   "prompt": "Aerial drone view diving down from the starry sky toward a Japanese amusement park at night completely covered in millions of flower-shaped illumination lights, a glowing white and pink flower castle at the center, a wooden roller coaster outlined in lights",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "hp-a2",
+   "prompt": "Low drone shot skimming fast just above an endless sea of glowing pink, violet and white flower-shaped LED lights in an amusement park garden at night, a tall illuminated flower castle about 17 meters high ahead in the distance",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "hp-a3",
+   "prompt": "First-person view flying through a long tunnel of arches covered in glowing pink and gold flower illuminations in a Japanese amusement park at night, light streaks",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "hp-a4",
+   "prompt": "Long exposure of a wooden roller coaster at night in a Japanese amusement park, glowing light trails of the train streaking along the wooden track above a garden of flower lights",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "hp-a5",
+   "prompt": "Looking up at a towering fairytale castle made entirely of pink, white and gold flower illuminations at night, colors glowing, sparkles, starry sky above",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "es-a1",
+   "prompt": "Aerial drone view diving from the starry night sky toward Enoshima island floating on a dark sea, the island glowing with jewel-colored illuminations, the Enoshima Sea Candle lighthouse observation tower at the top shining with cascading strings of light, reflections on the water",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "es-a2",
+   "prompt": "Standing under the Enoshima Sea Candle lighthouse tower at night, thousands of strings of light hanging from the top of the tower down like a falling starry sky, glowing violet and white, looking up",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  },
+  {
+   "name": "es-a3",
+   "prompt": "Long bridge over the dark sea leading to Enoshima island at blue hour, the island glowing with illuminations, the lit observation tower on top, calm water reflecting the lights",
+   "seeds": [
+    7,
+    8
+   ],
+   "w": 768,
+   "h": 1344
+  }
+ ]
+}
