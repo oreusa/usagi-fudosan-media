@@ -148,14 +148,17 @@ def toshikoshi(path, region, today=None):
 def kawaru(path, region, today=None):
     """11/28 月：道と電車・バスが変わる日（夜の【夜 変わる日】）。列：地域・都府県・市区・何が・いつ・どう変わる・ひとこと・公式URL。
     書いてある一番遅い日の14日後まで出す（「◯◯ いつから」で検索する人の入口）"""
-    today = today or datetime.date.today(); its = []; seen = set()
+    today = today or datetime.date.today(); its = []; seen = {}
     if not os.path.exists(path): return its
     for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 8 or r[0] != region: continue
         _, pf, city, n, when, how, tip, urls = r[:8]
         _k = (city, (urls.split() or [n])[0])  # 12/9 夜が同じお知らせを言い方違いで2回書く→同じ市・同じ公式URLは1件だけ（同じ題のページを作らない）
-        if _k in seen: continue
-        seen.add(_k)
+        if _k in seen:  # 中身（どう変わる＋使う人へ）が長い方を残す。名前と id は最初の行のまま＝URL を変えない
+            o = seen[_k]
+            if len(clean(how)) + len(clean(tip)) > sum(len(x[1]) for x in o["rows"][1:]):
+                o["rows"] = [["いつ", clean(when)], ["どう変わる", clean(how)], ["使う人へ", clean(tip)]]; o["hk"] = clean(when)
+            continue
         ds = [datetime.date(int(a), int(b), int(c)) for a, b, c in re.findall(r"(20\d\d)/(\d{1,2})/(\d{1,2})", when)]
         if not ds: continue
         if max(ds) + datetime.timedelta(days=14) < today: continue
@@ -163,7 +166,7 @@ def kawaru(path, region, today=None):
         it = {"t": n, "p": _pf(pf), "a": pf, "v": city, "k": "kawa", "u": us[0] if us else "", "ub": "公式のお知らせを見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
               "rows": [["いつ", clean(when)], ["どう変わる", clean(how)], ["使う人へ", clean(tip)]],
               "d": when, "s": min(ds).isoformat(), "e": (max(ds) + datetime.timedelta(days=14)).isoformat(), "mq": f"{pf}{city} {n}", "hk": clean(when)}
-        its.append(it)
+        its.append(it); seen[_k] = it
     its.sort(key=lambda x: x["s"])
     return its
 
