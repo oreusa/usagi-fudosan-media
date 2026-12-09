@@ -1443,3 +1443,5 @@ html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}
 @media (min-width:900px){html body figure.kph>img{max-height:460px}}
 /* 12/6 全部押す点検：1件ページの欄に切れ目の無い長い字（URLなど）が入ると、スマホの画面が725pxに広がり、字が右で切れて MENU が画面の外へ出ていた → どこでも折り返す */
 html body .big b,html body .dsec p,html body .dsec li{overflow-wrap:anywhere;word-break:normal}
+/* 12/9 owner「変なの一瞬写る」：JS が動く前の一瞬、ページ下の一覧（.ix）だけが白地の一番上に見えていた → shin.js が伏せる（sowt）か出す（sorv）まで隠す。JS が動かなくても2.6秒で出す */
+html:not(.sowt):not(.sorv) .ix{visibility:hidden;animation:ixv 0s 2.6s forwards}@keyframes ixv{to{visibility:visible}}
