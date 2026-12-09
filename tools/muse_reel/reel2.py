@@ -155,6 +155,7 @@ def zblur(g, z, spread):
         acc = w if acc is None else acc + w
     return acc / n
 
+BLOOM = 0.42
 def grade(fr, lift):
     # 明るく（暗い所を持ち上げ・光は飛ばさない）＋光のにじみ
     x = fr / 255.0
@@ -163,7 +164,7 @@ def grade(fr, lift):
     br = np.clip(small - 0.62, 0, 1) * 2.2
     bl = cv2.GaussianBlur(br, (0, 0), 9) * 0.55 + cv2.GaussianBlur(br, (0, 0), 28) * 0.45
     bl = cv2.resize(bl, (W, H))
-    x = 1 - (1 - x) * (1 - bl * 0.42)
+    x = 1 - (1 - x) * (1 - bl * float(BLOOM))
     g = x.mean(axis=2, keepdims=True); x = g + (x - g) * 1.12
     return np.clip(x * 255, 0, 255)
 
@@ -233,6 +234,7 @@ def main():
     for ix, txt in mp['labels']:
         x, y = mpts[ix]; dy = -44 if y > box[1] + 70 else 44
         labs.append((ix, Cap([(txt, flab, (255, 255, 255), 1)], y + dy, cx=min(max(x, 120 + len(txt) * 19), W - 120 - len(txt) * 19))))
+    global BLOOM; BLOOM = spec.get('bloom', 0.42)
     motes = Motes(); lift = spec.get('lift', 1.25)
     caps_v = [cv2.VideoCapture(s['f']) for s, _, _ in shots] + [cv2.VideoCapture(ef)]
     starts = [a for _, a, _ in shots] + [body]; durs = [d for _, _, d in shots] + [endd]
@@ -261,7 +263,7 @@ def main():
             else:
                 fr = g if fr is None else fr
         fr = grade(fr, lift)
-        motes.draw(fr, t, 0.8 if t < body else 0.5)
+        if spec.get('motes', 1): motes.draw(fr, t, 0.8 if t < body else 0.5)
         # 1秒目の大きな字（場面1の上・すぐ出る）
         if t < hook_d:
             vg = np.linspace(0, 1, H)[:, None, None]; fr *= 1 - 0.28 * np.exp(-((vg - 0.42) / 0.18) ** 2)
@@ -299,7 +301,7 @@ def main():
             ins += ['-i', s['vo']]; ms = int((starts[i] + (0.45 if i else 0.3)) * 1000); fc += f'[{n_in(ins)}:a]adelay={ms}|{ms},aresample=48000[v{n}];'; n += 1
     import wave
     sr = 48000; L = int(T * sr); wz = np.zeros(L, np.float32); rng = np.random.default_rng(1)
-    for a in starts[1:]:
+    for a in (starts[1:] if spec.get('whoosh') else []):
         nn = int(0.55 * sr); x = rng.standard_normal(nn).astype(np.float32)
         tt = np.linspace(0, 1, nn); env = np.sin(np.pi * tt) ** 2 * np.exp(-2 * tt)
         x = np.convolve(x, np.ones(6) / 6, 'same')  # 少し丸い音
