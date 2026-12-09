@@ -1,0 +1,27 @@
+name: pb3-depth
+# 12/9 リールの作り直し：shots/pb3/src/*.jpg の奥行き（白＝近い）を Depth Anything V2 Large で出す → shots/pb3/depth/<名前>.png
+# 動かし方: shots/pb3/src に絵を足して shots/pb3/go.txt を書き換え、claude/** に押す。もう奥行きがある絵は飛ばす。
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['shots/pb3/go.txt']
+permissions:
+  contents: write
+jobs:
+  depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix: { part: [0, 1, 2] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers pillow numpy
+      - name: depth
+        env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+        run: python3 tools/muse_reel/pb3_depth.py shots/pb3/src shots/pb3/depth ${{ matrix.part }} 3
+      - run: |
+          git config user.name "art bot"; git config user.email "actions@users.noreply.github.com"
+          git add shots/pb3/depth; git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] pb3-depth: 奥行き ${{ matrix.part }}"
+          for i in 1 2 3 4 5 6 7 8; do git push origin HEAD:refs/heads/${GITHUB_REF_NAME} && break; git pull --rebase --autostash -q origin ${GITHUB_REF_NAME}; sleep $((i*5)); done
