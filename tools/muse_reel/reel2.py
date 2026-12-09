@@ -237,14 +237,15 @@ def main():
     caps_v = [cv2.VideoCapture(s['f']) for s, _, _ in shots] + [cv2.VideoCapture(ef)]
     starts = [a for _, a, _ in shots] + [body]; durs = [d for _, _, d in shots] + [endd]
     total = int(round(T * FPS))
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+    skipv = spec.get('reuse_v') and os.path.exists(wd + '/v.mp4')
+    p = None if skipv else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', wd + '/v.mp4'], stdin=subprocess.PIPE)
     cur = {}
     def get(k):
         ok, f = caps_v[k].read()
         if not ok: f = cur.get(k)
         cur[k] = f; return f.astype(np.float32)
-    for n in range(total):
+    for n in range(0 if skipv else total):
         t = n / FPS
         act = [k for k in range(len(starts)) if starts[k] <= t < starts[k] + durs[k] + X]
         fr = None; v = 1
@@ -290,7 +291,7 @@ def main():
             ecap.draw(fr, lt - 1.2, endd + 1)
             elines.draw(fr, lt - 1.8, endd + 1, stag=0.012)
         p.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
-    p.stdin.close(); p.wait()
+    if p: p.stdin.close(); p.wait()
     # ---------- 音：曲0.20＋声・-14LUFS ----------
     ins = ['-i', wd + '/v.mp4', '-i', spec['bgm']]; fc = ''; n = 0
     for i, s in enumerate(scenes):
@@ -299,11 +300,11 @@ def main():
     import wave
     sr = 48000; L = int(T * sr); wz = np.zeros(L, np.float32); rng = np.random.default_rng(1)
     for a in starts[1:]:
-        n = int(0.55 * sr); x = rng.standard_normal(n).astype(np.float32)
-        tt = np.linspace(0, 1, n); env = np.sin(np.pi * tt) ** 2 * np.exp(-2 * tt)
+        nn = int(0.55 * sr); x = rng.standard_normal(nn).astype(np.float32)
+        tt = np.linspace(0, 1, nn); env = np.sin(np.pi * tt) ** 2 * np.exp(-2 * tt)
         x = np.convolve(x, np.ones(6) / 6, 'same')  # 少し丸い音
         i0 = int((a - 0.3) * sr)
-        if 0 <= i0 < L - n: wz[i0:i0 + n] += x * env * 0.09
+        if 0 <= i0 < L - nn: wz[i0:i0 + nn] += x * env * 0.09
     with wave.open(wd + '/wz.wav', 'wb') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((np.clip(wz, -1, 1) * 32767).astype(np.int16).tobytes())
     ins += ['-i', wd + '/wz.wav']; fc += f'[{n_in(ins)}:a]aresample=48000[v{n}];'; n += 1
