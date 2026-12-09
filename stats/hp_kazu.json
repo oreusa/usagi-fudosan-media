@@ -2609,10 +2609,10 @@
 "dirs": {
 "christmas": 32,
 "hatsumode": 4,
-"hatsuuri": 22,
-"kaiten": 500,
-"nenmatsu": 77,
-"o": 279,
+"hatsuuri": 23,
+"kaiten": 519,
+"nenmatsu": 78,
+"o": 283,
 "toshikoshi": 24
 },
 "pages": {
@@ -2682,7 +2682,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 197
+"n": 200
 },
 "/jikka": {
 "k": "tw",
@@ -2736,11 +2736,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 520
+"n": 539
 },
 "/kaiten-week": {
 "k": "items",
-"n": 100
+"n": 118
 },
 "/kawaru": {
 "k": "items",
@@ -2765,39 +2765,39 @@
 "/nesage": {
 "at": "2026-12-09",
 "k": "rows",
-"n": 240
+"n": 244
 },
 "/odekake": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 176
+"n": 180
 },
 "/okaimono": {
 "at": "2026-12-09",
@@ -2807,7 +2807,6 @@
 "/okaimono-adultdiaper": {},
 "/okaimono-alcohol": {},
 "/okaimono-amazake": {},
-"/okaimono-bathclean": {},
 "/okaimono-battery": {},
 "/okaimono-battery4": {},
 "/okaimono-beans": {},
@@ -2892,7 +2891,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 124
+"n": 125
 },
 "/toshikoshi": {
 "k": "items",
@@ -2900,7 +2899,7 @@
 },
 "/uru": {}
 },
-"sitemap": 1102
+"sitemap": 1126
 },
 "関西": {
 "dirs": {
@@ -2908,7 +2907,7 @@
 "hatsumode": 25,
 "hatsuuri": 23,
 "jikka": 1,
-"kaiten": 289,
+"kaiten": 295,
 "kawaru": 8,
 "nenmatsu": 59,
 "o": 256,
@@ -2981,7 +2980,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 144
+"n": 145
 },
 "/jikka": {
 "k": "tw",
@@ -3031,11 +3030,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 302
+"n": 306
 },
 "/kaiten-week": {
 "k": "items",
-"n": 40
+"n": 47
 },
 "/kawaru": {
 "k": "items",
@@ -3098,7 +3097,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 70
+"n": 71
 },
 "/sagasu": {
 "k": "rows",
@@ -3114,7 +3113,7 @@
 },
 "/uru": {}
 },
-"sitemap": 820
+"sitemap": 826
 }
 }
 }
