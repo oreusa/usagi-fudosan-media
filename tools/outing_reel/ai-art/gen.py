@@ -19,6 +19,13 @@ for it in req['items']:
     for s in it.get('seeds', [1, 2, 3]):
         p = f"{it['prompt']}. {style}"; f = f"{out}/{it['name']}-{s}.webp"
         for k in range(3):
+            if PROV == 'inf':   # 12/9 HF の推論の窓口で直接（FLUX.1-dev など）
+                try:
+                    from huggingface_hub import InferenceClient
+                    im = InferenceClient(provider=req.get('inf_provider', 'auto'), api_key=TOK).text_to_image(p, model=req.get('model', 'black-forest-labs/FLUX.1-dev'), width=it.get('w', 768), height=it.get('h', 1344), seed=s, num_inference_steps=it.get('steps', req.get('steps', 28)))
+                    f = f"{out}/{it['name']}-{s}.png"; im.save(f); log.append(f'{f} OK（inf）'); break
+                except Exception as e:
+                    log.append(f'{f} inf 失敗{k} {str(e)[:300]}'); time.sleep(10); continue
             if PROV == 'pollinations':
                 try:
                     b, ct = poll(p, s, it.get('w', 768), it.get('h', 1152), req.get('model', 'flux'))
