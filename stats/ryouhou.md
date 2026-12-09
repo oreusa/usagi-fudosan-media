@@ -1,10 +1,10 @@
-# 関西と関東の並べ（2026-12-09 22:06UTC）
+# 関西と関東の並べ（2026-12-09 07:55UTC）
 
 
 **違い 4 件**
 - × ページの種類「jikka/」が関東に無い（関西1・関東0）
 - × ページの種類「kawaru/」が関東に無い（関西8・関東0）
-- × 「kaiten-*」のページ：字の量 関西 2107／関東 5274・内リンク 関西 40／関東 104・1件へのリンク 関西 35／関東 99
+- × 「kaiten-*」のページ：字の量 関西 2470／関東 6169・内リンク 関西 47／関東 122・1件へのリンク 関西 42／関東 117
 - × 「nenmatsu/」のページ：構造化 関西 FAQPage／関東 
 
 ## 1. ページの種類（sitemap-all）
@@ -34,7 +34,7 @@
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 289・関東 500
+- kaiten/：関西 295・関東 519
 - kawaru：関西 1・関東 1
 - × kawaru/：関西 8・関東 0
 - koyo：関西 1・関東 1
@@ -42,11 +42,11 @@
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 59・関東 78
 - nesage：関西 1・関東 1
-- o/：関西 256・関東 279
+- o/：関西 256・関東 283
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
-- okaimono-*：関西 0・関東 69（おかいものは関東が作り、関西からはリンク）
+- okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
 - otoku：関西 1・関東 1
 - present：関西 1・関東 1
 - privacy：関西 0・関東 1（）
@@ -81,7 +81,7 @@
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- × kaiten-*：字の量 関西 2107／関東 5274・内リンク 関西 40／関東 104・1件へのリンク 関西 35／関東 99（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
+- × kaiten-*：字の量 関西 2470／関東 6169・内リンク 関西 47／関東 122・1件へのリンク 関西 42／関東 117（例 https://kansai.townnote.app/kaiten-week ／ https://kanto.townnote.app/kaiten-week）
 - kaiten/：同じ
 - kawaru：同じ
 - koyo：同じ
