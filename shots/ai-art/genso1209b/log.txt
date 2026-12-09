@@ -1,0 +1,38 @@
+shots/ai-art/genso1209b/hp-a1-7.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/hp-a1-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a1-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a1-8.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/hp-a1-8.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a1-8.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a2-7.jpg OK（pollinations 56079）
+shots/ai-art/genso1209b/hp-a2-8.webp pollinations 失敗0 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a2-8.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a2-8.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a3-7.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/hp-a3-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a3-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a3-8.jpg OK（pollinations 112706）
+shots/ai-art/genso1209b/hp-a4-7.webp pollinations 失敗0 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a4-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a4-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a4-8.jpg OK（pollinations 89555）
+shots/ai-art/genso1209b/hp-a5-7.webp pollinations 失敗0 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a5-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a5-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/hp-a5-8.jpg OK（pollinations 117339）
+shots/ai-art/genso1209b/es-a1-7.webp pollinations 失敗0 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a1-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a1-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a1-8.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/es-a1-8.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a1-8.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a2-7.jpg OK（pollinations 85747）
+shots/ai-art/genso1209b/es-a2-8.webp pollinations 失敗0 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a2-8.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a2-8.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a3-7.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/es-a3-7.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a3-7.webp pollinations 失敗2 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a3-8.webp pollinations 失敗0 HTTP Error 503: Service Unavailable
+shots/ai-art/genso1209b/es-a3-8.webp pollinations 失敗1 HTTP Error 402: Payment Required
+shots/ai-art/genso1209b/es-a3-8.webp pollinations 失敗2 HTTP Error 402: Payment Required
