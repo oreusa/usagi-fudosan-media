@@ -2,7 +2,7 @@ name: linkcheck
 # 12/3 夜の【夜 道具】Lychee を採用：1件ページの外へのリンク（主催者・申し込み・公式）が切れていないかを毎週見る。
 # 403・429 は相手の機械よけなので切れ扱いにしない。結果は review の枝 shots/review/linkcheck/report.md
 on:
-  schedule: [{cron: "40 20 * * 0"}]   # 月曜 5:40 JST
+  schedule: [{cron: "40 20 * * *"}]   # 12/9 毎日 5:40 JST（全体の表は周期1日）
   workflow_dispatch:
 permissions:
   contents: write

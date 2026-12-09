@@ -10,11 +10,17 @@ UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 ONLY_OK = {"gyosha": "関西だけの業者の窓口（11/23 決め）", "ranking": "駅の乗降の数字は関西だけ（関東は国の駅の数字が無い）",
            "okaimono": "おかいものは関東が作り、関西からはリンク", "furusato": "ふるさと納税は関東が作り、関西からはリンク",
            "tanka": "おかいもの（関東）", "nesage": "おかいもの（関東）", "kaimawari": "両方にある（関西は shin/）", "privacy": "",
-           "tomari": "", "ima": "", "uru": "", "sagasu": "", "hatsumode": ""}
+           "tomari": "", "ima": "", "uru": "", "sagasu": "", "hatsumode": "",
+           "jikka": "12/5 owner「月が決めろ」で実家・街の型ページは両方とも noindex・サイトマップ外し（usuku_kisetsu KATA_OFF）",
+           "kawaru": "作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身）"}
 # 11/25 量の違いが「載せる物の数」から来る物（中身の作りは同じ）。× にせず理由を書いて残す。足す時は理由を書く
 SOFT = {("kaiten", "字の量"): "開店の数が違う（関西 約100件・関東 約210件）。カードの作りは同じ",
         ("kaiten", "内リンク"): "開店の数が違う（店1件に1リンク）。11/26 関西 101件・関東 210件",
         ("kaiten", "1件へのリンク"): "開店の数が違う（店1件に1リンク）。11/26 関西 101件・関東 210件",
+        ("kaiten-*", "字の量"): "その週に開く店の数が違う（12/9 関西 約40・関東 約120）。作りは同じ",
+        ("kaiten-*", "内リンク"): "その週に開く店の数が違う（店1件に1リンク）",
+        ("kaiten-*", "1件へのリンク"): "その週に開く店の数が違う（店1件に1リンク）",
+        ("nenmatsu", "構造化"): "よくある質問（FAQPage）は夜の【夜 よくある質問】がある1件だけに付く（作りは両方同じ・中身の差）",
         ("ranking", "字の量"): "関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）"}
 JST_NOW = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=9)
 TODAY = JST_NOW.date()
