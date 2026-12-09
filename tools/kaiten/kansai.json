@@ -3845,6 +3845,45 @@
    "added": "2026-12-09",
    "src": "prtimes",
    "auto": 1
+  },
+  {
+   "d": "2026-12-09",
+   "k": "open",
+   "p": "京都",
+   "n": "KeePer LABO 京都銀閣寺店",
+   "pt": "エムケイ石油が「KeePer LABO 京都銀閣寺店」を12月9日オープン",
+   "pl": "京都市",
+   "tm": "",
+   "u": "https://prtimes.jp/main/html/rd/p/000000134.000051512.html",
+   "added": "2026-12-09",
+   "src": "prtimes",
+   "auto": 1
+  },
+  {
+   "d": "2026-12-10",
+   "k": "open",
+   "p": "京都",
+   "n": "タリーズコーヒー 府中市役所店",
+   "pt": "市民活動や交流が生まれる新しいにぎわいの拠点へ「タリーズコーヒー 府中市役所店」12月10日（木）オープン",
+   "pl": "中市",
+   "tm": "7:00〜20:00 (全日)",
+   "u": "https://prtimes.jp/main/html/rd/p/000000597.000020545.html",
+   "added": "2026-12-09",
+   "src": "prtimes",
+   "auto": 1
+  },
+  {
+   "d": "2026-12-09",
+   "k": "open",
+   "p": "大阪",
+   "n": "羽釜ご飯 穂のか",
+   "pt": "ららぽーと堺の3Fに、新しく出るお店。",
+   "pl": "堺市美原区黒山22-1（ららぽーと堺）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3712121.html",
+   "added": "2026-12-09",
+   "src": "lalaport",
+   "auto": 1
   }
  ]
 }
