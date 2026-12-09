@@ -164,8 +164,11 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
 
 # ---------- 5. 動画（インスタ・YouTube・TikTok の元） ----------
 out.append("\n## 5. その日の動画のファイル\n")
+DOUGA_NASHI = {"2026-12-10": "12/9 21:52 owner「もう明日はいい」"}
 for d in (TODAY, TODAY + dt.timedelta(days=1)):
     a, b = raw("usagi-fudosan-media", f"ig/reels/{d}.json"), raw("akari-auto", f"reel/yt/{d}.json")
+    if str(d) in DOUGA_NASHI:  # オーナーが「この日は動画なし」と決めた日は × にしない
+        out.append(f"- {d}：動画なし（{DOUGA_NASHI[str(d)]}）"); continue
     m = "" if (a and b) or (d > TODAY and JST_NOW.hour < 22) else "× "  # あすの動画は夜までに出来る（日本の時で見る）
     if m: bad.append(f"{d} の動画：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")
     out.append(f"- {m}{d}：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")
