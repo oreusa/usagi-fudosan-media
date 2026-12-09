@@ -16,7 +16,7 @@ jobs:
       - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
       - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
       - env: {URLS: "${{ inputs.urls }}", FLICK: "1"}
-        run: if [ -n "$FLICK" ]; then timeout 1000 node tools/livetest/flicker.js /tmp/pr $URLS || true; else node tools/livetest/probe.js /tmp/pr $URLS || true; fi
+        run: if [ -n "$FLICK" ]; then OVR=$PWD/links/shin timeout 1000 node tools/livetest/flicker.js /tmp/pr $URLS || true; else node tools/livetest/probe.js /tmp/pr $URLS || true; fi
       - run: |
           d=$(TZ=Asia/Tokyo date +%m%d-%H%M)
           git config user.name "tapall bot" && git config user.email "actions@users.noreply.github.com"
