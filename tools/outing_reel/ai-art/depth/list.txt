@@ -24,3 +24,4 @@ g4-akarenga-14 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/clau
 g4-akarenga-15 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/gpt1204/akarenga-15.jpg
 g4-akarenga-16 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/gpt1204/akarenga-16.jpg
 g4-akarenga-17 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-wi09n8/shots/ai-art/gpt1204/akarenga-17.jpg
+pb3-tj-01 https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/claude/project-thread-0pj0bw/shots/pb3/tj-01.png
