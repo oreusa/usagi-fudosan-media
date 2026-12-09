@@ -32,9 +32,9 @@ def ease(t):
     return t * t * (3 - 2 * t) * 0.35 + t * 0.65
 
 
-def clip_frames(path, n, ss=0):
+def clip_frames(path, n, ss=0, sp=1.0):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', path, '-vf',
-           f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1',
+           f'setpts=PTS/{sp},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1',
            '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-']
     raw = subprocess.run(cmd, capture_output=True).stdout
     fr = [np.frombuffer(raw[i * W * H * 3:(i + 1) * W * H * 3], np.uint8).reshape(H, W, 3) for i in range(len(raw) // (W * H * 3))]
@@ -100,7 +100,7 @@ def main():
         n = int(c['d'] * FPS) + nx
         z0, z1 = c.get('z', [1.0, 1.04])
         if c['src'].endswith('.mp4'):
-            base = clip_frames(c['src'], n, c.get('ss', 0))
+            base = clip_frames(c['src'], n, c.get('ss', 0), c.get('sp', 1.0))
             fr = [zoom(base[i], z0 + (z1 - z0) * ease(i / (n - 1))) for i in range(n)]
         else:
             img = cv2.imread(c['src'])
@@ -143,7 +143,7 @@ def emit(p, f, k, mist, trgb, ta, t_to, _n, spec):
         m = mist.get(t)
         f = f * (1 - m) + m * 0.82
     # 少しだけ持ち上げる（暗部を潰さない）
-    f = np.clip(f * 1.04 + 0.012, 0, 1)
+    f = np.clip(f * spec.get('gain', 1.04) + spec.get('lift', 0.012), 0, 1)
     if t < t_to:
         a = min(1, max(0, (t - 0.4) / 0.9)) * min(1, max(0, (t_to - t) / 0.8))
         rise = (1 - min(1, max(0, (t - 0.4) / 0.9))) * 10
