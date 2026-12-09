@@ -437,7 +437,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",'<canvas data-s="kt"></canvas>')+
    '</div><div class="sohi"><b>はじめての方へ</b><br>'+S_.reg.brand+' は、'+rn+'のくらしを4冊のノートにまとめたサイトです。空は季節で変わります。迷ったら、下のバーの「ホーム」でいつでもここに戻れます。</div></section>';
   M.insertBefore(D.createRange().createContextualFragment(h),M.firstChild);H.classList.add("sotop");
-  try{mine()}catch(e){}try{qbox()}catch(e){}try{saved()}catch(e){}
+  try{mine()}catch(e){}try{qbox()}catch(e){}try{saved()}catch(e){}rv();
   [].forEach.call(D.querySelectorAll(".sod canvas"),doorSkyC);
   D.addEventListener("pointerdown",function(e){var o=e.target.closest&&e.target.closest(".sod");if(!o)return;var r=o.getBoundingClientRect();o.style.setProperty("--mx",(e.clientX-r.left)+"px");o.style.setProperty("--my",(e.clientY-r.top)+"px");o.classList.add("lit");setTimeout(function(){o.classList.remove("lit")},420)})}
 css.textContent+="\n"+[
@@ -533,7 +533,9 @@ css.textContent+="\n"+[
 "html.sora .lrs{background:rgba(255,255,255,.95);border-radius:20px;padding:0 14px;position:relative;z-index:1}",
 "html.sora.nt .lrs{background:rgba(16,16,26,.93)}"
 ].join("\n");
-function all(){strip();home();doors();try{savebtn()}catch(e){}try{near()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
+/* 12/9 できあがったら1回だけ出す（shin.js の __sorv）。表紙は扉が入ってから */
+function rv(){if(K==="top"&&!D.querySelector(".sodr"))return;try{window.__sorv&&window.__sorv()}catch(e){}}
+function all(){strip();home();doors();rv();try{savebtn()}catch(e){}try{near()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});
