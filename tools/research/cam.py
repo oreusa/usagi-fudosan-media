@@ -1,18 +1,22 @@
 # 12/9 owner「動きもない・撮り方下手・センスない・調査して改善」：参考の作り手の動画を落として、カットごとのカメラの動き（横・縦・寄り・回り）と被写体の動き・色を数で測る
 import sys, json, subprocess, os, re
 import numpy as np, cv2
-lst, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
+lst, out = sys.argv[1], sys.argv[2]; QUAL = {}; os.makedirs(out, exist_ok=True)
 TOPN = int(os.environ.get('TOPN', '8'))
 def sh(c): return subprocess.run(c, capture_output=True, text=True)
 rows = []
 def analyze(v, d):
     cap = cv2.VideoCapture(v); fps = cap.get(cv2.CAP_PROP_FPS) or 30
-    prev = None; per = []; frames_small = []
+    prev = None; per = []; frames_small = []; q_sharp, q_p5, q_p95 = [], [], []
+    global QUAL
     k = 0
     while True:
         ok, f = cap.read()
         if not ok: break
         g = cv2.cvtColor(cv2.resize(f, (180, 320)), cv2.COLOR_BGR2GRAY)
+        if k % 10 == 0:
+            gq = cv2.cvtColor(cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+            q_sharp.append(float(cv2.Laplacian(gq, cv2.CV_64F).var())); q_p5.append(float(np.percentile(gq, 5))); q_p95.append(float(np.percentile(gq, 95)))
         hsv = cv2.cvtColor(cv2.resize(f, (90, 160)), cv2.COLOR_BGR2HSV)
         rec = {'t': k / fps, 'Y': float(g.mean()), 'S': float(hsv[..., 1].mean())}
         if prev is not None:
@@ -29,7 +33,6 @@ def analyze(v, d):
                         res = np.linalg.norm((a @ M[:, :2].T + M[:, 2]) - b, axis=1)
                         rec['local'] = float(np.median(res))  # 被写体の動き（カメラ以外）
         per.append(rec); prev = g; k += 1
-    cap.release()
     diffs = [p.get('diff', 0) for p in per]
     cuts = [i for i in range(1, len(diffs)) if diffs[i] > max(18, 4 * np.median(diffs[max(0, i - 15):i + 15]) )]
     shots = []; bnd = [0] + cuts + [len(per)]
@@ -40,6 +43,9 @@ def analyze(v, d):
         shots.append({'t0': round(per[a]['t'], 2), 'len': round((b - a) / fps, 2), 'dx': round(m('dx') * fps, 1), 'dy': round(m('dy') * fps, 1),
                       'zoom%/s': round(m('zoom') * fps * 100, 2), 'rot/s': round(m('rot') * fps, 2), 'local': round(m('local'), 2),
                       'Y': round(float(np.mean([p['Y'] for p in per[a:b]])), 1), 'S': round(float(np.mean([p['S'] for p in per[a:b]])), 1)})
+    QUAL = {'sharp': round(float(np.median(q_sharp)), 1) if q_sharp else None, 'black': round(float(np.median(q_p5)), 1) if q_p5 else None,
+            'white': round(float(np.median(q_p95)), 1) if q_p95 else None}
+    cap.release()
     return shots, fps, len(per)
 srcs = [l.strip() for l in open(lst) if l.strip() and not l.startswith('#')]
 for u in srcs:
@@ -62,7 +68,8 @@ for u in srcs:
                'uploader': info.get('uploader'), 'track': info.get('track'), 'date': info.get('upload_date')}
         if fs:
             v = f'{d}/{fs[0]}'
-            shots, fps, n = analyze(v, d); row['shots'] = shots; row['n_shots'] = len(shots)
+            shots, fps, n = analyze(v, d); row['shots'] = shots; row['n_shots'] = len(shots); row['qual'] = QUAL
+            row['res'] = sh(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,bit_rate', '-of', 'csv=p=0', v]).stdout.strip()
             # カットごとに 頭・真ん中・終わり の3コマ
             ims = []
             for s in shots[:14]:
