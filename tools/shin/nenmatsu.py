@@ -148,11 +148,14 @@ def toshikoshi(path, region, today=None):
 def kawaru(path, region, today=None):
     """11/28 月：道と電車・バスが変わる日（夜の【夜 変わる日】）。列：地域・都府県・市区・何が・いつ・どう変わる・ひとこと・公式URL。
     書いてある一番遅い日の14日後まで出す（「◯◯ いつから」で検索する人の入口）"""
-    today = today or datetime.date.today(); its = []
+    today = today or datetime.date.today(); its = []; seen = set()
     if not os.path.exists(path): return its
     for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 8 or r[0] != region: continue
         _, pf, city, n, when, how, tip, urls = r[:8]
+        _k = (city, (urls.split() or [n])[0])  # 12/9 夜が同じお知らせを言い方違いで2回書く→同じ市・同じ公式URLは1件だけ（同じ題のページを作らない）
+        if _k in seen: continue
+        seen.add(_k)
         ds = [datetime.date(int(a), int(b), int(c)) for a, b, c in re.findall(r"(20\d\d)/(\d{1,2})/(\d{1,2})", when)]
         if not ds: continue
         if max(ds) + datetime.timedelta(days=14) < today: continue
@@ -192,6 +195,18 @@ def cake(path, region, today=None):
     its.sort(key=lambda x: x.pop("_o"))
     return its
 
+
+
+def _dd(its):
+    """12/9 夜が同じ店・寺を言い方違いで2回書く（新宿高島屋／新宿高島屋（百貨店）・大山寺 除夜の鐘／伊勢原 大山寺の除夜の鐘）。
+    同じ公式URLで、名前の芯が片方に含まれる物は1件だけ残す（同じ題の1件ページを作らない＝Google に重複と見られない）"""
+    def core(t): return re.sub(r"[\s・（）()]|の?除夜の鐘|年越し|カウントダウン|百貨店", "", t or "")
+    out = []
+    for it in its:
+        a = core(it.get("t"))
+        if any(it.get("u") and it.get("u") == o.get("u") and a and (a in core(o.get("t")) or core(o.get("t")) in a) for o in out): continue
+        out.append(it)
+    return out
 
 def pages2(region, site, cpath, tpath):
     """12月の2枚：/christmas と /toshikoshi。5件未満なら作らない（夜の行が入るまで出さない）"""
@@ -376,3 +391,9 @@ def present(jpath, region, site):
              f"クリスマスプレゼントを年齢と相手で選べるように、楽天市場でレビューが多く評価の高い物を{n}品集めました。値段の安い順。毎日しらべ直しています。",
              {"h1": "クリスマスプレゼント", "sub": f"年齢と相手で選ぶ・レビューの多い{n}品", "K": K, "cnt": "品", "unit": "品", "view": "list",
               "note": "値段とレビューは楽天市場で調べた時のものです（変わることがあります）。このページの商品へのリンクは広告（PR）です。"}, its)]
+
+
+# 12/9 同じ店・寺の2重を、数（題の「N店」）を数える前に外す
+for _n in ("hatsuuri", "christmas", "toshikoshi", "kawaru"):
+    if _n in globals():
+        globals()[_n] = (lambda _f: (lambda *a, **k: _dd(_f(*a, **k))))(globals()[_n])
