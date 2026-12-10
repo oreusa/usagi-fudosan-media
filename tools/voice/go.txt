@@ -1,1 +1,1 @@
-tools/voice/kansai4-1211v.json
+tools/voice/kansai4-1211w.json
