@@ -20,8 +20,8 @@ def shuya(path):
     rs = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip()]
     rs = [r for r in rs if len(r) == 4 and not r[2].startswith("未発表")]
     if not rs: return ""
-    od = {"終": 0, "一": 1, "な": 2}
-    rs.sort(key=lambda r: od.get(r[2][:1], 3))
+    od = {"終夜運転あ": 0, "一": 1}
+    rs.sort(key=lambda r: 0 if r[2].startswith("終夜運転あり") else 1 if r[2].startswith("一部") else 2)
     e = html.escape
     return "<br><b>大晦日の電車（各社の公式発表）</b>：" + "／".join(
         f'<a href="{e(r[3])}" target="_blank" rel="noopener" data-k="初詣｜終夜運転 {e(r[0])}">{e(r[0])} {e(r[1])}</a> {e(r[2])}' for r in rs[:14])
