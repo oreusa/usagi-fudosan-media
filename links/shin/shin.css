@@ -1445,3 +1445,6 @@ html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}
 html body .big b,html body .dsec p,html body .dsec li{overflow-wrap:anywhere;word-break:normal}
 /* 12/9 owner「変なの一瞬写る」：JS が動く前の一瞬、ページ下の一覧（.ix）だけが白地の一番上に見えていた → shin.js が伏せる（sowt）か出す（sorv）まで隠す。JS が動かなくても2.6秒で出す */
 html:not(.sowt):not(.sorv) .ix{visibility:hidden;animation:ixv 0s 2.6s forwards}@keyframes ixv{to{visibility:visible}}
+/* 12/11 月：1件ページ（開店・おでかけ・初売りほか）の「いつ・場所・時間」の欄が、頭の空の絵（山・木）の上に重なって読みにくかった → 事実の欄を1枚の板に */
+html body .dsec.osp .big.big:has(>.w){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:2px 16px!important;margin-top:16px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
+html body .dsec.osp .big.big:has(>.w)>div:first-child{border-top:0!important}

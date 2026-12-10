@@ -662,10 +662,10 @@ def cal_btn(x):
         return ""
     q = _up.urlencode({"action": "TEMPLATE", "text": x["n"] + " オープン", "dates": d.strftime("%Y%m%d") + "/" + (d + _dt.timedelta(days=1)).strftime("%Y%m%d"),
                        "details": "公式の発表：" + x["u"], "location": (x.get("pl") or "").strip("・ ")})
-    return ('<p class="sp-cal" hidden style="margin:14px 0 0;text-align:center"><a href="https://calendar.google.com/calendar/render?' + html.escape(q)
+    return ('<p class="sp-cal" style="display:none;margin:14px 0 0;text-align:center"><a href="https://calendar.google.com/calendar/render?' + html.escape(q)
             + '" target="_blank" rel="noopener" data-k="1店｜カレンダーに入れる" style="display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid #CDBFB2;color:#7A5230;text-decoration:none;font-weight:700;font-size:14px">'
             + d.strftime("%-m月%-d日") + 'をカレンダーに入れる</a></p><script>try{var _a=localStorage.getItem("tn_ab2");if(_a!=="0"&&_a!=="1"){_a=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab2",_a)}'
-            + 'if(_a==="1"){document.currentScript.previousElementSibling.hidden=false;if(!navigator.webdriver)addEventListener("load",function(){setTimeout(function(){window.SHIN_COUNT&&SHIN_COUNT("クリック：カレ比べB｜表示")},1200)})}}catch(e){}</script>')
+            + 'if(_a==="1"){var _e=document.querySelector(".sp-cal");if(_e)_e.style.removeProperty("display");if(!navigator.webdriver)addEventListener("load",function(){setTimeout(function(){window.SHIN_COUNT&&SHIN_COUNT("クリック：カレ比べB｜表示")},1200)})}}catch(e){}</script>')
 
 
 def quick_next(x, near):
@@ -690,7 +690,7 @@ def quick_next(x, near):
     return (f'<section class="sp-nx" data-city="{E(_c)}"><h2>{E(hd)}</h2><ul>{li}</ul>'
             f'<a class="al" href="/kaiten#p={E(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}の新しいお店をぜんぶ見る（{n}件） →</a>'
             + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 10) else "")
-            + '</section><script src="/assets/machi.js?v=1" defer></script>')
+            + '</section>')  # 12/11 machi.js（わたしの街 tn_machi）は本番の新しい土台で動いておらず、12/6 からある わたしの街（sora.js・tn_mine）と重なっていた → 外した
 
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
