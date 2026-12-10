@@ -66,7 +66,7 @@ def text_layer(jp, sub, en, spec_y=0.30, ts=1.0):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     fj = ImageFont.truetype(os.path.join(FONT, 'ZenKakuGothicNew-Bold.ttf'), int(46 * ts))
-    fs = ImageFont.truetype(os.path.join(FONT, 'ZenKakuGothicNew-Bold.ttf'), int(30 * ts))
+    fs = ImageFont.truetype(os.path.join(FONT, 'ZenKakuGothicNew-Bold.ttf'), int(38 * ts))
     fe = ImageFont.truetype(os.path.join(FONT, 'Jost-VF.ttf'), int(22 * ts))
     try:
         fe.set_variation_by_axes([500])
