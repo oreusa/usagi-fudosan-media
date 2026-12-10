@@ -167,7 +167,16 @@ def kawaru(path, region, today=None):
               "rows": [["いつ", clean(when)], ["どう変わる", clean(how)], ["使う人へ", clean(tip)]],
               "d": when, "s": min(ds).isoformat(), "e": (max(ds) + datetime.timedelta(days=14)).isoformat(), "mq": f"{pf}{city} {n}", "hk": clean(when)}
         its.append(it); seen[_k] = it
-    its.sort(key=lambda x: x["s"])
+    # 12/11 一覧の札が「あと4日」（＝ページを下げる日まで）で、もう変わった物なのに「これから」に見えた → 札は変わる日から数える。
+    # 行の1行目は日付の繰り返しではなく「どう変わる」。並びは これから（近い順）→ もう変わった物（新しい順）
+    jt = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
+    for it in its:
+        n = (datetime.date.fromisoformat(it["s"]) - jt).days
+        it["bg"] = f"あと{n}日" if n > 0 else "きょうから" if n == 0 else f"{-n}日前から"
+        how = it["rows"][1][1]
+        if how and "公式で確認" not in how: it["hk"] = how if len(how) <= 60 else re.split(r"[、。]", how)[0][:60]
+        it["_o"] = (0, n) if n >= 0 else (1, -n)
+    its.sort(key=lambda x: x.pop("_o"))
     return its
 
 
