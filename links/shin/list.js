@@ -12,6 +12,7 @@ function rkBody(t){var e=function(x){return x.replace(/[&<>"]/g,function(c){retu
 var SD=1;try{var _sd=location.search.match(/[?&]sd=([01])/);if(_sd)localStorage.setItem("tn_sd2",_sd[1]);SD=localStorage.getItem("tn_sd2")!=="0"}catch(e){}
 var S_=window.SHIN,$=S_.$,$$=S_.$$,el=S_.el,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,dd=S_.dd,RM=S_.RM,D=S_.data;
 var RG=S_.reg,PREF=RG.pref,PG=D.page||{},K=PG.K||{},VIEW=PG.view||"grid";
+/* 12/11 一覧の行で「いつ・何時」（hk）が消えていた（初売り・年越し・クリスマス・ごみ・ケーキ）→ 全部の行に hk がある一覧は出す */if(D.items.length&&D.items.every(function(x){return x.hk}))document.documentElement.classList.add("hkall");
 if(D.items.some(function(x){return x.bgs}))document.head.insertAdjacentHTML("beforeend","<style>.lt.hc{display:inline-flex;align-items:center;gap:4px;border:0}.lt.hc:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}.lt.hc.yo{background:#EEF0FF;color:#3B3FB6}.lt.hc.pk{background:#EAF7EF;color:#1D7A46}.lt.hc.np{background:#FDEEEE;color:#B42318}.lt.hc.kk{background:#FFF4E5;color:#9A5B00}.lt.hc.dn{background:#EAF4FB;color:#1B5E8C}</style>");var IT=D.items.filter(function(x){return !x.e||x.e>=TD}).map(function(x,i){x.i=i;x.st=x.s?(x.s<=TD?"now":"up"):"";x.left=x.e?diff(TD,x.e):null;x.g=K[x.k]||["",PG.c||"#6E6E73"];return x});
 var BYI={};IT.forEach(function(x){BYI[x.i]=x});
 /* 12/2 owner「開店閉店まえとかわってない」：開店閉店は「2週間の日にちの帯」「話題の初出店」「日ごとの束」の形。日が過ぎた「これから」は「開いた」へ */
