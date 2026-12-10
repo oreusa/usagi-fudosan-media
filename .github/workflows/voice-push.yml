@@ -1,0 +1,28 @@
+name: voice-push
+# 12/9 リールの声を push で作る（claude/** の枝で tools/voice/go.txt を変えると、そこに書いた台本 JSON を全部作る）
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/voice/go.txt']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    services:
+      vv:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+      - name: make
+        run: |
+          for f in $(grep -v '^#' tools/voice/go.txt); do python3 tools/voice/make.py "$f"; done
+      - name: commit
+        run: |
+          git config user.name "voice bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shots/voice
+          git diff --cached --quiet || git commit -m "[CF-Pages-Skip] [skip ci] voice: 読み上げの声"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep $((i*5)); done
