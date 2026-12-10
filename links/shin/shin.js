@@ -274,6 +274,12 @@ function largeTitle(){var h=$(".h1t");if(!h)return;var tb=document.createElement
     if(!sessionStorage.getItem("tn_src")){sessionStorage.setItem("tn_src","1");var rr=document.referrer,hh="";try{hh=rr?new URL(rr).hostname:""}catch(e){}
       if(hh!==location.hostname)s("来た元："+(!hh?"直接・アプリ":/google\./.test(hh)?"Google":/yahoo\./.test(hh)?"Yahoo":/bing\.|duckduckgo|copilot/.test(hh)?"Bing":/chatgpt|openai|perplexity|claude\.ai|gemini/.test(hh)?"AI":/threads\./.test(hh)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(hh)?"X":/instagram\./.test(hh)?"インスタ":/rakuten\./.test(hh)?"楽天":/pages\.dev$|townnote\.app$/.test(hh)?"もう片方のHP":"ほか（"+hh.slice(0,24)+"）"))}
   }catch(e){}
+  /* 12/10 23:40 owner「データが足りない所はデータを取ろう」：どこから来た人がどのページに入ったか（入口）と、どこまで読んだか（読了）。関東も数える（クリックの形で送る） */
+  if(!O&&!navigator.webdriver)try{
+    if(!sessionStorage.getItem("tn_in")){sessionStorage.setItem("tn_in","1");var r2=document.referrer,h2="";try{h2=r2?new URL(r2).hostname:""}catch(e){}
+      if(h2!==location.hostname){var sr=new URLSearchParams(location.search).get("f")?"SNS":!h2?"直接":/google\./.test(h2)?"Google":/yahoo\./.test(h2)?"Yahoo":/bing\.|duckduckgo/.test(h2)?"Bing":/chatgpt|openai|perplexity|gemini/.test(h2)?"AI":/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":/instagram\./.test(h2)?"インスタ":"ほか";s("クリック：入口｜"+sr+"→"+N.slice(0,30))}}
+    var dp=0;addEventListener("scroll",function(){var H=document.documentElement.scrollHeight-innerHeight;if(H<200)return;var q=scrollY/H;var st=q>.9?90:q>.5?50:0;if(st>dp&&!(K&&st<90)){dp=st;s("クリック：読了"+st+"｜"+N.slice(0,36))}},{passive:true})
+  }catch(e){}
   if(P==="/ikura")return;
   var r=document.referrer,out=r&&!/townnote|usagi-odekake|pages\.dev/.test(r);
   s("表示："+N+(out?"（外から）":""));
