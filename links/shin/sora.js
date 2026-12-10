@@ -1,3 +1,4 @@
+var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
 /* 12/1 owner「4分野ごっちゃ・初見は戻り方も分からない・死ぬほどお洒落に幻想的に」→ 見本 ?mihon=4（この端末で覚える・?mihon=0 で外す）
    4冊のノート：おでかけ＝夕焼け・家と土地＝朝の青空・おかいもの＝木もれ日・開店閉店＝藤色の黄昏。ノートごとの本物の空（雲は流れる）＋色＋「いまここ」＋下のバーに「ホーム」。
    夜は今の星空（shin.js stars）の下に、そのノートの色の大気の光をにじませるだけ。関東 akari site/shin/sora.js は写し（片方を直したら必ずもう片方へ） */
@@ -5,7 +6,7 @@
 var D=document,H=D.documentElement;
 if(window.__sora)return;window.__sora=1;
 var P0=location.pathname.replace(/\.html$/,"").replace(/^\/shin(?=\/)/,"");
-var K=/^\/?$|^\/cover\d?$/.test(P0)?"top":/^\/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)/.test(P0)?"ka":/^\/(o\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru)/.test(P0)?"od":/^\/kaiten/.test(P0)?"kt":/^\/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|ranking|ie\b)/.test(P0)?"ie":"top";
+var K=/^\/?$|^\/cover\d?$/.test(P0)?"top":TNK.ka.test(P0)?"ka":TNK.od.test(P0)?"od":/^\/kaiten/.test(P0)?"kt":TNK.ie.test(P0)?"ie":"top";
 var NM={od:"おでかけ",ie:"家と土地",ka:"おかいもの",kt:"開店閉店"};
 var COL={od:["#E0613A","#FF9D73"],ie:["#2F66D9","#7FA6FF"],ka:["#14936F","#5ED3AE"],kt:["#8656D9","#B892FF"],top:["#8656D9","#B892FF"]};
 var LIST={od:"/odekake",ie:"/fudosan-list",ka:"/okaimono",kt:"/kaiten"};
