@@ -12,7 +12,7 @@ function rkBody(t){var e=function(x){return x.replace(/[&<>"]/g,function(c){retu
 var SD=1;try{var _sd=location.search.match(/[?&]sd=([01])/);if(_sd)localStorage.setItem("tn_sd2",_sd[1]);SD=localStorage.getItem("tn_sd2")!=="0"}catch(e){}
 var S_=window.SHIN,$=S_.$,$$=S_.$$,el=S_.el,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,dd=S_.dd,RM=S_.RM,D=S_.data;
 var RG=S_.reg,PREF=RG.pref,PG=D.page||{},K=PG.K||{},VIEW=PG.view||"grid";
-var IT=D.items.filter(function(x){return !x.e||x.e>=TD}).map(function(x,i){x.i=i;x.st=x.s?(x.s<=TD?"now":"up"):"";x.left=x.e?diff(TD,x.e):null;x.g=K[x.k]||["",PG.c||"#6E6E73"];return x});
+if(D.items.some(function(x){return x.bgs}))document.head.insertAdjacentHTML("beforeend","<style>.lt.hc{display:inline-flex;align-items:center;gap:4px;border:0}.lt.hc:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}.lt.hc.yo{background:#EEF0FF;color:#3B3FB6}.lt.hc.pk{background:#EAF7EF;color:#1D7A46}.lt.hc.np{background:#FDEEEE;color:#B42318}.lt.hc.kk{background:#FFF4E5;color:#9A5B00}.lt.hc.dn{background:#EAF4FB;color:#1B5E8C}</style>");var IT=D.items.filter(function(x){return !x.e||x.e>=TD}).map(function(x,i){x.i=i;x.st=x.s?(x.s<=TD?"now":"up"):"";x.left=x.e?diff(TD,x.e):null;x.g=K[x.k]||["",PG.c||"#6E6E73"];return x});
 var BYI={};IT.forEach(function(x){BYI[x.i]=x});
 /* 12/2 owner「開店閉店まえとかわってない」：開店閉店は「2週間の日にちの帯」「話題の初出店」「日ごとの束」の形。日が過ぎた「これから」は「開いた」へ */
 var KT=PG.id==="kaiten",KT0=Date.parse(TD+"T00:00:00Z"),KWD="日月火水木金土";
@@ -63,7 +63,7 @@ function sunset(){var d=dd(TD),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))
 /* 12/5 雨の日でも行ける（屋根の下の所だけ）：美術館・博物館・水族館・ホールなど。紅葉・花・外の光は入れない */
 function AME(x){return x.k!=="koyo"&&x.k!=="flower"&&x.k!=="light"&&/美術館|博物館|水族館|ミュージアム|科学館|プラネタリウム|館内|ホール|ドーム|屋内|室内|ギャラリー|記念館|資料館|文学館/.test((x.v||"")+" "+(x.t||""))}
 function pick(){var L=IT.filter(function(x){
-  if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(S.k==="_fav"&&FAV[x.id||x.t])&&!(S.k==="_ame"&&AME(x)))return false;
+  if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(x.ks&&x.ks.indexOf(S.k)>=0)&&!(S.k==="_fav"&&FAV[x.id||x.t])&&!(S.k==="_ame"&&AME(x)))return false;
   if(S.w&&PG.tabs){var tb=PG.tabs.filter(function(t){return t[0]===S.w})[0];if(tb&&tb[2]&&x[tb[2]]!==tb[3])return false}
   if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない */if(S.m&&(x.mn==null||x.mn>S.m))return false}
   return true});
@@ -101,7 +101,7 @@ if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,
   var tick=function(){var t=new Date(Date.now()+9*36e5);$("#clk").textContent=t.getUTCHours()+":"+("0"+t.getUTCMinutes()).slice(-2)};tick();setInterval(tick,3e4);
   near();drawOrg()}
 var KC={};
-function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||(x.w===S.w&&(S.d==null||kday(x)))))c[x.k]=(c[x.k]||0)+1});KC=c;return Object.keys(K).filter(function(k){return c[k]||(KT&&S.k===k)})}
+function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||(x.w===S.w&&(S.d==null||kday(x))))){c[x.k]=(c[x.k]||0)+1;(x.ks||[]).forEach(function(k){if(k!==x.k)c[k]=(c[k]||0)+1})}});KC=c;return Object.keys(K).filter(function(k){return !K[k][2]&&(c[k]||(KT&&S.k===k))})}
 function drawChips(){var ks=kinds(),fv=PG.fav&&Object.keys(FAV).length;$("#chips").style.display=ks.length<2&&!fv?"none":"";
   $("#chips").innerHTML='<button class="chip'+(S.k?"":" on")+'" data-g="">すべて</button>'+(fv?'<button class="chip'+(S.k==="_fav"?" on":"")+'" data-g="_fav">'+S_.IC.star+'保存</button>':"")+(function(){if(KT)return "";var n=IT.filter(function(x){return (!S.p||x.p===S.p)&&AME(x)}).length;return n>=4?'<button class="chip'+(S.k==="_ame"?" on":"")+'" data-g="_ame" data-k="おでかけ｜雨の日も">雨の日も行ける<em>'+n+'</em></button>':""})()+
    ks.map(function(k){return '<button class="chip'+(S.k===k?" on":"")+'" data-g="'+k+'" style="--c:'+K[k][1]+'"><i></i>'+esc(K[k][0])+(KT?'<em>'+(KC[k]||0)+'</em>':"")+'</button>'}).join("")}
@@ -110,7 +110,7 @@ var qk=$(".tiles.qk");if(qk)qk.addEventListener("click",function(e){var b=e.targ
   S.n=24;sync();go(true);scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"})});
 function sync(){drawChips();saveQ()}
 
-function badge(x){if(x.bg)return '<span class="lt'+(x.bgc?" "+x.bgc:"")+'">'+esc(x.bg)+'</span>';
+function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1]+'">'+esc(x.bgs[0][0])+'</span>';if(x.bg)return '<span class="lt'+(x.bgc?" "+x.bgc:"")+'">'+esc(x.bg)+'</span>';
   if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あしたから":n+"日後から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left!=null&&x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';if(x.st==="now")return '<span class="lt now">開催中</span>';return ""}
 function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
