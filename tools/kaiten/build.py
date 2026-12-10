@@ -410,6 +410,10 @@ SCSS = ("<style>"
         ".sp-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}"
         ".sp-btn a,.sp-btn button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font:700 13.5px 'Zen Kaku Gothic New',sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.04em}"
         ".sp-btn .p{grid-column:1/-1;background:#2B2622;color:#fff;border:0}.sp-btn .s{background:#fff;color:#2B2622;border:1px solid #2B2622}"
+        ".sp-nx{margin:18px 0 0;border:1px solid #E6E0D9;border-radius:14px;padding:12px 14px 6px}.sp-nx h2{font:700 13.5px/1.5 'Zen Kaku Gothic New',sans-serif;margin:0 0 4px;color:#231E1B;letter-spacing:.04em}"
+        ".sp-nx ul{list-style:none;margin:0;padding:0}.sp-nx li a{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #EFEAE4;color:#2B2622;text-decoration:none;font-size:14px;line-height:1.5}"
+        ".sp-nx li:first-child a{border-top:0}.sp-nx li b{flex:0 0 auto;font:500 13px Jost,'Zen Kaku Gothic New',sans-serif;color:#7A5230;min-width:5.6em}.sp-nx li a:after{content:'›';margin-left:auto;color:#B9AEA4}"
+        ".sp-nx .al{display:block;text-align:center;padding:11px 0 8px;font-weight:700;font-size:13.5px;color:#7A5230;text-decoration:none;border-top:1px solid #EFEAE4}"
         ".sp-map{margin:16px 0 0;border-radius:14px;overflow:hidden;border:1px solid #E6E0D9;aspect-ratio:16/10;background:#F1EEEA}.sp-map iframe{width:100%;height:100%;border:0;display:block}"
         ".sp-sec{margin:28px 0 0}.sp-sec h2{font:600 15px/1.5 'Shippori Mincho',serif;letter-spacing:.1em;color:#231E1B;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid #2B2622}"
         ".sp-sec .it{grid-template-columns:72px 1fr}"
@@ -644,6 +648,29 @@ def shosai(n, d=""):
     return {}
 
 
+# 12/10 owner「人来ない・使いにくい・使う理由もない」：1店ページは7日 約190表示で「ほかの新しいお店」へ進んだのは1回だけ
+# （近くのお店はページのずっと下）→ 公式ボタンのすぐ下に「近くで新しく開くお店」3つと府県の一覧への1本を置く。押された数は data-k で比べる。
+def quick_next(x, near):
+    try:
+        _bl, sb, _c, sc = same_time(x, SP)
+    except Exception:
+        sb, sc = [], []
+    ok = {id(y) for y in SP}
+    pick = [y for y in (sb + sc) if id(y) in ok][:3]
+    hd = "近くで新しく開くお店" if pick else f'{x["p"]}で新しく開くお店'
+    for c, y in (near or []):
+        if len(pick) >= 3: break
+        if isinstance(c, str) and id(y) in ok and y not in pick: pick.append(y)
+    if not pick: return ""
+    li = ""
+    for y in pick:
+        dy = datetime.date.fromisoformat(y["d"])
+        li += (f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜すぐ下 近くの新しいお店"><b>{dy.month}/{dy.day} {"閉店" if y["k"] == "close" else "開店"}</b>'
+               f'<span>{E(y["n"])}</span></a></li>')
+    n = sum(1 for y in SP if y["p"] == x["p"])
+    return (f'<section class="sp-nx"><h2>{E(hd)}</h2><ul>{li}</ul>'
+            f'<a class="al" href="/kaiten#p={E(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}の新しいお店をぜんぶ見る（{n}件） →</a></section>')
+
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
     g, ic = genre(x)
@@ -708,6 +735,7 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
+    body = body.replace('<div class="sp-map">', quick_next(x, near) + '<div class="sp-map">', 1)
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
