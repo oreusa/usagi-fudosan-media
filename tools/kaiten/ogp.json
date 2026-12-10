@@ -7,7 +7,7 @@
 },
 "https://art.parco.jp/otherspace/detail/?id=2041": {
 "err": "HTTP Error 503: Service Temporarily Unavailable",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://bandainamco-am.co.jp/others/capsule-toy-store/store/nambaparks/": {
 "desc": "ガシャポンのデパートなんばパークス店の店舗情報、取り扱いアイテム、住所、営業時間、電話番号をご紹介します。また、取り扱いアイテムの最新在庫状況もご確認頂けるので、お求めのアイテムがあれば事前にご確認頂けます。",
@@ -177,15 +177,21 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-04"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3712121.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3712121/image1_1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-10"
+},
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://nikke-parktown.com/shop/pdfimage.jsp?id=310": {
 "desc": "",
 "img": "",
 "site": "nikke-parktown.com",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://ok-corporation.jp/news/entry-3548.html": {
 "desc": "オーケーの最新情報をご案内いたします。新店情報、メディア掲載情報、催事・イベント情報、営業時間に関する情報などをご覧いただけます。",
@@ -197,7 +203,7 @@
 "desc": "",
 "img": "",
 "site": "onthepage.jp",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
 "desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
@@ -227,7 +233,7 @@
 "desc": "",
 "img": "",
 "site": "PR TIMES",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
 "desc": "",
@@ -612,6 +618,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/143963/105/143963-105-a147fdcc0d310cf935ca201b04307213-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000107.000056390.html": {
+"desc": "株式会社K-KING foodsのプレスリリース（2026年12月10日 07時30分）焼肉店『牛恋』、関西初出店の『牛恋 難波千日前店』が12月5日（土）のオープン初日から大盛況。40種類以上のドリンクが1杯187円（税込）、牛恋原点の焼肉居酒屋として千日前に誕生。",
+"img": "https://prcdn.freetls.fastly.net/release_image/56390/107/56390-107-0242e3f78541ad138e240e77c4927893-1536x1024.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-10"
 },
 "https://prtimes.jp/main/html/rd/p/000000110.000054560.html": {
 "desc": "株式会社スタンドケイのプレスリリース（2026年11月25日 07時00分）阿倍野の街に、冬の海鮮フェスがやってきた！「出張牡蠣小屋 かき太鼓 あべのキューズモール店」が11月27日(金)冬季限定オープン！",
@@ -1251,7 +1263,7 @@
 },
 "https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
 "err": "HTTP Error 405: Not Allowed",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://wanna-manna.com/archives/1741": {
 "desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",
@@ -1267,15 +1279,15 @@
 },
 "https://www.2ndstreet.jp/shop/details?shopsId=32257": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.anytimefitness.co.jp/izumi26go/": {
 "desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
@@ -1293,7 +1305,7 @@
 "desc": "",
 "img": "",
 "site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.books-ogaki.co.jp/post/70520": {
 "desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
@@ -1311,7 +1323,7 @@
 "desc": "",
 "img": "",
 "site": "d-kintetsu.co.jp",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
 "desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
@@ -1341,7 +1353,7 @@
 "desc": "",
 "img": "",
 "site": "h2o-retailing.co.jp",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
@@ -1357,11 +1369,11 @@
 },
 "https://www.instagram.com/canvas_coffee_ashiya/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.instagram.com/craneparkbb/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.jrw-urban.co.jp/plico-rokkomichi/shopguide/787": {
 "desc": "【日々の暮らしのエッセンス】をコンセプトに暮らしに寄り添うセレクト雑貨やお洋服などを扱っています。お気に入りの雑貨を飾る楽しみ。大好きな食器で食事をする充実感。手の届く幸せ、温もりある楽しいライフスタ …",
@@ -1377,7 +1389,7 @@
 },
 "https://www.kuzuha-mall.com/event/detail/?id=002841": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.le-sserafim.jp/news/281a764b180f": {
 "desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
@@ -1431,7 +1443,7 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {
 "desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
@@ -1459,7 +1471,7 @@
 },
 "https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",

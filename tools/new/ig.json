@@ -1183,5 +1183,23 @@
    "harvesthill_sakai"
   ],
   "auto": 1
+ },
+ "橿原神宮 初詣": {
+  "acc": [
+   "kashihara_jingu"
+  ],
+  "auto": 1
+ },
+ "上賀茂・節分手づくり市": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "尼崎まち灯り2026": {
+  "acc": [
+   "ama_kankou"
+  ],
+  "auto": 1
  }
 }
