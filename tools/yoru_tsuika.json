@@ -2986,6 +2986,95 @@
 "nen": "1/1〜31は6:00開門・15:00閉門。",
 "ame": "",
 "day": "12/10"
+},
+{
+"name": "ひらかたパーク 光の遊園地",
+"url": "https://www.hirakatapark.co.jp/topics/30th-gnomesfriends/ https://www.hirakatapark.co.jp/information/calendar/",
+"access": {},
+"faq": [
+[
+"クリスマス特別ショーはいつ？",
+"12/19・20・23・24・25の5日だけ19:30から約20分。通常のミニショー3回はこの5日にはありません。閉園は"
+]
+],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "湘南の宝石",
+"url": "https://www.enosui.com/evententry.php?eid=02700 https://enoshima-seacandle.com/event/shonannohoseki/ https://www.enoden.co.jp/tourism-news/20261023-1/",
+"access": {},
+"faq": [
+[
+"12/25に水族館前のツリーと江の島のイルミを両方見られる？",
+"水族館前ツリーは18:00消灯。先にツリーへ。サムエル・コッキング苑は20:30最終入苑、21:00まで。シーキャンドル"
+]
+],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "さいたま水族館",
+"url": "https://www.parks.or.jp/suizokukan/important/009/009411.html",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "12/28〜1/1は休館。12・1月の開館日は9:30〜16:30、最終入館16:00。公園全体の閉園日とは別。",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "千葉JPFドーム",
+"url": "https://chiba-jpf-dome.com/information/news_kyukan/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "12/30・31は9:00〜12:00、1/1〜3休館、1/4通常営業。競技の開催時刻とは別。",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "アクアワールド茨城県大洗水族館",
+"url": "https://www.aquaworld-oarai.com/guide/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "年末年始は休まず9:00〜17:00、最終入館16:00。12/14〜18・21〜22の短縮日とは異なる。",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "那須どうぶつ王国",
+"url": "https://nasu-oukoku.com/?p=13592",
+"access": {},
+"faq": [
+[
+"冬の送迎バスは何時まで予約できる？",
+"12/18からの冬季は前日16:00まで。通常期は17:00まで。冬季はファーム休止のため犬同伴入国・犬の待合室利用も不"
+],
+[
+"冬の鳥のショーはいつから？",
+"ウィンターバードパフォーマンスは12/24開始。会場はわんにゃんバス乗り場、悪天候時は開始30分前に中止判断。"
+]
+],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/10"
+},
+{
+"name": "日本橋高島屋 S.C.新館",
+"url": "https://www.takashimaya.co.jp/nihombashi/specialtystores/information/?id=235",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "12/31は新館10:30〜18:00、6・7階レストラン11:00〜18:00。1/1・2全館休業、1/3新館10:00〜19:00・6/7階レストラン11:",
+"ame": "",
+"day": "12/10"
 }
 ]
 }
