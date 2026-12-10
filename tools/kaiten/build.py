@@ -525,7 +525,10 @@ def og_intro(d):
         if len(out) + len(z) > 110:
             break
         out += z
-    return (out or d[:100].rstrip('、 ') + '…').strip()
+    if not out:  # 12/11 途中で切れた文（「…は目…」）を出さない：最初の1文が200字までならその文、長すぎ・住所だけの文は出さない
+        z = re.split(r'(?<=[。！!])', d)[0]
+        if len(z) <= 200 and re.search(r'[。！!]$', z) and '(地図)' not in z: out = z
+    return out.strip()
 
 
 def venue(x):
@@ -760,7 +763,10 @@ def store_page(x, shell, near):
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
-    body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
+    if itx.count("。") >= 2:
+        body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
+    else:  # 12/11 1文だけ（上の欄と同じ中身）の時は見出しを立てない
+        body += f'<section class="sp-sec"><p class="sp-pt">{E(itx)}</p></section>'
     vk, vl = venue(x)
     if stn:
         rr = ([("建物", E(vl))] if vl else []) + ([("住所", E(x["p"] + "・" + pl2))] if pl2 else []) + [("駅から", E(f"{a} {b}")) for a, b in stn]
