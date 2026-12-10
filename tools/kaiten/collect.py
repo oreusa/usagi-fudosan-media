@@ -416,8 +416,10 @@ def main():
             print("ERR", nm, str(e)[:120])
             a = []
         # 同じ店（店名と日付）が別の元から2回入らないように
-        keys = {(x["n"], x["d"]) for x in items}
-        a = [x for x in a if (x["n"], x["d"]) not in keys]
+        # 12/10 空白ちがい（「羽釜ご飯穂のか」と「羽釜ご飯 穂のか」）でも同じ店＝毎時の回が消し、ここが足し直すのをくり返していた
+        nk = lambda x: (re.sub(r"\s", "", x["n"]), x["d"])
+        keys = {nk(x) for x in items}
+        a = [x for x in a if nk(x) not in keys]
         items += a
         got[nm] = len(a)
     data["items"] = items
