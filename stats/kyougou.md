@@ -1,15 +1,15 @@
-# 競合くらべ（2026-12-10 08:09 UTC・tools/kyougou/run.js）
+# 競合くらべ（2026-12-10 09:47 UTC・tools/kyougou/run.js）
 
-競合の表 1073件・測れた 1061件（目標 2000）。✕＝競合の真ん中に負け、△＝上位1/4に届かない。月の朝の回は ✕ を上から直す。
+競合の表 1074件・測れた 1061件（目標 2000）。✕＝競合の真ん中に負け、△＝上位1/4に届かない。月の朝の回は ✕ を上から直す。
 
 ## 開店閉店（競合 319件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
 | 3画面までの写真の数 | 16 | 17 | ✕ 11 | ✕ 15 |
-| 1画面目の写真の広さ | 0.502 | 0.52 | ✕ 0.124 | ✕ 0.142 |
+| 1画面目の写真の広さ | 0.502 | 0.523 | ✕ 0.124 | ✕ 0.142 |
 | 3画面までの写真つきの入口 | 10 | 14 | △ 11 | ○ 16 |
-| 開くまでの時間(ms) | 2494 | 1629 | ○ 441 | ○ 570 |
+| 開くまでの時間(ms) | 2525 | 1601 | ○ 445 | ○ 301 |
 
 見た目の強い競合（写真の広さ＋入口の数）：イオンモール京都桂川（shots/kyougou/latest/139.jpg）、イオンモール常滑（shots/kyougou/latest/223.jpg）、【三井不動産レジデンシャル】新築マンション・分譲マンションなら三井のすまい（shots/kyougou/latest/078.jpg）、イオンモール川口前川（shots/kyougou/latest/135.jpg）、イオンモール盛岡（shots/kyougou/latest/208.jpg）
 
@@ -18,11 +18,11 @@
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
 | 3画面までの写真の数 | 1 | 3 | ○ 6 | ○ 7 |
-| 1画面目の写真の広さ | 0.05 | 0.135 | ✕ 0 | ✕ 0 |
+| 1画面目の写真の広さ | 0.056 | 0.137 | ✕ 0 | ✕ 0 |
 | 3画面までの写真つきの入口 | 0 | 0 | ○ 6 | ○ 7 |
-| 開くまでの時間(ms) | 1426 | 407 | ○ 312 | △ 425 |
+| 開くまでの時間(ms) | 1573 | 645 | ○ 362 | ○ 244 |
 
-見た目の強い競合（写真の広さ＋入口の数）：ダイヤモンド社（shots/kyougou/latest/389.jpg）、住まいサーフィン（shots/kyougou/latest/300.jpg）、ダイヤモンド・オンライン（shots/kyougou/latest/380.jpg）、イエウール 相場（shots/kyougou/latest/297.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/100.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：ダイヤモンド社（shots/kyougou/latest/262.jpg）、住まいサーフィン（shots/kyougou/latest/301.jpg）、ダイヤモンド・オンライン（shots/kyougou/latest/253.jpg）、イエウール 相場（shots/kyougou/latest/298.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/100.jpg）
 
 ## おでかけ（競合 181件）
 
@@ -31,9 +31,9 @@
 | 3画面までの写真の数 | 7 | 13 | ○ 19 | ○ 19 |
 | 1画面目の写真の広さ | 0.202 | 1 | ✕ 0.129 | ✕ 0.129 |
 | 3画面までの写真つきの入口 | 1 | 8 | ○ 19 | ○ 19 |
-| 開くまでの時間(ms) | 1957 | 1335 | ○ 391 | ○ 486 |
+| 開くまでの時間(ms) | 2171 | 1621 | ○ 861 | ○ 435 |
 
-見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/191.jpg）、【公式】ホテルロイヤルクラシック大阪 | HOTEL ROYAL CLASSIC（shots/kyougou/latest/112.jpg）、OSAKA INFO（shots/kyougou/latest/305.jpg）、「colocal コロカル」ローカルを学ぶ・暮らす・旅する | 日本の新しい魅力（shots/kyougou/latest/156.jpg）、& Premium (アンド プレミアム) – The guide to a b（shots/kyougou/latest/154.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/064.jpg）、【公式】ホテルロイヤルクラシック大阪 | HOTEL ROYAL CLASSIC（shots/kyougou/latest/112.jpg）、OSAKA INFO（shots/kyougou/latest/306.jpg）、「colocal コロカル」ローカルを学ぶ・暮らす・旅する | 日本の新しい魅力（shots/kyougou/latest/156.jpg）、& Premium (アンド プレミアム) – The guide to a b（shots/kyougou/latest/154.jpg）
 
 ## 表紙（競合 199件）
 
@@ -42,7 +42,7 @@
 | 3画面までの写真の数 | 10 | 18 | ✕ 2 | ✕ 2 |
 | 1画面目の写真の広さ | 0.505 | 1 | ✕ 0.018 | ✕ 0.018 |
 | 3画面までの写真つきの入口 | 9 | 13 | ✕ 3 | ✕ 3 |
-| 開くまでの時間(ms) | 2105 | 1628 | ○ 348 | ○ 308 |
+| 開くまでの時間(ms) | 2105 | 1635 | ○ 403 | ○ 288 |
 
 見た目の強い競合（写真の広さ＋入口の数）：まいぷれ 京都市西京区・南区（shots/kyougou/latest/311.jpg）、まいぷれ 朝霞・志木・新座・和光（shots/kyougou/latest/327.jpg）、まいぷれ 杉並区（shots/kyougou/latest/330.jpg）、まいぷれ 京都市伏見区（shots/kyougou/latest/316.jpg）、まいぷれ 千葉市（shots/kyougou/latest/320.jpg）
 
@@ -53,8 +53,8 @@
 | 3画面までの写真の数 | 11 | 12 | △ 11 | △ 11 |
 | 1画面目の写真の広さ | 0.169 | 0.345 | ✕ 0.134 | ✕ 0.134 |
 | 3画面までの写真つきの入口 | 12 | 12 | ✕ 11 | ✕ 11 |
-| 開くまでの時間(ms) | 1770 | 1030 | ○ 357 | ○ 412 |
+| 開くまでの時間(ms) | 1888 | 1030 | ○ 364 | ○ 540 |
 
-見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/193.jpg）、【公式】Ｊリーグオンラインストア J.LEAGUE ONLINE STORE│グ（shots/kyougou/latest/148.jpg）、フォトウェディング・前撮りスタジオ検索｜くふうmarry photo（shots/kyougou/latest/129.jpg）、LOHACO（shots/kyougou/latest/323.jpg）、スタンバイ｜国内最大級の仕事・求人情報一括検索サイトなら（shots/kyougou/latest/183.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/193.jpg）、【公式】Ｊリーグオンラインストア J.LEAGUE ONLINE STORE│グ（shots/kyougou/latest/148.jpg）、フォトウェディング・前撮りスタジオ検索｜くふうmarry photo（shots/kyougou/latest/129.jpg）、LOHACO（shots/kyougou/latest/324.jpg）、スタンバイ｜国内最大級の仕事・求人情報一括検索サイトなら（shots/kyougou/latest/183.jpg）
 
-開けなかった競合：10件（3回続いたら表から外す候補）
+開けなかった競合：11件（3回続いたら表から外す候補）
