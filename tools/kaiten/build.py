@@ -650,6 +650,24 @@ def shosai(n, d=""):
 
 # 12/10 owner「人来ない・使いにくい・使う理由もない」：1店ページは7日 約190表示で「ほかの新しいお店」へ進んだのは1回だけ
 # （近くのお店はページのずっと下）→ 公式ボタンのすぐ下に「近くで新しく開くお店」3つと府県の一覧への1本を置く。押された数は data-k で比べる。
+# 12/10 23:50 owner「足りない所を洗い出し改善」：開店1店ページが外から来る人の半分（7日110）。開く前に来た人が当日に戻る手が無い
+# → 「カレンダーに入れる」1つ（Google カレンダー）。半分の人だけに出す（tn_ab2）。7日で 押された÷表示 が2%未満なら消す。
+def cal_btn(x):
+    import datetime as _dt, urllib.parse as _up
+    try:
+        d = _dt.date.fromisoformat(x["d"])
+    except Exception:
+        return ""
+    if x.get("k") not in ("open", "pop") or x.get("fuzzy") or d < _dt.date.today():
+        return ""
+    q = _up.urlencode({"action": "TEMPLATE", "text": x["n"] + " オープン", "dates": d.strftime("%Y%m%d") + "/" + (d + _dt.timedelta(days=1)).strftime("%Y%m%d"),
+                       "details": "公式の発表：" + x["u"], "location": (x.get("pl") or "").strip("・ ")})
+    return ('<p class="sp-cal" hidden style="margin:14px 0 0;text-align:center"><a href="https://calendar.google.com/calendar/render?' + html.escape(q)
+            + '" target="_blank" rel="noopener" data-k="1店｜カレンダーに入れる" style="display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid #CDBFB2;color:#7A5230;text-decoration:none;font-weight:700;font-size:14px">'
+            + d.strftime("%-m月%-d日") + 'をカレンダーに入れる</a></p><script>try{var _a=localStorage.getItem("tn_ab2");if(_a!=="0"&&_a!=="1"){_a=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab2",_a)}'
+            + 'if(_a==="1"){document.currentScript.previousElementSibling.hidden=false;if(!navigator.webdriver)addEventListener("load",function(){setTimeout(function(){window.SHIN_COUNT&&SHIN_COUNT("クリック：カレ比べB｜表示")},1200)})}}catch(e){}</script>')
+
+
 def quick_next(x, near):
     try:
         _bl, sb, _c, sc = same_time(x, SP)
@@ -738,7 +756,7 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
-    body = body.replace('<div class="sp-map">', quick_next(x, near) + '<div class="sp-map">', 1)
+    body = body.replace('<div class="sp-map">', cal_btn(x) + quick_next(x, near) + '<div class="sp-map">', 1)
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
