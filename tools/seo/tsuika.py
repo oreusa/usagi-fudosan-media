@@ -18,7 +18,7 @@ OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script t
 # 12/8 ngcheck：夜の行の書き手向けメモ（「断定しない」等）がページに出た → その文だけ外す
 MEMO = re.compile(r"[^。]*(断定し|と書かない|書かないこと|書き手|月へ|夜へ)[^。]*。?")
 def _clean(v):
-    if isinstance(v, str): return MEMO.sub("", v).strip()
+    if isinstance(v, str): return re.sub(r"[^。、]*https?://\S*", "", MEMO.sub("", v)).strip(" 、")  # 12/11 文の中の生のURL（途中で切れた物も）は出さない
     if isinstance(v, list): return [_clean(x) for x in v]
     if isinstance(v, dict): return {k: _clean(x) for k, x in v.items()}
     return v

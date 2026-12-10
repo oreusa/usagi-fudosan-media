@@ -92,7 +92,8 @@ def std(seg, rv, ac):
         h = take("初売り"); ryo = take("福袋"); used.add("閉店時刻")
         x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
-        if known(rv.get("閉店時刻")): jikan = (jikan + "・" if jikan else "") + "閉店 " + rv["閉店時刻"]
+        # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
+        if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
         yoyaku = clause(ryo, r"予約|抽選|整理券|申込")
     if not yoyaku:
         y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
@@ -115,7 +116,8 @@ def lead(seg, h1, pf, rows):
         v = re.sub(r"（ほかは公式で確認）", "", v)
         v = re.sub(r"^[はがもを：:・、\s]+", "", v).strip()  # 「時間はは」防止（値が「は全館…」で始まる時）
         if len(v) <= 32: return v
-        c = re.split(r"[、。]", v)[0]
+        c = re.split(r"[、。]", re.sub(r"（[^）]*）", "", v))[0]  # 12/11 かっこの中の「、」で切れて「（地下1階・1〜8階。」になっていた → かっこは外してから切る
+        c = re.sub(r"（[^）]*$", "", c).strip()
         return c if len(c) <= 32 else ""
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
@@ -155,7 +157,7 @@ def cal(seg, h1, pf, rows, url, path):
 def faq(seg, h1, rows):
     d = dict(rows); qa = []
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
-    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(("いつ開かれる？", d["いつ"]))
+    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append((f"{h1}の初売りはいつから？" if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
     if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
     if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))
