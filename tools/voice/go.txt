@@ -1,2 +1,2 @@
-tools/voice/renaissance-1212.json
-tools/voice/enoshima-1212.json
+tools/voice/renaissance-1212b.json
+tools/voice/enoshima-1212b.json
