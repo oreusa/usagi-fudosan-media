@@ -1,8 +1,11 @@
-# 関西と関東の並べ（2026-12-10 11:32UTC）
+# 関西と関東の並べ（2026-12-10 14:53UTC）
 
 
-**違い 1 件**
-- × 「hatsuuri/」のページ：構造化 関西 FAQPage／関東 
+**違い 4 件**
+- × 「christmas/」のページ：構造化 関西 ／関東 FAQPage
+- × 「hatsumode/」のページ：構造化 関西 ／関東 FAQPage
+- × 「hatsuuri」のページ：字の量 関西 4501／関東 2121・内リンク 関西 240／関東 108
+- × 2026-12-11 の動画：関西 なし・関東 なし
 
 ## 1. ページの種類（sitemap-all）
 
@@ -19,7 +22,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 25・関東 4
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 49・関東 45
+- hatsuuri/：関西 149・関東 82
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 4・関東 5
@@ -62,13 +65,13 @@
 - cake：同じ
 - chika-*：同じ
 - christmas：同じ
-- christmas/：同じ
+- × christmas/：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/christmas/9f93b6 ／ https://kanto.townnote.app/christmas/b19e4c）
 - fudosan-*：同じ
 - furusato：同じ
 - hatsumode：同じ
-- hatsumode/：同じ
-- hatsuuri：同じ
-- × hatsuuri/：構造化 関西 FAQPage／関東 （例 https://kansai.townnote.app/hatsuuri/a3a05e ／ https://kanto.townnote.app/hatsuuri/68cb5c）
+- × hatsumode/：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/hatsumode/f5c3de ／ https://kanto.townnote.app/hatsumode/fb8b1d）
+- × hatsuuri：字の量 関西 4501／関東 2121・内リンク 関西 240／関東 108（例 https://kansai.townnote.app/hatsuuri ／ https://kanto.townnote.app/hatsuuri）
+- hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
@@ -126,9 +129,9 @@
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
 - 2026-12-10：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 11}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 11}
-- 2026-12-11：まだ（関西 なし・関東 なし）
+- 2026-12-11：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
 
 ## 5. その日の動画のファイル
 
 - 2026-12-10：動画なし（12/9 21:52 owner「もう明日はいい」）
-- 2026-12-11：関西 なし・関東 なし
+- × 2026-12-11：関西 なし・関東 なし
