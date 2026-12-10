@@ -23,15 +23,16 @@ def cover(img):
     return img[y:y + H, x:x + W]
 
 
-def zoom(img, z, px=0.0, py=0.0):
-    # px/py: 画面の幅・高さに対するずらし（横すべり・上へのティルト）。ずらす分だけ z を足して端を出さない
-    z = z * (1 + 2 * max(abs(px), abs(py)))
+def zoom(img, z, px=0.0, py=0.0, mg=0.0):
+    # px/py: 画面の幅・高さに対するずらし（横すべり・上へのティルト）。mg＝そのカットで一番大きいずらし（一定。12/10 前は px ごとに z が変わり寄りが途中で戻っていた）
+    z = z * (1 + 2 * mg)
     M = np.float32([[z, 0, (1 - z) * W / 2 - px * W * z], [0, z, (1 - z) * H * 0.55 - py * H * z]])
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def ease(t):
-    return t * t * (3 - 2 * t) * 0.35 + t * 0.65
+    # 12/10 owner「カメラ変」：一定の速さ（ジンバルで歩く）。ゆっくり始めて止まる動きはやめる
+    return t
 
 
 def clip_frames(path, n, ss=0, sp=1.0):
@@ -64,11 +65,11 @@ class Mist:
 def text_layer(jp, sub, en, spec_y=0.30, ts=1.0):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    fj = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), int(52 * ts))
-    fs = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), int(30 * ts))
+    fj = ImageFont.truetype(os.path.join(FONT, 'ZenKakuGothicNew-Bold.ttf'), int(46 * ts))
+    fs = ImageFont.truetype(os.path.join(FONT, 'ZenKakuGothicNew-Bold.ttf'), int(30 * ts))
     fe = ImageFont.truetype(os.path.join(FONT, 'Jost-VF.ttf'), int(22 * ts))
     try:
-        fe.set_variation_by_axes([400])
+        fe.set_variation_by_axes([500])
     except Exception:
         pass
     y = int(H * spec_y)
@@ -80,11 +81,11 @@ def text_layer(jp, sub, en, spec_y=0.30, ts=1.0):
         for c, w in zip(txt, ws):
             d.text((x, y), c, font=f, fill=col)
             x += w + sp
-    spaced(jp, fj, y, 14, (255, 255, 255, 245))
+    spaced(jp, fj, y, 4, (255, 255, 255, 250))
     if sub:
         spaced(sub, fs, y + int(78 * ts), 10, (240, 240, 240, 225))
     spaced(en, fe, y + int((130 if sub else 82) * ts), 9, (235, 235, 235, 215))
-    sh = im.split()[3].filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * 0.55)
+    sh = im.split()[3].filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, v * 0.9))
     shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow.putalpha(sh)
     out = Image.alpha_composite(shadow, im)
     a = np.asarray(out).astype(np.float32) / 255
@@ -104,15 +105,15 @@ def main():
         z0, z1 = c.get('z', [1.0, 1.04])
         if c['src'].endswith('.mp4'):
             base = clip_frames(c['src'], n, c.get('ss', 0), c.get('sp', 1.0))
-            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0])
-            fr = [zoom(base[i], z0 + (z1 - z0) * ease(i / (n - 1)), pa[0] + (pa[1] - pa[0]) * ease(i / (n - 1)), ti[0] + (ti[1] - ti[0]) * ease(i / (n - 1))) for i in range(n)]
+            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0]); mg = max(map(abs, pa + ti))
+            fr = [zoom(base[i], z0 + (z1 - z0) * ease(i / (n - 1)), pa[0] + (pa[1] - pa[0]) * ease(i / (n - 1)), ti[0] + (ti[1] - ti[0]) * ease(i / (n - 1)), mg) for i in range(n)]
         else:
             img = cv2.imread(c['src'])
             if 'crop' in c:
                 h0, w0 = img.shape[:2]; x, y, cw = c['crop']; ch = cw * w0 * H / W / h0
                 img = img[int(y * h0):int((y + ch) * h0), int(x * w0):int((x + cw) * w0)]
             img = cover(img)
-            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0])
+            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0]); mg = max(map(abs, pa + ti))
             on = c.get('on')  # [t0,t1]：青白い電球の光が消えた状態から一斉に点く（同じ絵の光だけを落とす）
             if on:
                 f32 = img.astype(np.float32); b, g_, r = f32[..., 0], f32[..., 1], f32[..., 2]
@@ -136,7 +137,7 @@ def main():
                 if on:
                     t = i / FPS; s_ = np.clip((t - on[0]) / max(0.01, on[1] - on[0]), 0, 1); s_ = s_ * s_ * (3 - 2 * s_)
                     src = np.clip(off + (f32 - off) * s_ + (f32 * m * 0.12) * np.exp(-((t - on[1]) / 0.25) ** 2), 0, 255).astype(np.uint8)
-                fr.append(zoom(src, z0 + (z1 - z0) * e, pa[0] + (pa[1] - pa[0]) * e, ti[0] + (ti[1] - ti[0]) * e))
+                fr.append(zoom(src, z0 + (z1 - z0) * e, pa[0] + (pa[1] - pa[0]) * e, ti[0] + (ti[1] - ti[0]) * e, mg))
         seqs.append(fr)
     tmp = out + '.v.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
