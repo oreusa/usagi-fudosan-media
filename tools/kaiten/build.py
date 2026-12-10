@@ -359,7 +359,7 @@ JS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")
       'x.hidden=false;x.classList.toggle("same",x.dataset.d===pd);pd=x.dataset.d;L.insertBefore(x,M)});endg();'
       'var wk=0,hs=0;I.forEach(function(x){if(x.dataset.b==="soon"&&dd(x.dataset.d)<=6-DOW&&(!pref||x.dataset.p===pref)){wk++;if(x.dataset.h)hs++}});'
       'document.getElementById("ksum").innerHTML=view==="soon"?"今週オープン<b>"+wk+"</b>件"+(hs?"・うち初出店など<b>"+hs+"</b>件":""):view==="done"?"この30日に開いたお店<b>"+c.done+"</b>件":"閉まるお店<b>"+c.close+"</b>件";'
-      'M.hidden=sh.length<=lim;M.textContent="もっと見る（あと"+(sh.length-lim)+"件）";EM.style.display=sh.length?"none":"block";'
+      'M.hidden=sh.length<=lim;M.style.display=M.hidden?"none":"";M.textContent="もっと見る（あと"+(sh.length-lim)+"件）";EM.style.display=sh.length?"none":"block";'
       '["soon","done","close"].forEach(function(k){document.getElementById("n-"+k).textContent=c[k]});'
       '[].forEach.call(document.querySelectorAll("#kpref button"),function(b){var s=b.querySelector("small");if(s&&b.dataset.p!=="♡")s.textContent=pc[b.dataset.p]||"0"});cnt()}'
       'function grp(id,key,set){[].forEach.call(document.querySelectorAll(id+" button"),function(b){b.onclick=function(){set(b.dataset[key]);lim=40;[].forEach.call(document.querySelectorAll(id+" button"),function(x){x.setAttribute("aria-pressed",x===b)});go();c("開店・閉店｜"+(b.textContent||"").replace(/\\d+$/,""))}})}'
@@ -369,7 +369,7 @@ JS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")
       # 前に選んだ府県を覚える（おでかけと同じ）
       'try{var sp=localStorage.getItem("kaiten_pref");if(sp&&sp!=="♡"){var bb=document.querySelector("#kpref button[data-p=\\""+sp+"\\"]");if(bb){pref=sp;[].forEach.call(document.querySelectorAll("#kpref button"),function(x){x.setAttribute("aria-pressed",x===bb)})}}}catch(e){}'
       'go();})();</script>') % DONE_DAYS
-s = s.replace("</body>", JS + "</body>", 1)
+s = s.replace("</body>", JS + '<script src="/assets/machi.js?v=1" defer></script></body>', 1)
 s = re.sub(r"/\*.*?\*/", lambda m: "" if "初詣" in m.group(0) else m.group(0), s, flags=re.S)
 assert "初詣" not in s, "初詣の言葉が残っている: " + s[max(0, s.index("初詣") - 80):s.index("初詣") + 60]
 assert "html.night .it" not in s, "ページ側に夜の色を書かない"
@@ -668,10 +668,11 @@ def quick_next(x, near):
         li += (f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜すぐ下 近くの新しいお店"><b>{dy.month}/{dy.day} {"閉店" if y["k"] == "close" else "開店"}</b>'
                f'<span>{E(y["n"])}</span></a></li>')
     n = sum(1 for y in SP if y["p"] == x["p"])
-    return (f'<section class="sp-nx"><h2>{E(hd)}</h2><ul>{li}</ul>'
+    _c = _plc(x)[1]
+    return (f'<section class="sp-nx" data-city="{E(_c)}"><h2>{E(hd)}</h2><ul>{li}</ul>'
             f'<a class="al" href="/kaiten#p={E(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}の新しいお店をぜんぶ見る（{n}件） →</a>'
             + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 10) else "")
-            + '</section>')
+            + '</section><script src="/assets/machi.js?v=1" defer></script>')
 
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
