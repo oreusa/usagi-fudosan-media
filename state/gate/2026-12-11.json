@@ -1,0 +1,156 @@
+{
+ "date": "2026-12-11",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "天理駅は1日8,256人。近鉄天理線4駅の45%が天理でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "40121df60d21b3c1",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "門真・ららぽーと門真に「ゴンチャ」が12/28（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "42bd4b57c31c0c97",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "宇治市の中古マンション、昨年度の平均は2,142万円。一戸建てより308万円高い。",
+   "bad": [],
+   "warn": [],
+   "digest": "fcc94354a7eb3e4b",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "信楽高原鐵道で、あす12月12日（土）から「サンタ列車」が走ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "caf799024c18a1c6",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "竜王・三井アウトレットパーク滋賀竜王に「Wpc.」の期間限定店、きょう12/11（金）から",
+   "bad": [],
+   "warn": [],
+   "digest": "8bf22dcadbae6987",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "和泉・JR北信太駅から歩いて13分、「エニタイムフィットネス 和泉26号店」が12/25（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "65a8a29ec14753f6",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "大阪・アメ村の「焼肉こじま離れ」が、きょう12月11日（金）に新しくなって開きます。",
+   "bad": [],
+   "warn": [],
+   "digest": "344c858006873fdb",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "尼崎・阪急園田駅から歩いて8分、魚の角打ち「UOBase 尼崎園田」が12/12（土）17時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "3a0ca1018e08ebbc",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "兵庫・神河町の峰山高原のスキー場、12月19日（土）から今季の営業です。",
+   "bad": [],
+   "warn": [],
+   "digest": "2101568e2b779a4f",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "阪神尼崎駅前の中央公園で、「アマイルミ2026」をやっています。",
+   "bad": [],
+   "warn": [],
+   "digest": "6528ea5ffd27bfb1",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "泉南ロングパークに、韓国で人気のドーナツの店「BONTEMPS」が12月23日（水）にできます。",
+   "bad": [],
+   "warn": [],
+   "digest": "b1b00d4956f22a05",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "泉南・泉南ロングパークに、韓国のドーナツ「BONTEMPS」が12/23（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "80e19924198f04eb",
+   "x": true,
+   "th": false
+  },
+  "n9": {
+   "ok": true,
+   "time": "20:00",
+   "head": "実家のことが決まらないのは、気持ちの問題だけではありません。",
+   "bad": [],
+   "warn": [],
+   "digest": "7d7b20045b5a411d",
+   "x": false,
+   "th": true
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "和歌山駅は1日3万1,906人。南海の和歌山市駅の約2倍です。",
+   "bad": [],
+   "warn": [],
+   "digest": "5aab2623d7f6eacc",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "神河町・峰山高原リゾート ホワイトピークが12/19（土）から今季の営業",
+   "bad": [],
+   "warn": [],
+   "digest": "df6866b9c8cf2a39",
+   "x": true,
+   "th": false
+  }
+ }
+}
