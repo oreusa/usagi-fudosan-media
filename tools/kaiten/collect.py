@@ -207,7 +207,8 @@ def from_release(u, t, pub, h):
     if not n:
         return None
     pt = re.sub(r"【[^】]*】|\[[^\]]{1,12}\]|［[^］]{1,12}］|\s+", " ", t).strip()
-    pt = pt if len(pt) <= 80 else pt[:79] + "…"
+    if len(pt) > 110:  # 12/11 前は79字で切って「…」＝途中で切れた文がページに出ていた → 句の切れ目で切り「…」を付けない
+        pt = re.sub(r"[、｜| ！!。][^、｜| ！!。]*$", "", pt[:110]) or pt[:110]
     # 11/20 「【所在地】〒…」の書き方で「】」が先頭に残っていた（食の3重丸）→ 先頭・末尾のかっこと記号を落とす
     pl = pl.lstrip(" 】」）]：:・、").rstrip(" ：:・、"); tm = tm.lstrip(" 】」）]：:・、").rstrip(" ：:・、。")
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": (pl + ("・" + st if st and st not in pl else ""))[:70],

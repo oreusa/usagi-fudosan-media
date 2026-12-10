@@ -1450,3 +1450,6 @@ html body .dsec.osp .big.big:has(>.w){background:var(--card)!important;border:1p
 html body .dsec.osp .big.big:has(>.w)>div:first-child{border-top:0!important}
 
 html.sora.hkall .lr .hk1{display:-webkit-box!important;-webkit-line-clamp:2;color:var(--ink);font-weight:500}
+/* 12/11 1件ページの2列の欄（いつ・元日）も板に */
+html body .dsec.osp .big.big:not(:has(>.w)){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:4px 16px!important;margin-top:16px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
+html body .dsec.osp .big.big:not(:has(>.w))+.big.big:has(>.w){margin-top:10px}
