@@ -1,7 +1,8 @@
-# 関西と関東の並べ（2026-12-10 01:05UTC）
+# 関西と関東の並べ（2026-12-10 11:32UTC）
 
 
-**違い 0 件**
+**違い 1 件**
+- × 「hatsuuri/」のページ：構造化 関西 FAQPage／関東 
 
 ## 1. ページの種類（sitemap-all）
 
@@ -18,7 +19,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 25・関東 4
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 23・関東 22
+- hatsuuri/：関西 49・関東 45
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 4・関東 5
@@ -30,7 +31,7 @@
 - kaitai-*：関西 40・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 296・関東 527
+- kaiten/：関西 305・関東 536
 - kawaru：関西 1・関東 1
 - kawaru/：関西 4・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
 - koyo：関西 1・関東 1
@@ -38,7 +39,7 @@
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 59・関東 78
 - nesage：関西 1・関東 1
-- o/：関西 264・関東 284
+- o/：関西 264・関東 288
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -67,7 +68,7 @@
 - hatsumode：同じ
 - hatsumode/：同じ
 - hatsuuri：同じ
-- hatsuuri/：同じ
+- × hatsuuri/：構造化 関西 FAQPage／関東 （例 https://kansai.townnote.app/hatsuuri/a3a05e ／ https://kanto.townnote.app/hatsuuri/68cb5c）
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
