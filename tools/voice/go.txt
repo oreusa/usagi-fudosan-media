@@ -1,2 +1,1 @@
-tools/voice/hirapa-1210m.json
-tools/voice/enoshima-1210m.json
+tools/voice/roppongi-1211v.json
