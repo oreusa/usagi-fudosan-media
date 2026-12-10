@@ -86,7 +86,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         f'関西6府県の初詣{len(hm)}か所の、大晦日と三が日の参拝時間・交通規制・駐車場を、各神社の公式ページからまとめました。',
         {'h1': '関西の初詣', 'sub': f'2027年・大晦日と三が日・{len(hm)}か所', 'dl': f'2027年の案内が出た所 <b>{n27}</b>か所',
          'K': {'yo': ['夜通し参れる', '#4B4FC4'], 'car': ['車で行ける', '#1D7A46'], 'den': ['電車・バスで', '#1B5E8C'], 'hatsu': ['初詣', '#A23B3B', 1]}, 'cnt': 'か所', 'unit': '初詣',
-         'note': '時間と交通規制は、各神社の公式ページの案内です。2027年の案内がまだの所は、昨年・例年の案内を載せ、出たら書き換えます。出かける前に公式で確かめてください。'}, hm, '/hatsumode')
+         'note': '時間と交通規制は、各神社の公式ページの案内です。2027年の案内がまだの所は、昨年・例年の案内を載せ、出たら書き換えます。出かける前に公式で確かめてください。' + runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['shuya'](os.path.join(R, 'tools/hatsumode/shuya.tsv'))}, hm, '/hatsumode')
 
     # ---------- 11/27 年末年始の2枚：/hatsuuri（おかいもの）・/nenmatsu（おでかけ）。中身は tools/shin/nenmatsu.py（関東と同じ） ----------
     _nm = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))
