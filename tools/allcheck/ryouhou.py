@@ -21,6 +21,8 @@ SOFT = {("kaiten", "字の量"): "開店の数が違う（関西 約100件・関
         ("kaiten-*", "内リンク"): "その週に開く店の数が違う（店1件に1リンク）",
         ("kaiten-*", "1件へのリンク"): "その週に開く店の数が違う（店1件に1リンク）",
         ("nenmatsu", "構造化"): "よくある質問（FAQPage）は夜の【夜 よくある質問】がある1件だけに付く（作りは両方同じ・中身の差）",
+        ("hatsuuri", "字の量"): "集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ",
+        ("hatsuuri", "内リンク"): "集めた店の数が違う（店1件に1リンク）",
         ("ranking", "字の量"): "関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）"}
 JST_NOW = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=9)
 TODAY = JST_NOW.date()
@@ -53,7 +55,7 @@ def feat(t):
     return {"字の量": len(re.sub(r"\s", "", txt)), "内リンク": len(links), "1件へのリンク": len([l for l in links if re.match(r"/(o|kaiten)/", l)]),
             "写真": len(re.findall(r"<img", t)), "題": bool(re.search(r"<title>[^<]{5,}", t)), "説明": bool(re.search(r'name="description" content="[^"]{20,}', t)),
             "canonical": bool(re.search(r'rel="canonical"', t)), "og:image": bool(re.search(r"og:image", t)), "h1": bool(re.search(r"<h1", t)),
-            "構造化": ",".join(sorted(set(re.findall(r'"@type"\s*:\s*"(Event|ItemList|BreadcrumbList|Place|LocalBusiness|Store|FAQPage|Article|WebSite|Organization)"', re.sub(r'<script type="application/ld\+json" data-tsuika="1">.*?</script>', "", t, flags=re.S))))),
+            "構造化": ",".join(sorted(set(re.findall(r'"@type"\s*:\s*"(Event|ItemList|BreadcrumbList|Place|LocalBusiness|Store|FAQPage|Article|WebSite|Organization)"', re.sub(r'<script type="application/ld\+json" data-(?:tsuika|kt)="1">.*?</script>', "", t, flags=re.S))))),
             "パンくず": bool(re.search(r"BreadcrumbList|class=\"[^\"]*(crumb|pan)", t)), "数える": bool(re.search(r"data-k=|/c\?|sendBeacon", t)),
             "noindex": bool(re.search(r'name="robots" content="[^"]*noindex', t)),
             # 11/28 owner「毎回それあるな」：関東の開店閉店だけ前の作りのままだった（字や数は同じで見逃した）。使う土台の部品と独自の style の数をくらべる

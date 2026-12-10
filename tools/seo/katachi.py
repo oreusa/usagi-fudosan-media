@@ -270,3 +270,11 @@ for seg in SEGS:
             if s != s0:
                 open(p, "w", encoding="utf-8").write(s); n += 1
 print(f"1件ページの形をそろえた {n}ページ")
+# 12/11 切れた公式リンク（404）の差し替え（同じフォルダに linkfix.py がある時だけ＝関西。関東は data/link-fix.json を page.py が使う）
+try:
+    _lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "linkfix.py")
+    if os.path.exists(_lf):
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("linkfix", _lf); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.main(R)
+except Exception as _e:
+    print("linkfix できなかった", _e)
