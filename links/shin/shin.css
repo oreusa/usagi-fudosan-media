@@ -1453,3 +1453,8 @@ html.sora.hkall .lr .hk1{display:-webkit-box!important;-webkit-line-clamp:2;colo
 /* 12/11 1件ページの2列の欄（いつ・元日）も板に */
 html body .dsec.osp .big.big:not(:has(>.w)){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:4px 16px!important;margin-top:16px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
 html body .dsec.osp .big.big:not(:has(>.w))+.big.big:has(>.w){margin-top:10px}
+/* 12/11 一覧の頭の説明の字が景色の木と重なって読めなかった（ケーキ・プレゼントほか）→ うすい板に。選ぶ物が1つだけの府県の帯は出さない */
+html.sora .lnote{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;color:var(--sub)}
+.bar .seg:has(>button:only-of-type){display:none}
+.bar:has(>.seg>button:only-of-type):has(>.chips[style*="none"]){display:none}
+.h1t{text-wrap:balance}
