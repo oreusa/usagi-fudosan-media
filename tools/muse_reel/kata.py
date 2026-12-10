@@ -23,8 +23,10 @@ def cover(img):
     return img[y:y + H, x:x + W]
 
 
-def zoom(img, z):
-    M = np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H * 0.55]])
+def zoom(img, z, px=0.0, py=0.0):
+    # px/py: 画面の幅・高さに対するずらし（横すべり・上へのティルト）。ずらす分だけ z を足して端を出さない
+    z = z * (1 + 2 * max(abs(px), abs(py)))
+    M = np.float32([[z, 0, (1 - z) * W / 2 - px * W * z], [0, z, (1 - z) * H * 0.55 - py * H * z]])
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
@@ -59,12 +61,12 @@ class Mist:
         return self.m[64:64 + H, x:x + W][..., None]
 
 
-def text_layer(jp, sub, en, spec_y=0.30):
+def text_layer(jp, sub, en, spec_y=0.30, ts=1.0):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    fj = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), 52)
-    fs = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), 30)
-    fe = ImageFont.truetype(os.path.join(FONT, 'Jost-VF.ttf'), 22)
+    fj = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), int(52 * ts))
+    fs = ImageFont.truetype(os.path.join(FONT, 'ShipporiMincho-Medium.ttf'), int(30 * ts))
+    fe = ImageFont.truetype(os.path.join(FONT, 'Jost-VF.ttf'), int(22 * ts))
     try:
         fe.set_variation_by_axes([400])
     except Exception:
@@ -80,8 +82,8 @@ def text_layer(jp, sub, en, spec_y=0.30):
             x += w + sp
     spaced(jp, fj, y, 14, (255, 255, 255, 245))
     if sub:
-        spaced(sub, fs, y + 78, 10, (240, 240, 240, 225))
-    spaced(en, fe, y + (130 if sub else 82), 9, (235, 235, 235, 215))
+        spaced(sub, fs, y + int(78 * ts), 10, (240, 240, 240, 225))
+    spaced(en, fe, y + int((130 if sub else 82) * ts), 9, (235, 235, 235, 215))
     sh = im.split()[3].filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * 0.55)
     shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow.putalpha(sh)
     out = Image.alpha_composite(shadow, im)
@@ -93,22 +95,48 @@ def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]
     xf = spec.get('xf', 0.5); nx = int(xf * FPS)
     mist = Mist(spec.get('mist', 0.10)) if spec.get('mist', 0.10) > 0 else None
-    trgb, ta = text_layer(spec['jp'], spec.get('sub', ''), spec['en'], spec.get('ty', 0.30))
+    trgb, ta = text_layer(spec['jp'], spec.get('sub', ''), spec['en'], spec.get('ty', 0.30), spec.get('ts', 1.0))
     t_to = spec.get('title_to', 6.0)
-    seqs = []
+    seqs = []; caps = []
     for c in spec['cuts']:
+        caps.append(text_layer(c['cap'][0], c['cap'][1] if len(c['cap']) > 1 else '', c['cap'][2] if len(c['cap']) > 2 else '', c.get('cy', spec.get('cy', 0.70)), c.get('cs', spec.get('cs', 1.0))) if c.get('cap') else None)
         n = int(c['d'] * FPS) + nx
         z0, z1 = c.get('z', [1.0, 1.04])
         if c['src'].endswith('.mp4'):
             base = clip_frames(c['src'], n, c.get('ss', 0), c.get('sp', 1.0))
-            fr = [zoom(base[i], z0 + (z1 - z0) * ease(i / (n - 1))) for i in range(n)]
+            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0])
+            fr = [zoom(base[i], z0 + (z1 - z0) * ease(i / (n - 1)), pa[0] + (pa[1] - pa[0]) * ease(i / (n - 1)), ti[0] + (ti[1] - ti[0]) * ease(i / (n - 1))) for i in range(n)]
         else:
             img = cv2.imread(c['src'])
             if 'crop' in c:
                 h0, w0 = img.shape[:2]; x, y, cw = c['crop']; ch = cw * w0 * H / W / h0
                 img = img[int(y * h0):int((y + ch) * h0), int(x * w0):int((x + cw) * w0)]
             img = cover(img)
-            fr = [zoom(img, z0 + (z1 - z0) * ease(i / (n - 1))) for i in range(n)]
+            pa = c.get('pan', [0, 0]); ti = c.get('tilt', [0, 0])
+            on = c.get('on')  # [t0,t1]：青白い電球の光が消えた状態から一斉に点く（同じ絵の光だけを落とす）
+            if on:
+                f32 = img.astype(np.float32); b, g_, r = f32[..., 0], f32[..., 1], f32[..., 2]
+                lum = f32.max(2); m = np.clip((lum - 150) / 80, 0, 1) * np.clip((b - r) / 60 + 0.4, 0, 1)
+                m = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 3)[..., None]
+                off = f32 * (1 - 0.93 * m); off = off * 0.80 + np.array([38, 20, 8], np.float32) * 0.20 * (1 - m)
+            hue = c.get('hue')  # [[t,deg],...]：壁に映る光の色だけが時間で替わる（明るい暖色の所だけ）
+            if hue:
+                hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
+                hm = np.clip((hsv[..., 2] - 110) / 80, 0, 1) * np.clip((hsv[..., 1] - 70) / 60, 0, 1) * ((hsv[..., 0] < 32) | (hsv[..., 0] > 170))
+                hm = cv2.GaussianBlur(hm.astype(np.float32), (0, 0), 2)[..., None]
+                keys = hue
+            fr = []
+            for i in range(n):
+                e = ease(i / (n - 1)); src = img
+                if hue:
+                    t = i / FPS; dg = float(np.interp(t, [k[0] for k in keys], [k[1] for k in keys]))
+                    h2 = hsv.copy(); h2[..., 0] = (h2[..., 0] + dg / 2) % 180; h2[..., 1] = np.minimum(255, h2[..., 1] * 0.85)
+                    sh = cv2.cvtColor(h2.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
+                    src = np.clip(img.astype(np.float32) * (1 - hm) + sh * hm, 0, 255).astype(np.uint8)
+                if on:
+                    t = i / FPS; s_ = np.clip((t - on[0]) / max(0.01, on[1] - on[0]), 0, 1); s_ = s_ * s_ * (3 - 2 * s_)
+                    src = np.clip(off + (f32 - off) * s_ + (f32 * m * 0.12) * np.exp(-((t - on[1]) / 0.25) ** 2), 0, 255).astype(np.uint8)
+                fr.append(zoom(src, z0 + (z1 - z0) * e, pa[0] + (pa[1] - pa[0]) * e, ti[0] + (ti[1] - ti[0]) * e))
         seqs.append(fr)
     tmp = out + '.v.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -119,7 +147,12 @@ def main():
         body = fr if last else fr[:len(fr) - nx]
         start = nx if si > 0 else 0
         for i in range(start, len(body)):
-            emit(p, body[i].astype(np.float32) / 255, k, mist, trgb, ta, t_to, 0, spec); k += 1
+            if caps[si] is not None:
+                same = si > 0 and spec['cuts'][si - 1].get('cap') == spec['cuts'][si].get('cap')
+                spec['_cap'] = (caps[si], 1.0 if same else min(1.0, (i + 1) / 5.0))
+            else:
+                spec['_cap'] = None
+            emit(p, body[i].astype(np.float32) / 255, k, mist, trgb, ta, t_to, 0, dict(spec, look=spec['cuts'][si].get('look', spec.get('look', 1)), mist_off=spec['cuts'][si].get('raw', 0))); k += 1
         if not last:
             a, b = fr[len(fr) - nx:], seqs[si + 1][:nx]
             for j in range(nx):
@@ -153,6 +186,13 @@ def emit(p, f, k, mist, trgb, ta, t_to, _n, spec):
         f = 1 - (1 - f) * (1 - spec.get('glow', 0.4) * g)
     # 少しだけ持ち上げる（暗部を潰さない）
     f = np.clip(f * spec.get('gain', 1.0) + spec.get('lift', 0.0), 0, 1)
+    if spec.get('_cap'):
+        (cr, ca), a_ = spec['_cap']
+        # 字の後ろだけ少し沈める（明るい絵でも2段目まで読めるように）
+        bm = cv2.GaussianBlur(ca, (0, 0), 38)
+        bm = bm[..., None] if bm.ndim == 2 else bm
+        f = f * (1 - np.clip(bm * 2.2, 0, 0.55) * a_)
+        f = f * (1 - ca * a_) + cr * ca * a_
     if t < t_to:
         a = min(1, max(0, (t - 0.4) / 0.9)) * min(1, max(0, (t_to - t) / 0.8))
         rise = (1 - min(1, max(0, (t - 0.4) / 0.9))) * 10
