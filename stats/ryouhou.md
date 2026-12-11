@@ -1,11 +1,7 @@
-# 関西と関東の並べ（2026-12-10 14:53UTC）
+# 関西と関東の並べ（2026-12-11 00:26UTC）
 
 
-**違い 4 件**
-- × 「christmas/」のページ：構造化 関西 ／関東 FAQPage
-- × 「hatsumode/」のページ：構造化 関西 ／関東 FAQPage
-- × 「hatsuuri」のページ：字の量 関西 4501／関東 2121・内リンク 関西 240／関東 108
-- × 2026-12-11 の動画：関西 なし・関東 なし
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -22,7 +18,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 25・関東 4
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 149・関東 82
+- hatsuuri/：関西 289・関東 82
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 4・関東 5
@@ -36,13 +32,12 @@
 - kaiten-*：関西 1・関東 1
 - kaiten/：関西 305・関東 536
 - kawaru：関西 1・関東 1
-- kawaru/：関西 4・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
+- kawaru/：関西 7・関東 1
 - koyo：関西 1・関東 1
-- koyo-*：関西 1・関東 2
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 59・関東 78
 - nesage：関西 1・関東 1
-- o/：関西 264・関東 288
+- o/：関西 264・関東 259
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -65,12 +60,12 @@
 - cake：同じ
 - chika-*：同じ
 - christmas：同じ
-- × christmas/：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/christmas/9f93b6 ／ https://kanto.townnote.app/christmas/b19e4c）
+- christmas/：同じ
 - fudosan-*：同じ
 - furusato：同じ
 - hatsumode：同じ
-- × hatsumode/：構造化 関西 ／関東 FAQPage（例 https://kansai.townnote.app/hatsumode/f5c3de ／ https://kanto.townnote.app/hatsumode/fb8b1d）
-- × hatsuuri：字の量 関西 4501／関東 2121・内リンク 関西 240／関東 108（例 https://kansai.townnote.app/hatsuuri ／ https://kanto.townnote.app/hatsuuri）
+- hatsumode/：同じ
+- hatsuuri：同じ（量だけ違う：字の量 関西 8857／関東 2121（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 395／関東 108（集めた店の数が違う（店1件に1リンク）））
 - hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
@@ -84,8 +79,8 @@
 - kaiten-*：同じ
 - kaiten/：同じ
 - kawaru：同じ
+- kawaru/：同じ
 - koyo：同じ
-- koyo-*：同じ
 - nenmatsu：同じ
 - nenmatsu/：同じ
 - nesage：同じ
@@ -128,10 +123,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-10：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 11}／関東 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 11}
-- 2026-12-11：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
+- 2026-12-11：関西 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 11}／関東 {'本数': 16, 'HPへのリンク': 16, '1件ページへ': 11}
+- 2026-12-12：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-12-10：動画なし（12/9 21:52 owner「もう明日はいい」）
-- × 2026-12-11：関西 なし・関東 なし
+- 2026-12-11：関西 あり・関東 あり
+- 2026-12-12：関西 なし・関東 なし
