@@ -3,6 +3,26 @@
 「未確認」「不明」「未照合」「要確認」の区切りは書かず、全部消えた欄は「公式で確認」（カードの公式リンクへ）。"""
 import datetime, hashlib, os, re
 
+# 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
+_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+def mclean(v):
+    if not isinstance(v, str) or not (_MEMO.search(v) or "未定" in v or "・・" in v or v.endswith("・")) or re.search(r"所有者不明|行方不明", v): return v
+    v = re.sub(r"[、・]?\s*(?:枝番|番地)未定", "", v)
+    def _par(m):
+        segs = [s for s in re.split(r"[・、]", m.group(2)) if s.strip() and not _MEMO.search(s)]
+        return (m.group(1) + "・".join(segs) + m.group(3)) if segs else ""
+    v = re.sub(r"([（(])([^（）()]*)([）)])", _par, v)
+    out = []
+    for sent in re.split(r"(?<=。)", v):
+        if not _MEMO.search(sent): out.append(sent); continue
+        sep = "、" if "、" in sent else "・"
+        keep = [s for s in re.split(r"[、・／]", sent.rstrip("。")) if s.strip() and not _MEMO.search(s)]
+        if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
+    return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def mclean_all(o):
+    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, list): return [mclean_all(x) for x in o]
+    return mclean(o)
 NG = re.compile(r"未確認|不明|未照合|要確認|確認中|断定|リンク先|を使用|ではなく|通常案内")
 RAKUTEN_XMAS = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%2520%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F"
 RAKUTEN = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F"
@@ -25,7 +45,7 @@ def clean(v):
 
 def _rows(path, region):
     if not os.path.exists(path): return []
-    rr = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    rr = [[mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
     # 12/6 見た目の総点検：クリスマスに同じ催し（京都駅ビルのサンタ）が2行あり「ほかの催し」に2回並んだ・同じ id のページになる → 同じ府県・同じ名前は先の1行だけ
     seen, out = set(), []
     for r in rr:
@@ -109,7 +129,7 @@ def christmas(path, region, today=None):
     """列：地域・都府県・名前・場所・期間・時間・入場料・見どころ・公式URL。終わった行は出さない"""
     today = today or datetime.date.today(); td = today.isoformat(); its = []
     if not os.path.exists(path): return its
-    for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
+    for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 9 or r[0] != region: continue
         _, pf, n, place, per, tm, fee, mie, urls = r[:9]
         st, en = _md(per, today)
@@ -132,7 +152,7 @@ def toshikoshi(path, region, today=None):
     if today.month == 1 and today.day >= 2: return its
     if not os.path.exists(path): return its
     end = datetime.date(today.year + (1 if today.month >= 6 else 0), 1, 1).isoformat()
-    for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
+    for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 8 or r[0] != region: continue
         _, pf, n, place, tm, ppl, yr, urls = r[:8]
         us = urls.split(); rei = "2026" not in yr
@@ -150,7 +170,7 @@ def kawaru(path, region, today=None):
     書いてある一番遅い日の14日後まで出す（「◯◯ いつから」で検索する人の入口）"""
     today = today or datetime.date.today(); its = []; seen = {}
     if not os.path.exists(path): return its
-    for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
+    for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 8 or r[0] != region: continue
         _, pf, city, n, when, how, tip, urls = r[:8]
         _k = (city, (urls.split() or [n])[0])  # 12/9 夜が同じお知らせを言い方違いで2回書く→同じ市・同じ公式URLは1件だけ（同じ題のページを作らない）
@@ -188,7 +208,7 @@ def cake(path, region, today=None):
     地域が「全国」の行は両方に出す。締切の早い順・締切が過ぎた行は外す・12/26から全部消す"""
     today = today or (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date(); its = []  # 「あと◯日」は日本の日付で
     if not os.path.exists(path) or (today.month == 12 and today.day >= 26) or today.month < 11: return its
-    for r in (l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
+    for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 6 or r[0] not in (region, "全国"): continue
         rg, n, sime, uke, net, urls = r[:6]
         mm = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?", sime)

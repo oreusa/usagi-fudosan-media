@@ -13,7 +13,27 @@ DONE_DAYS = 30  # 「開いた」に残す日数
 PREFS = ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"]
 KL = {"open": "開店", "pop": "期間限定", "close": "閉店"}
 WD = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-items = json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"]
+# 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
+_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+def mclean(v):
+    if not isinstance(v, str) or not (_MEMO.search(v) or "未定" in v or "・・" in v or v.endswith("・")) or re.search(r"所有者不明|行方不明", v): return v
+    v = re.sub(r"[、・]?\s*(?:枝番|番地)未定", "", v)
+    def _par(m):
+        segs = [s for s in re.split(r"[・、]", m.group(2)) if s.strip() and not _MEMO.search(s)]
+        return (m.group(1) + "・".join(segs) + m.group(3)) if segs else ""
+    v = re.sub(r"([（(])([^（）()]*)([）)])", _par, v)
+    out = []
+    for sent in re.split(r"(?<=。)", v):
+        if not _MEMO.search(sent): out.append(sent); continue
+        sep = "、" if "、" in sent else "・"
+        keep = [s for s in re.split(r"[、・／]", sent.rstrip("。")) if s.strip() and not _MEMO.search(s)]
+        if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
+    return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def mclean_all(o):
+    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, list): return [mclean_all(x) for x in o]
+    return mclean(o)
+items = mclean_all(json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"])
 
 
 def day(x):
@@ -646,7 +666,7 @@ def shosai(n, d=""):
     import unicodedata
     if _SHOSAI is None:
         try:
-            _SHOSAI = json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"]
+            _SHOSAI = mclean_all(json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"])
         except Exception:
             _SHOSAI = {}
     k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
