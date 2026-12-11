@@ -59,7 +59,20 @@ for site, path in (("関西", KS), ("関東", KT)):
             bad.append(f"× 穴（{site}）開店：紹介文は{hit[0]}なのに {x.get('p')} で出ている「{x.get('n')}」")
         if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
             pass
+# 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
+hen = []
+_kt = "/tmp/akari/data/ana-kanto.txt"
+if not A[1] and os.path.exists(_kt):
+    for l in open(_kt, encoding="utf-8").read().split("\n"):
+        if l.startswith("× 穴") and l not in bad: bad.append(l.replace("× 穴（関東）", "× 穴（関東・本番の物）"))
+        if l.startswith("？ 変"): hen.append(l)
+# 12/12 変さがし（hen.py）：種類を知らなくても「ふつうと違う所」を拾う。見て、穴なら直して上の HTML に1行・穴でなければ hen_ok.txt に1行
+if not A[0]:
+    import subprocess
+    try: hen += [l for l in subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hen.py")], capture_output=True, text=True, timeout=200).stdout.split("\n") if l.startswith("？ 変")]
+    except Exception: pass
 print("\n".join(bad) if bad else "○ 穴さがし：0（全ページ・開店のデータ）")
+if hen: print(f"？ 変さがし：まだ見ていない候補 {len(hen)}種類（関西 {sum('（関西）' in l for l in hen)}・関東 {sum('（関東）' in l for l in hen)}）→ python3 tools/allcheck/hen.py で見て、穴なら直す＋ana.py に1行／穴でなければ hen_ok.txt に1行")
 if not A[1] and os.path.isdir("/tmp/akari/.git"):   # 手元で作り直した関東の開店ページを戻す（次の回の checkout を止めない）
     import subprocess
     subprocess.run("git checkout -q -- site data 2>/dev/null; git clean -qfd site/kaiten 2>/dev/null", shell=True, cwd="/tmp/akari")
