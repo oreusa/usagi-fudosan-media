@@ -1,23 +1,35 @@
-# リンクの確かめ（2026-12-11 21:38 JST・2486件・HPの全ページ）
+# リンクの確かめ（2026-12-11 23:31 JST・2485件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 830／9・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 909／6・ほか 624／12
+種類ごと（見た数／開けない数）：不動産 830／5・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 908／18・ほか 624／12
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 第41回クリスマス大合唱の夕べ（links/index.html）UnicodeEncodeError https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/eaf59874.html）404 https://event.city.kobe.lg.jp/event/uBivEyKaeDKvLtYvqYFx
+- ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
+- ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
+- ✗ [おでかけ] Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）（links/o/e34b4221.html）429 https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg
+- ✗ [おでかけ] yas.nose（CC BY 3.0・Wikimedia Commons）（links/o/e3c3c6f6.html）429 https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%B6%E3%83%B3%E3%83%99%E3%83%AA%E3%83%BC%E5%A4%9A%E5%92%8C%E7%94%B0_-_panoramio.jpg
+- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
+- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
+- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
+- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
+- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
+- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261209-49843a.html）InvalidURL https://widgets.tokubai.co.jp/373388/leaflet_widget （掲載枠）
+- ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0d3d0b.html）502 https://www.cainz.com/information/info_20261130.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
@@ -31,11 +43,7 @@
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 高槻市高槻市 高槻城公園の北エリア約14,000㎡、令和8年度末に一次開園（予定（links/fudosan-list.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 紀の川市紀の川市 耐震改修の補助 合計最大131万6千円耐震診断の結果に応じて、（links/fudosan-list.html）URLError https://www.city.kinokawa.lg.jp/038/2025-0206-1143-93.html
-- ✗ [不動産] 田辺市田辺市 耐震改修の補助 最大150万円耐震診断で評点1.0未満の住宅の耐震（links/fudosan-list.html）URLError https://www.city.tanabe.lg.jp/soshiki/kensetsu/2/1/2/1565.html
 - ✗ [不動産] 伊丹市の公式ページ →（links/jikka/hyogo-13.html）404 https://www.city.itami.lg.jp/SOSIKI/TOSHIKATSURYOKU/KENTIKUSIDO/JUTAKU_TAISINKA/1569552891805.html
-- ✗ [不動産] 田辺市の公式ページ →（links/jikka/wakayama-06.html）URLError https://www.city.tanabe.lg.jp/soshiki/kikaku/2/4/6_1/195.html
-- ✗ [不動産] 紀の川市の公式ページ →（links/jikka/wakayama-08.html）URLError https://www.city.kinokawa.lg.jp/006/2021-0721-1820-73.html
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
