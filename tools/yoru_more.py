@@ -6,7 +6,7 @@
 import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(R, "tools", "odekake_more.json")
-NG = re.compile(r"不明|未確認|記載なし|記載がない|明記なし|案内しない|確認中|わからない|分からない")
+NG = re.compile(r"不明|未確認|記載なし|記載がない|明記なし|案内しない|確認中|わからない|分からない|発表なし|未発表|要確認|情報なし|案内なし")
 ONEDAY = re.compile(r"^\d{1,2}/\d{1,2}(の|は)")
 NOPRICE = re.compile(r"\d|無料")
 
