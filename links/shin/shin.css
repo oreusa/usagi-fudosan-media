@@ -1460,7 +1460,7 @@ html.sora .lnote{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit
 .h1t{text-wrap:balance}
 
 /* 12/11 owner「見にくいもダメ」：空と木の絵の上に乗る灰色の小さい字（題の下の1行・「写真で見る」・「一覧を絞る」・「新しいお店が多い街」）は 3.2:1 で読みにくかった → 濃い字＋白いにじみ（昼だけ。夜はそのまま） */
-html:not(.nt) .h1p,html:not(.nt) .knlb,html:not(.nt) .knlb2,html:not(.nt) a.wk+p{color:#34373F;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
+html:not(.nt) body .h1p,html:not(.nt) body .knlb,html:not(.nt) body .knlb2,html:not(.nt) body a.wk+p{color:#34373F;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
 html:not(.nt) .dc .h1p{text-shadow:none}
 html:not(.nt) .hero .dl span,html:not(.nt) #kmr>p{color:#34373F;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
 html:not(.nt) #kmr>p{display:inline-block;background:rgba(255,255,255,.74);border-radius:10px;padding:3px 10px;text-shadow:none}
