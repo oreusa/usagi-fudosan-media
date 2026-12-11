@@ -720,7 +720,8 @@ def store_page(x, shell, near):
         rows.append(("営業時間", E(x["tm"].lstrip("は"))))
     if x.get("end"):
         e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e))))
-    rows.append(("ジャンル", E(g)))
+    if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
+        rows.append(("ジャンル", E(g)))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
     _sh = shosai(x["n"], x.get("d", ""))
     if _sh.get("tm") and not x.get("tm"):
