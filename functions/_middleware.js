@@ -50,7 +50,7 @@ const NOSKIN = new Set(["", "/odekake", "/okaimono", "/fudosan-list", ...SHIN]);
 const ADS_PUB = "pub-7967681108376417";
 const ADS_TXT = "google.com, " + ADS_PUB + ", DIRECT, f08c47fec0942fa0\n";
 const ADS_HEAD = '<meta name="google-adsense-account" content="ca-' + ADS_PUB + '"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' + ADS_PUB + '" crossorigin="anonymous"></script>';
-const GVERIFY = ["google89ea47473ae57497.html"];
+const GVERIFY = ["google89ea47473ae57497.html", "googleb251a60e7b6fcfa1.html"]; // 12/11 2つ目＝Search Console を機械が読むためのアカウントの印
 export async function onRequest(ctx) {
   const { request } = ctx;
   if (request.headers.get("x-tn-host")) return onRequest0(ctx);
