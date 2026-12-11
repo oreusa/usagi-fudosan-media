@@ -6,7 +6,31 @@
 import html, json, os, re, sys
 R, D = sys.argv[1], sys.argv[2]
 if not os.path.exists(D): sys.exit(0)
-data = json.load(open(D, encoding="utf-8"))  # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
+# 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
+_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+def mclean(v):
+    if not isinstance(v, str) or not (_MEMO.search(v) or "未定" in v or "・・" in v or v.endswith("・")) or re.search(r"所有者不明|行方不明", v): return v
+    v = re.sub(r"[、・]?\s*(?:枝番|番地)未定", "", v)
+    def _par(m):
+        segs = [s for s in re.split(r"[・、]", m.group(2)) if s.strip() and not _MEMO.search(s)]
+        return (m.group(1) + "・".join(segs) + m.group(3)) if segs else ""
+    v = re.sub(r"([（(])([^（）()]*)([）)])", _par, v)
+    out = []
+    for sent in re.split(r"(?<=。)", v):
+        if not _MEMO.search(sent): out.append(sent); continue
+        sep = "、" if "、" in sent else "・"
+        keep = [s for s in re.split(r"[、・／]", sent.rstrip("。")) if s.strip() and not _MEMO.search(s)]
+        if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
+    return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def mclean_all(o):
+    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, list): return [mclean_all(x) for x in o]
+    return mclean(o)
+data = mclean_all(json.load(open(D, encoding="utf-8")))
+for _r in data.get("rows", []):   # メモだけだった答え・欄は消す
+    if isinstance(_r.get("faq"), list): _r["faq"] = [f for f in _r["faq"] if isinstance(f, list) and len(f) > 1 and str(f[1]).strip()]
+    if isinstance(_r.get("access"), dict): _r["access"] = {k: v for k, v in _r["access"].items() if not isinstance(v, str) or v.strip()}
+  # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
 SEGS = ("o", "hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
 norm = lambda u: re.sub(r"^https?://(www\.)?|/$|#.*$", "", (u or "").strip()).lower()
 nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", html.unescape(s or ""))
