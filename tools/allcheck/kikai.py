@@ -170,7 +170,7 @@ try:
             bad.append(f"× 検索の数字（{_site}）：stats/kensaku.json に行が無い"); continue
         _last = _r[-1]; _age = (_today - dt.date.fromisoformat(_last["day"])).days
         if _age > 2:
-            bad.append(f"× 検索の数字（{_site}）：最後が {_last['day']}（{_age}日前）。Drive「検索の帳面」の新しい行を取り込む（asa.md 2）")
+            bad.append(f"× 検索の数字（{_site}）：最後が {_last['day']}（{_age}日前）。python3 /mnt/project-files/kanri/gsc/kensaku_fill.py stats/kensaku.json で埋める（asa.md A-2d）")
         _idx = next((r.get("idx") for r in reversed(_r) if isinstance(r.get("idx"), (int, float))), None)
         _msg = []
         for _k, _v in _ln.items():
