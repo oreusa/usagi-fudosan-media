@@ -15,6 +15,12 @@ HTML = [
  ("何も伝えない行", r"<span>ジャンル</span>\s*<b>その他</b>|>(?:None|null|nan)</(?:b|strong|dd|span)>"),   # 12/11 ジャンル「その他」
 ]
 HTML = [(n, re.compile(p)) for n, p in HTML]
+# 関東の site/ は repo に古い物しか無い（公開の機械は作った物を commit しない）→ 数える前に、開店のページだけ手元で作り直す（数秒）。ほかの種類は本番の絵（shot-urls）と公開の回で見る
+if not A[1] and os.path.exists("/tmp/akari/scripts/kaiten.py"):
+    import subprocess
+    try: subprocess.run([sys.executable, "scripts/kaiten.py"], cwd="/tmp/akari", capture_output=True, timeout=200)
+    except Exception: pass
+
 SKIP = re.compile(r"/kyu/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/")
 bad = []
 for site, root in (("関西", LINKS), ("関東", SITE)):
