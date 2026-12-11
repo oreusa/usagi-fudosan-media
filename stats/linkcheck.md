@@ -1,115 +1,24 @@
-# リンクの確かめ（2026-12-11 11:57 JST・2620件・HPの全ページ）
+# リンクの確かめ（2026-12-11 21:38 JST・2486件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 830／4・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 902／13・ほか 765／96
+種類ごと（見た数／開けない数）：不動産 830／9・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 909／6・ほか 624／12
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 第41回クリスマス大合唱の夕べ（links/index.html）UnicodeEncodeError https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] Yasuo Ogiuchi（CC BY-SA 2.0・Wikimedia Com（links/o/fe5bfdc1.html）429 https://commons.wikimedia.org/wiki/File:Umeda_buildings_2023-02-05.jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/eaf59874.html）404 https://event.city.kobe.lg.jp/event/uBivEyKaeDKvLtYvqYFx
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261111-50bb42.html）500 https://shopping.yahoo.co.jp/search?p=madras%20Recovery%20Shiatsu%20Shoes
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261112-c647ac.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%88%E3%83%9F%E3%83%BC%20%E3%83%92%E3%83%AB%E3%83%95%E3%82%A3%E3%82%AC%E3%83%BC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=MOONSTAR
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261117-7fc084.html）500 https://shopping.yahoo.co.jp/search?p=HMV
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-50e3c5.html）500 https://shopping.yahoo.co.jp/search?p=THANN
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-798fc5.html）500 https://shopping.yahoo.co.jp/search?p=Tug%20dress
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%93%E3%83%BC%E3%82%AB%E3%82%B9%E3%83%86%E3%83%A9
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-ba5e44.html）500 https://shopping.yahoo.co.jp/search?p=MUSE%20M
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261119-26b4dc.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%A9%E3%83%8B%E3%83%95
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-cde6ad.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A1%E3%82%AC%E3%83%8D%E3%81%AE%E6%84%9B%E7%9C%BC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-e9e81d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%83%A9%E3%83%BC%E3%82%AF%E3%82%B9
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-f44bcf.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%82%B7%E3%83%A3%E3%83%9D%E3%83%B3%E3%83%90%E3%83%B3%E3%83%80%E3%82%A4
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261121-4486df.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AF%E3%83%83%E3%83%84%E3%82%A6%E3%82%A3%E3%82%BA
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-1eb313.html）500 https://shopping.yahoo.co.jp/search?p=EVERYTHING%20MINECRAFT
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-3c04b5.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%93%E3%81%A3%E3%81%A1Journal
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-402856.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%97%E3%82%8D%E3%81%9F%E3%82%93
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-51753f.html）500 https://shopping.yahoo.co.jp/search?p=STRICT-G
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-55db8d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%8F%E3%83%AA%E3%83%BC%E3%83%BB%E3%83%9D%E3%83%83%E3%82%BF%E3%83%BC%20%E3%83%9E%E3%83%9B%E3%82%A6%E3%83%89%E3%82%B3%E3%83%AD
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-5bbce4.html）500 https://shopping.yahoo.co.jp/search?p=ULTRAMAN%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-6204ea.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%93%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-751477.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%B3%E3%83%AC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-7e5346.html）500 https://shopping.yahoo.co.jp/search?p=NHK%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-942abe.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-af411d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%A8%E3%83%B4%E3%82%A1%E3%83%B3%E3%82%B2%E3%83%AA%E3%82%AA%E3%83%B3%E3%82%B9%E3%83%88%E3%82%A2%20%E3%82%AA%E3%82%AA%E3%82%B5%E3%82%AB
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-c2145c.html）500 https://shopping.yahoo.co.jp/search?p=NARUMIYA%20HAPPY%20PARK
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-c3f8d7.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AC%E3%82%B4
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%83%8F%E3%83%AD%E3%83%BC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-f8bea6.html）500 https://shopping.yahoo.co.jp/search?p=PUPPET%20SUNSUN%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261127-1df98b.html）500 https://shopping.yahoo.co.jp/search?p=LUNA%20EARTH
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261127-270ab3.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%93%E3%83%83%E3%82%B0%E3%82%A6%E3%83%83%E3%83%89
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261127-4cfab5.html）500 https://shopping.yahoo.co.jp/search?p=BYREDO
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A2%E3%83%AD%E3%82%BE%E3%83%95
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-1663c3.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E5%AE%9D%E7%9F%B3%20%E5%B9%B3%E6%88%90%E3%83%AC%E3%83%88%E3%83%AD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20%E4%BA%AC%E9%83%BD%E3%83%9D%E3%83%AB%E3%82%BF
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-1c9f71.html）500 https://shopping.yahoo.co.jp/search?p=Pandora
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-331b0a.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%83%E3%82%AF%E3%83%AD%20%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-34e380.html）500 https://shopping.yahoo.co.jp/search?p=LAH
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-5fff3a.html）500 https://shopping.yahoo.co.jp/search?p=La%20Maison%20du%20R
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-81f72b.html）500 https://shopping.yahoo.co.jp/search?p=QUEEN%20SHOP
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-94e848.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-a4be00.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-bb2cd8.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%8A%E3%83%A0%E3%82%B3
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-c0d570.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AF%E3%83%AD%E3%83%8E%E3%82%B9
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261201-e271ad.html）500 https://shopping.yahoo.co.jp/search?p=PA%C3%91PURI
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-036e77.html）500 https://shopping.yahoo.co.jp/search?p=%E5%8E%A8%E5%AD%90%E5%B1%8B
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-063ae8.html）500 https://shopping.yahoo.co.jp/search?p=GOODSMILE%20POP%20UP%20STORE%20%E4%BA%AC%E9%83%BD%E9%A7%85
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-08ad36.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%89%E3%83%AB%E3%83%81%E3%82%A7%EF%BC%86%E3%82%AC%E3%83%83%E3%83%90%E3%83%BC%E3%83%8A%20Hollywood%20%26%20Diamonds%20%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-20dc1b.html）500 https://shopping.yahoo.co.jp/search?p=TAMASHII%20NATIONS%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-db3926.html）500 https://shopping.yahoo.co.jp/search?p=MOMOREI%20POP%20UP%20SHOP%20HEP%20FIVE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261202-fb5610.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%C3%97%E6%9D%B1%E4%BA%AC%E3%81%B0%E3%81%AA%E5%A5%88
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-25b398.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%BB%E3%82%AB%E3%83%B3%E3%83%89%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-34c3fb.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9A%E3%83%86%E3%83%A2%20POP%20UP%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-4cdcc2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AC%E3%81%84%E3%81%93%E3%82%8CSHOP
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-93386c.html）500 https://shopping.yahoo.co.jp/search?p=BANDAI%20CANDY%20OFFICIAL%20SHOP
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-9bc42d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%E3%82%BA%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3Ohana
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-9d031f.html）500 https://shopping.yahoo.co.jp/search?p=Rocky%20Mountain%20Featherbed%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-a0bc98.html）500 https://shopping.yahoo.co.jp/search?p=%E4%B8%80%E7%95%AA%E3%81%8F%E3%81%98%E5%85%AC%E5%BC%8F%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-a63dc8.html）500 https://shopping.yahoo.co.jp/search?p=PUNKS%E2%96%B3TRIANGLE%20POP%20UP%20SHOP%20%E5%A4%A9%E7%8E%8B%E5%AF%BA%E3%83%9F%E3%82%AA
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-db4d11.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%E7%95%8C%E3%81%AE%E3%82%BB%E3%83%AC%E3%82%AF%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-fff4e2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%89%E3%82%B2%E3%83%BC%E3%83%A0%20%E5%85%AC%E5%BC%8F%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261205-bd11bf.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%93%E3%81%A9%E3%82%82%E3%81%AE%E3%81%8A%E3%82%82%E3%81%A1%E3%82%83%20POP%20UP%20STORE%20vol.2%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261205-c981e1.html）500 https://shopping.yahoo.co.jp/search?p=VRChat%20Real%20Instance%20Official%20POP-UP%20SHOP
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261208-b0aa74.html）500 https://shopping.yahoo.co.jp/search?p=RAU%20Patisserie%20%26%20Chocolate
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261209-49843a.html）InvalidURL https://widgets.tokubai.co.jp/373388/leaflet_widget （掲載枠）
-- ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261209-4afa22.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%A2%E3%83%99%E3%82%A4%E3%83%AB
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261209-c45808.html）500 https://shopping.yahoo.co.jp/search?p=LE%20SSERAFIM%20PUREFLOW%20POP%20UP%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261209-d7745a.html）500 https://shopping.yahoo.co.jp/search?p=IGIN%20APPLE%20HOLIDAY
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261210-07842f.html）500 https://shopping.yahoo.co.jp/search?p=%E4%BC%8A%E8%97%A4%E6%BD%A4%E4%BA%8C%20POP%20UP%20STORE%20%E6%AE%8B%E5%8F%AB%20%E5%AE%88%E5%8F%A3
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261210-75d772.html）500 https://shopping.yahoo.co.jp/search?p=%E4%BC%8A%E8%97%A4%E6%BD%A4%E4%BA%8C%20POP%20UP%20STORE%20%E6%AE%8B%E5%8F%AB
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261210-773843.html）500 https://shopping.yahoo.co.jp/search?p=%E6%97%A5%E3%81%A8%E3%80%85%E3%81%A8
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261210-eb8799.html）500 https://shopping.yahoo.co.jp/search?p=ecoeat
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-3a5b58.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%83%AA%E3%83%BC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-5ab1f2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AB%E3%83%8A%E3%83%80%E3%82%B0%E3%83%BC%E3%82%B9
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-6efdde.html）500 https://shopping.yahoo.co.jp/search?p=Wpc.
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-8a01d4.html）500 https://shopping.yahoo.co.jp/search?p=%E6%9A%AE%E3%82%89%E3%81%97%E3%81%AE%E9%9B%91%E8%B2%A8%E5%BA%97%20LEAF
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261216-5ffe71.html）500 https://shopping.yahoo.co.jp/search?p=V.A.
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261216-8576dd.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AA%E3%82%B5%E3%81%A8%E3%82%AC%E3%82%B9%E3%83%91%E3%83%BC%E3%83%AB%20%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20%E7%A5%9E%E6%88%B8%E9%98%AA%E6%80%A5
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261216-9a31b0.html）500 https://shopping.yahoo.co.jp/search?p=COACH%20HOLIDAY%202026%20POP-UP%20A%20PLACE%20TO%20SPARKLE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261216-d13d9a.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B7%E3%82%A7%E3%83%95%E3%83%89%E3%83%9C%E3%83%BC%E3%83%86%20POP%20UP%20%E5%BF%83%E5%9C%B0%E3%82%88%E3%81%95%20%E4%BA%AC%E9%83%BD%E9%AB%98%E5%B3%B6%E5%B1%8B
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261218-225906.html）500 https://shopping.yahoo.co.jp/search?p=The%20Stellar%20Holiday%20Co.
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261223-aa6f7e.html）500 https://shopping.yahoo.co.jp/search?p=SQUARE%20ENIX%20NEXUS
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261224-b0aed6.html）500 https://shopping.yahoo.co.jp/search?p=%E8%A5%BF%E6%9D%BE%E5%B1%8B
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261225-a17052.html）500 https://shopping.yahoo.co.jp/search?p=ESTHER%20BUNNY%C3%97My%20Melody%20POPUP%20STORE
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270101-09eaf5.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A9%E3%82%B3%E3%83%AA%E3%83%BC%E3%83%8A%20%E3%82%AC%E3%83%AC%E3%83%BC%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%20%E3%82%B8%E3%83%A5%E3%83%96%E3%83%AA%E3%83%AB%E3%82%BF%E3%83%B3
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270101-edd538.html）500 https://shopping.yahoo.co.jp/search?p=KOMEHYO%E8%B2%B7%E5%8F%96%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%82%B3%E3%83%A9%E5%A1%9A%E5%8F%A3%E3%82%AF%E3%83%AD%E3%82%B9
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270122-d212ab.html）500 https://shopping.yahoo.co.jp/search?p=%E6%9D%B1%E6%A8%AAINN%20%E4%BA%AC%E9%83%BD%E9%95%B7%E5%B2%A1%E4%BA%AC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270129-2b9293.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%8D%E3%81%BF%E3%81%8C%E6%AD%BB%E3%81%AC%E3%81%BE%E3%81%A7%E6%81%8B%E3%82%92%E3%81%97%E3%81%9F%E3%81%84%20POP%20UP%20STORE%20%E6%A2%85%E7%94%B0%E3%83%AD%E3%83%95%E3%83%88
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0d3d0b.html）502 https://www.cainz.com/information/info_20261130.html
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
 - ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/9760d1.html）404 https://www.city.katano.osaka.jp/docs/2023112800014/file_contents/nennmatu.pdf
@@ -122,6 +31,11 @@
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 高槻市高槻市 高槻城公園の北エリア約14,000㎡、令和8年度末に一次開園（予定（links/fudosan-list.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
+- ✗ [不動産] 紀の川市紀の川市 耐震改修の補助 合計最大131万6千円耐震診断の結果に応じて、（links/fudosan-list.html）URLError https://www.city.kinokawa.lg.jp/038/2025-0206-1143-93.html
+- ✗ [不動産] 田辺市田辺市 耐震改修の補助 最大150万円耐震診断で評点1.0未満の住宅の耐震（links/fudosan-list.html）URLError https://www.city.tanabe.lg.jp/soshiki/kensetsu/2/1/2/1565.html
+- ✗ [不動産] 伊丹市の公式ページ →（links/jikka/hyogo-13.html）404 https://www.city.itami.lg.jp/SOSIKI/TOSHIKATSURYOKU/KENTIKUSIDO/JUTAKU_TAISINKA/1569552891805.html
+- ✗ [不動産] 田辺市の公式ページ →（links/jikka/wakayama-06.html）URLError https://www.city.tanabe.lg.jp/soshiki/kikaku/2/4/6_1/195.html
+- ✗ [不動産] 紀の川市の公式ページ →（links/jikka/wakayama-08.html）URLError https://www.city.kinokawa.lg.jp/006/2021-0721-1820-73.html
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
