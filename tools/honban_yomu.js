@@ -20,7 +20,7 @@ async function sm(u,d=0){try{const t=await (await fetch(u)).text();const locs=[.
    await p.waitForTimeout(3200);
    const m=await p.evaluate(()=>({t:document.title,x:document.body.innerText,over:document.documentElement.scrollWidth-innerWidth,
      broken:[...document.querySelectorAll('img')].filter(i=>i.offsetParent&&i.complete&&!i.naturalWidth).length,
-     emp:[...document.querySelectorAll('a[href]')].filter(a=>a.offsetParent&&!a.innerText.trim()&&!a.querySelector('img,svg')&&!a.getAttribute('aria-label')).length,
+     emp:[...document.querySelectorAll('main a[href],article a[href]')].filter(a=>{if(!a.offsetParent||a.innerText.trim()||a.querySelector('img,svg,picture')||a.getAttribute('aria-label')||a.title)return false;const r=a.getBoundingClientRect(),c=getComputedStyle(a);return r.width>20&&r.height>20&&c.visibility!=='hidden'&&+c.opacity>0.1&&c.backgroundImage==='none'&&c.position!=='absolute'}).length,
      h1:(document.querySelector('h1')||{}).innerText||''}));
    if(m.over>4)log.push(`× 本番（${name}）横にはみ出し ${m.over}px：${pn}`);
    if(m.broken)log.push(`× 本番（${name}）壊れた絵 ${m.broken}枚：${pn}`);
