@@ -28,6 +28,7 @@ for site, root in (("関西", LINKS), ("関東", SITE)):
     cnt = collections.Counter(); ex = {}
     for f in glob.glob(root + "/**/*.html", recursive=True):
         if SKIP.search(f): continue
+        if site == "関東" and not A[1] and not re.search(r"/site/kaiten(/|\.html$)", f): continue   # 関東の repo にある ほかのページは古い出力（本番ではない）＝数えない。同じ作りの関西で見る
         s = open(f, encoding="utf-8", errors="ignore").read()
         if 'name="robots" content="noindex' in s[:3000] and "/shin/" not in f: pass
         s = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<!--[\s\S]*?-->", "", s)
