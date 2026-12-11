@@ -888,25 +888,33 @@
    "item": "post",
    "what": "13時の路線の試し→odekake（二条城まつり）",
    "order": "いちばん来た型「odekake」の枠を1つ増や",
-   "before": 37
+   "before": 37,
+   "after": 49,
+   "result": "効いた"
   },
   {
    "day": "2026-12-04",
    "item": "post",
    "what": "予約前の門で × の枠（n1 の1行目・n8 の型）を直した。n8 は config の表を rank か odekake に",
-   "before": 37
+   "before": 37,
+   "after": 49,
+   "result": "効いた"
   },
   {
    "day": "2026-12-04",
    "item": "post",
    "what": "X の速報 5本（大阪2・京都・兵庫・滋賀）と店の行き先を開店の1件ページへ",
-   "before": 37
+   "before": 37,
+   "after": 49,
+   "result": "効いた"
   },
   {
    "day": "2026-12-04",
    "item": "pic",
    "what": "新しい空の絵 14枚（全枠）",
-   "before": 0
+   "before": 0,
+   "after": 0,
+   "result": "効かなかった"
   },
   {
    "day": "2026-12-05",
