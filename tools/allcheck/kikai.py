@@ -158,6 +158,14 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
     except Exception as e:
         rows.append(f"－ サイトの大きさ（{_dir}）：数えられない {e}")
 
+# 12/11 夜 owner「また穴あったのか・全て無くせ・今後も自己改善ループ」：目で見つけた穴の種類を全ページに機械でかける（tools/allcheck/ana.py）
+try:
+    import subprocess as _sp
+    _o = _sp.run([sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "ana.py")], capture_output=True, text=True, timeout=240).stdout.strip().split("\n")
+    for _l in _o:
+        (bad if _l.startswith("×") else rows).append(_l)
+except Exception as e:
+    rows.append(f"－ 穴さがし：動かない {e}")
 # 11/30 owner「検索は落とすな」「キープ出来ていないのは月の問題」：関西の検索が 7日で 2,269→370 回・載ったページ 253→101 に落ちたのに、
 # 数字の取り込みが 11/26 で止まっていて誰も気づかなかった → 守る線（の8割）を下回ったら ×、数字が2日より古くても ×。
 _LINE = {"kansai": {"idx": 250, "imps": 2000, "clicks": 40}, "kanto": {"idx": 150, "imps": 300}}
