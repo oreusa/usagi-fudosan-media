@@ -14,6 +14,7 @@ NOPRICE = re.compile(r"\d|無料")
 def clean(t, sep="、"):
     out = []
     for s in re.split(r"[。]", t or ""):
+        if re.search(r"(いずれも|すべて|全て|ともに|とも)[^、]{0,6}$", s) and NG.search(s.split("、")[-1]): continue   # 12/12「時間、料金、駐車場、休館日はいずれも未発表」は文ごと落とす（前は「時間、料金、駐車場」だけ残った）
         cs = [c.strip() for c in re.split(r"、", s) if c.strip() and not NG.search(c) and not ONEDAY.match(c.strip())]
         if cs: out.append("、".join(cs))
     return sep.join(out).strip("、。 ")
