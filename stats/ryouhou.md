@@ -1,8 +1,7 @@
-# 関西と関東の並べ（2026-12-11 03:48UTC）
+# 関西と関東の並べ（2026-12-11 05:57UTC）
 
 
-**違い 1 件**
-- × 「kaitai-*」のページ：字の量 関西 5284／関東 2632
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -19,7 +18,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 25・関東 4
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 411・関東 100
+- hatsuuri/：関西 439・関東 110
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 4・関東 5
@@ -31,14 +30,14 @@
 - kaitai-*：関西 41・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 307・関東 547
+- kaiten/：関西 309・関東 551
 - kawaru：関西 1・関東 1
 - kawaru/：関西 7・関東 1
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 59・関東 78
 - nesage：関西 1・関東 1
-- o/：関西 243・関東 260
+- o/：関西 243・関東 261
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -66,7 +65,7 @@
 - furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
-- hatsuuri：同じ（量だけ違う：字の量 関西 8838／関東 2312（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 401／関東 108（集めた店の数が違う（店1件に1リンク）））
+- hatsuuri：同じ（量だけ違う：字の量 関西 8757／関東 2511（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 405／関東 118（集めた店の数が違う（店1件に1リンク）））
 - hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
@@ -75,7 +74,7 @@
 - jikka：同じ
 - kaimawari：同じ
 - kaitai：同じ
-- × kaitai-*：字の量 関西 5284／関東 2632（例 https://kansai.townnote.app/kaitai-ranking ／ https://kanto.townnote.app/kaitai-yokosuka）
+- kaitai-*：同じ（量だけ違う：字の量 関西 5284／関東 2632（くらべる例が別の種類のページになる（関西はランキング・関東は市の1枚）。市の1枚どうしの作りは同じ（12/11）））
 - kaiten：同じ
 - kaiten-*：同じ
 - kaiten/：同じ
