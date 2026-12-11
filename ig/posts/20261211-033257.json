@@ -1,0 +1,16 @@
+{
+ "spec": "ig/reels/2026-12-11.json",
+ "at": "2026-12-11T03:31:42Z",
+ "container": {
+  "id": "18137088277789041"
+ },
+ "status": {
+  "id": "18137088277789041",
+  "status": "Finished: Media has been uploaded and it is ready to be published.",
+  "status_code": "FINISHED"
+ },
+ "publish": {
+  "id": "18136854136687773"
+ },
+ "permalink": "https://www.instagram.com/reel/DgyxUgfBhCH/"
+}

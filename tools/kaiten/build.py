@@ -159,6 +159,13 @@ def ptc(x):
             continue
         out.append(z)
     s = "".join(out).strip()
+    if s.endswith("…"):  # 12/11 集めた時に80字で切れた文（「…は目…」）を出さない：切れた最後の文を落とす。1文も残らなければ公式の題（ogp の desc）の全文、無ければ「、」の所まで
+        full = "".join(re.findall(r"[^。！!]*[。！!]", s))
+        if full.strip():
+            s = full.strip()
+        else:
+            d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', _ud.normalize('NFKC', ((globals().get("OGP") or {}).get(x.get("u")) or {}).get("desc", "") or "")).strip()
+            s = d if (d and len(d) <= 140 and s[:12] in d) else re.sub(r"[、 ][^、 ]*…$", "", s)
     return s
 
 def card(x):
@@ -359,7 +366,7 @@ JS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")
       'x.hidden=false;x.classList.toggle("same",x.dataset.d===pd);pd=x.dataset.d;L.insertBefore(x,M)});endg();'
       'var wk=0,hs=0;I.forEach(function(x){if(x.dataset.b==="soon"&&dd(x.dataset.d)<=6-DOW&&(!pref||x.dataset.p===pref)){wk++;if(x.dataset.h)hs++}});'
       'document.getElementById("ksum").innerHTML=view==="soon"?"今週オープン<b>"+wk+"</b>件"+(hs?"・うち初出店など<b>"+hs+"</b>件":""):view==="done"?"この30日に開いたお店<b>"+c.done+"</b>件":"閉まるお店<b>"+c.close+"</b>件";'
-      'M.hidden=sh.length<=lim;M.textContent="もっと見る（あと"+(sh.length-lim)+"件）";EM.style.display=sh.length?"none":"block";'
+      'M.hidden=sh.length<=lim;M.style.display=M.hidden?"none":"";M.textContent="もっと見る（あと"+(sh.length-lim)+"件）";EM.style.display=sh.length?"none":"block";'
       '["soon","done","close"].forEach(function(k){document.getElementById("n-"+k).textContent=c[k]});'
       '[].forEach.call(document.querySelectorAll("#kpref button"),function(b){var s=b.querySelector("small");if(s&&b.dataset.p!=="♡")s.textContent=pc[b.dataset.p]||"0"});cnt()}'
       'function grp(id,key,set){[].forEach.call(document.querySelectorAll(id+" button"),function(b){b.onclick=function(){set(b.dataset[key]);lim=40;[].forEach.call(document.querySelectorAll(id+" button"),function(x){x.setAttribute("aria-pressed",x===b)});go();c("開店・閉店｜"+(b.textContent||"").replace(/\\d+$/,""))}})}'
@@ -369,7 +376,7 @@ JS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")
       # 前に選んだ府県を覚える（おでかけと同じ）
       'try{var sp=localStorage.getItem("kaiten_pref");if(sp&&sp!=="♡"){var bb=document.querySelector("#kpref button[data-p=\\""+sp+"\\"]");if(bb){pref=sp;[].forEach.call(document.querySelectorAll("#kpref button"),function(x){x.setAttribute("aria-pressed",x===bb)})}}}catch(e){}'
       'go();})();</script>') % DONE_DAYS
-s = s.replace("</body>", JS + "</body>", 1)
+s = s.replace("</body>", JS + '<script src="/assets/machi.js?v=1" defer></script></body>', 1)
 s = re.sub(r"/\*.*?\*/", lambda m: "" if "初詣" in m.group(0) else m.group(0), s, flags=re.S)
 assert "初詣" not in s, "初詣の言葉が残っている: " + s[max(0, s.index("初詣") - 80):s.index("初詣") + 60]
 assert "html.night .it" not in s, "ページ側に夜の色を書かない"
@@ -410,6 +417,10 @@ SCSS = ("<style>"
         ".sp-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}"
         ".sp-btn a,.sp-btn button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font:700 13.5px 'Zen Kaku Gothic New',sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.04em}"
         ".sp-btn .p{grid-column:1/-1;background:#2B2622;color:#fff;border:0}.sp-btn .s{background:#fff;color:#2B2622;border:1px solid #2B2622}"
+        ".sp-nx{margin:18px 0 0;border:1px solid #E6E0D9;border-radius:14px;padding:12px 14px 6px}.sp-nx h2{font:700 13.5px/1.5 'Zen Kaku Gothic New',sans-serif;margin:0 0 4px;color:#231E1B;letter-spacing:.04em}"
+        ".sp-nx ul{list-style:none;margin:0;padding:0}.sp-nx li a{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #EFEAE4;color:#2B2622;text-decoration:none;font-size:14px;line-height:1.5}"
+        ".sp-nx li:first-child a{border-top:0}.sp-nx li b{flex:0 0 auto;font:500 13px Jost,'Zen Kaku Gothic New',sans-serif;color:#7A5230;min-width:5.6em}.sp-nx li a:after{content:'›';margin-left:auto;color:#B9AEA4}"
+        ".sp-nx .al{display:block;text-align:center;padding:11px 0 8px;font-weight:700;font-size:13.5px;color:#7A5230;text-decoration:none;border-top:1px solid #EFEAE4}"
         ".sp-map{margin:16px 0 0;border-radius:14px;overflow:hidden;border:1px solid #E6E0D9;aspect-ratio:16/10;background:#F1EEEA}.sp-map iframe{width:100%;height:100%;border:0;display:block}"
         ".sp-sec{margin:28px 0 0}.sp-sec h2{font:600 15px/1.5 'Shippori Mincho',serif;letter-spacing:.1em;color:#231E1B;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid #2B2622}"
         ".sp-sec .it{grid-template-columns:72px 1fr}"
@@ -521,7 +532,10 @@ def og_intro(d):
         if len(out) + len(z) > 110:
             break
         out += z
-    return (out or d[:100].rstrip('、 ') + '…').strip()
+    if not out:  # 12/11 途中で切れた文（「…は目…」）を出さない：最初の1文が200字までならその文、長すぎ・住所だけの文は出さない
+        z = re.split(r'(?<=[。！!])', d)[0]
+        if len(z) <= 200 and re.search(r'[。！!]$', z) and '(地図)' not in z: out = z
+    return out.strip()
 
 
 def venue(x):
@@ -644,6 +658,32 @@ def shosai(n, d=""):
     return {}
 
 
+
+
+def quick_next(x, near):
+    try:
+        _bl, sb, _c, sc = same_time(x, SP)
+    except Exception:
+        sb, sc = [], []
+    ok = {id(y) for y in SP}
+    pick = [y for y in (sb + sc) if id(y) in ok][:3]
+    hd = "近くで新しく開くお店" if pick else f'{x["p"]}で新しく開くお店'
+    for c, y in (near or []):
+        if len(pick) >= 3: break
+        if isinstance(c, str) and id(y) in ok and y not in pick: pick.append(y)
+    if not pick: return ""
+    li = ""
+    for y in pick:
+        dy = datetime.date.fromisoformat(y["d"])
+        li += (f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜すぐ下 近くの新しいお店"><b>{dy.month}/{dy.day} {"閉店" if y["k"] == "close" else "開店"}</b>'
+               f'<span>{E(y["n"])}</span></a></li>')
+    n = sum(1 for y in SP if y["p"] == x["p"])
+    _c = _plc(x)[1]
+    return (f'<section class="sp-nx" data-city="{E(_c)}"><h2>{E(hd)}</h2><ul>{li}</ul>'
+            f'<a class="al" href="/kaiten#p={E(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}の新しいお店をぜんぶ見る（{n}件） →</a>'
+            + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 10) else "")
+            + '</section>')  # 12/11 machi.js（わたしの街 tn_machi）は本番の新しい土台で動いておらず、12/6 からある わたしの街（sora.js・tn_mine）と重なっていた → 外した
+
 def store_page(x, shell, near):
     d = datetime.date.fromisoformat(x["d"])
     g, ic = genre(x)
@@ -670,7 +710,7 @@ def store_page(x, shell, near):
     _mall = (re.search(r"（([^（）]{2,20})）", x.get("pl") or "") or [None, ""])[1]
     if x["k"] != "close" and d <= TODAY:
         title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所・営業時間{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
-    desc = (f"{x['n']}は{when}。{x['pt']} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
+    desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
     if stn:
@@ -708,10 +748,14 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
+    body = body.replace('<div class="sp-map">', quick_next(x, near) + '<div class="sp-map">', 1)
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
-    body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
+    if itx.count("。") >= 2:
+        body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
+    else:  # 12/11 1文だけ（上の欄と同じ中身）の時は見出しを立てない
+        body += f'<section class="sp-sec"><p class="sp-pt">{E(itx)}</p></section>'
     vk, vl = venue(x)
     if stn:
         rr = ([("建物", E(vl))] if vl else []) + ([("住所", E(x["p"] + "・" + pl2))] if pl2 else []) + [("駅から", E(f"{a} {b}")) for a, b in stn]

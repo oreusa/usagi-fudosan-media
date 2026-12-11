@@ -1,0 +1,4 @@
+{"_": "ページの分野（下のバー・戻るボタン・色）を決める道の頭。新しい一覧を足す時はここだけに足し、python3 tools/shin/kbn.py を回す（12/11 月：前は5か所に同じ行があり、足し忘れで戻るボタンが消えた）",
+ "ka": ["okaimono", "nesage", "otoku", "furusato", "kau", "kaimawari", "tanka", "hatsuuri", "cake", "present"],
+ "od": ["o\\/", "odekake", "illumination", "koyo", "ima", "tomari", "hatsumode", "christmas", "toshikoshi", "kawaru"],
+ "ie": ["nenmatsu", "machi", "jikka", "kaitai", "chika", "uru", "ikura", "moushikomi", "gyosha", "sagasu", "shindan", "akiya", "fudosan", "koe", "ranking", "townnotes", "ie\\b"]}

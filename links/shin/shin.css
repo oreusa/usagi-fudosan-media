@@ -153,7 +153,7 @@ html.nt .tiles button{background:#121826;border-color:#1F2636}
 @media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cd{position:relative;display:block}
 .cd .im{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--chip) center/cover}
-.cd .im img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.cd .im img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
 .cd .im img.ld{opacity:1}
 .cd .im::after{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(255,248,230,.38),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
 .cd.lit .im::after{opacity:1}
@@ -526,7 +526,7 @@ html.nt #tb{background:rgba(10,14,24,.96)}
 .lrs{border-top:1px solid var(--line)}
 .lr{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 86px}
 .lim{flex:0 0 64px;height:64px;border-radius:12px;overflow:hidden;background:var(--chip)}
-.lim img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.lim img.ld{opacity:1}
+.lim img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}.lim img.ld{opacity:1}
 .lb2{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .lb2 b{font-size:15.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .lb2 small{font-size:12.5px;color:var(--mut);line-height:1.5}
@@ -1443,3 +1443,18 @@ html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}
 @media (min-width:900px){html body figure.kph>img{max-height:460px}}
 /* 12/6 全部押す点検：1件ページの欄に切れ目の無い長い字（URLなど）が入ると、スマホの画面が725pxに広がり、字が右で切れて MENU が画面の外へ出ていた → どこでも折り返す */
 html body .big b,html body .dsec p,html body .dsec li{overflow-wrap:anywhere;word-break:normal}
+/* 12/9 owner「変なの一瞬写る」：JS が動く前の一瞬、ページ下の一覧（.ix）だけが白地の一番上に見えていた → shin.js が伏せる（sowt）か出す（sorv）まで隠す。JS が動かなくても2.6秒で出す */
+html:not(.sowt):not(.sorv) .ix{visibility:hidden;animation:ixv 0s 2.6s forwards}@keyframes ixv{to{visibility:visible}}
+/* 12/11 月：1件ページ（開店・おでかけ・初売りほか）の「いつ・場所・時間」の欄が、頭の空の絵（山・木）の上に重なって読みにくかった → 事実の欄を1枚の板に */
+html body .dsec.osp .big.big:has(>.w){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:2px 16px!important;margin-top:16px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
+html body .dsec.osp .big.big:has(>.w)>div:first-child{border-top:0!important}
+
+html.sora.hkall .lr .hk1{display:-webkit-box!important;-webkit-line-clamp:2;color:var(--ink);font-weight:500}
+/* 12/11 1件ページの2列の欄（いつ・元日）も板に */
+html body .dsec.osp .big.big:not(:has(>.w)){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:4px 16px!important;margin-top:16px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
+html body .dsec.osp .big.big:not(:has(>.w))+.big.big:has(>.w){margin-top:10px}
+/* 12/11 一覧の頭の説明の字が景色の木と重なって読めなかった（ケーキ・プレゼントほか）→ うすい板に。選ぶ物が1つだけの府県の帯は出さない */
+html.sora .lnote{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;color:var(--sub)}
+.bar .seg:has(>button:only-of-type){display:none}
+.bar:has(>.seg>button:only-of-type):has(>.chips[style*="none"]){display:none}
+.h1t{text-wrap:balance}

@@ -10,11 +10,20 @@ UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 ONLY_OK = {"gyosha": "関西だけの業者の窓口（11/23 決め）", "ranking": "駅の乗降の数字は関西だけ（関東は国の駅の数字が無い）",
            "okaimono": "おかいものは関東が作り、関西からはリンク", "furusato": "ふるさと納税は関東が作り、関西からはリンク",
            "tanka": "おかいもの（関東）", "nesage": "おかいもの（関東）", "kaimawari": "両方にある（関西は shin/）", "privacy": "",
-           "tomari": "", "ima": "", "uru": "", "sagasu": "", "hatsumode": ""}
+           "tomari": "", "ima": "", "uru": "", "sagasu": "", "hatsumode": "",
+           "jikka": "12/5 owner「月が決めろ」で実家・街の型ページは両方とも noindex・サイトマップ外し（usuku_kisetsu KATA_OFF）",
+           "kawaru": "作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身）"}
 # 11/25 量の違いが「載せる物の数」から来る物（中身の作りは同じ）。× にせず理由を書いて残す。足す時は理由を書く
 SOFT = {("kaiten", "字の量"): "開店の数が違う（関西 約100件・関東 約210件）。カードの作りは同じ",
         ("kaiten", "内リンク"): "開店の数が違う（店1件に1リンク）。11/26 関西 101件・関東 210件",
         ("kaiten", "1件へのリンク"): "開店の数が違う（店1件に1リンク）。11/26 関西 101件・関東 210件",
+        ("kaiten-*", "字の量"): "その週に開く店の数が違う（12/9 関西 約40・関東 約120）。作りは同じ",
+        ("kaitai-*", "字の量"): "くらべる例が別の種類のページになる（関西はランキング・関東は市の1枚）。市の1枚どうしの作りは同じ（12/11）",
+        ("kaiten-*", "内リンク"): "その週に開く店の数が違う（店1件に1リンク）",
+        ("kaiten-*", "1件へのリンク"): "その週に開く店の数が違う（店1件に1リンク）",
+        ("nenmatsu", "構造化"): "よくある質問（FAQPage）は夜の【夜 よくある質問】がある1件だけに付く（作りは両方同じ・中身の差）",
+        ("hatsuuri", "字の量"): "集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ",
+        ("hatsuuri", "内リンク"): "集めた店の数が違う（店1件に1リンク）",
         ("ranking", "字の量"): "関西だけ駅の乗降の数字の欄がある（関東は国の駅の数字が無い）"}
 JST_NOW = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=9)
 TODAY = JST_NOW.date()
@@ -47,7 +56,7 @@ def feat(t):
     return {"字の量": len(re.sub(r"\s", "", txt)), "内リンク": len(links), "1件へのリンク": len([l for l in links if re.match(r"/(o|kaiten)/", l)]),
             "写真": len(re.findall(r"<img", t)), "題": bool(re.search(r"<title>[^<]{5,}", t)), "説明": bool(re.search(r'name="description" content="[^"]{20,}', t)),
             "canonical": bool(re.search(r'rel="canonical"', t)), "og:image": bool(re.search(r"og:image", t)), "h1": bool(re.search(r"<h1", t)),
-            "構造化": ",".join(sorted(set(re.findall(r'"@type"\s*:\s*"(Event|ItemList|BreadcrumbList|Place|LocalBusiness|Store|FAQPage|Article|WebSite|Organization)"', t)))),
+            "構造化": ",".join(sorted(set(re.findall(r'"@type"\s*:\s*"(Event|ItemList|BreadcrumbList|Place|LocalBusiness|Store|FAQPage|Article|WebSite|Organization)"', re.sub(r'<script type="application/ld\+json" data-(?:tsuika|kt)="1">.*?</script>', "", t, flags=re.S))))),
             "パンくず": bool(re.search(r"BreadcrumbList|class=\"[^\"]*(crumb|pan)", t)), "数える": bool(re.search(r"data-k=|/c\?|sendBeacon", t)),
             "noindex": bool(re.search(r'name="robots" content="[^"]*noindex', t)),
             # 11/28 owner「毎回それあるな」：関東の開店閉店だけ前の作りのままだった（字や数は同じで見逃した）。使う土台の部品と独自の style の数をくらべる
@@ -158,8 +167,11 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
 
 # ---------- 5. 動画（インスタ・YouTube・TikTok の元） ----------
 out.append("\n## 5. その日の動画のファイル\n")
+DOUGA_NASHI = {"2026-12-10": "12/9 21:52 owner「もう明日はいい」"}
 for d in (TODAY, TODAY + dt.timedelta(days=1)):
     a, b = raw("usagi-fudosan-media", f"ig/reels/{d}.json"), raw("akari-auto", f"reel/yt/{d}.json")
+    if str(d) in DOUGA_NASHI:  # オーナーが「この日は動画なし」と決めた日は × にしない
+        out.append(f"- {d}：動画なし（{DOUGA_NASHI[str(d)]}）"); continue
     m = "" if (a and b) or (d > TODAY and JST_NOW.hour < 22) else "× "  # あすの動画は夜までに出来る（日本の時で見る）
     if m: bad.append(f"{d} の動画：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")
     out.append(f"- {m}{d}：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")

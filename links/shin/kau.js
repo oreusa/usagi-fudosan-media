@@ -83,14 +83,20 @@ var cur="";
 /* 12/4 種類を足したら、ページを作り直す前でも新しい分け方・絵で出す（okai-shin.json の groups・ic） */
 function segs(){var G=[["","すべて"]].concat(D.groups.map(function(g){return [g[0],g[0]]}));if(cur&&!D.groups.some(function(g){return g[0]===cur}))cur="";var o=$("#seg"),nb=o.cloneNode(false);o.parentNode.replaceChild(nb,o);S_.seg(nb,G,cur,function(v){cur=v;grid(true)})}
 segs();
+var AB3=0,ALL3=0;try{var _a3=localStorage.getItem("tn_ab3");if(_a3===null){_a3=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab3",_a3)}AB3=_a3==="1"?1:0;var _q3=/[?&]km=([01])/.exec(location.search);if(_q3)AB3=+_q3[1]}catch(e){}
+function ab3c(t){if(navigator.webdriver)return;try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：買い物比べ"+(AB3?"B":"A")+"｜"+t)}catch(e){}}
+setTimeout(function(){ab3c("表示")},1500);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#kg a[href],#kg .kc");if(a)ab3c("品物")},true);
 function grid(anim){var ks=cur?D.groups.filter(function(g){return g[0]===cur})[0][1]:D.cats.map(function(c){return c.k});
   var L=ks.map(function(k){return BY[k]}).filter(Boolean);$("#ch").innerHTML=esc(cur||"すべて")+" <b>"+L.length+"</b>種類";
-  $("#kg").innerHTML=L.map(card).join("");S_.counts($("#kg"));S_.bars($("#kg"));
+  /* 12/11 スマホで高さ14,000px（82種類ぜんぶ）＝長すぎ → 半分の人だけ「すべて」は16種類＋もっと見る（買い物比べA/B・7日で判定） */
+  var cutN=AB3&&!cur&&!ALL3&&L.length>20?16:0;
+  $("#kg").innerHTML=(cutN?L.slice(0,cutN):L).map(card).join("")+(cutN?'<button type="button" class="more" id="kmore" style="grid-column:1/-1">もっと見る（'+cutN+'／'+L.length+'種類）</button>':"");S_.counts($("#kg"));S_.bars($("#kg"));
+  if(cutN)$("#kmore").onclick=function(){ALL3=1;ab3c("もっと見る");grid(false)};
   if(anim&&!RM)$$("#kg .kc").forEach(function(x,i){x.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:360,delay:i*30,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
   if(anim){var top=$("#sent").getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top:top,behavior:"smooth"})}}
 grid(false);S_.bars($("#myx"));
 document.addEventListener("click",function(e){var b=e.target.closest(".kc");if(b)openKind(BY[b.dataset.k])});
-new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting)}).observe($("#sent"));
+/* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 
 /* 値段の線（30日） */
 function spark(h){if(!h||h.length<3)return "";var mx=Math.max.apply(null,h),mn=Math.min.apply(null,h),r=mx-mn||1,W=100,H=28;

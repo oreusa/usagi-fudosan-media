@@ -365,10 +365,29 @@ def shop(path, rel=None):
         body = body.replace(al.group(0), '')
     else:
         rel = [(l, u) for l, u in (rel or [])]
+    # 12/11 月：公式の写真（og:image・題の下＝sp-when より前に入る）が、ここで本文を sp-when の後ろから切るため本番で消えていた（関西 305店のうち127店）→ 拾って日付のすぐ下へ
+    _pre = re.search(r'<figure class="sp-ph">.*?</figure>', b[:b.index('<div class="sp-when"')], re.S)
+    if _pre and 'class="sp-ph"' not in body: body = _pre.group(0) + body
     body = re.sub(r'<figure class="sp-ph">(<img[^>]*>)(?:<i>.*?</i>)?(<figcaption>.*?</figcaption>)</figure>', r'<figure class="kph">\1\2</figure>', body, flags=re.S)
+    # 12/11 月：12/10 に足した「近くで新しく開くお店」（sp-nx）と「カレンダーに入れる」（sp-cal）は、この作り替えを通らず本番で素の箇条書き・出ないボタンになっていた → 新しい土台の部品へ
+    _seen = set()
+    def _nx(m):
+        its_ = re.findall(r'<li><a href="([^"]+)" data-k="([^"]+)"><b>(.*?)</b><span>(.*?)</span></a></li>', m.group(2), re.S)
+        als = re.findall(r'<a class="al" href="([^"]+)" data-k="([^"]+)">(.*?)\s*→</a>', m.group(2), re.S)
+        h2 = re.search(r'<h2>(.*?)</h2>', m.group(2), re.S)
+        if not its_ or not h2: return ''
+        _seen.update(u for u, _k, _d, _n in its_)
+        return (h2.group(0) + f'<div class="drel sp-nx" data-city="{m.group(1)}">' + ''.join(f'<a href="{u}" data-k="{k}">{n}<small>{d}</small></a>' for u, k, d, n in its_) + '</div>'
+                + ''.join(f'<a class="dlk" href="{u}" data-k="{k}">{t}</a>' for u, k, t in als))
+    body = re.sub(r'<section class="sp-nx" data-city="([^"]*)">(.*?)</section>', _nx, body, flags=re.S)
+    _cal = re.search(r'<p class="sp-cal"[^>]*><a ([^>]*?) style="[^"]*">(.*?)</a></p>', body, re.S)
+    if _cal: body = body.replace(_cal.group(0), '')
     body = body.replace('<p class="sp-pt">', '<p class="dtx olead">').replace('<p class="sp-chk">', '<p class="dnote">')
     body = re.sub(r'<dl class="sp-dl">(.*?)</dl>', lambda m: '<div class="big">' + ''.join(f'<div class="w"><span>{dt}</span><b>{dd}</b></div>' for dt, dd in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', m.group(1), re.S)) + '</div>', body, flags=re.S)
     body = re.sub(r'<div class="sp-btn">(.*?)</div>', lambda m: '<div class="oact">' + m.group(1).replace('<a class="p"', '<a class="dbtn"').replace('<a class="s"', '<a class="dbtn2"').replace('<button type="button" class="s"', '<button type="button" class="dbtn2"') + '</div>', body, count=1, flags=re.S)
+    if _cal and '<div class="oact">' in body:
+        _j = body.index('</div>', body.index('<div class="oact">'))
+        body = body[:_j] + f'<a class="dbtn2 sp-cal" style="display:none" {_cal.group(1)}>{_cal.group(2)}</a>' + body[_j:]
     body = body.replace('<div class="sp-map">', '<div class="tmap smap">')
     # ほかの新しいお店（カード）→ 板
     def its(m):
@@ -376,10 +395,10 @@ def shop(path, rel=None):
         for a in re.findall(r'<article class="it[^"]*"[^>]*data-d="([^"]*)"[^>]*>(.*?)</article>', m.group(0), re.S):
             d, h = a
             nm = re.search(r'<h3 class="nm"><a href="([^"]+)"[^>]*>(.*?)</a>', h, re.S)
-            if not nm: continue
+            if not nm or nm.group(1) in _seen: continue  # 上の「近くで新しく開くお店」と同じ店は下で繰り返さない
             tg2 = re.search(r'<span class="tag [a-z]+">(.*?)</span>', h); g2 = re.search(r'<span class="gn">(.*?)</span>', h, re.S)
             out.append(f'<a href="{nm.group(1)}" data-k="1店｜ほかの新しいお店">{nm.group(2)}<small>{int(d[5:7])}/{int(d[8:10])} {_txt(tg2.group(1)) if tg2 else ""}・{_txt(g2.group(1)) if g2 else ""}</small></a>')
-        return '<div class="drel">' + ''.join(out) + '</div>'
+        return ('<div class="drel">' + ''.join(out) + '</div>') if out else ''
     body = re.sub(r'(<article class="it.*?</article>\s*)+', its, body, flags=re.S)
     body = re.sub(r'<p class="sp-more"><a href="([^"]+)"([^>]*)>(.*?)\s*→</a></p>', r'<a class="dlk" href="\1"\2>\3</a>', body)
     body = re.sub(r'<div class="kfol"><p>(.*?)</p>(.*?)</div>', lambda m: f'<p class="dhint ksns">{m.group(1)} ' + re.sub(r'<a ', '<a class="ksl" ', m.group(2)) + '</p>', body, flags=re.S)

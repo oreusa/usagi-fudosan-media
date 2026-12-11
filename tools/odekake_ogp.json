@@ -27,7 +27,7 @@
 "desc": "",
 "img": "",
 "site": "awaji-botanicalgarden.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://biwako-otsukan.jp/": {
 "desc": "きらめく琵琶湖とイングリッシュガーデンに囲まれた、歴史ある旧琵琶湖ホテル本館のびわ湖大津館です。",
@@ -52,6 +52,12 @@
 "img": "https://storage.googleapis.com/production-os-assets/assets/514a9425-eeaa-4c72-9fb8-e2f5f59561e9",
 "site": "ENLIGHTENMENT JAPAN",
 "tried": "2026-12-05"
+},
+"https://event.city.kobe.lg.jp/event/tl1qg9Db8akbEh9Xc4Pr": {
+"desc": "＜１月30日（土）おまつり編＞ 御影倶楽部の手すき紙お面を、塗ったり貼ったり自分流にアレンジ ハギレや紙袋で衣装作りもしよう！ ＜２月１日（月）～28日（日）お面ギャラリー編＞ 三ノ宮～元町地下道沿いのギャラリーに、鬼のお面がずらり並びます",
+"img": "https://image.event-kobe.work/v2/main/public%2Fitems%2Ftl1qg9Db8akbEh9Xc4Pr%2Fimagemain%2Fmain.JPG",
+"site": "おでかけKOBE | 神戸市イベントサイト",
+"tried": "2026-12-11"
 },
 "https://event.nsa.pref.nara.jp/events/01M8R5YMDXKA19N41KEWAQXG4B": {
 "desc": "当サイトは、県をはじめとした公的機関や民間団体等のホームページ及びソーシャルネットワーキングサービス等によりＷｅｂ上で掲載・発信されている、奈良県内のイベント情報を自動的に集約し、奈良県民や県外からの観光客等がアクセスしやすいサイトとして提供することで、奈良県で開催されるイベント情報の効率的な周知を目的に開設しております。 なお、自動集約にあたってはＡＩ技術を活用し、機械的に収集しているものとなりますので、このサイトに掲載されているイベント情報は必ずしも奈良県が推奨しているものとは限りません。",
@@ -151,7 +157,7 @@
 "desc": "",
 "img": "",
 "site": "hosotsuji-ihee-museum.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://illuminagegroup.com/ja/events/osaka": {
 "desc": "大阪城イルミナージュ2026は大阪城西の丸庭園で2026年11月20日〜2027年2月14日に開催。テーマは「天下一統 光の章」。大阪城天守閣を背景に、豊臣秀吉の物語をLEDとネオンで描く歴史イルミネーション。",
@@ -207,6 +213,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=9217": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/9217-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-10"
+},
 "https://ja.kyoto.travel/specialopening/winter/": {
 "desc": "第61回「京の冬の旅」では、「寛永行幸・寛永文化」と北野天満宮で行われる25年に一度の「半萬燈祭」を記念して「京の天神さん」をテーマに、「京の冬の旅」初公開の文化財など15ヶ所で、普段は見学できない庭園、仏像、襖絵、建築など様々な文化財が期間限定で特別公開されます。",
 "img": "https://ja.kyoto.travel/img/ogp/ogp_specialopening-winter.jpg",
@@ -239,7 +251,7 @@
 },
 "https://katsuo-ji-temple.or.jp/autumn/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://keyaki-light-parade.jp/": {
 "desc": "今年は点灯エリアも拡大。全長約3.5km、約500本の街路樹を彩る「世界一のイルミネーションストリート」が誕生！",
@@ -281,13 +293,13 @@
 "desc": "",
 "img": "",
 "site": "koka-skr.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://kyoto-seika.ac.jp/news/2026/pn05ej000000z58g-att/news_2026.11.20-2.pdf": {
 "desc": "",
 "img": "",
 "site": "kyoto-seika.ac.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://kyourinbo.jimdofree.com/": {
 "desc": "きょうりんぼう 聖徳太子創建の寺院 紅葉の名所 小堀遠州作の名勝庭園 紅葉ライトアップ開催",
@@ -449,7 +461,7 @@
 "desc": "",
 "img": "",
 "site": "ncmoa.art",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://nesta.co.jp/event/580/": {
 "desc": "大自然を舞台にしたアクティビティをはじめ、手ぶらで楽しめる本格BBQ、天然温泉、プールなど日帰りでも宿泊でも楽しめる大自然の冒険テーマパークです。",
@@ -597,7 +609,7 @@
 },
 "https://totteoki.kyoto.travel/events/12138/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://tove-moomins.exhibit.jp/": {
 "desc": "神戸市立博物館にて2026年10月10日（土）～12月13日（日）開催",
@@ -613,7 +625,7 @@
 },
 "https://umedameetsheart.com/": {
 "err": "<urlopen error [Errno -3] Temporary failure in name resolution>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://umie.jp/news": {
 "desc": "神戸ハーバーランド 大型商業施設「ウミエ」",
@@ -625,7 +637,7 @@
 "desc": "",
 "img": "",
 "site": "wakayamajo.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.abenoharukas-300.jp/": {
 "desc": "地上300m超高層ビル「あべのハルカス」公式サイト。（大阪市阿倍野区）｜百貨店・展望台・美術館・ホテルなど多彩な店舗が出店",
@@ -641,7 +653,7 @@
 },
 "https://www.afpbb.com/articles/-/3648165": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.aham.jp/exhibition/future/lucie_rie/": {
 "desc": "20世紀を代表する陶芸家ルーシー・リー（1902-1995）は、19歳の時に轆轤(ろくろ)と出合い陶芸の道へと進みます。それ以来、彼女の尽きない探究心から生まれた優美なかたちと豊かな色彩表現は、ウィーンからロンドンに渡り活動を続けるなかで洗練を極め、新しい造形世界を人々に提示しました。本展は、今もなお私たちを魅了してやまない彼女の作陶の軌跡を、それぞれの地で出会った人やもの、さらに東洋との関わりを交えながら紐解きます。",
@@ -719,13 +731,13 @@
 "desc": "",
 "img": "",
 "site": "city.asago.hyogo.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.city.daito.lg.jp/soshiki/56/65351.html": {
 "desc": "",
 "img": "",
 "site": "city.daito.lg.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.city.himeji.lg.jp/kanko/0000033468.html": {
 "desc": "令和8年10月に開館する大和工業アリーナ姫路の記念事業についてお知らせします。",
@@ -773,7 +785,7 @@
 "desc": "",
 "img": "",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.city.kusatsu.shiga.jp/kusatsujuku/honjin/honjin_2026winter.html": {
 "desc": "",
@@ -791,11 +803,11 @@
 "desc": "",
 "img": "",
 "site": "city.sakurai.lg.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html": {
 "desc": "天理の冬を彩る風物詩「光の祭典」をが天理駅西側の田井庄池公園を会場として今年も開催します。県下最大級のイルミネーションが天理のまちを鮮やかに彩る様子をお楽しみください。イベント初日の12月6日(日曜日)はオープニングイベントと点灯式（注）を行います。（注）雨天の場合は中止 開催日時：令和8年12月6日(日曜日)から令和9年1月16日(土曜日)開催場所：田井庄池公園関連リンク先：天理市商工会 https://tenshoko.com問合せ先：産業振興課（電話番号：0743-63-1001 内線286）",
@@ -831,7 +843,7 @@
 "desc": "",
 "img": "",
 "site": "eco-hyogo.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.eikando.or.jp/lp/2026/index.html": {
 "desc": "浄土宗西山禅林寺派総本山永観堂禅林寺 秋の永観堂 特別寺宝展 11月11日から12月6日 京都 紅葉も見どころ 夜もライトアップで見学できます。",
@@ -865,7 +877,7 @@
 },
 "https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/": {
 "err": "'ascii' codec can't encode character '\\u7b2c' in position 11: ordinal not in ran",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/": {
 "desc": "「大ゴッホ展」を2025年から、神戸・福島・東京で開催します。オランダのクレラー＝ミュラー美術館のコレクションから、フィンセント・ファン・ゴッホ（1853〜1890）の作品を中心に紹介する展覧会です。",
@@ -883,7 +895,7 @@
 "desc": "",
 "img": "",
 "site": "hakodateyama.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.hankyu-dept.co.jp/honten/event/": {
 "desc": "大阪・梅田の阪急百貨店、阪急うめだ本店の英国フェアやハワイフェアなど海外フェアや、北海道や九州など日本各地の物産展のほか催し・イベントスケジュールをお届け。9階 催場、祝祭広場、阪急うめだホール、1階 コトコトステージ11など。",
@@ -911,15 +923,15 @@
 },
 "https://www.hepfive.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.herbis.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.hhp.co.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.hidenaga-yamatokoriyama.jp/exhibition/": {
 "desc": "「豊臣兄弟！大和郡山 大河ドラマ館」のご案内と、歴史が息づくまちの魅力を発信する、奈良県大和郡山市の公式サイトです。",
@@ -971,7 +983,13 @@
 },
 "https://www.hyakusaiji.jp/": {
 "err": "<urlopen error [Errno 111] Connection refused>",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
+},
+"https://www.hyogo-vplaza.jp/c2/collabonet_event/collabonet-132840.html": {
+"desc": "●内容 親子で気軽に雪遊びやスキーを体験できるバスツアーです。 たつの市龍野町の兵庫県龍野庁舎発着で宍粟市のちくさ高原スキー場へ。一番低いところでも標高約９００ｍ、最新の降雪機を備えたゲレンデや、安心して雪遊びが楽しめるエリアで親子いっしょに雪の世界を楽しみましょう！貸切バスだから行き帰りの急な雪道の運転も安心です。 スキー場での楽しみ方は３通り。経験者向けのスキー教室、未経験者向けのスキー教室、そり滑りや雪合戦などの雪遊び及び観覧の中からお選びいただけます。 ●開催日時 令和９年２月６日（土） 8:10～17:00（受付8:00） ●行先 ちくさ高原スキー場（宍粟市千種町西河内1047-21",
+"img": "https://www.hyogo-vplaza.jp/media/002/202611/HP用ニシーとハリー(雪遊び）.jpg",
+"site": "ひょうごボランタリープラザ／コラボネットひょうご",
+"tried": "2026-12-10"
 },
 "https://www.illumi.rb-tawada.com/": {
 "desc": "関西最大級規模を誇る自然派イルミネーション『HIKARIUM』が今年も開幕！光の魔法が満ちる、冬のファンタジーガーデン。",
@@ -995,7 +1013,7 @@
 "desc": "",
 "img": "",
 "site": "jonangu.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.kaiyukan.com/": {
 "desc": "大阪にある世界最大級の水族館「海遊館」。大きなジンベエザメたちが悠々と泳ぐ巨大な水槽や、自然を体感するエリアなどで、たくさんの感動に出会えます。ダイナミックな太平洋をめぐる旅へ出かけましょう。",
@@ -1013,13 +1031,13 @@
 "desc": "",
 "img": "",
 "site": "keihan.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf": {
 "desc": "",
 "img": "",
 "site": "keihan.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.kintetsu-g-hd.co.jp/culture/shohaku/exhibition/uemura-shoko-25th-memorial/": {
 "desc": "松伯美術館では上村松園・松篁・淳之三代にわたる作品を中心に、日本画の普及、作家の育成を図るため、特別展や公募展等の展覧会を定期的に開催しています。出品作品は、都合により変更する場合があります。",
@@ -1097,19 +1115,19 @@
 "desc": "",
 "img": "",
 "site": "kodaiji.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.kodaiji.com/entoku-in/": {
 "desc": "",
 "img": "",
 "site": "kodaiji.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.kodaiji.com/saiji.html": {
 "desc": "",
 "img": "",
 "site": "kodaiji.com",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.koyasan.or.jp/sp/news/2026/10/14/7626/": {
 "desc": "高野山真言宗 総本山金剛峯寺の公式ウェブサイトです。令和5年（2023年）は宗祖弘法大師空海御生誕1250年の記念するべき年です",
@@ -1149,7 +1167,7 @@
 },
 "https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.kyoto-station-building.co.jp/events/ksb-christmas/": {
 "desc": "京都駅ビル公式サイト。京都駅ビルのカフェやレストランなどのグルメ情報や、イベント情報、駐車場、周辺案内など最新情報をご紹介！",
@@ -1195,13 +1213,13 @@
 },
 "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html": {
 "err": "The read operation timed out",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.momak.go.jp/Japanese/exhibitionarchive/2026/468.html": {
 "desc": "",
 "img": "",
 "site": "momak.go.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.momaw.jp/exhibit/2026col_painting_sculpture/": {
 "desc": "「ジョージ・シーガル《煉瓦の壁ぞいに歩く男》から」と「和歌山ゆかりの画家と彫刻家を中心に」の2つのコーナーにて、作品を紹介しています。 エントランスホールでは、2016年に収蔵した國府理《ROBO Whale》を収蔵以来初公開。",
@@ -1219,13 +1237,13 @@
 "desc": "",
 "img": "",
 "site": "nabunken.go.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.nankai.co.jp/news/261030.html": {
 "desc": "",
 "img": "",
 "site": "南海電気鉄道株式会社",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.nankai.co.jp/traffic/digital/nazotoki_2026.html": {
 "desc": "南海電鉄の鉄道情報。列車運行状況、ダイヤ検索、路線図、関西空港アクセスガイド、特急券、お得なきっぷ、バリアフリー情報などをご紹介しています。",
@@ -1287,6 +1305,12 @@
 "site": "グランスノー奥伊吹",
 "tried": "2026-12-05"
 },
+"https://www.oml.city.osaka.lg.jp/key/2026/67_2026110104.html": {
+"desc": "",
+"img": "",
+"site": "oml.city.osaka.lg.jp",
+"tried": "2026-12-10"
+},
 "https://www.omochaoukoku.com/tojoko/": {
 "desc": "お子様の笑顔に出会う！「東条湖おもちゃ王国公式サイト」へよこそ！0歳から遊べるおもちゃのテーマパーク！見て触れて体験できる「おもちゃのお部屋」や遊園地デビューもおまかせの「アトラクション」に、夏は人気の大レジャープールもオープン！",
 "img": "",
@@ -1295,7 +1319,7 @@
 },
 "https://www.osaka-airport.co.jp/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.osaka-art-museum.jp/special_exhibition/mindai": {
 "desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
@@ -1307,17 +1331,17 @@
 "desc": "",
 "img": "",
 "site": "京都府",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.pref.nara.jp/67882.htm": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.pref.nara.lg.jp/n008/p164026.html": {
 "desc": "",
 "img": "",
 "site": "奈良県",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.pref.nara.lg.jp/n046/p107032.html": {
 "desc": "",
@@ -1335,19 +1359,19 @@
 "desc": "",
 "img": "",
 "site": "pref.nara.lg.jp",
-"tried": "2026-12-07"
+"tried": "2026-12-10"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o070080/prs_51258.html": {
 "desc": "",
 "img": "",
 "site": "大阪府",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o120130/prs_51036.html": {
 "desc": "",
 "img": "",
 "site": "大阪府",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.pref.osaka.lg.jp/o120180/senshunm/tyokubaijo/nazo_event/event.html": {
 "desc": "南大阪地域に隠された数々の謎。手がかりをもとに謎を解き、物語を進めながら地域を巡る謎解きゲームです。あなたはすべての謎を解き明かし、ゴールにたどり着くことができるでしょうか。 ぜひこの機会に、南大阪地域の魅力を体感しながら謎解きの冒険をお楽しみください。",
@@ -1359,13 +1383,13 @@
 "desc": "",
 "img": "",
 "site": "滋賀県",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.premiumoutlets.co.jp/kobesanda/information/": {
 "desc": "",
 "img": "",
 "site": "premiumoutlets.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.rokkosan.com/greenia/pickup/special/6031/": {
 "desc": "「六甲山アスレチックパークGREENIA」のお知らせイベント情報などや、フィッシャーズ監修のアスレチックについてなど、ピックアップした情報を紹介",
@@ -1441,7 +1465,7 @@
 },
 "https://www.tennoji-park.jp/event/detail/dd2f82b9-280e-4e35-92e6-39564f794961": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.tenryuji.com/": {
 "desc": "臨済宗大本山「天龍寺」の公式ホームページです。天龍寺の参拝・交通案内、境内・山内案内、行事案内などを掲載しています。天龍寺は京都屈指の観光地、嵯峨嵐山に建つ臨済宗の禅刹。曹源池庭園は、国の史跡・特別名勝第一号に指定され、1994年世界文化遺産に登録されてます。",
@@ -1545,6 +1569,18 @@
 "site": "和歌山県公式観光サイト",
 "tried": "2026-12-05"
 },
+"https://www.wakayama-kanko.or.jp/events/detail_3977.html": {
+"desc": "新年を迎え、多くの人が初詣に訪れます",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3977/3977_1_l.jpg",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-09"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3978.html": {
+"desc": "新年を迎え、多くの人が初詣に訪れます。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3978/3978_1_l.jpg",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-09"
+},
 "https://www.wakayama-kanko.or.jp/events/detail_4396.html": {
 "desc": "和歌山県南東部、熊野灘沿岸地域（新宮市・那智勝浦町・太地町・串本町）の捕鯨文化についてのストーリー、「鯨とともに生きる」が日本遺産に認定されてから今年で10周年を迎えたことを記念し、2026年8月1日より「『鯨とともに生きる』周遊スタンプラリー」…",
 "img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/4396/4396_1_l.jpg",
@@ -1579,13 +1615,13 @@
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.westjr.co.jp/press/article/2026/09/30/items/260930_00_press_lucuasouth.pdf": {
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-08"
+"tried": "2026-12-11"
 },
 "https://www.yabu-kankou.jp/sightseeing/hachikougen-ski": {
 "desc": "標高1,221ｍの鉢伏山（はちぶせやま）中腹に開けたスキー場。全てのコースが見渡せるワイドなビッグゲレンデ。山頂部分からはハチ北高原スキー場に接続。中央ペアリフト沿いのスノーパーク「ＴＨＥ ＰＡＲＫＳ」は関西最大級。初心...",

@@ -92,7 +92,19 @@ def std(seg, rv, ac):
         h = take("初売り"); ryo = take("福袋"); used.add("閉店時刻")
         x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
-        if known(rv.get("閉店時刻")): jikan = (jikan + "・" if jikan else "") + "閉店 " + rv["閉店時刻"]
+        # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
+        if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
+        # 12/11 初売りの欄が「未確認」の店が8割（年始の営業時間だけ分かっている）→「いつ・時間：まだ確かめられていない」と出て空に見えた。
+        # 初売り＝新年の最初の営業日なので、公式の年始の営業（元日・1/2 の欄）から言える時だけ言う。言えない形は今のまま
+        g12 = rv.get("元日・1/2", "")
+        if not re.search(r"\d", h) and known(g12) and re.search(r"\d", g12):
+            if re.match(r"\s*(?:1/1〜3|1/1〜1/3|三が日)[^、。]{0,6}(?:休|休業|休館)", g12) and re.search(r"1/4", g12): itsu = "1/4から（1/1〜3は休み）"
+            elif re.match(r"\s*(?:2027/)?1/1・2[^、。]{0,6}(?:休|休業|休館)", g12) and re.search(r"1/3", g12): itsu = "1/3から（1/1・2は休み）"
+            elif re.match(r"\s*(?:(?:2027/)?1/1|12/\d\d)〜(?:1/)?3[^、。（]{0,4}(?:休|休業|休館)", g12): itsu = "1/4から（1/1〜3は休み）" if re.search(r"1/4", g12) else "1/4以降（1/1〜3は休み）"
+            elif re.match(r"\s*1/1(?:・2|〜3)?[\sは]*(?:物販|専門店|全館)?[\s]*\d{1,2}:\d\d", g12): itsu = "元日（1/1）から営業"
+            elif re.match(r"\s*(?:元日|元旦|1/1)(?!〜)[^、。]{0,8}(?:休|休業|休館)", g12) and re.search(r"1/2[^、。]{0,12}(?:\d{1,2}:\d\d|通常|から|営業)", g12): itsu = "1/2から（元日は休み）"
+            elif re.match(r"\s*(?:元日|元旦|1/1)(?:〜(?:1/)?[23])?[\s：:は]*(?:\d{1,2}:\d\d|通常営業|営業)", g12) and not re.match(r"[^、。]*休", g12): itsu = "元日（1/1）から営業"
+            if itsu != h: jikan = g12; used.add("元日・1/2")
         yoyaku = clause(ryo, r"予約|抽選|整理券|申込")
     if not yoyaku:
         y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
@@ -115,7 +127,8 @@ def lead(seg, h1, pf, rows):
         v = re.sub(r"（ほかは公式で確認）", "", v)
         v = re.sub(r"^[はがもを：:・、\s]+", "", v).strip()  # 「時間はは」防止（値が「は全館…」で始まる時）
         if len(v) <= 32: return v
-        c = re.split(r"[、。]", v)[0]
+        c = re.split(r"[、。]", re.sub(r"（[^）]*）", "", v))[0]  # 12/11 かっこの中の「、」で切れて「（地下1階・1〜8階。」になっていた → かっこは外してから切る
+        c = re.sub(r"（[^）]*$", "", c).strip()
         return c if len(c) <= 32 else ""
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
@@ -155,7 +168,7 @@ def cal(seg, h1, pf, rows, url, path):
 def faq(seg, h1, rows):
     d = dict(rows); qa = []
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
-    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(("いつ開かれる？", d["いつ"]))
+    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append((f"{h1}の初売りはいつから？" if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
     if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
     if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))
@@ -268,3 +281,11 @@ for seg in SEGS:
             if s != s0:
                 open(p, "w", encoding="utf-8").write(s); n += 1
 print(f"1件ページの形をそろえた {n}ページ")
+# 12/11 切れた公式リンク（404）の差し替え（同じフォルダに linkfix.py がある時だけ＝関西。関東は data/link-fix.json を page.py が使う）
+try:
+    _lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "linkfix.py")
+    if os.path.exists(_lf):
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("linkfix", _lf); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.main(R)
+except Exception as _e:
+    print("linkfix できなかった", _e)

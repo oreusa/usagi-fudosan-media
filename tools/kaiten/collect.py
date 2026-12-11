@@ -207,7 +207,8 @@ def from_release(u, t, pub, h):
     if not n:
         return None
     pt = re.sub(r"【[^】]*】|\[[^\]]{1,12}\]|［[^］]{1,12}］|\s+", " ", t).strip()
-    pt = pt if len(pt) <= 80 else pt[:79] + "…"
+    if len(pt) > 110:  # 12/11 前は79字で切って「…」＝途中で切れた文がページに出ていた → 句の切れ目で切り「…」を付けない
+        pt = re.sub(r"[、｜| ！!。][^、｜| ！!。]*$", "", pt[:110]) or pt[:110]
     # 11/20 「【所在地】〒…」の書き方で「】」が先頭に残っていた（食の3重丸）→ 先頭・末尾のかっこと記号を落とす
     pl = pl.lstrip(" 】」）]：:・、").rstrip(" ：:・、"); tm = tm.lstrip(" 】」）]：:・、").rstrip(" ：:・、。")
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": (pl + ("・" + st if st and st not in pl else ""))[:70],
@@ -216,6 +217,8 @@ def from_release(u, t, pub, h):
         x["end"] = ds[1].isoformat()
     if re.search(r"リニューアル", t):
         x["sub"] = "リニューアル"
+    # 12/11 お店ではない「オープン」（検定・サイト・オンラインの店）が開店として載り、速報の列にも入った → 載せない
+    if re.search(r"検定|オンライン(?:ストア|ショップ)|ECサイト|(?:公式|特設|Web|WEB|ウェブ)サイト(?:を|が)?(?:オープン|公開|開設)|無料公開|ベータ版|β版", x["n"] + " " + x["pt"]): print("お店ではない", x["n"]); return None
     return x
 
 
@@ -416,8 +419,10 @@ def main():
             print("ERR", nm, str(e)[:120])
             a = []
         # 同じ店（店名と日付）が別の元から2回入らないように
-        keys = {(x["n"], x["d"]) for x in items}
-        a = [x for x in a if (x["n"], x["d"]) not in keys]
+        # 12/10 空白ちがい（「羽釜ご飯穂のか」と「羽釜ご飯 穂のか」）でも同じ店＝毎時の回が消し、ここが足し直すのをくり返していた
+        nk = lambda x: (re.sub(r"\s", "", x["n"]), x["d"])
+        keys = {nk(x) for x in items}
+        a = [x for x in a if nk(x) not in keys]
         items += a
         got[nm] = len(a)
     data["items"] = items

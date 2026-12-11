@@ -9,7 +9,7 @@ var S_=window.SHIN,$=S_.$,$$=S_.$$,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,RM=
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
-/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?img(x):"/assets/ph/m/"+x.im}
+/* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?px(img(x)):"/assets/ph/m/"+x.im}/* 12/10 owner「画像の読み込み遅い」：PR TIMES の発表の絵（prcdn.freetls.fastly.net/release_image）は幅2000px・約200KBのまま出ていた（表示は幅108〜232）→ PR TIMES の幅の指定で720に */function px(u){return /\/release_image\//.test(u)&&/[?&]width=/.test(u)?u.replace(/width=\d+/,"width=720").replace(/height=\d+/,"height=720"):u}
 function left(e){var n=diff(TD,e);return n<=0?"きょうまで":n<=7?"あと"+n+"日":md(e)+"まで"}
 function yen(u){return (u>=100?Math.round(u).toLocaleString("ja-JP"):(Math.round(u*10)/10).toString())+"円"}
 function btns(a,b){return '<p class="c3b"><a class="f" href="'+a[1]+'">'+esc(a[0])+'</a>'+(b?'<a href="'+b[1]+'">'+esc(b[0])+'</a>':'')+'</p>'}
@@ -114,6 +114,13 @@ function fix(){var ka=document.querySelector('.sod[href="/okaimono"]'),kt=docume
   var md=new Date(new Date().getTime()+9*36e5).toISOString().slice(5,10);if(sd&&(md>="12-01"||md<="01-07")&&!document.getElementById("nxny")){
     var ny=(md>="12-01"&&md<="12-31"?[["/furusato","ふるさと納税 あと"+(32-(+md.slice(3)))+"日","今年の分は12/31まで"]]:[]).concat(md>="12-01"&&md<="12-25"?[["/present","クリスマスプレゼント","年齢と相手で選ぶ"]]:[]).concat(md>="12-01"&&md<="12-19"?[["/cake","クリスマスケーキの予約","締切の早い順・あと何日"]]:[]).concat([["/hatsuuri","初売り・福袋","お店ごとの初売りの日と時間"],["/nenmatsu","ごみ・役所の年末年始","収集の休みと窓口の休み"],["/hatsumode","初詣","混む時間・駐車場・屋台"],["/kawaru","道と電車が変わる日","開通・駅の出口・バス"]]);
     sd.insertAdjacentHTML("afterend",'<section class="nxmg" id="nxny"><style>#nxny .nyg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#nxny .nyg a:first-child:nth-last-child(odd){grid-column:1/-1}#nxny .nyg a{display:block;padding:14px 14px 12px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:14px;color:var(--ink);text-decoration:none;min-width:0}#nxny .nyg b{display:block;font:700 15px/1.35 var(--sans)}#nxny .nyg small{display:block;margin-top:4px;font:400 12px/1.45 var(--sans);color:var(--sub)}</style><h2>年末年始</h2><div class="nyg">'+ny.map(function(a){return '<a href="'+a[0]+'" data-k="入口かんたん｜年末年始"><b>'+a[1]+'</b><small>'+a[2]+'</small></a>'}).join("")+'</div></section>')}
+  /* 12/11 表紙比べ：7日の数で 表紙82表示のうち「おでかけ」12・「年末年始」8、「わたしの街（街を選ぶ）」は0〜3。スマホで わたしの街の板（250px）が分野の扉と年末年始を下へ押していた
+     → 半分の人だけ（tn_ab4）、まだ街を選んでいない時は わたしの街 を「もうすぐ開くお店」の下へ。12/18 に 扉＋年末年始の押し÷表示 で判定（勝ち＝全員・負け＝戻す） */
+  try{var a4=localStorage.getItem("tn_ab4");if(a4!=="0"&&a4!=="1"){a4=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab4",a4)}var q4=/[?&]hy=([01])/.exec(location.search);if(q4)a4=q4[1];
+    var me4=null;try{me4=JSON.parse(localStorage.getItem("tn_mine")||"null")}catch(e){}
+    if(a4==="1"&&!me4){var s4=document.getElementById("smn"),h4=document.querySelector(".sohi");if(s4&&h4&&h4.parentNode===s4.parentNode){h4.parentNode.insertBefore(s4,h4);s4.style.marginTop="22px"}}
+    if(!navigator.webdriver&&!window.__ab4){window.__ab4=1;var c4=function(t){try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：表紙比べ"+(a4==="1"?"B":"A")+"｜"+t)}catch(e){}};setTimeout(function(){c4("表示")},1500);
+      document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;if(t.closest(".sods a"))c4("扉");else if(t.closest("#nxny a"))c4("年末年始");else if(t.closest("#smn"))c4("わたしの街");else if(t.closest("#main a[href]"))c4("ほか")},true)}}catch(e){}
   return true}
 if(!fix()){var mo=new MutationObserver(function(){if(fix())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}
 })();

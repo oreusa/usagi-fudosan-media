@@ -340,6 +340,150 @@
    },
    "about_x": "11/13 owner「X も利用しろ」：X は Threads と別に1日6本（07・09・12・15・18・21）。主役は関西6府県の開店・閉店・新駅・工事・再開発の速報（公式発表で確かめた物）。本文にリンクなし・ハッシュタグは市と駅の2つまで。足りない日は路線の順位・催しで埋める。答え合わせ 11/21 朝（フォロワーの差）",
    "note": "11/23 オーナー「関東と関西、変わるのは場所だけ」：X の15時を関東と同じく9時台（09:30）へ。X は2本目に公式のお知らせとHPのリンク（関東と同じ）。12/4 指令（いちばん来た型 odekake の枠を1つ増やし来なかった型と入れ替え）：13:00 n8 は rank か odekake。12/8〜 家の道（実家・空き家で迷う40〜60代へ・8本の続きもの）を火・金の20:00 n9 に（days＝曜日・月0）。関東も同じ枠"
+  },
+  {
+   "from": "2027-01-01",
+   "to": "2027-12-31",
+   "slots": {
+    "n1": {
+     "time": "07:00",
+     "type": [
+      "rank"
+     ],
+     "x": false
+    },
+    "x07": {
+     "time": "07:00",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    },
+    "S1": {
+     "time": "08:00",
+     "type": [
+      "jikka",
+      "kaitai"
+     ],
+     "x": false
+    },
+    "n2": {
+     "time": "09:00",
+     "type": [
+      "odekake"
+     ],
+     "x": false
+    },
+    "x09": {
+     "time": "09:00",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    },
+    "x0930": {
+     "time": "09:30",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    },
+    "n3": {
+     "time": "12:00",
+     "type": [
+      "dekiru"
+     ],
+     "x": false
+    },
+    "x12": {
+     "time": "12:00",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    },
+    "n8": {
+     "time": "13:00",
+     "type": [
+      "rank",
+      "odekake",
+      "dekiru"
+     ],
+     "x": false
+    },
+    "n5": {
+     "time": "15:00",
+     "type": [
+      "odekake"
+     ],
+     "x": false
+    },
+    "n6": {
+     "time": "18:00",
+     "type": [
+      "dekiru"
+     ],
+     "x": false
+    },
+    "x18": {
+     "time": "18:00",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    },
+    "n9": {
+     "time": "20:00",
+     "type": [
+      "iedo"
+     ],
+     "x": false,
+     "days": [
+      1,
+      4
+     ]
+    },
+    "n7": {
+     "time": "21:00",
+     "type": [
+      "hitoeki"
+     ],
+     "x": false
+    },
+    "x21": {
+     "time": "21:00",
+     "type": [
+      "sokuhou",
+      "rank",
+      "odekake"
+     ],
+     "x": true,
+     "th": false,
+     "link": false
+    }
+   },
+   "about_x": "11/13 owner「X も利用しろ」：X は Threads と別に1日6本（07・09・12・15・18・21）。主役は関西6府県の開店・閉店・新駅・工事・再開発の速報（公式発表で確かめた物）。本文にリンクなし・ハッシュタグは市と駅の2つまで。足りない日は路線の順位・催しで埋める。答え合わせ 11/21 朝（フォロワーの差）",
+   "note": "11/23 オーナー「関東と関西、変わるのは場所だけ」：X の15時を関東と同じく9時台（09:30）へ。X は2本目に公式のお知らせとHPのリンク（関東と同じ）。12/4 指令（いちばん来た型 odekake の枠を1つ増やし来なかった型と入れ替え）：13:00 n8 は rank か odekake。12/8〜 家の道（実家・空き家で迷う40〜60代へ・8本の続きもの）を火・金の20:00 n9 に（days＝曜日・月0）。関東も同じ枠"
   }
  ],
  "base": {

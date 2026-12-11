@@ -114,7 +114,10 @@ h1{margin-top:14px;font:800 ${hs+12}px/1.28 "Shippori Mincho B1",serif;letter-sp
 ${x.lead?`<div class="ld">${esc(x.lead)}</div>`:''}<div class="sp"></div>
 ${x.big||kv.length?`<div class="bx">${x.big?`<div class="d"><b>${bigTxt}</b><span>${esc(x.unit||'')}</span></div>`:''}<div class="c">${kv.slice(0,3).map(r=>`<div><i>${esc(r[0])}</i>${esc(r[1])}</div>`).join('')}</div></div>`:''}
 <div class="ft" style="margin-top:14px"><span>${esc(q)}</span><span>TOWN NOTE</span></div></div>`}
-  if(S==='sign'){const sg=x.sign||{};
+  if(S==='sign'){const R0=x.rows||[],st=r=>String((r||[])[1]||'').replace(/^\d+位\s*/,'');
+    // 看板の名前が無い時は1位の駅を看板に（空の看板を出さない・となりの駅は本当の並びでないので書かない）
+    const sg=x.sign||(R0.length?{line:x.line||'',name:st(R0[0])}:{});
+    const nmL=[...String(sg.name||'')].length,nmF=Math.min(72,Math.floor(440/Math.max(nmL,1)));
     css=`body{background:linear-gradient(180deg,#DCE6F2 0,#EEF2F7 55%,#C9D3DF 100%);color:#1d1d1f}
 .w{position:absolute;inset:0;padding:30px 28px 26px;display:flex;flex-direction:column}
 .hd{display:flex;align-items:center;gap:10px;font:700 12.5px Inter;letter-spacing:.3em}.hd img{width:34px;height:34px;border-radius:50%}
@@ -122,7 +125,7 @@ ${x.big||kv.length?`<div class="bx">${x.big?`<div class="d"><b>${bigTxt}</b><spa
 .sg{margin-top:14px;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(30,50,80,.22),0 0 0 6px #fff,0 0 0 8px #9AA8B8;overflow:hidden}
 .sg .tp{padding:20px 0 12px;text-align:center}
 .sg .tp small{display:block;font:700 13px "Noto Sans JP";opacity:.55;letter-spacing:.3em}
-.sg .tp b{display:block;font:900 72px/1.1 "Zen Kaku Gothic New","Noto Sans JP";letter-spacing:.08em;white-space:nowrap}
+.sg .tp b{display:block;font:900 ${nmF}px/1.1 "Zen Kaku Gothic New","Noto Sans JP";letter-spacing:.08em;white-space:nowrap}
 .sg .ln2{height:14px;background:linear-gradient(90deg,${c0},${c1})}
 .sg .nb{display:flex;justify-content:space-between;padding:10px 16px;font:700 15px "Noto Sans JP";white-space:nowrap}
 h1{margin-top:22px;font:800 ${hs-4}px/1.4 "Noto Sans JP";letter-spacing:.01em}h1 em{color:${c0}}
@@ -131,8 +134,8 @@ h1{margin-top:22px;font:800 ${hs-4}px/1.4 "Noto Sans JP";letter-spacing:.01em}h1
 .sp{flex:1}.cap{font-size:10.5px;opacity:.6;margin-top:8px}.lm{margin-top:10px;width:484px;height:150px}
 .q{margin-top:12px;height:44px;border-radius:99px;background:#111114;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;font-size:12.5px;font-weight:700;white-space:nowrap}.q i{font-style:normal;width:30px;height:30px;border-radius:50%;background:${c0};display:grid;place-items:center;font:800 15px Inter}`;
     bodyH=`<div class="w"><div class="hd"><img src="${ctx.logo.d}">${esc(ctx.brand)}</div>
-<div class="ey">${esc(en)}　·　${esc(x.pill||'')}</div>
-<div class="sg"><div class="tp"><small>${esc(sg.line||'')}</small><b>${esc(sg.name||'')}</b></div><div class="ln2"></div><div class="nb"><span>← ${esc(sg.left||'')}</span><span>${esc(sg.right||'')} →</span></div></div>
+<div class="ey">${esc(en)}${x.pill&&!String(en).includes(x.pill)?`　·　${esc(x.pill)}`:''}</div>
+<div class="sg"><div class="tp"><small>${esc(sg.line||'')}</small><b>${esc(sg.name||'')}</b></div><div class="ln2"></div>${sg.left||sg.right?`<div class="nb"><span>${sg.left?`← ${esc(sg.left)}`:''}</span><span>${sg.right?`${esc(sg.right)} →`:''}</span></div>`:'<div style="height:12px"></div>'}</div>
 <h1>${lines(x.head)}</h1>
 ${sg.vals?(()=>{const V=[[sg.left,sg.vals[0]],[sg.name,sg.vals[1],1],[sg.right,sg.vals[2]]],nv=V.map(v=>+String(v[1]).replace(/[^\d]/g,'')||0),mx=Math.max(...nv,1);
   return `<svg class="lm" viewBox="0 0 484 150"><line x1="40" y1="62" x2="444" y2="62" stroke="#9AA8B8" stroke-width="8" stroke-linecap="round"/><line x1="40" y1="62" x2="444" y2="62" stroke="${c0}" stroke-width="4" stroke-linecap="round"/>${V.map((v,i)=>{const cx=[70,242,414][i],rr=Math.max(9,Math.round(Math.sqrt(nv[i]/mx)*44));return `<circle cx="${cx}" cy="62" r="${rr}" fill="${v[2]?c0:'#fff'}" stroke="${c0}" stroke-width="4"${v[2]?` style="filter:drop-shadow(0 0 10px ${c0}88)"`:''}/><text x="${cx}" y="128" text-anchor="middle" font-family="Noto Sans JP" font-weight="800" font-size="${v[2]?17:14}" fill="#1d1d1f">${esc(v[0])}</text><text x="${cx}" y="147" text-anchor="middle" font-family="Inter" font-weight="700" font-size="${v[2]?15:13}" fill="${v[2]?c0:'#6e6e73'}">${esc(v[1])}</text>`}).join('')}</svg>`})():`<div class="rw">${(x.rows||[]).slice(0,3).map(r=>`<div class="${r[3]?'me':''}"><small>${esc(r[1])}</small><b>${esc(r[2])}</b></div>`).join('')}</div>`}
