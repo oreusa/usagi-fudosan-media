@@ -59,3 +59,6 @@ for site, path in (("関西", KS), ("関東", KT)):
         if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
             pass
 print("\n".join(bad) if bad else "○ 穴さがし：0（全ページ・開店のデータ）")
+if not A[1] and os.path.isdir("/tmp/akari/.git"):   # 手元で作り直した関東の開店ページを戻す（次の回の checkout を止めない）
+    import subprocess
+    subprocess.run("git checkout -q -- site data 2>/dev/null; git clean -qfd site/kaiten 2>/dev/null", shell=True, cwd="/tmp/akari")
