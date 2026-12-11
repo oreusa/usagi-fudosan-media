@@ -8,6 +8,8 @@
 import os, re, glob, json, time, datetime, subprocess, urllib.request
 REPO = os.environ.get("GITHUB_REPOSITORY", ""); TOK = os.environ.get("GH_TOKEN", ""); DRY = os.environ.get("TOKEI_DRY") == "1"
 SELF = "tokei.yml"
+# 流さない物：ig-post-reel（中で時刻まで待つ作り。予定の回と手動の回が別々に待つと2本出るおそれ）・page（月の毎時の回が page_go.sh で流す）・newbiz（12/10 に止めた事業）
+SKIP = set((os.environ.get("TOKEI_SKIP") or "ig-post-reel.yml,page.yml,newbiz.yml").split(","))
 def api(method, path, body=None):
     req = urllib.request.Request("https://api.github.com/repos/" + REPO + path, method=method,
         data=json.dumps(body).encode() if body is not None else None,
@@ -41,7 +43,7 @@ def per_day(c): return len(c[0]) * len(c[1]) * (len(c[4]) / 7 if not c[6] else 1
 W = {}
 for wf in sorted(glob.glob(".github/workflows/*.yml")):
     s = open(wf, encoding="utf-8").read(); name = os.path.basename(wf)
-    if name == SELF or "workflow_dispatch" not in s: continue
+    if name == SELF or name in SKIP or "workflow_dispatch" not in s: continue
     cs = [parse(x) for x in re.findall(r"^\s*-\s*cron:\s*[\"']([^\"']+)[\"']", s, re.M)]; cs = [c for c in cs if c]
     if cs: W[name] = (cs, 24 * 60 / max(sum(per_day(c) for c in cs), 0.01))   # (cron, 周期の分)
 print("見る workflow:", ", ".join(f"{n}({p:.0f}分)" for n, (c, p) in W.items()), flush=True)
