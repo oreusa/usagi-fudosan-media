@@ -26,14 +26,18 @@ day = sys.argv[2] if len(sys.argv) > 2 else now.date().isoformat()
 bad, rows = [], []
 # 12/3 夜が「12/3 07:00 JST枠」と書くと日付が合わず「来ていない」になった（07:00 の回は来ていた）→ M/D の形も同じ日として読む
 _y, _mo, _d = day.split("-")
-DAYS = (day, f"{int(_mo)}/{int(_d)}")
+DAYS = (day, f"{int(_mo)}/{int(_d)}", _mo + _d)
+# 12/11 指示書 v3 から夜は「1211 07:00」「1211 0700」と書く → この形も同じ日として読む（07:00 の回が来ていたのに「来ていない」と出た）
 def same_day(l):
-    return day in l or re.search(r"(?<![\d/])" + DAYS[1] + r"(?![\d])", l) is not None
+    return day in l or re.search(r"(?<![\d/])" + DAYS[1] + r"(?![\d])", l) is not None or re.search(r"(?<!\d)" + DAYS[2] + r"(?!\d)", l) is not None
 def hm(l):
-    m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r")\s+(\d{1,2}):(\d\d)", l)
+    m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r"|(?<!\d)" + DAYS[2] + r")\s+(\d{1,2}):?(\d\d)(?!\d)", l)
     return int(m.group(1)) * 60 + int(m.group(2)) if m else None
 nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
+# 12/11 ROOM は 12/7 から GPT の審査で投稿止まり（既知）。【夜 ROOM 再開】が来るまで ROOM の × は出さない（毎時同じ警報が出て本物が埋もれる）
+ROOM_ON = any(l.lstrip('*# ').startswith('【夜 ROOM 再開】') for l in text.splitlines())
 for name, head, times in YOTEI:
+    if name.startswith('ROOM') and not ROOM_ON: continue
     got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and same_day(l)) if x is not None)
     # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
     miss, ok = [], 0
@@ -58,7 +62,7 @@ for l in text.splitlines():
         nr_items += max(1, len(re.findall(r"#\d{1,3}", l)))
 passed = sum(1 for t in YOTEI[0][2] if nowm >= int(t[:2]) * 60 + int(t[3:]) + YOYUU)
 need = 5 * passed if day >= "2026-12-02" else 0
-if (nowm >= 22 * 60 and nr_items < ROOM_MIN and day >= "2026-12-03") or nr_items < need:
+if ROOM_ON and ((nowm >= 22 * 60 and nr_items < ROOM_MIN and day >= "2026-12-03") or nr_items < need):
     bad.append(f"× 夜 ROOM載せた：{nr_items}件（{day}・うさぎの回 {passed}回ぶんの目安 {max(need, ROOM_MIN if nowm >= 22 * 60 else 0)}件。【夜 ROOM載せず】の理由を見て、その回に直す）")
 else:
     rows.append(f"○ 夜 ROOM載せた：{nr_items}件")
