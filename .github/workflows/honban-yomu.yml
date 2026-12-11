@@ -1,0 +1,36 @@
+name: honban-yomu
+# 12/12 本番読み：本番のページを本物のブラウザで開き、JS が動いた後の「見える字」を穴さがし（ana.py）・変さがし（hen.py）にかける。
+# 結果は probe 枝の shots/yomu/latest.txt（月の機械 ana.py が読む）。朝 8:20 と 夜 20:30（JST）。1件ページは回ごとに違う組。
+on:
+  workflow_dispatch:
+    inputs:
+      n: {description: "1件ページの数（サイトごと）", required: false, default: "70"}
+  schedule:
+    - cron: "20 23 * * *"
+    - cron: "30 11 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: honban-yomu
+jobs:
+  yomu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: |
+          node tools/honban_yomu.js /tmp/y https://kansai.townnote.app 関西 ${{ inputs.n || '70' }} || true
+          node tools/honban_yomu.js /tmp/y https://kanto.townnote.app 関東 ${{ inputs.n || '70' }} || true
+      - run: |
+          mkdir -p /tmp/y/関西 /tmp/y/関東
+          (cat /tmp/y/関西-log.txt /tmp/y/関東-log.txt 2>/dev/null
+           python3 tools/allcheck/ana.py /tmp/y/関西 /tmp/y/関東 /nonexistent /nonexistent | sed 's/^× 穴（/× 穴（本番・/'
+           python3 tools/allcheck/hen.py /tmp/y/関西 関西 | sed 's/^？ 変（/？ 変（本番・/'
+           python3 tools/allcheck/hen.py /tmp/y/関東 関東 | sed 's/^？ 変（/？ 変（本番・/') > /tmp/latest.txt 2>&1 || true
+          head -80 /tmp/latest.txt
+          git config user.name "yomu bot"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin probe; then git checkout -qfB probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rfq .; fi
+          mkdir -p shots/yomu && cp /tmp/latest.txt shots/yomu/latest.txt
+          git add -f shots/yomu/latest.txt && git commit -qm "honban-yomu" && for i in 1 2 3 4; do git pull -q --rebase origin probe 2>/dev/null || true; git push origin probe && break; sleep 7; done
