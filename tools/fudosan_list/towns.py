@@ -583,6 +583,7 @@ import ast as _ast_k, os as _os_k
 _kc = open(_os_k.path.join(_os_k.path.dirname(_os_k.path.abspath(__file__)), "..", "kaitai", "city.py"), encoding="utf-8").read()
 _ka = _kc.index("CITY = {"); K_SLUG = {k: v[0] for k, v in _ast_k.literal_eval(_kc[_ka + 7:_kc.index("\n}\n", _ka) + 2]).items()}
 J_CITY = [
+    ("丹波市", [("古く危ない空き家の解体の補助", "市が「特定空家等」と認めて指導した空き家が対象。危険度の判定100点以上は解体費の4/5・上限160万円（申し込みは2026年12月25日まで）。50点以上100点未満は1/4・上限50万円、附属の建物は1/5・上限20万円（どちらも2027年1月29日まで）。申し込みの前に市の事前調査が要ります。交付が決まる前に契約・着工しないこと。予算がなくなりしだい終了（市のページで確かめた・12/11）。", "受付中", "https://www.city.tamba.lg.jp/kurashi/sumai/jutaku_hojo/4927.html")]),
     ("寝屋川市", [("空き家の解体の補助", "解体費の4/5・上限50万円（1年以上空き家の木造住宅など・条件あり）。受付は2027年2月26日まで（予算がなくなりしだい終了）。", "受付中", "https://www.city.neyagawa.osaka.jp/kurashi/sumai_kenchiku/akiyacategory/13013.html"),
                   ("空き家・空き地バンク", "市の空き家バンクがあります。", "", "https://www.city.neyagawa.osaka.jp/kurashi/sumai_kenchiku/akiyabanku/15123.html")]),
     ("大東市", [("古く危ない空き家の解体の補助", "解体費などの4/5・戸建は上限80万円（木造・1年以上空き家などの条件あり）。令和8年度の新しい事前調査の申し込みは11月30日で終わりました。すでに事前調査の結果が届いた方だけ、届いてから30日以内かつ12月28日までに申し込めます。交付が決まる前に契約・着工しないこと（市のページの中身を夜が確かめた・12/3）。", "受付終了", "https://www.city.daito.lg.jp/site/iju/60868.html"),
