@@ -118,6 +118,12 @@ def write(name, title, cfg, data, js=None):
     desc = cfg.pop('desc', '')
     head = (f'<meta name="description" content="{html.escape(desc)}">' if desc else '') + \
         f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{SITE}/assets/og/{_ogsec(URL.get(name, "/shin/" + name))}.jpg"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
+    if name == 'cover':  # 12/11 表紙に「このサイトは何か」を機械に伝える印が無かった（Google は表紙を「読んだが登録しない」）。サイト名と運営・公式SNS だけ（事実のみ）
+        head += '<script type="application/ld+json">' + json.dumps([
+            {"@context": "https://schema.org", "@type": "WebSite", "name": "TOWN NOTE", "alternateName": ["タウンノート", "TOWN NOTE 関西"], "url": SITE + "/", "inLanguage": "ja",
+             "description": desc},
+            {"@context": "https://schema.org", "@type": "Organization", "name": "TOWN NOTE 編集部", "url": SITE + "/", "logo": SITE + "/assets/icon-192.png",
+             "sameAs": [x[1] for x in ((data.get("sns") if isinstance(data, dict) else None) or cfg.get("sns") or [])]}], ensure_ascii=False) + '</script>'
     page = (TPL.replace('__TITLE__', html.escape(title)).replace('__HEAD__', head).replace('__CFG__', J(cfg)).replace('__DATA__', J(data))
             .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
     # 11/20 検索の機械にも中身とリンクが見えるように、ページの下の「一覧」を HTML のまま（tools/shin/ix.py）
