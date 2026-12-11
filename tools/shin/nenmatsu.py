@@ -3,7 +3,7 @@
 「未確認」「不明」「未照合」「要確認」の区切りは書かず、全部消えた欄は「公式で確認」（カードの公式リンクへ）。"""
 import datetime, hashlib, os, re
 
-NG = re.compile(r"未確認|不明|未照合|要確認|確認中|断定|リンク先|を使用")
+NG = re.compile(r"未確認|不明|未照合|要確認|確認中|断定|リンク先|を使用|ではなく|通常案内")
 RAKUTEN_XMAS = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%2520%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F"
 RAKUTEN = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F"
 
