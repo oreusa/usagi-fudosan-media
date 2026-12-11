@@ -24,6 +24,11 @@ _yf = "links/kansai-yado-all.json" if os.path.exists("links/kansai-yado-all.json
 yado = json.load(open(_yf, encoding="utf-8")) if os.path.exists(_yf) else {}
 yado = {re.sub(r"\s+", "", k): v for k, v in yado.items()}
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
+_MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
+def _mmc(v):
+    if not isinstance(v, str) or not _MMEMO.search(v): return v
+    return "".join(x for x in re.split(r"(?<=。)", v) if x.strip() and not _MMEMO.search(x)).strip()
+MORE = {k: {a: _mmc(b) for a, b in v.items() if _mmc(b)} if isinstance(v, dict) else v for k, v in MORE.items()}
 yjs = open("links/assets/yado.js", encoding="utf-8").read()
 m = re.search(r"var T=(\{.*?\]\]\});", yjs, re.S)
 TK = json.loads(m.group(1)) if m else {}
