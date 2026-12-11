@@ -1,0 +1,12 @@
+0 sd https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4897 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 sn https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4891 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 pd https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4970 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 pn https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4964 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+1 sd https://kansai.townnote.app/odekake はみ出し0 壊れた絵0 年末年始- 府県○ 高さ4715 関西おでかけリスト【2026年12月】｜開催中・今週末のイベント（大阪・京都・兵
+1 sn https://kansai.townnote.app/odekake はみ出し0 壊れた絵0 年末年始- 府県○ 高さ4740 関西おでかけリスト【2026年12月】｜開催中・今週末のイベント（大阪・京都・兵
+1 pd https://kansai.townnote.app/odekake はみ出し0 壊れた絵0 年末年始- 府県○ 高さ3251 関西おでかけリスト【2026年12月】｜開催中・今週末のイベント（大阪・京都・兵
+1 pn https://kansai.townnote.app/odekake はみ出し0 壊れた絵0 年末年始- 府県○ 高さ3179 関西おでかけリスト【2026年12月】｜開催中・今週末のイベント（大阪・京都・兵
+2 sd https://kansai.townnote.app/kaiten/20261230-073335 はみ出し0 壊れた絵0 年末年始- 府県- 高さ3831 ケンタッキーフライドチキン 玉出南港通り店はいつ開店？12月30日オープン｜大阪
+2 sn https://kansai.townnote.app/kaiten/20261230-073335 はみ出し0 壊れた絵0 年末年始- 府県- 高さ3831 ケンタッキーフライドチキン 玉出南港通り店はいつ開店？12月30日オープン｜大阪
+2 pd https://kansai.townnote.app/kaiten/20261230-073335 はみ出し0 壊れた絵0 年末年始- 府県- 高さ3422 ケンタッキーフライドチキン 玉出南港通り店はいつ開店？12月30日オープン｜大阪
+2 pn https://kansai.townnote.app/kaiten/20261230-073335 はみ出し0 壊れた絵0 年末年始- 府県- 高さ3422 ケンタッキーフライドチキン 玉出南港通り店はいつ開店？12月30日オープン｜大阪
