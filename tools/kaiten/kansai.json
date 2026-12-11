@@ -4019,6 +4019,32 @@
    "added": "2026-12-10",
    "src": "lalaport",
    "auto": 1
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "大阪",
+   "n": "ORIHICA HALF MARKET",
+   "pt": "ららぽーと堺のお店。この日で営業を終えます。",
+   "pl": "堺市美原区黒山22-1（ららぽーと堺）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3709861.html",
+   "added": "2026-12-11",
+   "src": "lalaport",
+   "auto": 1
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "大阪",
+   "n": "ONWARD CROSSET SELECT",
+   "pt": "ららぽーと堺のお店。この日で営業を終えます。",
+   "pl": "堺市美原区黒山22-1（ららぽーと堺）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3704031.html",
+   "added": "2026-12-11",
+   "src": "lalaport",
+   "auto": 1
   }
  ]
 }
