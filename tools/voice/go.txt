@@ -1,2 +1,1 @@
-tools/voice/roppongi-1211s.json
-tools/voice/kansai4-1211s.json
+tools/voice/renaissance-1212c.json
