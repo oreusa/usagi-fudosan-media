@@ -60,7 +60,7 @@ def _ix_body(name, data, root):
         else: label = "このページのおでかけ一覧"
         pg = data.get("page") if isinstance(data.get("page"), dict) else {}
         if pg.get("p"): items = [x for x in items if x.get("p") == pg["p"]]  # 府県・都県のページはその府県だけ（JS の絞り込みと同じ）
-        for x in items[:400]:
+        for x in items[:1500]:  # 12/11 初売りが455館になり、400より後の55ページが HTML のどこからもたどれなかった
             t = x.get("t")
             if not t: continue
             href = ""
