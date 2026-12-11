@@ -340,7 +340,7 @@ function near(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/
  fetch("/shin/mine.json").then(function(r){return r.json()}).then(function(J){var key=J.w&&J.w[p];if(!key)return;
   var E=function(z){return String(z||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},AR='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   var cm=/^(.+?市)(.+区)$/.exec(key),pf=key.charAt(0)==="@"?key.slice(1):null,t=null;J.tw.forEach(function(x){if(x[0]===key)t=x});if(!pf&&t)pf=t[1];
-  function pick(k,cap){var L=[],u={},sc="";[key,cm&&cm[1],pf&&"@"+pf].forEach(function(q,i){if(!q||L.length>=cap)return;((J.d[q]||{})[k]||[]).forEach(function(x){if(L.length<cap&&!u[x[0]]&&x[1]!==p){u[x[0]]=1;L.push(x);if(i&&!sc)sc=i===1?cm[1]:pf+"ぜんたい"}})});return{L:L,sc:sc}}
+  function pick(k,cap){var L=[],u={},sc="";[key,cm&&cm[1],pf&&"@"+pf].forEach(function(q,i){if(!q||L.length>=cap)return;((J.d[q]||{})[k]||[]).forEach(function(x){var nk=x[0].replace(/[\s　]|20\d\d/g,"");if(L.length<cap&&!u[nk]&&x[1]!==p&&!L.some(function(y){var yk=y[0].replace(/[\s　]|20\d\d/g,"");return yk.indexOf(nk)===0||nk.indexOf(yk)===0})){u[nk]=1;L.push(x);if(i&&!sc)sc=i===1?cm[1]:pf+"ぜんたい"}})});return{L:L,sc:sc}}
   function sec(k,ttl,cap,col){var r=pick(k,cap);if(!r.L.length)return"";return '<div class="sms" style="--a:'+col+'"><p class="smt"><i></i>'+ttl+(r.sc?'<small>'+E(r.sc)+'もふくむ</small>':'')+'</p>'+r.L.map(function(x){return '<a class="smr" href="'+E(x[1])+'"><span><b>'+E(x[0])+'</b><small>'+E(x[2])+'</small></span>'+AR+'</a>'}).join("")+'</div>'}
   var nm=key.charAt(0)==="@"?key.slice(1):key,h=m[1]==="kaiten"?sec("o","この近くの今週のおでかけ",3,COL.od[0])+sec("k","この近くのほかの新しいお店",3,COL.kt[0]):sec("k","この近くのもうすぐ開くお店",3,COL.kt[0])+sec("o","この近くのほかのおでかけ",2,COL.od[0]);
   if(!h)return;var me=null;try{me=JSON.parse(localStorage.getItem("tn_mine")||"null")}catch(e){}
@@ -514,7 +514,7 @@ css.textContent+="\n"+[
 ".smb{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:99px;background:#1d1d1f;color:#fff!important;font-size:15px!important;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer}html.nt .smb{background:#f5f5f7;color:#1d1d1f!important}",
 ".smx{border:1px solid rgba(127,127,140,.35);background:transparent;color:inherit;border-radius:99px;font:500 12px/1 inherit;font-family:inherit;padding:8px 12px;min-height:32px;cursor:pointer}",
 ".sms{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,140,.2)}",
-".smt{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em}.smt i{width:8px;height:8px;border-radius:9px;background:var(--a)}.smt small{font-weight:500;opacity:.6;margin-left:auto}",
+".smt{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em}.smt i{width:8px;height:8px;border-radius:9px;background:var(--a)}.smt small{font-weight:500;opacity:.82;margin-left:auto}",
 ".smr,.smf{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:6px 0;color:inherit!important;text-decoration:none}",
 ".smr span,.smf span{min-width:0;display:flex;flex-direction:column;gap:2px}.smr b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.smr small,.smf small{font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 ".smr svg,.smf svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.45}",
