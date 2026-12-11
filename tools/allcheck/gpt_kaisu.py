@@ -36,8 +36,18 @@ def hm(l):
 nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
 # 12/11 ROOM は 12/7 から GPT の審査で投稿止まり（既知）。【夜 ROOM 再開】が来るまで ROOM の × は出さない（毎時同じ警報が出て本物が埋もれる）
 ROOM_ON = any(l.lstrip('*# ').startswith('【夜 ROOM 再開】') for l in text.splitlines())
+# 12/11 指示書 v3（仕事12個を上から回す）に替えた日からは、HP中身・1件の中身・汐 の決まった時刻は無い → その3つは数えず、【夜 この回】の間が150分より空いたら ×（7:00〜23:00）
+V3 = day >= "2026-12-11"
+if V3:
+    kk = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith("【夜 この回】") and same_day(l)) if x is not None)
+    last = kk[-1] if kk else 7 * 60
+    if 7 * 60 + 150 <= nowm <= 23 * 60 + YOYUU and min(nowm, 23 * 60) - last > 150:
+        bad.append(f"× 夜 この回：{(min(nowm, 23 * 60) - last) // 60}時間{(min(nowm, 23 * 60) - last) % 60}分 来ていない（最後 {last // 60:02d}:{last % 60:02d}・{day}・来た {len(kk)}回）")
+    else:
+        rows.append(f"○ 夜 この回（v3）：{len(kk)}回・最後 {last // 60:02d}:{last % 60:02d}")
 for name, head, times in YOTEI:
     if name.startswith('ROOM') and not ROOM_ON: continue
+    if V3 and name in ("夜 HP中身", "汐", "夜 1件の中身"): continue
     got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and same_day(l)) if x is not None)
     # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
     miss, ok = [], 0
