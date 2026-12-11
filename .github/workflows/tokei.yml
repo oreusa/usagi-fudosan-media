@@ -1,0 +1,24 @@
+name: tokei（時計の代わり・予定の workflow を時刻どおりに流す）
+# 12/11 月：GitHub の予定（cron）がこのリポジトリでは1日1〜2回しか来ない・半日おくれる（30分おきの予約係が1日2回など）。
+# この機械が約5時間半のあいだ1分ごとに時刻を見て、来るはずの workflow を自分で流す。終わる時に自分をもう一度流して続ける。
+# 切れた時の保険：下の cron（来れば）と、月の毎時の回（kanri/yoru/maiji.sh）がこの workflow を流す。同時に動くのは1つだけ。
+on:
+  schedule:
+    - cron: "3,33 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: tokei
+  cancel-in-progress: false
+jobs:
+  tokei:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: 時刻を見て流す（約5時間半）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/tokei/tokei.py
