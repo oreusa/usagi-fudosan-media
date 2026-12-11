@@ -1,9 +1,10 @@
-# 不動産リストの新着の候補（2026-12-11・22ページを見た）
+# 不動産リストの新着の候補（2026-12-12・22ページを見た）
 
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（59件）
+## 候補（60件）
+- 2026-12-12｜兵庫県｜[seido] 公示送達を閲覧する前に（禁止事項等）神戸県税事務所｜https://web.pref.hyogo.lg.jp/kok05/kouji.html
 - 2026-12-11｜兵庫県｜[seido] 県営住宅における子育て支援｜https://web.pref.hyogo.lg.jp/ks28/kenjukosodate.html
 - 2026-12-11｜阪急阪神HD ニュース｜[dekiru] 2026.12.11 不動産 【お知らせ】 賃貸マンション「ジオエント上新庄」が12月11日に竣工 個性的な11種類の間取りを展開（阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/a021f035bb4f5b053905eb3ee0096bedddccc81f.pdf
 - 2026-12-09｜滋賀県｜[seido] 野生獣の解体技術講習会の開催について｜https://www.pref.shiga.lg.jp/dg00/press-release/35522.html

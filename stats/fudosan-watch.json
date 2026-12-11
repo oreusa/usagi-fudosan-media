@@ -513,6 +513,7 @@
 "https://hikari-kyoen.com/",
 "https://lgpos.task-asp.net/cu/270008/ea/residents/portal/home",
 "https://osaka-bio.jp/",
+"https://viewspotosaka.com/%e3%80%8c%e3%83%93%e3%83%a5%e3%83%bc%e3%82%b9%e3%83%9d%e3%83%83%e3%83%88%e3%81%8a%e3%81%8a%e3%81%95%e3%81%8b%e3%83%95%e3%82%a9%e3%83%88%e3%82%b3%e3%83%b3%e3%83%86%e3%82%b9%e3%83%882026%e3%80%8d/",
 "https://www.city.osaka.lg.jp/contents/wdu220/osakair/",
 "https://www.city.osaka.lg.jp/contents/wdu300/fukushuto-portal/",
 "https://www.facebook.com/osaka.pref/",
@@ -574,6 +575,7 @@
 "https://www.pref.osaka.lg.jp/moyo/o050030/000003.html",
 "https://www.pref.osaka.lg.jp/moyo/o130010/000009.html",
 "https://www.pref.osaka.lg.jp/o020050/kikaku_keikaku/sdgs/index.html",
+"https://www.pref.osaka.lg.jp/o020050/renkei/sdgs/kyosoproject.html",
 "https://www.pref.osaka.lg.jp/o020060/kikaku/osaka-kokusaikinyu/index.html?topics",
 "https://www.pref.osaka.lg.jp/o020080/08kumamoto.html",
 "https://www.pref.osaka.lg.jp/o020110/chiantaisaku/torikumi/onestopshiencenter.html",
@@ -877,6 +879,7 @@
 "https://web.pref.hyogo.lg.jp/kk54/20261203.html",
 "https://web.pref.hyogo.lg.jp/kk62/event/20261121.html",
 "https://web.pref.hyogo.lg.jp/kk62/event/20261123.html",
+"https://web.pref.hyogo.lg.jp/kok05/kouji.html",
 "https://web.pref.hyogo.lg.jp/kok07/burand.html",
 "https://web.pref.hyogo.lg.jp/kok11/kensetugyo-keieijikoushinsa.html",
 "https://web.pref.hyogo.lg.jp/kok11/r4_kensetugyou_eturan_kyuusi.html",
@@ -3593,6 +3596,13 @@
 "cat": "dekiru",
 "t": "2026.12.11 不動産 【お知らせ】 賃貸マンション「ジオエント上新庄」が12月11日に竣工 個性的な11種類の間取りを展開（阪急阪神不動産）",
 "url": "https://www.hankyu-hanshin.co.jp/release/2026/12/a021f035bb4f5b053905eb3ee0096bedddccc81f.pdf"
+},
+{
+"date": "2026-12-12",
+"src": "兵庫県",
+"cat": "seido",
+"t": "公示送達を閲覧する前に（禁止事項等）神戸県税事務所",
+"url": "https://web.pref.hyogo.lg.jp/kok05/kouji.html"
 }
 ]
 }
