@@ -218,7 +218,7 @@ def fix(frag, seg, h1, pf, path):
         big = '<!--kt-->'
         if sh: big += '<div class="big">' + "".join(f'<div><span>{E(k)}</span><b style="font-size:17px">{E(v)}</b></div>' for k, v in sh) + "</div>"
         if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in lo) + "</div>"
-        if na: big += f'<p class="dnote" style="margin-top:10px">まだ確かめられていない所（公式の案内で確認してください）：{"・".join(E(k) for k in na)}</p>'
+        if na: big += f'<p class="dnote dnbx">公式の案内で確かめてほしい所：{"・".join(E(k) for k in na)}</p>'
         big += "<!--/kt-->"
     else:
         big = '<!--kt--><div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v) if known(v) else NA}</b></div>' for k, v in rows) + "</div><!--/kt-->"
