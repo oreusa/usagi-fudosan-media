@@ -7,6 +7,17 @@ import os, html, re, glob
 _AO = {}
 
 
+def _kr(v, n):
+    """12/12 変さがし：字数で切る時は 区切り（。、・）で止め、かっこの片割れを残さない（「600円（入園料」）。"""
+    v = str(v or "")
+    if len(v) > n:
+        v = v[:n]
+        m = re.search(r"[。、・／][^。、・／]*$", v)
+        if m and m.start() >= n * 0.4: v = v[:m.start()]
+    if v.count("（") + v.count("(") > v.count("）") + v.count(")"):
+        v = v[:max(v.rfind("（"), v.rfind("("))]
+    return v.rstrip("・、（( ／")
+
 def _all_o(root, sub="o"):
     """公開フォルダの /o/ などの1件ページ（noindex でない物）→ {id: (名前, 府県)}"""
     if (root, sub) in _AO: return _AO[(root, sub)]
@@ -72,13 +83,13 @@ def _ix_body(name, data, root):
             when = x.get("d") or ((f"{_md(x['s'])}〜" if x.get("s") else "") + (_md(x["e"]) if x.get("e") else ""))
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
-            sub = "・".join(v for v in (x.get("p", ""), place[:40].rstrip("・、（( "), when) if v)
+            sub = "・".join(v for v in (x.get("p", ""), _kr(place, 40), when) if v)
             # 11/29 泊まりは近くの宿と1文も HTML に（JS が無い時・検索に見える字。関東と同じ量に）
-            if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), (x.get("ds") or "")[:80]) if v)
+            if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), _kr(x.get("ds"), 80)) if v)
             else:
                 # 11/30 検索の表示が 1/6 に落ちた（11/19〜23 に一覧を JS で描く形にした後・HTML の字が 3,707→311）→ 画面のカードと同じ事実（時間・無料・見ごろ・1文）を HTML にも
                 sub = "・".join(v for v in (sub, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "",
-                                            ("見ごろ " + str(x["pk"])) if x.get("pk") else "", (x.get("ds") or "")[:90]) if v)
+                                            ("見ごろ " + str(x["pk"])) if x.get("pk") else "", _kr(x.get("ds"), 90)) if v)
             rows.append(_li(href, t, sub))
     elif isinstance(data.get("cats"), list) and data["cats"] and isinstance(data["cats"][0], dict):
         # 12/5 日用品の値段くらべ・ふるさと納税は HTML の字が題だけ（37字・49字）で検索に「薄い」と見られていた
@@ -190,14 +201,14 @@ def week(items, kt, tw, cats, td, area):
         if x["t"] in seen: continue
         seen.add(x["t"])
         when = (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
-        sub = "・".join(v for v in (x.get("p", ""), (x.get("v") or x.get("a") or "")[:30].rstrip("・、（( "), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", (x.get("ds") or "")[:70]) if v)
+        sub = "・".join(v for v in (x.get("p", ""), _kr(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
         rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub])
         if len(rows) >= 24: break
     if rows: g.append([f"今週末（{md(sat)}・{md(sun)}）に行ける{area}のおでかけ", f"{len(ev)}件のうち、人気の順に{len(rows)}件。日と時間は公式の発表から。", rows])
     rows = []
     for x in sorted((kt or []), key=lambda x: str(x.get("id") or x.get("sp") or "")):
         if x.get("w") != "soon" or not x.get("t"): continue
-        rows.append([x["t"], x.get("sp") or "", "・".join(v for v in (x.get("d", ""), x.get("p", ""), (x.get("a") or "")[:30].rstrip("・、（( "), (x.get("hk") or "")[:70]) if v)])
+        rows.append([x["t"], x.get("sp") or "", "・".join(v for v in (x.get("d", ""), x.get("p", ""), _kr(x.get("a"), 30), _kr(x.get("hk"), 70)) if v)])
         if len(rows) >= 20: break
     if rows: g.append([f"もうすぐ開く{area}のお店", f"これから開店・期間限定で開くお店 {sum(1 for x in (kt or []) if x.get('w') == 'soon')}件から、日が近い順に。", rows])
     rows = [[f"{i + 1}位 {t['n']}", ("/machi/" + t["id"]) if t.get("id") else "", f"住宅地の地価 1年で {t['r']:+g}%"] for i, t in enumerate((tw or [])[:5]) if t.get("n") and t.get("r") is not None]
