@@ -13,9 +13,14 @@ N=12; d=round((82.0-8.0-17.4+0.8*(N+1))/N,3); spd=round(5.0/(d+0.1),3)
 segs=[{'f':f'{W}/intro.mp4','d':8.0}]; jobs=[]; miss=[]
 for k in range(1,N+1):
     src=MAP[k]; n,_,fl=src.partition(':'); p=f'{W}/p/p{k:02d}.mp4'; mp=f'{M}/{n}.mp4'
-    if not os.path.exists(mp): miss.append(n)
     ex=(',hflip' if 'f' in fl else '')+(',reverse' if 'r' in fl else '')
-    jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "hqdn3d=1.2:1.2:3:3,setpts=PTS/{spd}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7" -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
+    if not os.path.exists(mp):
+        miss.append(n); jobs.append(f'HU_Z=0 python3 tools/muse_reel/hikari_ugoki.py {M}/png/{n}.png {d+0.6} {p} {k}')
+    else:
+        import subprocess as sp_
+        L=float(sp_.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp]).decode())
+        sx=round(min(1.0,(L-0.15)/(d+0.1)),3)  # 8秒の Veo は等速で頭から・5秒の閃は少しゆっくり
+        jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     j,e=CAP[k-1]; fs=32 if len(j)<=11 else 28 if len(j)<=13 else 24
     segs.append({'f':p,'d':d,'j':j,'e':e,'fs':fs,'v':[v(k-1)]})
 segs.append({'f':f'{W}/outro.mp4','d':17.4,'v':[v(12)]})

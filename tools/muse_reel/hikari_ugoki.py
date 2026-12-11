@@ -40,6 +40,7 @@ for i in range(n):
     # 寄り：1.0→1.08 を同じ速さで（止まらない）
     k = t / dur
     zz = 1.03 + 0.08 * k
+    if os.environ.get('HU_Z') == '0': zz = 1.0  # 12/10 owner「変に拡大」→ 寄らない
     cw, ch = bw / zz, bh / zz
     mx, my = (bw - cw) / 2, (bh - ch) / 2
     x0 = mx + cx0 * mx * k; y0 = my + cy0 * my * k
