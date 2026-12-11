@@ -19,7 +19,7 @@ for i, s in enumerate(segs):
         elif n == 0: a = st[i] + 0.4
         else: a = end + 0.22
         a = max(a, end + 0.25); end = a + dur(f); plan.append((f, a))
-        lim = (st[i + 1] + 0.65) if i + 1 < len(segs) else L - 0.5
+        lim = (st[i + 1] + float(os.environ.get('MIXV_BLEED', '-0.15'))) if i + 1 < len(segs) else L - 0.5  # 12/12〜 声は次のカットに食い込ませない（前は +0.65）
         print(f'cut{i} {os.path.basename(f)} {a:.2f}-{end:.2f} (limit {lim:.2f})')
         if end > lim: sys.exit(f'声がはみ出す: cut{i} {f}')
 subprocess.run(['python3', 'tools/muse_reel/build6.py', f'{K}/spec.json', f'{K}/v.mp4'], check=True)
