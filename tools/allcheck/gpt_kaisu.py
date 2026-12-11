@@ -47,7 +47,7 @@ if V3:
         rows.append(f"○ 夜 この回（v3）：{len(kk)}回・最後 {last // 60:02d}:{last % 60:02d}")
 for name, head, times in YOTEI:
     if name.startswith('ROOM') and not ROOM_ON: continue
-    if V3 and name in ("夜 HP中身", "汐", "夜 1件の中身"): continue
+    if V3 and name in ("夜 HP中身", "汐", "夜 1件の中身", "夜 うさぎの回"): continue  # うさぎの回も間（150分）で見る。夜は回の時刻を 13:13 のように書く
     got = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith(head if isinstance(head, tuple) else (head,)) and same_day(l)) if x is not None)
     # 12/1 数でなく回ごとに見る：時刻の10分前〜YOYUU分後に報告があれば○（1行は1回にだけ使う）
     miss, ok = [], 0
