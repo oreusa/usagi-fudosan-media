@@ -11,6 +11,23 @@ MIN = 600
 def text_len(s):
     b = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>", "", s, flags=re.S | re.I)
     return len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", b)).strip())
+# 12/11 Google は表紙まで「読んだが登録しない」。数えると季節の1件は「そのページだけの字」が中央139字（初売り494枚・どれも楽天の広告リンク付き）
+# ＝広告だけ違う同じページの山に見える。全体の字数ではなく「ほかの2枚までにしか出ない文」の字数（自前の字）で決める：自前 OWN_MIN 字未満は薄い。
+OWN_MIN = 250
+import collections
+_cnt = collections.Counter(); _segs = {}
+def _seg_list(s):
+    b = re.sub(r"<(script|style|svg|noscript)[^>]*>.*?</\1>", "", s.replace(META, ""), flags=re.S | re.I)
+    return [x.strip() for x in re.split(r"<[^>]+>", b) if len(x.strip()) >= 8]
+for seg in SEGS:
+    for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
+        if not os.path.isdir(base): continue
+        for f in os.listdir(base):
+            if not f.endswith(".html") or f == "index.html": continue
+            p = os.path.join(base, f); _segs[p] = _seg_list(open(p, encoding="utf-8").read())
+            for x in set(_segs[p]): _cnt[x] += 1
+def own_len(p):
+    return sum(len(x) for x in _segs.get(p, []) if _cnt[x] <= 2)
 thin, keep = set(), set()
 for seg in SEGS:
     for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
@@ -19,7 +36,7 @@ for seg in SEGS:
             if not f.endswith(".html") or f == "index.html": continue
             p = os.path.join(base, f); s = open(p, encoding="utf-8").read()
             u = f"{seg}/{f[:-5]}"
-            if text_len(s.replace(META, "")) < MIN:
+            if text_len(s.replace(META, "")) < MIN or own_len(p) < OWN_MIN:
                 thin.add(u)
                 if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
             else:
