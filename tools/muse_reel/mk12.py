@@ -15,7 +15,7 @@ for k in range(1,N+1):
     src=MAP[k]; n,_,fl=src.partition(':'); p=f'{W}/p/p{k:02d}.mp4'; mp=f'{M}/{n}.mp4'
     ex=(',hflip' if 'f' in fl else '')+(',reverse' if 'r' in fl else '')
     if not os.path.exists(mp):
-        miss.append(n); jobs.append(f'HU_Z=0 python3 tools/muse_reel/hikari_ugoki.py {M}/png/{n}.png {d+0.6} {p} {k}')
+        miss.append(n); jobs.append(f'HU_Z=0 HU_HUE={32 if r=="rn" else 0} python3 tools/muse_reel/hikari_ugoki.py {M}/png/{n}.png {d+0.6} {p} {k}')
     else:
         import subprocess as sp_
         L=float(sp_.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp]).decode())

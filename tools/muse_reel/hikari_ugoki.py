@@ -20,6 +20,8 @@ loc = lum - cv2.GaussianBlur(lum, (0, 0), 9)
 M = np.clip((lum - 0.42) / 0.4, 0, 1) * np.clip(loc / 0.10 + 0.35, 0, 1)
 M = cv2.GaussianBlur(M, (0, 0), 1.2)
 rg = np.random.default_rng(seed)
+HUE = float(os.environ.get('HU_HUE', 0))
+CM = cv2.GaussianBlur(np.clip((hsv[..., 1] / 255 - 0.25) / 0.3, 0, 1) * np.clip((lum - 0.3) / 0.3, 0, 1), (0, 0), 3)
 # 1粒ずつのまたたき（電球くらいの大きさの粒）
 ph = cv2.resize(rg.random((bh // 5, bw // 5)).astype(np.float32), (bw, bh), interpolation=cv2.INTER_NEAREST) * 2 * math.pi
 sp = cv2.resize((1.5 + 2.5 * rg.random((bh // 5, bw // 5))).astype(np.float32), (bw, bh), interpolation=cv2.INTER_NEAREST)
@@ -37,6 +39,11 @@ for i in range(n):
     tw = 0.5 + 0.5 * np.sin(sp * t + ph)
     gain = 1 + M * (0.55 * (wave - 0.45) + 0.30 * (tw - 0.5))
     f = big * gain[..., None] + glow_src * (0.35 + 0.55 * wave[..., None])
+    if HUE:  # 壁に映る映像の色がゆっくり流れて替わる（色のついた明るい所だけ）
+        h = hsv.copy(); sh = HUE * np.sin(2 * math.pi * (0.11 * t - proj * 0.6)) + HUE * 0.6 * math.sin(2 * math.pi * t / dur)
+        h[..., 0] = (h[..., 0] + sh * CM) % 180
+        alt = cv2.cvtColor(h.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32) / 255
+        f = f + (alt - big) * CM[..., None] * gain[..., None]
     # 寄り：1.0→1.08 を同じ速さで（止まらない）
     k = t / dur
     zz = 1.03 + 0.08 * k
