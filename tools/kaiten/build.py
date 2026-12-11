@@ -418,6 +418,7 @@ SCSS = ("<style>"
         ".sp-btn a,.sp-btn button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font:700 13.5px 'Zen Kaku Gothic New',sans-serif;text-decoration:none;cursor:pointer;letter-spacing:.04em}"
         ".sp-btn .p{grid-column:1/-1;background:#2B2622;color:#fff;border:0}.sp-btn .s{background:#fff;color:#2B2622;border:1px solid #2B2622}"
         ".sp-nx{margin:18px 0 0;border:1px solid #E6E0D9;border-radius:14px;padding:12px 14px 6px}.sp-nx h2{font:700 13.5px/1.5 'Zen Kaku Gothic New',sans-serif;margin:0 0 4px;color:#231E1B;letter-spacing:.04em}"
+        ".sp-ls{list-style:none;margin:6px 0 0;padding:0}.sp-ls li a{display:block;padding:11px 0;border-top:1px solid #EFEAE4;color:#2B2622;text-decoration:none;font:500 14px/1.5 'Zen Kaku Gothic New',sans-serif}.sp-ls li:first-child a{border-top:0}"
         ".sp-nx ul{list-style:none;margin:0;padding:0}.sp-nx li a{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #EFEAE4;color:#2B2622;text-decoration:none;font-size:14px;line-height:1.5}"
         ".sp-nx li:first-child a{border-top:0}.sp-nx li b{flex:0 0 auto;font:500 13px Jost,'Zen Kaku Gothic New',sans-serif;color:#7A5230;min-width:5.6em}.sp-nx li a:after{content:'›';margin-left:auto;color:#B9AEA4}"
         ".sp-nx .al{display:block;text-align:center;padding:11px 0 8px;font-weight:700;font-size:13.5px;color:#7A5230;text-decoration:none;border-top:1px solid #EFEAE4}"
@@ -771,17 +772,22 @@ def store_page(x, shell, near):
         if sb: lead.append(f"{bl}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
         if sc: lead.append(f"{cty}では、同じ時期にほかに{len(sc)}店。")
         body += f'<p class="sp-chk">{E("".join(lead))}関西の開店・閉店ニュースの記録（各社の公式の発表）から数えています。</p>'
-        for y in (sb[:6] + sc[:max(0, 8 - min(len(sb), 6))]):
-            body += card(y); shown.add(id(y))
-        body += "</section>"
+        # 12/11 ほかの店のカード（1店あたり全文）を最大13枚付けていた＝そのページだけの字が13％（中央241字／全体1,627字）で、どのページも似て見える。
+        # Google は表紙まで「読んだが登録しない」。ほかの店は 名前と日だけの短いリンクにする（行き先は同じ）。
+        _qn = {id(y) for y in (sb + sc)[:3]}  # 上の「近くで新しく開くお店」に出した3店は、ここでくり返さない
+        body += '<ul class="sp-ls">'
+        for y in [y for y in (sb[:6] + sc[:6]) if id(y) not in _qn][:5]:
+            dy = datetime.date.fromisoformat(y["d"]); shown.add(id(y))
+            body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}</a></li>'
+        body += "</ul></section>"
     mk, mu, mn = machi_nums(pl2)
     if mn:
         body += (f'<section class="sp-sec"><h2>この街の数字</h2><p class="sp-chk">{E(mn)}（国の地価公示などの公式の数字）</p>'
                  f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場も見る →</a></p></section>')
-    body += shop_links(x)
+    # 12/11 外した：body += shop_links(x)。店の名前をそのまま楽天・Yahoo で検索する広告リンクが317枚すべてに付いていた（例「伊藤潤二 POP UP STORE 残叫 守口」で検索）＝
+    # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
-    if near:
-        body += (f'<section class="sp-sec"><h2>{E(x["p"])}のほかの新しいお店</h2>' + "".join(near) + "</section>")
+    near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
     pk = {"大阪": "osaka", "京都": "kyoto", "兵庫": "hyogo", "奈良": "nara", "滋賀": "shiga", "和歌山": "wakayama"}.get(x["p"])
     if pk:  # 下の「あわせて見る」は一覧と同じ物がそのまま付くので、ここは府県のおでかけへの1本だけ
         body += f'<p class="sp-more"><a href="/odekake-{pk}" data-k="1店｜府県のおでかけ">{E(x["p"])}のおでかけ先も見る →</a></p>'
