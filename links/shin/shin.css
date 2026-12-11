@@ -1464,3 +1464,9 @@ html:not(.nt) .h1p,html:not(.nt) .knlb,html:not(.nt) .knlb2,html:not(.nt) a.wk+p
 html:not(.nt) .dc .h1p{text-shadow:none}
 html:not(.nt) .hero .dl span,html:not(.nt) #kmr>p{color:#34373F;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
 html:not(.nt) #kmr>p{display:inline-block;background:rgba(255,255,255,.74);border-radius:10px;padding:3px 10px;text-shadow:none}
+
+/* 12/11 owner「操作しにくいもダメ」：押す所の高さが 34px（指の目安は 44px）だった → 絞り込み・府県の切り替え・戻る・地図・いまいる場所 を 44px に。字や並びは変えない */
+.seg button,.chips .chip,.soh a.sb,.soh a.sx,.cnt .kfb,.cnt .tomap{min-height:44px}
+.soh a.sb,.soh a.sx{display:inline-flex;align-items:center}
+.fnd .geo{min-height:44px;padding-top:10px;padding-bottom:10px}
+h2>a[href]{display:inline-block;padding:14px 0 14px 12px;margin:-14px 0}
