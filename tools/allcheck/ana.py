@@ -71,8 +71,19 @@ if not A[0]:
     import subprocess
     try: hen += [l for l in subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hen.py")], capture_output=True, text=True, timeout=200).stdout.split("\n") if l.startswith("？ 変")]
     except Exception: pass
-print("\n".join(bad) if bad else "○ 穴さがし：0（全ページ・開店のデータ）")
-if hen: print(f"？ 変さがし：まだ見ていない候補 {len(hen)}種類（関西 {sum('（関西）' in l for l in hen)}・関東 {sum('（関東）' in l for l in hen)}）→ python3 tools/allcheck/hen.py で見て、穴なら直す＋ana.py に1行／穴でなければ hen_ok.txt に1行")
+# 12/12 本番読み（honban-yomu.yml・朝8:20と夜20:30）：本番を本物のブラウザで開いて JS の後の見える字を数えた結果（probe 枝 shots/yomu/latest.txt）
+if not A[0]:
+    try:
+        _y = subprocess.run(["gh", "api", "repos/oreusa/usagi-fudosan-media/contents/shots/yomu/latest.txt?ref=probe", "-H", "Accept: application/vnd.github.raw"], capture_output=True, text=True, timeout=40).stdout
+        _t = re.findall(r"^# (\d{4}-\d\d-\d\dT\d\d:\d\d)", _y, re.M)
+        import datetime as _dt
+        if not _t or (_dt.datetime.utcnow() - _dt.datetime.fromisoformat(_t[-1])).total_seconds() > 16 * 3600: bad.append("× 穴 本番読みが16時間 来ていない（honban-yomu.yml を流す）")
+        for l in _y.split("\n"):
+            if l.startswith("×") and l not in bad: bad.append(l)
+            if l.startswith("？ 変"): hen.append(l)
+    except Exception: pass
+print("\n".join(bad) if bad else "○ 穴さがし：0（全ページ・開店のデータ・本番読み）")
+if hen: print(f"？ 変さがし：まだ見ていない候補 {len(hen)}種類（関西 {sum('（関西）' in l for l in hen)}・関東 {sum('（関東）' in l for l in hen)}・本番で読んだ物 {sum('（本番・' in l for l in hen)}）→ python3 tools/allcheck/hen.py で見て、穴なら直す＋ana.py に1行／穴でなければ hen_ok.txt に1行")
 if not A[1] and os.path.isdir("/tmp/akari/.git"):   # 手元で作り直した関東の開店ページを戻す（次の回の checkout を止めない）
     import subprocess
     subprocess.run("git checkout -q -- site data 2>/dev/null; git clean -qfd site/kaiten 2>/dev/null", shell=True, cwd="/tmp/akari")
