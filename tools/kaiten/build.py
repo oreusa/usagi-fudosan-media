@@ -724,6 +724,8 @@ def store_page(x, shell, near):
     _sh = shosai(x["n"], x.get("d", ""))
     if _sh.get("tm") and not x.get("tm"):
         rows.insert(-1, ("営業時間", E(_sh["tm"])))
+    if _sh.get("what"):  # 12/11 【夜 開店 詳しく】7つ目：その店だけの事（公式の発表から夜が調べた1〜2文）
+        rows.insert(0, ("どんな店", E(_sh["what"])))
     if _sh.get("perk"):
         rows.append(("オープン記念", E(_sh["perk"])))
     if _sh.get("park"):
