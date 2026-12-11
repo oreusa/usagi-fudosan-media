@@ -1,37 +1,22 @@
-# リンクの確かめ（2026-12-11 09:35 JST・2620件・HPの全ページ）
+# リンクの確かめ（2026-12-11 11:57 JST・2620件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 829／3・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 906／27・ほか 762／97
+種類ごと（見た数／開けない数）：不動産 830／4・紅葉 5／1・イルミ 89／5・初もうで 29／1・おでかけ 902／13・ほか 765／96
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 第41回クリスマス大合唱の夕べ（links/index.html）UnicodeEncodeError https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/
-- ✗ [おでかけ] アニタッチ OSAKA なんば（links/index.html）404 https://www.afpbb.com/articles/-/3648165
-- ✗ [おでかけ] 高槻城公園 北エリア（links/index.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
-- ✗ [おでかけ] ソリごたつ・スノーボウリング（links/index.html）404 https://www.rokkosan.com/ski/pickup/2776/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/080c01f2.html）404 https://event.city.kobe.lg.jp/event/OSHoI3B50boJ3RrtuNtr
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/0b08c4ee.html）404 https://www.kobe-park.or.jp/rikyu/event/event-27324/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/14952151.html）404 https://www.wakayama-kanko.or.jp/events/detail_4480.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）404 https://www.tsurumi-ryokuchi.jp/events/28742
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1e3f68ee.html）404 https://www.city.takasago.lg.jp/soshikikarasagasu/citypromotionshitsu/kanko_tokusan/2/13744.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/22bd55f9.html）404 https://www.kobe-park.or.jp/rikyu/event/event-27232/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/24fad350.html）404 https://www.kiboupark-shiga.or.jp/important/156423.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/4ac964dd.html）404 https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/4c833599.html）503 https://www.kyoto-ga.jp/event/umekouji/index.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6d78d21e.html）404 https://www.blumenooka.jp/post-19317/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/86f8db7f.html）404 https://yamatoji.nara-kankou.or.jp/02nature/02kougen/03east_area/sonikogen/event/jkknnajnf9/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/91d32b91.html）404 https://event.city.kobe.lg.jp/event/kscQI3XjCQ6kLhZNhXHt
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/afbe5df0.html）404 https://otsu.or.jp/events/hello_christmas/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/bf891431.html）404 https://www.wakayama-kanko.or.jp/events/detail_2968.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d2fc6591.html）404 https://www.city.uji.kyoto.jp/site/murasaki/104428.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f70361c4.html）404 https://www.city.iwade.lg.jp/soshiki/16/1603.html
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
+- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
+- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
+- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
+- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
+- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
 - ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
 - ✗ [おでかけ] Yasuo Ogiuchi（CC BY-SA 2.0・Wikimedia Com（links/o/fe5bfdc1.html）429 https://commons.wikimedia.org/wiki/File:Umeda_buildings_2023-02-05.jpg
 - ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
@@ -135,6 +120,7 @@
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
+- ✗ [不動産] 高槻市高槻市 高槻城公園の北エリア約14,000㎡、令和8年度末に一次開園（予定（links/fudosan-list.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/

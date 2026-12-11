@@ -3,7 +3,8 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（57件）
+## 候補（58件）
+- 2026-12-11｜兵庫県｜[seido] 県営住宅における子育て支援｜https://web.pref.hyogo.lg.jp/ks28/kenjukosodate.html
 - 2026-12-09｜滋賀県｜[seido] 野生獣の解体技術講習会の開催について｜https://www.pref.shiga.lg.jp/dg00/press-release/35522.html
 - 2026-12-09｜阪急阪神HD ニュース｜[dekiru] 2026.12.09 不動産 【リリース】 オーストラリア ブリスベン都市圏イプスウィッチ市で物流不動産を開発 ～3棟で構成される総延床面積約47,760㎡の倉庫の建設に12月から着手します～（阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/6ec444a9094199483339d467095c5555fef1929e.pdf
 - 2026-12-08｜奈良県｜[seido] 令和8年度公立学校施設の耐震改修状況フォローアップ調査の結果（文部科学省資料抜粋）｜https://www.pref.nara.lg.jp/n164/p118013.html
