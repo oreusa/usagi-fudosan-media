@@ -745,7 +745,8 @@ def uru_kakitashi(t, n, pfull):
             f'<p class="src">出典：裁判所の管轄区域表（大阪府・兵庫県）・裁判所「居住用不動産の処分についての許可」。</p>'
             f'<a class="jl" href="/uru-kouken" data-k="実家｜書き足し｜後見">親が認知症で、実家を売る時の順番 <i>→</i></a>'
             f'<a class="jl" href="/uru-kaitai-shimekiri" data-k="実家｜書き足し｜締め切り">大阪・兵庫の解体の補助金 締め切り一覧 <i>→</i></a>'
-            f'<a class="jl" href="/uru-nagaya" data-k="実家｜書き足し｜長屋">長屋（連棟住宅）を売る時の3つの道 <i>→</i></a>')
+            f'<a class="jl" href="/uru-nagaya" data-k="実家｜書き足し｜長屋">長屋（連棟住宅）を売る時の3つの道 <i>→</i></a>'
+            f'<a class="jl" href="/uru-akiya-3000" data-k="実家｜書き足し｜3000万">相続した空き家を売ると3,000万円まで差し引ける特例（2027年末まで） <i>→</i></a>')
 
 
 def jikka_page(t):
