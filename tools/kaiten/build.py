@@ -62,6 +62,23 @@ for _k, _g in _du.items():
             for x in _g:
                 if x.get("src") == "prtimes" and (re.fullmatch(r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア", x.get("n", "").strip()) or any(x.get("n", "") in k.get("n", "") for k in _keep)): _drop.add(id(x))
 items = [x for x in items if id(x) not in _drop]
+# 12/12 23時 Gemini の目：URL が違っても、同じ日に手の行の店名（空白を外す）が自動の行の題に入っていれば自動の行を落とす。
+# 名前が「総合店」などふつうの言葉だけの自動の行は、題の「」から店らしい名前を拾い直す。開店でない発表（リニューアルだけ）は落とす
+_GENN = r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア"
+_man = {}
+for _x in items:
+    if _x.get("src") != "prtimes": _man.setdefault(_x.get("d"), []).append(re.sub(r"\s", "", _x.get("n", "")))
+def _autobad(x):
+    if x.get("src") != "prtimes": return False
+    pt = re.sub(r"\s", "", x.get("pt", ""))
+    if any(m and len(m) >= 4 and m in pt for m in _man.get(x.get("d"), [])): return True
+    if "リニューアル" in pt and not re.search(r"オープン|開店|出店|開業|OPEN", pt): return True
+    return False
+items = [x for x in items if not _autobad(x)]
+for _x in items:
+    if _x.get("src") == "prtimes" and re.fullmatch(_GENN, _x.get("n", "").strip()):
+        _c = [c for c in re.findall(r"「([^」]{3,40})」", _x.get("pt", "")) if re.search(r"店|館|ストア|STORE|SHOP", c) and not re.fullmatch(_GENN, c)]
+        if _c: _x["n"] = _c[0]
 
 
 def day(x):
@@ -678,6 +695,9 @@ def intro_html(x, g, dl, srcname, stn):
         s1 = f"{x['n']}は、{dl}{'予定' if fz else ''}に{where}で{pop}オープン{'しました' if past else 'します'}。"
     out = [s1]
     og = og_intro((OGP.get(x["u"]) or {}).get("desc", ""))
+    # 12/12 Gemini の目：1つの発表に別の府県の店も入っている時（「福島県に初上陸」が加古川の店に出た）、その紹介文は使わない
+    _pf = set(re.findall(r"(北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|道|府|県)", og))
+    if _pf and x.get("p") not in _pf: og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")

@@ -32,7 +32,7 @@ for f in sorted(os.listdir(D)):
     if not m: continue
     u = url.get(m.group(1), f); site = "関東" if "kanto" in u else "関西"
     im = Image.open(os.path.join(D, f)).convert("RGB")
-    H = min(im.height, 6000)
+    H = min(im.height, int(os.environ.get("GEMINI_H", "3000")))   # 12/12 2回目：9ページ×4枚で 429 が36回 → 上から2枚だけ
     for y in range(0, H, 1500):
         if time.time() - T0 > LIMIT: break
         b = io.BytesIO(); im.crop((0, y, im.width, min(y + 1600, H))).save(b, "JPEG", quality=82)
@@ -54,6 +54,6 @@ for f in sorted(os.listdir(D)):
         for l in txt.strip().split("\n"):
             l = l.strip(" -*・")
             if l and l != "なし" and "｜" in l: out.append(f"？ 目（{site}）{u} y{y}｜{l[:200]}")
-        time.sleep(5)   # 無料枠の1分あたりの数を超えない
+        time.sleep(13)   # 無料枠の1分あたりの数を超えない（12/12 5秒では 429 が続いた）
 if err: out.append(f"？ 目：Gemini のエラー {len(err)}回（{' '.join(sorted(set(err)))}）・{int((time.time()-T0)/60)}分")
 print("\n".join(out) if out else "○ 目：直す所なし")
