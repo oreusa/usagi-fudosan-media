@@ -5,7 +5,7 @@ name: book（関西の投稿の門と機械の予約係）
 on:
   push:
     branches: [main]
-    paths: ["schedule/**", "tools/book/**", "tools/allcheck/postlink.py", "tools/allcheck/ngwords.json"]
+    paths: ["schedule/**", "ig/reels/**", "tools/book/**", "tools/allcheck/postlink.py", "tools/allcheck/ngwords.json"]
   schedule:
     - cron: "11,41 * * * *"
   workflow_dispatch:
@@ -42,11 +42,16 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: if [ "${{ github.event.inputs.test }}" = "1" ]; then python3 tools/book/book.py --test; else python3 tools/book/book.py; fi
+      - name: YouTube ショートの予約（12/12〜・夜は送る前の許可で止まるので機械で）
+        if: github.event.inputs.test != '1'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 tools/book/yt_book.py || true
       - name: 結果を保存
         run: |
           git config user.name "townnote-book"
           git config user.email "townnote-book@users.noreply.github.com"
-          for p in state/gate state/booked state/buffer_after.json; do [ -e "$p" ] && git add -A "$p"; done; true
+          for p in state/gate state/booked state/yt state/buffer_after.json; do [ -e "$p" ] && git add -A "$p"; done; true
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -qm "門と予約係の記録"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
