@@ -205,13 +205,13 @@ var nm=$("nm"),ln=lab(nm);if(ln)ln.innerHTML="お名前<em>名字だけでも大
 ["kind","want"].forEach(function(n){var r=f.querySelector('input[name="'+n+'"]');if(r){var c=r.closest(".ch");hide(c);hide(lab(c));}});
 var W=P.get("want")||"",kt=/片付け/.test(W)?"片付け":"解体";
 var h=document.querySelector(".s3h h1"),l=document.querySelector(".s3l"),m=document.querySelector(".s3m");
-if(h)h.textContent="うちの場合の概算を聞く";document.title=kt+"の費用を聞く｜TOWN NOTE";
+if(h)h.textContent=kt==="片付け"?"片付け・遺品整理の概算を聞く":"解体費用の概算を聞く";/* 12/13 夜（Astra）実操作：片付けと解体が同じ見出し・用件が見えない → 見出しと「ご用件」を分ける */try{var yk=document.createElement("p");yk.className="lyk";yk.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#F4EFE9;font-size:14px;color:#231E1B";yk.innerHTML="ご用件：<b>"+(kt==="片付け"?"片付け・遺品整理の見積り":"解体費用の見積り")+"</b>";f.insertBefore(yk,f.firstElementChild);}catch(e){}document.title=kt+"の費用を聞く｜TOWN NOTE";
 if(l)l.innerHTML="書くのは4つだけです。お名前は名字だけでも大丈夫です。<br><small style=\"font-size:12.5px;color:#857A70\">関西（大阪・京都・兵庫・奈良・滋賀・和歌山）のお家が対象です。</small>";
 if(m)m.innerHTML="<b style=\"display:block;font-size:13.5px;color:#231E1B\">お約束</b>・お返事は、メールかお電話、ご希望の方で。2営業日以内にお返事します。<br>・会社のご紹介は、お話をうかがって、ご希望があった時だけです。<br>・見積りだけで終わっても、費用はかかりません。";
 /* 並び：場所 → 聞きたいこと → お名前 → 連絡先 */
 var pl=$("pl"),tx=$("tx"),em=$("em"),tl=$("tl"),first=f.firstElementChild;
 [lab(pl),pl,lab(tx),tx].forEach(function(el){if(el)f.insertBefore(el,first);});
-var lt=lab(tx);if(lt)lt.innerHTML="聞きたいこと<em>ひとことで大丈夫です</em>";tx.placeholder="例）木造2階建て、30坪くらい。家の中に荷物が残っています";tx.style.minHeight="88px";
+var lt=lab(tx);if(lt)lt.innerHTML="聞きたいこと<em>ひとことで大丈夫です</em>";tx.placeholder=kt==="片付け"?"例）3LDKの一戸建て。家具と家電が残っています。2階にも荷物があります":"例）木造2階建て、30坪くらい。前の道に車が入れます";tx.style.minHeight="88px";
 var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value="目安で見た内容："+memo+"\n";
 var le=lab(em);if(le)le.innerHTML="メールアドレス<em>メールかお電話の、どちらかだけ</em>";
 var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>お電話でのお返事をご希望の方</em>";
