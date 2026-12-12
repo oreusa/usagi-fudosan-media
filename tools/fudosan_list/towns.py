@@ -805,7 +805,7 @@ def jikka_page(t):
 {steps}
 {tk_h}
 {nums_h}{city_h}<p class="mk3">NEXT</p><h2 class="jh">次にできること</h2>
-<a class="jb b1" href="/moushikomi?machi={t["id"]}&amp;want={_q("相続した家のこと")}" data-k="実家｜売却の相談｜{E(n)}">この家の売却を相談する<small>無料・約1分</small></a>{(chr(10) + _a8k(A8_ZAKU_K, f"実家｜AI査定｜{E(n)}", "この家がいくらで売れそうか、AIで見る", "無料・電話ラッシュなし（ざっくりAI査定＋）")) if A8_ZAKU_K else ""}
+<a class="jb b1" href="/moushikomi?machi={t["id"]}&amp;want={_q("売るか迷っている")}" data-k="実家｜売却の相談｜{E(n)}">この家の売却を相談する<small>無料・約1分</small></a>{(chr(10) + _a8k(A8_ZAKU_K, f"実家｜AI査定｜{E(n)}", "この家がいくらで売れそうか、AIで見る", "無料・電話ラッシュなし（ざっくりAI査定＋）")) if A8_ZAKU_K else ""}
 {_a8k(A8_POI_K, f"実家｜片付けの一括見積り｜{E(n)}", "片付け・不用品回収の見積りをくらべる", "無料・まとめて見積り（ぽいみつ）") if A8_POI_K else f'<a class="jb" href="/moushikomi?lite=1&amp;machi={t["id"]}&amp;want={_q("片付け・遺品整理の見積り")}" data-k="実家｜片付けの見積り｜{E(n)}">片付け・遺品整理の見積りを頼む<small>無料・約1分</small></a>'}
 <a class="jb" href="/moushikomi?lite=1&amp;machi={t["id"]}&amp;want={_q("解体の見積り")}" data-k="実家｜解体の見積り｜{E(n)}">解体費用の見積りを頼む<small>無料・約1分</small></a>
 <p class="jp">{"このページのリンクの一部は広告（PR）です。お申し込みページのボタンは、内容を見てメールでご連絡します。" if (A8_ZAKU_K or A8_POI_K) else "どれも同じお申し込みページです。内容を見て、メールでご連絡します。"}</p>
