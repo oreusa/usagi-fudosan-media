@@ -524,7 +524,7 @@ html.nt #tb{background:rgba(10,14,24,.96)}
 }
 /* 11/19 一覧の形（list.js：初詣・開店閉店・泊まり・いまから行ける・ランキング） */
 .lrs{border-top:1px solid var(--line)}
-.lr{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 86px}
+.lr{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}/* 12/13 Gemini の目：全ページの絵で一覧の行が白く抜けた（content-visibility）→外した。行は24ずつなので軽さは同じ */
 .lim{flex:0 0 64px;height:64px;border-radius:12px;overflow:hidden;background:var(--chip)}
 .lim img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}.lim img.ld{opacity:1}
 .lb2{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
