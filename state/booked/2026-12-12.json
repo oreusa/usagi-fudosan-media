@@ -96,5 +96,21 @@
   "at": "2026-12-12T06:34:03+09:00",
   "threads": "X だけの枠",
   "twitter": "6b1c6c53b64bd9c0f1e9f056"
+ },
+ "s1": {
+  "time": "10:30",
+  "digest": "b10074db1c850931",
+  "at": "2026-12-12T09:13:24+09:00",
+  "threads": "6b1c91a5eb81417f37de346b",
+  "threads_img": 1,
+  "twitter": "6b1c91a5669944ad5fa544ca"
+ },
+ "s2": {
+  "time": "14:00",
+  "digest": "3c7b2c09e67d0561",
+  "at": "2026-12-12T09:13:24+09:00",
+  "threads": "6b1c91a6eb81417f37de346c",
+  "threads_img": 1,
+  "twitter": "6b1c91a7f30f22d706984bc3"
  }
 }
