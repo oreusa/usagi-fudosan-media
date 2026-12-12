@@ -3,7 +3,7 @@
 import json,sys,os,copy
 R='/home/user/usagi-fudosan-media'; H='/tmp/h13'
 r=sys.argv[1]; W=f'{H}/{r}'; os.makedirs(W+'/p',exist_ok=True); M=f'{H}/m'
-VO={'fl':'shots/voice/festaluce-1213c','eb':'shots/voice/ebisu-1213b'}[r]
+VO={'fl':'shots/voice/festaluce-1213d','eb':'shots/voice/ebisu-1213b'}[r]
 v=lambda n:f'{VO}/20-{n:02d}.wav'
 MAP={k:f'{r}-{k:02d}' for k in range(1,13)}
 for kv in sys.argv[2:]: k,s=kv.split('='); MAP[int(k)]=s
