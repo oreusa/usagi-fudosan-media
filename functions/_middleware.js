@@ -9,7 +9,7 @@ async function onRequest0(ctx) {
   // 11/19 owner「全部！」→ 府県・イルミ・紅葉のページも新しい土台（links/shin/*.html）を出す。
   // 今までのページ（links/*.html）は消さずに残している。戻す時はこの SHIN の行を消す。
   const p = url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
-  if ((request.method === "GET" || request.method === "HEAD") && SHIN.has(p)) {
+  if ((request.method === "GET" || request.method === "HEAD") && (SHIN.has(p) || URU.test(p))) {
     const u = new URL(request.url); u.pathname = "/shin" + p;
     return look(await ctx.env.ASSETS.fetch(new Request(u.toString(), request)));
   }
@@ -22,7 +22,7 @@ async function onRequest0(ctx) {
   const res = await ctx.next();
   // 11/19 owner「他ページもぜんぶ」→ 新しい土台で作り直していない今までのページに、新しい土台の 頭・下のバー・MENU・文字・夜空 をかぶせる（links/shin/skin.*）。
   // 戻す時はこの if から下の3行を消す（ページの中身は何も変えていない）。
-  if (request.method === "GET" && !NOSKIN.has(p) && !/^\/(shin|stats|c|wx|api)(\/|$)/.test(p) && (res.headers.get("content-type") || "").includes("text/html")) {
+  if (request.method === "GET" && !NOSKIN.has(p) && !URU.test(p) && !/^\/(shin|stats|c|wx|api)(\/|$)/.test(p) && (res.headers.get("content-type") || "").includes("text/html")) {
     return new HTMLRewriter().on("head", { element(e) { e.append(SKIN + LOOK, { html: true }); } }).transform(res);
   }
   return look(res);
@@ -42,6 +42,8 @@ const SHIN = new Set([
   "/hatsumode", "/hatsuuri", "/nenmatsu", "/christmas", "/toshikoshi", "/kawaru", "/cake", "/present", "/tomari", "/ima", "/kaiten", "/kaiten-week", "/ranking", "/uru", "/ikura", "/furusato", "/nesage", "/chika-kansai", "/chika-osaka", "/sagasu", "/jikka", "/jikka/shindan", "/akiya-ranking", "/moushikomi", "/koe", "/otoku", "/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori",
 ]);
 // 新しい土台のページ（functions/*.js が /shin を出す所）にはかぶせない
+// 12/12 売るガイド（大阪・兵庫の家を売る・相続の深いページ・tools/uru_guide）。毎日足すので形で決める
+const URU = /^\/uru-[a-z0-9-]+$/;
 const NOSKIN = new Set(["", "/odekake", "/okaimono", "/fudosan-list", ...SHIN]);
 
 // 12/6 owner OK「月が問題ないと思うならやって」：アドレスを入口（akari gate Worker）なしで直接この Pages につなぐ準備。

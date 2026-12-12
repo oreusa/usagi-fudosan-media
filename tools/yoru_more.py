@@ -6,7 +6,7 @@
 import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(R, "tools", "odekake_more.json")
-NG = re.compile(r"不明|未確認|記載なし|記載がない|明記なし|案内しない|確認中|わからない|分からない")
+NG = re.compile(r"不明|未確認|記載なし|記載がない|明記なし|案内しない|確認中|わからない|分からない|発表なし|未発表|要確認|情報なし|案内なし")
 ONEDAY = re.compile(r"^\d{1,2}/\d{1,2}(の|は)")
 NOPRICE = re.compile(r"\d|無料")
 
@@ -14,6 +14,7 @@ NOPRICE = re.compile(r"\d|無料")
 def clean(t, sep="、"):
     out = []
     for s in re.split(r"[。]", t or ""):
+        if re.search(r"(いずれも|すべて|全て|ともに|とも)[^、]{0,6}$", s) and NG.search(s.split("、")[-1]): continue   # 12/12「時間、料金、駐車場、休館日はいずれも未発表」は文ごと落とす（前は「時間、料金、駐車場」だけ残った）
         cs = [c.strip() for c in re.split(r"、", s) if c.strip() and not NG.search(c) and not ONEDAY.match(c.strip())]
         if cs: out.append("、".join(cs))
     return sep.join(out).strip("、。 ")

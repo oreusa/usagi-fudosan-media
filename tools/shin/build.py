@@ -118,10 +118,20 @@ def write(name, title, cfg, data, js=None):
     desc = cfg.pop('desc', '')
     head = (f'<meta name="description" content="{html.escape(desc)}">' if desc else '') + \
         f'<link rel="canonical" href="{SITE}{URL.get(name, "/shin/" + name)}"><meta property="og:title" content="{html.escape(title.split("｜")[0])}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{SITE}/assets/og/{_ogsec(URL.get(name, "/shin/" + name))}.jpg"><meta property="og:url" content="{SITE}{URL.get(name, "/shin/" + name)}">'
+    if name == 'cover':  # 12/11 表紙に「このサイトは何か」を機械に伝える印が無かった（Google は表紙を「読んだが登録しない」）。サイト名と運営・公式SNS だけ（事実のみ）
+        head += '<script type="application/ld+json">' + json.dumps([
+            {"@context": "https://schema.org", "@type": "WebSite", "name": "TOWN NOTE", "alternateName": ["タウンノート", "TOWN NOTE 関西"], "url": SITE + "/", "inLanguage": "ja",
+             "description": desc},
+            {"@context": "https://schema.org", "@type": "Organization", "name": "TOWN NOTE 編集部", "url": SITE + "/", "logo": SITE + "/assets/icon-192.png",
+             "sameAs": [x[1] for x in ((data.get("sns") if isinstance(data, dict) else None) or cfg.get("sns") or [])]}], ensure_ascii=False) + '</script>'
     page = (TPL.replace('__TITLE__', html.escape(title)).replace('__HEAD__', head).replace('__CFG__', J(cfg)).replace('__DATA__', J(data))
             .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
     # 11/20 検索の機械にも中身とリンクが見えるように、ページの下の「一覧」を HTML のまま（tools/shin/ix.py）
-    page = page.replace('<div id="app"></div>', '<div id="app">' + PRE(data) + '</div>' + IX(name, data, L), 1)
+    # 12/11 MENU は JS が描く＝HTML に a が無く、/christmas・/toshikoshi・/present とその1件41枚が「表紙からたどれない迷子」だった（gsc/tsunagari.py）。
+    # 全部の一覧への a を HTML のまま置く（一覧と同じ たたんだ形）。
+    _nv = '<section class="ix nv" aria-label="ページの一覧"><details><summary>TOWN NOTE のページ一覧</summary><ul>' + ''.join(
+        f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in [['トップ', '/']] + [x[:2] for k in MENUS for x in MENUS[k]]) + '</ul></details></section>'
+    page = page.replace('<div id="app"></div>', '<div id="app">' + PRE(data) + '</div>' + IX(name, data, L) + _nv, 1)
     open(os.path.join(L, 'shin', name + '.html'), 'w', encoding='utf-8').write(page)
     print(name, len(page) // 1024, 'KB')
 
@@ -402,9 +412,9 @@ if os.path.exists(os.path.join(L, 'shin/doc.js')):
             _ti, _de = Y.meta(os.path.join(L, _nm + '.html')); _d = Y.form(os.path.join(L, _nm + '.html'))
             if _d: URL[_nm] = '/' + _nm; write(_nm, _ti, dict(m.cfg('/' + _nm, _de)), _d, js='doc')
         for _f in sorted(os.listdir(L)):  # 業者さま・士業の先生方へ（関西だけの窓口）
-            if not re.match(r'^gyosha(-[a-z]+)?\.html$', _f): continue
+            if not re.match(r'^(gyosha(-[a-z]+)?|uru-[a-z0-9-]+)\.html$', _f): continue  # 12/12 売るガイド uru-*（tools/uru_guide）も同じ形で
             _ti, _de = Y.meta(os.path.join(L, _f)); _d = Y.form(os.path.join(L, _f))
-            if _d: URL[_f[:-5]] = '/' + _f[:-5]; write(_f[:-5], _ti, dict(m.cfg('/gyosha', _de)), _d, js='doc')
+            if _d: URL[_f[:-5]] = '/' + _f[:-5]; write(_f[:-5], _ti, dict(m.cfg('/uru' if _f.startswith('uru-') else '/gyosha', _de)), _d, js='doc')
         URL['otoku'] = '/otoku'
         write('otoku', 'お得まとめ｜セール・値下がり・ふるさと納税・宿の入口｜TOWN NOTE', Y.kau_cfg('/otoku', 'セール・値下がりした物・ふるさと納税・宿。お得の入口をひとつにまとめました。', '商品・宿へのリンクは広告（PR）です。'), Y.otoku(), js='doc')
     except Exception as e:

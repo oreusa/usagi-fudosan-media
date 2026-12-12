@@ -13,7 +13,43 @@ DONE_DAYS = 30  # 「開いた」に残す日数
 PREFS = ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"]
 KL = {"open": "開店", "pop": "期間限定", "close": "閉店"}
 WD = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-items = json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"]
+# 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
+_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+def mclean(v):
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
+    if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
+        _d = 0
+        for _i, _c in enumerate(v):
+            if _c in "（(": _d += 1
+            elif _c in "）)":
+                _d -= 1
+                if _d < 0: v = v[:_i]; v = v.rsplit("、", 1)[0] if "、" in v else v; break
+    if isinstance(v, str) and len(v) < 90 and "徒歩" in v:   # 12/12 変さがし：場所に「(駅 徒歩3分)・同じ住所の切れはし」が付いた物は かっこの前まで
+        v = re.sub(r"\s*[(（][^()（）]*徒歩[^()（）]*[)）]\s*・.*$", "", v)
+    if isinstance(v, str) and len(v) < 140 and v.endswith(("、", "・")): v = v.rstrip("、・")   # 12/12 本番読み：文の終わりに「、」だけ残る
+    _m = re.match(r"^[^(（]{2,40}[(（]((?:東京都|北海道|(?:京都|大阪)府|[^\s()（）]{2,3}県)[^()（）]{4,})$", v) if isinstance(v, str) else None
+    if _m: v = _m.group(1).rsplit(" ", 1)[0] if " " in _m.group(1) else _m.group(1)   # 12/12 本番読み：「店名(神奈川県相模原市… コーナン相模原小山モー」＝場所に店名＋切れた住所 → 住所だけ
+    if isinstance(v, str) and not v.startswith("http") and v.count("（") + v.count("(") > v.count("）") + v.count(")"):   # 12/12 変さがし：途中で切れたかっこ（「定休日月曜日(」）は かっこの前で止める
+        v = v[:max(v.rfind("（"), v.rfind("("))].rstrip(" ・、/／")
+    if not isinstance(v, str) or not (_MEMO.search(v) or "未定" in v or "・・" in v or v.endswith("・")) or re.search(r"所有者不明|行方不明", v): return v
+    v = re.sub(r"[、・]?\s*(?:枝番|番地)未定", "", v)
+    def _par(m):
+        segs = [s for s in re.split(r"[・、]", m.group(2)) if s.strip() and not _MEMO.search(s)]
+        return (m.group(1) + "・".join(segs) + m.group(3)) if segs else ""
+    v = re.sub(r"([（(])([^（）()]*)([）)])", _par, v)
+    out = []
+    for sent in re.split(r"(?<=。)", v):
+        if not _MEMO.search(sent): out.append(sent); continue
+        sep = "、" if "、" in sent else "・"
+        _cl = [c for c in re.split(r"、", sent.rstrip("。")) if not re.search(r"[はがも]\s*(?:不明|未確認|要確認|未照合|確認中)\s*$", c)]   # 12/12「混雑の時間帯・駐車場は不明」は 丸ごと落とす（前は「混雑の時間帯」だけ残った）
+        keep = [s for c in _cl for s in re.split(r"[・／]", c) if s.strip() and not _MEMO.search(s)]
+        if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
+    return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def mclean_all(o):
+    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, list): return [mclean_all(x) for x in o]
+    return mclean(o)
+items = mclean_all(json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"])
 
 
 def day(x):
@@ -101,7 +137,7 @@ def svg(ic, c="gi"):
     return f'<svg class="{c}" viewBox="0 0 24 24" aria-hidden="true">{ICON[ic]}</svg>'
 
 
-HATSU = re.compile(r"(関西|近畿|西日本|東日本|日本|国内|大阪|京都|兵庫|神戸|奈良|滋賀|和歌山|梅田|難波|なんば|心斎橋|[^\s「」、。・]{1,4}[府県市])初(?:出店|上陸|進出)?|初出店|初上陸|1号店|一号店")
+HATSU = re.compile(r"(関西|近畿|西日本|東日本|日本|国内|大阪|京都|兵庫|神戸|奈良|滋賀|和歌山|梅田|難波|なんば|心斎橋|[^\s「」、。・≪≫《》【】（）()！!？?｜|＜＞<>]{1,4}[府県市])初(?:出店|上陸|進出)?|初出店|初上陸|1号店|一号店")
 
 
 def hatsu(x):
@@ -646,7 +682,7 @@ def shosai(n, d=""):
     import unicodedata
     if _SHOSAI is None:
         try:
-            _SHOSAI = json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"]
+            _SHOSAI = mclean_all(json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"])
         except Exception:
             _SHOSAI = {}
     k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
@@ -673,6 +709,8 @@ def quick_next(x, near):
         if len(pick) >= 3: break
         if isinstance(c, str) and id(y) in ok and y not in pick: pick.append(y)
     if not pick: return ""
+    if any(y.get("k") == "close" for y in pick):   # 12/11 夜：閉店の店が並ぶのに見出しが「新しく開くお店」だった
+        hd = "近くのお店の開店・閉店" if hd.startswith("近く") else f'{x["p"]}のお店の開店・閉店'
     li = ""
     for y in pick:
         dy = datetime.date.fromisoformat(y["d"])
@@ -720,7 +758,8 @@ def store_page(x, shell, near):
         rows.append(("営業時間", E(x["tm"].lstrip("は"))))
     if x.get("end"):
         e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e))))
-    rows.append(("ジャンル", E(g)))
+    if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
+        rows.append(("ジャンル", E(g)))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
     _sh = shosai(x["n"], x.get("d", ""))
     if _sh.get("tm") and not x.get("tm"):

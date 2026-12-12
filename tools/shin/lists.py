@@ -52,7 +52,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
 
     # ---------- 初詣 ----------
     HC = runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['chips']
-    rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(R, 'tools/hatsumode/data.tsv'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+    _mcl = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))['mclean']   # 12/11 夜：中のメモ（混雑時刻不明 など）を出さない
+    rows = [[_mcl(c) for c in l.rstrip('\n').split('\t')] for l in open(os.path.join(R, 'tools/hatsumode/data.tsv'), encoding='utf-8') if l.strip() and not l.startswith('#')]
     hm = []
     for p, n, city, tm, tr, yr, url in rows:
         it = {'t': n, 'p': p, 'a': city, 'k': 'hatsu', 'u': url, 'ub': '公式の案内を見る', 'id': hashlib.sha1(n.encode()).hexdigest()[:6],

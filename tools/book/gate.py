@@ -103,7 +103,11 @@ def check_one(dr, d, tab, seen_heads):
     if not want:
         bad.append(f"枠 {slot} はこの日の表に無い（表：{', '.join(tab['slots'])}）")
     else:
-        if dr.get("time") != want["time"]:
+        # 12/12 速報の枠（s1〜s3・opt）：時刻は自由（07:30〜21:30・20分あけるのは dasu.md の決まり）。無くても抜けにしない
+        if want.get("time") == "*":
+            if not re.match(r"^(0[7-9]|1\d|2[01]):[0-5]\d$", dr.get("time") or "") or not ("07:30" <= dr["time"] <= "21:30"):
+                bad.append(f"速報の時刻が {dr.get('time')}（07:30〜21:30）")
+        elif dr.get("time") != want["time"]:
             bad.append(f"時刻が {dr.get('time')}（表では {want['time']}）")
         if want.get("type") and dr.get("type") not in want["type"]:
             bad.append(f"型が {dr.get('type')}（表では {' か '.join(want['type'])}）")
@@ -239,7 +243,7 @@ def run(d, write=False):
         for w in warn:
             print("   △ " + w)
     for slot, w in tab["slots"].items():
-        if slot not in out:
+        if slot not in out and not w.get("opt"):
             n_bad += 1
             out[slot] = {"ok": False, "time": w["time"], "head": "", "bad": ["下書きが無い（抜け）"], "warn": [],
                          "digest": "", "x": bool(w.get("x")), "th": w.get("th") is not False}

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""穴さがし（12/11 夜・owner「また穴あったのか。全て無くせ。今後も自己改善ループ」）。
+月が本番の絵を目で見て見つけた穴の種類を、全ページ・全データに機械でかける。新しい種類の穴を見つけたら、直すのと同じ回にここへ1行足す（＝同じ穴を2度と目で探さない）。
+使い方: python3 tools/allcheck/ana.py [関西 links] [関東 site] [関西 kansai.json] [関東 kaiten.json]   → 「× 穴…」の行（無ければ「○ 穴さがし」1行）。kikai.py が毎回呼ぶ。"""
+import re, sys, glob, os, json, collections
+A = sys.argv[1:] + [None] * 4
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LINKS = A[0] or os.path.join(ROOT, "links"); SITE = A[1] or "/tmp/akari/site"
+KS = A[2] or os.path.join(ROOT, "tools/kaiten/kansai.json"); KT = A[3] or "/tmp/akari/data/kaiten.json"
+# 画面に出てはいけない形（見つけた日・元の穴）
+HTML = [
+ ("中のメモが出ている", r"未確認|未照合|(?<!所有者)(?<!行方)不明(?!な点|点)|館全体ではなく|新店ではな[くい]|と区別。|同時予定|（通常案内）|発表なし"),   # 12/11 初売り「館全体ではなくサロンの案内」・開店「通常不明」約300か所
+ ("札の字の崩れ", r">店[≫≪]|[≫≪》《][^<]{0,6}初(?:出店)?<"),   # 12/11「店≫滋賀県初」
+ ("同じ字の重なり", r"(?<!・)・・(?!・)|：：|円円|駅駅|（ほかは公式で確認）（ほかは公式で確認）"),   # 12/11「6階E・・最寄駅」
+ ("何も伝えない行", r"<span>ジャンル</span>\s*<b>その他</b>|>(?:None|null|nan)</(?:b|strong|dd|span)>"),   # 12/11 ジャンル「その他」
+]
+HTML = [(n, re.compile(p)) for n, p in HTML]
+# 関東の site/ は repo に古い物しか無い（公開の機械は作った物を commit しない）→ 数える前に、開店のページだけ手元で作り直す（数秒）。ほかの種類は本番の絵（shot-urls）と公開の回で見る
+if not A[1] and os.path.exists("/tmp/akari/scripts/kaiten.py"):
+    import subprocess
+    try: subprocess.run([sys.executable, "scripts/kaiten.py"], cwd="/tmp/akari", capture_output=True, timeout=200)
+    except Exception: pass
+
+SKIP = re.compile(r"/kyu/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/")
+bad = []
+for site, root in (("関西", LINKS), ("関東", SITE)):
+    if not os.path.isdir(root): continue
+    cnt = collections.Counter(); ex = {}
+    for f in glob.glob(root + "/**/*.html", recursive=True):
+        if SKIP.search(f): continue
+        if site == "関東" and not A[1] and not re.search(r"/site/kaiten(/|\.html$)", f): continue   # 関東の repo にある ほかのページは古い出力（本番ではない）＝数えない。同じ作りの関西で見る
+        s = open(f, encoding="utf-8", errors="ignore").read()
+        if 'name="robots" content="noindex' in s[:3000] and "/shin/" not in f: pass
+        s = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<!--[\s\S]*?-->", "", s)
+        for n, r in HTML:
+            for m in r.finditer(s):
+                k = (n, re.sub(r"/[^/]+\.html$", "/*", os.path.relpath(f, root))); cnt[k] += 1
+                ex.setdefault(k, (os.path.relpath(f, root), re.sub(r"<[^>]+>|\s+", " ", s[max(0, m.start() - 24):m.end() + 10]).strip()[:60]))
+    for (n, k), c in sorted(cnt.items(), key=lambda x: -x[1]):
+        bad.append(f"× 穴（{site}）{n}：{k} に {c}か所（例 {ex[(n, k)][0]}「{ex[(n, k)][1]}」）")
+# データの穴
+PF = {"関西": {"大阪": "大阪府", "京都": "京都府", "兵庫": "兵庫県", "奈良": "奈良県", "滋賀": "滋賀県", "和歌山": "和歌山県"},
+      "関東": {"東京": "東京都", "神奈川": "神奈川県", "埼玉": "埼玉県", "千葉": "千葉県", "茨城": "茨城県", "栃木": "栃木県", "群馬": "群馬県"}}
+for site, path in (("関西", KS), ("関東", KT)):
+    if not os.path.exists(path): continue
+    L = json.load(open(path, encoding="utf-8"))["items"]
+    seen = {}
+    for x in L:
+        nm = re.sub(r"[\s　]", "", x.get("n", ""))
+        k = (x.get("d"), x.get("u"), nm[:2])
+        if x.get("u") and k in seen and seen[k] != nm and x.get("src") not in ("lawson", "daiso") and not re.search(r"ローソン|LAWSON|西松屋|ケンタッキー", nm):
+            a, b = seen[k], nm
+            a2, b2 = re.sub(r"[（(].*?[）)]", "", a), re.sub(r"[（(].*?[）)]", "", b)
+            if a2 and b2 and (a2 in b2 or b2 in a2):   # 12/11「今未（IMAMI）」と「今未 京都店」
+                bad.append(f"× 穴（{site}）開店：同じ店が2行の疑い {x.get('d')}「{a}」「{b}」")
+        seen.setdefault(k, nm)
+        hit = [s for s, f in PF[site].items() if f in (x.get("pt") or "")]
+        if len(hit) == 1 and x.get("p") != hit[0]:   # 12/11 八潮の店が東京・調布（本社の住所）
+            bad.append(f"× 穴（{site}）開店：紹介文は{hit[0]}なのに {x.get('p')} で出ている「{x.get('n')}」")
+        if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
+            pass
+# 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
+hen = []
+_kt = "/tmp/akari/data/ana-kanto.txt"
+if not A[1] and os.path.exists(_kt):
+    for l in open(_kt, encoding="utf-8").read().split("\n"):
+        if l.startswith("× 穴") and l not in bad: bad.append(l.replace("× 穴（関東）", "× 穴（関東・本番の物）"))
+        if l.startswith("？ 変"): hen.append(l)
+# 12/12 変さがし（hen.py）：種類を知らなくても「ふつうと違う所」を拾う。見て、穴なら直して上の HTML に1行・穴でなければ hen_ok.txt に1行
+if not A[0]:
+    import subprocess
+    try: hen += [l for l in subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hen.py")], capture_output=True, text=True, timeout=200).stdout.split("\n") if l.startswith("？ 変")]
+    except Exception: pass
+# 12/12 本番読み（honban-yomu.yml・朝8:20と夜20:30）：本番を本物のブラウザで開いて JS の後の見える字を数えた結果（probe 枝 shots/yomu/latest.txt）
+if not A[0]:
+    try:
+        _y = subprocess.run(["gh", "api", "repos/oreusa/usagi-fudosan-media/contents/shots/yomu/latest.txt?ref=probe", "-H", "Accept: application/vnd.github.raw"], capture_output=True, text=True, timeout=40).stdout
+        _t = re.findall(r"^# (\d{4}-\d\d-\d\dT\d\d:\d\d)", _y, re.M)
+        import datetime as _dt
+        if not _t or (_dt.datetime.utcnow() - _dt.datetime.fromisoformat(_t[-1])).total_seconds() > 16 * 3600: bad.append("× 穴 本番読みが16時間 来ていない（honban-yomu.yml を流す）")
+        for l in _y.split("\n"):
+            if l.startswith("×") and l not in bad: bad.append(l)
+            if l.startswith("？ 変"): hen.append(l)
+    except Exception: pass
+print("\n".join(bad) if bad else "○ 穴さがし：0（全ページ・開店のデータ・本番読み）")
+if hen: print(f"？ 変さがし：まだ見ていない候補 {len(hen)}種類（関西 {sum('（関西）' in l for l in hen)}・関東 {sum('（関東）' in l for l in hen)}・本番で読んだ物 {sum('（本番・' in l for l in hen)}）→ python3 tools/allcheck/hen.py で見て、穴なら直す＋ana.py に1行／穴でなければ hen_ok.txt に1行")
+if not A[1] and os.path.isdir("/tmp/akari/.git"):   # 手元で作り直した関東の開店ページを戻す（次の回の checkout を止めない）
+    import subprocess
+    subprocess.run("git checkout -q -- site data 2>/dev/null; git clean -qfd site/kaiten 2>/dev/null", shell=True, cwd="/tmp/akari")

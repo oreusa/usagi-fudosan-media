@@ -3704,6 +3704,46 @@
    "words": [],
    "pages": [],
    "map": "/sitemap-main.xml｜成功しました｜最終読み込み日2026/12/05｜検出されたページ数623／/sitemap-all.xml｜成功しました｜最終読み込み日2026/12/07｜検出されたページ数1012"
+  },
+  {
+   "day": "2026-12-09",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-09",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-10",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-10",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
   }
  ]
 }

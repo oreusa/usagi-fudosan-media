@@ -158,6 +158,14 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
     except Exception as e:
         rows.append(f"－ サイトの大きさ（{_dir}）：数えられない {e}")
 
+# 12/11 夜 owner「また穴あったのか・全て無くせ・今後も自己改善ループ」：目で見つけた穴の種類を全ページに機械でかける（tools/allcheck/ana.py）
+try:
+    import subprocess as _sp
+    _o = _sp.run([sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "ana.py")], capture_output=True, text=True, timeout=240).stdout.strip().split("\n")
+    for _l in _o:
+        (bad if _l.startswith("×") else rows).append(_l)
+except Exception as e:
+    rows.append(f"－ 穴さがし：動かない {e}")
 # 11/30 owner「検索は落とすな」「キープ出来ていないのは月の問題」：関西の検索が 7日で 2,269→370 回・載ったページ 253→101 に落ちたのに、
 # 数字の取り込みが 11/26 で止まっていて誰も気づかなかった → 守る線（の8割）を下回ったら ×、数字が2日より古くても ×。
 _LINE = {"kansai": {"idx": 250, "imps": 2000, "clicks": 40}, "kanto": {"idx": 150, "imps": 300}}
@@ -170,7 +178,7 @@ try:
             bad.append(f"× 検索の数字（{_site}）：stats/kensaku.json に行が無い"); continue
         _last = _r[-1]; _age = (_today - dt.date.fromisoformat(_last["day"])).days
         if _age > 2:
-            bad.append(f"× 検索の数字（{_site}）：最後が {_last['day']}（{_age}日前）。Drive「検索の帳面」の新しい行を取り込む（asa.md 2）")
+            bad.append(f"× 検索の数字（{_site}）：最後が {_last['day']}（{_age}日前）。python3 /mnt/project-files/kanri/gsc/kensaku_fill.py stats/kensaku.json で埋める（asa.md A-2d）")
         _idx = next((r.get("idx") for r in reversed(_r) if isinstance(r.get("idx"), (int, float))), None)
         _msg = []
         for _k, _v in _ln.items():
