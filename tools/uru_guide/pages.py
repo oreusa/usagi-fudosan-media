@@ -60,3 +60,17 @@ PAGES = [
    {"sn": "HOW", "h2": "申し込む時の決まり（どの市もほぼ同じ）", "html": '<ol class="gf"><li>先に解体の見積りを取る（2社以上だと比べやすい）。</li><li>市に申し込む。市の事前の調査や耐震診断が要る市もあります。</li><li>市から「交付決定」が届いてから、解体の契約と工事。<b>交付決定の前に契約・着工すると補助は出ません</b>。</li><li>工事が終わったら報告して、補助金を受け取る。</li></ol><div class="gq" style="margin-top:12px"><a href="/kaitai">解体の費用を30秒で目安に</a><a href="/kaitai-ranking">市ごとの補助の上限ランキング</a></div>'},
   ]},
 ]
+
+
+def kasai_of(n, pref):
+    """街の名前（例 大阪市北区・堺市堺区・神戸市西区・豊中市・太子町）→ 受け持つ家庭裁判所。分からなければ None"""
+    if pref.startswith("大阪") and n.startswith("大阪市"): return KASAI[0][1]
+    if pref.startswith("大阪") and n.startswith("堺市"): return KASAI[1][1]
+    if pref.startswith("兵庫") and n == "神戸市西区": return "神戸家庭裁判所 明石支部"
+    if pref.startswith("兵庫") and n.startswith("神戸市"): return "神戸家庭裁判所（本庁）"
+    if n == "太子町":
+        return "大阪家庭裁判所 堺支部" if pref.startswith("大阪") else "神戸家庭裁判所 龍野支部"
+    for pf, name, area in KASAI:
+        if not pref.startswith(pf[:2]): continue
+        if n in [a.split("（")[0] for a in area.split("・")]: return name
+    return None
