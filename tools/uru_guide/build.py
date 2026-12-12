@@ -121,7 +121,12 @@ def kaitai_page(p):
         ended, dl, c, t, body, st, u = r
         when = ("受付は終わりました" if ended else (f"{dl.month}月{dl.day}日まで" + (f"（あと{(dl - TODAY).days}日）" if (dl - TODAY).days <= 31 else "")) if dl.year < 2100
                 else "受付中・締め切りは市のページで" if st == "受付中" else "受付の状況は市へ")
-        short = re.split(r"(?<=。)", body)[0]
+        # 12/12 変さがし：かっこの中の「。」で切ると「上限80万円（管理されず…対象。」のように閉じかっこが消える → かっこの外の最初の「。」で切る
+        _d, short = 0, body
+        for _i, _c in enumerate(body):
+            _d += _c in "（(" ; _d -= _c in "）)" 
+            if _c == "。" and _d <= 0: short = body[:_i + 1]; break
+        if short.count("（") + short.count("(") > short.count("）") + short.count(")"): short = short.rstrip("。") + "）。"
         lk = f' <a href="/kaitai-{ks[c]}">くわしく</a>' if c in ks else ""
         return f'<li><b>{E(c)}・{E(when)}</b><br>{E(t)}。{E(short)}{lk} <a href="{u}" target="_blank" rel="noopener">市のページ</a></li>'
     open_n = sum(1 for r in rows if not r[0] and (r[5] == "受付中" or r[1].year < 2100))

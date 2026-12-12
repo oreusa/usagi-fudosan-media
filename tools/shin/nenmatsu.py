@@ -85,7 +85,7 @@ def hatsuuri(path, region):
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
         # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
-        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu)), _short(clean(fuku), 22)
+        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if re.search(r"1/1・2\s*休|1/1\s*休", clean(hatsu)) else "")), _short(clean(fuku), 22)
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
@@ -106,6 +106,8 @@ def _short(t, n=26):
 def _gan(t):
     """元日・1/2 の列 →「元日・1/2 休み」「元日 休み」「元日 営業」。分からなければ空"""
     if not t or "公式で確認" in t: return ""
+    # 12/12 夜 変さがし：「の年始営業初日 1/3」「1/1・2休業」が「元日 営業」と出ていた → 初日が 1/2・1/3 なら元日は休み
+    if re.search(r"(初日|から|〜)\s*1/[23]|1/1・2\s*休|1/1\s*休", t) and not re.search(r"1/1\s*\d", t): return "元日・1/2 休み" if re.search(r"1/3|1/1・2", t) else "元日 休み"
     if "休" in t: return "元日・1/2 休み" if re.search(r"1/2|1・2|2日|1/1・2", t) else "元日 休み"
     if "営業" in t: return "元日 営業"
     return ""
