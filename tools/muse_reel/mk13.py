@@ -3,12 +3,12 @@
 import json,sys,os,copy
 R='/home/user/usagi-fudosan-media'; H='/tmp/h13'
 r=sys.argv[1]; W=f'{H}/{r}'; os.makedirs(W+'/p',exist_ok=True); M=f'{H}/m'
-VO={'fl':'shots/voice/festaluce-1213','eb':'shots/voice/ebisu-1213'}[r]
+VO={'fl':'shots/voice/festaluce-1213b','eb':'shots/voice/ebisu-1213b'}[r]
 v=lambda n:f'{VO}/20-{n:02d}.wav'
 MAP={k:f'{r}-{k:02d}' for k in range(1,13)}
 for kv in sys.argv[2:]: k,s=kv.split('='); MAP[int(k)]=s
 CAP={'fl':[("海の上の、ヨーロッパの港町","A port town on the sea"),("人工の島・和歌山マリーナシティ","Wakayama Marina City"),("地中海の港町を写した街","A Mediterranean port town"),("17時、街ごと光に","Lights on at 5 pm"),("10周年のレッドカーペット","A red carpet for the 10th year"),("2017年に始まり、10周年","Since 2017"),("累計115万人","1.15 million visitors"),("ツリーとレーザーの光のショー","Anniversary Tree"),("LIGHTS OF MEMORIES","10 years of light"),("土日祝は、光る遊園地も","Rides on weekends"),("12/25・26 ドローン500機","500 drones"),("12月は毎日 17:00〜21:00","Daily in December")],
-'eb':[("街の名前は、ビールから","Named after a beer"),("1890年 ヱビスビール誕生","Yebisu Beer, 1890"),("1901年 ビールを運ぶ駅","A station built for beer"),("1994年 工場の跡地に","Opened in 1994"),("高さ約5m・幅約3m","5 m tall"),("バカラの世界最大級","By Baccarat of France"),("250灯・クリスタル8,000超","250 lights"),("1764年 ルイ15世の認可","Founded in 1764"),("シャンパンゴールド 約10万球","100,000 lights"),("時計広場のツリー 約10m","A 10 m tree"),("無料・11:00〜23:00","Free, until 11 pm"),("2027年1月11日まで","Until Jan 11")]}[r]
+'eb':[("街の名前は、ビールから","Named after a beer"),("1890年 ヱビスビール誕生","Yebisu Beer, 1890"),("1901年 ビールを運ぶ駅","A station built for beer"),("1994年 工場の跡地に","Opened in 1994"),("高さ約5m・幅約3m","5 m tall"),("バカラの世界最大級","By Baccarat of France"),("250灯・クリスタル8,000超","250 lights"),("バカラの始まりは1764年","Founded in 1764"),("シャンパンゴールド 約10万球","100,000 lights"),("時計広場のツリー 約10m","A 10 m tree"),("無料・11:00〜23:00","Free, until 11 pm"),("2027年1月11日まで","Until Jan 11")]}[r]
 N=12; d=round((82.0-8.0-17.4+0.8*(N+1))/N,3); spd=round(5.0/(d+0.1),3)
 segs=[{'f':f'{W}/intro.mp4','d':8.0}]; jobs=[]; miss=[]
 for k in range(1,N+1):
