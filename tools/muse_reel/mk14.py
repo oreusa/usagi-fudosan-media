@@ -9,8 +9,9 @@ MAP={k:f'{r}-{k:02d}' for k in range(1,13)}
 for kv in sys.argv[2:]: k,s=kv.split('='); MAP[int(k)]=s
 CAP={'hp':[("1912年から続く遊園地","Since 1912"),("続く遊園地で日本最古","Japan's oldest"),("光の遊園地 13年目","13th year"),("高さ約17mのお城","A 17 m castle"),("8つの塔","Eight towers"),("15分ごとのショー","Every 15 minutes"),("約500のランタン","500 lanterns"),("推し活ドア 8色","Doors in 8 colors"),("ゴールドのローズガーデン","Golden roses"),("夜も乗れる乗り物","Night rides"),("光るわたあめ 700円","Glowing cotton candy"),("土日祝 17時から","Weekends from 5 pm")],
 'mt':[("江戸の大名屋敷のあと","A daimyo's garden"),("長州藩 毛利家の屋敷","The Mori estate"),("2007年 東京ミッドタウン","Since 2007"),("光の散歩道 約34万球","340,000 lights"),("毎正時と30分の演出","Every half hour"),("星空とオーロラの光","Stars and aurora"),("しゃぼん玉のショー","Bubble show"),("しゃぼん玉は12/20まで","Until Dec 20"),("入場無料・23時まで","Free until 11 pm"),("本物のもみの木 8.5m","A real fir tree"),("初登場 MIDWINTER LOUNGE","New lounge"),("12月25日まで","Until Dec 25")]}[r]
-N=12; d=round((82.0-8.0-17.4+0.8*(N+1))/N,3); spd=round(5.0/(d+0.1),3)
-segs=[{'f':f'{W}/intro.mp4','d':8.0}]; jobs=[]; miss=[]
+N=12; d=round((82.0-8.0-17.4+0.8*2)/N,3); spd=round(5.0/(d+0.1),3)  # 12/12〜 カットの間は重ねず直に切る（本の出入りの2か所だけ重ねる）＝4.85秒
+VX={'hp':'shots/voice/hirapa-1214x','mt':'shots/voice/midtown-1214x'}[r]
+segs=[{'f':f'{W}/intro.mp4','d':8.0,'v':[f'{VX}/20-00.wav'],'va':0.8}]; jobs=[]; miss=[]  # つかみの声は表紙の上で0.8秒から
 for k in range(1,N+1):
     src=MAP[k]; n,_,fl=src.partition(':'); p=f'{W}/p/p{k:02d}.mp4'; mp=f'{M}/{n}.mp4'
     ex=(',hflip' if 'f' in fl else '')+(',reverse' if 'r' in fl else '')
@@ -19,11 +20,11 @@ for k in range(1,N+1):
     else:
         import subprocess as sp_
         L=float(sp_.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp]).decode())
-        sx=0.80 if L<6 else round(min(1.0,(L-0.15)/(d+0.1)),3)  # 8秒の Veo は等速で頭から・5秒の閃は少しゆっくり
+        sx=round(min(1.0,(L-0.15)/(d+0.1)),3)  # 4.85秒なのでほぼ等速＝動きが速く見える  # 8秒の Veo は等速で頭から・5秒の閃は少しゆっくり
         jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     j,e=CAP[k-1]; fs=32 if len(j)<=11 else 28 if len(j)<=13 else 24
-    segs.append({'f':p,'d':d,'j':j,'e':e,'fs':fs,'v':[v(k-1)]})
-segs.append({'f':f'{W}/outro.mp4','d':17.4,'v':[v(12)]})
+    segs.append({'f':p,'d':d,'j':j,'e':e,'fs':fs,'v':[v(k-1)],**({'cut':True} if k>1 else {})})
+segs.append({'f':f'{W}/outro.mp4','d':17.4,'v':[v(12),f'{VX}/20-01.wav'],'vb':9.0})  # 締めの声で最後の無言を短く
 json.dump({'segs':segs},open(W+'/spec.json','w'),ensure_ascii=False,indent=0)
 open(W+'/jobs.txt','w').write('\n'.join(jobs)+'\n')
 # 本は 12/7 に OK の形そのまま（mk9.py と同じ：布の表紙 nuno.png・fx midori・2.0秒から開く）。勝手に変えない。
