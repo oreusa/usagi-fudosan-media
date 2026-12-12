@@ -4139,7 +4139,7 @@
 "christmas": 28,
 "hatsumode": 7,
 "hatsuuri": 26,
-"kaiten": 558,
+"kaiten": 559,
 "nenmatsu": 5,
 "o": 266,
 "toshikoshi": 11
@@ -4151,7 +4151,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 172
+"n": 185
 },
 "/chika-kanto": {
 "k": "rows",
@@ -4182,7 +4182,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 120
+"n": 140
 },
 "/ikura": {},
 "/illumination": {
@@ -4277,11 +4277,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 577
+"n": 578
 },
 "/kaiten-week": {
 "k": "items",
-"n": 58
+"n": 74
 },
 "/kawaru": {
 "k": "items",
@@ -4432,15 +4432,15 @@
 },
 "/uru": {}
 },
-"sitemap": 1065
+"sitemap": 1066
 },
 "関西": {
 "dirs": {
 "christmas": 28,
 "hatsumode": 25,
-"hatsuuri": 125,
+"hatsuuri": 157,
 "jikka": 1,
-"kaiten": 317,
+"kaiten": 318,
 "kawaru": 6,
 "nenmatsu": 10,
 "o": 250,
@@ -4453,7 +4453,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 124
+"n": 133
 },
 "/chika-kansai": {
 "k": "rows",
@@ -4488,7 +4488,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 543
+"n": 622
 },
 "/ikura": {},
 "/illumination": {
@@ -4521,7 +4521,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 122
+"n": 128
 },
 "/jikka": {
 "k": "tw",
@@ -4576,7 +4576,7 @@
 },
 "/kaiten-week": {
 "k": "items",
-"n": 43
+"n": 39
 },
 "/kawaru": {
 "k": "items",
@@ -4655,7 +4655,7 @@
 },
 "/uru": {}
 },
-"sitemap": 867
+"sitemap": 900
 }
 }
 }
