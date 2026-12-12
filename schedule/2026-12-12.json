@@ -227,5 +227,41 @@
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-open-1212-x21.jpg",
   "image_alt": "なんば・恵美須町駅から歩いて6分に、脱出ゲーム「NoEscape 大阪店」が12/21（月）オープン",
   "booked": ""
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "s1",
+  "time": "10:30",
+  "type": "dekiru",
+  "threads_text": "茨木市宇野辺に「ANELLA CAFE 大阪茨木店」が、12月14日（月）にオープンします。\n平日は12時から18時、土日祝は11時から18時までです。\n年中無休と発表されています。\n開いたら、どの曜日に行ってみますか？",
+  "threads_thread": [
+   "ANELLA CAFE 大阪茨木店（茨木市宇野辺）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261214-c00e12?f=th-dekiru-1212s1"
+  ],
+  "x_text": "茨木・宇野辺に「ANELLA CAFE 大阪茨木店」が12/14（月）オープン\n平日12:00〜18:00、土日祝11:00〜18:00\n年中無休\n開いたら、行ってみますか？\n#ANELLACAFE #茨木",
+  "x_thread": [
+   "ANELLA CAFE 大阪茨木店のお知らせです（12/12時点）\nhttps://wan-time.jp/news/grandopen-osakaibaraki/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261214-c00e12?f=x-sokuhou-1212s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1212-1.jpg",
+  "image_alt": "茨木市宇野辺に「ANELLA CAFE 大阪茨木店」が12月14日（月）にオープン",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "s2",
+  "time": "14:00",
+  "type": "dekiru",
+  "threads_text": "京都市役所の1階、寺町通沿いの「ててまち」に、「26（にーろく）食堂」が1月5日（火）にできます。\nとなりの「十割蕎麦専門店 10そば」と、終日ダブル営業です。\n市役所のお昼、食べたことはありますか？",
+  "threads_thread": [
+   "26（にーろく）食堂（京都市役所 寺町通沿い1階「ててまち」）\n場所と日にちは\nhttps://kansai.townnote.app/kaiten/20270105-c07b02?f=th-dekiru-1212s2"
+  ],
+  "x_text": "京都・京都市役所の1階、寺町通沿いの「ててまち」に「26（にーろく）食堂」が1/5（火）オープン\nとなりの「十割蕎麦専門店 10そば」と、終日ダブル営業\n市役所でお昼、食べたことありますか？\n#京都市役所 #ててまち",
+  "x_thread": [
+   "京都市のお知らせです（12/12時点）\nhttps://www.city.kyoto.lg.jp/gyozai/page/0000348789.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270105-c07b02?f=x-sokuhou-1212s2"
+  ],
+  "threads_topic": "京都",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1212-2.jpg",
+  "image_alt": "京都市役所の1階に「26（にーろく）食堂」が1月5日（火）にオープン",
+  "booked": ""
  }
 ]
