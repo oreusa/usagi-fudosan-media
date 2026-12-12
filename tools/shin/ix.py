@@ -154,11 +154,11 @@ def _ix_body(name, data, root):
                 if pth != "/" + name and has(pth): rows.append(_li(pth, f"{ja}の{lab}", "府県ごとの一覧" if sl != "muryo" else "無料で見られる所"))
     # 11/30 業者さま・士業の先生方へのページは、どの一覧からもたどれなかった → 家と土地の入口（ie）から HTML で
     if name == "ie":
-        for pth in ("/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori"):
+        for pth in [p for p in sorted("/" + f[:-5] for f in os.listdir(root) if re.match(r"uru-[a-z-]+\.html$", f))] + ["/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori"]:  # 12/12 売るガイドも
             if has(pth):
                 try: tt = html.unescape(re.search(r"<title>([^<｜]*)", open(os.path.join(root, ("shin" + pth) if os.path.exists(os.path.join(root, "shin" + pth + ".html")) else pth.strip("/")) + ".html", encoding="utf-8").read()).group(1)).strip()
                 except Exception: tt = "業者さま・士業の先生方へ"
-                rows.append(_li(pth, tt, "業者さま・士業の先生方へ"))
+                rows.append(_li(pth, tt, "大阪・兵庫で家を売る" if pth.startswith("/uru-") else "業者さま・士業の先生方へ"))
     # 12/6 関連（page.also）も HTML でリンク（JS だけで、/cake が迷子だった）
     _pg = data.get("page") if isinstance(data.get("page"), dict) else {}
     _done = set(re.findall(r'href="([^"]+)"', "".join(rows)))
