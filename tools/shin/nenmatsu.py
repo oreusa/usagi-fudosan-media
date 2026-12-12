@@ -107,7 +107,7 @@ def _gan(t):
     """元日・1/2 の列 →「元日・1/2 休み」「元日 休み」「元日 営業」。分からなければ空"""
     if not t or "公式で確認" in t: return ""
     # 12/12 夜 変さがし：「の年始営業初日 1/3」「1/1・2休業」が「元日 営業」と出ていた → 初日が 1/2・1/3 なら元日は休み
-    if re.search(r"(初日|から|〜)\s*1/[23]|1/1・2\s*休|1/1\s*休", t) and not re.search(r"1/1\s*\d", t): return "元日・1/2 休み" if re.search(r"1/3|1/1・2", t) else "元日 休み"
+    if re.search(r"(初日|から|〜|は)\s*1/[23]|1/[23]\s*から|1/1・2\s*休|1/1\s*休", t) and not re.search(r"1/1\s*\d", t): return "元日・1/2 休み" if re.search(r"1/3|1/1・2", t) else "元日 休み"
     if "休" in t: return "元日・1/2 休み" if re.search(r"1/2|1・2|2日|1/1・2", t) else "元日 休み"
     if "営業" in t: return "元日 営業"
     return ""
@@ -233,6 +233,9 @@ def cake(path, region, today=None):
         if not mm: continue
         dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
         if dl < today: continue
+        # 12/12 夜 本番の絵：「締切 12/12 20:00」が21時過ぎも「きょう締切」で出ていた → 時刻が過ぎたきょうの締切は外す（日本の時刻）
+        _now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+        if dl == _now.date() and mm.group(3) and (_now.hour, _now.minute) >= (int(mm.group(3)), int(mm.group(4))): continue
         left = (dl - today).days
         us = urls.split()
         it = {"t": n, "p": "全国" if rg == "全国" else region, "a": "全国チェーン" if rg == "全国" else region, "v": "", "k": "cake", "u": us[0] if us else "", "ub": "公式の予約ページを見る",
