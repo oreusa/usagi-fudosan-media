@@ -316,7 +316,7 @@ def spot(path, pn=None):
         cards = re.findall(r'<a class="fc" href="([^"]+)"[^>]*><small>(.*?)</small><b>(.*?)</b><span>(.*?)</span></a>', m.group(0), re.S)
         return '<div class="drel">' + ''.join(f'<a href="{u}" data-k="1件｜ほかのおでかけ">{ti}<small>{sp}</small></a>' for u, sm, ti, sp in cards) + '</div>'
     body = re.sub(r'(<a class="fc"[^>]*>.*?</a>)+', fcs, body, flags=re.S)
-    body = re.sub(r'<a class="back" href="([^"]+)"[^>]*>(.*?)</a>', r'<a class="dlk" href="\1">\2</a>', body)
+    body = re.sub(r'<a class="back" href="([^"]+)"( onclick="[^"]*")?[^>]*>(.*?)</a>', r'<a class="dlk" href="\1"\2>\3</a>', body)  # 12/13 開店の「戻る」の onclick（一覧から来た時はブラウザの戻る）を残す
     body = re.sub(r'<p class="cap">', '<p class="dhint">', body)
     body = re.sub(r'<nav class="pn" aria-label="([^"]*)">(.*?)</nav>', lambda m: f'<nav class="opn" aria-label="{m.group(1)}"><small>{m.group(1)}</small>' + m.group(2).replace('aria-current=page', 'aria-current="page"') + '</nav>', body, flags=re.S)
     if pn and 'class="opn"' not in body and '<a class="dlk"' in body:  # 府県ごとに見る（関東の前のページにはあった。関西にも同じく）
@@ -402,7 +402,7 @@ def shop(path, rel=None):
     body = re.sub(r'(<article class="it.*?</article>\s*)+', its, body, flags=re.S)
     body = re.sub(r'<p class="sp-more"><a href="([^"]+)"([^>]*)>(.*?)\s*→</a></p>', r'<a class="dlk" href="\1"\2>\3</a>', body)
     body = re.sub(r'<div class="kfol"><p>(.*?)</p>(.*?)</div>', lambda m: f'<p class="dhint ksns">{m.group(1)} ' + re.sub(r'<a ', '<a class="ksl" ', m.group(2)) + '</p>', body, flags=re.S)
-    body = re.sub(r'<a class="back" href="([^"]+)"[^>]*>(.*?)</a>', r'<a class="dlk" href="\1">\2</a>', body)
+    body = re.sub(r'<a class="back" href="([^"]+)"( onclick="[^"]*")?[^>]*>(.*?)</a>', r'<a class="dlk" href="\1"\2>\3</a>', body)  # 12/13 開店の「戻る」の onclick（一覧から来た時はブラウザの戻る）を残す
     body = re.sub(r'<section class="sp-sec">', '', body).replace('</section>', '')
     parts = re.split(r'(<h2>.*?</h2>)', body)
     out = '<section class="dsec osp">' + when.replace('<div class="sp-when"', '<div class="sp-when swz"') + parts[0] + '</section>'

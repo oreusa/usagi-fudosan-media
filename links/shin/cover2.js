@@ -1,3 +1,8 @@
+/* 12/13 夜（Astra）：表紙の写真カードに前の日の店が「きょう開店」のまま（データは朝に作る）→ 日本時間のきょうより前の店は外す・扉の店も今日以降に */
+(function(){try{var K=window.SHIN&&window.SHIN.data&&window.SHIN.data.kai;if(!K)return;function c(t){var m=String(t||"").match(/(\d{1,2})\/(\d{1,2})/);if(!m)return 0;var n=new Date(Date.now()+9*36e5),y=n.getUTCFullYear(),M=+m[1],tm=n.getUTCMonth()+1;if(M<tm-6)y++;else if(M>tm+6)y--;var a=y*1e4+M*100+(+m[2]),b=n.getUTCFullYear()*1e4+tm*100+n.getUTCDate();return a<b?-1:a>b?1:0}
+ function ok(q){return q&&(c(q.d)>=0||/期間限定/.test(q.big||"")&&!/きょう|あと/.test(q.big||""))}
+ if(K.l)K.l=K.l.filter(ok);if(K.x&&!ok(K.x))K.x=(K.l||[])[0]||null;
+ [].concat(K.l||[],K.x?[K.x]:[]).forEach(function(q){if(q&&c(q.d)===0&&/^あと/.test(q.big||""))q.big=q.big.replace(/^あと\d+日で/,"きょう")})}catch(e){}})();
 /* 新しい表紙（見本 /shin/cover2 → OK後に / と入れ替え）。
    11/19 23:16 owner「表紙ほぼおでかけじゃん」「地図も変」「全然お洒落でもAppleっぽくもない」。
    役目＝開いてすぐ、このサイトで分かること（おでかけ・家と土地・おかいもの・開店閉店）が同じ重さで見え、1タップで行ける。
