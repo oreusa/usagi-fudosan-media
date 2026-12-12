@@ -392,6 +392,10 @@ function saved(){var M=D.querySelector(".sodr");if(!M)return;var T=new Date(),f=
  var h='<div class="smh"><span class="son"><i style="--a:#E0457B"></i>SAVED</span><span class="svn">'+L.length+'件</span></div><h2 class="smn1">保存したもの</h2>'+L.slice(0,6).map(function(x){var g=tag(x);return '<a class="smr" href="'+E(x.u)+'"><span><b>'+E(x.t)+'</b><small>'+(x.k==="k"?"お店":"おでかけ")+'</small></span><em class="svt'+(g[1]?" hot":"")+'">'+g[0]+'</em></a>'}).join("")+'<p class="svp">この端末だけに残ります。前の日になると「あしたから」と出ます。</p>';
  var B=D.createElement("div");B.className="smn svd";B.innerHTML=h;var mn=D.getElementById("smn");mn?mn.insertAdjacentElement("afterend",B):M.appendChild(B)}
 /* 12/6 まとめて検索：店・おでかけ・街・年末年始のごみを1つの箱で（/shin/q.json は押した時だけ読む） */
+/* 12/13 夜（Astra）P1：データは朝に作るので、日付が変わると前の日の店が「これから開く」「きょう開店」のまま出ていた → 日本時間のきょうと比べて言い方を直す */
+function mdCmp(t){var m=String(t||"").match(/(\d{1,2})\/(\d{1,2})/);if(!m)return null;var n=new Date(Date.now()+9*36e5),y=n.getUTCFullYear(),M=+m[1],Dd=+m[2],tm=n.getUTCMonth()+1;if(M<tm-6)y++;else if(M>tm+6)y--;var a=y*1e4+M*100+Dd,b=n.getUTCFullYear()*1e4+tm*100+n.getUTCDate();return a<b?-1:a>b?1:0}
+function ktFix(t){t=String(t||"");if(!/^(これから開く|きょう開店|きょう開く)/.test(t))return t;var c=mdCmp(t);if(c===null)return t;return t.replace(/^(これから開く|きょう開店|きょう開く)/,c<0?"開いた":c===0?"きょう開く":"これから開く")}
+window.__ktFix=ktFix;window.__mdCmp=mdCmp;
 function qbox(){var W=D.getElementById("sq");if(!W)return;var I=W.querySelector("input"),R=W.querySelector(".sqr"),Q=null,ld=0,tm=0;
  var KN={k:["お店",COL.kt[0]],o:["おでかけ",COL.od[0]],m:["街の家と土地",COL.ie[0]],g:["年末年始のごみ",COL.ka[0]]};
  function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -400,7 +404,7 @@ function qbox(){var W=D.getElementById("sq");if(!W)return;var I=W.querySelector(
  function run(){var w=nz(I.value);if(!w){R.hidden=true;R.innerHTML="";return}var ws=I.value.trim().split(/[\s　]+/).map(nz).filter(Boolean),G={k:[],o:[],m:[],g:[]};
   Q.forEach(function(x){if(ws.every(function(t){return x[5].indexOf(t)>=0})){var L=G[x[0]];if(L&&L.length<30)L.push(x)}});
   var n=0,h="";["m","k","o","g"].forEach(function(k){var L=G[k];if(!L.length)return;L.sort(function(a,b){return(nz(a[1]).indexOf(ws[0])===0?0:1)-(nz(b[1]).indexOf(ws[0])===0?0:1)});n+=L.length;
-   h+='<p class="sqt" style="--a:'+KN[k][1]+'"><i></i>'+KN[k][0]+'<small>'+L.length+(L.length>=30?'+':'')+'</small></p>'+L.slice(0,k==="m"?4:8).map(function(x){return '<a class="sqi" href="'+E(x[3])+'"><b>'+E(x[1])+'</b><small>'+E(x[2])+'</small></a>'}).join("")});
+   h+='<p class="sqt" style="--a:'+KN[k][1]+'"><i></i>'+KN[k][0]+'<small>'+L.length+(L.length>=30?'+':'')+'</small></p>'+L.slice(0,k==="m"?4:8).map(function(x){return '<a class="sqi" href="'+E(x[3])+'"><b>'+E(x[1])+'</b><small>'+E(x[0]==="k"?ktFix(x[2]):x[2])+'</small></a>'}).join("")});
   R.hidden=false;R.innerHTML=n?h:'<p class="sqm">「'+E(I.value)+'」は見つかりませんでした。店の名前・街の名前（例：梅田、吹田市）・イベントの名前で探してください。</p>'}
  I.addEventListener("focus",function(){load(function(){if(I.value)run()})});
  I.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){load(run)},120)});
@@ -427,7 +431,7 @@ function mine(){var B=D.getElementById("smn");if(!B)return;var J=null,me=null,pf
   var x=B.querySelector(".smx");if(x)x.onclick=show;list()}
  if(me)get(show);else intro()}
 function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_||!M||!S_.data||!S_.data.od||!S_.data.ie||!S_.data.kau||!S_.data.kai||D.querySelector(".sodr"))return;
-  var d=S_.data,rn=(S_.reg&&S_.reg.n)||"関西",ph=(d.od.ph||[])[0],AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  try{var _k=S_.data.kai;if(_k&&_k.x&&mdCmp(_k.x.d)<0){_k.x=[].concat(_k.l||[]).filter(function(q){return mdCmp(q.d)>=0})[0]||null}}catch(e){}var d=S_.data,rn=(S_.reg&&S_.reg.n)||"関西",ph=(d.od.ph||[])[0],AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
    wd=["SUN","MON","TUE","WED","THU","FRI","SAT"],t=new Date(),dt=wd[t.getDay()]+" "+(t.getMonth()+1)+"."+t.getDate()+" — "+(rn==="関西"?"KANSAI":"KANTO");
   function door(k,en,ttl,line,live,href,bg){return '<a class="sod" href="'+href+'" style="--a:'+COL[k][0]+'">'+bg+'<i class="sog"></i><span class="son"><i></i>'+en+'</span><h3>'+ttl+'</h3><p>'+line+'</p><span class="sol"><span>'+live+'</span><span class="sga">'+AR+'</span></span></a>'}
   var SQ={fuyu:["冬の"+rn+"、","今週はどこへ。"],haru:["春の"+rn+"、","今週はどこへ。"],natsu:["夏の"+rn+"、","今週はどこへ。"],aki:["秋の"+rn+"、","今週はどこへ。"]}[SEASON];
