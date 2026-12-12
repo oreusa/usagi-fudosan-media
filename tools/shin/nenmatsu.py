@@ -89,8 +89,17 @@ def hatsuuri(path, region):
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
+        # 12/13 夜（Astra）の提案「まだ申し込める福袋を先頭に」：福袋の欄に「締切 12/20」があり、まだ過ぎていない店は札をつけて締切の近い順に一番上へ
+        _m = re.search(r"締切\s*(\d{1,2})/(\d{1,2})", clean(fuku)); it["_dl"] = 9999
+        if _m:
+            _tj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+            _y = _tj.year + (1 if int(_m.group(1)) < _tj.month - 6 else 0)
+            try:
+                _dd = datetime.date(_y, int(_m.group(1)), int(_m.group(2)))
+                if _dd >= _tj: it["_dl"] = (_dd - _tj).days; it["bg"] = f"福袋 申込{_dd.month}/{_dd.day}まで"
+            except ValueError: pass
         its.append(it)
-    its.sort(key=lambda x: not x.pop("_ok"))  # 分かっている店が先・「公式で確認」だけの店は後ろ
+    its.sort(key=lambda x: (x.pop("_dl"), not x.pop("_ok")))  # 申し込める福袋（締切の近い順）→ 分かっている店 → 「公式で確認」だけの店
     return its
 
 
