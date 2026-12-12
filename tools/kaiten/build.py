@@ -905,7 +905,7 @@ def store_page(x, shell, near):
     t = t[:a] + body + t[b:]
     t = re.sub(r'<p class="note">.*?</p>', "", t, count=1, flags=re.S)
     t = re.sub(r'<nav class="also".*?</nav>', "", t, count=1, flags=re.S)
-    t = t.replace('<a class="back" href="/odekake">関西おでかけリストを見る</a>', '<a class="back" href="/kaiten">関西の開店・閉店ニュースへ戻る</a>', 1)
+    t = t.replace('<a class="back" href="/odekake">関西おでかけリストを見る</a>', '<a class="back" href="/kaiten" onclick="try{var r=new URL(document.referrer);if(r.origin===location.origin&amp;&amp;r.pathname===&quot;/kaiten&quot;&amp;&amp;history.length&gt;1){history.back();return false}}catch(e){}">関西の開店・閉店ニュースへ戻る</a>', 1)
     j0 = t.index('<script>(function(){var O'); j1 = t.index("</script>", j0) + len("</script>")
     SJS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")==="1";}catch(e){}'
            'function c(k){if(O)return;try{var b=JSON.stringify({k:k});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{method:"POST",body:b,keepalive:true});}catch(e){}}'
