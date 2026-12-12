@@ -5,11 +5,6 @@
   "title": "和歌山の海の上に、ヨーロッパの港町があります"
  },
  "kanto": {
-  "id": "6b1da396f30f22d706e56910",
-  "due": "19:30",
-  "title": "恵比寿という街の名前は、ビールから付きました"
- },
- "long": {
-  "error": "LimitReachedError: You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day."
+  "note": "12/13 長尺の日（日曜）なので YouTube の関東ショートは外した（上限2本）"
  }
 }
