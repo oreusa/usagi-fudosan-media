@@ -7,7 +7,9 @@ F = os.path.dirname(os.path.abspath(__file__)) + "/kakitashi.json"
 ids = sorted(f[:-5] for f in os.listdir(R + "links/jikka") if f.endswith(".html") and f.split("-")[0] in ("osaka", "hyogo"))
 grp = lambda i: "足す" if int(hashlib.md5(i.encode()).hexdigest(), 16) % 2 == 0 else "そのまま"
 d = json.load(open(F, encoding="utf-8")) if os.path.exists(F) else {"about": __doc__.split("\n")[0], "jikka": {}}
-if sys.argv[1:2] == ["add"]:
+if sys.argv[1:2] == ["daily"] and (sys.argv[3] if len(sys.argv) > 3 else datetime.date.today().isoformat()) in d["jikka"].values():
+    print("きょうの分は済み"); sys.exit(0)  # 12/12 link-stats が毎回呼ぶ＝1日1回だけ足す
+if sys.argv[1:2] in (["add"], ["daily"]):
     k = int(sys.argv[2]); day = sys.argv[3] if len(sys.argv) > 3 else datetime.date.today().isoformat()
     o = [i for i in ids if i.startswith("osaka") and grp(i) == "足す" and i not in d["jikka"]]
     h = [i for i in ids if i.startswith("hyogo") and grp(i) == "足す" and i not in d["jikka"]]

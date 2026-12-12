@@ -132,6 +132,94 @@ def kaitai_page(p):
     return len(rows), open_n
 
 
+# ---- 駅のページ（eki.py が選んだ駅だけ・eki_list.json）
+import json as _json
+import statistics as _st
+
+
+def _sold():
+    try: return _json.load(open(L + "assets/gyosha-sold.json", encoding="utf-8"))
+    except Exception: return {}
+
+
+def _muni(jusho, S):
+    s = re.sub(r"^(大阪府|兵庫県)", "", jusho); s = re.sub(r"^[^市]+?郡", "", s)
+    best = ""
+    for k in S:
+        if s.startswith(k) and len(k) > len(best): best = k
+    if not best:
+        m = re.match(r"(.+?[市町村])(.+?区)?", s)
+        best = (m.group(1) + (m.group(2) or "")) if m else ""
+    return best
+
+
+def _jikka_ids():
+    out = {}
+    for f in os.listdir(L + "jikka"):
+        if not f.endswith(".html") or not f.split("-")[0] in ("osaka", "hyogo"): continue
+        m = re.search(r"<h1>(.*?)の実家", open(L + "jikka/" + f, encoding="utf-8").read())
+        if m: out[m.group(1)] = f[:-5]
+    return out
+
+
+def man(v):
+    return f"{v // 10000:,}億{v % 10000:,}万円" if v >= 10000 else f"{v:,}万円"
+
+
+def eki_pages():
+    import eki as EK
+    try: lst = _json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/eki_list.json", encoding="utf-8"))["eki"]
+    except Exception: return []
+    S, JI, KS = _sold(), _jikka_ids(), kaitai_slug()
+    made = []
+    for key, day in lst.items():
+        if key not in EK.D or day > TODAY.isoformat(): continue  # 先の日付の駅は、その日の朝に出る
+        pf, st = key.split("|")
+        pts = sorted([x for x in EK.D[key] if x["yo"] == "住宅" and x["m"] <= EK.NEAR], key=lambda x: x["m"])
+        if len(pts) < 2: continue
+        med = _st.median(x["en"] for x in pts) / 10000
+        chg = _st.mean(x["hen"] for x in pts)
+        munis = []
+        for x in pts:
+            mu = _muni(x["jusho"], S)
+            if mu and mu not in munis: munis.append(mu)
+        name = st if st.endswith("駅") else st + "駅"
+        slug = "eki-" + EK.slug(key)
+        li = "".join(f'<li><b>{E(re.sub(r"^(大阪府|兵庫県)", "", x["jusho"]))}</b><br>駅から{x["m"]:,}m・1㎡ {x["en"] / 10000:.1f}万円（{"前の年と同じ" if x["hen"] == 0 else f'前の年から{x["hen"]:+.1f}%'}）'
+                     + (f'・この地点の広さ{x["chiseki"]}㎡なら土地だけで約{man(round(x["en"] * x["chiseki"] / 10000))}' if x["chiseki"] else "") + "</li>" for x in pts)
+        land = sec("LAND PRICE", f"{E(name)}のまわりの住宅地の値段（国の地価公示）", f'<ul class="gl">{li}</ul><small class="src">出典：国土交通省「令和8年地価公示」（2026年1月1日時点・国土数値情報）。「土地だけで約」は1㎡の値段×地点の広さの計算で、建物は入りません。1軒ずつの値段は、場所・形・前の道で変わります。</small>')
+        sold_li = ""
+        for mu in munis:
+            v = S.get(mu)
+            if not v: continue
+            parts = [f'中古一戸建て 平均{man(v["k"][1])}（{v["k"][0]:,}件）' if v.get("k") else "", f'中古マンション 平均{man(v["m"][1])}（{v["m"][0]:,}件）' if v.get("m") else ""]
+            sold_li += f'<li><b>{E(mu)}</b><br>' + "・".join(x for x in parts if x) + "</li>"
+        sold = sec("SOLD", "この辺りで2025年度に売れた家", f'<ul class="gl">{sold_li}</ul><small class="src">出典：近畿レインズ「2025年度 年刊市況レポート」市区町村別成約状況（市区町村ごとの平均）。</small>') if sold_li else ""
+        mado = ""
+        for mu in munis:
+            ks = PG.kasai_of(mu, pf)
+            city = re.match(r"(大阪市|堺市|神戸市)", mu)
+            c = city.group(1) if city else mu
+            row = (f"親が認知症で家を売る時の家庭裁判所：<b>{E(ks)}</b>" if ks else "")
+            if c in KS: row += f'<br><a href="/kaitai-{KS[c]}">{E(c)}の解体の補助</a>'
+            if mu in JI: row += f'・<a href="/jikka/{JI[mu]}">{E(mu)}の実家・空き家ノート</a>・<a href="/machi/{JI[mu]}">{E(mu)}の地価と相場</a>'
+            if row: mado += f"<li><b>{E(mu)}</b><br>{row}</li>"
+        mado = sec("OFFICE", "相続・後見・解体の窓口", f'<ul class="gl">{mado}</ul><div class="gq" style="margin-top:12px"><a href="/uru-kouken">親が認知症で、実家を売る時の順番</a><a href="/uru-kaitai-shimekiri">解体の補助金 締め切り一覧</a></div>') if mado else ""
+        p = {"slug": slug, "want": "査定してほしい", "en": "STATION",
+             "title": f"{name}のまわりの土地の値段 2026｜住宅地1㎡ {med:.1f}万円・1年で{chg:+.1f}%｜家を売る前に",
+             "desc": f"{pf}{name}のまわりにある国の地価公示の住宅地{len(pts)}地点を、駅から近い順に。1㎡の値段と1年の動き、この辺りで2025年度に売れた家の平均、相続・後見・解体の窓口まで。",
+             "h1": f"{name}のまわりの土地の値段",
+             "lead": f"{name}の近くには、国が毎年1月1日の土地の値段を調べる住宅地の地点が{len(pts)}か所あります。真ん中の値段は1㎡ {med:.1f}万円で、1年で平均{chg:+.1f}%{'上がりました' if chg > 0 else '下がりました' if chg < 0 else '変わりませんでした'}。家や土地を売る前の目安にしてください。"}
+        page(p, land + sold + mado)
+        made.append(slug)
+    sm = open(L + "sitemap.xml", encoding="utf-8").read()
+    for s_ in made:
+        loc = f"<url><loc>https://kansai.townnote.app/uru-{s_}</loc>"
+        if loc not in sm: sm = sm.replace("</urlset>", f"{loc}<lastmod>{TODAY.isoformat()}</lastmod></url>\n</urlset>")
+    open(L + "sitemap.xml", "w", encoding="utf-8").write(sm)
+    return made
+
+
 PAGES = PG.PAGES
 if __name__ == "__main__":
     n = {}
@@ -147,4 +235,4 @@ if __name__ == "__main__":
         if loc not in sm:
             sm = sm.replace("</urlset>", f"{loc}<lastmod>{TODAY.isoformat()}</lastmod></url>\n</urlset>")
     open(L + "sitemap.xml", "w", encoding="utf-8").write(sm)
-    print("uru_guide:", n)
+    print("uru_guide:", n, "駅", len(eki_pages()))

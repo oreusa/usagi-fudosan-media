@@ -32,6 +32,8 @@ jobs:
           D="$(TZ=Asia/Tokyo date +%F)"; : > stats/build-fail.txt
           # 12/4 owner「開店閉店、写真少なすぎ・紹介する気ある？一つ一つ」：1店ずつ公式の発表の絵と紹介文を集める（新しいURLだけ）
           timeout 600 python3 tools/kaiten/ogp.py tools/kaiten/kansai.json || echo "$D tools/kaiten/ogp.py" >> stats/build-fail.txt
+          # 12/12 owner「大阪・兵庫を極める」：毎日 実家ノートの書き足し10か所・駅のページ3つ（1日1回だけ足す。比べは 12/26ごろ）
+          python3 tools/uru_guide/kakitashi.py daily 10 "$D" || true; python3 tools/uru_guide/eki.py daily 3 "$D" || true
           for b in illumi/build.py hatsumode/build.py ranking/build.py kaitai/build.py kaitai/city.py kaiten/build.py fudosan_list/towns.py uru_guide/build.py; do
             python3 tools/$b "$D" || echo "$D tools/$b" >> stats/build-fail.txt
           done
@@ -113,7 +115,7 @@ jobs:
         run: |
           git config user.name "link-stats bot"
           git config user.email "actions@users.noreply.github.com"
-          git add links/jikka links/machi stats/build-fail.txt stats/link.json stats/link-30.json stats/funnel.md stats/funnel.json stats/seichou.md stats/seichou.json links/illumination*.html links/koyo*.html links/hatsumode.html links/ranking.html links/kaiten.html links/kaitai.html links/kaitai-*.html links/index.html links/shin links/odekake-*.html links/o links/assets/mihon.json links/assets/ph tools/new tools/photo/venues.json links/sitemap.xml links/sitemap-all.xml links/sitemap-main.xml stats/sitemap-dates.json stats/hp-learning.json links/kansai-yado.json tools/kaiten/ogp.json tools/odekake_ogp.json tools/odekake_urls.json links/tomari.html stats/linkcheck.md stats/fudosan-shinchaku.md stats/fudosan-watch.json links/assets/cover.json stats/room.json stats/room-fail.txt stats/gakushu.md stats/gakushu.json stats/kimari.json stats/shirei.json stats/manabi.json stats/yatta.json
+          git add links/jikka links/machi links/uru-*.html tools/uru_guide/kakitashi.json tools/uru_guide/eki_list.json stats/build-fail.txt stats/link.json stats/link-30.json stats/funnel.md stats/funnel.json stats/seichou.md stats/seichou.json links/illumination*.html links/koyo*.html links/hatsumode.html links/ranking.html links/kaiten.html links/kaitai.html links/kaitai-*.html links/index.html links/shin links/odekake-*.html links/o links/assets/mihon.json links/assets/ph tools/new tools/photo/venues.json links/sitemap.xml links/sitemap-all.xml links/sitemap-main.xml stats/sitemap-dates.json stats/hp-learning.json links/kansai-yado.json tools/kaiten/ogp.json tools/odekake_ogp.json tools/odekake_urls.json links/tomari.html stats/linkcheck.md stats/fudosan-shinchaku.md stats/fudosan-watch.json links/assets/cover.json stats/room.json stats/room-fail.txt stats/gakushu.md stats/gakushu.json stats/kimari.json stats/shirei.json stats/manabi.json stats/yatta.json
           git diff --cached --quiet && exit 0
           git commit -q -m "stats + illumination rebuild: $(TZ=Asia/Tokyo date +%F)"
           # 11/12 ほかの保存と重なると push が断られ、その日の数字と台帳がまるごと消えていた → やり直す（ぶつかった所は、いま作った物を残す）
