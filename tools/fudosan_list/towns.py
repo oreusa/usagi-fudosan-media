@@ -726,6 +726,28 @@ def machi_nums_of(t):
     return "".join(s)
 
 
+# 12/12 owner「大阪・兵庫を極める」：実家ノートに「この街で相続・後見の手続きをする所」を足す。半分の街だけ（比べ）。
+try:
+    sys.path.insert(0, os.path.join(ROOT, "tools", "uru_guide"))
+    import pages as _UG
+    _UK = json.load(open(os.path.join(ROOT, "tools", "uru_guide", "kakitashi.json"), encoding="utf-8")).get("jikka", {})
+except Exception as _e:
+    print("uru_kakitashi: 読めず", repr(_e)); _UG, _UK = None, {}
+
+
+def uru_kakitashi(t, n, pfull):
+    if not _UG or t["id"] not in _UK: return ""
+    ks = _UG.kasai_of(n, pfull)
+    if not ks: return ""
+    return (f'<p class="mk3">MADOGUCHI</p><h2 class="jh">{E(n)}で、相続・後見の手続きをする所</h2>'
+            f'<p style="font-size:15px;line-height:1.9;margin:6px 0 0">親が認知症などで、親の家を子どもが代わりに売れない時は、家庭裁判所に成年後見人を選んでもらいます。'
+            f'親の住所が{E(n)}なら、受け持つのは<b>{E(ks)}</b>です。後見人が親の住まいを売るには、同じ家庭裁判所の許可が要り、許可のない売買は無効になります。</p>'
+            f'<p class="src">出典：裁判所の管轄区域表（大阪府・兵庫県）・裁判所「居住用不動産の処分についての許可」。</p>'
+            f'<a class="jl" href="/uru-kouken" data-k="実家｜書き足し｜後見">親が認知症で、実家を売る時の順番 <i>→</i></a>'
+            f'<a class="jl" href="/uru-kaitai-shimekiri" data-k="実家｜書き足し｜締め切り">大阪・兵庫の解体の補助金 締め切り一覧 <i>→</i></a>'
+            f'<a class="jl" href="/uru-nagaya" data-k="実家｜書き足し｜長屋">長屋（連棟住宅）を売る時の3つの道 <i>→</i></a>')
+
+
 def jikka_page(t):
     pf, fn, en, col, sname, surl, pfull = PI[t["p"]]
     n = t["n"]
@@ -768,6 +790,7 @@ def jikka_page(t):
             + f'<p class="src">{J_DATE.get(cn, "2026年11月10日")}に市の公式ページで確かめた内容です。もらえるかどうかと金額は役所の審査で決まり、受付・条件・上限は変わるので、申し込む前に必ず公式ページで確かめてください。</p>')
         if cn in K_SLUG and any("解体" in h for h, *_ in crows):  # 11/11 市ごとの「解体の補助金」ページ（tools/kaitai/city.py）へ
             city_h += f'<a class="jb2" href="/kaitai-{K_SLUG[cn]}" data-k="実家｜市の解体補助ページ｜{E(cn)}" style="display:block;margin:10px 0 0;font-size:13.5px;font-weight:700;color:inherit">{E(cn)}の解体の補助を、自分で払う目安つきで見る →</a>'
+    city_h += uru_kakitashi(t, n, pfull)  # 12/12 大阪・兵庫の書き足し（比べ：tools/uru_guide/kakitashi.json の街だけ）
     body = f'''<style>{HEAD_CSS}{J_CSS}</style>{SCRIPTS}</head><body style="--pc:{col}"><div class="wrap">
 <div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ"><div class="en">{en} ─ JIKKA NOTE</div>
 <h1>{E(n)}の実家・空き家ノート<span>売る・片付ける・解体する前に</span></h1>
