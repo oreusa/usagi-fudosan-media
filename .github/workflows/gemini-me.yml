@@ -1,0 +1,38 @@
+name: gemini-me
+# 12/12 夜 owner「本気でHP改善ループ」：本番の画面をスマホ幅で撮り、Gemini（無料枠・鍵は secret GEMINI_API_KEY）が人の目で見る。
+# 字が背景に重なる・食い違い・過ぎた日付など、文字を数える機械では見つからない穴を拾う。結果は probe 枝 shots/me/latest.txt（月の毎晩の回が読む）。
+# ページは毎日 決まった表紙など＋日替わり。夜 20:50 JST。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 11 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: gemini-me
+jobs:
+  me:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium)
+      - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1 || true
+      - run: pip install -q pillow
+      - name: きょう見るページ
+        run: |
+          D=$(TZ=Asia/Tokyo date +%j); D=$((10#$D))
+          K=https://kansai.townnote.app; T=https://kanto.townnote.app
+          ROT=(/cake /hatsuuri /hatsumode /toshikoshi /christmas /illumination /okaimono /uru /jikka /fudosan-list /tomari /ranking /uru-kouken /uru-nagaya /uru-kaitai-shimekiri /uru-akiya-3000 /chika-kansai /odekake-osaka /odekake-hyogo)
+          a=${ROT[$((D % ${#ROT[@]}))]}; b=${ROT[$(((D+7) % ${#ROT[@]}))]}
+          echo "U=$K/ $K/kaiten $K/odekake $K$a $K$b $T/ $T/kaiten $T/odekake $T$a" >> $GITHUB_ENV
+      - run: node tools/shot_urls.js /tmp/out $U || true
+      - run: python3 tools/allcheck/gemini_me.py /tmp/out > /tmp/me.txt 2>&1 || true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          (echo "# $(TZ=Asia/Tokyo date '+%F %H:%M') gemini-me $U"; cat /tmp/me.txt) > /tmp/latest.txt; cat /tmp/latest.txt
+          git config user.name "me bot"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin probe; then git checkout -qfB probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rfq .; fi
+          mkdir -p shots/me && cp /tmp/latest.txt shots/me/latest.txt && cp /tmp/latest.txt shots/me/$(TZ=Asia/Tokyo date +%F).txt
+          git add -f shots/me && git commit -qm "gemini-me" && for i in 1 2 3 4; do git pull -q --rebase origin probe 2>/dev/null || true; git push origin probe && break; sleep 7; done
