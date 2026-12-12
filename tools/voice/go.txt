@@ -1,4 +1,2 @@
-tools/voice/hirapa-1214.json
-tools/voice/midtown-1214.json
-# 12/14
-# 12/14 go
+hirapa-1214x
+midtown-1214x
