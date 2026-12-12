@@ -3724,6 +3724,26 @@
    "words": [],
    "pages": [],
    "src": "api"
+  },
+  {
+   "day": "2026-12-10",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-10",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
   }
  ]
 }
