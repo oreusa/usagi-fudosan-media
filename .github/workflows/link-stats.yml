@@ -32,7 +32,7 @@ jobs:
           D="$(TZ=Asia/Tokyo date +%F)"; : > stats/build-fail.txt
           # 12/4 owner「開店閉店、写真少なすぎ・紹介する気ある？一つ一つ」：1店ずつ公式の発表の絵と紹介文を集める（新しいURLだけ）
           timeout 600 python3 tools/kaiten/ogp.py tools/kaiten/kansai.json || echo "$D tools/kaiten/ogp.py" >> stats/build-fail.txt
-          for b in illumi/build.py hatsumode/build.py ranking/build.py kaitai/build.py kaitai/city.py kaiten/build.py fudosan_list/towns.py; do
+          for b in illumi/build.py hatsumode/build.py ranking/build.py kaitai/build.py kaitai/city.py kaiten/build.py fudosan_list/towns.py uru_guide/build.py; do
             python3 tools/$b "$D" || echo "$D tools/$b" >> stats/build-fail.txt
           done
           # 11/17 関東の /kaitai（to_life.py・city_life.py）も毎日ためしに作る。関東の住所の点検で 11/14〜11/17 止まっていたのに誰も気づかなかった。
