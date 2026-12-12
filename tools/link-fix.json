@@ -1,1 +1,8 @@
-{"about": "切れた公式リンクの差し替え（tools/seo/linkfix.py）。左が元のURL・右が正しいURL。夜の【夜 リンク直し】の行から月が足す。無い物は公式サイトのトップへ自動で差し替え", "fix": {}}
+{
+ "about": "切れた公式リンクの差し替え（tools/seo/linkfix.py）。左が元のURL・右が正しいURL。夜の【夜 リンク直し】の行から月が足す。無い物は公式サイトのトップへ自動で差し替え",
+ "fix": {
+  "https://www.afpbb.com/articles/-/3648165": "https://www.osaka-nanba.anitouch.com/",
+  "https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf": "https://www.city.takatsuki.osaka.jp/site/keikaku/190133.html",
+  "https://niutsuhime.or.jp/information/r8_newyear/": "https://niutsuhime.or.jp/information/newyear/"
+ }
+}
