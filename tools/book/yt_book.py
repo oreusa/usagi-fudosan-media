@@ -71,9 +71,15 @@ def main():
     for d in [now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d")]:
         sp = os.path.join(ROOT, "state", "yt", d + ".json")
         st = book.load(sp, {})
-        src = {"kansai": book.load(os.path.join(ROOT, "ig", "reels", d + ".json"), None), "kanto": load_akari(d),
+        # 12/13 YouTube は1日2本まで（Buffer LimitReachedError）。長尺は日曜だけ・その日は関東ショートを YouTube に出さない
+        # （関東ショートはインスタ・TikTok には出る）。順番：関西→長尺→関東。
+        lng = book.load(os.path.join(ROOT, "yt", "long", d + ".json"), None)
+        if lng and datetime.fromisoformat(d).weekday() != 6:
+            lng = None
+        src = {"kansai": book.load(os.path.join(ROOT, "ig", "reels", d + ".json"), None),
                # 12/12 長尺（横・3分超）：yt/long/D.json {video_url, yt_title, caption, yt_time(既定 20:00)}
-               "long": book.load(os.path.join(ROOT, "yt", "long", d + ".json"), None)}
+               "long": lng,
+               "kanto": None if (lng and lng.get("video_url")) else load_akari(d)}
         s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
         z = lambda t: t.isoformat().replace("+00:00", "Z")
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
@@ -93,8 +99,8 @@ def main():
             if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
                 continue
             # 同じ日に同じ地域がもう入っていないか（記録が消えた時の二重よけ：その日の YouTube が2本あれば止める）
-            if len(have) >= 3:
-                st[area] = {"note": "その日の YouTube がもう3本ある"}; continue
+            if len(have) >= 2:
+                st[area] = {"note": "その日の YouTube がもう2本ある（上限）"}; continue
             inp = {"channelId": ch, "text": desc_of(rec, area), "schedulingType": "automatic", "mode": "customScheduled",
                    "dueAt": z(due.astimezone(timezone.utc)), "source": "townnote-book",
                    "assets": [{"video": {"url": rec["video_url"]}}],
