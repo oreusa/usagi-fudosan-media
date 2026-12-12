@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""YouTube ショートの機械の予約（12/12〜）。
+
+12/12 オーナー「俺は載せへんで」「管理してないからやん」：夜（ChatGPT）はファイルを送る前に人の許可を待つので
+予定の回では YouTube に載せられない（12/11 関東・12/12 2本が止まった）。→ Buffer の YouTube の枠で機械が予約する。
+
+  きょうとあすの 関西 ig/reels/D.json（7:30）と 関東 akari reel/yt/D.json（19:30）を、
+  Buffer に YouTube の枠があれば、まだなら予約する。時刻を過ぎていたら 30分後（22時まで）に出す。
+  記録 state/yt/D.json。枠が無い・失敗は「!! YouTube」で出す（毎時の回が拾う）。
+"""
+import json, os, sys, urllib.request
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import book  # noqa: E402
+
+ROOT, CFG, JST = book.ROOT, book.CFG, book.JST
+AKARI_RAW = "https://raw.githubusercontent.com/oreusa/akari-auto/main/reel/yt/{d}.json"
+CHANNELS = """query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service isDisconnected } }"""
+YT_POSTS = """query($o: OrganizationId!, $ch: [ChannelId!], $s: DateTime, $e: DateTime) {
+  posts(first: 50, input: {organizationId: $o, filter: {channelIds: $ch, status: [scheduled, sent, error],
+        dueAt: {start: $s, end: $e}}}) { edges { node { id dueAt status } } } }"""
+CREATE = book.CREATE
+
+
+def yt_channel():
+    if CFG.get("channels", {}).get("youtube"):
+        return CFG["channels"]["youtube"]
+    for c in book.gql(CHANNELS, {"o": CFG["organizationId"]})["channels"]:
+        if c.get("service") == "youtube" and not c.get("isDisconnected"):
+            return c["id"]
+    return None
+
+
+def load_akari(d):
+    try:
+        with urllib.request.urlopen(AKARI_RAW.format(d=d), timeout=30) as r:
+            return json.loads(r.read().decode())
+    except Exception:
+        return None
+
+
+def title_of(rec):
+    if rec.get("yt_title"):
+        return rec["yt_title"][:100]
+    for ln in rec.get("caption", "").splitlines():
+        ln = ln.strip()
+        if ln and "http" not in ln and "→" not in ln:
+            t = ln.split("。")[0]
+            return t[:100]
+    return "おでかけ"
+
+
+def desc_of(rec, area):
+    c = rec.get("caption", "")
+    url = "https://kansai.townnote.app/odekake" if area == "kansai" else "https://kanto.townnote.app/odekake"
+    c = c.replace("詳しくはプロフィールのリンクから", f"詳しくは → {url}")
+    if url.split("/odekake")[0] not in c:
+        c = c + f"\n\n{url}"
+    return c[:4900]
+
+
+def main():
+    now = datetime.now(JST)
+    if not os.environ.get("BUFFER_API_KEY"):
+        print("YouTube: 鍵なし"); return
+    ch = yt_channel()
+    if not ch:
+        print("!! YouTube: Buffer に YouTube の枠がない（オーナーが1回つなぐ）"); return
+    for d in [now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d")]:
+        sp = os.path.join(ROOT, "state", "yt", d + ".json")
+        st = book.load(sp, {})
+        src = {"kansai": book.load(os.path.join(ROOT, "ig", "reels", d + ".json"), None), "kanto": load_akari(d)}
+        s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
+        z = lambda t: t.isoformat().replace("+00:00", "Z")
+        have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
+                                                         "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
+        for area, rec in src.items():
+            if not rec or not rec.get("video_url"):
+                continue
+            if area in st and "error" not in st[area]:
+                continue
+            due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or ('07:30' if area == 'kansai' else '19:30')}:00+09:00")
+            if due <= now + timedelta(minutes=10):
+                due = now + timedelta(minutes=30)
+                due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
+                if due.strftime("%Y-%m-%d") != d or due.hour >= 22:
+                    continue
+            if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
+                continue
+            # 同じ日に同じ地域がもう入っていないか（記録が消えた時の二重よけ：その日の YouTube が2本あれば止める）
+            if len(have) >= 2:
+                st[area] = {"note": "その日の YouTube がもう2本ある"}; continue
+            inp = {"channelId": ch, "text": desc_of(rec, area), "schedulingType": "automatic", "mode": "customScheduled",
+                   "dueAt": z(due.astimezone(timezone.utc)), "source": "townnote-book",
+                   "assets": [{"video": {"url": rec["video_url"]}}],
+                   "metadata": {"youtube": {"type": "short", "title": title_of(rec), "categoryId": "19",
+                                            "privacy": "public", "madeForKids": False, "isAiGenerated": True}}}
+            try:
+                res = book.gql(CREATE, {"input": inp})["createPost"]
+                if res["__typename"] != "PostActionSuccess":
+                    raise RuntimeError(f"{res['__typename']}: {res.get('message', '')}")
+                st[area] = {"id": res["post"]["id"], "due": due.strftime("%H:%M"), "title": title_of(rec)}
+                have.append(res["post"])
+                print(f"YouTube 予約 {d} {area} {due:%H:%M} {title_of(rec)}")
+            except Exception as e:
+                st[area] = {"error": str(e)[:300]}
+                print(f"!! YouTube 予約できない {d} {area}：{str(e)[:200]}")
+        if st:
+            os.makedirs(os.path.dirname(sp), exist_ok=True)
+            json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

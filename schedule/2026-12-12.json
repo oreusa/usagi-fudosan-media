@@ -263,5 +263,23 @@
   "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1212-2.jpg",
   "image_alt": "京都市役所の1階に「26（にーろく）食堂」が1月5日（火）にオープン",
   "booked": ""
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "s3",
+  "time": "16:00",
+  "type": "dekiru",
+  "threads_text": "吹田市千里万博公園の「トマト＆オニオン 千里万博公園店」が、12月15日（火）に新しくなって開きます。\n長く休んでいた店の、新装オープンです。\n席は112、駐車場は27台で、10時30分から23時30分までです。\nハンバーグの店、家族で行くならどの時間ですか？",
+  "threads_thread": [
+   "トマト＆オニオン 千里万博公園店（吹田市千里万博公園）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261215-4877e2?f=th-dekiru-1212s3"
+  ],
+  "x_text": "吹田・千里万博公園に「トマト＆オニオン 千里万博公園店」が12/15（火）新装オープン\n112席、駐車場27台\n10:30〜23:30（ラストオーダー23:00）\nハンバーグ、何を頼みますか？\n#トマトアンドオニオン #吹田",
+  "x_thread": [
+   "トマト＆オニオン 千里万博公園店のお知らせです（12/12時点）\nhttps://prtimes.jp/main/html/rd/p/000000318.000065562.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261215-4877e2?f=x-sokuhou-1212s3"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1212-3.jpg",
+  "image_alt": "吹田・千里万博公園の「トマト＆オニオン 千里万博公園店」が12月15日（火）に新装オープン",
+  "booked": ""
  }
 ]
