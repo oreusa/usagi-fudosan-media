@@ -1,3 +1,5 @@
 tools/voice/festaluce-1213b.json
 tools/voice/ebisu-1213b.json
 # 12/13b
+# 12/13c
+tools/voice/festaluce-1213c.json
