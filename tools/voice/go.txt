@@ -1,2 +1,1 @@
-tools/voice/festaluce-1213d.json
-tools/voice/ebisu-1213b.json
+tools/voice/lf-1213.json
