@@ -1,1 +1,2 @@
-tools/voice/renaissance-1212c.json
+tools/voice/festaluce-1213.json
+tools/voice/ebisu-1213.json
