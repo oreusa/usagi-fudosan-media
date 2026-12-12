@@ -1,0 +1,21 @@
+# 2026-12-12 23:13 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/christmas https://kansai.townnote.app/ranking https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/christmas
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店｜現在時刻が22:51で開店時間を過ぎているのに、12/12オープンの店舗が「次に開く」と表示されている｜12/13以降にオープンする店舗に更新するか、「本日オープン」などの表記に変更する
+？ 目（関西）https://kansai.townnote.app/ y1500｜もうすぐ開くお店（2つ目の店舗）｜店名が「総合店」とだけ表示され、店舗名が抜けている｜「Nエクステージ 総合店」など、正しい正式な店名を表示する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜新しいお店が多い街｜「3 京都r」と3位の街名が右端で切れている｜「3 京都市…」のように正しく表示されるよう、改行するか横スクロールできるようにする
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜話題の初出店（左側のカード）｜「きょう」のラベルがカードの枠外（下）にはみ出している｜カードの枠内に収まるように配置する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜OSHMAN'S ルクア イーレ店｜サムネイル画像の中央に不自然な灰色の帯が重なっている｜正しい商品・店舗写真を表示する
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜総合店｜店名が「総合店」とだけ表示されており、本文の「ネクステージ桜井店」と食い違っている｜店名を「ネクステージ 桜井店」に修正するか、直上の記事と重複している場合は削除する
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜バーガーキング イオン加古川店｜兵庫県加古川市の店舗なのに、説明文に「福島県に初上陸!」と書かれていて地域が食い違っている｜イオン加古川店に合わせた説明文に修正する
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/christmas y3000｜画面上部（「もっと見る」ボタンの上の枠）｜仕切り線だけが表示され中身のない空の枠になっている｜一覧のコンテンツを正しく表示するか、空の枠を削除する
+？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目：Gemini のエラー 36回（429）・22分
