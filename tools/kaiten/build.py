@@ -262,7 +262,11 @@ GENS = [g for g, _, _ in GEN] + ["その他"]
 gcount = {}
 for x in live:
     gcount[genre(x)[0]] = gcount.get(genre(x)[0], 0) + 1
-cards_html = "".join(card(x) for x in sorted(live, key=lambda x: (x["d"], x["k"] != "close", x["n"])))
+# 12/12 夜（Astra）の提案：JS の前の本文でも きょう→これから→閉店→開いた店（新しい順）の順に（前は過去30日が先で、きょうの店が90行目だった）
+def _ord(x):
+    b = bucket(x); o = (day(x) - TODAY).days
+    return ({"soon": 0, "close": 1, "done": 2}[b], -o if b == "done" else o, x["k"] != "close", x["n"])
+cards_html = "".join(card(x) for x in sorted(live, key=_ord))
 days_html = cards_html  # 見出し（きょう・今週…）は、見る日の日付で JS が入れる
 N = len(live)
 s = open(os.path.join(ROOT, "links", "hatsumode.html"), encoding="utf-8").read()
@@ -270,7 +274,7 @@ title = f"関西の開店・閉店ニュース｜新しいお店・閉まるお�
 desc = (f"関西6府県で、これから開くお店{cnt['soon']}件・この{DONE_DAYS}日に開いたお店{cnt['done']}件・閉まるお店{cnt['close']}件。"
         f"各社の公式の発表だけを毎日たしかめて足しています。日付・場所・時間と、公式の発表と地図へすぐ行けます。")
 ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "関西の開店・閉店ニュース",
-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["n"], "url": x["u"]} for i, x in enumerate(sorted(live, key=lambda x: x["d"]))]},
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["n"], "url": x["u"]} for i, x in enumerate(sorted(live, key=_ord))]},
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "関西おでかけリスト", "item": BASE + "odekake"},
           {"@type": "ListItem", "position": 2, "name": "関西の開店・閉店ニュース", "item": BASE + "kaiten"}]}]
