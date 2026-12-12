@@ -43,7 +43,7 @@ const SHIN = new Set([
 ]);
 // 新しい土台のページ（functions/*.js が /shin を出す所）にはかぶせない
 // 12/12 売るガイド（大阪・兵庫の家を売る・相続の深いページ・tools/uru_guide）。毎日足すので形で決める
-const URU = /^\/uru-[a-z-]+$/;
+const URU = /^\/uru-[a-z0-9-]+$/;
 const NOSKIN = new Set(["", "/odekake", "/okaimono", "/fudosan-list", ...SHIN]);
 
 // 12/6 owner OK「月が問題ないと思うならやって」：アドレスを入口（akari gate Worker）なしで直接この Pages につなぐ準備。
