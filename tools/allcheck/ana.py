@@ -59,6 +59,18 @@ for site, path in (("関西", KS), ("関東", KT)):
             bad.append(f"× 穴（{site}）開店：紹介文は{hit[0]}なのに {x.get('p')} で出ている「{x.get('n')}」")
         if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
             pass
+# 12/12 19時 年末の一覧（ケーキ・初売り・年越し・クリスマス）で同じ店が言い方違いで2行（コンラッド大阪（持ち帰り）／（中之島））。
+# ケーキは作る機械で後の行だけ残すようにした。ほかの一覧も同じ形で数える（地域＋かっこの前の名前が同じ）
+for site, d in (("関西", os.path.join(ROOT, "tools/nenmatsu")), ("関東", "/tmp/akari/data/nenmatsu")):
+    for f in sorted(glob.glob(d + "/*.tsv")):
+        if os.path.basename(f) in ("cake.tsv", "gomi.tsv", "kawaru.tsv"): continue
+        c = collections.Counter()
+        for l in open(f, encoding="utf-8"):
+            r = l.rstrip("\n").split("\t")
+            if l.startswith("#") or len(r) < 4: continue
+            c[(r[0], re.sub(r"[（(].*$", "", r[2]).strip())] += 1
+        dup = [k[1] for k, v in c.items() if v > 1 and k[1]]
+        if dup: bad.append(f"× 穴（{site}）年末の一覧 {os.path.basename(f)}：同じ店が2行 {len(dup)}件（例「{dup[0]}」）")
 # 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
 hen = []
 _kt = "/tmp/akari/data/ana-kanto.txt"

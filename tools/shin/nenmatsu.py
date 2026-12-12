@@ -240,6 +240,11 @@ def cake(path, region, today=None):
               "bg": "きょう締切" if left == 0 else (f"あと{left}日" if left <= 7 else ""), "bgc": "" if left <= 3 else "off",
               "hk": f"締切 {clean(sime)}", "mq": n, "_o": dl.isoformat() + (mm.group(3) or "99").zfill(2)}
         its.append(it)
+    # 12/12 19時 月：夜が同じ店を言い方違いで2行書く（コンラッド大阪（持ち帰り）／コンラッド大阪（中之島）など関西13・関東5）。
+    # かっこの前の名前が同じ行は、あとから書かれた行（新しい確かめ）だけ残す
+    last = {}
+    for i, it in enumerate(its): last[(it["p"], re.sub(r"[（(].*$", "", it["t"]).strip())] = i
+    its = [it for i, it in enumerate(its) if last[(it["p"], re.sub(r"[（(].*$", "", it["t"]).strip())] == i]
     its.sort(key=lambda x: x.pop("_o"))
     return its
 
