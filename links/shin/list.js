@@ -128,7 +128,7 @@ function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(
   return cache[key]=a}
 var grid=$("#grid"),first=true;
 function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
-  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit||"ぜんぶ"));
+  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit||"ぜんぶ"));/* 12/13 夜（Astra）：夜中0時すぎに「行ける所 89」と出ていた（ほとんどは閉まっている）→ 21時〜6時は「あした行ける」と言う */var _h=new Date(Date.now()+9*36e5).getUTCHours(),NG=PG.near&&(_h>=21||_h<6);if(NG){tl=tl.replace(/で行ける$|きょう開いている$/,function(m){return m==="きょう開いている"?"あした開いている":"で、あした行ける"});try{var _l=$("#nn").previousElementSibling;if(_l)_l.textContent="あした行ける所"}catch(e){}}
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));

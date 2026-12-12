@@ -17,7 +17,10 @@ function drop(o){var h=o.h;if(!h||h.length<5)return 0;var mx=Math.max.apply(null
 function bfOf(k){return (D.bf||[]).filter(function(b){return b.k===k})}
 /* お店ごとのいちばん安い物 */
 function shops(c){var b={};c.o.forEach(function(o){if(!b[o.w]||o.u<b[o.w].u)b[o.w]=o});return b}
-function stat(){var win={"楽天":0,"Yahoo!":0},dr=0;D.cats.forEach(function(c){c.best=c.o[0];c.sh=shops(c);win[c.best.w]=(win[c.best.w]||0)+1;c.dr=0;c.o.forEach(function(o){var d=drop(o);if(d){dr++;c.dr=Math.max(c.dr,d)}})});return {win:win,dr:dr}}
+/* 12/13 夜（Astra）実操作：①クエン酸の中にドライフルーツが混ざる ②1kgあたりと1Lあたりが同じ順位に並ぶ → 半分以上の品が種類の名前を含む時は含まない品を外す・量の単位はいちばん安い品と同じ物だけで比べる */
+function clean(c){try{var nm=String(c.nm||"").replace(/[\s・（）()]/g,"");if(nm.length>=2){var hit=c.o.filter(function(o){return String(o.n||"").replace(/\s/g,"").indexOf(nm)>=0});if(hit.length>=Math.ceil(c.o.length/2)&&hit.length<c.o.length)c.o=hit}
+ if(c.unit==="1L・1kg"&&c.o.length){var u0=per(c,c.o[0]);c.o=c.o.filter(function(o){return per(c,o)===u0})}}catch(e){}}
+function stat(){var win={"楽天":0,"Yahoo!":0},dr=0;D.cats.forEach(function(c){clean(c);c.best=c.o[0];c.sh=shops(c);win[c.best.w]=(win[c.best.w]||0)+1;c.dr=0;c.o.forEach(function(o){var d=drop(o);if(d){dr++;c.dr=Math.max(c.dr,d)}})});return {win:win,dr:dr}}
 var ST=stat(),BY={};D.cats.forEach(function(c){BY[c.k]=c});
 function when(at){var m=/(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(at||"");return m?(+m[2])+"月"+(+m[3])+"日 "+m[4]:""}
 function kana(s){return String(s||"").replace(/[ァ-ン]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/\s/g,"")}
@@ -111,7 +114,7 @@ function row(c,o,i){var d=drop(o);
 function openKind(c){if(!c)return;var sh=c.sh,b=c.best,mx=0,bf=bfOf(c.k),amz=bf.filter(function(x){return x.w==="Amazon"})[0];
   Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});var on=MY.indexOf(c.k)>=0,d=drop(b);
   var cmp=["楽天","Yahoo!"].map(function(w){var o=sh[w];if(!o)return '<div class="srow no"><span class="sn">'+w+'</span><span class="ssv">今回は見つかりませんでした</span></div>';
-     return '<div class="srow'+(w===b.w?" win":"")+'" style="--sc:'+SC[w]+'"><span class="sn">'+w+'</span><i class="sb"><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><span class="ssv"><b>'+yen(o.u)+'</b>'+(w===b.w?'<em>いちばん安い</em>':'<em>+'+yen(o.u-b.u)+'</em>')+'</span></div>'}).join("")+
+     var tie=w!==b.w&&Math.round(o.u)===Math.round(b.u);return '<div class="srow'+(w===b.w||tie?" win":"")+'" style="--sc:'+SC[w]+'"><span class="sn">'+w+'</span><i class="sb"><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><span class="ssv"><b>'+yen(o.u)+'</b>'+(w===b.w?'<em>いちばん安い</em>':tie?'<em>いちばん安い（同じ値段）</em>':'<em>+'+yen(o.u-b.u)+'</em>')+'</span></div>'}).join("")+
    '<a class="srow amz" style="--sc:'+SC.Amazon+'" href="'+esc(amz?amz.url:amzUrl(c))+'" target="_blank" rel="noopener sponsored"><span class="sn">Amazon</span><span class="ssv">'+(amz?'<b>'+esc(amz.p)+'</b><em>ブラックフライデー・'+esc(amz.n)+'</em>':'<b class="lk">値段を見る ›</b><em>Amazonは値段を自動で調べられないため、検索が開きます</em>')+'</span></a>';
   S_.sheet('<div class="bd kw"><div class="lb"><span class="g">'+per(c,b)+'で比べています</span><span>'+c.o.length+'件から</span></div>'+
    '<h2><span class="ki">'+icon(c.k)+'</span>'+esc(c.nm)+'</h2>'+
