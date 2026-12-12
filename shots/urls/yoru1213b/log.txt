@@ -1,0 +1,8 @@
+0 sd https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4980 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 sn https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ4974 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 pd https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ5030 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+0 pn https://kansai.townnote.app/kaiten はみ出し0 壊れた絵0 年末年始- 府県- 高さ5024 関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOT
+1 sd https://kansai.townnote.app/ はみ出し0 壊れた絵0 年末年始○ 府県- 高さ3164 TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地
+1 sn https://kansai.townnote.app/ はみ出し0 壊れた絵0 年末年始○ 府県- 高さ3164 TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地
+1 pd https://kansai.townnote.app/ はみ出し0 壊れた絵0 年末年始○ 府県- 高さ3123 TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地
+1 pn https://kansai.townnote.app/ はみ出し0 壊れた絵0 年末年始○ 府県- 高さ3131 TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地
