@@ -28,9 +28,11 @@ jobs:
           echo "U=$K/ $K/kaiten $K/odekake $K$a $K$b $T/ $T/kaiten $T/odekake $T$a" >> $GITHUB_ENV
       - run: node tools/shot_urls.js /tmp/out $U || true
       - run: python3 tools/allcheck/gemini_me.py /tmp/out > /tmp/me.txt 2>&1 || true
+        timeout-minutes: 25
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: |
+      - if: always()
+        run: |
           (echo "# $(TZ=Asia/Tokyo date '+%F %H:%M') gemini-me $U"; cat /tmp/me.txt) > /tmp/latest.txt; cat /tmp/latest.txt
           git config user.name "me bot"; git config user.email "actions@users.noreply.github.com"
           if git fetch -q origin probe; then git checkout -qfB probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rfq .; fi
