@@ -336,6 +336,36 @@
      "x": true,
      "th": false,
      "link": false
+    },
+    "s1": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
+    },
+    "s2": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
+    },
+    "s3": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
     }
    },
    "about_x": "11/13 owner「X も利用しろ」：X は Threads と別に1日6本（07・09・12・15・18・21）。主役は関西6府県の開店・閉店・新駅・工事・再開発の速報（公式発表で確かめた物）。本文にリンクなし・ハッシュタグは市と駅の2つまで。足りない日は路線の順位・催しで埋める。答え合わせ 11/21 朝（フォロワーの差）",
@@ -480,6 +510,36 @@
      "x": true,
      "th": false,
      "link": false
+    },
+    "s1": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
+    },
+    "s2": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
+    },
+    "s3": {
+     "time": "*",
+     "type": [
+      "sokuhou",
+      "dekiru"
+     ],
+     "x": true,
+     "opt": true,
+     "about": "12/12 開店速報（kanri/sokuhou/dasu.md）。X と Threads を1行で。無い日は何もしない"
     }
    },
    "about_x": "11/13 owner「X も利用しろ」：X は Threads と別に1日6本（07・09・12・15・18・21）。主役は関西6府県の開店・閉店・新駅・工事・再開発の速報（公式発表で確かめた物）。本文にリンクなし・ハッシュタグは市と駅の2つまで。足りない日は路線の順位・催しで埋める。答え合わせ 11/21 朝（フォロワーの差）",
@@ -545,7 +605,10 @@
    "n2",
    "n3",
    "n5",
-   "n6"
+   "n6",
+   "s1",
+   "s2",
+   "s3"
   ],
   "about": "12/8 owner「投稿も全部伸びるところか落ちてる。やれよ」→ Threads 9本のうち4本を、決まりの形（◎・✦⊹の並び・毎回同じ最後の行）をやめた素の短い文（3〜6行・人に話す言葉・絵1枚・リンクは返信）にして、残り5本とくらべる。7日（12/15まで）で中央値が上なら全部へ"
  }
