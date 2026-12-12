@@ -435,7 +435,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
    door("ka","SHOPPING","おかいもの","水・お米・洗剤を、いちばん安い店で買う","<b>"+d.kau.n+"</b>種類 ・ 楽天 Yahoo! Amazon","/okaimono",'<canvas data-s="ka"></canvas>'+((d.kau.ks||[]).filter(function(q){return q.img}).length?'<span class="sokp">'+(d.kau.ks||[]).filter(function(q){return q.img}).slice(0,3).map(function(q){return '<img src="'+q.img+'" alt="" loading="lazy" decoding="async">'}).join("")+'</span>':''))+
-   door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",(function(){var q=d.kai.x&&d.kai.x.im?d.kai.x:((d.kai.l||[])[0]);return q&&q.im?'<img class="sop" src="'+q.im+'" alt="" loading="lazy" decoding="async">':'<canvas data-s="kt"></canvas>'})())+
+   door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",(function(){var q=d.kai.x&&d.kai.x.im?d.kai.x:((d.kai.l||[])[0]);return q&&q.im?'<img class="sop sokt" src="'+q.im+'" alt="" loading="lazy" decoding="async">':'<canvas data-s="kt"></canvas>'})())+
    '</div><div class="sohi"><b>はじめての方へ</b><br>'+S_.reg.brand+' は、'+rn+'のくらしを4冊のノートにまとめたサイトです。空は季節で変わります。迷ったら、下のバーの「ホーム」でいつでもここに戻れます。</div></section>';
   M.insertBefore(D.createRange().createContextualFragment(h),M.firstChild);H.classList.add("sotop");
   try{mine()}catch(e){}try{qbox()}catch(e){}try{saved()}catch(e){}rv();
@@ -445,7 +445,7 @@ css.textContent+="\n"+[
 "html.sotop #main>*:not(.sodr):not(.ix){display:none}",
 ".sodr{position:relative;z-index:2;padding:0 16px;max-width:560px;margin:0 auto}",
 /* 12/13 競合くらべ ✕「表紙の1画面目の写真」：開店閉店の扉は今いちばん新しい開店の写真・おかいものの扉は品物の写真3つ */
-".sokp{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:1}",".sokp img{width:52px;height:52px;border-radius:12px;background:#fff;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.18)}",
+".sokp{position:absolute;top:14px;right:14px;display:flex;gap:6px;z-index:1}",".sod .sokt{filter:brightness(.6) saturate(1.1)}",".sokp img{width:52px;height:52px;border-radius:12px;background:#fff;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.18)}",
 /* 12/6 owner「なんなんこの上のやつ」：街ページ（main.m2）は位置が無く、空の絵（z0）の下に題が隠れていた */
 "html.sora main.m2{position:relative;z-index:1}",
 ".soe{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;margin:140px 0 10px;opacity:.9;text-shadow:0 0 6px var(--sora-halo),0 0 2px var(--sora-halo)}",
