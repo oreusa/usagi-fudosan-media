@@ -35,6 +35,12 @@
 "site": "biwako-otsukan.jp",
 "tried": "2026-12-05"
 },
+"https://education.be-kyoto.jp/winter2026/": {
+"desc": "be-京都は町家を改装し、絵画・立体などあらゆるジャンルに適した貸しギャラリー・貸教室です。個展、グループ展にご利用いただけます。激安なのでお気軽にどうぞ。",
+"img": "",
+"site": "education.be-kyoto.jp",
+"tried": "2026-12-12"
+},
 "https://eigamura.com/": {
 "desc": "江戸時代の京へ、迷い込む。 “大人の没入体験パーク”太秦映画村。江戸の町並みでライブショーや食べ歩き、文化体験を楽しむ、五感で味わう非日常体験を。",
 "img": "",
@@ -757,9 +763,17 @@
 "site": "city.daito.lg.jp",
 "tried": "2026-12-11"
 },
+"https://www.city.himeji.lg.jp/art/0000033647.html": {
+"desc": "姫路市立美術館は、空調設備等の改修工事のため、2027年12月末まで休館を予定しております。休館中のイベント情報（12月から3月）はこちらから！",
+"img": "",
+"shared": 1,
+"site": "姫路市",
+"tried": "2026-12-12"
+},
 "https://www.city.himeji.lg.jp/kanko/0000033468.html": {
 "desc": "令和8年10月に開館する大和工業アリーナ姫路の記念事業についてお知らせします。",
-"img": "https://www.city.himeji.lg.jp/design_img/og_image.png",
+"img": "",
+"shared": 1,
 "site": "姫路市",
 "tried": "2026-12-05"
 },
@@ -768,6 +782,13 @@
 "img": "https://www.city.himeji.lg.jp/cmsfiles/contents/0000028/28413/cms-contents-eyec-l.jpg",
 "site": "姫路市",
 "tried": "2026-12-05"
+},
+"https://www.city.himeji.lg.jp/shisei/0000034379.html": {
+"desc": "企画展「生誕140周年記念 有本芳水展」開催についての記者発表資料",
+"img": "",
+"shared": 1,
+"site": "姫路市",
+"tried": "2026-12-12"
 },
 "https://www.city.joyo.kyoto.jp/joint/0000012800.html": {
 "desc": "",
