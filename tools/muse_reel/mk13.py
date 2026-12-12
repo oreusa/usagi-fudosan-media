@@ -3,12 +3,12 @@
 import json,sys,os,copy
 R='/home/user/usagi-fudosan-media'; H='/tmp/h13'
 r=sys.argv[1]; W=f'{H}/{r}'; os.makedirs(W+'/p',exist_ok=True); M=f'{H}/m'
-VO={'fl':'shots/voice/festaluce-1213','eb':'shots/voice/ebisu-1213'}[r]
+VO={'fl':'shots/voice/festaluce-1213d','eb':'shots/voice/ebisu-1213b'}[r]
 v=lambda n:f'{VO}/20-{n:02d}.wav'
 MAP={k:f'{r}-{k:02d}' for k in range(1,13)}
 for kv in sys.argv[2:]: k,s=kv.split('='); MAP[int(k)]=s
-CAP={'fl':[("海の上の、ヨーロッパの港町","A port town on the sea"),("人工の島・和歌山マリーナシティ","Wakayama Marina City"),("地中海の港町を写した街","A Mediterranean port town"),("17時、街ごと光に","Lights on at 5 pm"),("10周年のレッドカーペット","A red carpet for the 10th year"),("2017年に始まり、10周年","Since 2017"),("累計115万人","1.15 million visitors"),("ツリーとレーザーの光のショー","Anniversary Tree"),("LIGHTS OF MEMORIES","10 years of light"),("土日祝は、光る遊園地も","Rides on weekends"),("12/25・26 ドローン500機","500 drones"),("12月は毎日 17:00〜21:00","Daily in December")],
-'eb':[("街の名前は、ビールから","Named after a beer"),("1890年 ヱビスビール誕生","Yebisu Beer, 1890"),("1901年 ビールを運ぶ駅","A station built for beer"),("1994年 工場の跡地に","Opened in 1994"),("高さ約5m・幅約3m","5 m tall"),("バカラの世界最大級","By Baccarat of France"),("250灯・クリスタル8,000超","250 lights"),("1764年 ルイ15世の認可","Founded in 1764"),("シャンパンゴールド 約10万球","100,000 lights"),("時計広場のツリー 約10m","A 10 m tree"),("無料・11:00〜23:00","Free, until 11 pm"),("2027年1月11日まで","Until Jan 11")]}[r]
+CAP={'fl':[("海の上の、ヨーロッパの港町","A port town on the sea"),("人工の島・和歌山マリーナシティ","Wakayama Marina City"),("地中海の港町を写した街","A Mediterranean port town"),("17時、街ごと光に","Lights on at 5 pm"),("10周年のレッドカーペット","A red carpet for the 10th year"),("2017年に始まり、10周年","Since 2017"),("累計115万人","1.15 million visitors"),("ツリーとレーザーの光のショー","Anniversary Tree"),("LIGHTS OF MEMORIES","10 years of light"),("土日祝は、光る遊園地も","Rides on weekends"),("12/25・26 ドローン500機","500 drones"),("12月は毎日 17時から","Daily in December")],
+'eb':[("街の名前は、ビールから","Named after a beer"),("1890年 ヱビスビール誕生","Yebisu Beer, 1890"),("1901年 ビールを運ぶ駅","A station built for beer"),("1994年 工場の跡地に","Opened in 1994"),("高さ約5m・幅約3m","5 m tall"),("バカラの世界最大級","By Baccarat of France"),("250灯・クリスタル8,500","250 lights"),("バカラの始まりは1764年","Founded in 1764"),("シャンパンゴールド 約10万球","100,000 lights"),("時計広場のツリー 約10m","A 10 m tree"),("無料・11:00〜23:00","Free, until 11 pm"),("2027年1月11日まで","Until Jan 11")]}[r]
 N=12; d=round((82.0-8.0-17.4+0.8*(N+1))/N,3); spd=round(5.0/(d+0.1),3)
 segs=[{'f':f'{W}/intro.mp4','d':8.0}]; jobs=[]; miss=[]
 for k in range(1,N+1):
@@ -38,7 +38,7 @@ I.update(logo=f'{R}/tools/muse_reel/a/'+('logo_k.png' if r=='fl' else 'logo_kant
 if r=='fl':
     I.update(hook_en='FeStA LuCe in Wakayama Marina City 2026-27',page=[[69,"冬の夜の記録",24,215],[114,"和歌山マリーナシティ",30,235],[164,"フェスタ・ルーチェ",40,240]],hook=[["和歌山の海の上に、",54],["ヨーロッパの港町",56]])
     top=[[62,"和歌山マリーナシティ",30,235],[108,"フェスタ・ルーチェ",38,240],[146,"FeStA LuCe 2026-27",20,200]]
-    L=["2027年2月14日まで","12月は毎日 17:00〜21:00","1月2日からは土日祝だけ（1月1日は休み）","大人 当日1,800円・前売1,600円","ドローン500機 12/25 20:00〜・12/26 19:30〜","JR海南駅からバス約15分"]
+    L=["2027年2月14日まで","12月は毎日 17:00〜21:00","土曜と12/24・25は 22:00まで","大人 当日1,800円・前売1,600円（＋110円）","ドローン500機 12/25 20:00〜・12/26 19:30〜","JR海南駅からバス約15分"]
 else:
     I.update(hook_en='Baccarat ETERNAL LIGHTS · Yebisu Garden Place',page=[[69,"冬の夜の記録",24,215],[114,"恵比寿ガーデンプレイス",28,235],[164,"バカラの光",46,240]],hook=[["恵比寿の名前は、",56],["ビールから付いた",56]])
     top=[[62,"恵比寿ガーデンプレイス",28,235],[108,"バカラ シャンデリア",36,240],[146,"Baccarat ETERNAL LIGHTS",20,200]]
