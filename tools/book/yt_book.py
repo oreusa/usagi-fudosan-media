@@ -4,7 +4,7 @@
 12/12 オーナー「俺は載せへんで」「管理してないからやん」：夜（ChatGPT）はファイルを送る前に人の許可を待つので
 予定の回では YouTube に載せられない（12/11 関東・12/12 2本が止まった）。→ Buffer の YouTube の枠で機械が予約する。
 
-  きょうとあすの 関西 ig/reels/D.json（7:30）と 関東 akari reel/yt/D.json（19:30）を、
+  きょうとあすの 関西 ig/reels/D.json（7:30）と 関東 akari reel/yt/D.json（19:30）・長尺 yt/long/D.json（20:00・横・regularVideo）を、
   Buffer に YouTube の枠があれば、まだなら予約する。時刻を過ぎていたら 30分後（22時まで）に出す。
   記録 state/yt/D.json。枠が無い・失敗は「!! YouTube」で出す（毎時の回が拾う）。
 """
@@ -54,7 +54,7 @@ def title_of(rec):
 
 def desc_of(rec, area):
     c = rec.get("caption", "")
-    url = "https://kansai.townnote.app/odekake" if area == "kansai" else "https://kanto.townnote.app/odekake"
+    url = "https://kanto.townnote.app/odekake" if area == "kanto" else "https://kansai.townnote.app/odekake"
     c = c.replace("詳しくはプロフィールのリンクから", f"詳しくは → {url}")
     if url.split("/odekake")[0] not in c:
         c = c + f"\n\n{url}"
@@ -71,7 +71,9 @@ def main():
     for d in [now.strftime("%Y-%m-%d"), (now + timedelta(days=1)).strftime("%Y-%m-%d")]:
         sp = os.path.join(ROOT, "state", "yt", d + ".json")
         st = book.load(sp, {})
-        src = {"kansai": book.load(os.path.join(ROOT, "ig", "reels", d + ".json"), None), "kanto": load_akari(d)}
+        src = {"kansai": book.load(os.path.join(ROOT, "ig", "reels", d + ".json"), None), "kanto": load_akari(d),
+               # 12/12 長尺（横・3分超）：yt/long/D.json {video_url, yt_title, caption, yt_time(既定 20:00)}
+               "long": book.load(os.path.join(ROOT, "yt", "long", d + ".json"), None)}
         s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
         z = lambda t: t.isoformat().replace("+00:00", "Z")
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
@@ -81,7 +83,8 @@ def main():
                 continue
             if area in st and "error" not in st[area]:
                 continue
-            due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or ('07:30' if area == 'kansai' else '19:30')}:00+09:00")
+            dflt = {"kansai": "07:30", "kanto": "19:30", "long": "20:00"}[area]
+            due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or dflt}:00+09:00")
             if due <= now + timedelta(minutes=10):
                 due = now + timedelta(minutes=30)
                 due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
@@ -90,12 +93,12 @@ def main():
             if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
                 continue
             # 同じ日に同じ地域がもう入っていないか（記録が消えた時の二重よけ：その日の YouTube が2本あれば止める）
-            if len(have) >= 2:
-                st[area] = {"note": "その日の YouTube がもう2本ある"}; continue
+            if len(have) >= 3:
+                st[area] = {"note": "その日の YouTube がもう3本ある"}; continue
             inp = {"channelId": ch, "text": desc_of(rec, area), "schedulingType": "automatic", "mode": "customScheduled",
                    "dueAt": z(due.astimezone(timezone.utc)), "source": "townnote-book",
                    "assets": [{"video": {"url": rec["video_url"]}}],
-                   "metadata": {"youtube": {"type": "short", "title": title_of(rec), "categoryId": "19",
+                   "metadata": {"youtube": {"type": "regularVideo" if area == "long" else "short", "title": title_of(rec), "categoryId": "19",
                                             "privacy": "public", "madeForKids": False, "isAiGenerated": True}}}
             try:
                 res = book.gql(CREATE, {"input": inp})["createPost"]
