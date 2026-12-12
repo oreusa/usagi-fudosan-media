@@ -1,4 +1,4 @@
-# 競合くらべ（2026-12-12 11:13 UTC・tools/kyougou/run.js）
+# 競合くらべ（2026-12-12 21:22 UTC・tools/kyougou/run.js）
 
 競合の表 1075件・測れた 1068件（目標 2000）。✕＝競合の真ん中に負け、△＝上位1/4に届かない。月の朝の回は ✕ を上から直す。
 
@@ -6,12 +6,12 @@
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 16 | 17 | ✕ 13 | ✕ 14 |
-| 1画面目の写真の広さ | 0.502 | 0.526 | ✕ 0.024 | ✕ 0.024 |
-| 3画面までの写真つきの入口 | 10 | 14 | △ 13 | ○ 16 |
-| 開くまでの時間(ms) | 2012 | 1501 | ○ 295 | ○ 435 |
+| 3画面までの写真の数 | 10 | 15 | ✕ 8 | ✕ 8 |
+| 1画面目の写真の広さ | 0.189 | 0.409 | △ 0.202 | △ 0.202 |
+| 3画面までの写真つきの入口 | 10 | 14 | △ 11 | ○ 15 |
+| 開くまでの時間(ms) | 1902 | 1243 | ○ 279 | ○ 348 |
 
-見た目の強い競合（写真の広さ＋入口の数）：イオンモール常滑（shots/kyougou/latest/223.jpg）、イオンモール川口前川（shots/kyougou/latest/135.jpg）、イオンモール川口（shots/kyougou/latest/224.jpg）、イオンモール京都桂川（shots/kyougou/latest/139.jpg）、イオンモール長久手（shots/kyougou/latest/227.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：イオンモール新利府（shots/kyougou/latest/226.jpg）、イオンモール常滑（shots/kyougou/latest/224.jpg）、イオンモール川口前川（shots/kyougou/latest/136.jpg）、イオンモール川口（shots/kyougou/latest/225.jpg）、イオンモール京都桂川（shots/kyougou/latest/140.jpg）
 
 ## 家と土地（競合 242件）
 
@@ -20,41 +20,41 @@
 | 3画面までの写真の数 | 1 | 3 | ○ 6 | ○ 7 |
 | 1画面目の写真の広さ | 0.056 | 0.137 | ✕ 0 | ✕ 0 |
 | 3画面までの写真つきの入口 | 0 | 0 | ○ 6 | ○ 7 |
-| 開くまでの時間(ms) | 1408 | 501 | ○ 386 | △ 898 |
+| 開くまでの時間(ms) | 1419 | 547 | ○ 260 | ○ 342 |
 
-見た目の強い競合（写真の広さ＋入口の数）：ダイヤモンド社（shots/kyougou/latest/262.jpg）、住まいサーフィン（shots/kyougou/latest/301.jpg）、ダイヤモンド・オンライン（shots/kyougou/latest/253.jpg）、イエウール 相場（shots/kyougou/latest/298.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/101.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：ダイヤモンド社（shots/kyougou/latest/262.jpg）、住まいサーフィン（shots/kyougou/latest/302.jpg）、ダイヤモンド・オンライン（shots/kyougou/latest/253.jpg）、SUUMO 越谷市土地相場（shots/kyougou/latest/101.jpg）、SUUMO さいたま市中央区土地相場（shots/kyougou/latest/102.jpg）
 
 ## おでかけ（競合 182件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 7 | 13 | △ 12 | ○ 19 |
-| 1画面目の写真の広さ | 0.202 | 1 | ✕ 0.164 | ✕ 0.129 |
-| 3画面までの写真つきの入口 | 1 | 9 | ○ 12 | ○ 19 |
-| 開くまでの時間(ms) | 2000 | 1469 | ○ 265 | ○ 363 |
+| 3画面までの写真の数 | 7 | 11 | ○ 15 | ○ 15 |
+| 1画面目の写真の広さ | 0.202 | 0.672 | ✕ 0.073 | ✕ 0.073 |
+| 3画面までの写真つきの入口 | 1 | 9 | ○ 19 | ○ 19 |
+| 開くまでの時間(ms) | 1840 | 1338 | ○ 258 | ○ 637 |
 
-見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/064.jpg）、【公式】ホテルロイヤルクラシック大阪 | HOTEL ROYAL CLASSIC（shots/kyougou/latest/112.jpg）、OSAKA INFO（shots/kyougou/latest/306.jpg）、「colocal コロカル」ローカルを学ぶ・暮らす・旅する | 日本の新しい魅力（shots/kyougou/latest/156.jpg）、& Premium (アンド プレミアム) – The guide to a b（shots/kyougou/latest/154.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：GO TOKYO カレンダー（shots/kyougou/latest/064.jpg）、【公式】ホテルロイヤルクラシック大阪 | HOTEL ROYAL CLASSIC（shots/kyougou/latest/113.jpg）、OSAKA INFO（shots/kyougou/latest/307.jpg）、「colocal コロカル」ローカルを学ぶ・暮らす・旅する | 日本の新しい魅力（shots/kyougou/latest/157.jpg）、無料で試せるフォーム作成ツールならformrun(フォームラン)（shots/kyougou/latest/015.jpg）
 
-## 表紙（競合 199件）
+## 表紙（競合 198件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
-| 3画面までの写真の数 | 10 | 18 | ✕ 7 | ✕ 2 |
-| 1画面目の写真の広さ | 0.502 | 1 | ✕ 0.315 | ✕ 0 |
+| 3画面までの写真の数 | 10 | 17 | ✕ 5 | ✕ 3 |
+| 1画面目の写真の広さ | 0.45 | 0.638 | ✕ 0.311 | ✕ 0 |
 | 3画面までの写真つきの入口 | 9 | 13 | ✕ 8 | ✕ 3 |
-| 開くまでの時間(ms) | 1868 | 1489 | ○ 314 | ○ 352 |
+| 開くまでの時間(ms) | 1800 | 1301 | ○ 297 | ○ 799 |
 
 見た目の強い競合（写真の広さ＋入口の数）：まいぷれ 京都市西京区・南区（shots/kyougou/latest/368.jpg）、まいぷれ 朝霞・志木・新座・和光（shots/kyougou/latest/384.jpg）、まいぷれ 京都市伏見区（shots/kyougou/latest/373.jpg）、まいぷれ 杉並区（shots/kyougou/latest/387.jpg）、まいぷれ 千葉市（shots/kyougou/latest/377.jpg）
 
-## おかいもの（競合 122件）
+## おかいもの（競合 123件）
 
 | 物差し | 競合の真ん中 | 上位1/4 | 関西 | 関東 |
 |---|---|---|---|---|
 | 3画面までの写真の数 | 11 | 12 | ✕ 9 | ✕ 9 |
-| 1画面目の写真の広さ | 0.169 | 0.345 | ✕ 0.063 | ✕ 0.063 |
+| 1画面目の写真の広さ | 0.16 | 0.345 | ✕ 0.055 | ✕ 0.055 |
 | 3画面までの写真つきの入口 | 12 | 12 | ✕ 9 | ✕ 9 |
-| 開くまでの時間(ms) | 1558 | 804 | ○ 380 | ○ 319 |
+| 開くまでの時間(ms) | 1487 | 775 | ○ 229 | ○ 499 |
 
-見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/194.jpg）、【公式】Ｊリーグオンラインストア J.LEAGUE ONLINE STORE│グ（shots/kyougou/latest/148.jpg）、Yahoo!ショッピング（shots/kyougou/latest/323.jpg）、フォトウェディング・前撮りスタジオ検索｜くふうmarry photo（shots/kyougou/latest/129.jpg）、LOHACO（shots/kyougou/latest/324.jpg）
+見た目の強い競合（写真の広さ＋入口の数）：楽天24 ランキング（shots/kyougou/latest/194.jpg）、【公式】Ｊリーグオンラインストア J.LEAGUE ONLINE STORE│グ（shots/kyougou/latest/149.jpg）、フォトウェディング・前撮りスタジオ検索｜くふうmarry photo（shots/kyougou/latest/130.jpg）、LOHACO（shots/kyougou/latest/325.jpg）、Yahoo!ショッピング（shots/kyougou/latest/324.jpg）
 
 開けなかった競合：5件（3回続いたら表から外す候補）
