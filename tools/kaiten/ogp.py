@@ -74,7 +74,7 @@ def main():
             if BAD_IMG.search(img) or not img.startswith("https://"):
                 img = ""
         desc = re.sub(r"\s+", " ", meta(h, "og:description", "description"))
-        db[u] = {"img": img, "desc": desc[:300], "site": site_name(host, h), "tried": today}
+        db[u] = {"img": img, "desc": re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", desc)[:300], "site": site_name(host, h), "tried": today}
         n += 1
         if n % 20 == 0:  # 途中で止まっても集めた分は残す
             json.dump(db, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)

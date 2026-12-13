@@ -10,6 +10,16 @@ def path(u):
     m = re.search(r"<loc>https?://[^/]+/([^<]*)</loc>", u)
     return m.group(1) if m else ""
 keep = [u for u in urls if path(u) in skip or not path(u).startswith(skip)]  # まとめの入口（machi/ など）は残す
+# 12/13 Google が読む量が週1枚まで絞られている → 開店の1店は「14日前に開いた〜60日先に開く」店だけを強いページに（古い開店は sitemap.xml の全部入りにだけ残す）
+import datetime as _dt
+_t = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
+def _near(u):
+    m = re.match(r"kaiten/(\d{8})-", path(u))
+    if not m: return True
+    try: d = _dt.datetime.strptime(m.group(1), "%Y%m%d").date()
+    except ValueError: return True
+    return -14 <= (d - _t).days <= 60
+keep = [u for u in keep if _near(u)]
 # 並び：入口 → ランキング → 市の補助 → そのほか
 def rank(u):
     p = path(u)

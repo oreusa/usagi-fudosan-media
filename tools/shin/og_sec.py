@@ -4,7 +4,7 @@ SNS で URL を貼った時の絵（og:image）を、HP と同じ季節の夜空
 使い方: python3 tools/shin/og_sec.py links  … 全ページの og:image と twitter:card をそろえる（何度回しても同じ）"""
 import os, re, sys
 
-SECS = ('top', 'odekake', 'ie', 'kaiten', 'okaimono')
+SECS = ('top', 'odekake', 'ie', 'kaiten', 'okaimono', 'ranking')
 
 
 def sec(path):
@@ -15,6 +15,8 @@ def sec(path):
         return 'top'
     if re.match(r'^/kaiten', p):
         return 'kaiten'
+    if re.match(r'^/ranking', p):  # 12/13 owner が Threads で「家と土地」の絵がランキングに合っていないのを見つけた
+        return 'ranking'
     if re.match(r'^/(okaimono|nesage|furusato|hatsuuri|kaimawari|otoku|honto|room)', p):
         return 'okaimono'
     if re.match(r'^/(fudosan|machi|ie|chika|jikka|gyosha|kaitai|ikura|kau|uru|sagasu|akiya|ranking|moushikomi|nenmatsu|soudan|satei|eki|kyoyu)', p):

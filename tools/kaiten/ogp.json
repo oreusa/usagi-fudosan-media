@@ -7,7 +7,7 @@
 },
 "https://art.parco.jp/otherspace/detail/?id=2041": {
 "err": "HTTP Error 503: Service Temporarily Unavailable",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://bandainamco-am.co.jp/others/capsule-toy-store/store/nambaparks/": {
 "desc": "ガシャポンのデパートなんばパークス店の店舗情報、取り扱いアイテム、住所、営業時間、電話番号をご紹介します。また、取り扱いアイテムの最新在庫状況もご確認頂けるので、お求めのアイテムがあれば事前にご確認頂けます。",
@@ -207,15 +207,27 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-10"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717712.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717712/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-13"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717725.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717725/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-13"
+},
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://nikke-parktown.com/shop/pdfimage.jsp?id=310": {
 "desc": "",
 "img": "",
 "site": "nikke-parktown.com",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://noescape.co.jp/osaka/sp/": {
 "desc": "大阪の大規模リアル体験脱出ゲーム店です。予約不要で2人からの完全貸切で脱出ゲームをお楽しみ頂けます。大阪観光はもちろん、デートや謎解き好きにもおすすめ。安心の低価格で本格的な謎解き・非現実体験を楽しめます。",
@@ -233,7 +245,7 @@
 "desc": "",
 "img": "",
 "site": "onthepage.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
 "desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
@@ -259,11 +271,17 @@
 "site": "ピラティス・トトヤセ",
 "tried": "2026-12-04"
 },
+"https://pilates-totoyase.com/toyonaka/": {
+"desc": "阪急「豊中」駅から徒歩3分、1月4日オープン予定のピラティス・トトヤセ豊中店。女性専用・完全個室で、整体とマシンピラティスを組み合わせたマンツーマンレッスンを行います。初回体験は90分1,000円。",
+"img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
+"site": "ピラティス・トトヤセ",
+"tried": "2026-12-12"
+},
 "https://prtimes.jp/a/?c=43078&f=d43078-258-a216ee9b7420c433e2c48931f5bb9dc8.pdf&r=258": {
 "desc": "",
 "img": "",
 "site": "PR TIMES",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
 "desc": "",
@@ -338,7 +356,7 @@
 "tried": "2026-12-04"
 },
 "https://prtimes.jp/main/html/rd/p/000000004.000192983.html": {
-"desc": "いっとく株式会社のプレスリリース（2026年11月30日 10時00分）【明日12/1グランドオープン】大阪・法善寺横丁『焼肉 とらちゃん 法善寺横丁』メディア・各国インフルエンサー試食会が大盛況で閉幕！職人手切り厳選和牛\u0000\u0000と、風情薫る120席の個室空間がついに一般開放",
+"desc": "いっとく株式会社のプレスリリース（2026年11月30日 10時00分）【明日12/1グランドオープン】大阪・法善寺横丁『焼肉 とらちゃん 法善寺横丁』メディア・各国インフルエンサー試食会が大盛況で閉幕！職人手切り厳選和牛と、風情薫る120席の個室空間がついに一般開放",
 "img": "https://prcdn.freetls.fastly.net/release_image/192983/4/192983-4-16ff47838b09524ef106652043ac21cf-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
@@ -757,6 +775,12 @@
 "site": "PR TIMES",
 "tried": "2026-12-04"
 },
+"https://prtimes.jp/main/html/rd/p/000000140.000115131.html": {
+"desc": "株式会社REJUVENATEのプレスリリース（2026年12月11日 12時00分）【明石駅】パーソナルジムReViNa(レビナ)明石店が2026年12/15(火)オープン！無料体験実施中！",
+"img": "https://prcdn.freetls.fastly.net/release_image/115131/140/115131-140-f97c65de747587b8319d016a77930141-2160x1200.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-12"
+},
 "https://prtimes.jp/main/html/rd/p/000000142.000036360.html": {
 "desc": "グレイス株式会社のプレスリリース（2026年11月18日 11時00分）【新店舗オープン】台湾朝食専門店「wanna manna」待望の旗艦店が大阪・梅田に12月2日（水）グランドオープン。メディア向け試食会を12月1日（火）に開催",
 "img": "https://prcdn.freetls.fastly.net/release_image/36360/142/36360-142-fba04004309ef252e3641e6811147834-2048x1426.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -980,7 +1004,7 @@
 "tried": "2026-12-04"
 },
 "https://prtimes.jp/main/html/rd/p/000000442.000038980.html": {
-"desc": "株式会社ビーケー・ジャパンのプレスリリース（2026年11月6日 11時00分）バーガーキング®が全国400店を突破！福島県に初上陸！11月27日オープンの福島県伊達市「イオンモール伊達店」含め11月から12月中旬に一挙16店を新規出店！2028年600店舗に向けて出店を加\u0000\u0000速！",
+"desc": "株式会社ビーケー・ジャパンのプレスリリース（2026年11月6日 11時00分）バーガーキング®が全国400店を突破！福島県に初上陸！11月27日オープンの福島県伊達市「イオンモール伊達店」含め11月から12月中旬に一挙16店を新規出店！2028年600店舗に向けて出店を加速！",
 "img": "https://prcdn.freetls.fastly.net/release_image/38980/442/38980-442-b2f89145c7bb0b03a20e8f0c95a9fdef-1280x720.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
@@ -1028,7 +1052,7 @@
 "tried": "2026-12-04"
 },
 "https://prtimes.jp/main/html/rd/p/000000506.000080252.html": {
-"desc": "株式会社いーふらんのプレスリリース（2026年11月27日 10時40分）【新店舗】いーふらん、大阪府柏原市に「高価買取おたからや柏原本郷店」を出店！｜2026年11月23日（月）オープン！｜金・腕時計・ブランドバッグなどの査定・買取は「高価買取お\u0000たからや」へ！",
+"desc": "株式会社いーふらんのプレスリリース（2026年11月27日 10時40分）【新店舗】いーふらん、大阪府柏原市に「高価買取おたからや柏原本郷店」を出店！｜2026年11月23日（月）オープン！｜金・腕時計・ブランドバッグなどの査定・買取は「高価買取おたからや」へ！",
 "img": "https://prcdn.freetls.fastly.net/release_image/80252/506/80252-506-cf1a5b122f45e128977cdd64c946f72a-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
@@ -1110,6 +1134,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/40747/678/40747-678-a6aee9d4a9e42753b18548611a0e8e57-1200x1500.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000705.000028006.html": {
+"desc": "株式会社焼肉坂井ホールディングスのプレスリリース（2026年12月11日 13時44分）12月18日（金）ブコ・ディ・ムーロ グランフロント大阪店 グランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/28006/705/28006-705-1af1d71ea59a16b664888e6d52342ce8-1909x2700.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-12"
 },
 "https://prtimes.jp/main/html/rd/p/000000706.000073415.html": {
 "desc": "株式会社CRAZY BUMPのプレスリリース（2026年11月18日 12時00分）★イベント情報★今年も日本のどこかで“誰かの叫び”が残響するするする…。『伊藤潤二 POP UP STORE “残叫”』12月10日(木)よりハンズ心斎橋店、京阪百貨店守口店で狂おしいほどに開催決定！",
@@ -1202,7 +1232,7 @@
 "tried": "2026-12-04"
 },
 "https://prtimes.jp/main/html/rd/p/000001351.000017643.html": {
-"desc": "株式会社 エーデルワイスのプレスリリース（2026年12月9日 09時30分）【焼き菓子専門店〈ビスキュイテリエ ブルトンヌ〉】濃厚な“ショコラづくし”と、華やかな“苺×紅茶”。毎年\u0000\u0000大人気のバレンタイン＆ホワイトデー限定クッキー缶2種がリニューアルして1月6日(水)より登場！",
+"desc": "株式会社 エーデルワイスのプレスリリース（2026年12月9日 09時30分）【焼き菓子専門店〈ビスキュイテリエ ブルトンヌ〉】濃厚な“ショコラづくし”と、華やかな“苺×紅茶”。毎年大人気のバレンタイン＆ホワイトデー限定クッキー缶2種がリニューアルして1月6日(水)より登場！",
 "img": "https://prcdn.freetls.fastly.net/release_image/17643/1351/17643-1351-ba958534d85236e4f1f2e593635dd6bb-1968x1410.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-09"
@@ -1377,7 +1407,7 @@
 },
 "https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
 "err": "HTTP Error 405: Not Allowed",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
 "desc": "",
@@ -1399,15 +1429,15 @@
 },
 "https://www.2ndstreet.jp/shop/details?shopsId=32257": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.anytimefitness.co.jp/izumi26go/": {
 "desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
@@ -1425,7 +1455,7 @@
 "desc": "",
 "img": "",
 "site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.books-ogaki.co.jp/post/70520": {
 "desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
@@ -1449,7 +1479,7 @@
 "desc": "",
 "img": "",
 "site": "d-kintetsu.co.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
 "desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
@@ -1479,7 +1509,7 @@
 "desc": "",
 "img": "",
 "site": "h2o-retailing.co.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
@@ -1493,13 +1523,19 @@
 "site": "阪急百貨店",
 "tried": "2026-12-04"
 },
+"https://www.hardoff.co.jp/news/info/n5123/": {
+"desc": "楽器・家電・家具などの中古品を扱うハードオフグループのニュース（お知らせ/プレスリリース）ページです。お知らせ・プレスリリースや各種サービス情報などを掲載しています。",
+"img": "https://www.hardoff.co.jp/assets/img/common/og-21b2e6f68c.png",
+"site": "株式会社ハードオフコーポレーション",
+"tried": "2026-12-12"
+},
 "https://www.instagram.com/canvas_coffee_ashiya/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.instagram.com/craneparkbb/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.jr-plus.co.jp/news/2026/12/000955/": {
 "desc": "【PLUSTA新大阪幹線中央改札内が増床リニューアル！当社限定・当社先行発売の商品が登場】のページです。",
@@ -1521,7 +1557,7 @@
 },
 "https://www.kuzuha-mall.com/event/detail/?id=002841": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.le-sserafim.jp/news/281a764b180f": {
 "desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
@@ -1575,7 +1611,7 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {
 "desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
@@ -1603,7 +1639,7 @@
 },
 "https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",

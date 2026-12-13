@@ -16,7 +16,7 @@ WD = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
 def mclean(v):
-    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v).replace("\u208b", "-")   # 12/12 絵文字（📢）は落とす・下つきの「₋」は「-」
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
         _d = 0
         for _i, _c in enumerate(v):
@@ -50,6 +50,35 @@ def mclean_all(o):
     if isinstance(o, list): return [mclean_all(x) for x in o]
     return mclean(o)
 items = mclean_all(json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"])
+# 12/12 夜の HP見回り：同じ公式発表から「ネクステージ 桜井店」と「総合店」の2行ができていた → 同じ日・同じ URL で、
+# 自動で集めた行（prtimes）が名前の短い・ふつうの言葉だけの物なら落とす（手で確かめた行を残す）
+_du = {}
+for _x in items: _du.setdefault((_x.get("d"), _x.get("u")), []).append(_x)
+_drop = set()
+for _k, _g in _du.items():
+    if _k[1] and len(_g) > 1:
+        _keep = [x for x in _g if x.get("src") != "prtimes"]
+        if _keep:
+            for x in _g:
+                if x.get("src") == "prtimes" and (re.fullmatch(r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア", x.get("n", "").strip()) or any(x.get("n", "") in k.get("n", "") for k in _keep)): _drop.add(id(x))
+items = [x for x in items if id(x) not in _drop]
+# 12/12 23時 Gemini の目：URL が違っても、同じ日に手の行の店名（空白を外す）が自動の行の題に入っていれば自動の行を落とす。
+# 名前が「総合店」などふつうの言葉だけの自動の行は、題の「」から店らしい名前を拾い直す。開店でない発表（リニューアルだけ）は落とす
+_GENN = r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア"
+_man = {}
+for _x in items:
+    if _x.get("src") != "prtimes": _man.setdefault(_x.get("d"), []).append(re.sub(r"\s", "", _x.get("n", "")))
+def _autobad(x):
+    if x.get("src") != "prtimes": return False
+    pt = re.sub(r"\s", "", x.get("pt", ""))
+    if any(m and len(m) >= 4 and m in pt for m in _man.get(x.get("d"), [])): return True
+    if "リニューアル" in pt and not re.search(r"オープン|開店|出店|開業|OPEN", pt): return True
+    return False
+items = [x for x in items if not _autobad(x)]
+for _x in items:
+    if _x.get("src") == "prtimes" and re.fullmatch(_GENN, _x.get("n", "").strip()):
+        _c = [c for c in re.findall(r"「([^」]{3,40})」", _x.get("pt", "")) if re.search(r"店|館|ストア|STORE|SHOP", c) and not re.fullmatch(_GENN, c)]
+        if _c: _x["n"] = _c[0]
 
 
 def day(x):
@@ -68,6 +97,23 @@ def bucket(x, t=TODAY):
 
 
 live = [x for x in items if bucket(x)]
+# 12/13 夜の Google調べ：同じ発表・同じ日・同じ番地の店が2行（「飯汁魚でお腹いっぱいの幸せ」＝ブランドの言葉と、本当の店名「みつぼしや アリオ八尾店」）
+# → 1つにまとめる。店名らしい方（「店」を含む・場所が長い）を残す。1つの発表で別の場所の店が同じ日に開く時は番地が違うので残る
+def _banchi(x):
+    m = re.search(r"([^\s　0-9０-９]{1,8}?)(\d+)[-‐－−](\d+)", x.get("pl") or "")
+    return (m.group(1)[-3:] + m.group(2) + "-" + m.group(3)) if m else None
+_best = {}
+for x in live:
+    b = _banchi(x)
+    if not b: continue
+    k = (x.get("u"), x.get("d"), x.get("k"), b)
+    o = _best.get(k)
+    sc = lambda y: (("店" in y["n"]) * 2 + ("館" in y["n"] or "モール" in y["n"]), len(y.get("pl") or ""))
+    if o is None or sc(x) > sc(o): _best[k] = x
+_sent = lambda n: bool(re.search(r"[ぁ-ん]{2,}", n)) and bool(re.search(r"[でのをにがは]", n)) and not re.search(r"店|SHOP|ショップ|ストア|館|[A-Za-z]{3,}", n)  # 店名でなく文（ブランドの言葉）に見える
+_drop = {id(x) for x in live if _banchi(x) and _sent(x["n"]) and _best.get((x.get("u"), x.get("d"), x.get("k"), _banchi(x))) is not x}
+if _drop: print("kaiten 同じ店の2行をまとめた", len(_drop), [x["n"] for x in live if id(x) in _drop][:5])
+live = [x for x in live if id(x) not in _drop]
 for x in live:
     assert x["p"] in PREFS, "府県の名前がちがう: " + x["n"]
     assert x["u"].startswith("https://"), "公式の発表が無い: " + x["n"]
@@ -78,12 +124,12 @@ cnt = {k: sum(bucket(x) == k for x in live) for k in ("soon", "done", "close")}
 # 決まり：1件を「何の店か（ジャンルの目印）・どこか（駅・街）・いつか（あと何日）」で一目に。上に固定の絞り込み（見るもの・府県・ジャンル・探す）。
 # 週ごとの見出し。閉店は色を抑える。♡で保存（この端末だけ）。画像は使わない（報道発表の画像は報道の目的だけ）。
 GEN = [  # (名前, 目印の絵, 言葉)
-    ("カフェ", "cup", r"カフェ|Matcha|抹茶|CAFE|Cafe|珈琲|コーヒー|喫茶|スタバ|スターバックス|ティー|茶房|Teahouse|茶室|茶寮|ゴンチャ|Gong cha"),
+    ("カフェ", "cup", r"カフェ|Matcha|抹茶|CAFE|Cafe|珈琲|コーヒー|喫茶|スタバ|スターバックス|(?<!ジモ)ティー(?!スポット)|茶房|Teahouse|茶室|茶寮|ゴンチャ|Gong cha"),
     ("パン・スイーツ", "cake", r"パン|ベーカリー|ベーグル|スイーツ|ケーキ|洋菓子|和菓子|菓子|カステラ|ドーナツ|チョコ|アイス|クレープ|プリン|まんじゅう|焼き芋|パティスリー"),
     ("ごはん", "bowl", r"ラーメン|SPAGHETTI|スパゲッティ|スパゲティ|TEPPAN|鉄板|らーめん|麺|そば|うどん|寿司|すし|鮨|焼肉|焼鳥|焼き鳥|居酒屋|食堂|レストラン|ダイニング|バル|ビストロ|定食|丼|カレー|パスタ|ピザ|餃子|中華|イタリアン|フレンチ|和食|天ぷら|揚げ|鰻|うなぎ|ステーキ|ハンバーグ|バーガー|酒場|ビュッフェ|料理|グルメ|フード|ごはん|割烹|麻婆|天下一品|ブッフェ|サイゼリヤ|スシロー|くら寿司|王将|丸亀|マクドナルド|肉"),
-    ("スーパー・コンビニ", "cart", r"スーパー|マーケット|東武ストア|東急ストア|京急ストア|京王ストア|相鉄ローゼン|小田急OX|西友|いなげや|ヤオコー|マルエツ|サミット|ベルク|阪急オアシス|ローソン|セブン|ファミリーマート|万代|ライフ|イオン(?!モール)|オーケー|ロピア|業務スーパー|コープ|産直|市場|食品館|成城石井|コストコ"),
+    ("スーパー・コンビニ", "cart", r"ヤマダストアー|スーパー|マーケット|東武ストア|東急ストア|京急ストア|京王ストア|相鉄ローゼン|小田急OX|西友|いなげや|ヤオコー|マルエツ|サミット|ベルク|阪急オアシス|ローソン|セブン|ファミリーマート|万代|ライフ|イオン(?!モール)|オーケー|ロピア|業務スーパー|コープ|産直|市場|食品館|成城石井|コストコ"),
     ("ドラッグ・薬", "pill", r"ドラッグ|薬局|薬店|調剤|ツルハ|サンドラッグ|ウエルシア|スギ|コスモス|マツキヨ|ココカラ"),
-    ("服・雑貨", "bag", r"ファッション|セカンドストリート|2nd STREET|リユース|古着|ブックオフ|BOOKOFF|オフハウス|ワッツ|Watts|アパレル|服|ドレス|ウェア|バッグ|帽子|時計|ブランド|ジュエリー|アクセサリー|雑貨|インテリア|家具|ニトリ|デコホーム|無印|ユニクロ|GU|しまむら|ワークマン|靴|シューズ|メガネ|眼鏡|DAISO|ダイソー|THREEPPY|Standard Products|キャンドゥ|セリア|3COINS|ショップ|ストア|STORE|SHOP|コムサ|ホームセンター|ホダカ|コーナン|カインズ|ドン・キホーテ|ドンキ|書店|本屋|ロフト|LOFT|グッズ|家具|ヒルフィガー|グラニフ|ムーンスター|MOONSTAR|NARUMIYA|ナルミヤ|ビッグウッド|マホウドコロ|クラークス|Clarks|SHIPS|Gap|GAP|LEPSIM|ル・クルーゼ|madras|PLST|ジーユー|HMV|ゴルフ|マイゴル|B-DESIGN"),
+    ("服・雑貨", "bag", r"ファッション|セカンドストリート|2nd STREET|リユース|ジモティー|古着|ブックオフ|BOOKOFF|オフハウス|ワッツ|Watts|アパレル|服|ドレス|ウェア|バッグ|帽子|時計|ブランド|ジュエリー|アクセサリー|雑貨|インテリア|家具|ニトリ|デコホーム|無印|ユニクロ|GU|しまむら|ワークマン|靴|シューズ|メガネ|眼鏡|DAISO|ダイソー|THREEPPY|Standard Products|キャンドゥ|セリア|3COINS|ショップ|ストア|STORE|SHOP|コムサ|ホームセンター|ホダカ|コーナン|カインズ|ドン・キホーテ|ドンキ|書店|本屋|ロフト|LOFT|グッズ|家具|ヒルフィガー|グラニフ|ムーンスター|MOONSTAR|NARUMIYA|ナルミヤ|ビッグウッド|マホウドコロ|クラークス|Clarks|SHIPS|Gap|GAP|LEPSIM|ル・クルーゼ|madras|PLST|ジーユー|HMV|ゴルフ|マイゴル|B-DESIGN"),
     ("美容・からだ", "spark", r"美容|サロン|THANN|BYREDO|バイレード|香水|フレグランス|ヘア|ネイル|エステ|コスメ|化粧|ジム|フィットネス|整体|マッサージ|クリニック|歯科|医院|サウナ|スパ|温浴|湯|銭湯"),
     ("遊び・体験", "star", r"ゲーム|GiGO|ギーゴ|アミューズメント|クレーン|カラオケ|ボウリング|体験|ミュージアム|美術館|水族館|映画|シネマ|テーマパーク|キッズ|遊び|プレイ|NICOPA|ラウンジ|クッキング|教室"),
     ("泊まる", "bed", r"ホテル|旅館|宿|HOTEL|Hotel|ゲストハウス|リゾート"),
@@ -117,6 +163,9 @@ def genre(x):
         if x["g"] in ("100円ショップ",):
             return "服・雑貨", "bag"
     t = x["n"] + " " + x.get("pt", "")
+    # 12/13 夜の Google調べ：「フレンチ系メンズ」の服の店が「ごはん」（フレンチ）になっていた → 服の言葉が先
+    if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|セットアップ|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t):
+        return "服・雑貨", "bag"
     for nm, ic, w in GEN:
         if re.search(w, x["n"]):
             return nm, ic
@@ -190,6 +239,7 @@ def ptc(x):
     out = []
     for z in re.split(r"(?<=[。！!])\s*", s):
         if not z: continue
+        if re.search(r"求人|スタッフ(大)?募集|アルバイト|採用情報|一緒に働", z): continue  # 12/13 夜の Google調べ：店紹介に求人の定型文が入っていた
         r = re.sub(r"[「『][^」』]{1,60}[」』]|\d{4}年|\d{1,2}月\d{1,2}日|\d{1,2}/\d{1,2}|[（(][月火水木金土日祝][)）]|グランド|リニューアル|オープン|開店|開業|出店|新規|いたしました|しました|します|決定|予定|[にがをはでへ・、。！!\s]", "", z)
         if len(r) <= 2 and re.search(r"オープン|開店|開業|出店", z) and not re.search(r"プレ|先行|限定|記念|初", z):  # 店名と日付と「オープン」だけの文（名前・日付はカードの上に出ている）
             continue
@@ -250,7 +300,11 @@ GENS = [g for g, _, _ in GEN] + ["その他"]
 gcount = {}
 for x in live:
     gcount[genre(x)[0]] = gcount.get(genre(x)[0], 0) + 1
-cards_html = "".join(card(x) for x in sorted(live, key=lambda x: (x["d"], x["k"] != "close", x["n"])))
+# 12/12 夜（Astra）の提案：JS の前の本文でも きょう→これから→閉店→開いた店（新しい順）の順に（前は過去30日が先で、きょうの店が90行目だった）
+def _ord(x):
+    b = bucket(x); o = (day(x) - TODAY).days
+    return ({"soon": 0, "close": 1, "done": 2}[b], -o if b == "done" else o, x["k"] != "close", x["n"])
+cards_html = "".join(card(x) for x in sorted(live, key=_ord))
 days_html = cards_html  # 見出し（きょう・今週…）は、見る日の日付で JS が入れる
 N = len(live)
 s = open(os.path.join(ROOT, "links", "hatsumode.html"), encoding="utf-8").read()
@@ -258,7 +312,7 @@ title = f"関西の開店・閉店ニュース｜新しいお店・閉まるお�
 desc = (f"関西6府県で、これから開くお店{cnt['soon']}件・この{DONE_DAYS}日に開いたお店{cnt['done']}件・閉まるお店{cnt['close']}件。"
         f"各社の公式の発表だけを毎日たしかめて足しています。日付・場所・時間と、公式の発表と地図へすぐ行けます。")
 ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "関西の開店・閉店ニュース",
-       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["n"], "url": x["u"]} for i, x in enumerate(sorted(live, key=lambda x: x["d"]))]},
+       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["n"], "url": x["u"]} for i, x in enumerate(sorted(live, key=_ord))]},
       {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "関西おでかけリスト", "item": BASE + "odekake"},
           {"@type": "ListItem", "position": 2, "name": "関西の開店・閉店ニュース", "item": BASE + "kaiten"}]}]
@@ -551,7 +605,7 @@ def machi_link(pl2):
 # 1店のページに「そのお店だけの中身」を足す。決まり：データ（kansai.json・ogp.json・venue_match.json・街のページ）にある事実だけ。
 # 分からない物（時間・値段・駐車場など）は書かない・欄ごと出さない。
 try:
-    OGP = json.load(open(os.path.join(HERE, "ogp.json"), encoding="utf-8"))
+    OGP = json.loads(re.sub(r"\\u000[0-8bcef]|\\u001[0-9a-f]", "", open(os.path.join(HERE, "ogp.json"), encoding="utf-8").read()))   # 12/12 変さがし：プレスの説明に NUL（「加\0\0速」）
 except Exception:
     OGP = {}
 
@@ -662,6 +716,9 @@ def intro_html(x, g, dl, srcname, stn):
         s1 = f"{x['n']}は、{dl}{'予定' if fz else ''}に{where}で{pop}オープン{'しました' if past else 'します'}。"
     out = [s1]
     og = og_intro((OGP.get(x["u"]) or {}).get("desc", ""))
+    # 12/12 Gemini の目：1つの発表に別の府県の店も入っている時（「福島県に初上陸」が加古川の店に出た）、その紹介文は使わない
+    _pf = set(re.findall(r"(北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|道|府|県)", og))
+    if _pf and x.get("p") not in _pf: og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
@@ -744,11 +801,11 @@ def store_page(x, shell, near):
     dl = fz or (f"{d.year}年" if d.year != TODAY.year else "") + f"{d.month}月{d.day}日"
     # 11/27 夜の検索の帳面：開店ページは「◯◯ いつ開店」で探されて出ている（12/1 開店の店が7日で379表示）→ 題をその問いの形に
     title = ((f"{x['n']}はいつ閉店？{dl}閉店｜{area}" if x["k"] == "close" else
-              f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所・時間"))[:70]
+              f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所{'・時間' if x.get('tm') else ''}"))[:70]  # 12/13 夜の Google調べ：時刻が無いのに題で「時間」をうたっていた
     # 11/30 開いた後は「いつ開店？」で探されない（「めちゃスパ ららぽーと堺」が7日で153回出てクリック0）→ 開いた店は 店名＋館名＋営業時間 の題に
     _mall = (re.search(r"（([^（）]{2,20})）", x.get("pl") or "") or [None, ""])[1]
     if x["k"] != "close" and d <= TODAY:
-        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所・営業時間{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
+        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
@@ -869,7 +926,7 @@ def store_page(x, shell, near):
     t = t[:a] + body + t[b:]
     t = re.sub(r'<p class="note">.*?</p>', "", t, count=1, flags=re.S)
     t = re.sub(r'<nav class="also".*?</nav>', "", t, count=1, flags=re.S)
-    t = t.replace('<a class="back" href="/odekake">関西おでかけリストを見る</a>', '<a class="back" href="/kaiten">関西の開店・閉店ニュースへ戻る</a>', 1)
+    t = t.replace('<a class="back" href="/odekake">関西おでかけリストを見る</a>', '<a class="back" href="/kaiten" onclick="try{var r=new URL(document.referrer);if(r.origin===location.origin&amp;&amp;r.pathname===&quot;/kaiten&quot;&amp;&amp;history.length&gt;1){history.back();return false}}catch(e){}">関西の開店・閉店ニュースへ戻る</a>', 1)
     j0 = t.index('<script>(function(){var O'); j1 = t.index("</script>", j0) + len("</script>")
     SJS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")==="1";}catch(e){}'
            'function c(k){if(O)return;try{var b=JSON.stringify({k:k});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{method:"POST",body:b,keepalive:true});}catch(e){}}'

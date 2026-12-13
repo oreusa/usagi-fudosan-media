@@ -85,12 +85,27 @@ def hatsuuri(path, region):
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
         # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
-        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu)), _short(clean(fuku), 22)
+        _yasumi = re.search(r"1/1・2\s*休|1/1(?:〜\d)?\s*休", clean(hatsu))
+        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if _yasumi else "")), _short(clean(fuku), 22)
+        # 12/13 穴さがし：初売りの欄が「1/1〜3休業」だけの店は「初売り 1/1〜3休業」と出ていた（休みを初売りと読める）→ 休みの欄は初売りに出さない
+        if _yasumi and re.fullmatch(r"[\d/〜・\s]*休(業|み)?[。]?", clean(hatsu)):
+            hs = ""
+            _m3 = re.match(r"\s*1/1〜(\d)", clean(hatsu))
+            if _m3: gj = f"1/1〜{_m3.group(1)} 休み"
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
+        # 12/13 夜（Astra）の提案「まだ申し込める福袋を先頭に」：福袋の欄に「締切 12/20」があり、まだ過ぎていない店は札をつけて締切の近い順に一番上へ
+        _m = re.search(r"締切\s*(\d{1,2})/(\d{1,2})", clean(fuku)); it["_dl"] = 9999
+        if _m:
+            _tj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+            _y = _tj.year + (1 if int(_m.group(1)) < _tj.month - 6 else 0)
+            try:
+                _dd = datetime.date(_y, int(_m.group(1)), int(_m.group(2)))
+                if _dd >= _tj: it["_dl"] = (_dd - _tj).days; it["bg"] = f"福袋 申込{_dd.month}/{_dd.day}まで"
+            except ValueError: pass
         its.append(it)
-    its.sort(key=lambda x: not x.pop("_ok"))  # 分かっている店が先・「公式で確認」だけの店は後ろ
+    its.sort(key=lambda x: (x.pop("_dl"), not x.pop("_ok")))  # 申し込める福袋（締切の近い順）→ 分かっている店 → 「公式で確認」だけの店
     return its
 
 
@@ -106,6 +121,11 @@ def _short(t, n=26):
 def _gan(t):
     """元日・1/2 の列 →「元日・1/2 休み」「元日 休み」「元日 営業」。分からなければ空"""
     if not t or "公式で確認" in t: return ""
+    # 12/12 夜 変さがし：「の年始営業初日 1/3」「1/1・2休業」が「元日 営業」と出ていた → 初日が 1/2・1/3 なら元日は休み
+    # 12/13 穴さがし：「新年営業1/4 10:00から」が「元日 営業」と出ていた → 年始の初日が 1/2 以降なら元日は休み
+    m = re.search(r"(?:新年|年始)(?:初)?営業\s*1/([2-9])", t)
+    if m: return "元日・1/2 休み" if int(m.group(1)) >= 3 else "元日 休み"
+    if re.search(r"(初日|から|〜|は)\s*1/[23]|1/[23]\s*から|1/1・2\s*休|1/1(?:〜\d)?\s*休", t) and not re.search(r"1/1\s*\d", t): return "元日・1/2 休み" if re.search(r"1/3|1/1・2", t) else "元日 休み"
     if "休" in t: return "元日・1/2 休み" if re.search(r"1/2|1・2|2日|1/1・2", t) else "元日 休み"
     if "営業" in t: return "元日 営業"
     return ""
@@ -231,6 +251,9 @@ def cake(path, region, today=None):
         if not mm: continue
         dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
         if dl < today: continue
+        # 12/12 夜 本番の絵：「締切 12/12 20:00」が21時過ぎも「きょう締切」で出ていた → 時刻が過ぎたきょうの締切は外す（日本の時刻）
+        _now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+        if dl == _now.date() and mm.group(3) and (_now.hour, _now.minute) >= (int(mm.group(3)), int(mm.group(4))): continue
         left = (dl - today).days
         us = urls.split()
         it = {"t": n, "p": "全国" if rg == "全国" else region, "a": "全国チェーン" if rg == "全国" else region, "v": "", "k": "cake", "u": us[0] if us else "", "ub": "公式の予約ページを見る",
@@ -240,6 +263,11 @@ def cake(path, region, today=None):
               "bg": "きょう締切" if left == 0 else (f"あと{left}日" if left <= 7 else ""), "bgc": "" if left <= 3 else "off",
               "hk": f"締切 {clean(sime)}", "mq": n, "_o": dl.isoformat() + (mm.group(3) or "99").zfill(2)}
         its.append(it)
+    # 12/12 19時 月：夜が同じ店を言い方違いで2行書く（コンラッド大阪（持ち帰り）／コンラッド大阪（中之島）など関西13・関東5）。
+    # かっこの前の名前が同じ行は、あとから書かれた行（新しい確かめ）だけ残す
+    last = {}
+    for i, it in enumerate(its): last[(it["p"], re.sub(r"[（(].*$", "", it["t"]).strip())] = i
+    its = [it for i, it in enumerate(its) if last[(it["p"], re.sub(r"[（(].*$", "", it["t"]).strip())] == i]
     its.sort(key=lambda x: x.pop("_o"))
     return its
 

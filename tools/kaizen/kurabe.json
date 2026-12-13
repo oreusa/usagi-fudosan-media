@@ -10,7 +10,9 @@
     "カード"
    ],
    "flag": "tn_ab",
-   "where": "links/shin/odekake.js"
+   "where": "links/shin/odekake.js",
+   "done": "2026-12-12",
+   "done_why": "owner「お出かけストーリー消したの？」＝B は写真の丸が見つからない。全員 A に戻した"
   },
   {
    "name": "買い物比べ",

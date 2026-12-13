@@ -1,3 +1,8 @@
+/* 12/13 夜（Astra）：表紙の写真カードに前の日の店が「きょう開店」のまま（データは朝に作る）→ 日本時間のきょうより前の店は外す・扉の店も今日以降に */
+(function(){try{var K=window.SHIN&&window.SHIN.data&&window.SHIN.data.kai;if(!K)return;function c(t){var m=String(t||"").match(/(\d{1,2})\/(\d{1,2})/);if(!m)return 0;var n=new Date(Date.now()+9*36e5),y=n.getUTCFullYear(),M=+m[1],tm=n.getUTCMonth()+1;if(M<tm-6)y++;else if(M>tm+6)y--;var a=y*1e4+M*100+(+m[2]),b=n.getUTCFullYear()*1e4+tm*100+n.getUTCDate();return a<b?-1:a>b?1:0}
+ function ok(q){return q&&(c(q.d)>=0||/期間限定/.test(q.big||"")&&!/きょう|あと/.test(q.big||""))}
+ if(K.l)K.l=K.l.filter(ok);if(K.x&&!ok(K.x))K.x=(K.l||[])[0]||null;
+ [].concat(K.l||[],K.x?[K.x]:[]).forEach(function(q){if(q&&c(q.d)===0&&/^あと/.test(q.big||""))q.big=q.big.replace(/^あと\d+日で/,"きょう")})}catch(e){}})();
 /* 新しい表紙（見本 /shin/cover2 → OK後に / と入れ替え）。
    11/19 23:16 owner「表紙ほぼおでかけじゃん」「地図も変」「全然お洒落でもAppleっぽくもない」。
    役目＝開いてすぐ、このサイトで分かること（おでかけ・家と土地・おかいもの・開店閉店）が同じ重さで見え、1タップで行ける。
@@ -100,9 +105,9 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function fix(){var ka=document.querySelector('.sod[href="/okaimono"]'),kt=document.querySelector('.sod[href="/kaiten"]');if(!ka||!kt)return false;
   var ks=(D_.kau&&D_.kau.ks)||[];if(ks.length){var c=ka.querySelector("canvas");if(c)c.remove();ka.classList.add("nxka");
     ka.insertAdjacentHTML("afterbegin",'<span class="nxsh" aria-hidden="true">'+ks.slice(0,3).map(function(k){return '<span class="nxsi"><span class="nxpt">'+(k.img?'<img src="'+esc(k.img)+'" alt="" loading="lazy" onerror="this.remove()">':'<svg viewBox="0 0 24 24">'+(k.ic||"")+'</svg>')+'</span><b>'+esc(k.nm)+'</b><small>'+Math.round(k.u).toLocaleString("ja-JP")+'円</small></span>'}).join("")+'</span>')}
-  var x=D_.kai&&D_.kai.x;if(x&&x.im){var c2=kt.querySelector("canvas");if(c2)c2.remove();kt.classList.add("nxkd");
+  try{var _mc=window.__mdCmp,_k=D_.kai;if(_mc&&_k&&_k.x&&_mc(_k.x.d)<0){_k.x=[].concat(_k.l||[]).filter(function(q){return _mc(q.d)>=0})[0]||null}}catch(e){}var x=D_.kai&&D_.kai.x;if(x&&x.im){var c2=kt.querySelector("canvas");if(c2)c2.remove();kt.classList.add("nxkd");
     kt.insertAdjacentHTML("afterbegin",'<img class="sop" src="'+(x.im.indexOf("/")>=0?esc(x.im):"/assets/ph/m/"+esc(x.im))+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"><i class="nxov"></i>');
-    var p=kt.querySelector("p");if(p)p.innerHTML='次に開く：<b>'+esc(x.t)+'</b>（'+esc((x.d||"").replace(/（.*$/,""))+'・'+esc(x.p||"")+'）'}
+    var p=kt.querySelector("p");if(p)p.innerHTML=(function(){var t=new Date(Date.now()+9*36e5),m=(t.getUTCMonth()+1)+"/"+t.getUTCDate();return (x.d||"").indexOf(m)===0&&!/\d/.test((x.d||"").charAt(m.length))?"きょうオープン：":"次に開く："})()+'<b>'+esc(x.t)+'</b>（'+esc((x.d||"").replace(/（.*$/,""))+'・'+esc(x.p||"")+'）'}
   /* 12/4 競合くらべ「表紙の写真が競合の真ん中（6枚）に負け」→ 扉の下に「いま見頃」の写真カード5つ（1枚目は扉と同じ写真なので2枚目から＋紅葉の見頃・押すとその催しの1件ページ） */
   var ph=((D_.od||{}).ph||[]).slice(1,5).concat(D_.ko&&D_.ko.im?[D_.ko]:[]),sd=kt.parentNode;if(ph.length&&sd&&!document.getElementById("nxmg")){var t0=new Date(new Date().getTime()+9*36e5).toISOString().slice(0,10);
     var lf=function(e){if(!e)return "";var n=Math.round((Date.parse(e)-Date.parse(t0))/864e5);return n<=0?"きょうまで":n<=7?"あと"+n+"日":(+e.slice(5,7))+"/"+(+e.slice(8,10))+"まで"};

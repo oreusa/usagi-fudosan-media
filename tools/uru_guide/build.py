@@ -17,6 +17,7 @@ HEAD = HEAD[HEAD.index("<style data-kyu-old"):HEAD.index("</head>")]
 HEAD = re.sub(r'<script type="application/ld\+json">.*?</script>', "", HEAD, flags=re.S)
 assert "noindex" not in HEAD
 CSS = """<style>
+nav.toc{background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:6px;font-size:14px}nav.toc b{font-size:12px;color:#6e6e73}nav.toc a{color:#1d1d1f;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08);padding:4px 0}nav.toc a:after{content:" ↓";color:#999}
 .g1{font-size:15.5px;line-height:1.95;color:#2B2622;margin:16px 0 22px}
 .g1 small{display:block;font-size:12.5px;color:#857A70;margin-top:6px;line-height:1.8}
 .ut{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}.ut th,.ut td{border-top:1px solid #EFEFEF;padding:9px 6px;text-align:left;vertical-align:top}.ut th{font-size:12px;color:#857A70;font-weight:700}
@@ -34,7 +35,14 @@ BEACON = """<script>try{if(localStorage.getItem("usagi_owner")!=="1")navigator.s
 
 
 def sec(sn, h2, body):
-    return f'<section class="s3"><div class="sn">{sn}</div><h2>{h2}</h2>{body}</section>'
+    return f'<section class="s3" id="{sn.lower()}"><div class="sn">{sn}</div><h2>{h2}</h2>{body}</section>'
+
+
+def toc(body):
+    """12/12 夜の HP見回り「冒頭を読んだ時点では担当窓口が見えない」→ 最初に目次（押すとその段へ）"""
+    hs = re.findall(r'<section class="s3" id="([a-z0-9-]+)"><div class="sn">[^<]*</div><h2>([^<]+)</h2>', body)
+    if len(hs) < 3: return body
+    return '<nav class="toc" aria-label="このページの中身"><b>このページの中身</b>' + "".join(f'<a href="#{i}">{h}</a>' for i, h in hs) + '</nav>' + body
 
 
 def src(items):
@@ -121,14 +129,19 @@ def kaitai_page(p):
         ended, dl, c, t, body, st, u = r
         when = ("受付は終わりました" if ended else (f"{dl.month}月{dl.day}日まで" + (f"（あと{(dl - TODAY).days}日）" if (dl - TODAY).days <= 31 else "")) if dl.year < 2100
                 else "受付中・締め切りは市のページで" if st == "受付中" else "受付の状況は市へ")
-        short = re.split(r"(?<=。)", body)[0]
+        # 12/12 変さがし：かっこの中の「。」で切ると「上限80万円（管理されず…対象。」のように閉じかっこが消える → かっこの外の最初の「。」で切る
+        _d, short = 0, body
+        for _i, _c in enumerate(body):
+            _d += _c in "（(" ; _d -= _c in "）)" 
+            if _c == "。" and _d <= 0: short = body[:_i + 1]; break
+        if short.count("（") + short.count("(") > short.count("）") + short.count(")"): short = short.rstrip("。") + "）。"
         lk = f' <a href="/kaitai-{ks[c]}">くわしく</a>' if c in ks else ""
         return f'<li><b>{E(c)}・{E(when)}</b><br>{E(t)}。{E(short)}{lk} <a href="{u}" target="_blank" rel="noopener">市のページ</a></li>'
     open_n = sum(1 for r in rows if not r[0] and (r[5] == "受付中" or r[1].year < 2100))
     tbl = '<ul class="gl">' + "".join(tr(r) for r in rows) + "</ul>"  # 12/12 表はスマホで詰まった→1行ずつ
     body = sec("DEADLINE", f"締め切りが近い順（いま受付中 {open_n}件）", tbl + '<small class="src">市の公式ページで月が確かめた内容です。予算がなくなると締め切り前でも終わる事があります。申し込む前に、必ず市へ確かめてください。</small>')
     body += "".join(sec(s["sn"], s["h2"], s["html"]) for s in p["sections"])
-    page(p, body)
+    page(p, toc(body))
     return len(rows), open_n
 
 
@@ -227,7 +240,7 @@ if __name__ == "__main__":
         if p["slug"] == "kaitai-shimekiri":
             n[p["slug"]] = kaitai_page(p)
         else:
-            page(p, "".join(sec(s["sn"], s["h2"], s["html"]) for s in p["sections"]))
+            page(p, toc("".join(sec(s["sn"], s["h2"], s["html"]) for s in p["sections"])))
             n[p["slug"]] = "ok"
     sm = open(L + "sitemap.xml", encoding="utf-8").read()
     for p in PAGES:

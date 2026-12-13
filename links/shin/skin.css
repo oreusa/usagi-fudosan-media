@@ -181,6 +181,7 @@ html.sk .og a.ot{color:#1D1D1F!important}
 html.sk body div.en:not(.skc *){display:none!important}
 /* 6. 灰色の帯の区切り（.pane・.ps）→ 白地に細い線 */
 html.sk section.pane,html.sk section.ps{background:#FFF!important;border-top:1px solid rgba(0,0,0,.1)!important}
+html.sk section.s3{background:rgba(255,255,255,.94)!important;border-radius:16px!important;padding:14px 16px!important;margin:14px 0!important}   /* 12/12 夜 本番の絵：/uru-* の最初の段の字が背景の木に重なって読めなかった */
 /* 7. 青い札 → 灰色の細い札 */
 html.sk .kt-tr span{color:#6E6E73!important;border-color:rgba(0,0,0,.14)!important;background:#FFF!important}
 /* 8. 関東の今までの形（激変版）の残り：題の後ろのぼかしの丸・色の題・英語の小見出し・真ん中ぞろえ・青と橙の印 → 白黒 */

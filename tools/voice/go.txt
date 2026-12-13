@@ -1,3 +1,2 @@
-tools/voice/hirapa-1214x.json
-tools/voice/midtown-1214x.json
-# 12/14 x
+tools/voice/lf-1213.json
+# lf1213

@@ -22,7 +22,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ig-post-reel-${{ github.event_name }}
+  # 12/13 時計の代わり（tokei）からも流すので、予定と手動を1つの列に（待っている回は1本だけ・後の回は出し済みを見て何もしない）
+  group: ig-post-reel
   cancel-in-progress: false
 jobs:
   post:

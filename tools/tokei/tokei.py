@@ -8,8 +8,8 @@
 import os, re, glob, json, time, datetime, subprocess, urllib.request
 REPO = os.environ.get("GITHUB_REPOSITORY", ""); TOK = os.environ.get("GH_TOKEN", ""); DRY = os.environ.get("TOKEI_DRY") == "1"
 SELF = "tokei.yml"
-# 流さない物：ig-post-reel（中で時刻まで待つ作り。予定の回と手動の回が別々に待つと2本出るおそれ）・page（月の毎時の回が page_go.sh で流す）・newbiz（12/10 に止めた事業）
-SKIP = set((os.environ.get("TOKEI_SKIP") or "ig-post-reel.yml,page.yml,newbiz.yml").split(","))
+# 12/13 ig-post-reel も流す（GitHub の定時が 12/12 11:08Z から来ず 12/13 朝の関西リールが出なかった。列を1つにしたので2本出ない）。流さない物：page（月の毎時の回が page_go.sh で流す）・newbiz（12/10 に止めた事業）
+SKIP = set((os.environ.get("TOKEI_SKIP") or "page.yml,newbiz.yml").split(","))
 def api(method, path, body=None):
     req = urllib.request.Request("https://api.github.com/repos/" + REPO + path, method=method,
         data=json.dumps(body).encode() if body is not None else None,

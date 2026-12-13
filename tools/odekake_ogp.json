@@ -29,11 +29,23 @@
 "site": "awaji-botanicalgarden.com",
 "tried": "2026-12-11"
 },
+"https://awaji-seikaiha.com/naminoritei/news/newyear2027/": {
+"desc": "新たな年の幕開けをお祝いする「波乗亭ニューイヤーコンサート」が、2027年も開催決定！お正月にお馴染みの曲を、和楽器・和太鼓・ダンス・オペラなどの多種多様な演目のコラボレーションで、新年のお祝いにぴったりの豪華なステージをお送りいたします。また、ご来場者全員へのお餅プレゼントや、獅子舞のパフォーマンスなど、公演だけではないお楽しみもいっぱい！",
+"img": "https://awaji-seikaiha.com/wgb2n2ri/wp-content/uploads/2026/10/NewYearConcert-_22-scaled.jpg",
+"site": "青海波 -SEIKAIHA- ｜劇場&レストラン｜淡路島西海",
+"tried": "2026-12-13"
+},
 "https://biwako-otsukan.jp/": {
 "desc": "きらめく琵琶湖とイングリッシュガーデンに囲まれた、歴史ある旧琵琶湖ホテル本館のびわ湖大津館です。",
 "img": "",
 "site": "biwako-otsukan.jp",
 "tried": "2026-12-05"
+},
+"https://education.be-kyoto.jp/winter2026/": {
+"desc": "be-京都は町家を改装し、絵画・立体などあらゆるジャンルに適した貸しギャラリー・貸教室です。個展、グループ展にご利用いただけます。激安なのでお気軽にどうぞ。",
+"img": "",
+"site": "education.be-kyoto.jp",
+"tried": "2026-12-12"
 },
 "https://eigamura.com/": {
 "desc": "江戸時代の京へ、迷い込む。 “大人の没入体験パーク”太秦映画村。江戸の町並みでライブショーや食べ歩き、文化体験を楽しむ、五感で味わう非日常体験を。",
@@ -177,6 +189,12 @@
 "site": "I/M 市立伊丹ミュージアム",
 "tried": "2026-12-05"
 },
+"https://itami-im.jp/exhibitions/mukashi50/": {
+"desc": "市立伊丹ミュージアム（I/M アイム）のウェブサイトです。美術・工芸・俳諧・歴史の各分野におよぶ資料の収集保存と活用。様々な展覧会や講座、イベント、旧岡田家住宅・酒蔵と旧石橋家住宅の継承と公開など、多彩な芸術文化を市内外に広く発信します。",
+"img": "https://itami-im.jp/wp/wp-content/uploads/2026/10/2026mukashichirashi.jpg",
+"site": "I/M 市立伊丹ミュージアム",
+"tried": "2026-12-13"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=10845": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/10845-1.jpg",
@@ -318,6 +336,14 @@
 "img": "",
 "site": "moriyamabuntai.com",
 "tried": "2026-12-11"
+},
+"https://nagahama-bunspo-hall.com/evevt/ながはま寄席「新春": {
+"err": "'ascii' codec can't encode characters in position 11-19: ordinal not in range(12",
+"tried": "2026-12-13"
+},
+"https://nagahama-bunspo-hall.com/evevt/令和９年湖北児童生徒書き初め展/": {
+"err": "'ascii' codec can't encode characters in position 11-25: ordinal not in range(12",
+"tried": "2026-12-13"
 },
 "https://nakanoshima-west.jp/information/fuyumonogatari/": {
 "desc": "中之島ウエストものがたり中之島ウエスト・冬ものがたり水辺のまち中之島ウエストならではの水と光とクルーズ船がコラ…",
@@ -498,6 +524,16 @@
 "img": "",
 "site": "ninnaji.jp",
 "tried": "2026-12-05"
+},
+"https://nishi-bunka.or.jp/2027-ニューイヤー・コンサート-～オペレッタ、遥か/": {
+"err": "'ascii' codec can't encode characters in position 10-21: ordinal not in range(12",
+"tried": "2026-12-13"
+},
+"https://nishikori.osaka-park.or.jp/eventpage/": {
+"desc": "",
+"img": "",
+"site": "nishikori.osaka-park.or.jp",
+"tried": "2026-12-13"
 },
 "https://o-wonderforest.com/hoshida/": {
 "desc": "クライミングウォールや吊り橋、展望スポット、小屋など遊べるスポット盛りだくさんの森。公共交通機関でお越しください。",
@@ -757,9 +793,17 @@
 "site": "city.daito.lg.jp",
 "tried": "2026-12-11"
 },
+"https://www.city.himeji.lg.jp/art/0000033647.html": {
+"desc": "姫路市立美術館は、空調設備等の改修工事のため、2027年12月末まで休館を予定しております。休館中のイベント情報（12月から3月）はこちらから！",
+"img": "",
+"shared": 1,
+"site": "姫路市",
+"tried": "2026-12-12"
+},
 "https://www.city.himeji.lg.jp/kanko/0000033468.html": {
 "desc": "令和8年10月に開館する大和工業アリーナ姫路の記念事業についてお知らせします。",
-"img": "https://www.city.himeji.lg.jp/design_img/og_image.png",
+"img": "",
+"shared": 1,
 "site": "姫路市",
 "tried": "2026-12-05"
 },
@@ -768,6 +812,19 @@
 "img": "https://www.city.himeji.lg.jp/cmsfiles/contents/0000028/28413/cms-contents-eyec-l.jpg",
 "site": "姫路市",
 "tried": "2026-12-05"
+},
+"https://www.city.himeji.lg.jp/shisei/0000034379.html": {
+"desc": "企画展「生誕140周年記念 有本芳水展」開催についての記者発表資料",
+"img": "",
+"shared": 1,
+"site": "姫路市",
+"tried": "2026-12-12"
+},
+"https://www.city.itami.lg.jp/SOSIKI/KODOMO/kodomobunka_kagakukan/27548.html": {
+"desc": "大人：400円中高生：200円小学生以下：100円3歳未満：無料団体割引：20名以上2割引き（引率者を含む）観覧料は、プラネタリウム投影1回分（展示見学含む）です。※プラネタリウム投影を複数回観覧の場合は、その回数分の観覧料が必要です。（例：大人1人が2回観覧の場合、400円×2回で800円となります。）プラネタリウム投影中は室内が暗くなります。 安全のため、立ち歩かないようお願いします。",
+"img": "",
+"site": "city.itami.lg.jp",
+"tried": "2026-12-13"
 },
 "https://www.city.joyo.kyoto.jp/joint/0000012800.html": {
 "desc": "",
@@ -793,6 +850,12 @@
 "site": "神戸市",
 "tried": "2026-12-05"
 },
+"https://www.city.kobe.lg.jp/culture/culture/institution/center/access/": {
+"desc": "神戸市内の遺跡や古墳から出土した遺跡の調査、整理、収蔵、展示。神戸に住んでいた古代人の暮らしぶりを身近に感じることができるユニークなスポット。",
+"img": "",
+"site": "city.kobe.lg.jp",
+"tried": "2026-12-13"
+},
 "https://www.city.kusatsu.shiga.jp/citysales/odekakenavi/shokan20260930.html": {
 "desc": "",
 "img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
@@ -811,11 +874,45 @@
 "site": "city.kusatsu.shiga.jp",
 "tried": "2026-12-05"
 },
+"https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html": {
+"desc": "",
+"img": "",
+"shared": 1,
+"site": "京都市情報館",
+"tried": "2026-12-13"
+},
+"https://www.city.kyoto.lg.jp/fushimi/page/0000360740.html": {
+"desc": "",
+"img": "",
+"shared": 1,
+"site": "京都市情報館",
+"tried": "2026-12-13"
+},
+"https://www.city.kyoto.lg.jp/nakagyo/page/0000360139.html": {
+"desc": "",
+"img": "",
+"shared": 1,
+"site": "京都市情報館",
+"tried": "2026-12-13"
+},
+"https://www.city.kyoto.lg.jp/sakyo/page/0000360237.html": {
+"desc": "",
+"img": "",
+"shared": 1,
+"site": "京都市情報館",
+"tried": "2026-12-13"
+},
 "https://www.city.osaka.lg.jp/hodoshiryo/osakatokei/0000677513.html": {
 "desc": "問合せ先：大阪都市計画局拠点開発室広域拠点開発課（06-6210-9327）、建設局公園緑化部調整課（06-6615-6600） 令和8年4月23日 11時発表 同時資料提供：大阪府政記者会 うめきた2期区域では、大阪府・大阪市・UR都..",
 "img": "https://www.city.osaka.lg.jp/main/css/img/ogp_image.png",
 "site": "大阪市",
 "tried": "2026-12-05"
+},
+"https://www.city.sakai.lg.jp/kanko/hakubutsukan/play/taikengakusyukai/R8taiken0123_0221.html": {
+"desc": "",
+"img": "https://www.city.sakai.lg.jp/images/sakai_ogp_image.jpg",
+"site": "city.sakai.lg.jp",
+"tried": "2026-12-13"
 },
 "https://www.city.sakurai.lg.jp/": {
 "desc": "",
@@ -828,6 +925,18 @@
 "img": "https://www.city.takatsuki.osaka.jp/ogp.png",
 "site": "高槻市ホームページ",
 "tried": "2026-12-11"
+},
+"https://www.city.takatsuki.osaka.jp/event/history/184937.html": {
+"desc": "大阪府高槻市の公式ホームページです。関西将棋会館が所在する「将棋のまち」としての取り組みや全国トップクラスの子育て支援策などの市の魅力に加え、様々な市政情報を掲載しています。",
+"img": "",
+"site": "高槻市ホームページ",
+"tried": "2026-12-13"
+},
+"https://www.city.takatsuki.osaka.jp/site/history/181916.html": {
+"desc": "大阪府高槻市の公式ホームページです。関西将棋会館が所在する「将棋のまち」としての取り組みや全国トップクラスの子育て支援策などの市の魅力に加え、様々な市政情報を掲載しています。",
+"img": "",
+"site": "高槻市ホームページ",
+"tried": "2026-12-13"
 },
 "https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf": {
 "err": "HTTP Error 404: Not Found",
@@ -901,7 +1010,7 @@
 },
 "https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/": {
 "err": "'ascii' codec can't encode character '\\u7b2c' in position 11: ordinal not in ran",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/": {
 "desc": "「大ゴッホ展」を2025年から、神戸・福島・東京で開催します。オランダのクレラー＝ミュラー美術館のコレクションから、フィンセント・ファン・ゴッホ（1853〜1890）の作品を中心に紹介する展覧会です。",
@@ -999,6 +1108,12 @@
 "site": "ひらかたパーク",
 "tried": "2026-12-05"
 },
+"https://www.hitohaku.jp/infomation/event/insect-picking2026.html": {
+"desc": "",
+"img": "",
+"site": "hitohaku.jp",
+"tried": "2026-12-13"
+},
 "https://www.hotel.kyoto/okura/event/": {
 "desc": "ホテルオークラ京都へのイベントのご案内。京都市の中心部河原町御池に位置し、東山三十六峰の山並みが一望できる好ロケーション。国内外の賓客を数多くお迎えしてきた京都で最も歴史あるホテル。地下鉄東西線「京都市役所前駅」と直結。ホテル周辺には先斗町や鴨川、錦市場など徒歩圏内に見どころも多く、京都の観光、ショッピングにも便利。",
 "img": "https://www.hotel.kyoto/okura/wp-content/uploads/sites/2/2018/04/okura_ogp.png",
@@ -1087,6 +1202,18 @@
 "site": "音羽山 清水寺",
 "tried": "2026-12-05"
 },
+"https://www.kobe-bunka.jp/facilities/nishi/pianoconcert/": {
+"desc": "音楽で西区から平和の大切さをお届けするピアノコンサート 西区 ...",
+"img": "",
+"site": "公益財団法人 神戸市民文化振興財団",
+"tried": "2026-12-13"
+},
+"https://www.kobe-bunka.jp/hall/schedule/event/music/21585/": {
+"desc": "",
+"img": "",
+"site": "神戸文化ホール",
+"tried": "2026-12-13"
+},
 "https://www.kobe-park.or.jp/rikyu/event/event-27232/": {
 "desc": "神戸市立須磨離宮公園は、兵庫県神戸市須磨区の丘陵に広がる面積82ヘクタールの広大な都市公園です。西洋式庭園を中心とする本園と植物園からなっております。",
 "img": "",
@@ -1116,6 +1243,16 @@
 "img": "",
 "site": "kobe-park.or.jp",
 "tried": "2026-12-05"
+},
+"https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/": {
+"err": "'ascii' codec can't encode characters in position 23-29: ordinal not in range(12",
+"tried": "2026-12-13"
+},
+"https://www.kobe-park.or.jp/sougou/information/notice/as-univer2027-0117/": {
+"desc": "",
+"img": "",
+"site": "kobe-park.or.jp",
+"tried": "2026-12-13"
 },
 "https://www.kobe-sol.jp/": {
 "desc": "神戸国際会館の商業ゾーン「SOL(ソル)」の公式ウェブサイト。美しく、快適に、健やかに、そして「自分らしさ」を見つけてもらうための「モノやコト」を提案するショップが「SOL」には集まっています。",
@@ -1222,6 +1359,12 @@
 "img": "",
 "site": "ニデック京都タワー【公式】",
 "tried": "2026-12-05"
+},
+"https://www.library.pref.nara.jp/event/4960": {
+"desc": "奈良県立図書情報館では、おもに高校時代の教科科目から、今につながるテーマをピックアップして、もう一度学ぶ「図書館学校」を開講します。開校にあたり当館館長、千田稔による開校記念講座を開催します。 ※このページで申込できるのは、【開校記念講座】のみです。 また、令和8年度第3期は、1月13日開催予定の千田館長の開校記念講座に続いて、4名の講師が各科目（3回）の授業を行います。各科目の詳細は下記のリンク先をご覧下さい（各科目ごとの申し込みとなります。） ・国語Ⅰ「『雨月物語』をよむ」",
+"img": "",
+"site": "library.pref.nara.jp",
+"tried": "2026-12-13"
 },
 "https://www.miho.jp/en/exhibition/autumn2026/": {
 "desc": "",
@@ -1345,7 +1488,7 @@
 "desc": "",
 "img": "",
 "site": "oml.city.osaka.lg.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.omochaoukoku.com/tojoko/": {
 "desc": "お子様の笑顔に出会う！「東条湖おもちゃ王国公式サイト」へよこそ！0歳から遊べるおもちゃのテーマパーク！見て触れて体験できる「おもちゃのお部屋」や遊園地デビューもおまかせの「アトラクション」に、夏は人気の大レジャープールもオープン！",
@@ -1367,7 +1510,7 @@
 "desc": "",
 "img": "",
 "site": "京都府",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.pref.nara.jp/67882.htm": {
 "err": "HTTP Error 403: Forbidden",
@@ -1395,7 +1538,7 @@
 "desc": "",
 "img": "",
 "site": "pref.nara.lg.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o070080/prs_51258.html": {
 "desc": "",
@@ -1474,6 +1617,18 @@
 "img": "",
 "site": "sci-museum.jp",
 "tried": "2026-12-11"
+},
+"https://www.shizenhaku.wakayama-c.ed.jp/pdf/27ryoha.pdf": {
+"desc": "",
+"img": "",
+"site": "shizenhaku.wakayama-c.ed.jp",
+"tried": "2026-12-13"
+},
+"https://www.shizenhaku.wakayama-c.ed.jp/pdf/27ura.pdf": {
+"desc": "",
+"img": "",
+"site": "shizenhaku.wakayama-c.ed.jp",
+"tried": "2026-12-13"
 },
 "https://www.shorenin.com/night/": {
 "desc": "京都市東山区粟田口に位置する天台宗の門跡寺院、青蓮院門跡。拝観案内、夜間拝観の他、飛地境内「将軍塚」、国宝「青不動尊」の紹介等。",
