@@ -6,7 +6,8 @@ K, OUT = sys.argv[1], sys.argv[2]; X = 0.8
 spec = json.load(open(f'{K}/spec.json')); segs = spec['segs']
 st = [0]; t = segs[0]['d']
 for s in segs[1:]:
-    st.append(t - X); t = t - X + s['d']
+    o = 0 if s.get('cut') else X  # 12/12〜 'cut' のカットは重ねず直に切る（夜の指摘：重なりが二重に見える）
+    st.append(t - o); t = t - o + s['d']
 L = t
 def dur(f):
     w = wave.open(f); return w.getnframes() / w.getframerate()
@@ -14,12 +15,15 @@ plan = []; end = 0
 for i, s in enumerate(segs):
     vs = s.get('v', [])
     for n, f in enumerate(vs):
-        if i == 1 and n == 0: a = 4.6
+        if i == 0 and n == 0: a = s.get('va', 0.8)  # 12/12〜 つかみの声（表紙の上・0.8秒から）
+        elif i == 1 and n == 0 and not segs[0].get('v'): a = 4.6
         elif i == len(segs) - 1 and n == 0: a = st[i] + 1.0
+        elif i == len(segs) - 1 and n > 0 and s.get('vb'): a = st[i] + s['vb']  # 締めの声の置き場所
         elif n == 0: a = st[i] + 0.4
         else: a = end + 0.22
         a = max(a, end + 0.25); end = a + dur(f); plan.append((f, a))
         lim = (st[i + 1] + float(os.environ.get('MIXV_BLEED', '-0.15'))) if i + 1 < len(segs) else L - 0.5  # 12/12〜 声は次のカットに食い込ませない（前は +0.65）
+        if i + 2 == len(segs): lim = st[i + 1] + 0.65  # 最後のカット→本：本は同じ絵から始まるので声が少し入ってよい
         print(f'cut{i} {os.path.basename(f)} {a:.2f}-{end:.2f} (limit {lim:.2f})')
         if end > lim: sys.exit(f'声がはみ出す: cut{i} {f}')
 subprocess.run(['python3', 'tools/muse_reel/build6.py', f'{K}/spec.json', f'{K}/v.mp4'], check=True)
