@@ -1,2 +1,4 @@
-tools/voice/lf-1213.json
-# lf1213
+tools/voice/nabana-1215.json
+tools/voice/nabana-1215x.json
+tools/voice/aodo-1215.json
+tools/voice/aodo-1215x.json
