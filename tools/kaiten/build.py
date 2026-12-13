@@ -146,6 +146,9 @@ def genre(x):
         if x["g"] in ("100円ショップ",):
             return "服・雑貨", "bag"
     t = x["n"] + " " + x.get("pt", "")
+    # 12/13 夜の Google調べ：「フレンチ系メンズ」の服の店が「ごはん」（フレンチ）になっていた → 服の言葉が先
+    if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|セットアップ|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t):
+        return "服・雑貨", "bag"
     for nm, ic, w in GEN:
         if re.search(w, x["n"]):
             return nm, ic
