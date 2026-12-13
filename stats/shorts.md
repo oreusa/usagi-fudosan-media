@@ -1,14 +1,21 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
 # 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL
 
-2026-12-09｜関西｜摩耶山・掬星台｜TikTok｜57｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7716838627841428744
-2026-12-08｜関西｜嵯峨野トロッコ｜TikTok｜66｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716531326354001159
-2026-12-08｜関東｜横浜ヨルノヨ｜TikTok｜123｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7716532088786160904
-2026-12-07｜関西｜仁和寺｜TikTok｜133｜8｜0｜-｜https://www.tiktok.com/@townnote/video/7716105653286145288
-2026-12-07｜関東｜東京メガイルミ｜TikTok｜64｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136929774898439
+2026-12-12｜関西｜中之島｜TikTok｜8｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7718016942774177032
+2026-12-11｜関西｜今週末で終わる関西の光｜YouTube｜52｜-｜0｜-｜https://www.youtube.com/shorts/B_H-Ule62lw
+2026-12-09｜関西｜摩耶山｜YouTube｜256｜-｜0｜-｜https://www.youtube.com/shorts/jHUHpCDFHZ4
+2026-12-09｜関西｜摩耶山｜TikTok｜65｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7716838627841428744
+2026-12-09｜関東｜表参道｜YouTube｜17｜-｜0｜-｜https://www.youtube.com/shorts/DoBuLTwo2eg
+2026-12-08｜関西｜嵯峨野トロッコ｜TikTok｜72｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716531326354001159
+2026-12-08｜関東｜横浜 ヨルノヨ｜YouTube｜123｜-｜0｜-｜https://www.youtube.com/shorts/vdqElSVip0I
+2026-12-08｜関東｜横浜 ヨルノヨ｜TikTok｜131｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7716532088786160904
+2026-12-07｜関西｜仁和寺｜TikTok｜134｜8｜0｜-｜https://www.tiktok.com/@townnote/video/7716105653286145288
+2026-12-07｜関東｜東京メガイルミ｜TikTok｜65｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136929774898439
 2026-12-06｜関西｜東寺｜YouTube｜18｜-｜0｜-｜https://youtube.com/shorts/86opSqZzPlI
+2026-12-06｜関西｜東寺｜YouTube｜47｜-｜0｜-｜https://www.youtube.com/shorts/86opSqZzPlI
 2026-12-06｜関西｜東寺｜TikTok｜37｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7715723219487018258
-2026-12-06｜関東｜東京ドイツ村｜TikTok｜82｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136623976533256
+2026-12-06｜関東｜東京ドイツ村｜YouTube｜191｜-｜0｜-｜https://www.youtube.com/shorts/R1-sbte4d-Y
+2026-12-06｜関東｜東京ドイツ村｜TikTok｜83｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136623976533256
 2026-12-05｜関西｜梅田スカイビル｜YouTube｜62｜2｜0｜-｜https://youtube.com/shorts/0wofQp_8n7Y
 2026-12-05｜関西｜梅田スカイビル｜TikTok｜92｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7715457901070060808
 2026-12-05｜関東｜さがみ湖イルミリオン｜YouTube｜121｜0｜0｜-｜https://youtube.com/shorts/cAKWi0G-g6s
