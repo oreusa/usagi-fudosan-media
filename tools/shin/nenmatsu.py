@@ -92,6 +92,9 @@ def hatsuuri(path, region):
             hs = ""
             _m3 = re.match(r"\s*1/1〜(\d)", clean(hatsu))
             if _m3: gj = f"1/1〜{_m3.group(1)} 休み"
+        elif _yasumi and re.match(r"\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*\S", clean(hatsu)):
+            # 12/13 見回り：「1/1・2休業、1/3 10:00〜20:00」が「初売り 1/1・2休業」と出ていた → 休みの部分を外して初売りの日だけ
+            hs = _short(re.sub(r"^\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*", "", clean(hatsu)))
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
