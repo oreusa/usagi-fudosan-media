@@ -1505,6 +1505,10 @@
 "site": "GRAND FRONT OSAKA SHOPS & REST",
 "tried": "2026-12-04"
 },
+"https://www.grandfront-osaka.jp/event/5894/ https://www.beams.co.jp/shop/bhu/": {
+"err": "URL can't contain control characters. '/event/5894/ https://www.beams.co.jp/shop",
+"tried": "2026-12-13"
+},
 "https://www.h2o-retailing.co.jp/ja/news/news8468964508316914756/main/0/link/11.27_OAminoh.pdf": {
 "desc": "",
 "img": "",
@@ -1611,6 +1615,24 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya-shop.jp/ikedahonmachi/": {
+"desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 池田本町店」にお任せください！【お電話】【メール】での査定予約も承っています。",
+"img": "",
+"site": "おたからやフランチャイズ",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya-shop.jp/kusatsu-stargreenhill/": {
+"desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 草津スターグリーンヒル店」にお任せください！【お電話】【メール】での査定予約も承っています。",
+"img": "",
+"site": "おたからやフランチャイズ",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya.jp/shop/ekawachi-kosaka/": {
+"desc": "河内小阪駅前店 の電話番号、営業時間、定休日を知りたい方はこちら。アクセス方法や近隣の駐車場もご確認いただけます。おたからやでは、金・ブランド品・時計・宝石をはじめとして、様々なお品物を予約不要・査定無料で高価買取、最短即日で現金化可能です。",
+"img": "",
+"site": "金・貴金属ブランド買取のおたからや",
 "tried": "2026-12-13"
 },
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {

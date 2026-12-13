@@ -1016,25 +1016,33 @@
    "day": "2026-12-07",
    "item": "pic",
    "what": "写真が主役のニュースの絵 6枚（photo_news.js：cover・frame・split・night・bye／n3・n6・x07・x09・x12・x21）",
-   "before": 0
+   "before": 0,
+   "after": 2.4,
+   "result": "効いた"
   },
   {
    "day": "2026-12-07",
    "item": "post",
    "what": "閉まる店シリーズを X 21時に始めた（ミズノショップ近鉄あべのハルカス）",
-   "before": 48
+   "before": 48,
+   "after": 65,
+   "result": "効いた"
   },
   {
    "day": "2026-12-07",
    "item": "post",
    "what": "X の速報 6本（大阪・兵庫・和歌山）",
-   "before": 48
+   "before": 48,
+   "after": 65,
+   "result": "効いた"
   },
   {
    "day": "2026-12-07",
    "item": "post",
    "what": "文の3つ（驚きの1行目・問い 14本・絵の字＝1行目）",
-   "before": 48
+   "before": 48,
+   "after": 65,
+   "result": "効いた"
   },
   {
    "day": "2026-12-08",
