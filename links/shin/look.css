@@ -665,3 +665,7 @@ html.lk.nt .sh .pn,html.lk.lk-a.nt .sh .pn{background:#0E1424!important;-webkit-
 html.lk h1,html.lk .h1t{text-wrap:balance;line-break:strict}
 html.lk .lnote{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:12px!important;line-height:1.6!important;opacity:.75}
 html.lk h1.h1t{font-size:clamp(26px,8.6vw,36.66px)!important}
+/* 12/14 点灯の状態（odekake.js tenko） */
+.cd .dt .lit{display:inline-block;margin:0 6px 2px 0;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#EEF0FF;color:#3B3F9E}
+.cd .dt .lit.on{background:#FFF2C6;color:#7A4B00}
+.cd .dt .lit.off{background:#F1F1F3;color:#77777C;font-weight:500}
