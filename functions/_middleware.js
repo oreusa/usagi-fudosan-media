@@ -62,6 +62,10 @@ export async function onRequest(ctx) {
   if (url.pathname === "/ads.txt") return new Response(ADS_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
   const gv = url.pathname.match(/^\/(google[0-9a-f]{8,32}\.html)$/);
   if (gv) return GVERIFY.includes(gv[1]) ? new Response("google-site-verification: " + gv[1], { headers: { "content-type": "text/html; charset=utf-8" } }) : new Response("Not Found", { status: 404 });
+  // 12/13 Google 対策：Cloudflare が配るたびにできる下書きの写し（<番号>.townnote.pages.dev など）は本物と同じ中身なので、検索に載せない印を付ける（本番の入口 x-tn-host は上で返しているので触らない）
+  if (url.hostname.endsWith(".pages.dev") && url.hostname !== "townnote.pages.dev") {
+    const r0 = await onRequest0(ctx); const r1 = new Response(r0.body, r0); r1.headers.set("X-Robots-Tag", "noindex, nofollow"); return r1;
+  }
   const res = await onRequest0(ctx);
   if (request.method === "GET" && (res.headers.get("content-type") || "").includes("text/html")) {
     return new HTMLRewriter().on("head", { element(e) { e.append(ADS_HEAD, { html: true }); } }).transform(res);
