@@ -2,15 +2,15 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 18771 |
-| 🔗 Unique      | 3704  |
-| ✅ Successful  | 4499  |
-| ⏳ Timeouts    | 9     |
-| 🔀 Redirected  | 789   |
-| 👻 Excluded    | 13617 |
+| 🔍 Total       | 19559 |
+| 🔗 Unique      | 3881  |
+| ✅ Successful  | 4629  |
+| ⏳ Timeouts    | 5     |
+| 🔀 Redirected  | 787   |
+| 👻 Excluded    | 14287 |
 | ❓ Unknown     | 0     |
 | 🚫 Errors      | 10    |
-| ⛔ Unsupported | 636   |
+| ⛔ Unsupported | 628   |
 
 ## Errors per input
 
@@ -30,16 +30,16 @@
 
 ### Errors in links/kaiten/20270101-09eaf5.html
 
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1330) | Rejected status code: 405 Method Not Allowed
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1517) | Error (cached)
-
-### Errors in links/o/082075ea.html
-
-* [404] <https://higashiomi-j.com/oodakokaikan/oodakokaikan_event/oodakokaikan_event-4556/> (at 55:40113) | Rejected status code: 404 Not Found
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1320) | Rejected status code: 405 Method Not Allowed
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1507) | Rejected status code: 405 Method Not Allowed
 
 ### Errors in links/o/2485277c.html
 
 * [ERROR] <https://www.hyakusaiji.jp/> (at 56:39608) | Connection refused - server may be down or port blocked
+
+### Errors in links/o/771bc470.html
+
+* [ERROR] <https://osakastationcity-nazo.com/> (at 55:52006) | I/O error (HostUnreachable). Check network connectivity and server status
 
 ### Errors in links/o/d3c4a478.html
 
@@ -51,11 +51,6 @@
 
 * [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51425) | Request timed out
 
-### Timeouts in links/o/32f48265.html
-
-* [TIMEOUT] <https://www.omochaoukoku.com/tojoko/> (at 56:52145) | Request timed out
-* [TIMEOUT] <https://www.omochaoukoku.com/tojoko/> (at 56:52768) | Request timed out
-
 ### Timeouts in links/o/45a97cd8.html
 
 * [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51339) | Request timed out
@@ -63,10 +58,6 @@
 ### Timeouts in links/o/48f790f5.html
 
 * [TIMEOUT] <https://www.hepfive.jp/> (at 56:51403) | Request timed out
-
-### Timeouts in links/o/771bc470.html
-
-* [TIMEOUT] <https://osakastationcity-nazo.com/> (at 55:52006) | Request timed out
 
 ### Timeouts in links/o/b30179c7.html
 
@@ -76,8 +67,4 @@
 
 * [TIMEOUT] <https://www.herbis.jp/> (at 56:51645) | Request timed out
 
-### Timeouts in links/o/ffe5d747.html
-
-* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:47826) | Request timed out
-
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/48964667934?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49089409076?check_suite_focus=true)
