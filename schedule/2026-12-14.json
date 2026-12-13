@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-14",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "東大阪市小阪1丁目2-18 エイショウ興産ビル1階・近鉄河内小阪駅北出入口から徒歩約2分に、「おたからや 河内小阪駅前店」がきょう12月14日（月）にオープンします。\n買取専門店。\n時間は10:00～19:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "おたからや 河内小阪駅前店（東大阪市小阪1丁目2-18 エイショウ興産ビル1階・近鉄河内小阪駅北出入口から徒歩約2分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261214-7f3482?f=th-dekiru-1214s1"
+  ],
+  "x_text": "東大阪・小阪に「おたからや 河内小阪駅前店」がきょう12/14（月）オープン\n買取専門店\n10:00～19:00\n開いたら、行ってみたいですか？\n#東大阪",
+  "x_thread": [
+   "おたからや 河内小阪駅前店のお知らせです（12/14時点）\nhttps://www.otakaraya.jp/shop/ekawachi-kosaka/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261214-7f3482?f=x-sokuhou-1214s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1214-1.jpg",
+  "image_alt": "東大阪市小阪1丁目2-18 エイショウ興産ビル1階・近鉄河内小阪駅北出入口から徒歩約2分に、「おたからや 河内小阪駅前店」がきょう12月14日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-14",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
