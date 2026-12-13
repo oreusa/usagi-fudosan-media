@@ -1,0 +1,6586 @@
+[
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/",
+  "st": 200,
+  "load": 946,
+  "er": [],
+  "bad": [],
+  "title": "LIFE NOTE（ライフノート）｜関東の今週末のおでかけ・新しいお店・家と土地の値段",
+  "txt": 1129,
+  "over": 0,
+  "broken": [],
+  "imgs": 21,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 2,
+   "shin": true,
+   "look": "v=42",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 407,
+   "lcp": 1292,
+   "cls": 0.112,
+   "long": 235,
+   "kb": 1582
+  },
+  "clicks": [],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/ima",
+  "st": 200,
+  "load": 1209,
+  "er": [],
+  "bad": [],
+  "title": "いまから行ける関東のおでかけ｜近い順・きょう開いている所｜LIFE NOTE",
+  "txt": 2098,
+  "over": 0,
+  "broken": [],
+  "imgs": 17,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 441,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 322,
+   "kb": 1715
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 18
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake",
+  "st": 200,
+  "load": 938,
+  "er": [],
+  "bad": [],
+  "title": "関東おでかけリスト【2026年12月】｜開催中・今週末のイベント（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）｜LIFE",
+  "txt": 2110,
+  "over": 0,
+  "broken": [],
+  "imgs": 34,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 346,
+   "lcp": 0,
+   "cls": 0.1,
+   "long": 85,
+   "kb": 2089
+  },
+  "clicks": [],
+  "nclick": 20
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/fudosan-list",
+  "st": 200,
+  "load": 1095,
+  "er": [],
+  "bad": [],
+  "title": "関東の家と土地の相場｜329の街の地価と人口｜LIFE NOTE",
+  "txt": 1279,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 276,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 214,
+   "kb": 1325
+  },
+  "clicks": [],
+  "nclick": 13
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono",
+  "st": 200,
+  "load": 979,
+  "er": [],
+  "bad": [],
+  "title": "日用品の値段くらべ（楽天・Yahoo!の送料込み）｜LIFE NOTE",
+  "txt": 1797,
+  "over": 0,
+  "broken": [],
+  "imgs": 18,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 412,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 272,
+   "kb": 568
+  },
+  "clicks": [
+   {
+    "t": "−27%お米1kgあたり 348円",
+    "bad": [
+     "閉じるが押せない #sh ← div.bk"
+    ],
+    "nav": "",
+    "sheet": true
+   }
+  ],
+  "nclick": 13
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaiten",
+  "st": 200,
+  "load": 1118,
+  "er": [],
+  "bad": [],
+  "title": "関東の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜LIFE NOTE",
+  "txt": 3159,
+  "over": 0,
+  "broken": [],
+  "imgs": 30,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 324,
+   "lcp": 979,
+   "cls": 0.092,
+   "long": 274,
+   "kb": 769
+  },
+  "clicks": [],
+  "nclick": 20
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/furusato",
+  "st": 200,
+  "load": 717,
+  "er": [],
+  "bad": [],
+  "title": "ふるさと納税 寄付1万円でもらえる量くらべ（お米・トイレットペーパー・水）｜LIFE NOTE",
+  "txt": 1084,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 299,
+   "lcp": 0,
+   "cls": 0.09,
+   "long": 45,
+   "kb": 498
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/present",
+  "st": 200,
+  "load": 918,
+  "er": [],
+  "bad": [],
+  "title": "クリスマスプレゼント2026 年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い56品）｜LIFE NOT",
+  "txt": 1971,
+  "over": 0,
+  "broken": [],
+  "imgs": 25,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 410,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 46,
+   "kb": 711
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/cake",
+  "st": 200,
+  "load": 779,
+  "er": [],
+  "bad": [],
+  "title": "関東のクリスマスケーキ予約の締切2026｜百貨店・人気店の締切日と受け取り日（317件）｜LIFE NOTE",
+  "txt": 2446,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 432,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 53,
+   "kb": 511
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri",
+  "st": 200,
+  "load": 945,
+  "er": [],
+  "bad": [],
+  "title": "関東の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（227店）｜LIFE NOTE",
+  "txt": 2236,
+  "over": 0,
+  "broken": [],
+  "imgs": 3,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 378,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 63,
+   "kb": 801
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/nenmatsu",
+  "st": 200,
+  "load": 618,
+  "er": [],
+  "bad": [],
+  "title": "関東の年末年始のごみ・役所2026-2027｜最終収集日・年始の開始・粗大ごみ（91市区）｜LIFE NOTE",
+  "txt": 2705,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 274,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 18,
+   "kb": 511
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsumode",
+  "st": 200,
+  "load": 842,
+  "er": [],
+  "bad": [],
+  "title": "関東の初詣2027｜大晦日・三が日の時間と交通規制（20か所）｜LIFE NOTE",
+  "txt": 1130,
+  "over": 0,
+  "broken": [],
+  "imgs": 19,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "京急電鉄 よこすか​カウントダウン向け ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 255,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 54,
+   "kb": 2038
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kawaru",
+  "st": 200,
+  "load": 640,
+  "er": [],
+  "bad": [],
+  "title": "関東の道と電車・バスが変わる日 2026-2027｜新しい改札・乗り場の変更・路線の廃止・通行止め（15件）｜LIFE ",
+  "txt": 1799,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 278,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 22,
+   "kb": 510
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 8
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/illumination",
+  "st": 200,
+  "load": 787,
+  "er": [],
+  "bad": [],
+  "title": "関東イルミネーション2026-2027｜開催中・無料・今週末（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）｜LIFE N",
+  "txt": 1699,
+  "over": 0,
+  "broken": [],
+  "imgs": 34,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 248,
+   "lcp": 730,
+   "cls": 0.112,
+   "long": 82,
+   "kb": 2181
+  },
+  "clicks": [],
+  "nclick": 20
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/koyo",
+  "st": 200,
+  "load": 733,
+  "er": [],
+  "bad": [],
+  "title": "関東の紅葉2026｜見頃とライトアップ（東京・神奈川・埼玉・千葉・茨城・栃木・群馬）｜LIFE NOTE",
+  "txt": 815,
+  "over": 0,
+  "broken": [],
+  "imgs": 13,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 224,
+   "lcp": 1006,
+   "cls": 0.1,
+   "long": 13,
+   "kb": 1298
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/tomari",
+  "st": 200,
+  "load": 1132,
+  "er": [],
+  "bad": [],
+  "title": "泊まりで行く関東のおでかけ｜近くの評価の高い宿つき｜LIFE NOTE",
+  "txt": 1758,
+  "over": 0,
+  "broken": [],
+  "imgs": 23,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 494,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 90,
+   "kb": 1833
+  },
+  "clicks": [],
+  "nclick": 14
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/chika-kanto",
+  "st": 200,
+  "load": 891,
+  "er": [],
+  "bad": [],
+  "title": "関東 地価ランキング2026｜329の市区町村の住宅地（令和8年地価公示）｜LIFE NOTE",
+  "txt": 1943,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 309,
+   "lcp": 0,
+   "cls": 0,
+   "long": 78,
+   "kb": 499
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 15
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/ranking",
+  "st": 200,
+  "load": 916,
+  "er": [],
+  "bad": [],
+  "title": "関東まちランキング｜地価・人口・空き家の順位を公式の数字で（61本）｜LIFE NOTE",
+  "txt": 3079,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 245,
+   "lcp": 1314,
+   "cls": 0.09,
+   "long": 440,
+   "kb": 716
+  },
+  "clicks": [],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/uru",
+  "st": 200,
+  "load": 843,
+  "er": [],
+  "bad": [],
+  "title": "家を売る前に｜相場を見る・値段を聞く・大事なこと（関東）｜LIFE NOTE",
+  "txt": 850,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 201,
+   "lcp": 0,
+   "cls": 0,
+   "long": 40,
+   "kb": 497
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 17
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/ikura",
+  "st": 200,
+  "load": 693,
+  "er": [],
+  "bad": [],
+  "title": "お家はいくらで売れる？｜関東の市区町村の地価公示から30秒で目安｜LIFE NOTE",
+  "txt": 2126,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 212,
+   "lcp": 373,
+   "cls": 0,
+   "long": 5,
+   "kb": 698
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/sagasu",
+  "st": 200,
+  "load": 824,
+  "er": [],
+  "bad": [],
+  "title": "その予算で、どの街に住める？｜関東329の街を地価公示から｜LIFE NOTE",
+  "txt": 1993,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 331,
+   "lcp": 787,
+   "cls": 0,
+   "long": 77,
+   "kb": 498
+  },
+  "clicks": [],
+  "nclick": 15
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/jikka",
+  "st": 200,
+  "load": 820,
+  "er": [],
+  "bad": [],
+  "title": "関東の実家・空き家ノート｜329の街の地価と、売る・片付け・解体の順番",
+  "txt": 1210,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 261,
+   "lcp": 0,
+   "cls": 0,
+   "long": 48,
+   "kb": 698
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 11
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaitai",
+  "st": 200,
+  "load": 896,
+  "er": [],
+  "bad": [],
+  "title": "解体・片付けの費用の目安｜30秒で計算・関東の無料見積り相談",
+  "txt": 12399,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 326,
+   "lcp": 0,
+   "cls": 0,
+   "long": 83,
+   "kb": 497
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 9
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaitai-ranking",
+  "st": 200,
+  "load": 959,
+  "er": [],
+  "bad": [],
+  "title": "解体の補助金 上限ランキング 関東39市区｜1位は中野区の最大400万円【2026年度】",
+  "txt": 13128,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 354,
+   "lcp": 0,
+   "cls": 0,
+   "long": 188,
+   "kb": 698
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/akiya-ranking",
+  "st": 200,
+  "load": 845,
+  "er": [],
+  "bad": [],
+  "title": "関東 空き家の割合ランキング｜289の市区町村（2023年 住宅・土地統計調査）",
+  "txt": 1532,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 326,
+   "lcp": 0,
+   "cls": 0,
+   "long": 68,
+   "kb": 498
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 14
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/nesage",
+  "st": 200,
+  "load": 986,
+  "er": [],
+  "bad": [],
+  "title": "本当に安い？｜セールの値段を11月1日からの記録でたしかめる（楽天の日用品）｜LIFE NOTE",
+  "txt": 2482,
+  "over": 0,
+  "broken": [],
+  "imgs": 25,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 433,
+   "lcp": 631,
+   "cls": 0.112,
+   "long": 55,
+   "kb": 701
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaiten-week",
+  "st": 200,
+  "load": 709,
+  "er": [],
+  "bad": [],
+  "title": "今週オープンのお店（12/13〜12/19）｜関東の新しいお店68店｜LIFE NOTE",
+  "txt": 3360,
+  "over": 0,
+  "broken": [],
+  "imgs": 21,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 215,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 102,
+   "kb": 510
+  },
+  "clicks": [],
+  "nclick": 9
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/moushikomi",
+  "st": 200,
+  "load": 689,
+  "er": [],
+  "bad": [],
+  "title": "売却・査定のお申し込み｜LIFE NOTE",
+  "txt": 581,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 182,
+   "lcp": 0,
+   "cls": 0,
+   "long": 13,
+   "kb": 698
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/koe",
+  "st": 200,
+  "load": 603,
+  "er": [],
+  "bad": [],
+  "title": "リクエスト・感想を送る｜LIFE NOTE",
+  "txt": 525,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 306,
+   "lcp": 0,
+   "cls": 0,
+   "long": 35,
+   "kb": 497
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/privacy",
+  "st": 200,
+  "load": 692,
+  "er": [],
+  "bad": [],
+  "title": "プライバシーポリシーと広告について｜LIFE NOTE",
+  "txt": 1927,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 275,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 882
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/about",
+  "st": 200,
+  "load": 592,
+  "er": [],
+  "bad": [],
+  "title": "運営者情報｜LIFE NOTE",
+  "txt": 889,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 193,
+   "lcp": 0,
+   "cls": 0,
+   "long": 70,
+   "kb": 682
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/contact",
+  "st": 200,
+  "load": 751,
+  "er": [],
+  "bad": [],
+  "title": "お問い合わせ｜LIFE NOTE",
+  "txt": 463,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 318,
+   "lcp": 0,
+   "cls": 0,
+   "long": 27,
+   "kb": 882
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/christmas",
+  "st": 200,
+  "load": 880,
+  "er": [],
+  "bad": [],
+  "title": "関東のクリスマスマーケット・クリスマスの催し2026｜期間・時間・入場料（32か所）｜LIFE NOTE",
+  "txt": 2990,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 223,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 179,
+   "kb": 510
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/toshikoshi",
+  "st": 200,
+  "load": 704,
+  "er": [],
+  "bad": [],
+  "title": "関東の除夜の鐘・年越しカウントダウン2026-2027｜12/31の時間・人数・料金（26か所）｜LIFE NOTE",
+  "txt": 2386,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 293,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 75,
+   "kb": 712
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 10
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/otoku",
+  "st": 200,
+  "load": 855,
+  "er": [],
+  "bad": [],
+  "title": "お得まとめ｜セール・値下がり・ふるさと納税・宿の入口｜LIFE NOTE",
+  "txt": 406,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 212,
+   "lcp": 0,
+   "cls": 0,
+   "long": 182,
+   "kb": 497
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-tokyo",
+  "st": 200,
+  "load": 905,
+  "er": [],
+  "bad": [],
+  "title": "東京のおでかけ・イベント（東京都）｜開催中・今週末｜LIFE NOTE",
+  "txt": 2033,
+  "over": 0,
+  "broken": [],
+  "imgs": 34,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 413,
+   "lcp": 868,
+   "cls": 0.112,
+   "long": 50,
+   "kb": 2165
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-kanagawa",
+  "st": 200,
+  "load": 989,
+  "er": [],
+  "bad": [],
+  "title": "神奈川のおでかけ・イベント（神奈川県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 2016,
+  "over": 0,
+  "broken": [],
+  "imgs": 24,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 426,
+   "lcp": 1094,
+   "cls": 0.112,
+   "long": 144,
+   "kb": 1329
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-saitama",
+  "st": 200,
+  "load": 1020,
+  "er": [],
+  "bad": [],
+  "title": "埼玉のおでかけ・イベント（埼玉県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 1647,
+  "over": 0,
+  "broken": [],
+  "imgs": 19,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 386,
+   "lcp": 929,
+   "cls": 0.112,
+   "long": 103,
+   "kb": 1314
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-chiba",
+  "st": 200,
+  "load": 916,
+  "er": [],
+  "bad": [],
+  "title": "千葉のおでかけ・イベント（千葉県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 1385,
+  "over": 0,
+  "broken": [],
+  "imgs": 22,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 399,
+   "lcp": 1167,
+   "cls": 0.112,
+   "long": 77,
+   "kb": 1251
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-ibaraki",
+  "st": 200,
+  "load": 1021,
+  "er": [],
+  "bad": [],
+  "title": "茨城のおでかけ・イベント（茨城県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 1349,
+  "over": 0,
+  "broken": [],
+  "imgs": 15,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 414,
+   "lcp": 887,
+   "cls": 0.112,
+   "long": 65,
+   "kb": 1568
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-tochigi",
+  "st": 200,
+  "load": 1167,
+  "er": [],
+  "bad": [],
+  "title": "栃木のおでかけ・イベント（栃木県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 1226,
+  "over": 0,
+  "broken": [],
+  "imgs": 14,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 433,
+   "lcp": 1203,
+   "cls": 0.112,
+   "long": 103,
+   "kb": 851
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/odekake-gunma",
+  "st": 200,
+  "load": 1038,
+  "er": [],
+  "bad": [],
+  "title": "群馬のおでかけ・イベント（群馬県）｜開催中・今週末｜LIFE NOTE",
+  "txt": 1513,
+  "over": 0,
+  "broken": [],
+  "imgs": 17,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 444,
+   "lcp": 920,
+   "cls": 0.112,
+   "long": 84,
+   "kb": 1273
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-adultdiaper",
+  "st": 200,
+  "load": 924,
+  "er": [],
+  "bad": [],
+  "title": "大人用おむつの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1485,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 398,
+   "lcp": 1199,
+   "cls": 0,
+   "long": 125,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-alcohol",
+  "st": 200,
+  "load": 795,
+  "er": [],
+  "bad": [],
+  "title": "除菌アルコールの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1533,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 381,
+   "lcp": 383,
+   "cls": 0,
+   "long": 0,
+   "kb": 1252
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-amazake",
+  "st": 200,
+  "load": 800,
+  "er": [],
+  "bad": [],
+  "title": "甘酒の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1537,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 375,
+   "lcp": 576,
+   "cls": 0,
+   "long": 68,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-bathclean",
+  "st": 200,
+  "load": 659,
+  "er": [],
+  "bad": [],
+  "title": "お風呂用洗剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月4日更新）｜くらべたおかいものリスト",
+  "txt": 1159,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=38",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 234,
+   "lcp": 415,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-battery",
+  "st": 200,
+  "load": 800,
+  "er": [],
+  "bad": [],
+  "title": "乾電池の最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1522,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 349,
+   "lcp": 338,
+   "cls": 0,
+   "long": 54,
+   "kb": 1119
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-battery4",
+  "st": 200,
+  "load": 837,
+  "er": [],
+  "bad": [],
+  "title": "乾電池（単4）の最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1522,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 414,
+   "lcp": 603,
+   "cls": 0,
+   "long": 19,
+   "kb": 822
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-beans",
+  "st": 200,
+  "load": 734,
+  "er": [],
+  "bad": [],
+  "title": "コーヒー豆の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1533,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 324,
+   "lcp": 476,
+   "cls": 0,
+   "long": 66,
+   "kb": 689
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-bleach",
+  "st": 200,
+  "load": 758,
+  "er": [],
+  "bad": [],
+  "title": "衣類の漂白剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1433,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 342,
+   "lcp": 327,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-bodysoap",
+  "st": 200,
+  "load": 748,
+  "er": [],
+  "bad": [],
+  "title": "ボディソープの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1552,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 330,
+   "lcp": 505,
+   "cls": 0,
+   "long": 63,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-catfood",
+  "st": 200,
+  "load": 803,
+  "er": [],
+  "bad": [],
+  "title": "キャットフードの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1530,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 448,
+   "lcp": 514,
+   "cls": 0,
+   "long": 33,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-catlitter",
+  "st": 200,
+  "load": 741,
+  "er": [],
+  "bad": [],
+  "title": "猫砂の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1522,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 303,
+   "lcp": 354,
+   "cls": 0,
+   "long": 101,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-churu",
+  "st": 200,
+  "load": 778,
+  "er": [],
+  "bad": [],
+  "title": "ちゅ〜るの最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1281,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 364,
+   "lcp": 504,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-citric",
+  "st": 200,
+  "load": 842,
+  "er": [],
+  "bad": [],
+  "title": "クエン酸の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1439,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 427,
+   "lcp": 417,
+   "cls": 0,
+   "long": 72,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-coffee",
+  "st": 200,
+  "load": 805,
+  "er": [],
+  "bad": [],
+  "title": "コーヒーの最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1514,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 390,
+   "lcp": 512,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-cola",
+  "st": 200,
+  "load": 754,
+  "er": [],
+  "bad": [],
+  "title": "コーラ・サイダーの最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1213,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 338,
+   "lcp": 330,
+   "cls": 0,
+   "long": 80,
+   "kb": 1119
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-conditioner",
+  "st": 200,
+  "load": 850,
+  "er": [],
+  "bad": [],
+  "title": "コンディショナーの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1371,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 418,
+   "lcp": 448,
+   "cls": 0,
+   "long": 31,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-contactsol",
+  "st": 200,
+  "load": 1434,
+  "er": [],
+  "bad": [],
+  "title": "コンタクト保存液の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1297,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 1081,
+   "lcp": 1137,
+   "cls": 0,
+   "long": 86,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-copypaper",
+  "st": 200,
+  "load": 849,
+  "er": [],
+  "bad": [],
+  "title": "コピー用紙の最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1496,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 420,
+   "lcp": 426,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-cupnoodle",
+  "st": 200,
+  "load": 776,
+  "er": [],
+  "bad": [],
+  "title": "カップ麺の最安はどれ？送料込み・1個あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1247,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 345,
+   "lcp": 336,
+   "cls": 0,
+   "long": 61,
+   "kb": 689
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-detergent",
+  "st": 200,
+  "load": 843,
+  "er": [],
+  "bad": [],
+  "title": "洗濯洗剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1764,
+  "over": 0,
+  "broken": [],
+  "imgs": 10,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 417,
+   "lcp": 429,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-diaper",
+  "st": 200,
+  "load": 726,
+  "er": [],
+  "bad": [],
+  "title": "おむつの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1759,
+  "over": 0,
+  "broken": [],
+  "imgs": 11,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 303,
+   "lcp": 308,
+   "cls": 0,
+   "long": 79,
+   "kb": 689
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-dish",
+  "st": 200,
+  "load": 740,
+  "er": [],
+  "bad": [],
+  "title": "食器用洗剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1457,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 325,
+   "lcp": 309,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-dishwasher",
+  "st": 200,
+  "load": 629,
+  "er": [],
+  "bad": [],
+  "title": "食洗機用洗剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月5日更新）｜くらべたおかいものリスト",
+  "txt": 1153,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 224,
+   "lcp": 701,
+   "cls": 0,
+   "long": 73,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-dogfood",
+  "st": 200,
+  "load": 769,
+  "er": [],
+  "bad": [],
+  "title": "ドッグフードの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1551,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 359,
+   "lcp": 361,
+   "cls": 0,
+   "long": 17,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-dogtreat",
+  "st": 200,
+  "load": 865,
+  "er": [],
+  "bad": [],
+  "title": "犬のおやつの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1171,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 451,
+   "lcp": 491,
+   "cls": 0,
+   "long": 79,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-floorsheet",
+  "st": 200,
+  "load": 777,
+  "er": [],
+  "bad": [],
+  "title": "床のシートの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1235,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 371,
+   "lcp": 373,
+   "cls": 0,
+   "long": 18,
+   "kb": 1253
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-floss",
+  "st": 200,
+  "load": 767,
+  "er": [],
+  "bad": [],
+  "title": "フロスの最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1522,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 341,
+   "lcp": 332,
+   "cls": 0,
+   "long": 54,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-gelball",
+  "st": 200,
+  "load": 994,
+  "er": [],
+  "bad": [],
+  "title": "ジェルボールの最安はどれ？送料込み・1個あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1283,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 548,
+   "lcp": 600,
+   "cls": 0,
+   "long": 32,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-gloves",
+  "st": 200,
+  "load": 791,
+  "er": [],
+  "bad": [],
+  "title": "使い捨て手袋の最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1357,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 353,
+   "lcp": 499,
+   "cls": 0,
+   "long": 62,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-handsoap",
+  "st": 200,
+  "load": 873,
+  "er": [],
+  "bad": [],
+  "title": "ハンドソープの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1531,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 443,
+   "lcp": 446,
+   "cls": 0,
+   "long": 26,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-instcoffee",
+  "st": 200,
+  "load": 780,
+  "er": [],
+  "bad": [],
+  "title": "インスタントコーヒーの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1215,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 360,
+   "lcp": 363,
+   "cls": 0,
+   "long": 52,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-interdental",
+  "st": 200,
+  "load": 795,
+  "er": [],
+  "bad": [],
+  "title": "歯間ブラシの最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1191,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 383,
+   "lcp": 368,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-jusou",
+  "st": 200,
+  "load": 721,
+  "er": [],
+  "bad": [],
+  "title": "重曹の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1234,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 297,
+   "lcp": 467,
+   "cls": 0,
+   "long": 53,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-kbleach",
+  "st": 200,
+  "load": 813,
+  "er": [],
+  "bad": [],
+  "title": "キッチン用漂白剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1314,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 402,
+   "lcp": 726,
+   "cls": 0,
+   "long": 19,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-longmilk",
+  "st": 200,
+  "load": 724,
+  "er": [],
+  "bad": [],
+  "title": "常温牛乳の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1246,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 308,
+   "lcp": 299,
+   "cls": 0,
+   "long": 82,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-mask",
+  "st": 200,
+  "load": 804,
+  "er": [],
+  "bad": [],
+  "title": "マスクの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1539,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 387,
+   "lcp": 370,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-mayo",
+  "st": 200,
+  "load": 728,
+  "er": [],
+  "bad": [],
+  "title": "マヨネーズの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1300,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 311,
+   "lcp": 316,
+   "cls": 0,
+   "long": 81,
+   "kb": 1119
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-mirin",
+  "st": 200,
+  "load": 741,
+  "er": [],
+  "bad": [],
+  "title": "みりんの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1162,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 328,
+   "lcp": 312,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-miso",
+  "st": 200,
+  "load": 783,
+  "er": [],
+  "bad": [],
+  "title": "みその最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1534,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 332,
+   "lcp": 382,
+   "cls": 0,
+   "long": 96,
+   "kb": 1119
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-mouthwash",
+  "st": 200,
+  "load": 874,
+  "er": [],
+  "bad": [],
+  "title": "マウスウォッシュの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1228,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 458,
+   "lcp": 656,
+   "cls": 0,
+   "long": 0,
+   "kb": 824
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-mugicha",
+  "st": 200,
+  "load": 865,
+  "er": [],
+  "bad": [],
+  "title": "麦茶の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1512,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 511,
+   "lcp": 569,
+   "cls": 0,
+   "long": 77,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-noodle",
+  "st": 200,
+  "load": 779,
+  "er": [],
+  "bad": [],
+  "title": "うどん・そばの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1344,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 340,
+   "lcp": 463,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-nuts",
+  "st": 200,
+  "load": 670,
+  "er": [],
+  "bad": [],
+  "title": "ミックスナッツの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1536,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 254,
+   "lcp": 434,
+   "cls": 0,
+   "long": 70,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-oatmeal",
+  "st": 200,
+  "load": 705,
+  "er": [],
+  "bad": [],
+  "title": "オートミールの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1446,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 284,
+   "lcp": 286,
+   "cls": 0,
+   "long": 20,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-olive",
+  "st": 200,
+  "load": 631,
+  "er": [],
+  "bad": [],
+  "title": "オリーブオイルの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1169,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 224,
+   "lcp": 398,
+   "cls": 0,
+   "long": 42,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-papercup",
+  "st": 200,
+  "load": 693,
+  "er": [],
+  "bad": [],
+  "title": "紙コップの最安はどれ？送料込み・1個あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1408,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 276,
+   "lcp": 278,
+   "cls": 0,
+   "long": 18,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-pasta",
+  "st": 200,
+  "load": 669,
+  "er": [],
+  "bad": [],
+  "title": "パスタの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1524,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 246,
+   "lcp": 250,
+   "cls": 0,
+   "long": 64,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-petsheet",
+  "st": 200,
+  "load": 678,
+  "er": [],
+  "bad": [],
+  "title": "ペットシーツの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1500,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 270,
+   "lcp": 445,
+   "cls": 0,
+   "long": 0,
+   "kb": 822
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-powderdet",
+  "st": 200,
+  "load": 709,
+  "er": [],
+  "bad": [],
+  "title": "粉末洗剤の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1160,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 295,
+   "lcp": 562,
+   "cls": 0,
+   "long": 86,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-powdermilk",
+  "st": 200,
+  "load": 701,
+  "er": [],
+  "bad": [],
+  "title": "粉ミルクの最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1514,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 272,
+   "lcp": 434,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-rice",
+  "st": 200,
+  "load": 661,
+  "er": [],
+  "bad": [],
+  "title": "お米の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1567,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 236,
+   "lcp": 278,
+   "cls": 0,
+   "long": 71,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-sesameoil",
+  "st": 200,
+  "load": 682,
+  "er": [],
+  "bad": [],
+  "title": "ごま油の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1339,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 260,
+   "lcp": 266,
+   "cls": 0,
+   "long": 0,
+   "kb": 822
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-shampoo",
+  "st": 200,
+  "load": 640,
+  "er": [],
+  "bad": [],
+  "title": "シャンプーの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1271,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 229,
+   "lcp": 401,
+   "cls": 0,
+   "long": 77,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-soda",
+  "st": 200,
+  "load": 660,
+  "er": [],
+  "bad": [],
+  "title": "炭酸水の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1270,
+  "over": 0,
+  "broken": [],
+  "imgs": 5,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 247,
+   "lcp": 368,
+   "cls": 0,
+   "long": 0,
+   "kb": 822
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-softener",
+  "st": 200,
+  "load": 693,
+  "er": [],
+  "bad": [],
+  "title": "柔軟剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1549,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 274,
+   "lcp": 263,
+   "cls": 0,
+   "long": 85,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-soy",
+  "st": 200,
+  "load": 714,
+  "er": [],
+  "bad": [],
+  "title": "しょうゆの最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1508,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 288,
+   "lcp": 270,
+   "cls": 0,
+   "long": 1,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-soymilk",
+  "st": 200,
+  "load": 638,
+  "er": [],
+  "bad": [],
+  "title": "豆乳の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1495,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 218,
+   "lcp": 208,
+   "cls": 0,
+   "long": 51,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-sports",
+  "st": 200,
+  "load": 660,
+  "er": [],
+  "bad": [],
+  "title": "スポーツドリンクの最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1474,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 248,
+   "lcp": 251,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-tea",
+  "st": 200,
+  "load": 639,
+  "er": [],
+  "bad": [],
+  "title": "お茶の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1506,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 228,
+   "lcp": 404,
+   "cls": 0,
+   "long": 49,
+   "kb": 1119
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-tissue",
+  "st": 200,
+  "load": 683,
+  "er": [],
+  "bad": [],
+  "title": "ティッシュの最安はどれ？送料込み・100組あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1518,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 260,
+   "lcp": 244,
+   "cls": 0,
+   "long": 0,
+   "kb": 822
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-toiletclean",
+  "st": 200,
+  "load": 655,
+  "er": [],
+  "bad": [],
+  "title": "トイレ用洗剤の最安はどれ？送料込み・1L・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1533,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 229,
+   "lcp": 274,
+   "cls": 0,
+   "long": 105,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-toothbrush",
+  "st": 200,
+  "load": 729,
+  "er": [],
+  "bad": [],
+  "title": "歯ブラシの最安はどれ？送料込み・1本あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1510,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 312,
+   "lcp": 315,
+   "cls": 0,
+   "long": 17,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-toothpaste",
+  "st": 200,
+  "load": 730,
+  "er": [],
+  "bad": [],
+  "title": "歯みがき粉の最安はどれ？送料込み・1kgあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1099,
+  "over": 0,
+  "broken": [],
+  "imgs": 4,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 308,
+   "lcp": 348,
+   "cls": 0,
+   "long": 92,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-tp",
+  "st": 200,
+  "load": 709,
+  "er": [],
+  "bad": [],
+  "title": "トイレットペーパーの最安はどれ？送料込み・100mあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1374,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 269,
+   "lcp": 442,
+   "cls": 0,
+   "long": 0,
+   "kb": 852
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-trash",
+  "st": 200,
+  "load": 650,
+  "er": [],
+  "bad": [],
+  "title": "ゴミ袋の最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1300,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 223,
+   "lcp": 375,
+   "cls": 0,
+   "long": 74,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-trash70",
+  "st": 200,
+  "load": 681,
+  "er": [],
+  "bad": [],
+  "title": "大きいゴミ袋の最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1299,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 252,
+   "lcp": 415,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-vjuice",
+  "st": 200,
+  "load": 724,
+  "er": [],
+  "bad": [],
+  "title": "野菜ジュースの最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1510,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 293,
+   "lcp": 476,
+   "cls": 0,
+   "long": 86,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-water",
+  "st": 200,
+  "load": 677,
+  "er": [],
+  "bad": [],
+  "title": "水の最安はどれ？送料込み・1Lあたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1506,
+  "over": 0,
+  "broken": [],
+  "imgs": 8,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 256,
+   "lcp": 429,
+   "cls": 0,
+   "long": 0,
+   "kb": 823
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-wettissue",
+  "st": 200,
+  "load": 640,
+  "er": [],
+  "bad": [],
+  "title": "ウェットティッシュの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1372,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 233,
+   "lcp": 224,
+   "cls": 0,
+   "long": 74,
+   "kb": 690
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/okaimono-wipes",
+  "st": 200,
+  "load": 679,
+  "er": [],
+  "bad": [],
+  "title": "おしりふきの最安はどれ？送料込み・1枚あたりの安い順（12月13日更新）｜くらべたおかいものリスト",
+  "txt": 1351,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 253,
+   "lcp": 298,
+   "cls": 0,
+   "long": 0,
+   "kb": 1253
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/792c6f",
+  "st": 200,
+  "load": 875,
+  "er": [],
+  "bad": [],
+  "title": "nana’s green tea ルミネ北千住店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE N",
+  "txt": 814,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 304,
+   "lcp": 0,
+   "cls": 0,
+   "long": 48,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/1daa41",
+  "st": 200,
+  "load": 791,
+  "er": [],
+  "bad": [],
+  "title": "nana’s green tea ららぽーと湘南平塚店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜神奈川県｜LI",
+  "txt": 778,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 295,
+   "lcp": 0,
+   "cls": 0,
+   "long": 14,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/45546f",
+  "st": 200,
+  "load": 791,
+  "er": [],
+  "bad": [],
+  "title": "柏高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜千葉県｜LIFE NOTE",
+  "txt": 881,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 281,
+   "lcp": 0,
+   "cls": 0,
+   "long": 46,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/1d1ea8",
+  "st": 200,
+  "load": 759,
+  "er": [],
+  "bad": [],
+  "title": "横浜高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜神奈川県｜LIFE NOTE",
+  "txt": 864,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 222,
+   "lcp": 0,
+   "cls": 0,
+   "long": 36,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/f854c7",
+  "st": 200,
+  "load": 710,
+  "er": [],
+  "bad": [],
+  "title": "そごう千葉店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜千葉県｜LIFE NOTE",
+  "txt": 977,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 193,
+   "lcp": 0,
+   "cls": 0,
+   "long": 42,
+   "kb": 503
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/38af5d",
+  "st": 200,
+  "load": 747,
+  "er": [],
+  "bad": [],
+  "title": "そごう大宮店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜埼玉県｜LIFE NOTE",
+  "txt": 946,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 219,
+   "lcp": 0,
+   "cls": 0,
+   "long": 21,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/968706",
+  "st": 200,
+  "load": 745,
+  "er": [],
+  "bad": [],
+  "title": "渋谷ヒカリエ内ShinQsの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NO",
+  "txt": 1038,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 228,
+   "lcp": 0,
+   "cls": 0,
+   "long": 39,
+   "kb": 933
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/1d0090",
+  "st": 200,
+  "load": 766,
+  "er": [],
+  "bad": [],
+  "title": "東急百貨店 吉祥寺店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NOTE",
+  "txt": 1044,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 243,
+   "lcp": 0,
+   "cls": 0,
+   "long": 1,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/e7c477",
+  "st": 200,
+  "load": 628,
+  "er": [],
+  "bad": [],
+  "title": "東急百貨店 たまプラーザ店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜神奈川県｜LIFE N",
+  "txt": 1018,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 201,
+   "lcp": 0,
+   "cls": 0,
+   "long": 56,
+   "kb": 933
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/530fea",
+  "st": 200,
+  "load": 731,
+  "er": [],
+  "bad": [],
+  "title": "渋谷 東急フードショーの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NOTE",
+  "txt": 1017,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 225,
+   "lcp": 0,
+   "cls": 0,
+   "long": 16,
+   "kb": 1134
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/d47a17",
+  "st": 200,
+  "load": 625,
+  "er": [],
+  "bad": [],
+  "title": "二子玉川 東急フードショーの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NO",
+  "txt": 1009,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 266,
+   "lcp": 0,
+   "cls": 0,
+   "long": 93,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/4b5fc7",
+  "st": 200,
+  "load": 808,
+  "er": [],
+  "bad": [],
+  "title": "そごう横浜店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜神奈川県｜LIFE NOTE",
+  "txt": 751,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 297,
+   "lcp": 0,
+   "cls": 0,
+   "long": 17,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/6f8468",
+  "st": 200,
+  "load": 758,
+  "er": [],
+  "bad": [],
+  "title": "大宮高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜埼玉県｜LIFE NOTE",
+  "txt": 897,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 421,
+   "lcp": 0,
+   "cls": 0,
+   "long": 55,
+   "kb": 503
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/bb3896",
+  "st": 200,
+  "load": 834,
+  "er": [],
+  "bad": [],
+  "title": "伊勢丹浦和店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜埼玉県｜LIFE NOTE",
+  "txt": 847,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 328,
+   "lcp": 0,
+   "cls": 0,
+   "long": 15,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/8ac040",
+  "st": 200,
+  "load": 768,
+  "er": [],
+  "bad": [],
+  "title": "伊勢丹新宿店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 897,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 245,
+   "lcp": 0,
+   "cls": 0,
+   "long": 92,
+   "kb": 533
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/a8adca",
+  "st": 200,
+  "load": 751,
+  "er": [],
+  "bad": [],
+  "title": "新宿高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 921,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 229,
+   "lcp": 0,
+   "cls": 0,
+   "long": 7,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/4f452c",
+  "st": 200,
+  "load": 682,
+  "er": [],
+  "bad": [],
+  "title": "玉川高島屋S.C.の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 962,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 229,
+   "lcp": 0,
+   "cls": 0,
+   "long": 54,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/e9627e",
+  "st": 200,
+  "load": 776,
+  "er": [],
+  "bad": [],
+  "title": "日本橋高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 910,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 245,
+   "lcp": 0,
+   "cls": 0,
+   "long": 25,
+   "kb": 1134
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/d8b9fb",
+  "st": 200,
+  "load": 750,
+  "er": [],
+  "bad": [],
+  "title": "Sghr 青山店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 991,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 199,
+   "lcp": 0,
+   "cls": 0,
+   "long": 53,
+   "kb": 503
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/ece791",
+  "st": 200,
+  "load": 632,
+  "er": [],
+  "bad": [],
+  "title": "Sghr ファクトリーショップの初売り2027はいつ？元日の営業・福袋・閉店時刻｜千葉県｜LIFE NOTE",
+  "txt": 1001,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 270,
+   "lcp": 0,
+   "cls": 0,
+   "long": 23,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/7672f4",
+  "st": 200,
+  "load": 729,
+  "er": [],
+  "bad": [],
+  "title": "日本橋三越本店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 829,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 295,
+   "lcp": 0,
+   "cls": 0,
+   "long": 6,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/98297d",
+  "st": 200,
+  "load": 926,
+  "er": [],
+  "bad": [],
+  "title": "銀座三越の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 814,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 395,
+   "lcp": 0,
+   "cls": 0,
+   "long": 30,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/485ca0",
+  "st": 200,
+  "load": 700,
+  "er": [],
+  "bad": [],
+  "title": "ピエール・エルメ・パリ 青山の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都渋谷区｜LIF",
+  "txt": 812,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 197,
+   "lcp": 0,
+   "cls": 0,
+   "long": 85,
+   "kb": 933
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/7b3be9",
+  "st": 200,
+  "load": 855,
+  "er": [],
+  "bad": [],
+  "title": "佐野プレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜栃木県｜LIFE N",
+  "txt": 718,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 348,
+   "lcp": 0,
+   "cls": 0,
+   "long": 16,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/44c4fc",
+  "st": 200,
+  "load": 796,
+  "er": [],
+  "bad": [],
+  "title": "あみプレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜茨城県｜LIFE N",
+  "txt": 715,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 277,
+   "lcp": 0,
+   "cls": 0,
+   "long": 89,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/e4898f",
+  "st": 200,
+  "load": 864,
+  "er": [],
+  "bad": [],
+  "title": "酒々井プレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜千葉県｜LIFE ",
+  "txt": 868,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 336,
+   "lcp": 0,
+   "cls": 0,
+   "long": 31,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/c5b45c",
+  "st": 200,
+  "load": 701,
+  "er": [],
+  "bad": [],
+  "title": "ふかや花園プレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜埼玉県｜LIF",
+  "txt": 876,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 283,
+   "lcp": 0,
+   "cls": 0,
+   "long": 49,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/0d3d0b",
+  "st": 200,
+  "load": 715,
+  "er": [],
+  "bad": [],
+  "title": "カインズの初売り2027はいつ？元日の営業・福袋・閉店時刻｜全国｜LIFE NOTE",
+  "txt": 666,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 220,
+   "lcp": 0,
+   "cls": 0,
+   "long": 8,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/4090c8",
+  "st": 200,
+  "load": 756,
+  "er": [],
+  "bad": [],
+  "title": "コープみらいの初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都・千葉県・埼玉県｜LIFE NOTE",
+  "txt": 686,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 198,
+   "lcp": 0,
+   "cls": 0,
+   "long": 63,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/18b58e",
+  "st": 200,
+  "load": 848,
+  "er": [],
+  "bad": [],
+  "title": "イオンモールむさし村山の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 882,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 328,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/bebb3c",
+  "st": 200,
+  "load": 892,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール上尾の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜埼玉県｜LIFE NOTE",
+  "txt": 816,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 344,
+   "lcp": 0,
+   "cls": 0,
+   "long": 61,
+   "kb": 503
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/652d3d",
+  "st": 200,
+  "load": 690,
+  "er": [],
+  "bad": [],
+  "title": "CeeU Yokohamaの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜神奈川県｜LIFE N",
+  "txt": 756,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 316,
+   "lcp": 0,
+   "cls": 0,
+   "long": 20,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/3e7480",
+  "st": 200,
+  "load": 733,
+  "er": [],
+  "bad": [],
+  "title": "ららぽーと柏の葉の初売り2027はいつ？元日の営業・福袋・閉店時刻｜千葉県｜LIFE NOTE",
+  "txt": 897,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 317,
+   "lcp": 0,
+   "cls": 0,
+   "long": 44,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/22b9e8",
+  "st": 200,
+  "load": 898,
+  "er": [],
+  "bad": [],
+  "title": "アーバンドック ららぽーと豊洲の初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 904,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 372,
+   "lcp": 0,
+   "cls": 0,
+   "long": 33,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/8f6407",
+  "st": 200,
+  "load": 606,
+  "er": [],
+  "bad": [],
+  "title": "ららテラス HARUMI FLAGの初売り2027はいつ？元日の営業・福袋・閉店時刻｜東京都｜LIFE NOTE",
+  "txt": 897,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 267,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 503
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/88902b",
+  "st": 200,
+  "load": 776,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール日の出の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NOTE",
+  "txt": 821,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 270,
+   "lcp": 0,
+   "cls": 0,
+   "long": 15,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/1a1623",
+  "st": 200,
+  "load": 726,
+  "er": [],
+  "bad": [],
+  "title": "日吉東急アベニューの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜神奈川県｜LIFE NOTE",
+  "txt": 842,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 379,
+   "lcp": 0,
+   "cls": 0,
+   "long": 81,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/hatsuuri/33867f",
+  "st": 200,
+  "load": 665,
+  "er": [],
+  "bad": [],
+  "title": "町田東急ツインズの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜東京都｜LIFE NOTE",
+  "txt": 880,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 211,
+   "lcp": 0,
+   "cls": 0,
+   "long": 24,
+   "kb": 705
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/o/b6569eda",
+  "st": 200,
+  "load": 847,
+  "er": [],
+  "bad": [],
+  "title": "根岸森林公園の紅葉 2026｜時間・駐車場・日程・場所（神奈川県）｜LIFE NOTE",
+  "txt": 1952,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .dsec"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 307,
+   "lcp": 897,
+   "cls": 0,
+   "long": 79,
+   "kb": 670
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/o/bad36a39",
+  "st": 200,
+  "load": 731,
+  "er": [],
+  "bad": [],
+  "title": "2027 春節燈花 2026｜時間・日程・場所・入場無料（神奈川県）｜LIFE NOTE",
+  "txt": 1429,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .dsec"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 245,
+   "lcp": 647,
+   "cls": 0,
+   "long": 44,
+   "kb": 879
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/o/49258d2c",
+  "st": 200,
+  "load": 909,
+  "er": [],
+  "bad": [],
+  "title": "恵比寿ガーデンプレイス バカラ シャンデリア 2026｜時間・日程・場所・入場無料（東京都）｜LIFE NOTE",
+  "txt": 1830,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .dsec"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 371,
+   "lcp": 1127,
+   "cls": 0,
+   "long": 81,
+   "kb": 1065
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaiten/20261214-55482d",
+  "st": 200,
+  "load": 1134,
+  "er": [],
+  "bad": [],
+  "title": "SiOKUMA BAKERYはいつ開店？12月14日オープン｜茨城県つくば市の場所",
+  "txt": 1738,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .dtx"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 213,
+   "lcp": 763,
+   "cls": 0,
+   "long": 237,
+   "kb": 729
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaiten/20261214-ccae80",
+  "st": 200,
+  "load": 1112,
+  "er": [],
+  "bad": [],
+  "title": "ハマグリ鍋専門店 本気アサリはいつ開店？12月14日オープン｜東京都新宿区の場所",
+  "txt": 1918,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .dtx"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 347,
+   "lcp": 804,
+   "cls": 0,
+   "long": 150,
+   "kb": 528
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaiten/20261214-6571f1",
+  "st": 200,
+  "load": 1169,
+  "er": [],
+  "bad": [],
+  "title": "丸源ラーメン 秦野店はいつ開店？12月14日オープン｜神奈川県秦野市の場所・時間",
+  "txt": 2036,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← .w"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 248,
+   "lcp": 711,
+   "cls": 0,
+   "long": 127,
+   "kb": 1158
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/jikka/shindan",
+  "st": 200,
+  "load": 703,
+  "er": [],
+  "bad": [],
+  "title": "実家・空き家の3問診断｜LIFE NOTE",
+  "txt": 339,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 207,
+   "lcp": 1125,
+   "cls": 0,
+   "long": 161,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 10
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/jikka/tokyo-01",
+  "st": 200,
+  "load": 895,
+  "er": [],
+  "bad": [],
+  "title": "千代田区の実家・空き家｜空き家率12.6%・売る・片付け・解体の前に（地価と順番）",
+  "txt": 2008,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 287,
+   "lcp": 0,
+   "cls": 0,
+   "long": 103,
+   "kb": 704
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/jikka/tokyo-02",
+  "st": 200,
+  "load": 711,
+  "er": [],
+  "bad": [],
+  "title": "中央区の実家・空き家｜空き家率11.0%・売る・片付け・解体の前に（地価と順番）",
+  "txt": 2006,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 243,
+   "lcp": 0,
+   "cls": 0,
+   "long": 31,
+   "kb": 504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/machi/tokyo-03",
+  "st": 200,
+  "load": 630,
+  "er": [],
+  "bad": [],
+  "title": "港区の地価と土地売却・一軒家の相場 2026｜住宅地は+16.6%｜家を売る前に",
+  "txt": 1432,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 199,
+   "lcp": 335,
+   "cls": 0.018,
+   "long": 22,
+   "kb": 602
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/machi/tokyo-06",
+  "st": 200,
+  "load": 956,
+  "er": [],
+  "bad": [],
+  "title": "台東区の地価と土地売却・一軒家の相場 2026｜住宅地は+14.2%｜家を売る前に",
+  "txt": 1442,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 325,
+   "lcp": 651,
+   "cls": 0.018,
+   "long": 161,
+   "kb": 467
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/machi/tokyo-09",
+  "st": 200,
+  "load": 645,
+  "er": [],
+  "bad": [],
+  "title": "品川区の地価と土地売却・一軒家の相場 2026｜住宅地は+13.9%｜家を売る前に",
+  "txt": 1439,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 195,
+   "lcp": 325,
+   "cls": 0.018,
+   "long": 28,
+   "kb": 600
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaitai-yokohama",
+  "st": 200,
+  "load": 819,
+  "er": [],
+  "bad": [],
+  "title": "横浜市の解体の補助金 2026年度｜最大50万円・条件と受付の状況、費用の目安",
+  "txt": 2883,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 255,
+   "lcp": 0,
+   "cls": 0,
+   "long": 84,
+   "kb": 504
+  },
+  "clicks": [],
+  "nclick": 14
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaitai-kawasaki",
+  "st": 200,
+  "load": 873,
+  "er": [],
+  "bad": [],
+  "title": "川崎市の解体の補助金 2026年度｜最大100万円・条件と受付の状況、費用の目安",
+  "txt": 2698,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 340,
+   "lcp": 0,
+   "cls": 0,
+   "long": 99,
+   "kb": 734
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 15
+ },
+ {
+  "r": "t",
+  "v": "pc",
+  "u": "/kaitai-hachioji",
+  "st": 200,
+  "load": 863,
+  "er": [],
+  "bad": [],
+  "title": "八王子市の解体の補助金 2026年度｜条件と受付の状況、費用の目安",
+  "txt": 2920,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=42",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 263,
+   "lcp": 0,
+   "cls": 0,
+   "long": 147,
+   "kb": 933
+  },
+  "clicks": [],
+  "nclick": 14
+ }
+]

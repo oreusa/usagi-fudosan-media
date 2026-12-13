@@ -4,30 +4,31 @@
 
 | | 開く(ms) | LCP(ms) | 表示のずれ CLS | 重い処理(ms) |
 |---|---|---|---|---|
-| c-sp | 3510 | 1863 | 0.005 | 237 |
-| k-pc | 759 | 0 | 0 | 33 |
-| k-sp | 794 | 0 | 0 | 23 |
-| t-pc | 916 | 405 | 0 | 114 |
-| t-sp | 756 | 248 | 0 | 10 |
+| c-sp | 3051 | 1488 | 0.011 | 165 |
+| k-pc | 709 | 0 | 0 | 21 |
+| k-sp | 659.5 | 0.0 | 0.0 | 0.0 |
+| t-pc | 768 | 298 | 0 | 52 |
+| t-sp | 750 | 340 | 0 | 23 |
 
-## k-pc（165ページ・✕ 150）
+## k-pc（165ページ・✕ 148）
 
-- /
-  - 表示がずれる CLS 0.112
 - /ima
-  - 表示がずれる CLS 0.102
   - 押す「メニュー」 押せない（かぶっている button）
+- /fudosan-list
+  - 表示がずれる CLS 0.112
 - /okaimono
+  - 表示がずれる CLS 0.112
   - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
 - /furusato
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /present
-  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /cake
   - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /nenmatsu
   - 表示がずれる CLS 0.112
@@ -37,8 +38,9 @@
   - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /kawaru
-  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
+- /illumination
+  - 表示がずれる CLS 0.112
 - /koyo
   - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
@@ -57,10 +59,8 @@
 - /akiya-ranking
   - 押す「メニュー」 押せない（かぶっている button）
 - /nesage
-  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /kaiten-week
-  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /moushikomi
   - 押す「メニュー」 押せない（かぶっている button）
@@ -76,13 +76,7 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /odekake-osaka
   - 表示がずれる CLS 0.112
-- /odekake-kyoto
-  - 表示がずれる CLS 0.112
 - /odekake-hyogo
-  - 表示がずれる CLS 0.112
-- /odekake-nara
-  - 表示がずれる CLS 0.112
-- /odekake-shiga
   - 表示がずれる CLS 0.112
 - /odekake-wakayama
   - 表示がずれる CLS 0.112
@@ -90,7 +84,13 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /uru-eki-h2211cd
   - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-h9a95f9
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o64e63a
+  - 押す「メニュー」 押せない（かぶっている button）
 - /uru-eki-o94eb00
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o9fb9c3
   - 押す「メニュー」 押せない（かぶっている button）
 - /uru-eki-ocea69e
   - 押す「メニュー」 押せない（かぶっている button）
@@ -298,12 +298,6 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/bb2752
   - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/f93ea4
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/53b088
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/bf680d
-  - 押す「メニュー」 押せない（かぶっている button）
 - /o/bb0c8bb4
   - 隠れて押せない iPhone・そのほか ← 
   - 押す「メニュー」 押せない（かぶっている button）
@@ -311,6 +305,15 @@
   - 隠れて押せない iPhone・そのほか ← 
   - 押す「メニュー」 押せない（かぶっている button）
 - /o/9863c9fc
+  - 隠れて押せない iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261215-ebf859
+  - 隠れて押せない iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261215-019f38
+  - 隠れて押せない iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261215-1025cc
   - 隠れて押せない iPhone・そのほか ← 
   - 押す「メニュー」 押せない（かぶっている button）
 - /jikka/shindan
@@ -319,27 +322,23 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /jikka/osaka-02
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261212-41d34e
-  - 隠れて押せない iPhone・そのほか ← 
-  - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261212-a1aa9c
-  - 隠れて押せない iPhone・そのほか ← 
-  - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261212-b4d970
-  - 隠れて押せない iPhone・そのほか ← 
-  - 押す「メニュー」 押せない（かぶっている button）
 - /kaitai-neyagawa
   - 押す「メニュー」 押せない（かぶっている button）
 
-## k-sp（165ページ・✕ 10）
+## k-sp（165ページ・✕ 12）
 
 - /fudosan-list
-  - 表示がずれる CLS 0.145
   - 押す「1大阪市浪速区大阪・マンション 3,70」 閉じるが押せない #sh ← div.bk
 - /okaimono
   - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
 - /hatsumode
   - 隠れて押せない 阪神電車 全線 ← #ch
+- /christmas
+  - 開けない 500
+  - 読めない物 500 /christmas
+  - 横ずれ 116px
+- /toshikoshi
+  - 読めない物 500 /shin/bx.js?v=1
 - /uru-kaitai-shimekiri
   - 重なって押し間違える くわしく ⇄ 市のページ
 - /o/bb0c8bb4
@@ -348,26 +347,31 @@
   - 隠れて押せない iPhone・そのほか ← 
 - /o/9863c9fc
   - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261212-41d34e
+- /kaiten/20261215-ebf859
   - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261212-a1aa9c
+- /kaiten/20261215-019f38
   - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261212-b4d970
-  - 隠れて押せない iPhone・そのほか ← .sp-when
+- /kaiten/20261215-1025cc
+  - 隠れて押せない iPhone・そのほか ← 
 
-## t-pc（165ページ・✕ 79）
+## t-pc（165ページ・✕ 81）
 
+- /
+  - 表示がずれる CLS 0.112
 - /ima
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
+- /fudosan-list
+  - 表示がずれる CLS 0.112
 - /okaimono
   - 表示がずれる CLS 0.112
   - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
 - /furusato
   - 押す「メニュー」 押せない（かぶっている button）
 - /present
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /cake
-  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri
   - 表示がずれる CLS 0.112
@@ -377,18 +381,19 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode
   - 隠れて押せない 京急電鉄 よこすか​カウントダウン向け ← 
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /kawaru
   - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
+- /illumination
+  - 表示がずれる CLS 0.112
 - /koyo
   - 押す「メニュー」 押せない（かぶっている button）
 - /tomari
   - 表示がずれる CLS 0.112
 - /chika-kanto
   - 押す「メニュー」 押せない（かぶっている button）
-- /ranking
-  - 重い処理 674ms
 - /uru
   - 押す「メニュー」 押せない（かぶっている button）
 - /ikura
@@ -400,8 +405,7 @@
 - /akiya-ranking
   - 押す「メニュー」 押せない（かぶっている button）
 - /nesage
-  - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten-week
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /moushikomi
   - 押す「メニュー」 押せない（かぶっている button）
@@ -410,6 +414,7 @@
 - /christmas
   - 押す「メニュー」 押せない（かぶっている button）
 - /toshikoshi
+  - 表示がずれる CLS 0.112
   - 押す「メニュー」 押せない（かぶっている button）
 - /otoku
   - 押す「メニュー」 押せない（かぶっている button）
@@ -421,21 +426,43 @@
   - 表示がずれる CLS 0.112
 - /odekake-chiba
   - 表示がずれる CLS 0.112
+- /odekake-ibaraki
+  - 表示がずれる CLS 0.112
 - /odekake-tochigi
   - 表示がずれる CLS 0.112
 - /odekake-gunma
   - 表示がずれる CLS 0.112
-- /hatsuuri/6f8468
+- /hatsuuri/792c6f
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/1daa41
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/45546f
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/1d1ea8
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/f854c7
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/38af5d
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/968706
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/1d0090
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/e7c477
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/530fea
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/d47a17
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/4b5fc7
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hatsuuri/6f8468
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/bb3896
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/8ac040
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/a8adca
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/1d1ea8
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/4f452c
   - 押す「メニュー」 押せない（かぶっている button）
@@ -448,10 +475,6 @@
 - /hatsuuri/7672f4
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/98297d
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/f854c7
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/38af5d
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/485ca0
   - 押す「メニュー」 押せない（かぶっている button）
@@ -481,33 +504,17 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/88902b
   - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/968706
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/1d0090
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/e7c477
-  - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/1a1623
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri/33867f
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/25519c
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/2c930e
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/7f54a8
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/51e1c6
-  - 押す「メニュー」 押せない（かぶっている button）
-- /hatsuuri/9f4eb3
-  - 押す「メニュー」 押せない（かぶっている button）
-- /o/392a5699
-  - 隠れて押せない iPhone・そのほか ← .dsec
   - 押す「メニュー」 押せない（かぶっている button）
 - /o/b6569eda
   - 隠れて押せない iPhone・そのほか ← .dsec
   - 押す「メニュー」 押せない（かぶっている button）
 - /o/bad36a39
+  - 隠れて押せない iPhone・そのほか ← .dsec
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/49258d2c
   - 隠れて押せない iPhone・そのほか ← .dsec
   - 押す「メニュー」 押せない（かぶっている button）
 - /kaiten/20261214-55482d
@@ -540,11 +547,11 @@
   - 押す「その​ほか関東7都県の若い街関東7都県の」 閉じるが押せない #sh ← div.bk
   - 押す「その​ほか関東7都県の世帯住宅地の​値段」 閉じるが押せない #sh ← div.bk
   - 押す「その​ほか東京23区の若い街東京23区の」 閉じるが押せない #sh ← div.bk
-- /o/392a5699
-  - 隠れて押せない iPhone・そのほか ← .dsec
 - /o/b6569eda
   - 隠れて押せない iPhone・そのほか ← .dsec
 - /o/bad36a39
+  - 隠れて押せない iPhone・そのほか ← .dsec
+- /o/49258d2c
   - 隠れて押せない iPhone・そのほか ← .dsec
 - /kaiten/20261214-55482d
   - 隠れて押せない iPhone・そのほか ← .dtx

@@ -1,0 +1,7235 @@
+[
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/",
+  "st": 200,
+  "load": 1586,
+  "er": [],
+  "bad": [],
+  "title": "TOWN NOTE（タウンノート）｜関西の今週末のおでかけ・新しいお店・家と土地の値段",
+  "txt": 1158,
+  "over": 0,
+  "broken": [],
+  "imgs": 21,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 2,
+   "shin": true,
+   "look": "v=40",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 755,
+   "lcp": 1849,
+   "cls": 0.087,
+   "long": 196,
+   "kb": 1458
+  },
+  "clicks": [],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/ima",
+  "st": 200,
+  "load": 986,
+  "er": [],
+  "bad": [],
+  "title": "いまから行ける関西のおでかけ｜近い順・きょう開いている所｜TOWN NOTE",
+  "txt": 1991,
+  "over": 0,
+  "broken": [],
+  "imgs": 23,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 249,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 200,
+   "kb": 1646
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 17
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake",
+  "st": 200,
+  "load": 961,
+  "er": [],
+  "bad": [],
+  "title": "関西おでかけリスト【2026年12月】｜開催中・今週末のイベント（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NO",
+  "txt": 2015,
+  "over": 0,
+  "broken": [],
+  "imgs": 34,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 371,
+   "lcp": 913,
+   "cls": 0.1,
+   "long": 65,
+   "kb": 2179
+  },
+  "clicks": [],
+  "nclick": 20
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/fudosan-list",
+  "st": 200,
+  "load": 932,
+  "er": [],
+  "bad": [],
+  "title": "関西の家と土地の相場｜205の街の売れた値段と地価｜TOWN NOTE",
+  "txt": 1300,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 270,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 134,
+   "kb": 960
+  },
+  "clicks": [],
+  "nclick": 14
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/okaimono",
+  "st": 200,
+  "load": 1049,
+  "er": [],
+  "bad": [],
+  "title": "日用品の値段くらべ（楽天・Yahoo!の送料込み）｜TOWN NOTE",
+  "txt": 4559,
+  "over": 0,
+  "broken": [],
+  "imgs": 80,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 438,
+   "lcp": 753,
+   "cls": 0.112,
+   "long": 233,
+   "kb": 490
+  },
+  "clicks": [
+   {
+    "t": "−27%お米1kgあたり 348円",
+    "bad": [
+     "閉じるが押せない #sh ← div.bk"
+    ],
+    "nav": "",
+    "sheet": true
+   }
+  ],
+  "nclick": 13
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaiten",
+  "st": 200,
+  "load": 2259,
+  "er": [],
+  "bad": [],
+  "title": "関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOTE",
+  "txt": 2829,
+  "over": 0,
+  "broken": [],
+  "imgs": 26,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": "v=14"
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 289,
+   "lcp": 958,
+   "cls": 0.092,
+   "long": 169,
+   "kb": 1486
+  },
+  "clicks": [],
+  "nclick": 20
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/furusato",
+  "st": 200,
+  "load": 1007,
+  "er": [],
+  "bad": [],
+  "title": "ふるさと納税 寄付1万円でもらえる量くらべ（お米・トイレットペーパー・水）｜TOWN NOTE",
+  "txt": 1084,
+  "over": 0,
+  "broken": [],
+  "imgs": 6,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 324,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 43,
+   "kb": 906
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/present",
+  "st": 200,
+  "load": 790,
+  "er": [],
+  "bad": [],
+  "title": "クリスマスプレゼント2026 年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い56品）｜TOWN NOT",
+  "txt": 1971,
+  "over": 0,
+  "broken": [],
+  "imgs": 25,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 266,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 24,
+   "kb": 603
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 12
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/cake",
+  "st": 200,
+  "load": 821,
+  "er": [],
+  "bad": [],
+  "title": "関西のクリスマスケーキ予約の締切2026｜百貨店・人気店の締切日と受け取り日（195件）｜TOWN NOTE",
+  "txt": 2543,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 310,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 33,
+   "kb": 489
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri",
+  "st": 200,
+  "load": 928,
+  "er": [],
+  "bad": [],
+  "title": "関西の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（870店）｜TOWN NOTE",
+  "txt": 1862,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 377,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 65,
+   "kb": 602
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/nenmatsu",
+  "st": 200,
+  "load": 736,
+  "er": [],
+  "bad": [],
+  "title": "関西の年末年始のごみ・役所2026-2027｜最終収集日・年始の開始・粗大ごみ（63市区）｜TOWN NOTE",
+  "txt": 2675,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 236,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 9,
+   "kb": 489
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsumode",
+  "st": 200,
+  "load": 775,
+  "er": [],
+  "bad": [],
+  "title": "関西の初詣2027｜大晦日・三が日の時間と交通規制（30か所）｜TOWN NOTE",
+  "txt": 1269,
+  "over": 0,
+  "broken": [],
+  "imgs": 25,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "阪急電鉄 全線 ← ",
+   "阪神電車 全線 ← .on"
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 230,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 37,
+   "kb": 2504
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 15
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kawaru",
+  "st": 200,
+  "load": 709,
+  "er": [],
+  "bad": [],
+  "title": "関西の道と電車・バスが変わる日 2026-2027｜新しい改札・乗り場の変更・路線の廃止・通行止め（15件）｜TOWN ",
+  "txt": 1842,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 196,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 36,
+   "kb": 489
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 10
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/illumination",
+  "st": 200,
+  "load": 758,
+  "er": [],
+  "bad": [],
+  "title": "関西イルミネーション2026-2027｜開催中・無料・今週末（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE",
+  "txt": 1751,
+  "over": 0,
+  "broken": [],
+  "imgs": 32,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 251,
+   "lcp": 667,
+   "cls": 0.112,
+   "long": 16,
+   "kb": 1867
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/koyo",
+  "st": 200,
+  "load": 723,
+  "er": [],
+  "bad": [],
+  "title": "関西の紅葉2026｜見頃とライトアップ（大阪・京都・兵庫・奈良・滋賀・和歌山）｜TOWN NOTE",
+  "txt": 646,
+  "over": 0,
+  "broken": [],
+  "imgs": 9,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 207,
+   "lcp": 921,
+   "cls": 0.112,
+   "long": 56,
+   "kb": 1065
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 16
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/tomari",
+  "st": 200,
+  "load": 847,
+  "er": [],
+  "bad": [],
+  "title": "泊まりで行く関西のおでかけ｜近くの評価の高い宿つき｜TOWN NOTE",
+  "txt": 1651,
+  "over": 0,
+  "broken": [],
+  "imgs": 20,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 277,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 33,
+   "kb": 1936
+  },
+  "clicks": [],
+  "nclick": 16
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/chika-kansai",
+  "st": 200,
+  "load": 745,
+  "er": [],
+  "bad": [],
+  "title": "関西 地価ランキング2026｜205の市区町村の住宅地（令和8年地価公示）｜TOWN NOTE",
+  "txt": 1974,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 221,
+   "lcp": 0,
+   "cls": 0,
+   "long": 40,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 14
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/ranking",
+  "st": 200,
+  "load": 826,
+  "er": [],
+  "bad": [],
+  "title": "関西まちランキング｜駅・地価・人口の順位を公式の数字で（75本）｜TOWN NOTE",
+  "txt": 2402,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 253,
+   "lcp": 434,
+   "cls": 0.091,
+   "long": 160,
+   "kb": 1040
+  },
+  "clicks": [],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru",
+  "st": 200,
+  "load": 739,
+  "er": [],
+  "bad": [],
+  "title": "家を売る前に｜相場を見る・値段を聞く・大事なこと（関西）｜TOWN NOTE",
+  "txt": 821,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 229,
+   "lcp": 0,
+   "cls": 0,
+   "long": 34,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 17
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/ikura",
+  "st": 200,
+  "load": 676,
+  "er": [],
+  "bad": [],
+  "title": "お家はいくらで売れる？｜関西183の市区の実際に売れた値段から30秒で目安｜TOWN NOTE",
+  "txt": 1249,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 228,
+   "lcp": 458,
+   "cls": 0,
+   "long": 10,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/sagasu",
+  "st": 200,
+  "load": 673,
+  "er": [],
+  "bad": [],
+  "title": "その予算で、どの街に住める？｜関西205の街を実際に売れた値段で｜TOWN NOTE",
+  "txt": 1786,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 211,
+   "lcp": 567,
+   "cls": 0,
+   "long": 37,
+   "kb": 477
+  },
+  "clicks": [],
+  "nclick": 13
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/jikka",
+  "st": 200,
+  "load": 906,
+  "er": [],
+  "bad": [],
+  "title": "関西の実家・空き家ノート｜200の街の売れた相場と、売る・片付け・解体の順番",
+  "txt": 1858,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 340,
+   "lcp": 0,
+   "cls": 0,
+   "long": 37,
+   "kb": 1022
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 10
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaitai",
+  "st": 200,
+  "load": 713,
+  "er": [],
+  "bad": [],
+  "title": "解体・片付けの費用の目安｜30秒で計算・関西の無料見積り相談",
+  "txt": 11427,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 235,
+   "lcp": 0,
+   "cls": 0,
+   "long": 74,
+   "kb": 908
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 9
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaitai-ranking",
+  "st": 200,
+  "load": 853,
+  "er": [],
+  "bad": [],
+  "title": "解体の補助金 上限ランキング 関西35市｜1位は丹波市の160万円【2026年度】",
+  "txt": 12663,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 284,
+   "lcp": 0,
+   "cls": 0,
+   "long": 114,
+   "kb": 1022
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/akiya-ranking",
+  "st": 200,
+  "load": 1102,
+  "er": [],
+  "bad": [],
+  "title": "関西 空き家の割合ランキング｜181の市区町村（2023年 住宅・土地統計調査）",
+  "txt": 1558,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 581,
+   "lcp": 0,
+   "cls": 0,
+   "long": 36,
+   "kb": 477
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 13
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/nesage",
+  "st": 200,
+  "load": 883,
+  "er": [],
+  "bad": [],
+  "title": "本当に安い？｜セールの値段を11月1日からの記録でたしかめる（楽天の日用品）｜TOWN NOTE",
+  "txt": 2482,
+  "over": 0,
+  "broken": [],
+  "imgs": 25,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 338,
+   "lcp": 550,
+   "cls": 0.09,
+   "long": 44,
+   "kb": 674
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaiten-week",
+  "st": 200,
+  "load": 648,
+  "er": [],
+  "bad": [],
+  "title": "今週オープンのお店（12/13〜12/19）｜関西の新しいお店35店｜TOWN NOTE",
+  "txt": 3478,
+  "over": 0,
+  "broken": [],
+  "imgs": 22,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 200,
+   "lcp": 0,
+   "cls": 0.092,
+   "long": 24,
+   "kb": 488
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 9
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/moushikomi",
+  "st": 200,
+  "load": 736,
+  "er": [],
+  "bad": [],
+  "title": "売却・査定のお申し込み｜TOWN NOTE",
+  "txt": 602,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 231,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 1022
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/koe",
+  "st": 200,
+  "load": 741,
+  "er": [],
+  "bad": [],
+  "title": "リクエスト・感想を送る｜TOWN NOTE",
+  "txt": 541,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 268,
+   "lcp": 0,
+   "cls": 0,
+   "long": 12,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/privacy",
+  "st": 200,
+  "load": 715,
+  "er": [],
+  "bad": [],
+  "title": "プライバシーポリシーと広告について｜TOWN NOTE",
+  "txt": 1900,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 355,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 1175
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/about",
+  "st": 200,
+  "load": 692,
+  "er": [],
+  "bad": [],
+  "title": "運営者情報｜TOWN NOTE",
+  "txt": 883,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 269,
+   "lcp": 0,
+   "cls": 0,
+   "long": 28,
+   "kb": 948
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/contact",
+  "st": 200,
+  "load": 669,
+  "er": [],
+  "bad": [],
+  "title": "お問い合わせ｜TOWN NOTE",
+  "txt": 462,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 261,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 1175
+  },
+  "clicks": [],
+  "nclick": 2
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/christmas",
+  "st": 200,
+  "load": 793,
+  "er": [],
+  "bad": [],
+  "title": "関西のクリスマスマーケット・クリスマスの催し2026｜期間・時間・入場料（31か所）｜TOWN NOTE",
+  "txt": 2690,
+  "over": 0,
+  "broken": [],
+  "imgs": 7,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 180,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 140,
+   "kb": 813
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/toshikoshi",
+  "st": 200,
+  "load": 722,
+  "er": [],
+  "bad": [],
+  "title": "関西の除夜の鐘・年越しカウントダウン2026-2027｜12/31の時間・人数・料金（38か所）｜TOWN NOTE",
+  "txt": 2213,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 210,
+   "lcp": 0,
+   "cls": 0.112,
+   "long": 38,
+   "kb": 1035
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/otoku",
+  "st": 200,
+  "load": 684,
+  "er": [],
+  "bad": [],
+  "title": "お得まとめ｜セール・値下がり・ふるさと納税・宿の入口｜TOWN NOTE",
+  "txt": 406,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 149,
+   "lcp": 0,
+   "cls": 0,
+   "long": 94,
+   "kb": 908
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-osaka",
+  "st": 200,
+  "load": 788,
+  "er": [],
+  "bad": [],
+  "title": "大阪のおでかけ・イベント（大阪府）｜開催中・今週末｜TOWN NOTE",
+  "txt": 1938,
+  "over": 0,
+  "broken": [],
+  "imgs": 34,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 243,
+   "lcp": 644,
+   "cls": 0.112,
+   "long": 40,
+   "kb": 2588
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-kyoto",
+  "st": 200,
+  "load": 811,
+  "er": [],
+  "bad": [],
+  "title": "京都のおでかけ・イベント（京都府）｜開催中・今週末｜TOWN NOTE",
+  "txt": 1760,
+  "over": 0,
+  "broken": [],
+  "imgs": 27,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 237,
+   "lcp": 903,
+   "cls": 0.1,
+   "long": 75,
+   "kb": 1684
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-hyogo",
+  "st": 200,
+  "load": 885,
+  "er": [],
+  "bad": [],
+  "title": "兵庫のおでかけ・イベント（兵庫県）｜開催中・今週末｜TOWN NOTE",
+  "txt": 1835,
+  "over": 0,
+  "broken": [],
+  "imgs": 29,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 340,
+   "lcp": 731,
+   "cls": 0.112,
+   "long": 29,
+   "kb": 1917
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-nara",
+  "st": 200,
+  "load": 951,
+  "er": [],
+  "bad": [],
+  "title": "奈良のおでかけ・イベント（奈良県）｜開催中・今週末｜TOWN NOTE",
+  "txt": 869,
+  "over": 0,
+  "broken": [],
+  "imgs": 16,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 386,
+   "lcp": 1054,
+   "cls": 0.1,
+   "long": 39,
+   "kb": 1138
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-shiga",
+  "st": 200,
+  "load": 880,
+  "er": [],
+  "bad": [],
+  "title": "滋賀のおでかけ・イベント（滋賀県）｜開催中・今週末｜TOWN NOTE",
+  "txt": 1420,
+  "over": 0,
+  "broken": [],
+  "imgs": 19,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 367,
+   "lcp": 736,
+   "cls": 0.1,
+   "long": 9,
+   "kb": 1359
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/odekake-wakayama",
+  "st": 200,
+  "load": 1228,
+  "er": [],
+  "bad": [],
+  "title": "和歌山のおでかけ・イベント（和歌山県）｜開催中・今週末｜TOWN NOTE",
+  "txt": 1326,
+  "over": 0,
+  "broken": [],
+  "imgs": 21,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 331,
+   "lcp": 1333,
+   "cls": 0.112,
+   "long": 51,
+   "kb": 1209
+  },
+  "clicks": [],
+  "nclick": 19
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-akiya-3000",
+  "st": 200,
+  "load": 911,
+  "er": [],
+  "bad": [],
+  "title": "相続した空き家を売ると3,000万円まで差し引ける特例｜2027年末まで・大阪・兵庫の確認書の窓口",
+  "txt": 1722,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 256,
+   "lcp": 0,
+   "cls": 0,
+   "long": 107,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-h2211cd",
+  "st": 200,
+  "load": 696,
+  "er": [],
+  "bad": [],
+  "title": "夙川駅のまわりの土地の値段 2026｜住宅地1㎡ 45.0万円・1年で+4.4%｜家を売る前に",
+  "txt": 1746,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 202,
+   "lcp": 0,
+   "cls": 0,
+   "long": 18,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-h9a95f9",
+  "st": 200,
+  "load": 716,
+  "er": [],
+  "bad": [],
+  "title": "垂水駅のまわりの土地の値段 2026｜住宅地1㎡ 18.7万円・1年で+3.3%｜家を売る前に",
+  "txt": 2000,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 190,
+   "lcp": 0,
+   "cls": 0,
+   "long": 4,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-o64e63a",
+  "st": 200,
+  "load": 714,
+  "er": [],
+  "bad": [],
+  "title": "藤井寺駅のまわりの土地の値段 2026｜住宅地1㎡ 10.1万円・1年で+0.7%｜家を売る前に",
+  "txt": 1962,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 164,
+   "lcp": 0,
+   "cls": 0,
+   "long": 45,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-o94eb00",
+  "st": 200,
+  "load": 696,
+  "er": [],
+  "bad": [],
+  "title": "高槻駅のまわりの土地の値段 2026｜住宅地1㎡ 19.3万円・1年で+5.6%｜家を売る前に",
+  "txt": 1711,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 187,
+   "lcp": 0,
+   "cls": 0,
+   "long": 18,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-o9fb9c3",
+  "st": 200,
+  "load": 693,
+  "er": [],
+  "bad": [],
+  "title": "北野田駅のまわりの土地の値段 2026｜住宅地1㎡ 12.2万円・1年で+4.0%｜家を売る前に",
+  "txt": 1979,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 158,
+   "lcp": 0,
+   "cls": 0,
+   "long": 26,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-eki-ocea69e",
+  "st": 200,
+  "load": 732,
+  "er": [],
+  "bad": [],
+  "title": "池田駅のまわりの土地の値段 2026｜住宅地1㎡ 21.1万円・1年で+2.4%｜家を売る前に",
+  "txt": 1680,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 194,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-kaitai-shimekiri",
+  "st": 200,
+  "load": 680,
+  "er": [],
+  "bad": [],
+  "title": "大阪・兵庫 解体の補助金 締め切り一覧 2026年度｜受付中の市とあと何日",
+  "txt": 3661,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 213,
+   "lcp": 0,
+   "cls": 0,
+   "long": 32,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-kouken",
+  "st": 200,
+  "load": 743,
+  "er": [],
+  "bad": [],
+  "title": "親が認知症で家を売るには｜成年後見と家庭裁判所の許可・大阪と兵庫の担当の裁判所",
+  "txt": 2202,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 194,
+   "lcp": 0,
+   "cls": 0,
+   "long": 27,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 8
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/uru-nagaya",
+  "st": 200,
+  "load": 675,
+  "er": [],
+  "bad": [],
+  "title": "長屋（連棟住宅）を売る・切り離して解体する｜大阪・兵庫の補助と3つの道",
+  "txt": 1477,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 168,
+   "lcp": 0,
+   "cls": 0,
+   "long": 49,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha",
+  "st": 200,
+  "load": 730,
+  "er": [],
+  "bad": [],
+  "title": "業者さま・士業の先生方へ｜関西の動かしにくい不動産のご相談｜TOWN NOTE",
+  "txt": 1063,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 217,
+   "lcp": 0,
+   "cls": 0,
+   "long": 1,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha-jikka",
+  "st": 200,
+  "load": 675,
+  "er": [],
+  "bad": [],
+  "title": "相続した実家・残置物のある家のご相談（関西）｜TOWN NOTE",
+  "txt": 1735,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 194,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha-kyoyu",
+  "st": 200,
+  "load": 736,
+  "er": [],
+  "bad": [],
+  "title": "共有持分・相続人が大勢いる不動産のご相談（関西）｜TOWN NOTE",
+  "txt": 1688,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 217,
+   "lcp": 0,
+   "cls": 0,
+   "long": 27,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha-saikenchiku",
+  "st": 200,
+  "load": 697,
+  "er": [],
+  "bad": [],
+  "title": "再建築不可・接道が狭い家と土地のご相談（関西）｜TOWN NOTE",
+  "txt": 1771,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 202,
+   "lcp": 0,
+   "cls": 0,
+   "long": 17,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha-shakuchi",
+  "st": 200,
+  "load": 737,
+  "er": [],
+  "bad": [],
+  "title": "借地権・底地のご相談（関西）｜TOWN NOTE",
+  "txt": 1641,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 222,
+   "lcp": 0,
+   "cls": 0,
+   "long": 27,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/gyosha-urenokori",
+  "st": 200,
+  "load": 681,
+  "er": [],
+  "bad": [],
+  "title": "売りに出しても売れない家と土地のご相談（関西）｜TOWN NOTE",
+  "txt": 1648,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 210,
+   "lcp": 0,
+   "cls": 0,
+   "long": 49,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/c869bb",
+  "st": 200,
+  "load": 721,
+  "er": [],
+  "bad": [],
+  "title": "大丸神戸店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 804,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 243,
+   "lcp": 0,
+   "cls": 0,
+   "long": 5,
+   "kb": 544
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/16f7a5",
+  "st": 200,
+  "load": 797,
+  "er": [],
+  "bad": [],
+  "title": "大丸京都店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 904,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 283,
+   "lcp": 0,
+   "cls": 0,
+   "long": 26,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/65646c",
+  "st": 200,
+  "load": 720,
+  "er": [],
+  "bad": [],
+  "title": "阪神梅田本店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1000,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 252,
+   "lcp": 0,
+   "cls": 0,
+   "long": 12,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/b50ac1",
+  "st": 200,
+  "load": 720,
+  "er": [],
+  "bad": [],
+  "title": "大丸梅田店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 878,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 235,
+   "lcp": 0,
+   "cls": 0,
+   "long": 16,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/7c72a4",
+  "st": 200,
+  "load": 793,
+  "er": [],
+  "bad": [],
+  "title": "あべのハルカス近鉄本店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1017,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 336,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/4e570e",
+  "st": 200,
+  "load": 741,
+  "er": [],
+  "bad": [],
+  "title": "泉北高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1035,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 271,
+   "lcp": 0,
+   "cls": 0,
+   "long": 21,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/02f8c6",
+  "st": 200,
+  "load": 764,
+  "er": [],
+  "bad": [],
+  "title": "阪急うめだ本店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1193,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 273,
+   "lcp": 0,
+   "cls": 0,
+   "long": 12,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/adb360",
+  "st": 200,
+  "load": 783,
+  "er": [],
+  "bad": [],
+  "title": "神戸阪急の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 908,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 284,
+   "lcp": 0,
+   "cls": 0,
+   "long": 17,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/81a685",
+  "st": 200,
+  "load": 755,
+  "er": [],
+  "bad": [],
+  "title": "西宮阪急の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 1076,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 251,
+   "lcp": 0,
+   "cls": 0,
+   "long": 3,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/5bf67c",
+  "st": 200,
+  "load": 732,
+  "er": [],
+  "bad": [],
+  "title": "大阪高島屋の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 964,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 264,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/0b9251",
+  "st": 200,
+  "load": 637,
+  "er": [],
+  "bad": [],
+  "title": "京都高島屋（百貨店）の初売り2027はいつ？元日の営業・福袋・閉店時刻｜京都府｜TOWN NOTE",
+  "txt": 915,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 155,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/f11faa",
+  "st": 200,
+  "load": 625,
+  "er": [],
+  "bad": [],
+  "title": "Sghr 淀屋橋店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1015,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 148,
+   "lcp": 0,
+   "cls": 0,
+   "long": 22,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/1ad51b",
+  "st": 200,
+  "load": 692,
+  "er": [],
+  "bad": [],
+  "title": "高槻阪急スクエアの初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 1060,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 167,
+   "lcp": 0,
+   "cls": 0,
+   "long": 9,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/5f85fb",
+  "st": 200,
+  "load": 614,
+  "er": [],
+  "bad": [],
+  "title": "パンジョの初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 985,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 150,
+   "lcp": 0,
+   "cls": 0,
+   "long": 23,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/bc6c2d",
+  "st": 200,
+  "load": 638,
+  "er": [],
+  "bad": [],
+  "title": "ミント神戸の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 973,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 157,
+   "lcp": 0,
+   "cls": 0,
+   "long": 12,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/d4120a",
+  "st": 200,
+  "load": 786,
+  "er": [],
+  "bad": [],
+  "title": "ピエール・エルメ・パリ ディアモール大阪の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府大",
+  "txt": 782,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 267,
+   "lcp": 0,
+   "cls": 0,
+   "long": 28,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/08ed60",
+  "st": 200,
+  "load": 703,
+  "er": [],
+  "bad": [],
+  "title": "ピエール・エルメ・パリ 神戸さんちかの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県神戸市",
+  "txt": 792,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 249,
+   "lcp": 0,
+   "cls": 0,
+   "long": 6,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/f8dc63",
+  "st": 200,
+  "load": 743,
+  "er": [],
+  "bad": [],
+  "title": "りんくうプレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN",
+  "txt": 923,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 275,
+   "lcp": 0,
+   "cls": 0,
+   "long": 7,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/75c911",
+  "st": 200,
+  "load": 739,
+  "er": [],
+  "bad": [],
+  "title": "神戸三田プレミアム・アウトレットの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN",
+  "txt": 874,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 248,
+   "lcp": 0,
+   "cls": 0,
+   "long": 20,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/0d3d0b",
+  "st": 200,
+  "load": 633,
+  "er": [],
+  "bad": [],
+  "title": "カインズの初売り2027はいつ？元日の営業・福袋・閉店時刻｜全国｜TOWN NOTE",
+  "txt": 666,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 131,
+   "lcp": 0,
+   "cls": 0,
+   "long": 26,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/a37529",
+  "st": 200,
+  "load": 744,
+  "er": [],
+  "bad": [],
+  "title": "イオンモールKYOTOの初売り2027はいつ？元日の営業・福袋・閉店時刻｜京都府｜TOWN NOTE",
+  "txt": 850,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 261,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/172475",
+  "st": 200,
+  "load": 727,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール京都桂川の初売り2027はいつ？元日の営業・福袋・閉店時刻｜京都府｜TOWN NOTE",
+  "txt": 816,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 263,
+   "lcp": 0,
+   "cls": 0,
+   "long": 3,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/fe33c9",
+  "st": 200,
+  "load": 779,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール京都五条の初売り2027はいつ？元日の営業・福袋・閉店時刻｜京都府｜TOWN NOTE",
+  "txt": 823,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 285,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/82ffb7",
+  "st": 200,
+  "load": 679,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール四條畷の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 925,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 245,
+   "lcp": 0,
+   "cls": 0,
+   "long": 352,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/96fb66",
+  "st": 200,
+  "load": 736,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール草津の初売り2027はいつ？元日の営業・福袋・閉店時刻｜滋賀県｜TOWN NOTE",
+  "txt": 814,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 233,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/386dbd",
+  "st": 200,
+  "load": 712,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール大和郡山の初売り2027はいつ？元日の営業・福袋・閉店時刻｜奈良県｜TOWN NOTE",
+  "txt": 766,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 240,
+   "lcp": 0,
+   "cls": 0,
+   "long": 59,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/47e048",
+  "st": 200,
+  "load": 747,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール橿原の初売り2027はいつ？元日の営業・福袋・閉店時刻｜奈良県｜TOWN NOTE",
+  "txt": 828,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 288,
+   "lcp": 0,
+   "cls": 0,
+   "long": 4,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/2433fd",
+  "st": 200,
+  "load": 612,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール堺北花田の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 938,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 149,
+   "lcp": 0,
+   "cls": 0,
+   "long": 92,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/badf2e",
+  "st": 200,
+  "load": 743,
+  "er": [],
+  "bad": [],
+  "title": "ららぽーと堺の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 923,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 267,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/3ddd96",
+  "st": 200,
+  "load": 594,
+  "er": [],
+  "bad": [],
+  "title": "三井アウトレットパーク 滋賀竜王の初売り2027はいつ？元日の営業・福袋・閉店時刻｜滋賀県｜TOWN NOTE",
+  "txt": 828,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 132,
+   "lcp": 0,
+   "cls": 0,
+   "long": 52,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/b38b5c",
+  "st": 200,
+  "load": 698,
+  "er": [],
+  "bad": [],
+  "title": "なんばマルイの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 877,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 211,
+   "lcp": 0,
+   "cls": 0,
+   "long": 4,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/5fd3de",
+  "st": 200,
+  "load": 652,
+  "er": [],
+  "bad": [],
+  "title": "神戸マルイの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 860,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 147,
+   "lcp": 0,
+   "cls": 0,
+   "long": 28,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/b5b4b1",
+  "st": 200,
+  "load": 650,
+  "er": [],
+  "bad": [],
+  "title": "みのおキューズモールの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 798,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 170,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/7a6731",
+  "st": 200,
+  "load": 696,
+  "er": [],
+  "bad": [],
+  "title": "洛北阪急スクエアの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 843,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 198,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/407f03",
+  "st": 200,
+  "load": 670,
+  "er": [],
+  "bad": [],
+  "title": "藤井大丸（公式掲載の営業店舗）の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN ",
+  "txt": 877,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 191,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/07f2c7",
+  "st": 200,
+  "load": 641,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール神戸南の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 897,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 141,
+   "lcp": 0,
+   "cls": 0,
+   "long": 23,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/87b35b",
+  "st": 200,
+  "load": 663,
+  "er": [],
+  "bad": [],
+  "title": "イオンモール加西北条の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 882,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 174,
+   "lcp": 0,
+   "cls": 0,
+   "long": 8,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/f3cdec",
+  "st": 200,
+  "load": 659,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 奈良本店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜奈良県｜TOWN NOTE",
+  "txt": 861,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 172,
+   "lcp": 0,
+   "cls": 0,
+   "long": 21,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/e9abee",
+  "st": 200,
+  "load": 702,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 真美ヶ丘店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜奈良県｜TOWN NOTE",
+  "txt": 865,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 194,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/6f5df5",
+  "st": 200,
+  "load": 672,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 富雄南店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜奈良県｜TOWN NOTE",
+  "txt": 861,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 154,
+   "lcp": 0,
+   "cls": 0,
+   "long": 20,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/f40b7c",
+  "st": 200,
+  "load": 674,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 心斎橋店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 923,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 188,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/4d3718",
+  "st": 200,
+  "load": 652,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 東大阪店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 923,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 146,
+   "lcp": 0,
+   "cls": 0,
+   "long": 22,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/70eb44",
+  "st": 200,
+  "load": 673,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 寝屋川店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 923,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 177,
+   "lcp": 0,
+   "cls": 0,
+   "long": 15,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/55734f",
+  "st": 200,
+  "load": 705,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 箕面店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜大阪府｜TOWN NOTE",
+  "txt": 918,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 209,
+   "lcp": 0,
+   "cls": 0,
+   "long": 29,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/d0e789",
+  "st": 200,
+  "load": 711,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 伊丹店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 895,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 194,
+   "lcp": 0,
+   "cls": 0,
+   "long": 13,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/9c9bbf",
+  "st": 200,
+  "load": 657,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 中山寺店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜兵庫県｜TOWN NOTE",
+  "txt": 900,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 161,
+   "lcp": 0,
+   "cls": 0,
+   "long": 23,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/a3a05e",
+  "st": 200,
+  "load": 669,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 松井山手店の初売り2027はいつ？元日の営業・福袋・閉店時刻｜京都府｜TOWN NOTE",
+  "txt": 877,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 192,
+   "lcp": 0,
+   "cls": 0,
+   "long": 14,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/1c2ec6",
+  "st": 200,
+  "load": 671,
+  "er": [],
+  "bad": [],
+  "title": "あべのキューズモールの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 925,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 172,
+   "lcp": 0,
+   "cls": 0,
+   "long": 29,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/09e462",
+  "st": 200,
+  "load": 702,
+  "er": [],
+  "bad": [],
+  "title": "なんばパークスの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 919,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 196,
+   "lcp": 0,
+   "cls": 0,
+   "long": 17,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/fe8381",
+  "st": 200,
+  "load": 646,
+  "er": [],
+  "bad": [],
+  "title": "なんばCITYの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 919,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 172,
+   "lcp": 0,
+   "cls": 0,
+   "long": 14,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/651cab",
+  "st": 200,
+  "load": 671,
+  "er": [],
+  "bad": [],
+  "title": "千里阪急の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 915,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 187,
+   "lcp": 0,
+   "cls": 0,
+   "long": 3,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/8eb9d9",
+  "st": 200,
+  "load": 596,
+  "er": [],
+  "bad": [],
+  "title": "あまがさきキューズモールの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOT",
+  "txt": 927,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 132,
+   "lcp": 0,
+   "cls": 0,
+   "long": 58,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/82cbe1",
+  "st": 200,
+  "load": 614,
+  "er": [],
+  "bad": [],
+  "title": "ならファミリーの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜奈良県｜TOWN NOTE",
+  "txt": 759,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 159,
+   "lcp": 0,
+   "cls": 0,
+   "long": 2,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/61ff4d",
+  "st": 200,
+  "load": 640,
+  "er": [],
+  "bad": [],
+  "title": "プレンティの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 847,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 166,
+   "lcp": 0,
+   "cls": 0,
+   "long": 35,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/c12817",
+  "st": 200,
+  "load": 642,
+  "er": [],
+  "bad": [],
+  "title": "フォレオ大津一里山の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜滋賀県｜TOWN NOTE",
+  "txt": 832,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 166,
+   "lcp": 0,
+   "cls": 0,
+   "long": 7,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/e5644e",
+  "st": 200,
+  "load": 739,
+  "er": [],
+  "bad": [],
+  "title": "天王寺ミオの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 770,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 171,
+   "lcp": 0,
+   "cls": 0,
+   "long": 21,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/ab7567",
+  "st": 200,
+  "load": 608,
+  "er": [],
+  "bad": [],
+  "title": "ピオレ姫路の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 758,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 159,
+   "lcp": 0,
+   "cls": 0,
+   "long": 5,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/25e9aa",
+  "st": 200,
+  "load": 660,
+  "er": [],
+  "bad": [],
+  "title": "ハンズ心斎橋店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 887,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 199,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/73746c",
+  "st": 200,
+  "load": 668,
+  "er": [],
+  "bad": [],
+  "title": "ハンズ京都店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 833,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 212,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/d806b3",
+  "st": 200,
+  "load": 1018,
+  "er": [],
+  "bad": [],
+  "title": "ハンズ江坂店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 874,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 559,
+   "lcp": 0,
+   "cls": 0,
+   "long": 47,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/2f75e2",
+  "st": 200,
+  "load": 606,
+  "er": [],
+  "bad": [],
+  "title": "ハンズ枚方モール店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 884,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 166,
+   "lcp": 0,
+   "cls": 0,
+   "long": 8,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/aceda9",
+  "st": 200,
+  "load": 632,
+  "er": [],
+  "bad": [],
+  "title": "ハンズあべのキューズモール店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN N",
+  "txt": 917,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 150,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/37d791",
+  "st": 200,
+  "load": 643,
+  "er": [],
+  "bad": [],
+  "title": "プラグス マーケット近鉄橿原店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜奈良県｜TOWN ",
+  "txt": 855,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 170,
+   "lcp": 0,
+   "cls": 0,
+   "long": 4,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/07d64c",
+  "st": 200,
+  "load": 604,
+  "er": [],
+  "bad": [],
+  "title": "京都ロフト（ミーナ京都内）の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NO",
+  "txt": 887,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 149,
+   "lcp": 0,
+   "cls": 0,
+   "long": 18,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/576686",
+  "st": 200,
+  "load": 621,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ グラングリーン大阪店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TO",
+  "txt": 927,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 159,
+   "lcp": 0,
+   "cls": 0,
+   "long": 12,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/72236d",
+  "st": 200,
+  "load": 571,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ クオーツ心斎橋店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN",
+  "txt": 936,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 128,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/81d858",
+  "st": 200,
+  "load": 638,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ 大阪タカシマヤ店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN",
+  "txt": 930,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 168,
+   "lcp": 0,
+   "cls": 0,
+   "long": 3,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/c65243",
+  "st": 200,
+  "load": 635,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ 京都髙島屋S.C.店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TO",
+  "txt": 899,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 148,
+   "lcp": 0,
+   "cls": 0,
+   "long": 88,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/dce9bb",
+  "st": 200,
+  "load": 621,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ 京都 祇園店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN N",
+  "txt": 748,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 157,
+   "lcp": 0,
+   "cls": 0,
+   "long": 2,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/e55753",
+  "st": 200,
+  "load": 797,
+  "er": [],
+  "bad": [],
+  "title": "フォーナインズ 神戸阪急店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NO",
+  "txt": 886,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 314,
+   "lcp": 0,
+   "cls": 0,
+   "long": 18,
+   "kb": 474
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/02d1ac",
+  "st": 200,
+  "load": 671,
+  "er": [],
+  "bad": [],
+  "title": "松栄堂 京都本店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 864,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 188,
+   "lcp": 0,
+   "cls": 0,
+   "long": 365,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/93dbe5",
+  "st": 200,
+  "load": 683,
+  "er": [],
+  "bad": [],
+  "title": "近鉄百貨店 生駒店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜奈良県｜TOWN NOTE",
+  "txt": 693,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 165,
+   "lcp": 0,
+   "cls": 0,
+   "long": 18,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/4e3af4",
+  "st": 200,
+  "load": 624,
+  "er": [],
+  "bad": [],
+  "title": "大丸須磨店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 747,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 166,
+   "lcp": 0,
+   "cls": 0,
+   "long": 6,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/d5b6b8",
+  "st": 200,
+  "load": 637,
+  "er": [],
+  "bad": [],
+  "title": "大丸心斎橋店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 778,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 167,
+   "lcp": 0,
+   "cls": 0,
+   "long": 14,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/bd36b4",
+  "st": 200,
+  "load": 751,
+  "er": [],
+  "bad": [],
+  "title": "ピエール・エルメ・パリ ジェイアール京都伊勢丹店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜",
+  "txt": 997,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 207,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/138f72",
+  "st": 200,
+  "load": 632,
+  "er": [],
+  "bad": [],
+  "title": "ビオラル エキマルシェ大阪店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN N",
+  "txt": 929,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 134,
+   "lcp": 0,
+   "cls": 0,
+   "long": 15,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/04fd55",
+  "st": 200,
+  "load": 643,
+  "er": [],
+  "bad": [],
+  "title": "ライフ セブンパーク天美店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NO",
+  "txt": 926,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 154,
+   "lcp": 0,
+   "cls": 0,
+   "long": 10,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/183972",
+  "st": 200,
+  "load": 651,
+  "er": [],
+  "bad": [],
+  "title": "枚方T-SITEの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 801,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 158,
+   "lcp": 0,
+   "cls": 0,
+   "long": 36,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/81800a",
+  "st": 200,
+  "load": 611,
+  "er": [],
+  "bad": [],
+  "title": "伊丹ショッピングデパートの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOT",
+  "txt": 740,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 175,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/b696d9",
+  "st": 200,
+  "load": 714,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 本店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 849,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 183,
+   "lcp": 0,
+   "cls": 0,
+   "long": 34,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/1d5e64",
+  "st": 200,
+  "load": 1041,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 平等院店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 916,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 163,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/ee2e1c",
+  "st": 200,
+  "load": 669,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 京都店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 881,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 138,
+   "lcp": 0,
+   "cls": 0,
+   "long": 45,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/25ceb5",
+  "st": 200,
+  "load": 1010,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 ジェイアール京都伊勢丹店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜T",
+  "txt": 896,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 159,
+   "lcp": 0,
+   "cls": 0,
+   "long": 0,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/61064e",
+  "st": 200,
+  "load": 661,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 四条店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府｜TOWN NOTE",
+  "txt": 862,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 165,
+   "lcp": 0,
+   "cls": 0,
+   "long": 16,
+   "kb": 905
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/0657d0",
+  "st": 200,
+  "load": 646,
+  "er": [],
+  "bad": [],
+  "title": "中村藤吉本店 大阪店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TOWN NOTE",
+  "txt": 896,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 210,
+   "lcp": 0,
+   "cls": 0,
+   "long": 8,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/9aabe4",
+  "st": 200,
+  "load": 641,
+  "er": [],
+  "bad": [],
+  "title": "京だんご 藤菜美 ジェイアール京都伊勢丹店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜京都府",
+  "txt": 928,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 156,
+   "lcp": 0,
+   "cls": 0,
+   "long": 24,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 4
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/ee7633",
+  "st": 200,
+  "load": 624,
+  "er": [],
+  "bad": [],
+  "title": "三宮オーパの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 841,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 175,
+   "lcp": 0,
+   "cls": 0,
+   "long": 1,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/f2a62c",
+  "st": 200,
+  "load": 1013,
+  "er": [],
+  "bad": [],
+  "title": "セントラルスクエア ららぽーと門真店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TO",
+  "txt": 944,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 523,
+   "lcp": 0,
+   "cls": 0,
+   "long": 19,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/c0a6cd",
+  "st": 200,
+  "load": 622,
+  "er": [],
+  "bad": [],
+  "title": "ビオラル さんちか店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NOTE",
+  "txt": 880,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 170,
+   "lcp": 0,
+   "cls": 0,
+   "long": 1,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/e9b81a",
+  "st": 200,
+  "load": 639,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ 百花近鉄生駒店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜奈良県｜TOW",
+  "txt": 857,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 164,
+   "lcp": 0,
+   "cls": 0,
+   "long": 8,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/17eee5",
+  "st": 200,
+  "load": 636,
+  "er": [],
+  "bad": [],
+  "title": "ファーストステージ ならファミリー店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜奈良県｜TO",
+  "txt": 871,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 176,
+   "lcp": 0,
+   "cls": 0,
+   "long": 11,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/b46350",
+  "st": 200,
+  "load": 687,
+  "er": [],
+  "bad": [],
+  "title": "ボークス 神戸ショールームの年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜兵庫県｜TOWN NO",
+  "txt": 885,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 187,
+   "lcp": 0,
+   "cls": 0,
+   "long": 7,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/hatsuuri/bb2752",
+  "st": 200,
+  "load": 726,
+  "er": [],
+  "bad": [],
+  "title": "銀座ダイヤモンドシライシ 心斎橋本店の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜大阪府｜TO",
+  "txt": 933,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 195,
+   "lcp": 0,
+   "cls": 0,
+   "long": 3,
+   "kb": 588
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 5
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/o/bb0c8bb4",
+  "st": 200,
+  "load": 669,
+  "er": [],
+  "bad": [],
+  "title": "シガラキ・ニューウェーブ 2026｜時間・料金・日程・場所（滋賀県甲賀市）｜TOWN NOTE",
+  "txt": 1872,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 187,
+   "lcp": 869,
+   "cls": 0,
+   "long": 26,
+   "kb": 635
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/o/3fbd78a5",
+  "st": 200,
+  "load": 767,
+  "er": [],
+  "bad": [],
+  "title": "ナゾトキイベント「ぐわ兵衛とアソビ帝国」 2026｜料金・日程・場所・アクセス（大阪府堺市西区）｜TOWN NOTE",
+  "txt": 1701,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 224,
+   "lcp": 766,
+   "cls": 0,
+   "long": 44,
+   "kb": 708
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/o/9863c9fc",
+  "st": 200,
+  "load": 640,
+  "er": [],
+  "bad": [],
+  "title": "PINGU meets アドベンチャーワールド 2026｜時間・料金・日程・場所（和歌山県白浜町）｜TOWN NOTE",
+  "txt": 2072,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 182,
+   "lcp": 803,
+   "cls": 0,
+   "long": 370,
+   "kb": 632
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 6
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaiten/20261215-ebf859",
+  "st": 200,
+  "load": 1194,
+  "er": [],
+  "bad": [],
+  "title": "赤坂うまや グランフロント大阪はいつ開店？12月15日オープン｜大阪市の場所・時間",
+  "txt": 1809,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 177,
+   "lcp": 667,
+   "cls": 0,
+   "long": 164,
+   "kb": 714
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaiten/20261215-019f38",
+  "st": 200,
+  "load": 1059,
+  "er": [],
+  "bad": [],
+  "title": "バーガーキング イオン加古川店はいつ開店？12月15日オープン｜兵庫県加古川市の場所・時間",
+  "txt": 1491,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 180,
+   "lcp": 359,
+   "cls": 0,
+   "long": 78,
+   "kb": 492
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaiten/20261215-1025cc",
+  "st": 200,
+  "load": 1231,
+  "er": [],
+  "bad": [],
+  "title": "ジモティースポット京都伏見店はいつ開店？12月15日オープン｜京都市の場所・時間",
+  "txt": 1550,
+  "over": 0,
+  "broken": [],
+  "imgs": 2,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [
+   "iPhone・そのほか ← "
+  ],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 215,
+   "lcp": 639,
+   "cls": 0,
+   "long": 75,
+   "kb": 606
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 7
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/jikka/shindan",
+  "st": 200,
+  "load": 647,
+  "er": [],
+  "bad": [],
+  "title": "実家・空き家の3問診断｜TOWN NOTE",
+  "txt": 353,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 224,
+   "lcp": 1096,
+   "cls": 0,
+   "long": 80,
+   "kb": 475
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 9
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/jikka/osaka-01",
+  "st": 200,
+  "load": 924,
+  "er": [],
+  "bad": [],
+  "title": "大阪市都島区の実家・空き家｜空き家率17.0%・売る・片付け・解体の前に（売れた相場と順番）",
+  "txt": 2926,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 402,
+   "lcp": 0,
+   "cls": 0,
+   "long": 62,
+   "kb": 1018
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/jikka/osaka-02",
+  "st": 200,
+  "load": 713,
+  "er": [],
+  "bad": [],
+  "title": "大阪市東成区の実家・空き家｜空き家率14.8%・売る・片付け・解体の前に（売れた相場と順番）",
+  "txt": 2926,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 207,
+   "lcp": 0,
+   "cls": 0,
+   "long": 106,
+   "kb": 476
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 3
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/machi/osaka-24",
+  "st": 200,
+  "load": 659,
+  "er": [],
+  "bad": [],
+  "title": "大阪市浪速区の地価と土地売却・一軒家の相場 2026｜住宅地は+10.9%｜家を売る前に",
+  "txt": 1640,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 216,
+   "lcp": 289,
+   "cls": 0.018,
+   "long": 27,
+   "kb": 506
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/machi/osaka-22",
+  "st": 200,
+  "load": 698,
+  "er": [],
+  "bad": [],
+  "title": "大阪市西区の地価と土地売却・一軒家の相場 2026｜住宅地は+10.5%｜家を売る前に",
+  "txt": 1628,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 206,
+   "lcp": 264,
+   "cls": 0.029,
+   "long": 27,
+   "kb": 438
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/machi/osaka-19",
+  "st": 200,
+  "load": 1039,
+  "er": [],
+  "bad": [],
+  "title": "大阪市北区の地価と土地売却・一軒家の相場 2026｜住宅地は+9.2%｜家を売る前に",
+  "txt": 1626,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": false,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 212,
+   "lcp": 631,
+   "cls": 0.02,
+   "long": 14,
+   "kb": 505
+  },
+  "clicks": [],
+  "nclick": 11
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaitai-tamba",
+  "st": 200,
+  "load": 712,
+  "er": [],
+  "bad": [],
+  "title": "丹波市の解体の補助金 2026年度｜上限160万円・条件と受付の状況、費用の目安",
+  "txt": 3144,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 209,
+   "lcp": 0,
+   "cls": 0,
+   "long": 114,
+   "kb": 475
+  },
+  "clicks": [],
+  "nclick": 14
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaitai-neyagawa",
+  "st": 200,
+  "load": 812,
+  "er": [],
+  "bad": [],
+  "title": "寝屋川市の解体の補助金 2026年度｜上限50万円・条件と受付の状況、費用の目安",
+  "txt": 3030,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 301,
+   "lcp": 0,
+   "cls": 0,
+   "long": 74,
+   "kb": 589
+  },
+  "clicks": [
+   {
+    "t": "メニュー",
+    "bad": [
+     "押せない（かぶっている button）"
+    ],
+    "nav": "",
+    "sheet": false
+   }
+  ],
+  "nclick": 16
+ },
+ {
+  "r": "k",
+  "v": "pc",
+  "u": "/kaitai-daito",
+  "st": 200,
+  "load": 747,
+  "er": [],
+  "bad": [],
+  "title": "大東市の解体の補助金 2026年度｜上限80万円・条件と受付の状況、費用の目安",
+  "txt": 3138,
+  "over": 0,
+  "broken": [],
+  "imgs": 1,
+  "parts": {
+   "top": true,
+   "bar": true,
+   "menu": true,
+   "foot": true,
+   "h1": 1,
+   "shin": true,
+   "look": "v=40",
+   "nx": ""
+  },
+  "hid": [],
+  "small": [],
+  "near": [],
+  "perf": {
+   "dcl": 261,
+   "lcp": 0,
+   "cls": 0,
+   "long": 417,
+   "kb": 905
+  },
+  "clicks": [],
+  "nclick": 14
+ }
+]

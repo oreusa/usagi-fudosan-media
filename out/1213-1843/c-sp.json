@@ -1,0 +1,558 @@
+[
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "いこーよ 開店ニュース 大阪",
+  "u": "https://report.iko-yo.net/trend/open?prefecture=27",
+  "st": 200,
+  "load": 4488,
+  "perf": {
+   "lcp": 1800,
+   "cls": 0,
+   "long": 195
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "MapFan 近日オープン 大阪",
+  "u": "https://mapfan.com/future-info/facility/27/upcoming/spots",
+  "st": 429,
+  "load": 112,
+  "perf": {
+   "lcp": 0,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "号外NET 大阪市北区",
+  "u": "https://osakakita.goguynet.jp/",
+  "st": 404,
+  "load": 1178,
+  "perf": {
+   "lcp": 1073,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "号外NET 神戸市",
+  "u": "https://kobe.goguynet.jp/",
+  "st": 200,
+  "load": 6901,
+  "perf": {
+   "lcp": 1844,
+   "cls": 0.019,
+   "long": 149
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "号外NET 京都市",
+  "u": "https://kyoto.goguynet.jp/",
+  "st": 200,
+  "load": 3520,
+  "perf": {
+   "lcp": 1667,
+   "cls": 0.011,
+   "long": 206
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "開店閉店.com",
+  "u": "https://kaiten-heiten.com/",
+  "st": 200,
+  "load": 3025,
+  "perf": {
+   "lcp": 952,
+   "cls": 0.649,
+   "long": 41
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "流通ニュース 大阪",
+  "u": "https://www.ryutsuu.biz/tag/osaka",
+  "st": 200,
+  "load": 1675,
+  "perf": {
+   "lcp": 1017,
+   "cls": 0.166,
+   "long": 95
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "開店閉店",
+  "nm": "いこーよ 開店ニュース 東京",
+  "u": "https://report.iko-yo.net/trend/open?prefecture=13",
+  "st": 200,
+  "load": 2747,
+  "perf": {
+   "lcp": 665,
+   "cls": 0,
+   "long": 165
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "土地代データ 大阪",
+  "u": "https://tochidai.info/osaka/",
+  "st": 200,
+  "load": 6246,
+  "perf": {
+   "lcp": 1126,
+   "cls": 0,
+   "long": 78
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "土地代データ 東京",
+  "u": "https://tochidai.info/tokyo/",
+  "st": 200,
+  "load": 4998,
+  "perf": {
+   "lcp": 871,
+   "cls": 0,
+   "long": 45
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "地価ランキング（ダイヤモンド）",
+  "u": "https://diamond-fudosan.jp/category/realestate-chika-ranking",
+  "st": 200,
+  "load": 5088,
+  "perf": {
+   "lcp": 1471,
+   "cls": 0,
+   "long": 448
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "HOME'S 相場 大阪",
+  "u": "https://www.homes.co.jp/souba/osaka/",
+  "st": 404,
+  "load": 1845,
+  "perf": {
+   "lcp": 883,
+   "cls": 0,
+   "long": 39
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "HOME'S 相場 東京",
+  "u": "https://www.homes.co.jp/souba/tokyo/",
+  "st": 404,
+  "load": 2579,
+  "perf": {
+   "lcp": 805,
+   "cls": 0,
+   "long": 153
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "SUUMO 相場",
+  "u": "https://suumo.jp/edit/kakaku_souba/",
+  "st": 404,
+  "load": 2278,
+  "perf": {
+   "lcp": 1181,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "東急リバブル 地価",
+  "u": "https://www.livable.co.jp/l-note/news/g70116/",
+  "st": 200,
+  "load": 5564,
+  "perf": {
+   "lcp": 1827,
+   "cls": 0,
+   "long": 1333
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "家と土地",
+  "nm": "土地価格相場が分かる土地代データ",
+  "u": "https://www.land-price.info/",
+  "st": 0,
+  "load": 102,
+  "perf": {
+   "lcp": 0,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "ウォーカープラス 大阪 イベント",
+  "u": "https://www.walkerplus.com/event_list/ar0727/",
+  "st": 200,
+  "load": 4322,
+  "perf": {
+   "lcp": 245,
+   "cls": 0.028,
+   "long": 138
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "いこーよ 大阪",
+  "u": "https://iko-yo.net/regions/27",
+  "st": 404,
+  "load": 863,
+  "perf": {
+   "lcp": 757,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "じゃらん 大阪 イベント",
+  "u": "https://www.jalan.net/event/270000/",
+  "st": 200,
+  "load": 6932,
+  "perf": {
+   "lcp": 1606,
+   "cls": 0.037,
+   "long": 369
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "OSAKA INFO",
+  "u": "https://osaka-info.jp/",
+  "st": 200,
+  "load": 3521,
+  "perf": {
+   "lcp": 1973,
+   "cls": 1.235,
+   "long": 1767
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "ことりっぷ 大阪",
+  "u": "https://co-trip.jp/area/osaka/",
+  "st": 403,
+  "load": 1043,
+  "perf": {
+   "lcp": 441,
+   "cls": 0.004,
+   "long": 74
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "Leaf KYOTO",
+  "u": "https://www.leafkyoto.net/",
+  "st": 200,
+  "load": 2911,
+  "perf": {
+   "lcp": 1714,
+   "cls": 0.667,
+   "long": 100
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "京都観光Navi",
+  "u": "https://ja.kyoto.travel/",
+  "st": 200,
+  "load": 3051,
+  "perf": {
+   "lcp": 3075,
+   "cls": 0.429,
+   "long": 401
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おでかけ",
+  "nm": "Kiss PRESS",
+  "u": "https://kisspress.jp/",
+  "st": 200,
+  "load": 2484,
+  "perf": {
+   "lcp": 1112,
+   "cls": 0,
+   "long": 77
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "価格.com",
+  "u": "https://kakaku.com/",
+  "st": 200,
+  "load": 3805,
+  "perf": {
+   "lcp": 1927,
+   "cls": 0,
+   "long": 217
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "mybest",
+  "u": "https://my-best.com/",
+  "st": 200,
+  "load": 1606,
+  "perf": {
+   "lcp": 270,
+   "cls": 0,
+   "long": 355
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "ヨドバシ",
+  "u": "https://www.yodobashi.com/",
+  "st": 0,
+  "load": 266,
+  "perf": {
+   "lcp": 0,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "楽天 ランキング",
+  "u": "https://ranking.rakuten.co.jp/",
+  "st": 0,
+  "load": 29999,
+  "perf": {}
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "Yahoo!ショッピング",
+  "u": "https://shopping.yahoo.co.jp/",
+  "st": 200,
+  "load": 2989,
+  "perf": {
+   "lcp": 2766,
+   "cls": 0,
+   "long": 63
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "LOHACO",
+  "u": "https://lohaco.yahoo.co.jp/",
+  "st": 200,
+  "load": 2186,
+  "perf": {
+   "lcp": 1698,
+   "cls": 0,
+   "long": 453
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "トクバイ",
+  "u": "https://tokubai.co.jp/",
+  "st": 200,
+  "load": 2319,
+  "perf": {
+   "lcp": 1391,
+   "cls": 0.105,
+   "long": 65
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "おかいもの",
+  "nm": "Shufoo!",
+  "u": "https://www.shufoo.net/",
+  "st": 200,
+  "load": 2208,
+  "perf": {
+   "lcp": 1612,
+   "cls": 0,
+   "long": 42
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "TANOSU",
+  "u": "https://tanosu.com/",
+  "st": 200,
+  "load": 4418,
+  "perf": {
+   "lcp": 1172,
+   "cls": 0.348,
+   "long": 358
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "いこーよ",
+  "u": "https://iko-yo.net/",
+  "st": 200,
+  "load": 2585,
+  "perf": {
+   "lcp": 776,
+   "cls": 0.014,
+   "long": 194
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "Leaf KYOTO",
+  "u": "https://www.leafkyoto.net/",
+  "st": 200,
+  "load": 2863,
+  "perf": {
+   "lcp": 1762,
+   "cls": 0.668,
+   "long": 94
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "リビング大阪Web",
+  "u": "https://mrs.living.jp/osaka",
+  "st": 200,
+  "load": 1767,
+  "perf": {
+   "lcp": 1488,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "ジモティー 大阪",
+  "u": "https://jmty.jp/osaka",
+  "st": 403,
+  "load": 180,
+  "perf": {
+   "lcp": 181,
+   "cls": 0,
+   "long": 0
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "Time Out 東京",
+  "u": "https://www.timeout.jp/tokyo/ja",
+  "st": 200,
+  "load": 1355,
+  "perf": {
+   "lcp": 1152,
+   "cls": 0,
+   "long": 252
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "号外NET 全国",
+  "u": "https://goguynet.jp/",
+  "st": 200,
+  "load": 4656,
+  "perf": {
+   "lcp": 623,
+   "cls": 0.021,
+   "long": 66
+  }
+ },
+ {
+  "r": "c",
+  "v": "sp",
+  "f": "表紙",
+  "nm": "ことりっぷ",
+  "u": "https://co-trip.jp/",
+  "st": 200,
+  "load": 5036,
+  "perf": {
+   "lcp": 1654,
+   "cls": 0.024,
+   "long": 289
+  }
+ }
+]
