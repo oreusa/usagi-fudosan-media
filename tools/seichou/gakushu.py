@@ -152,7 +152,7 @@ if _kt:
 # 3b' 来た元（11/12）。外から来た人の中身。検索が0のまま「外から98人」とだけ出ていて、載っていない事に半月気づけなかった
 _src = {}
 for r in rows:
-    if r.get("day", "") > d7 and r.get("k", "").startswith("来た元："): _src[r["k"][4:]] = _src.get(r["k"][4:], 0) + int(r.get("n", 0) or 0)
+    if r.get("day", "") > d7 and r.get("k", "").startswith("来た元：") and "機械" not in r.get("k", ""): _src[r["k"][4:]] = _src.get(r["k"][4:], 0) + int(r.get("n", 0) or 0)
 if _src:
     _kn = sum(v for k, v in _src.items() if k in ("Google", "Yahoo", "Bing", "AI"))
     item("src", "来た元（どこから来たか）", "・".join(f"{k} {v}" for k, v in sorted(_src.items(), key=lambda x: -x[1])[:8]), "検索（Google・Yahoo・Bing・AI）から 週30人", "当たり" if _kn >= 30 else ("計測中" if sum(_src.values()) < 30 else "外れ"), "投稿は出した日しか来ない。検索は毎日来る", _kn)
@@ -571,7 +571,7 @@ for o in orders:
 orders = _act
 # 11/21 オーナー「毎日報告は昨日来た人にして・全部」→ 報告に出すのは「きのう1日」の人だけの数（段の線は7日のまま中で使う）
 _y1 = (today - timedelta(days=1)).isoformat()
-_hito1 = sum(int(r.get("n", 0) or 0) for r in rows if r.get("day", "") == _y1 and r.get("k", "").startswith("来た元：")) if _src else None
+_hito1 = sum(int(r.get("n", 0) or 0) for r in rows if r.get("day", "") == _y1 and r.get("k", "").startswith("来た元：") and "機械" not in r.get("k", "")) if _src else None
 top3 = [{"name": f"来た人（人だけ・きのう {_y1[5:].replace('-', '/')}）", "num": _hito1, "line": f"1日43人（7日で {_hito}）", "note": ("数えはじめ 11/12（7日ぶんがそろうのは 11/19）" if today.isoformat() < "2026-11-19" else "") if _src else "数えはじめ 11/12。それまでの「外から」は機械まじり"},
         {"name": "Google に載った枚数", "num": f"関西 {_ik if _ik is not None else '未確認'}・関東 {_it if _it is not None else '未確認'}", "line": "関西100・関東100", "note": ""},
         {"name": "反響（送信・7日）", "num": sent, "line": "週1件", "note": ""}]

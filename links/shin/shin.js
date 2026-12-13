@@ -273,7 +273,7 @@ function largeTitle(){var h=$(".h1t");if(!h)return;var tb=document.createElement
     var f=new URLSearchParams(location.search).get("f");
     if(f&&/^[A-Za-z0-9_-]{1,32}$/.test(f)&&sessionStorage.getItem("tn_f")!==f){sessionStorage.setItem("tn_f",f);s("来訪：SNS｜"+f)}
     if(!sessionStorage.getItem("tn_src")){sessionStorage.setItem("tn_src","1");var rr=document.referrer,hh="";try{hh=rr?new URL(rr).hostname:""}catch(e){}
-      if(hh!==location.hostname)s("来た元："+(!hh?"直接・アプリ":/google\./.test(hh)?"Google":/yahoo\./.test(hh)?"Yahoo":/bing\.|duckduckgo|copilot/.test(hh)?"Bing":/chatgpt|openai|perplexity|claude\.ai|gemini/.test(hh)?"AI":/threads\./.test(hh)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(hh)?"X":/instagram\./.test(hh)?"インスタ":/rakuten\./.test(hh)?"楽天":/pages\.dev$|townnote\.app$/.test(hh)?"もう片方のHP":"ほか（"+hh.slice(0,24)+"）"))}
+      if(hh!==location.hostname)s(innerHeight<300?"機械：小さい窓":"来た元："+(!hh?"直接・アプリ":/google\./.test(hh)?"Google":/yahoo\./.test(hh)?"Yahoo":/bing\.|duckduckgo|copilot/.test(hh)?"Bing":/chatgpt|openai|perplexity|claude\.ai|gemini/.test(hh)?"AI":/threads\./.test(hh)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(hh)?"X":/instagram\./.test(hh)?"インスタ":/rakuten\./.test(hh)?"楽天":/pages\.dev$|townnote\.app$/.test(hh)?"もう片方のHP":"ほか（"+hh.slice(0,24)+"）"))}
   }catch(e){}
   /* 12/10 23:40 owner「データが足りない所はデータを取ろう」：どこから来た人がどのページに入ったか（入口）と、どこまで読んだか（読了）。関東も数える（クリックの形で送る） */
   if(!O&&!navigator.webdriver)try{
