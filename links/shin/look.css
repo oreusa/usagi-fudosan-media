@@ -661,3 +661,7 @@ html.sora .lk-bg{display:none!important}
 /* 12/14 owner「この薄暗い感じとか見にくくない？」: 1件のカード（.sh .pn）が白50%のガラスで、後ろの暗い幕が透けて全体が灰色だった（12/1 の MENU と同じ穴）→ カードは透けない白い地に */
 html.lk .sh .pn,html.lk-a .sh .pn{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.lk.nt .sh .pn,html.lk.lk-a.nt .sh .pn{background:#0E1424!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 12/14 owner「見た目悪いもの改善」：①大きな題の最後の1字だけが次の行に落ちる（クリスマスプレゼン／ト）→ 行の長さをそろえる ②題のすぐ下の「各主催の公式の案内です」の灰色の箱が一番目立っていた → 箱をやめ小さな字に */
+html.lk h1,html.lk .h1t{text-wrap:balance;line-break:strict}
+html.lk .lnote{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:12px!important;line-height:1.6!important;opacity:.75}
+html.lk h1.h1t{font-size:clamp(26px,8.6vw,36.66px)!important}
