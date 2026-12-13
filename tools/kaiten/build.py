@@ -219,6 +219,7 @@ def ptc(x):
     out = []
     for z in re.split(r"(?<=[。！!])\s*", s):
         if not z: continue
+        if re.search(r"求人|スタッフ(大)?募集|アルバイト|採用情報|一緒に働", z): continue  # 12/13 夜の Google調べ：店紹介に求人の定型文が入っていた
         r = re.sub(r"[「『][^」』]{1,60}[」』]|\d{4}年|\d{1,2}月\d{1,2}日|\d{1,2}/\d{1,2}|[（(][月火水木金土日祝][)）]|グランド|リニューアル|オープン|開店|開業|出店|新規|いたしました|しました|します|決定|予定|[にがをはでへ・、。！!\s]", "", z)
         if len(r) <= 2 and re.search(r"オープン|開店|開業|出店", z) and not re.search(r"プレ|先行|限定|記念|初", z):  # 店名と日付と「オープン」だけの文（名前・日付はカードの上に出ている）
             continue
@@ -780,11 +781,11 @@ def store_page(x, shell, near):
     dl = fz or (f"{d.year}年" if d.year != TODAY.year else "") + f"{d.month}月{d.day}日"
     # 11/27 夜の検索の帳面：開店ページは「◯◯ いつ開店」で探されて出ている（12/1 開店の店が7日で379表示）→ 題をその問いの形に
     title = ((f"{x['n']}はいつ閉店？{dl}閉店｜{area}" if x["k"] == "close" else
-              f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所・時間"))[:70]
+              f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所{'・時間' if x.get('tm') else ''}"))[:70]  # 12/13 夜の Google調べ：時刻が無いのに題で「時間」をうたっていた
     # 11/30 開いた後は「いつ開店？」で探されない（「めちゃスパ ららぽーと堺」が7日で153回出てクリック0）→ 開いた店は 店名＋館名＋営業時間 の題に
     _mall = (re.search(r"（([^（）]{2,20})）", x.get("pl") or "") or [None, ""])[1]
     if x["k"] != "close" and d <= TODAY:
-        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所・営業時間{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
+        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
