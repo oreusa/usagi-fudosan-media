@@ -136,14 +136,16 @@ def _gan(t):
 
 def gomi(path, region):
     its = []
-    for _, pf, n, sh, sodai, mochi, yaku, urls in (r[:8] for r in _rows(path, region)):
+    for _r in _rows(path, region):
+        _, pf, n, sh, sodai, mochi, yaku, urls = _r[:8]
+        _ex = (_r + ["", ""])[8:10]  # 12/14 夜の【夜 年末年始 生活】：施設の休み・休日診療
         # 12/6 全部押す点検：南丹市は欄が1つ右へずれ「役所の休み」にURLがそのまま出ていた → 字の欄にURLが来たら出さずに知らせる
         _x = [sh, sodai, mochi, yaku]
         if any(re.match(r"\s*https?://", v or "") for v in _x):
             print("!! nenmatsu gomi 欄ずれ", n); sh, sodai, mochi, yaku = [("公式で確認" if re.match(r"\s*https?://", v or "") else v) for v in _x]
         us = urls.split()
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": "市の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
-                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]],
+                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
