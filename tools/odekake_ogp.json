@@ -922,7 +922,7 @@
 },
 "https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/": {
 "err": "'ascii' codec can't encode character '\\u7b2c' in position 11: ordinal not in ran",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/": {
 "desc": "「大ゴッホ展」を2025年から、神戸・福島・東京で開催します。オランダのクレラー＝ミュラー美術館のコレクションから、フィンセント・ファン・ゴッホ（1853〜1890）の作品を中心に紹介する展覧会です。",
@@ -1366,7 +1366,7 @@
 "desc": "",
 "img": "",
 "site": "oml.city.osaka.lg.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.omochaoukoku.com/tojoko/": {
 "desc": "お子様の笑顔に出会う！「東条湖おもちゃ王国公式サイト」へよこそ！0歳から遊べるおもちゃのテーマパーク！見て触れて体験できる「おもちゃのお部屋」や遊園地デビューもおまかせの「アトラクション」に、夏は人気の大レジャープールもオープン！",
@@ -1388,7 +1388,7 @@
 "desc": "",
 "img": "",
 "site": "京都府",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.pref.nara.jp/67882.htm": {
 "err": "HTTP Error 403: Forbidden",
@@ -1416,7 +1416,7 @@
 "desc": "",
 "img": "",
 "site": "pref.nara.lg.jp",
-"tried": "2026-12-10"
+"tried": "2026-12-13"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o070080/prs_51258.html": {
 "desc": "",
