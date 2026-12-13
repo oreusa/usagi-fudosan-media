@@ -1,0 +1,10 @@
+# 2026-12-13 21:08 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/illumination https://kansai.townnote.app/uru-kouken https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/illumination
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜ベストライフ大阪平野｜介護付有料老人ホームの情報なのに、カテゴリが「スーパー・コンビニ」になっている｜カテゴリを「介護施設」や「老人ホーム」など正しいものに変更する。
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/illumination y0｜御堂筋イルミネーション2026｜見出しの「2026」が「2」と「026」に途中で改行されている｜「2026」が途中で改行されないよう改行位置を調整する（または「御堂筋イルミネーション」の直後で改行する）
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten y0｜関東の開店・閉店｜「新しいお店・閉まるお店を、公式の発表で」と文末が途切れている｜「公式の発表でお届けします」など文末まで正しく表示する
+？ 目（関東）https://kanto.townnote.app/kaiten y1500｜ハマグリ鍋専門店 本気アサリ｜鍋の飲食店なのにカテゴリが「泊まる」になっている｜「ごはん」に直す
+？ 目（関東）https://kanto.townnote.app/odekake y0｜今週末の天気（東京）｜見出しが「今週末の天気」なのに、来週の土曜日である「土 12/19」が表示されている｜今日の日曜日（日 12/13）のみを表示するか、過去の土曜日（土 12/12）を表示する、または「来週末」等に表記を改める
+？ 目：Gemini のエラー 3回（503）・13分
