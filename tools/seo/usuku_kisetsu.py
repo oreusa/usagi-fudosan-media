@@ -5,7 +5,7 @@
 関西 usagi tools/seo/usuku_kisetsu.py ＝ 関東 akari scripts/usuku_kisetsu.py（写し。片方を直したら cp）"""
 import os, re, sys
 R, HOST = sys.argv[1], sys.argv[2]
-SEGS = ("hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
+SEGS = ("hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi", "kaiten")  # 12/13 開店1店も（自前の字が中央290字・夜が書き足せば自動で戻る）
 META = '<meta name="robots" content="noindex,follow" data-usuku="k">'
 MIN = 600
 def text_len(s):
