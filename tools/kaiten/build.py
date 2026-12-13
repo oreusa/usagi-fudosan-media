@@ -97,6 +97,23 @@ def bucket(x, t=TODAY):
 
 
 live = [x for x in items if bucket(x)]
+# 12/13 夜の Google調べ：同じ発表・同じ日・同じ番地の店が2行（「飯汁魚でお腹いっぱいの幸せ」＝ブランドの言葉と、本当の店名「みつぼしや アリオ八尾店」）
+# → 1つにまとめる。店名らしい方（「店」を含む・場所が長い）を残す。1つの発表で別の場所の店が同じ日に開く時は番地が違うので残る
+def _banchi(x):
+    m = re.search(r"([^\s　0-9０-９]{1,8}?)(\d+)[-‐－−](\d+)", x.get("pl") or "")
+    return (m.group(1)[-3:] + m.group(2) + "-" + m.group(3)) if m else None
+_best = {}
+for x in live:
+    b = _banchi(x)
+    if not b: continue
+    k = (x.get("u"), x.get("d"), x.get("k"), b)
+    o = _best.get(k)
+    sc = lambda y: (("店" in y["n"]) * 2 + ("館" in y["n"] or "モール" in y["n"]), len(y.get("pl") or ""))
+    if o is None or sc(x) > sc(o): _best[k] = x
+_sent = lambda n: bool(re.search(r"[ぁ-ん]{2,}", n)) and bool(re.search(r"[でのをにがは]", n)) and not re.search(r"店|SHOP|ショップ|ストア|館|[A-Za-z]{3,}", n)  # 店名でなく文（ブランドの言葉）に見える
+_drop = {id(x) for x in live if _banchi(x) and _sent(x["n"]) and _best.get((x.get("u"), x.get("d"), x.get("k"), _banchi(x))) is not x}
+if _drop: print("kaiten 同じ店の2行をまとめた", len(_drop), [x["n"] for x in live if id(x) in _drop][:5])
+live = [x for x in live if id(x) not in _drop]
 for x in live:
     assert x["p"] in PREFS, "府県の名前がちがう: " + x["n"]
     assert x["u"].startswith("https://"), "公式の発表が無い: " + x["n"]
