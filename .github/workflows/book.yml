@@ -38,6 +38,18 @@ jobs:
           git commit -qm "写真の表紙"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
           sleep 20   # raw.githubusercontent.com に出るのを待つ
+      - name: 開店の速報を機械で足す（12/13〜・新しい開店の1店ページを1時間以内に X・Threads へ。tools/book/sokuhou_auto.py）
+        run: |
+          if [ "${{ github.event.inputs.test }}" = "1" ] || [ "$(python3 tools/book/sokuhou_auto.py --need | tail -1)" != "yes" ]; then python3 tools/book/sokuhou_auto.py --need | head -1; exit 0; fi
+          if [ ! -d /tmp/pw/node_modules/playwright ]; then (mkdir -p /tmp/pw && cd /tmp/pw && npm init -y -q >/dev/null && npm i -q playwright@1.47.2 && (timeout 150 npx playwright install --with-deps chromium || npx playwright install chromium) >/dev/null) || exit 0; fi
+          git config user.name "townnote-book"; git config user.email "townnote-book@users.noreply.github.com"
+          git pull -q --rebase origin main || true
+          NODE_PATH=/tmp/pw/node_modules timeout 300 python3 tools/book/sokuhou_auto.py || true
+          git add media/post schedule state/sokuhou_auto.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "開店の速報（機械）"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+          sleep 20   # raw.githubusercontent.com に出るのを待つ
       - name: 門と予約
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
