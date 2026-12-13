@@ -4668,14 +4668,14 @@
 "_nosm": [],
 "関東": {
 "dirs": {
-"christmas": 27,
+"christmas": 26,
 "hatsumode": 11,
 "hatsuuri": 44,
-"kaiten": 555,
+"kaiten": 505,
 "kawaru": 2,
-"nenmatsu": 8,
-"o": 273,
-"toshikoshi": 11
+"nenmatsu": 7,
+"o": 263,
+"toshikoshi": 8
 },
 "pages": {
 "/akiya-ranking": {
@@ -4684,7 +4684,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 293
+"n": 338
 },
 "/chika-kanto": {
 "k": "rows",
@@ -4715,48 +4715,48 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 214
+"n": 227
 },
 "/ikura": {},
 "/illumination": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-chiba": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-gunma": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-ibaraki": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-kanagawa": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-muryo": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-saitama": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-tochigi": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/illumination-tokyo": {
 "k": "items",
-"n": 97
+"n": 99
 },
 "/ima": {
 "k": "items",
-"n": 219
+"n": 210
 },
 "/jikka": {
 "k": "tw",
@@ -4810,7 +4810,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 580
+"n": 579
 },
 "/kaiten-week": {
 "k": "items",
@@ -4835,35 +4835,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 200
+"n": 196
 },
 "/okaimono": {
 "at": "2026-12-13",
@@ -4956,7 +4956,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 123
+"n": 120
 },
 "/toshikoshi": {
 "k": "items",
@@ -4964,19 +4964,19 @@
 },
 "/uru": {}
 },
-"sitemap": 1094
+"sitemap": 1029
 },
 "関西": {
 "dirs": {
-"christmas": 25,
-"hatsumode": 25,
-"hatsuuri": 184,
+"christmas": 23,
+"hatsumode": 24,
+"hatsuuri": 188,
 "jikka": 1,
-"kaiten": 315,
+"kaiten": 187,
 "kawaru": 6,
-"nenmatsu": 10,
-"o": 265,
-"toshikoshi": 14
+"nenmatsu": 9,
+"o": 206,
+"toshikoshi": 13
 },
 "pages": {
 "/akiya-ranking": {
@@ -4985,7 +4985,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 178
+"n": 195
 },
 "/chika-kansai": {
 "k": "rows",
@@ -5020,7 +5020,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 856
+"n": 870
 },
 "/ikura": {},
 "/illumination": {
@@ -5104,7 +5104,7 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 324
+"n": 323
 },
 "/kaiten-week": {
 "k": "items",
@@ -5133,31 +5133,31 @@
 },
 "/odekake": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-nara": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 220
+"n": 251
 },
 "/okaimono": {
 "at": "2026-12-13",
@@ -5197,7 +5197,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 946
+"sitemap": 758
 }
 }
 }
