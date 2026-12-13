@@ -227,5 +227,23 @@
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-open-1213-x21.jpg",
   "image_alt": "明石・相生町に、パーソナルジム「ReViNa 明石店」が12/15（火）オープン",
   "booked": ""
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "s1",
+  "time": "11:30",
+  "type": "dekiru",
+  "threads_text": "豊中市本町の竹の回廊ビル4階に、「ピラティス・トトヤセ 豊中店」が2027年1月4日（月）にオープンします。\n年明けから始めるなら、朝と夜のどちらに通いたいですか？",
+  "threads_thread": [
+   "ピラティス・トトヤセ 豊中店（豊中市本町1-13-29 竹の回廊ビル4階）\n場所と日にちは\nhttps://kansai.townnote.app/kaiten/20270104-5c0bbb?f=th-dekiru-1213s1"
+  ],
+  "x_text": "豊中・本町の竹の回廊ビル4階に「ピラティス・トトヤセ 豊中店」が1/4（月）オープン\n年明けから通うなら、朝と夜どっちにしますか？\n#ピラティス #豊中",
+  "x_thread": [
+   "ピラティス・トトヤセ 豊中店のお知らせです（12/13時点）\nhttps://pilates-totoyase.com/toyonaka/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270104-5c0bbb?f=x-sokuhou-1213s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1213-1.jpg",
+  "image_alt": "豊中市本町に「ピラティス・トトヤセ 豊中店」が1月4日（月）にオープン",
+  "booked": ""
  }
 ]
