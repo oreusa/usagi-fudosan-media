@@ -4972,10 +4972,10 @@
 "hatsumode": 25,
 "hatsuuri": 173,
 "jikka": 1,
-"kaiten": 323,
+"kaiten": 313,
 "kawaru": 6,
 "nenmatsu": 10,
-"o": 250,
+"o": 251,
 "toshikoshi": 14
 },
 "pages": {
@@ -5188,13 +5188,16 @@
 "/uru": {},
 "/uru-akiya-3000": {},
 "/uru-eki-h2211cd": {},
+"/uru-eki-h9a95f9": {},
+"/uru-eki-o64e63a": {},
 "/uru-eki-o94eb00": {},
+"/uru-eki-o9fb9c3": {},
 "/uru-eki-ocea69e": {},
 "/uru-kaitai-shimekiri": {},
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 928
+"sitemap": 922
 }
 }
 }
