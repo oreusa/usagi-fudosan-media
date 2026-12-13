@@ -658,3 +658,6 @@ html.sora .lk-bg{display:none!important}
  html:not(.sk) .nav .mn{flex:none!important;flex-direction:row!important;gap:7px;height:38px;width:auto!important;padding:0 14px!important;border-radius:12px!important}
  html:not(.sk) .nav .mn span{font-size:12px!important}
 }
+/* 12/14 owner「この薄暗い感じとか見にくくない？」: 1件のカード（.sh .pn）が白50%のガラスで、後ろの暗い幕が透けて全体が灰色だった（12/1 の MENU と同じ穴）→ カードは透けない白い地に */
+html.lk .sh .pn,html.lk-a .sh .pn{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lk.nt .sh .pn,html.lk.lk-a.nt .sh .pn{background:#0E1424!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
