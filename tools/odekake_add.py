@@ -65,7 +65,7 @@ for line in src.splitlines():
     if sub:
         meta += f"。{sub}"
     card = (f'<a class="card" data-pref="{pf}" data-tag="{free}" data-s="{a.isoformat()}" data-e="{b.isoformat()}" '
-            f'data-map="{html.escape(place)} {html.escape(cityn)}" href="{html.escape(url)}"><div class="bd"><div class="d">{html.escape(dtxt)}</div>'
+            f'data-map="{html.escape(re.split(r"[。、（(]|・[^・]{0,12}(?:集合|前|入口)", place)[0])} {html.escape(cityn)}" href="{html.escape(url)}"><div class="bd"><div class="d">{html.escape(dtxt)}</div>'
             f'<div class="t">{html.escape(name)}</div><div class="m">{html.escape(meta)}</div></div><div class="go">→</div></a>')
     last = [x for x in re.finditer(r'<a class="card[^"]*" data-pref="' + pf + r'".*?</a>', s, re.S)]
     if not last:
