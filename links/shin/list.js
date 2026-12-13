@@ -72,7 +72,7 @@ function pick(){var L=IT.filter(function(x){
   if(KT){if(S.d!=null)L=L.filter(kday);
     L.sort(function(a,b){return (a._fz-b._fz)||(S.w==="done"?b._t-a._t:a._t-b._t)})}
   return L}
-function kday(x){return x.w==="soon"&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
+/* 12/14 夜の競合UI/UX調べ（PC幅で開店・閉店を操作）：閉まるで日付を押すと「これから」に切り替わっていた → 閉まるの中で日付を絞る */function kday(x){return x.w===(S.w==="close"?"close":"soon")&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
 function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});
   history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:""))}
 
@@ -92,7 +92,7 @@ S_.counts(S_.main);
 if(NX){(function(){var w=$(".wrap",S_.main),sec=document.createElement("section");sec.className="nxp nxktp";w.classList.add("nxw");var st=$("#sent");st.parentNode.insertBefore(sec,st.nextSibling);["#bar",".cnt","#grid","#mr"].forEach(function(q){var e=$(q,w);if(e)sec.appendChild(e)});var f=$("#kft");if(f)f.classList.add("nxp")})()}
 
 var setSeg=$("#seg")&&S_.seg($("#seg"),[["",RG.n]].concat(PREF.filter(function(p){return IT.some(function(x){return x.p===p})}).map(function(p){return [p,p]})),S.p,function(v){S.p=v;S.n=24;sync();go(true)});
-if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT&&v!=="soon")S.d=null;S.n=24;sync();go(true)});
+if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT)S.d=null;S.n=24;sync();go(true)});
 if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,"すべて"]],String(S.m),function(v){S.m=+v;S.n=24;go(true)});
   var drawOrg=function(){$("#org").textContent=S.o[0];$("#orgs").innerHTML=ORG.map(function(o){return '<button class="chip'+(o[0]===S.o[0]?" on":"")+'" data-o="'+o[0]+'">'+o[0]+'</button>'}).join("");$("#sun").textContent=sunset()};
   var setOrg=function(o){S.o=o;try{localStorage.setItem("ls_org",JSON.stringify(o))}catch(e){}near();drawOrg();go(true)};
@@ -132,7 +132,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
-  if(KT){kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+' に開くお店だけ<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?"この日に開くお店の発表は、まだありません":esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
+  if(KT){kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+(S.w==="close"?" に閉まるお店だけ":" に開くお店だけ")+'<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?(S.w==="close"?"この日に閉まるお店の発表は、まだありません":"この日に開くお店の発表は、まだありません"):esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
   else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
   if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
   $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+(PG.cnt||"件")+'を表示中）</button>':"";
@@ -149,7 +149,7 @@ function kchain(L){var B={},out=[];L.forEach(function(x){var b=kbr(x.t);if(b)(B[
 function kchrow(c){var x=c.l[0],ps={};c.l.forEach(function(y){var k=kpl(y);ps[k]=1});var pl=Object.keys(ps);
   return '<details class="kch"><summary class="krw">'+kth({k:x.k,g:x.g},"kth")+'<span class="ktx"><b>'+esc(c.b)+'<span class="kcn">'+c.l.length+'店</span></b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(pl.slice(0,2).join("／")+(pl.length>2?" ほか":""))+'</span></small></span><i class="ch" aria-hidden="true">›</i></summary>'+
    '<div class="kcl">'+c.l.map(function(y){return '<a href="'+esc(y.sp||y.u||"#")+'" data-i="'+y.i+'"><b>'+esc(y.t)+'</b><small>'+esc(kpl(y))+'</small></a>'}).join("")+'</div></details>'}
-function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w==="soon"&&(!S.p||x.p===S.p)}),h="";
+function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w===(S.w==="close"?"close":"soon")&&(!S.p||x.p===S.p)}),h="";
   for(var i=0;i<14;i++){var t=KT0+i*864e5,d=new Date(t),w=d.getUTCDay(),n=so.filter(function(x){return !x._fz&&x._n===i}).length;
     h+='<button type="button" class="kd'+(w===6?" sat":w===0?" sun":"")+(n?"":" zero")+(S.d===i?" on":"")+'" data-d="'+i+'" aria-pressed="'+(S.d===i)+'"><small>'+(i===0?"きょう":i===1?"あした":KWD[w])+'</small><b>'+d.getUTCDate()+'</b><i>'+(n?n+"店":"")+'</i></button>'}
   var lt=so.filter(function(x){return x._fz||x._n>=14}).length;if(lt)h+='<button type="button" class="kd later'+(S.d===-1?" on":"")+'" data-d="-1" aria-pressed="'+(S.d===-1)+'"><small>その先</small><b>›</b><i>'+lt+'店</i></button>';
@@ -158,7 +158,7 @@ function kfeat(){var f=$("#kft");if(!f)return;/* 12/13 競合くらべ✕「1画
   f.hidden=!L.length;$("#kfs").innerHTML=L.map(function(x){var y=x;if(x.im&&u[x.im]){y={};for(var k in x)y[k]=x[k];y.im=null}else if(x.im)u[x.im]=1;var n=x._n;
     return '<a class="kfc" href="'+esc(x.sp||x.u||"#")+'" data-i="'+x.i+'">'+kth(y,"kph")+'<span class="kbg">'+esc(x.bg)+'</span><span class="kcd">'+(x._fz?esc(x.d.split("予定")[0])+"予定":n<=0?"きょう":n===1?"あした":"あと"+n+"日")+'</span><span class="kfb2"><b>'+esc(x.t)+'</b><small>'+(x._fz?"":kmd(x._t)+"・")+esc(kpl(x))+'</small></span></a>'}).join("")}
 if(KT){$("#kcal").addEventListener("click",function(e){var b=e.target.closest(".kd");if(!b)return;var i=+b.dataset.d;S.d=S.d===i?null:i;S.k="";S.n=24;
-    if(S.w!=="soon"){var tb=$('#tab button[data-v="soon"]');if(tb){tb.click()}else{S.w="soon";sync();go(true)}}else{sync();go(true)}
+    if(S.w!=="soon"&&S.w!=="close"){var tb=$('#tab button[data-v="soon"]');if(tb){tb.click()}else{S.w="soon";sync();go(true)}}else{sync();go(true)}
     if(S.d!=null)setTimeout(function(){scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:RM?"auto":"smooth"})},60)});
   grid.addEventListener("click",function(e){if(e.target.closest(".kclr")){S.d=null;S.n=24;sync();go(true)}});
   $("#kft").addEventListener("click",function(e){var a=e.target.closest(".kfc");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".kph",a))})}
