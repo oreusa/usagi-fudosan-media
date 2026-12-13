@@ -94,6 +94,22 @@ def ng_words(text):
     return out
 
 
+# 12/13 機械っぽい言葉（kanri/plugins/100x/tsukaikata.md の 2）。本文（1本目）だけ見る。返信の出典の題は見ない。
+SLOP_BAD = re.compile(r"魅力満載|魅力たっぷり|話題の|必見|楽しめます|ぜひ|いかがでしょうか|いかがでしたか|大人気|行列必至|絶景")
+SLOP_WARN = re.compile(r"おすすめ|オススメ")
+
+
+def slop(text):
+    bad, warn = [], []
+    m = SLOP_BAD.search(text)
+    if m:
+        bad.append(f"機械っぽい言葉（何があるか・いつ・いくら に言い換える）：…{text[max(0, m.start() - 10):m.end() + 10]}…")
+    m = SLOP_WARN.search(text)
+    if m:
+        warn.append(f"「{m.group(0)}」は中身の無い言葉になりやすい：…{text[max(0, m.start() - 10):m.end() + 10]}…")
+    return bad, warn
+
+
 def check_one(dr, d, tab, seen_heads):
     bad, warn = [], []
     slot = dr.get("slot") or "?"
@@ -189,6 +205,10 @@ def check_one(dr, d, tab, seen_heads):
     # 使わない言葉
     for t in th + xs:
         bad += ng_words(t)
+    for t in (th[:1] + xs[:1]):
+        b, w = slop(t)
+        bad += b
+        warn += w
     # 絵：ファイルが本当にあるか
     img = dr.get("image_url") or ""
     m = re.search(r"/media/post/([A-Za-z0-9_-]+)\.jpg", img)
