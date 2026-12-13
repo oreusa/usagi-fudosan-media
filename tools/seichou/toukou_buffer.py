@@ -32,4 +32,4 @@ T['kata_count'][DD]=kc
 json.dump(T,open('stats/toukou.json','w'),ensure_ascii=False,indent=1)
 y=(datetime.fromisoformat(DD)-timedelta(days=1)).strftime('%Y-%m-%d')
 for r in T['rows']:
-    if r['day']>=y: print(r['day'][5:],r['svc'][:2],r['slot'],r['type'][:7],r['views'],r['likes'],r['replies'],r['head'][:34])
+    if r['day']>=y: print(r['day'][5:],r['svc'][:2],r['slot'],r['type'][:7],r['views'],r.get('likes',0),r.get('replies',0),r['head'][:34])
