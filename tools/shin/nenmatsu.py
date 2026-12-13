@@ -85,7 +85,13 @@ def hatsuuri(path, region):
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
         # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
-        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if re.search(r"1/1・2\s*休|1/1(?:〜\d)?\s*休", clean(hatsu)) else "")), _short(clean(fuku), 22)
+        _yasumi = re.search(r"1/1・2\s*休|1/1(?:〜\d)?\s*休", clean(hatsu))
+        hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if _yasumi else "")), _short(clean(fuku), 22)
+        # 12/13 穴さがし：初売りの欄が「1/1〜3休業」だけの店は「初売り 1/1〜3休業」と出ていた（休みを初売りと読める）→ 休みの欄は初売りに出さない
+        if _yasumi and re.fullmatch(r"[\d/〜・\s]*休(業|み)?[。]?", clean(hatsu)):
+            hs = ""
+            _m3 = re.match(r"\s*1/1〜(\d)", clean(hatsu))
+            if _m3: gj = f"1/1〜{_m3.group(1)} 休み"
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
