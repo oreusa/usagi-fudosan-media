@@ -11,6 +11,18 @@
 "site": "notomatikyo.com",
 "tried": "2026-12-05"
 },
+"https://akashi-shizen.com/img/%E3%81%9F%E3%81%93%E3%81%9F%E3%81%93%E3%81%8F%E3%82%89%E3%81%B6-%E3%81%8A%E3%82%82%E3%81%A1%E3%81%A4%E3%81%8D-1.pdf": {
+"desc": "",
+"img": "",
+"site": "akashi-shizen.com",
+"tried": "2026-12-13"
+},
+"https://akashi-shizen.com/img/yoga-2026.10.14.pdf": {
+"desc": "",
+"img": "",
+"site": "akashi-shizen.com",
+"tried": "2026-12-13"
+},
 "https://area.jaf.or.jp/drive/stamp-rally/kansai/shiga_stamprally_no1650": {
 "desc": "東近江市といなべ市をドライブで巡りながらスタンプを集めて、地域の特産品が当たる抽選に応募しよう！",
 "img": "https://area.jaf.or.jp/-/media/3/473/474/3801/qXTIU9Z8dbZR.jpg?rev=1de99397d99b46258fd9723b78a9854e&hash=5FE1D94081F8BD4FBF388DA46EF2CAE2",
@@ -270,6 +282,18 @@
 "https://katsuo-ji-temple.or.jp/autumn/": {
 "err": "<urlopen error timed out>",
 "tried": "2026-12-11"
+},
+"https://keihanna-park.net/event/19th_photocontest/": {
+"desc": "恒例の公募写真展。 けいはんな記念公園の四季折々の景色をプロ・アマのカメラマンが撮った写真を展示します。",
+"img": "https://keihanna-park.net/wp/wp-content/uploads/2026/11/73ea1c8ca0526ef71460748e1847cfcb.jpg",
+"site": "けいはんな記念公園｜文化と自然を大切にした水と緑のあふれる公",
+"tried": "2026-12-13"
+},
+"https://keihanna-park.net/event/seasonal-festival-1/": {
+"desc": "五節句の一つ、人日の節句の日。 今年一年病気をせずに健康でくらせますように…。 今年は、春の七草が入ったおまんじゅうを先着50名様にふるまいます。",
+"img": "https://keihanna-park.net/wp/wp-content/uploads/2026/10/81cb43fe6c8c0f29164cf590e94f0c29-e1792996252362.jpeg",
+"site": "けいはんな記念公園｜文化と自然を大切にした水と緑のあふれる公",
+"tried": "2026-12-13"
 },
 "https://keyaki-light-parade.jp/": {
 "desc": "今年は点灯エリアも拡大。全長約3.5km、約500本の街路樹を彩る「世界一のイルミネーションストリート」が誕生！",
@@ -595,6 +619,12 @@
 "site": "PR TIMES",
 "tried": "2026-12-05"
 },
+"https://racco-taiken.com/sionji/riyou": {
+"desc": "所在地 〒581-0854大阪府八尾市大竹5丁目143番地の２TEL＆FAX 072-941-3114 開館時",
+"img": "https://racco-taiken.com/sionji/wp-content/uploads/hpb-media/img/rootmap-150x150.jpg",
+"site": "八尾市立しおんじやま古墳学習館 - 八尾市立しおんじやま古墳",
+"tried": "2026-12-13"
+},
 "https://realdgame.jp/s/conan2026/events/yomiuri.html": {
 "desc": "コナン脱出の特設サイト。映画の興奮、その先へ。歴代最高動員を記録し続ける「コナン脱出」最新作が登場。コナン達と共に、横浜を襲う危機に立ち向かえ！",
 "img": "",
@@ -630,6 +660,12 @@
 "img": "https://takanohara-nigiwai.jp/wp-content/uploads/2025/10/IMG_8126.jpeg",
 "site": "高の原にぎわいづくり実行委員会",
 "tried": "2026-12-05"
+},
+"https://tamba-mori-park.com/events/22921/": {
+"desc": "県民の真の豊かさの実現に向けたライフスタイルの創造や地域づくりを支援するために兵庫県が設置した広域拠点です。生活創造活動の支援、文化振興、丹波の森づくり研究などを行なっています。",
+"img": "",
+"site": "tamba-mori-park.com",
+"tried": "2026-12-13"
 },
 "https://tanzan.or.jp/info/jinja_news/%e8%ab%87%e5%b1%b1%e7%a5%9e%e7%a4%be%e3%80%8c%e7%b4%85%e8%91%89%e3%81%be%e3%81%a4%e3%82%8a%e3%80%8d/": {
 "desc": "奈良県桜井市にある談山神社の公式ホームページです。当神社は桜と紅葉の名所です。",
@@ -739,6 +775,12 @@
 "site": "アドベンチャーワールド",
 "tried": "2026-12-05"
 },
+"https://www.biwahaku.jp/event/2027/02/2_10.html": {
+"desc": "毎月第3水曜日、小さな子どもと保護者の方を対象に、博物館の森の中でゆっくりと過ご...",
+"img": "",
+"site": "滋賀県立琵琶湖博物館",
+"tried": "2026-12-13"
+},
 "https://www.biwako-valley.com/green/": {
 "desc": "本格的なマウンテンリゾートが楽しめるびわ湖バレイのご紹介です。登山やトレッキング、ウォーキングなどのアウトドア情報が満載です。",
 "img": "",
@@ -781,6 +823,12 @@
 "site": "尼崎市公式ホームページ",
 "tried": "2026-12-05"
 },
+"https://www.city.amagasaki.hyogo.jp/manabu/bunkazai_0/1037406/1034949.html": {
+"desc": "尼崎市公式ホームページ",
+"img": "",
+"site": "尼崎市公式ホームページ",
+"tried": "2026-12-13"
+},
 "https://www.city.asago.hyogo.jp/soshiki/5.html": {
 "desc": "",
 "img": "",
@@ -792,6 +840,12 @@
 "img": "",
 "site": "city.daito.lg.jp",
 "tried": "2026-12-11"
+},
+"https://www.city.fukuchiyama.lg.jp/soshiki/30/18343.html": {
+"desc": "福知山市のオフィシャルホームページ",
+"img": "https://www.city.fukuchiyama.lg.jp/img/ogp.jpg",
+"site": "福知山市オフィシャルホームページ",
+"tried": "2026-12-13"
 },
 "https://www.city.himeji.lg.jp/art/0000033647.html": {
 "desc": "姫路市立美術館は、空調設備等の改修工事のため、2027年12月末まで休館を予定しております。休館中のイベント情報（12月から3月）はこちらから！",
@@ -820,6 +874,18 @@
 "site": "姫路市",
 "tried": "2026-12-12"
 },
+"https://www.city.hirakata.osaka.jp/0000002648.html": {
+"desc": "",
+"img": "https://www.city.hirakata.osaka.jp/design_img/og_image.png",
+"site": "枚方市ホームページ",
+"tried": "2026-12-13"
+},
+"https://www.city.ibaraki.osaka.jp/kikou/kyoikuiinkaikyoikusoumu/rekibun/rekishibunkazai_jigyou/bunkazai_sihryoukan/52182.html": {
+"desc": "茨木市立文化財資料館は、市民が気軽に訪れ、まちの歴史や文化に親しみ、郷土愛を育てる場として、昭和59年（1984年）3月30日にオープンしました。●令和4年（2022年）3月31日に、郷土史料室を館内2階に開室しました。",
+"img": "",
+"site": "city.ibaraki.osaka.jp",
+"tried": "2026-12-13"
+},
 "https://www.city.itami.lg.jp/SOSIKI/KODOMO/kodomobunka_kagakukan/27548.html": {
 "desc": "大人：400円中高生：200円小学生以下：100円3歳未満：無料団体割引：20名以上2割引き（引率者を含む）観覧料は、プラネタリウム投影1回分（展示見学含む）です。※プラネタリウム投影を複数回観覧の場合は、その回数分の観覧料が必要です。（例：大人1人が2回観覧の場合、400円×2回で800円となります。）プラネタリウム投影中は室内が暗くなります。 安全のため、立ち歩かないようお願いします。",
 "img": "",
@@ -837,6 +903,18 @@
 "img": "",
 "site": "city.kashihara.nara.jp",
 "tried": "2026-12-05"
+},
+"https://www.city.kashiwara.lg.jp/docs/2019011500018/": {
+"desc": "",
+"img": "",
+"site": "city.kashiwara.lg.jp",
+"tried": "2026-12-13"
+},
+"https://www.city.kishiwada.lg.jp/site/shizenshi/8tokubetsutenchinunoumi.html": {
+"desc": "",
+"img": "",
+"site": "city.kishiwada.lg.jp",
+"tried": "2026-12-13"
 },
 "https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/11_night/38_kyoryuchi.html": {
 "desc": "神戸市",
@@ -902,6 +980,12 @@
 "site": "京都市情報館",
 "tried": "2026-12-13"
 },
+"https://www.city.nara.lg.jp/site/shimindayori/280118.html": {
+"desc": "",
+"img": "https://www.city.nara.lg.jp/img/ogp-nara.png",
+"site": "奈良市ホームページ",
+"tried": "2026-12-13"
+},
 "https://www.city.osaka.lg.jp/hodoshiryo/osakatokei/0000677513.html": {
 "desc": "問合せ先：大阪都市計画局拠点開発室広域拠点開発課（06-6210-9327）、建設局公園緑化部調整課（06-6615-6600） 令和8年4月23日 11時発表 同時資料提供：大阪府政記者会 うめきた2期区域では、大阪府・大阪市・UR都..",
 "img": "https://www.city.osaka.lg.jp/main/css/img/ogp_image.png",
@@ -909,6 +993,12 @@
 "tried": "2026-12-05"
 },
 "https://www.city.sakai.lg.jp/kanko/hakubutsukan/play/taikengakusyukai/R8taiken0123_0221.html": {
+"desc": "",
+"img": "https://www.city.sakai.lg.jp/images/sakai_ogp_image.jpg",
+"site": "city.sakai.lg.jp",
+"tried": "2026-12-13"
+},
+"https://www.city.sakai.lg.jp/kanko/rekishi/bunkazai/bunkazai/teppoukaji.html": {
 "desc": "",
 "img": "https://www.city.sakai.lg.jp/images/sakai_ogp_image.jpg",
 "site": "city.sakai.lg.jp",
@@ -933,6 +1023,12 @@
 "tried": "2026-12-13"
 },
 "https://www.city.takatsuki.osaka.jp/site/history/181916.html": {
+"desc": "大阪府高槻市の公式ホームページです。関西将棋会館が所在する「将棋のまち」としての取り組みや全国トップクラスの子育て支援策などの市の魅力に加え、様々な市政情報を掲載しています。",
+"img": "",
+"site": "高槻市ホームページ",
+"tried": "2026-12-13"
+},
+"https://www.city.takatsuki.osaka.jp/site/history/4653.html": {
 "desc": "大阪府高槻市の公式ホームページです。関西将棋会館が所在する「将棋のまち」としての取り組みや全国トップクラスの子育て支援策などの市の魅力に加え、様々な市政情報を掲載しています。",
 "img": "",
 "site": "高槻市ホームページ",
@@ -1114,6 +1210,18 @@
 "site": "hitohaku.jp",
 "tried": "2026-12-13"
 },
+"https://www.hitohaku.jp/musepub/seminar/?id=2026H007": {
+"desc": "毎年開催している「ひとはくセミナー」の案内です。今年度も、野外観察や実習、教室の講義など幅広い分野で１１９講座を揃えました。小さな子供から大人、専門家向けまで多様な講座があります。",
+"img": "",
+"site": "hitohaku.jp",
+"tried": "2026-12-13"
+},
+"https://www.hitohaku.jp/musepub/seminar/?id=2026H008": {
+"desc": "毎年開催している「ひとはくセミナー」の案内です。今年度も、野外観察や実習、教室の講義など幅広い分野で１１９講座を揃えました。小さな子供から大人、専門家向けまで多様な講座があります。",
+"img": "",
+"site": "hitohaku.jp",
+"tried": "2026-12-13"
+},
 "https://www.hotel.kyoto/okura/event/": {
 "desc": "ホテルオークラ京都へのイベントのご案内。京都市の中心部河原町御池に位置し、東山三十六峰の山並みが一望できる好ロケーション。国内外の賓客を数多くお迎えしてきた京都で最も歴史あるホテル。地下鉄東西線「京都市役所前駅」と直結。ホテル周辺には先斗町や鴨川、錦市場など徒歩圏内に見どころも多く、京都の観光、ショッピングにも便利。",
 "img": "https://www.hotel.kyoto/okura/wp-content/uploads/sites/2/2018/04/okura_ogp.png",
@@ -1189,6 +1297,30 @@
 "img": "",
 "site": "keihan.co.jp",
 "tried": "2026-12-11"
+},
+"https://www.kidsplaza.or.jp/event/2026/12/002973/": {
+"desc": "お正月 オリジナル缶バッジをゲットしよう！｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
+"img": "",
+"site": "こどものための博物館 キッズプラザ大阪",
+"tried": "2026-12-13"
+},
+"https://www.kidsplaza.or.jp/event/2026/12/002999/": {
+"desc": "乗れる！でっかい張り子（未年ver.）｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
+"img": "",
+"site": "こどものための博物館 キッズプラザ大阪",
+"tried": "2026-12-13"
+},
+"https://www.kidsplaza.or.jp/event/2026/12/003000/": {
+"desc": "新春！こども遊び横丁｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
+"img": "",
+"site": "こどものための博物館 キッズプラザ大阪",
+"tried": "2026-12-13"
+},
+"https://www.kidsplaza.or.jp/event/2026/12/003018/": {
+"desc": "あそび小屋｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
+"img": "",
+"site": "こどものための博物館 キッズプラザ大阪",
+"tried": "2026-12-13"
 },
 "https://www.kintetsu-g-hd.co.jp/culture/shohaku/exhibition/uemura-shoko-25th-memorial/": {
 "desc": "松伯美術館では上村松園・松篁・淳之三代にわたる作品を中心に、日本画の普及、作家の育成を図るため、特別展や公募展等の展覧会を定期的に開催しています。出品作品は、都合により変更する場合があります。",
