@@ -41,7 +41,7 @@ function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(f
   if(!!a.sh!==!!b.sh)return a.sh?1:-1;/* 11/24 きょう休館の所は下へ */
   if(S.w==="up"||S.w==="new")return a.s<b.s?-1:a.s>b.s?1:0;if(S.w==="end"||S.w==="td")return a.e<b.e?-1:a.e>b.e?1:0;
   var pa=(a.im?0:3)-(a.ok||0),pb=(b.im?0:3)-(b.ok||0);if(pa!==pb)return pa-pb;if((b.pp||0)!==(a.pp||0))return (b.pp||0)-(a.pp||0);return a.e<b.e?-1:a.e>b.e?1:0})}
-var nNow=IT.filter(function(x){return x.st==="now"}).length;
+var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は「いま開催中」の数に入れない */
 var nEnd=IT.filter(function(x){return x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return x.st==="now"&&x.left===0}).length,
  nWe=IT.filter(function(x){return x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
 var T1=nTd?["きょうまで",nTd,"td"]:["7日以内に始まる",nNew,"new"];
