@@ -2,8 +2,8 @@
 # book.yml（毎時 11分・41分）で門と予約の前に動く。tools/kaiten/kansai.json の開店で、
 #   ・この2日に足された（added）・開店がきょう〜14日以内・1店ページ links/kaiten/<slug>.html がある
 #   ・この7日の schedule/*.json に同じ店名が無い・まだ機械で出していない（state/sokuhou_auto.json）
-# を1本だけ選び、きょうの schedule/D.json に s1〜s3 の空いた番号で足す（文は kansai.json の公式の事実だけで組む）。
-# 1時間に1本・1日3本（s1〜s3）・07:30〜21:30・ほかの X と Threads の枠の前後20分はあける（dasu.md ②）。
+# を1本だけ選び、きょうの schedule/D.json に s1〜s6 の空いた番号で足す（文は kansai.json の公式の事実だけで組む）。
+# 1時間に1本・1日6本（s1〜s6・12/14 から3→6）・07:30〜21:30・ほかの X と Threads の枠の前後20分はあける（dasu.md ②）。
 # 選ぶ順：大きな施設・駅（モール・駅ビル・百貨店）→ 開店が近い順（基本スレッド：大きな店・14日以内が先）。
 # 絵は tools/post_img/card.js（pop）で media/post/card-sokuhou-MMDD-N.jpg、URL は raw.githubusercontent（Pages を待たない）。
 # 使い方：python3 tools/book/sokuhou_auto.py [--need] [--dry] [--now 2026-12-13T10:00]
@@ -98,7 +98,9 @@ def pick(now, rows, sent):
             ad = datetime.strptime(x.get("added", "2000-01-01"), "%Y-%m-%d").date()
         except Exception:
             continue
-        if not (0 <= (dd - today).days <= 14) or (today - ad).days > 2:
+        # 12/14 基本スレッド（Google にほぼ載らない→1店ページへ X・Threads から送る）：12/15〜1/5 に開く店は足された日を問わない
+        hot = "2026-12-15" <= x["d"] <= "2027-01-05"
+        if not (0 <= (dd - today).days <= 14) or ((today - ad).days > 2 and not hot):
             continue
         s = slug(x)
         if s in sent or not os.path.exists(os.path.join(R, "links", "kaiten", s + ".html")):
@@ -197,9 +199,9 @@ def main(argv):
     elif not (mins("07:15") <= now.hour * 60 + now.minute <= mins("21:10")):
         why = "07:30〜21:30 の外"
     used = {r.get("slot") for r in (rows or [])}
-    free = [s for s in ("s1", "s2", "s3") if s not in used]
+    free = [s for s in ("s1", "s2", "s3", "s4", "s5", "s6") if s not in used]
     if not why and not free:
-        why = "きょうの速報3本は使い切った"
+        why = "きょうの速報6本は使い切った"
     if not why:
         nowm = now.hour * 60 + now.minute
         for r in rows:
