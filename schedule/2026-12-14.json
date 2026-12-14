@@ -201,6 +201,24 @@
  },
  {
   "date": "2026-12-14",
+  "slot": "s3",
+  "time": "16:00",
+  "type": "dekiru",
+  "threads_text": "加古川市別府町別府559-1-1F・別府駅改札口徒歩2分に、「chocoZAP 加古川別府（女性専用）店」が12月17日（木）にオープンします。\n女性会員専用のコンビニジム・新店予定。\n時間は初日12時開店予定、24時間です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "chocoZAP 加古川別府（女性専用）店（加古川市別府町別府559-1-1F・別府駅改札口徒歩2分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261217-ba74d5?f=th-dekiru-1214s3"
+  ],
+  "x_text": "加古川・別府町に「chocoZAP 加古川別府（女性専用）店」が12/17（木）オープン\n女性会員専用のコンビニジム・新店予定\n初日12時開店予定、24時間\n開いたら、行ってみたいですか？\n#加古川",
+  "x_thread": [
+   "chocoZAP 加古川別府（女性専用）店のお知らせです（12/14時点）\nhttps://chocozap.jp/studios/16074\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261217-ba74d5?f=x-sokuhou-1214s3"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1214-3.jpg",
+  "image_alt": "加古川市別府町別府559-1-1F・別府駅改札口徒歩2分に、「chocoZAP 加古川別府（女性専用）店」が12月17日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-14",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
