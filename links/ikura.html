@@ -52,15 +52,15 @@ var LB={m:["専有面積","例 70","マンション"],k:["土地の広さ","例 
 function fill(){var cur=ci.value;ci.innerHTML='<option value="">市区を選んでください</option>';var pp="";Object.keys(D).forEach(function(k){if(!D[k][ty])return;var p=k.split("|")[0];if(p!==pp){var g=document.createElement("optgroup");g.label=p;ci.appendChild(g);pp=p;}var o=document.createElement("option");o.value=k;o.textContent=k.split("|")[1];ci.lastChild.appendChild(o);});if(cur&&D[cur]&&D[cur][ty])ci.value=cur;}
 function man(n){return n>=10000?(Math.floor(n/1000)/10)+"億":Math.round(n).toLocaleString()}
 function calc(){var k=ci.value,r=$("res");$("al").textContent=LB[ty][0];ar.placeholder=LB[ty][1];if(!k){r.style.display="none";$("cn").textContent="";return}
-var x=D[k][ty],a=parseFloat(ar.value),est,u=[],nm=k.split("|")[1];
+var x=D[k][ty],a=parseFloat(ar.value),est,u=[],nm=k.split("|")[1],ent=a>0;/* 12/14 夜（Astra＋Persistent）の再現：広さが空のまま進むと、平均の74㎡が「お客さんの家の広さ」として申込に書き写されていた → 空なら「広さ未入力（平均◯㎡で計算）」と分けて書く */
 if(ty==="m"){if(!(a>0))a=x[3];est=x[1]*a;u=["この市区で売れたマンション "+x[0]+"件","平均 "+man(x[2])+"万円（平均 "+x[3]+"㎡・築 "+Math.round(x[4])+"年）","1㎡あたり "+x[1]+"万円"]}
 else if(ty==="k"){if(!(a>0))a=x[2];est=x[1]/x[2]*a;u=["この市区で売れた一戸建て "+x[0]+"件","平均 "+man(x[1])+"万円（土地 "+x[2]+"㎡・建物 "+x[3]+"㎡・築 "+Math.round(x[4])+"年）"]}
 else{if(!(a>0))a=x[3];est=x[1]*a;u=["この市区で売れた土地 "+x[0]+"件","平均 "+man(x[2])+"万円（平均 "+x[3]+"㎡）","1㎡あたり "+x[1]+"万円"]}
 $("cn").textContent="2025年度に"+LB[ty][2]+"が "+x[0]+"件 売れた市区です";
-$("rl").textContent=nm+"の"+LB[ty][2]+"（"+Math.round(a)+"㎡）";
+$("rl").textContent=nm+"の"+LB[ty][2]+"（"+(ent?Math.round(a)+"㎡":"広さ未入力・平均の"+Math.round(a)+"㎡で計算")+"）";
 $("rb").innerHTML=man(est*0.85)+"〜"+man(est*1.15)+"<small>万円</small>";
 $("ru").innerHTML=u.map(function(s){return"<li>"+s+"</li>"}).join("");
-var memo=nm+"・"+LB[ty][2]+"・"+Math.round(a)+"㎡・目安"+man(est*0.85)+"〜"+man(est*1.15)+"万円";
+var memo=nm+"・"+LB[ty][2]+"・"+(ent?Math.round(a)+"㎡":"広さ未入力（平均"+Math.round(a)+"㎡で計算）")+"・目安"+man(est*0.85)+"〜"+man(est*1.15)+"万円";
 $("go").href="/moushikomi?lite=1&want="+encodeURIComponent("査定してほしい")+(D[k].id?"&machi="+D[k].id:"&pl="+encodeURIComponent(({"大阪":"大阪府","京都":"京都府","兵庫":"兵庫県","奈良":"奈良県","滋賀":"滋賀県","和歌山":"和歌山県"}[k.split("|")[0]]||"")+nm))+"&memo="+encodeURIComponent(memo);
 var first=r.style.display!=="block";r.style.display="block";if(first&&window.__ikU)setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"center"})},60);c("いくら｜出した｜"+ty+"｜"+nm)}
 $("ty").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ty=b.dataset.v;[].forEach.call($("ty").children,function(x){x.setAttribute("aria-pressed",x===b)});fill();calc()});
