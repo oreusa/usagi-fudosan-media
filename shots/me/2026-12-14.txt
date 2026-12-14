@@ -1,17 +1,14 @@
-# 2026-12-14 12:11 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/okaimono https://kansai.townnote.app/uru-nagaya https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/okaimono
-？ 目（関西）https://kansai.townnote.app/ y0｜おでかけ｜上部の英語ラベル「ODEKAKE」が写真の空の明るい部分に重なって読みにくい｜背景上部に暗いグラデーションを敷くか、文字色を濃くして読めるようにする
-？ 目（関西）https://kansai.townnote.app/kaiten y1500｜バーガーキング イオン加古川店｜店名や所在地が兵庫県加古川市なのに、説明文に「福島県に初上陸!」と書かれていて地域が食い違っている｜イオン加古川店（兵庫県）に合った説明文に直す
-？ 目（関西）https://kansai.townnote.app/odekake y0｜見出し上部（ODEKAKE — KANSAI）｜背景の青空と同系色の薄い文字になっており読みにくい｜文字色を濃くするなど、背景とのコントラストを上げて読めるようにする
-？ 目（関西）https://kansai.townnote.app/odekake y0｜神戸イルミナージュ｜会期の「2/14（日）まで」の「で」だけが次の行に送られて不自然に途切れている｜「17:30から点灯」のバッジと会期を改行で分けるか、文字サイズを調整して1行に収める
-？ 目（関西）https://kansai.townnote.app/odekake y1500｜嵯峨野トロッコ列車 光の幻想列車｜最下部の場所欄に説明文が入り「16時半からの列車で、夜の紅…」と途切れている｜正しい場所名を表示するか、文字が途切れないようにする
-？ 目（関西）https://kansai.townnote.app/odekake y1500｜御堂筋イルミネーション2026｜見出しの「2026」の途中で不自然に改行されている（「御堂筋イルミネーション2」と「026」）｜数字の途中で改行されないよう表示を調整する
-？ 目（関西）https://kansai.townnote.app/okaimono y0｜トイレットペーパー｜「170m×48ロールで5,440」の単位「円」だけが不自然に改行されて次の行に落ちている｜文字サイズや余白を調整して「170m×48ロールで5,440円」を1行に収める
-？ 目（関西）https://kansai.townnote.app/okaimono y1500｜ボディソープ｜「差は未確認」という内部メモのような表記がある｜「比較対象なし」など利用者向けの説明に直すか削除する
-？ 目（関西）https://kansai.townnote.app/okaimono y1500｜おしりふき｜「差は未確認」という内部メモのような表記がある｜「比較対象なし」など利用者向けの説明に直すか削除する
-？ 目（関西）https://kansai.townnote.app/uru-nagaya y0｜3つの道｜背景の針葉樹のイラストと「1 そのまま売る」の文字が重なって読みにくい｜イラストを文字と重ならない位置に移動するか、文字の背景を白地にするなどして読みやすくする
-？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目：Gemini のエラー 23回（429 TimeoutError）・23分
+# 2026-12-14 21:20 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/okaimono https://kansai.townnote.app/uru-nagaya https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/okaimono
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/okaimono y0｜いちばん安い値段（トイレットペーパー）｜「170m×48ロールで5,440」の次の行に「円」だけが改行されて落ちている｜文字サイズや余白を調整し、「5,440円」が同じ行に収まるようにする
+？ 目（関西）https://kansai.townnote.app/okaimono：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-nagaya y0｜3つの道｜背景の木のイラストと本文の文字が重なって読みにくい｜背景のイラストの位置をずらすか、文字の背景を白地にするなどしてイラストと重ならないようにする
+？ 目（関東）https://kanto.townnote.app/ y1500｜いま見頃（恵比寿ガーデンプレイス）｜イベント名が「恵比寿ガーデ／イス バカラ シ」と文字が欠けて途切れている｜「恵比寿ガーデンプレイス バカラシャンデリア」など正式名称が正しく収まるように文字サイズや行数を調整する
+？ 目（関東）https://kanto.townnote.app/kaiten y1500｜ハマグリ鍋専門店 本気アサリ｜鍋専門店なのにカテゴリーが「泊まる」になっている｜カテゴリーを「ごはん」に変更する
+？ 目（関東）https://kanto.townnote.app/okaimono：Gemini が答えない
+？ 目：Gemini のエラー 18回（429 503 TimeoutError）・22分
