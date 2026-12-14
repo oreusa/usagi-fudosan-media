@@ -1,48 +1,47 @@
-# 関西と関東の並べ（2026-12-14 14:53UTC）
+# 関西と関東の並べ（2026-12-15 23:41UTC）
 
 
-**違い 0 件**
+**違い 5 件**
+- × ページの種類「kaiten-*」が関西に無い（関西0・関東1）
+- × ページの種類「otoku」が関西に無い（関西0・関東1）
+- × 「christmas」のページ：字の量 関西 1913／関東 373・内リンク 関西 61／関東 6
+- × 「nenmatsu」のページ：字の量 関西 1490／関東 221・内リンク 関西 96／関東 6
+- × 「toshikoshi」のページ：字の量 関西 1677／関東 454・内リンク 関西 69／関東 6
 
 ## 1. ページの種類（sitemap-all）
 
 - akiya-*：関西 1・関東 1
-- cake：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 24・関東 29
 - fudosan-*：関西 1・関東 1
-- furusato：関西 1・関東 1
+- furusato：関西 0・関東 1（ふるさと納税は関東が作り、関西からはリンク）
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
 - gyosha：関西 1・関東 0（関西だけの業者の窓口（11/23 決め））
 - gyosha-*：関西 5・関東 0（関西だけの業者の窓口（11/23 決め））
 - hatsumode：関西 1・関東 1
-- hatsumode/：関西 24・関東 11
+- hatsumode/：関西 23・関東 11
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 186・関東 49
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 6・関東 8
 - ima：関西 1・関東 1
 - jikka：関西 1・関東 1
 - jikka/：関西 1・関東 0（12/5 owner「月が決めろ」で実家・街の型ページは両方とも noindex・サイトマップ外し（usuku_kisetsu KATA_OFF））
-- kaimawari：関西 1・関東 1
+- kaimawari：関西 0・関東 1（両方にある（関西は shin/））
 - kaitai：関西 1・関東 1
 - kaitai-*：関西 43・関東 44
 - kaiten：関西 1・関東 1
-- kaiten-*：関西 1・関東 1
-- kaiten/：関西 195・関東 543
-- kawaru：関西 1・関東 1
-- kawaru/：関西 6・関東 2
+- × kaiten-*：関西 0・関東 1
+- kaiten/：関西 195・関東 546
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
-- nenmatsu/：関西 15・関東 17
-- nesage：関西 1・関東 1
-- o/：関西 217・関東 278
+- nesage：関西 0・関東 1（おかいもの（関東））
+- o/：関西 217・関東 281
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
-- okaimono：関西 1・関東 1
-- okaimono-*：関西 0・関東 71（おかいものは関東が作り、関西からはリンク）
-- otoku：関西 1・関東 1
+- okaimono：関西 0・関東 1（おかいものは関東が作り、関西からはリンク）
+- okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
+- × otoku：関西 0・関東 1
 - present：関西 1・関東 1
 - privacy：関西 0・関東 1（）
 - ranking：関西 1・関東 1
@@ -51,51 +50,37 @@
 - tomari：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
-- toshikoshi/：関西 16・関東 16
 - uru：関西 1・関東 1
-- uru-*：関西 13・関東 0（）
+- uru-*：関西 16・関東 0（）
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
 
 - akiya-*：同じ
-- cake：同じ
 - chika-*：同じ
-- christmas：同じ
-- christmas/：同じ
+- × christmas：字の量 関西 1913／関東 373・内リンク 関西 61／関東 6（例 https://kansai.townnote.app/christmas ／ https://kanto.townnote.app/christmas）
 - fudosan-*：同じ
-- furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
-- hatsuuri：同じ（量だけ違う：字の量 関西 18868／関東 4760（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 926／関東 264（集めた店の数が違う（店1件に1リンク）））
-- hatsuuri/：同じ
+- hatsuuri：同じ（量だけ違う：字の量 関西 18868／関東 256（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 926／関東 6（集めた店の数が違う（店1件に1リンク）））
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
 - ima：同じ
 - jikka：同じ
-- kaimawari：同じ
 - kaitai：同じ
 - kaitai-*：同じ
 - kaiten：同じ
-- kaiten-*：同じ
 - kaiten/：同じ
-- kawaru：同じ
-- kawaru/：同じ
 - koyo：同じ（量だけ違う：1件へのリンク 関西 3／関東 12（12/14 紅葉は見ごろの残る所だけ出る（関西3・関東12）＝季節の終わりの差。メニューからも外した（#2093）））
-- nenmatsu：同じ
-- nenmatsu/：同じ
-- nesage：同じ
+- × nenmatsu：字の量 関西 1490／関東 221・内リンク 関西 96／関東 6（例 https://kansai.townnote.app/nenmatsu ／ https://kanto.townnote.app/nenmatsu）
 - o/：同じ
 - odekake：同じ
 - odekake-*：同じ
-- okaimono：同じ
-- otoku：同じ
 - present：同じ
 - ranking：同じ
 - sagasu：同じ
 - tomari：同じ
-- toshikoshi：同じ
-- toshikoshi/：同じ
+- × toshikoshi：字の量 関西 1677／関東 454・内リンク 関西 69／関東 6（例 https://kansai.townnote.app/toshikoshi ／ https://kanto.townnote.app/toshikoshi）
 - uru：同じ
 - 固定 /：同じ
 - 固定 /odekake：同じ
@@ -124,10 +109,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-14：関西 {'本数': 18, 'HPへのリンク': 18, '1件ページへ': 15}／関東 {'本数': 19, 'HPへのリンク': 19, '1件ページへ': 15}
-- 2026-12-15：関西 まだ（その日の朝6:30ごろに作る決まり）・関東 あり
+- 2026-12-15：関西 {'本数': 16, 'HPへのリンク': 16, '1件ページへ': 9}／関東 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 12}
+- 2026-12-16：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- 2026-12-14：関西 あり・関東 あり
 - 2026-12-15：関西 あり・関東 あり
+- 2026-12-16：関西 なし・関東 なし
