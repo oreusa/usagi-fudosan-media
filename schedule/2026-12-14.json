@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-14",
+  "slot": "s2",
+  "time": "10:40",
+  "type": "dekiru",
+  "threads_text": "グランフロント大阪 南館2階のビームス ハウス 梅田で、ジュエリーの〈MARIA BLACK〉のポップアップが12月17日（木）から始まります。\nホリデーのギフトに向けた、重なり合う石や細いチェーンのピアスやネックレスが並びます。\nふだんは扱いの無いアイテムもあると発表されています。\n12月27日（日）までです。\nギフトに選ぶなら、ピアスとネックレスのどちらですか？",
+  "threads_thread": [
+   "MARIA BLACK POP UP STORE（グランフロント大阪 南館2F ビームス ハウス 梅田）のお知らせです（12/14時点）\nhttps://www.grandfront-osaka.jp/event/5894/\n\n場所と期間は\nhttps://kansai.townnote.app/kaiten/20261217-0e86c9?f=th-dekiru-1214s2"
+  ],
+  "x_text": "梅田・グランフロント大阪 南館2階のビームス ハウス 梅田に、〈MARIA BLACK〉のポップアップが12/17（木）〜12/27（日）\nホリデー向けのピアスやネックレス\nふだん扱いの無いアイテムも\nギフトならピアスとネックレス、どちら？\n#MARIABLACK #梅田",
+  "x_thread": [
+   "MARIA BLACK POP UP STOREのお知らせです（12/14時点）\nhttps://www.grandfront-osaka.jp/event/5894/\n\n場所・日にち：https://kansai.townnote.app/kaiten/20261217-0e86c9?f=x-sokuhou-1214s2"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1214-2.jpg",
+  "image_alt": "グランフロント大阪 南館2階で〈MARIA BLACK〉のポップアップ 12月17日から",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-14",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
