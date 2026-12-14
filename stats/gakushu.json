@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 3486・OAI-SearchBot 764・Reflectionbot 26・crawler 19・bingbot 12",
+   "num": "HeadlessChrome 3649・OAI-SearchBot 764・Reflectionbot 28・crawler 19・bingbot 12",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -290,7 +290,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】関西の機械の予約：予約の失敗 0枠・Buffer の失敗 2本。state/booked/きょう.json の error を読み、文か絵を直す（決まり：予約の失敗は30分後にやり直し、失敗のまま残さない）",
+   "order": "【決まりと違う】関西の機械の予約：予約の失敗 0枠・Buffer の失敗 3本。state/booked/きょう.json の error を読み、文か絵を直す（決まり：予約の失敗は30分後にやり直し、失敗のまま残さない）",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 2,
@@ -4140,6 +4140,10 @@
    [
     "2026-12-14",
     551
+   ],
+   [
+    "2026-12-14",
+    551
    ]
   ],
   "idx": [
@@ -4621,6 +4625,10 @@
    ],
    [
     "2026-12-13",
+    156
+   ],
+   [
+    "2026-12-14",
     156
    ],
    [
