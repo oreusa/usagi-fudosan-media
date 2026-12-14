@@ -1,12 +1,9 @@
-# 関西と関東の並べ（2026-12-14 02:10UTC）
+# 関西と関東の並べ（2026-12-14 10:41UTC）
 
 
-**違い 5 件**
-- × ページの種類「kaitai-*」が関西に無い（関西0・関東44）
-- × 「kaitai」のページ：内リンク 関西 33／関東 76
+**違い 2 件**
 - × 「koyo」のページ：1件へのリンク 関西 3／関東 12
 - × 「固定 /koyo」のページ：1件へのリンク 関西 3／関東 12
-- × 「固定 /kaitai」のページ：内リンク 関西 33／関東 76
 
 ## 1. ページの種類（sitemap-all）
 
@@ -23,7 +20,7 @@
 - hatsumode：関西 1・関東 1
 - hatsumode/：関西 24・関東 11
 - hatsuuri：関西 1・関東 1
-- hatsuuri/：関西 187・関東 43
+- hatsuuri/：関西 186・関東 48
 - ikura：関西 1・関東 1
 - illumination：関西 1・関東 1
 - illumination-*：関西 6・関東 8
@@ -32,21 +29,21 @@
 - jikka/：関西 1・関東 0（12/5 owner「月が決めろ」で実家・街の型ページは両方とも noindex・サイトマップ外し（usuku_kisetsu KATA_OFF））
 - kaimawari：関西 1・関東 1
 - kaitai：関西 1・関東 1
-- × kaitai-*：関西 0・関東 44
+- kaitai-*：関西 43・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 190・関東 523
+- kaiten/：関西 195・関東 543
 - kawaru：関西 1・関東 1
 - kawaru/：関西 6・関東 2
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 15・関東 17
 - nesage：関西 1・関東 1
-- o/：関西 222・関東 274
+- o/：関西 217・関東 277
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
-- okaimono-*：関西 0・関東 70（おかいものは関東が作り、関西からはリンク）
+- okaimono-*：関西 0・関東 71（おかいものは関東が作り、関西からはリンク）
 - otoku：関西 1・関東 1
 - present：関西 1・関東 1
 - privacy：関西 0・関東 1（）
@@ -71,7 +68,7 @@
 - furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
-- hatsuuri：同じ（量だけ違う：字の量 関西 18898／関東 4640（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 927／関東 259（集めた店の数が違う（店1件に1リンク）））
+- hatsuuri：同じ（量だけ違う：字の量 関西 18868／関東 4760（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 926／関東 264（集めた店の数が違う（店1件に1リンク）））
 - hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
@@ -79,9 +76,10 @@
 - ima：同じ
 - jikka：同じ
 - kaimawari：同じ
-- × kaitai：内リンク 関西 33／関東 76（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
+- kaitai：同じ
+- kaitai-*：同じ
 - kaiten：同じ
-- kaiten-*：同じ（量だけ違う：1件へのリンク 関西 37／関東 78（その週に開く店の数が違う（店1件に1リンク）））
+- kaiten-*：同じ
 - kaiten/：同じ
 - kawaru：同じ
 - kawaru/：同じ
@@ -107,7 +105,7 @@
 - × 固定 /koyo：1件へのリンク 関西 3／関東 12（例 https://kansai.townnote.app/koyo ／ https://kanto.townnote.app/koyo）
 - 固定 /illumination：同じ
 - 固定 /jikka：同じ
-- × 固定 /kaitai：内リンク 関西 33／関東 76（例 https://kansai.townnote.app/kaitai ／ https://kanto.townnote.app/kaitai）
+- 固定 /kaitai：同じ
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
@@ -128,10 +126,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-14：関西 {'本数': 16, 'HPへのリンク': 16, '1件ページへ': 13}／関東 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 13}
+- 2026-12-14：関西 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 14}／関東 {'本数': 18, 'HPへのリンク': 18, '1件ページへ': 14}
 - 2026-12-15：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
 - 2026-12-14：関西 あり・関東 あり
-- 2026-12-15：関西 なし・関東 なし
+- 2026-12-15：関西 あり・関東 あり
