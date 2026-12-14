@@ -119,7 +119,7 @@ def check_one(dr, d, tab, seen_heads):
     if not want:
         bad.append(f"枠 {slot} はこの日の表に無い（表：{', '.join(tab['slots'])}）")
     else:
-        # 12/12 速報の枠（s1〜s3・opt）：時刻は自由（07:30〜21:30・20分あけるのは dasu.md の決まり）。無くても抜けにしない
+        # 12/12 速報の枠（s1〜s6・opt）：時刻は自由（07:30〜21:30・20分あけるのは dasu.md の決まり）。無くても抜けにしない
         if want.get("time") == "*":
             if not re.match(r"^(0[7-9]|1\d|2[01]):[0-5]\d$", dr.get("time") or "") or not ("07:30" <= dr["time"] <= "21:30"):
                 bad.append(f"速報の時刻が {dr.get('time')}（07:30〜21:30）")
