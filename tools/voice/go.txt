@@ -1,2 +1,4 @@
-tools/voice/lf-1213.json
-# lf1213
+tools/voice/manpuku-1216.json
+tools/voice/manpuku-1216x.json
+tools/voice/marunouchi-1216.json
+tools/voice/marunouchi-1216x.json
