@@ -261,6 +261,8 @@ def odekake():
     # 11/27 一覧の冒頭の1ブロック（tools/shin/ptop.json・公式で確かめた物だけ・e の日を過ぎたら消える）
     try: PTOP = json.load(open(os.path.join(R, 'tools/shin/ptop.json'), encoding='utf-8'))
     except Exception: PTOP = {}
+    try: YAS = json.load(open(os.path.join(R, 'tools/illumi/yasumi.json'), encoding='utf-8'))
+    except Exception: YAS = {}
     il = []
     for row in IL:
         p_, n, m, s_, e_, free, url = row[:7]
@@ -268,7 +270,8 @@ def odekake():
         e_ = e_ or '2027-03-31'
         if e_ < TD: continue
         city, _, ven = m.partition('｜')
-        il.append(fin({'t': n, 'u': url, 'p': p_, 's': s_, 'e': e_, 'a': city, 'v': ven, 'k': 'light', **({'f': 1} if free else {})}, n))
+        _nd = [d for d in YAS.get(n, []) if d >= TD]
+        il.append(fin({'t': n, 'u': url, 'p': p_, 's': s_, 'e': e_, 'a': city, 'v': ven, 'k': 'light', **({'f': 1} if free else {}), **({'nd': _nd} if _nd else {})}, n))
     ky = []
     for row in KY:
         p_, n, m, s_, e_, od, hrs, fee, url = row[:9]

@@ -6,7 +6,7 @@ var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|ha
 try{(function(){var q=location.search.match(/[?&]mihon=([03])\b/);if(q)q[1]==="3"?localStorage.setItem("tn_mirai","1"):localStorage.removeItem("tn_mirai");if(localStorage.getItem("tn_mirai")!=="1"||window.__mrl)return;window.__mrl=1;var D=document,st=D.createElement("style");st.textContent="@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root){animation:mr-out .28s ease both}::view-transition-new(root){animation:mr-in .36s cubic-bezier(.2,.8,.2,1) both}::view-transition-old(mrhero),::view-transition-new(mrhero){height:100%;object-fit:cover}@keyframes mr-out{to{opacity:0;transform:scale(.985)}}@keyframes mr-in{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}";D.head.appendChild(st);addEventListener("pagereveal",function(e){var s="";try{s=sessionStorage.getItem("mr_vt")||"";sessionStorage.removeItem("mr_vt")}catch(x){}if(!e.viewTransition||!s)return;var t=s.split("/").pop().split("?")[0],x=D.querySelectorAll("img"),h=null,i;for(i=0;i<x.length;i++)if(t&&(x[i].currentSrc||x[i].getAttribute("src")||"").indexOf(t)>=0){h=x[i];break}if(!h)for(i=0;i<x.length;i++)if(x[i].getAttribute("fetchpriority")==="high"){h=x[i];break}if(h){h.style.viewTransitionName="mrhero";e.viewTransition.finished.then(function(){h.style.viewTransitionName=""})}});var m=D.createElement("script");m.src="/shin/mirai.js?v=2";m.defer=true;D.head.appendChild(m)})()}catch(e){}
 /* 12/1 見本 ?mihon=4（季節の空・いまここ・バーにホーム）を街のページなど shin.js の無いページにも → sora.js */
 /* 12/1 23:45 owner「本番は？」→ 季節の空を全員のふだんの形に（tn_sora2・"0" の時だけ外す）。?mihon=0 で前の形・?mihon=4 で戻す */
-try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}if(v==="0"||window.__sorl)return;window.__sorl=1;var s=document.createElement("script");s.src="/shin/sora.js?v=37";document.head.appendChild(s)})()}catch(e){}
+try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}if(v==="0"||window.__sorl)return;window.__sorl=1;var s=document.createElement("script");s.src="/shin/sora.js?v=39";document.head.appendChild(s)})()}catch(e){}
 (function(){
 "use strict";
 if(window.__sk)return;window.__sk=1;
@@ -29,11 +29,11 @@ var IC={now:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M1
  down:'<svg viewBox="0 0 24 24"><path d="M4 6l6 6 4-4 6 7"/><path d="M15 15h5v-5"/></svg>',
  buy:'<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'};
 /* ページの分野ごとの下のバーと MENU（11/19 owner「MENU はそのページの分野だけ」） */
-var FUD={nav:[["街をさがす","find","/fudosan-list"],["ランキング","rank","/ranking"],["売りたい","sell","/uru"],["いくら？","yen","/ikura"]],
-  k:"Home & Land",menu:[["家と土地の相場","/fudosan-list"],["地価ランキング","/chika-kansai"],["まちランキング","/ranking"],["家を売る前に","/uru"],["いくらで売れる？","/ikura"],["実家・空き家","/jikka/"],["解体の費用と補助金","/kaitai"],["年末年始のごみ・役所","/nenmatsu"]],
+var FUD={nav:[["街をさがす","find","/fudosan-list"],["地価ランキング","rank","/chika-kansai"],["売りたい","sell","/uru"],["いくら？","yen","/ikura"]],
+  k:"Home & Land",menu:[["家と土地の相場","/fudosan-list"],["地価ランキング","/chika-kansai"],["家を売る前に","/uru"],["いくらで売れる？","/ikura"],["実家・空き家","/jikka/"],["解体の費用と補助金","/kaitai"],["年末年始のごみ・役所","/nenmatsu"]],
   rel:[["おでかけ","/odekake"],["おかいもの","/okaimono"],["開店・閉店","/kaiten"],["トップへ","/"]]};
-var ODE={nav:[["開催中","now","/odekake"],["今週末","we","/odekake?w=we"],["いまから","map","/ima"],["泊まり","inn","/tomari"]],
-  k:"Odekake",menu:[["関西おでかけ","/odekake"],["イルミネーション","/illumination"],["紅葉","/koyo"],["いまから行ける","/ima"],["泊まり","/tomari"],["初詣","/hatsumode"],["クリスマス","/christmas"],["除夜の鐘・年越し","/toshikoshi"]],
+var ODE={nav:[["開催中","now","/odekake"],["今週末","we","/odekake?w=we"],["いまから","map","/ima"],["イルミ","now","/illumination"]],
+  k:"Odekake",menu:[["関西おでかけ","/odekake"],["イルミネーション","/illumination"],["いまから行ける","/ima"],["初詣","/hatsumode"],["クリスマス","/christmas"],["除夜の鐘・年越し","/toshikoshi"]],
   rel:[["家と土地","/fudosan-list"],["おかいもの","/okaimono"],["開店・閉店","/kaiten"],["トップへ","/"]]};
 var KAI={nav:[["これから","now","/kaiten?w=soon"],["開いた","we","/kaiten?w=done"],["閉まる","down","/kaiten?w=close"],["おでかけ","map","/odekake"]],
   k:"New Shops",menu:[["関西の開店・閉店","/kaiten"]],rel:[["おでかけ","/odekake"],["家と土地","/fudosan-list"],["おかいもの","/okaimono"],["トップへ","/"]]};
@@ -41,10 +41,10 @@ var TOP={nav:[["おでかけ","now","/odekake"],["家と土地","find","/fudosan
   k:"Town Note",menu:[["トップ","/"],["関西のおでかけ","/odekake"],["家と土地の相場","/fudosan-list"],["日用品の値段くらべ","/okaimono"],["開店・閉店","/kaiten"]],rel:[]};
 /* 関東（kanto.townnote.app）も同じ物を読む。関東にあるページだけを出す */
 var KT=/kanto|lifenote|life-note|usagi-life/.test(location.hostname);
-if(KT){FUD.menu[1]=["地価ランキング","/chika-kanto"];ODE.menu[0]=["関東おでかけ","/odekake"];KAI.menu=[["関東の開店・閉店","/kaiten"]];TOP.menu[1]=["関東のおでかけ","/odekake"];}
+if(KT){FUD.menu[1]=["地価ランキング","/chika-kanto"];FUD.nav[1]=["地価ランキング","rank","/chika-kanto"];ODE.menu[0]=["関東おでかけ","/odekake"];KAI.menu=[["関東の開店・閉店","/kaiten"]];TOP.menu[1]=["関東のおでかけ","/odekake"];}
 var BR=KT?"LIFE NOTE":"TOWN NOTE",LG=KT?["/logo-s.png","/logo-s-night.png"]:["/assets/logo-s.png?v=2","/assets/logo-s-night.png"];
-var OKA={nav:[["品物","find","/okaimono"],["値下がり","down","/nesage"],["お得","yen","/otoku"],["ふるさと納税","buy","/furusato"]],
-  k:"Shopping",menu:[["日用品の値段くらべ","/okaimono"],["値下がりした物","/nesage"],["お得な物","/otoku"],["ふるさと納税","/furusato"],["初売り・福袋","/hatsuuri"]],rel:[["おでかけ","/odekake"],["家と土地","/fudosan-list"],["開店・閉店","/kaiten"],["トップへ","/"]]};
+var OKA={nav:[["品物","find","/okaimono"],["セール","down","/kaimawari"],["初売り","yen","/hatsuuri"],["ふるさと納税","buy","/furusato"]],
+  k:"Shopping",menu:[["日用品の値段くらべ","/okaimono"],["セール","/kaimawari"],["ふるさと納税","/furusato"],["初売り・福袋","/hatsuuri"]],rel:[["おでかけ","/odekake"],["家と土地","/fudosan-list"],["開店・閉店","/kaiten"],["トップへ","/"]]};
 var C=TNK.ka.test(P)?OKA:TNK.od.test(P)?ODE:/^\/kaiten/.test(P)?KAI:TNK.ie.test(P)?FUD:TOP;
 var here=function(u){return u.split("?")[0]===P.replace(/\.html$/,"")};
 /* 11/20 owner「不動産・実家・空き家 ごっちゃになる・バラバラすぎる 整理して」：家と土地のページを3つの目的に分ける。

@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-14",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "JR宝塚線、伊丹の乗客は1日2万3,800人。宝塚を1,388人上回りました。",
+   "bad": [],
+   "warn": [],
+   "digest": "3450e814eb3953c9",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "吹田・EXPOCITYの観覧車「OSAKA WHEEL」が、あす12/15（火）に約1年ぶりの営業再開",
+   "bad": [],
+   "warn": [],
+   "digest": "878c8da85479f101",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "和歌山市の中古一戸建て、昨年度は383件が取引され、平均は1,003万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "6412a4df0f7b2d96",
+   "x": false,
+   "th": true
+  },
+  "s1": {
+   "ok": true,
+   "time": "08:20",
+   "head": "東大阪市小阪1丁目2-18 エイショウ興産ビル1階・近鉄河内小阪駅北出入口から徒歩約2分に、「おたからや 河内小阪駅前店",
+   "bad": [],
+   "warn": [],
+   "digest": "8b4139b9644b52fe",
+   "x": true,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "12月14日（月）も、京都・嵯峨〜亀岡の嵯峨野トロッコ列車で「光の幻想列車」が走ります。",
+   "bad": [],
+   "warn": [],
+   "digest": "69610100b875b3d2",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "神戸・三宮町に「ウェンディーズ・ファーストキッチン 神戸三宮店」が12/16（水）10時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "8c488a5887ff6156",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "加古川・イオン加古川の1階に「バーガーキング イオン加古川店」が12/15（火）10時オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "9e0aeea6069f3566",
+   "x": true,
+   "th": false
+  },
+  "s2": {
+   "ok": true,
+   "time": "10:40",
+   "head": "グランフロント大阪 南館2階のビームス ハウス 梅田で、ジュエリーの〈MARIA BLACK〉のポップアップが12月17",
+   "bad": [],
+   "warn": [],
+   "digest": "81115fae2bbe82b6",
+   "x": true,
+   "th": true
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "加古川市のイオン加古川の1階に、「バーガーキング」が12月15日（火）10時にできます。",
+   "bad": [],
+   "warn": [],
+   "digest": "a4ec0a555daea68f",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "天王寺・天王寺MIO本館11階に「葬送のフリーレンCafe ～Winter Journey～」、12/17（木）〜1/1",
+   "bad": [],
+   "warn": [],
+   "digest": "cf37ea2c505eed4f",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "天王寺MIO本館11階で、「葬送のフリーレンCafe ～Winter Journey～」が12月17日（木）から始まりま",
+   "bad": [],
+   "warn": [],
+   "digest": "1a1b8e0499eec926",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "12月14日（月）の夜も、奈良市の奈良監獄ミュージアムで「PRISON BY NIGHT」をやっています。",
+   "bad": [],
+   "warn": [],
+   "digest": "e3d38974ce8c978e",
+   "x": false,
+   "th": true
+  },
+  "s3": {
+   "ok": true,
+   "time": "16:00",
+   "head": "加古川市別府町別府559-1-1F・別府駅改札口徒歩2分に、「chocoZAP 加古川別府（女性専用）店」が12月17日",
+   "bad": [],
+   "warn": [],
+   "digest": "d0197b204ff14619",
+   "x": true,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "京都・木屋町に、韓国の冷麺の店とカルビの店が組んだ「冷麺 to カルビ」が12月21日（月）にできます。",
+   "bad": [],
+   "warn": [],
+   "digest": "29a77c56a556a309",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "京都・木屋町に、韓国の冷麺とカルビの店が組んだ「冷麺 to カルビ」が12/21（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "533ad0b4e448cbf5",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "奈良市大宮町6丁目の商業地、1㎡30.8万円。1年で5.5%上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "b13679962d5c538d",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "奈良・奈良監獄ミュージアムで、夜だけの「PRISON BY NIGHT」が1/31（日）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "2f5baff74c489f7e",
+   "x": true,
+   "th": false
+  }
+ }
+}

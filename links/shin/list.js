@@ -40,7 +40,7 @@ function kmd(t){var d=new Date(t);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+
 function kpl(x){var a=(x.a||"").replace(/^(大阪府|京都府|兵庫県|滋賀県|奈良県|和歌山県|東京都|神奈川県|埼玉県|千葉県|茨城県|栃木県|群馬県|山梨県)/,""),m=a.match(/^(.{1,6}?[市区町村])/);return (x.p||"")+(m&&m[1]!==x.p?"・"+m[1]:"")}
 function ksp(x){return x.bg&&/^[^を]{0,5}(初出店|初|1号店)$/.test(x.bg)}
 function khd(t){return (t||"").replace(/^[「『（(【\[\s]+/,"").charAt(0)}
-function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.g[1]+'">'+kic(x)+'</span>';return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+(c==="kph"?px(img(x)):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
+/* 12/14 夜のPageSpeed（開店一覧 LCP 7.9秒・最初の主な写真が遅れて読まれていた）→ 最初の3枚は先に読む */var KN=0;function kth(x,c){if(NX&&!x.im)return '<span class="'+c+' nxkt" style="--gc:'+x.g[1]+'">'+kic(x)+'</span>';return '<span class="'+c+'" style="background-color:'+(x.im&&x.th?avg(x.th):x.g[1])+'">'+(x.im?'<img alt="" loading="'+(KN++<3?'eager" fetchpriority="high':'lazy')+'" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+(c==="kph"?px(img(x)):sm(x))+'">':'<b>'+esc(khd(x.t))+'</b>')+'</span>'}
 function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}),hd=h[0]|h[1]<<8|h[2]<<16,l=(hd&63)/63,p=((hd>>6)&63)/31.5-1,q=((hd>>12)&63)/31.5-1,bb=l-2/3*p,r=(3*l-bb+q)/2,g=r-q;
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
@@ -51,7 +51,7 @@ function favSave(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}}
 
 /* いまから行ける：出発する所と、そこから何分か（直線距離からの目安） */
 var ORG=RG.org||[["梅田",34.7025,135.4959],["なんば",34.6666,135.5011],["京都駅",34.9858,135.7588],["三宮",34.6946,135.1955],["奈良駅",34.6809,135.8197],["大津駅",35.0031,135.8648],["和歌山駅",34.2325,135.1913]];
-var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",k:Q.get("k")||"",w:Q.get("w")||(PG.tabs?PG.tabs[0][0]:""),n:24,o:null,m:+(Q.get("m")||(PG.near?60:0))};
+var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",k:Q.get("k")||"",w:Q.get("w")||(PG.tabs?PG.tabs[0][0]:""),n:24,o:null,m:+(Q.get("m")||(PG.near?60:0))};if(KT){(function(){var d=Q.get("d");if(d==="later")S.d=-1;else if(/^\d{8}$/.test(d||"")){var n=Math.round((Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))-KT0)/864e5);if(n>=0&&n<14)S.d=n}})()}
 try{var so=JSON.parse(localStorage.getItem("ls_org")||"null");if(so&&so.length===3)S.o=so}catch(e){}
 if(!S.o)S.o=ORG[0];
 function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
@@ -72,8 +72,8 @@ function pick(){var L=IT.filter(function(x){
   if(KT){if(S.d!=null)L=L.filter(kday);
     L.sort(function(a,b){return (a._fz-b._fz)||(S.w==="done"?b._t-a._t:a._t-b._t)})}
   return L}
-function kday(x){return x.w==="soon"&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
-function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});
+/* 12/14 夜の競合UI/UX調べ（PC幅で開店・閉店を操作）：閉まるで日付を押すと「これから」に切り替わっていた → 閉まるの中で日付を絞る */function kday(x){return x.w===(S.w==="close"?"close":"soon")&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
+function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});/* 12/14 夜の UI/UX 調べ：開店の日付を選んでもURLが同じで、送った先・読み直しで日付が消えた → ?d=20261220（その先は d=later）で残す */if(KT){if(S.d==null)u.delete("d");else u.set("d",S.d<0?"later":new Date(KT0+S.d*864e5).toISOString().slice(0,10).replace(/-/g,""))}
   history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:""))}
 
 var DT=dd(TD);
@@ -92,7 +92,7 @@ S_.counts(S_.main);
 if(NX){(function(){var w=$(".wrap",S_.main),sec=document.createElement("section");sec.className="nxp nxktp";w.classList.add("nxw");var st=$("#sent");st.parentNode.insertBefore(sec,st.nextSibling);["#bar",".cnt","#grid","#mr"].forEach(function(q){var e=$(q,w);if(e)sec.appendChild(e)});var f=$("#kft");if(f)f.classList.add("nxp")})()}
 
 var setSeg=$("#seg")&&S_.seg($("#seg"),[["",RG.n]].concat(PREF.filter(function(p){return IT.some(function(x){return x.p===p})}).map(function(p){return [p,p]})),S.p,function(v){S.p=v;S.n=24;sync();go(true)});
-if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT&&v!=="soon")S.d=null;S.n=24;sync();go(true)});
+if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT)S.d=null;S.n=24;sync();go(true)});
 if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,"すべて"]],String(S.m),function(v){S.m=+v;S.n=24;go(true)});
   var drawOrg=function(){$("#org").textContent=S.o[0];$("#orgs").innerHTML=ORG.map(function(o){return '<button class="chip'+(o[0]===S.o[0]?" on":"")+'" data-o="'+o[0]+'">'+o[0]+'</button>'}).join("");$("#sun").textContent=sunset()};
   var setOrg=function(o){S.o=o;try{localStorage.setItem("ls_org",JSON.stringify(o))}catch(e){}near();drawOrg();go(true)};
@@ -117,13 +117,16 @@ function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1
 function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
 function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(x.a||x.p):esc(x.a||x.p)}
 var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
+/* 12/14 夜の競合UI/UX（Walker 型）：泊まり・一覧にも点灯の「いま点灯中／何時から／きょうは終了」（odekake.js の tenko と同じ） */
+function tnk(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(x.h||"");if(!m||!x.s||!x.e||x.sh||(x.k!=="light"&&x.k!=="xmas"))return "";var n=new Date(Date.now()+324e5),d=n.toISOString().slice(0,10),t=n.getUTCHours()*60+n.getUTCMinutes();if(d<x.s||d>x.e)return "";if(x.nd&&x.nd.indexOf(d)>=0)return '<b class="lit off">きょうは点灯なし</b>';var a=+m[1]*60+(+m[2]),b=+m[3]*60+(+m[4]),bh=(+m[3]>=24?(+m[3]-24):+m[3])+":"+m[4];
+ if(t>=a&&t<b||t+1440<b)return '<b class="lit on">いま点灯中・'+bh+'まで</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
 function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(PG.near?"|"+S.o[0]:"");if(cache[key])return cache[key];var a;
   var hr=x.o?"/o/"+x.o:x.sp?x.sp:(x.u||"#");
   if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="'+LZ+'" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'"></span>':"")+
    '<span class="lb2"><span class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</span><b>'+esc(x.t)+'</b>'+(x.hk?'<small class="hk1">'+esc(x.hk)+'</small>':"")+
    '<small>'+[when(x),sub(x)].filter(Boolean).join("・")+'</small></span><i class="ch">›</i></a>');
   else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="'+LZ+'" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'">':tile(x))+'</div>'+
-   '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
+   '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+tnk(x)+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[key]=a}
 var grid=$("#grid"),first=true;
@@ -132,7 +135,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
-  if(KT){kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+' に開くお店だけ<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?"この日に開くお店の発表は、まだありません":esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
+  if(KT){KN=0;kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+(S.w==="close"?" に閉まるお店だけ":" に開くお店だけ")+'<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?(S.w==="close"?"この日に閉まるお店の発表は、まだありません":"この日に開くお店の発表は、まだありません"):esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
   else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
   if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
   $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+(PG.cnt||"件")+'を表示中）</button>':"";
@@ -149,7 +152,7 @@ function kchain(L){var B={},out=[];L.forEach(function(x){var b=kbr(x.t);if(b)(B[
 function kchrow(c){var x=c.l[0],ps={};c.l.forEach(function(y){var k=kpl(y);ps[k]=1});var pl=Object.keys(ps);
   return '<details class="kch"><summary class="krw">'+kth({k:x.k,g:x.g},"kth")+'<span class="ktx"><b>'+esc(c.b)+'<span class="kcn">'+c.l.length+'店</span></b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(pl.slice(0,2).join("／")+(pl.length>2?" ほか":""))+'</span></small></span><i class="ch" aria-hidden="true">›</i></summary>'+
    '<div class="kcl">'+c.l.map(function(y){return '<a href="'+esc(y.sp||y.u||"#")+'" data-i="'+y.i+'"><b>'+esc(y.t)+'</b><small>'+esc(kpl(y))+'</small></a>'}).join("")+'</div></details>'}
-function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w==="soon"&&(!S.p||x.p===S.p)}),h="";
+function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w===(S.w==="close"?"close":"soon")&&(!S.p||x.p===S.p)}),h="";
   for(var i=0;i<14;i++){var t=KT0+i*864e5,d=new Date(t),w=d.getUTCDay(),n=so.filter(function(x){return !x._fz&&x._n===i}).length;
     h+='<button type="button" class="kd'+(w===6?" sat":w===0?" sun":"")+(n?"":" zero")+(S.d===i?" on":"")+'" data-d="'+i+'" aria-pressed="'+(S.d===i)+'"><small>'+(i===0?"きょう":i===1?"あした":KWD[w])+'</small><b>'+d.getUTCDate()+'</b><i>'+(n?n+"店":"")+'</i></button>'}
   var lt=so.filter(function(x){return x._fz||x._n>=14}).length;if(lt)h+='<button type="button" class="kd later'+(S.d===-1?" on":"")+'" data-d="-1" aria-pressed="'+(S.d===-1)+'"><small>その先</small><b>›</b><i>'+lt+'店</i></button>';
@@ -158,7 +161,7 @@ function kfeat(){var f=$("#kft");if(!f)return;/* 12/13 競合くらべ✕「1画
   f.hidden=!L.length;$("#kfs").innerHTML=L.map(function(x){var y=x;if(x.im&&u[x.im]){y={};for(var k in x)y[k]=x[k];y.im=null}else if(x.im)u[x.im]=1;var n=x._n;
     return '<a class="kfc" href="'+esc(x.sp||x.u||"#")+'" data-i="'+x.i+'">'+kth(y,"kph")+'<span class="kbg">'+esc(x.bg)+'</span><span class="kcd">'+(x._fz?esc(x.d.split("予定")[0])+"予定":n<=0?"きょう":n===1?"あした":"あと"+n+"日")+'</span><span class="kfb2"><b>'+esc(x.t)+'</b><small>'+(x._fz?"":kmd(x._t)+"・")+esc(kpl(x))+'</small></span></a>'}).join("")}
 if(KT){$("#kcal").addEventListener("click",function(e){var b=e.target.closest(".kd");if(!b)return;var i=+b.dataset.d;S.d=S.d===i?null:i;S.k="";S.n=24;
-    if(S.w!=="soon"){var tb=$('#tab button[data-v="soon"]');if(tb){tb.click()}else{S.w="soon";sync();go(true)}}else{sync();go(true)}
+    if(S.w!=="soon"&&S.w!=="close"){var tb=$('#tab button[data-v="soon"]');if(tb){tb.click()}else{S.w="soon";sync();go(true)}}else{sync();go(true)}
     if(S.d!=null)setTimeout(function(){scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:RM?"auto":"smooth"})},60)});
   grid.addEventListener("click",function(e){if(e.target.closest(".kclr")){S.d=null;S.n=24;sync();go(true)}});
   $("#kft").addEventListener("click",function(e){var a=e.target.closest(".kfc");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".kph",a))})}

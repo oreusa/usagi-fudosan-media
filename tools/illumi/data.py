@@ -16,7 +16,7 @@ ITEMS = [
  ("京都","嵯峨野トロッコ列車 光の幻想列車","京都市右京区｜嵯峨野トロッコ列車（運賃のみ）","2026-10-24","2026-12-29",False,"https://www.sagano-kanko.co.jp/news/2664/",None),
  ("京都","福知山イル未来と2026","福知山市｜福知山城","2026-10-31","2026-11-01",True,"https://www.facebook.com/fukuchiyamaillumi",None),
  ("京都","京都駅ビル クリスマスツリー・大階段イルミネーション","京都市下京区｜京都駅ビル","2026-11-18","2026-12-25",False,"https://www.kyoto-station-building.co.jp/events/ksb-christmas/",None),  # 11/27 夜の文書＋公式で確かめた（ツリー15:00〜23:00・大階段15:00〜22:00・料金の記載なし→無料の札は付けない）
- ("京都","バンビオイルミネーション","長岡京市｜JR長岡京駅西口",None,None,True,"https://totteoki.kyoto.travel/events/12138/","12/12〜1/12"),
+ ("京都","バンビオイルミネーション","長岡京市｜JR長岡京駅西口","2026-12-11","2027-01-11",True,"https://totteoki.kyoto.travel/events/12138/","12/12〜1/12"),
  ("兵庫","神戸イルミナージュ","神戸市北区｜神戸フルーツ・フラワーパーク大沢","2026-10-23","2027-02-14",False,"https://fruit-flowerpark.jp/uvqiuz/",None),
  ("兵庫","Himeji大手前通り・姫路城イルミネーション","姫路市｜大手前通り・姫路城","2026-11-20","2027-01-11",True,"https://www.city.himeji.lg.jp/sangyo/0000028413.html",None),
  ("兵庫","神戸三田プレミアム・アウトレット ウィンターイルミネーション","神戸市北区｜神戸三田プレミアム・アウトレット","2026-11-06","2027-02-24",True,"https://www.premiumoutlets.co.jp/kobesanda/information/",None),
@@ -26,9 +26,9 @@ ITEMS = [
  ("兵庫","Lightscape in Rokko しょくぶつのあかり","神戸市灘区｜六甲ガーデンテラス","2026-08-29","2026-11-29",False,"https://www.rokkosan.com/top/facility/gt/",None),
  ("兵庫","TOTTEI PARK イルミナイト","神戸市中央区｜TOTTEI PARK","2026-09-01","2026-11-30",True,"https://www.totteikobe.jp/news/article/29950",None),
  ("兵庫","神戸ルミナリエ","神戸市中央区｜旧外国人居留地・東遊園地・メリケンパーク","2027-01-29","2027-02-07",False,"https://www.city.kobe.lg.jp/a64051/284690987078.html",None),  # 11/6 夜の指摘→神戸市の発表（5/29）で確認
- ("奈良","天理市 光の祭典","天理市｜田井庄池公園",None,None,True,"https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html","11/16〜1/17"),
+ ("奈良","天理市 光の祭典","天理市｜田井庄池公園","2026-12-06","2027-01-16",True,"https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html","11/16〜1/17"),
  ("奈良","桜井イルミネーション","桜井市｜桜井駅 南口・北口",None,None,True,"https://www.city.sakurai.lg.jp/","11/21〜1/24"),
- ("奈良","イルミネーション in かしはら","橿原市｜大和八木駅・畝傍駅",None,None,True,"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html","12/6〜1/31"),
+ ("奈良","イルミネーション in かしはら","橿原市｜大和八木駅・畝傍駅","2026-12-05","2027-01-31",True,"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html","12/6〜1/31"),
  ("奈良","馬見クリスマス きらめきマルシェ","河合町｜馬見丘陵公園",None,None,True,"https://www.pref.nara.jp/67882.htm","12/20〜12/25"),
  ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯",None,None,True,"https://rurie.jp/","2/8〜2/14（一部有料）"),
  ("滋賀","HIKARIUM 冬のファンタジーガーデン","米原市｜ローザンベリー多和田","2026-10-09","2027-02-14",False,"https://www.illumi.rb-tawada.com/",None),
@@ -38,11 +38,11 @@ ITEMS = [
  ("和歌山","新宮市タウンガーデン イルミネーション","新宮市｜新宮市タウンガーデン","2026-12-06","2027-01-10",True,"https://www.wakayama-kanko.or.jp/events/detail_3027.html",None),
  ("和歌山","御坊駅ライトアップ","御坊市｜JR御坊駅前広場","2026-11-13","2027-01-05",True,"https://www.wakayama-kanko.or.jp/events/detail_3972.html",None),
  ("滋賀","豊郷小学校旧校舎群ライトアップ＆イルミネーション2026","豊郷町｜豊郷小学校旧校舎群","2026-11-14","2026-12-25",False,"https://toyosato-kanko.jp/event/event-3859/",None),  # 11/12 木曜の照合 公式（観光協会）17時〜22時
- ("滋賀","ブルーメの丘 ライトアップガーデン","日野町｜滋賀農業公園ブルーメの丘",None,None,False,"https://www.blumenooka.jp/","12/5〜2/23"),
+ ("滋賀","ブルーメの丘 ライトアップガーデン","日野町｜滋賀農業公園ブルーメの丘","2026-12-05","2027-02-28",False,"https://www.blumenooka.jp/","12/5〜2/23"),
  ("和歌山","フェスタ・ルーチェ in 和歌山マリーナシティ","和歌山市｜ポルトヨーロッパ","2026-10-31","2027-02-14",False,"https://festaluce.jp/",None),
  ("和歌山","SHIRARAHAMA Light Parade","白浜町｜白良浜","2026-10-29","2027-03-14",True,"https://www.nankishirahama.jp/news/19718/",None),
  ("和歌山","けやきライトパレード","和歌山市｜JR和歌山駅〜和歌山城〜県庁前（約3.5km）","2026-11-21","2027-02-28",True,"https://keyaki-light-parade.jp/",None),
- ("和歌山","貴志川イルミネーション","紀の川市｜平池緑地公園",None,None,True,"https://www.wakayama-kanko.or.jp/features/detail_236.html","12/6〜1/30"),
+ ("和歌山","貴志川イルミネーション","紀の川市｜平池緑地公園","2026-12-05","2027-01-29",True,"https://www.wakayama-kanko.or.jp/features/detail_236.html","12/6〜1/30"),
  ("和歌山","徐福公園イルミネーション","新宮市｜徐福公園",None,None,True,"https://www.wakayama-kanko.or.jp/features/detail_750.html","12月初旬〜1月末"),
  ("大阪","ほしだ園地 星のブランコ 光の架け橋","交野市｜大阪府民の森 ほしだ園地","2026-10-18","2027-01-11",False,"https://o-wonderforest.com/hoshida/",None),
  # 11/2 夜 抜けゼロの確認で追加（ウォーカープラス関西100件＋ジョルダン府県別73件と照合）
@@ -53,25 +53,25 @@ ITEMS = [
  ("大阪","なんば光旅","大阪市中央区｜なんばパークス・なんばCITY・なんばカーニバルモール・スカイオほか","2026-11-13","2027-02-14",True,"https://www.nankai.co.jp/news/261030.html",None),  # 11/7 夜#91 南海の発表（10/30）17〜24時・無料
  ("大阪","ENLIGHTENMENT JAPAN 2026","大阪市天王寺区｜大阪市立美術館","2026-10-10","2027-01-11",False,"https://enlightenment-immersive.jp/",None),
  ("大阪","ひらかたパーク 光の遊園地","枚方市｜ひらかたパーク（開く日のみ）","2026-10-31","2027-04-04",False,"https://www.hirakatapark.co.jp/attractions/illumination/",None),
- ("大阪","海遊館イルミネーション","大阪市港区｜海遊館周辺",None,None,True,"https://www.kaiyukan.com/","11月中旬〜2月下旬"),
+ ("大阪","海遊館イルミネーション","大阪市港区｜海遊館周辺","2026-11-20","2027-01-12",True,"https://www.kaiyukan.com/press/261110_kaiyukan_illumination_2026.pdf","11月中旬〜2月下旬"),
  ("大阪","イルミナイト万博〜2026 WINTER〜","吹田市｜万博記念公園 自然文化園（開く日のみ）","2026-11-22","2026-12-30",False,"https://www.expo70-park.jp/event/78001/",None),
  ("大阪","いばらきイルミフェスタ灯","茨木市｜JR・阪急茨木駅周辺ほか","2026-11-27","2027-01-11",True,"http://ibaraki-akari.osaka.jp/",None),
  ("大阪","堺イルミネーション2026","堺市｜堺東駅〜堺駅 大小路筋シンボルロード","2026-11-30","2027-01-15",True,"https://sakai-machi.com/illumination/",None),
  ("大阪","HERBIS CHRISTMAS","大阪市北区｜ハービス PLAZA ENT","2026-11-13","2026-12-25",True,"https://www.herbis.jp/",None),
- ("大阪","ITAMIウィンターイルミネーション","豊中市｜大阪国際空港（伊丹空港）",None,None,True,"https://www.osaka-airport.co.jp/","11/15〜2/24"),
+ ("大阪","ITAMIウィンターイルミネーション","豊中市｜大阪国際空港（伊丹空港）","2026-11-14","2027-02-23",True,"https://www.osaka-airport.co.jp/","11/15〜2/24"),
  ("大阪","りんくうプレミアム・アウトレット ウィンターイルミネーション","泉佐野市｜りんくうプレミアム・アウトレット","2026-11-06","2027-02-24",True,"https://prtimes.jp/main/html/rd/p/000000822.000009047.html",None),
  ("大阪","HEP FIVE クリスマスイルミネーション","大阪市北区｜HEP FIVE",None,None,True,"https://www.hepfive.jp/","11/21〜12/25"),
  ("大阪","ディアモール大阪 クリスマス","大阪市北区｜ディアモール大阪",None,None,True,"https://www.diamor.jp/","11/15〜12/25"),
- ("大阪","大阪梅田ツインタワーズ・ノース クリスマスイルミネーション","大阪市北区｜大阪梅田ツインタワーズ・ノース 1階コンコース",None,None,True,"https://www.hhp.co.jp/","11/21〜12/25"),
- ("大阪","UMEDA MEETS HEART","大阪市北区｜梅田エリア",None,None,True,"https://umedameetsheart.com/","12/1〜12/25"),
- ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK サザンストリート",None,None,True,"https://www.tryhardjapanevent.com/sennan-park-light-up","12/20〜2/28"),
- ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ",None,None,True,"https://www.city.daito.lg.jp/soshiki/56/65351.html","11/29〜12/25"),
+ ("大阪","大阪梅田ツインタワーズ・ノース クリスマスイルミネーション","大阪市北区｜大阪梅田ツインタワーズ・ノース 1階コンコース","2026-11-12","2026-12-25",True,"https://www.hhp.co.jp/","11/21〜12/25"),
+ ("大阪","UMEDA MEETS HEART","大阪市北区｜梅田エリア","2026-11-21","2026-12-25",True,"https://umedameetsheart.com/","12/1〜12/25"),
+ ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK サザンストリート","2026-12-01","2027-02-28",True,"https://www.tryhardjapanevent.com/sennan-park-light-up","12/20〜2/28"),
+ ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ","2026-11-28","2026-12-25",True,"https://www.city.daito.lg.jp/soshiki/56/65351.html","11/29〜12/25"),
  ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台","2026-11-13","2026-12-25",False,"https://www.skybldg.co.jp/event/xmas/02.html",None),  # 12/3 夜が公式で確認
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン","2026-11-13","2027-01-17",False,"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders",None),  # 12/5 夜の見回り＋公式の発表（company/news/2026/0914_2）：今季は「ユニバーサル・ホリデー・ワンダーズ」11/13〜1/17
  ("大阪","通天閣ライトアップ","大阪市浪速区｜通天閣","2026-11-02",None,True,"https://www.tsutenkaku.co.jp/",None),
  ("京都","平安神宮×NAKED 冬のライトアップ（ヨルマイリ）","京都市左京区｜平安神宮周辺",None,None,False,"https://garden.naked.works/kyoto/","12/19〜1/18"),
  ("京都","光のページェント TWINKLE JOYO","城陽市｜城陽市総合運動公園 レクリエーションゾーン","2026-12-01","2026-12-25",False,"https://www.city.joyo.kyoto.jp/joint/0000012800.html",None),  # 12/3 夜が市・観光協会で確認
- ("京都","同志社大学 クリスマス・イルミネーション","京都市上京区｜同志社大学 今出川キャンパス",None,None,True,"https://www.christian-center.jp/xmas/index.html","11/20〜12/26"),
+ ("京都","同志社大学 クリスマス・イルミネーション","京都市上京区｜同志社大学 今出川キャンパス","2026-11-20","2026-12-25",True,"https://www.christian-center.jp/xmas/index.html","11/20〜12/26"),
  ("京都","ニデック京都タワー ライトアップ","京都市下京区｜京都タワー","2026-11-02",None,True,"https://www.kyoto-tower.jp/lightup/",None),
  ("京都","八瀬比叡山口駅 Illumi-station","京都市左京区｜叡山電鉄 八瀬比叡山口駅","2026-12-11","2027-02-14",True,"https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf",None),  # 12/2 京阪・叡電の発表（11/20）
  ("京都","GOOD NATURE STATION 竹灯り散歩","京都市下京区｜GOOD NATURE STATION",None,None,True,"https://goodnaturestation.com/","10/15〜11/14"),
@@ -81,9 +81,9 @@ ITEMS = [
  ("兵庫","神戸ガス燈通りのイルミネーション","神戸市中央区｜神戸ハーバーランド","2026-11-02",None,True,"https://harborland.co.jp/",None),
  ("兵庫","神戸旧居留地イルミネーション","神戸市中央区｜旧居留地 明石町筋","2026-10-02","2027-02-28",True,"https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/11_night/38_kyoryuchi.html",None),
  ("兵庫","つかしん ウィンターイルミネーション","尼崎市｜グンゼタウンセンター つかしん カリヨンガーデン",None,None,True,"https://www.tsukashin.com/","11/8〜1/12"),
- ("兵庫","SOL's Christmas","神戸市中央区｜神戸国際会館 そらガーデン",None,None,True,"https://www.kobe-sol.jp/","11/20〜12/25"),
+ ("兵庫","SOL's Christmas","神戸市中央区｜神戸国際会館 そらガーデン","2026-11-19","2026-12-25",True,"https://www.kobe-sol.jp/","11/20〜12/25"),
  ("兵庫","神戸メリケンクリスマス","神戸市中央区｜神戸メリケンパーク","2026-12-19","2026-12-25",True,"https://kobemerikenxmas.com/",None),
- ("奈良","たかのはらイルミネーション","奈良市｜サンタウンプラザすずらん館前広場周辺",None,None,True,"https://takanohara-nigiwai.jp/event/takanohara-illumination25-26/","12/5〜2/14"),
+ ("奈良","たかのはらイルミネーション","奈良市｜サンタウンプラザすずらん館前広場周辺","2026-12-11","2027-02-14",True,"https://takanohara-nigiwai.jp/event/takanohara-illumination25-26/","12/5〜2/14"),
  ("滋賀","Lighting Bell in NOTOGAWA","東近江市｜林中央公園","2026-12-12","2026-12-20",True,"http://notomatikyo.com/",None),
  ("滋賀","みんなdeつなご 草津まちイルミ","草津市｜草津駅周辺・草津川跡地公園","2026-11-07","2027-02-28",True,"https://www.city.kusatsu.shiga.jp/kurashi/toshikeikaku/chushinkasseika/event/kusatsumachiillumi13.files/chirashi2026.pdf",None),  # 12/3 夜が市の今季チラシで確認（クリスマス装飾・スタンプラリーは12/25まで）
  # 11/2 夜 抜けゼロ2回目で追加

@@ -92,6 +92,9 @@ def hatsuuri(path, region):
             hs = ""
             _m3 = re.match(r"\s*1/1〜(\d)", clean(hatsu))
             if _m3: gj = f"1/1〜{_m3.group(1)} 休み"
+        elif _yasumi and re.match(r"\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*\S", clean(hatsu)):
+            # 12/13 見回り：「1/1・2休業、1/3 10:00〜20:00」が「初売り 1/1・2休業」と出ていた → 休みの部分を外して初売りの日だけ
+            hs = _short(re.sub(r"^\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*", "", clean(hatsu)))
         it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
@@ -133,14 +136,16 @@ def _gan(t):
 
 def gomi(path, region):
     its = []
-    for _, pf, n, sh, sodai, mochi, yaku, urls in (r[:8] for r in _rows(path, region)):
+    for _r in _rows(path, region):
+        _, pf, n, sh, sodai, mochi, yaku, urls = _r[:8]
+        _ex = (_r + ["", ""])[8:10]  # 12/14 夜の【夜 年末年始 生活】：施設の休み・休日診療
         # 12/6 全部押す点検：南丹市は欄が1つ右へずれ「役所の休み」にURLがそのまま出ていた → 字の欄にURLが来たら出さずに知らせる
         _x = [sh, sodai, mochi, yaku]
         if any(re.match(r"\s*https?://", v or "") for v in _x):
             print("!! nenmatsu gomi 欄ずれ", n); sh, sodai, mochi, yaku = [("公式で確認" if re.match(r"\s*https?://", v or "") else v) for v in _x]
         us = urls.split()
-        its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": "市の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
-                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]],
+        its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
+                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
@@ -229,6 +234,10 @@ def kawaru(path, region, today=None):
     for it in its:
         n = (datetime.date.fromisoformat(it["s"]) - jt).days
         it["bg"] = f"あと{n}日" if n > 0 else "きょうから" if n == 0 else f"{-n}日前から"
+        # 12/14 夜の UI/UX 調べ：開いた板の大きな字が「終わりまで あと13日」（＝ページを下げる日まで）で、12/13だけの臨時便も12/27まで続くように見えた → 変わる日・期間の終わりから言う
+        _end = datetime.date.fromisoformat(it["e"]) - datetime.timedelta(days=14); m = (_end - jt).days
+        it["big"] = (f"あと{n}日で変わります" if n > 0 else "きょうから変わります" if n == 0 and m <= 0 else
+                     (f"{_end.month}/{_end.day}まで（あと{m}日）" if m > 0 else "きょうまで" if m == 0 else f"{-n}日前に変わりました"))
         how = it["rows"][1][1]
         if how and "公式で確認" not in how: it["hk"] = how if len(how) <= 60 else re.split(r"[、。]", how)[0][:60]
         it["_o"] = (0, n) if n >= 0 else (1, -n)
@@ -262,6 +271,8 @@ def cake(path, region, today=None):
               "s": today.isoformat(), "e": dl.isoformat(), "d": f"締切 {mm.group(1)}/{mm.group(2)}",
               "bg": "きょう締切" if left == 0 else (f"あと{left}日" if left <= 7 else ""), "bgc": "" if left <= 3 else "off",
               "hk": f"締切 {clean(sime)}", "mq": n, "_o": dl.isoformat() + (mm.group(3) or "99").zfill(2)}
+        # 12/14 夜の UI/UX 調べ：配送だけの品に地図ボタン（店の場所でなく商品名で地図を探していた）→ 配送・冷凍で店頭受け取りの無い物は地図を出さない
+        if re.search(r"配送(?!なし)|冷凍|宅配(?!なし)|お取り寄せ", n + uke) and not re.search(r"店頭|店舗|受け取り場所|受取場所|地下|階|売場|会場", uke): it["nomap"] = 1
         its.append(it)
     # 12/12 19時 月：夜が同じ店を言い方違いで2行書く（コンラッド大阪（持ち帰り）／コンラッド大阪（中之島）など関西13・関東5）。
     # かっこの前の名前が同じ行は、あとから書かれた行（新しい確かめ）だけ残す
@@ -461,7 +472,7 @@ def present(jpath, region, site):
         K[c["key"]] = [c["title"], PCOL[i % len(PCOL)]]
         for x in c["items"]:
             pr = f"{int(x['price']):,}円"; rv = f"★{x['av']:.1f}（{int(x['rc']):,}件）"
-            its.append({"t": _pname(x["name"]), "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）",
+            its.append({"t": _pname(x["name"]), "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）", "nomap": 1,
                         "id": hashlib.sha1((c["key"] + x.get("plain", x["name"])).encode()).hexdigest()[:6],
                         "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{c['title']}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
     if len(its) < 12:

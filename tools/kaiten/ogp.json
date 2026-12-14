@@ -15,6 +15,41 @@
 "site": "ガシャポンのデパート",
 "tried": "2026-12-07"
 },
+"https://chocozap.jp/studios/16059": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "",
+"shared": 1,
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-14"
+},
+"https://chocozap.jp/studios/16069": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "",
+"shared": 1,
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-14"
+},
+"https://chocozap.jp/studios/16071": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "",
+"shared": 1,
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-14"
+},
+"https://chocozap.jp/studios/16074": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "",
+"shared": 1,
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-14"
+},
+"https://chocozap.jp/studios/16076": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "",
+"shared": 1,
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-14"
+},
 "https://corp.ankerjapan.com/news/661": {
 "desc": "",
 "img": "https://corp.ankerjapan.com/og-image/01M88MVJWJP3PA930TXD2M73QQ.jpg",
@@ -474,6 +509,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/132186/18/132186-18-f1ae200871be2e0909fd4db074620a77-3600x2025.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000018.000134006.html": {
+"desc": "株式会社QUICKFITのプレスリリース（2026年12月14日 10時10分）【大阪・茨木市】茨木市駅から徒歩3分！パワーラック5台・ダンベル最大60kg！地域最大級のトレーニング設備を備えた本格24時間フィットネスジム「QUICKFIT茨木市駅店」が12月20日（日）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/134006/18/134006-18-b753a9f8d5a99107d2ff1eca45d70b45-1491x1055.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-14"
 },
 "https://prtimes.jp/main/html/rd/p/000000018.000153182.html": {
 "desc": "一般社団法人うめきたＭＭＯのプレスリリース（2026年11月6日 14時00分）うめきたの森開園後初、拡大したうめきた公園で楽しむクリスマスイベント「GRAND GREEN HOLIDAY 2026」開催",
@@ -1410,10 +1451,8 @@
 "tried": "2026-12-13"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
-"desc": "",
-"img": "",
-"site": "wan-time.jp",
-"tried": "2026-12-11"
+"err": "<urlopen error timed out>",
+"tried": "2026-12-14"
 },
 "https://wanna-manna.com/archives/1741": {
 "desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",
@@ -1504,6 +1543,16 @@
 "img": "",
 "site": "GRAND FRONT OSAKA SHOPS & REST",
 "tried": "2026-12-04"
+},
+"https://www.grandfront-osaka.jp/event/5894/": {
+"desc": "グランフロント大阪の公式サイト。グランフロント大阪のワクワクするイベント情報を是非チェックしてください。",
+"img": "https://www.gfo-sc.jp/files/20261210/1330e813e90c3cf09ec7ee581728c19a9c9bb6e4.jpeg",
+"site": "グランフロント大阪｜GRAND FRONT OSAKA",
+"tried": "2026-12-14"
+},
+"https://www.grandfront-osaka.jp/event/5894/ https://www.beams.co.jp/shop/bhu/": {
+"err": "URL can't contain control characters. '/event/5894/ https://www.beams.co.jp/shop",
+"tried": "2026-12-13"
 },
 "https://www.h2o-retailing.co.jp/ja/news/news8468964508316914756/main/0/link/11.27_OAminoh.pdf": {
 "desc": "",
@@ -1611,6 +1660,24 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya-shop.jp/ikedahonmachi/": {
+"desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 池田本町店」にお任せください！【お電話】【メール】での査定予約も承っています。",
+"img": "",
+"site": "おたからやフランチャイズ",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya-shop.jp/kusatsu-stargreenhill/": {
+"desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 草津スターグリーンヒル店」にお任せください！【お電話】【メール】での査定予約も承っています。",
+"img": "",
+"site": "おたからやフランチャイズ",
+"tried": "2026-12-13"
+},
+"https://www.otakaraya.jp/shop/ekawachi-kosaka/": {
+"desc": "河内小阪駅前店 の電話番号、営業時間、定休日を知りたい方はこちら。アクセス方法や近隣の駐車場もご確認いただけます。おたからやでは、金・ブランド品・時計・宝石をはじめとして、様々なお品物を予約不要・査定無料で高価買取、最短即日で現金化可能です。",
+"img": "",
+"site": "金・貴金属ブランド買取のおたからや",
 "tried": "2026-12-13"
 },
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {

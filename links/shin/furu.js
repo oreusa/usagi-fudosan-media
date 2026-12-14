@@ -36,6 +36,9 @@ S_.main.innerHTML='<div class="wrap furu">'+h+'</div>';
 function show(v){cur=v;$$("#fseg button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===v?"true":"false")});
   $$(".fcat").forEach(function(s){var on=s.id==="c-"+v;s.hidden=!on;if(on&&!RM)s.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:240,easing:"cubic-bezier(.2,.9,.25,1)"})});S_.navCur&&S_.navCur(v)}
 $("#fseg").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.v)});
+/* 12/14 夜の UI/UX 調べ：紙→水→紙と選んでもURLが同じで、読み直すとお米に戻った → 選んだ物を ?c= に残し、開いた時に戻す */
+$("#fseg").addEventListener("click",function(){try{var u=new URL(location.href);u.searchParams.set("c",cur);history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(e){}});
+(function(){try{var c=new URLSearchParams(location.search).get("c");if(c&&c!==cur&&document.getElementById("c-"+c))show(c)}catch(e){}})();
 S_.onNav(function(a){show(a);scrollTo({top:0,behavior:RM?"auto":"smooth"})});
 S_.ready();
 })();

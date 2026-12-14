@@ -658,3 +658,24 @@ html.sora .lk-bg{display:none!important}
  html:not(.sk) .nav .mn{flex:none!important;flex-direction:row!important;gap:7px;height:38px;width:auto!important;padding:0 14px!important;border-radius:12px!important}
  html:not(.sk) .nav .mn span{font-size:12px!important}
 }
+/* 12/14 owner「この薄暗い感じとか見にくくない？」: 1件のカード（.sh .pn）が白50%のガラスで、後ろの暗い幕が透けて全体が灰色だった（12/1 の MENU と同じ穴）→ カードは透けない白い地に */
+html.lk .sh .pn,html.lk-a .sh .pn{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lk.nt .sh .pn,html.lk.lk-a.nt .sh .pn{background:#0E1424!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 12/14 owner「見た目悪いもの改善」：①大きな題の最後の1字だけが次の行に落ちる（クリスマスプレゼン／ト）→ 行の長さをそろえる ②題のすぐ下の「各主催の公式の案内です」の灰色の箱が一番目立っていた → 箱をやめ小さな字に */
+html.lk h1,html.lk .h1t{text-wrap:balance;line-break:strict}
+html.lk .lnote{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;font-size:12px!important;line-height:1.6!important;opacity:.75}
+html.lk h1.h1t{font-size:clamp(26px,8.6vw,36.66px)!important}
+/* 12/14 点灯の状態（odekake.js tenko） */
+.cd .dt .lit{display:inline-block;margin:0 6px 2px 0;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#EEF0FF;color:#3B3F9E}
+.cd .dt .lit.on{background:#FFF2C6;color:#7A4B00}
+.cd .dt .lit.off{background:#F1F1F3;color:#77777C;font-weight:500}
+/* 12/14 地価：選んだ街の1枚（rk.js .rkc） */
+html.lk .rkc{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+html.lk .rkc small{grid-column:1/3;font-size:12px;color:#6b6b6b;letter-spacing:.04em}
+html.lk .rkc b{font-size:20px;line-height:1.3}
+html.lk .rkc .v{font-size:30px;font-weight:800;color:#C0392B;line-height:1;text-align:right}
+html.lk .rkc .v.m{color:#1F5FA8}
+html.lk .rkc .v small{font-size:14px;margin-left:1px;color:inherit;grid-column:auto}
+html.lk .rkc em{grid-column:1/3;font-style:normal;font-size:14px;color:#333}
+html.lk .rkc i{grid-column:1/3;font-style:normal;font-size:11px;color:#888;margin-top:4px}
+html.lk.nt .rkc{background:#0E1424;border-color:rgba(255,255,255,.12)}html.lk.nt .rkc em{color:#ddd}

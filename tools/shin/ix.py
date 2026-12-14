@@ -176,7 +176,12 @@ def _ix_body(name, data, root):
                 + (f'。{E(tp.get("h"))}' if tp.get("h") else "") + (f'（{E(tr)}）' if tr else "") + (f'。{E(tp.get("n"))}' if tp.get("n") else "") + "</p>")
     # 表紙は同じリンクが画面に描かれる（足の案内）ので、HTML の写しは見せない（JS が無い時の案内だけ）
     cls = "ix ixh" if isinstance(data.get("ft"), list) and not items else "ix"
-    return (f'<section class="{cls}" aria-label="{E(label)}"><details><summary>{E(label)}（{len(rows)}件）</summary>'
+    # 12/14 夜 UIUX：年末年始の一覧に初売り・初詣・おでかけの行が混ざり『99件』と市区町の数がずれていた → 市区町（/nenmatsu/ の1件ページ）だけ数え、ほかは『ほか関連N件』
+    cnt = f"{len(rows)}件"
+    if name.startswith("nenmatsu"):
+        _m = sum(1 for r in rows if 'href="/nenmatsu/' in r)
+        if _m and _m < len(rows): cnt = f"{_m}市区町村・ほか関連{len(rows) - _m}件"
+    return (f'<section class="{cls}" aria-label="{E(label)}"><details><summary>{E(label)}（{cnt}）</summary>'
             f'{head if items else ""}<ul>{"".join(rows)}</ul></details></section>')
 
 

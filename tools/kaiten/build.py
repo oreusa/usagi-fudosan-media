@@ -97,6 +97,9 @@ def bucket(x, t=TODAY):
 
 
 live = [x for x in items if bucket(x)]
+# 12/13 投稿スレッドの気づき：上海の店（ちいかわベーカリー 上海旗艦店）が大阪の1店ページになっていた → 海外の店は外す
+_KAIGAI = re.compile(r"(上海|北京|台北|香港|ソウル|シンガポール|バンコク|ニューヨーク|ロンドン|ロサンゼルス)[^\\s　]{0,6}(店|旗艦店|号店)|(中国|台湾|韓国|海外)・?[^、。\\s]{0,6}(にやってくる|に上陸|にオープン|で開業)")
+live = [x for x in live if not _KAIGAI.search((x.get('n') or '') + ' ' + (x.get('pt') or ''))]
 # 12/13 夜の Google調べ：同じ発表・同じ日・同じ番地の店が2行（「飯汁魚でお腹いっぱいの幸せ」＝ブランドの言葉と、本当の店名「みつぼしや アリオ八尾店」）
 # → 1つにまとめる。店名らしい方（「店」を含む・場所が長い）を残す。1つの発表で別の場所の店が同じ日に開く時は番地が違うので残る
 def _banchi(x):
@@ -804,8 +807,12 @@ def store_page(x, shell, near):
               f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所{'・時間' if x.get('tm') else ''}"))[:70]  # 12/13 夜の Google調べ：時刻が無いのに題で「時間」をうたっていた
     # 11/30 開いた後は「いつ開店？」で探されない（「めちゃスパ ららぽーと堺」が7日で153回出てクリック0）→ 開いた店は 店名＋館名＋営業時間 の題に
     _mall = (re.search(r"（([^（）]{2,20})）", x.get("pl") or "") or [None, ""])[1]
+    # 12/14 夜の UI/UX 調べ（OSAKA WHEEL）：落雷の休止からの営業再開を「いつ開店？」と新しい店のように出していた → 再開・改装は題でそう言う
+    _re = "営業再開" if re.search(r"営業再開|運行再開|再開", x.get("pt") or "") else ("リニューアルオープン" if x.get("sub") == "リニューアル" else "")
+    if _re and x["k"] == "open":
+        title = f"{x['n']}はいつ{_re}？{dl}{_re}｜{area}の場所{'・時間' if x.get('tm') else ''}"[:70]; lab = _re
     if x["k"] != "close" and d <= TODAY:
-        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
+        title = f"{x['n']}（{_mall or area}）｜{dl}{_re or 'オープン'}・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
