@@ -2,15 +2,15 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 19559 |
-| 🔗 Unique      | 3881  |
-| ✅ Successful  | 4629  |
-| ⏳ Timeouts    | 5     |
-| 🔀 Redirected  | 787   |
-| 👻 Excluded    | 14287 |
+| 🔍 Total       | 20834 |
+| 🔗 Unique      | 4157  |
+| ✅ Successful  | 4969  |
+| ⏳ Timeouts    | 9     |
+| 🔀 Redirected  | 842   |
+| 👻 Excluded    | 15201 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 10    |
-| ⛔ Unsupported | 628   |
+| 🚫 Errors      | 9     |
+| ⛔ Unsupported | 646   |
 
 ## Errors per input
 
@@ -37,15 +37,16 @@
 
 * [ERROR] <https://www.hyakusaiji.jp/> (at 56:39608) | Connection refused - server may be down or port blocked
 
-### Errors in links/o/771bc470.html
-
-* [ERROR] <https://osakastationcity-nazo.com/> (at 55:52006) | I/O error (HostUnreachable). Check network connectivity and server status
-
 ### Errors in links/o/d3c4a478.html
 
-* [ERROR] <https://umedameetsheart.com/> (at 56:51319) | Connection failed. Check network connectivity and firewall settings
+* [ERROR] <https://umedameetsheart.com/> (at 56:51767) | Connection failed. Check network connectivity and firewall settings
 
 ## Timeouts per input
+
+### Timeouts in links/kaiten/20261214-c00e12.html
+
+* [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1199) | Request timed out
+* [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1364) | Request timed out
 
 ### Timeouts in links/o/2de3620a.html
 
@@ -53,11 +54,15 @@
 
 ### Timeouts in links/o/45a97cd8.html
 
-* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51339) | Request timed out
+* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51831) | Request timed out
 
 ### Timeouts in links/o/48f790f5.html
 
 * [TIMEOUT] <https://www.hepfive.jp/> (at 56:51403) | Request timed out
+
+### Timeouts in links/o/771bc470.html
+
+* [TIMEOUT] <https://osakastationcity-nazo.com/> (at 55:52006) | Request timed out
 
 ### Timeouts in links/o/b30179c7.html
 
@@ -67,4 +72,8 @@
 
 * [TIMEOUT] <https://www.herbis.jp/> (at 56:51645) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49089409076?check_suite_focus=true)
+### Timeouts in links/o/ffe5d747.html
+
+* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:47826) | Request timed out
+
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49250809701?check_suite_focus=true)
