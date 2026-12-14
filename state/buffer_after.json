@@ -1,12 +1,6 @@
 {
- "at": "2026-12-14T20:10:53+09:00",
+ "at": "2026-12-14T20:36:50+09:00",
  "error": [
-  {
-   "id": "6b1f0f395764005428a18946",
-   "channelService": "threads",
-   "dueAt": "2026-12-14T06:00:00.000Z",
-   "status": "error"
-  },
   {
    "id": "6b1ef4fccc218f1d97c50e65",
    "channelService": "youtube",
@@ -21,8 +15,8 @@
   }
  ],
  "count": {
-  "scheduled": 5,
-  "sent": 35,
-  "error": 3
+  "scheduled": 4,
+  "sent": 37,
+  "error": 2
  }
 }
