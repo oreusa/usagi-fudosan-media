@@ -251,6 +251,24 @@
  },
  {
   "date": "2026-12-14",
+  "slot": "s4",
+  "time": "20:25",
+  "type": "dekiru",
+  "threads_text": "藤井寺市岡2-10-11 イオン藤井寺ショッピングセンター2階・近鉄藤井寺駅に、「きもの工房 一休 藤井寺店」が12月16日（水）にオープンします。\n着物専門店の新店舗。\n時間は10:00〜20:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "きもの工房 一休 藤井寺店（大阪府藤井寺市岡2-10-11 イオン藤井寺ショッピングセンター2階・近鉄藤井寺駅）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261216-bec465?f=th-dekiru-1214s4"
+  ],
+  "x_text": "藤井寺に「きもの工房 一休 藤井寺店」が12/16（水）オープン\n着物専門店の新店舗\n10:00〜20:00\n開いたら、行ってみたいですか？\n#藤井寺",
+  "x_thread": [
+   "きもの工房 一休 藤井寺店のお知らせです（12/14時点）\nhttps://adesso-g.co.jp/shop/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261216-bec465?f=x-sokuhou-1214s4"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1214-4.jpg",
+  "image_alt": "藤井寺市岡2-10-11 イオン藤井寺ショッピングセンター2階・近鉄藤井寺駅に、「きもの工房 一休 藤井寺店」が12月16日（水）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-14",
   "slot": "n7",
   "time": "21:00",
   "type": "hitoeki",
