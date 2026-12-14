@@ -1477,3 +1477,4 @@ html.nt .dnote.dnbx{background:rgba(14,20,36,.72);color:#C9CCD6}
 
 /* 12/13 夜（Astra）実測：ページ一覧（.ix）が #app の外にあり、下の固定バーが最終行に重なってタップを奪っていた → #app の後ろに物があるページだけ、末尾にバーの高さ＋安全領域の余白 */
 body:has(#app~.ix)::after,body:has(#app~* .ix)::after{content:"";display:block;height:calc(96px + var(--safe,0px))}
+/* 12/14 見回り：/ranking が 390px で横に 1124px はみ出し＝look.css の .rkc（数字カードの grid 1fr auto）が順位の箱 div.rkc にも当たっていた */div.rkc:has(>article.rc){display:block;padding:0;margin:0;background:none;border:0;box-shadow:none;border-radius:0}
