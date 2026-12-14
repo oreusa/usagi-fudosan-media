@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-14 22:47 JST・2696件・HPの全ページ）
+# リンクの確かめ（2026-12-14 23:15 JST・2696件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／4・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1050／8・ほか 679／16
+種類ごと（見た数／開けない数）：不動産 844／4・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1050／8・ほか 679／15
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -12,7 +12,6 @@
 - ✗ [おでかけ] 新春定例探鳥会 ～2027年鳥見初め～（links/index.html）UnicodeEncodeError https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://wan-time.jp/news/grandopen-osakaibaraki/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
