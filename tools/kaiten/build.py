@@ -807,8 +807,12 @@ def store_page(x, shell, near):
               f"{x['n']}はいつ開店？{dl}{'オープン（期間限定）' if x['k'] == 'pop' else 'オープン'}｜{area}の場所{'・時間' if x.get('tm') else ''}"))[:70]  # 12/13 夜の Google調べ：時刻が無いのに題で「時間」をうたっていた
     # 11/30 開いた後は「いつ開店？」で探されない（「めちゃスパ ららぽーと堺」が7日で153回出てクリック0）→ 開いた店は 店名＋館名＋営業時間 の題に
     _mall = (re.search(r"（([^（）]{2,20})）", x.get("pl") or "") or [None, ""])[1]
+    # 12/14 夜の UI/UX 調べ（OSAKA WHEEL）：落雷の休止からの営業再開を「いつ開店？」と新しい店のように出していた → 再開・改装は題でそう言う
+    _re = "営業再開" if re.search(r"営業再開|運行再開|再開", x.get("pt") or "") else ("リニューアルオープン" if x.get("sub") == "リニューアル" else "")
+    if _re and x["k"] == "open":
+        title = f"{x['n']}はいつ{_re}？{dl}{_re}｜{area}の場所{'・時間' if x.get('tm') else ''}"[:70]; lab = _re
     if x["k"] != "close" and d <= TODAY:
-        title = f"{x['n']}（{_mall or area}）｜{dl}オープン・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
+        title = f"{x['n']}（{_mall or area}）｜{dl}{_re or 'オープン'}・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
