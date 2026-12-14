@@ -21,6 +21,8 @@ FOOD = re.compile(r"食堂|カフェ|ラーメン|らーめん|焼肉|寿司|鮨
 SLOP = re.compile(r"魅力満載|魅力たっぷり|話題の|必見|楽しめます|ぜひ|いかがでしょうか|いかがでしたか|大人気|行列必至|絶景|￥")
 # 店名に関西の外の地名が入る・場所が市の名前だけ → 出さない（dasu.md 12/11 18:40 の決まり。12/13 上海の店が 大阪 で入っていた）
 SOTO = re.compile(r"上海|北京|台北|台湾|香港|ソウル|韓国|シンガポール|バンコク|ニューヨーク|パリ|ロンドン|東京|渋谷|新宿|銀座|池袋|横浜|川崎|千葉|埼玉|名古屋|福岡|博多|札幌|仙台|広島|岡山|金沢|静岡|沖縄|那覇")
+# 12/14 基本スレッド：買取の小さな新店（おたからや等）は速報にしない
+KAITORI = re.compile(r"おたからや|買取|大吉|なんぼや|ブランドオフ|銀蔵|エコリング|ゴールドプラザ")
 PREF = {"大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"}
 STATE = os.path.join(R, "state", "sokuhou_auto.json")
 
@@ -83,6 +85,8 @@ def pick(now, rows, sent):
     cands = []
     for x in items:
         if x.get("k") != "open" or not x.get("n") or not x.get("u") or not x.get("d") or x.get("fuzzy"):
+            continue
+        if KAITORI.search(x["n"]):
             continue
         if x.get("p") not in PREF or SOTO.search(x["n"] + (x.get("pl") or "")):
             continue
