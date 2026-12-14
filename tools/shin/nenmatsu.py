@@ -267,6 +267,8 @@ def cake(path, region, today=None):
               "s": today.isoformat(), "e": dl.isoformat(), "d": f"締切 {mm.group(1)}/{mm.group(2)}",
               "bg": "きょう締切" if left == 0 else (f"あと{left}日" if left <= 7 else ""), "bgc": "" if left <= 3 else "off",
               "hk": f"締切 {clean(sime)}", "mq": n, "_o": dl.isoformat() + (mm.group(3) or "99").zfill(2)}
+        # 12/14 夜の UI/UX 調べ：配送だけの品に地図ボタン（店の場所でなく商品名で地図を探していた）→ 配送・冷凍で店頭受け取りの無い物は地図を出さない
+        if re.search(r"配送(?!なし)|冷凍|宅配(?!なし)|お取り寄せ", n + uke) and not re.search(r"店頭|店舗|受け取り場所|受取場所|地下|階|売場|会場", uke): it["nomap"] = 1
         its.append(it)
     # 12/12 19時 月：夜が同じ店を言い方違いで2行書く（コンラッド大阪（持ち帰り）／コンラッド大阪（中之島）など関西13・関東5）。
     # かっこの前の名前が同じ行は、あとから書かれた行（新しい確かめ）だけ残す
