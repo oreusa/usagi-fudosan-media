@@ -3,9 +3,10 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（62件）
+## 候補（63件）
 - 2026-12-14｜滋賀県｜[seido] 「令和8年度第2回マンション管理基礎セミナー」を開催します！｜https://www.pref.shiga.lg.jp/rc00/press-release/35607.html
 - 2026-12-14｜滋賀県｜[seido] 滋賀県国土利用計画・土地利用基本計画改定の答申について｜https://www.pref.shiga.lg.jp/cd00/press-release/35442.html
+- 2026-12-14｜阪急阪神HD ニュース｜[dekiru] 2026.12.14 不動産 【リリース】 「身支度･掃除･充電」に潜むストレスを徹底解消 約25年間の入居者調査から導き出した3つの新商品を開発しました ～ジオ阪急長岡天神で見つかる、ライフスタイルに合わせた住まいの進化～（阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/f15af021bdcf43db219f558c0c5a4dfd859a5c00.pdf
 - 2026-12-12｜兵庫県｜[seido] 公示送達を閲覧する前に（禁止事項等）神戸県税事務所｜https://web.pref.hyogo.lg.jp/kok05/kouji.html
 - 2026-12-11｜兵庫県｜[seido] 県営住宅における子育て支援｜https://web.pref.hyogo.lg.jp/ks28/kenjukosodate.html
 - 2026-12-11｜阪急阪神HD ニュース｜[dekiru] 2026.12.11 不動産 【お知らせ】 賃貸マンション「ジオエント上新庄」が12月11日に竣工 個性的な11種類の間取りを展開（阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/a021f035bb4f5b053905eb3ee0096bedddccc81f.pdf
@@ -71,4 +72,5 @@
 - 国土交通省 報道発表
 
 ## 開けなかったページ（続けば PAGES のアドレスを直す）
+- 国税庁 https://www.nta.go.jp/（HTTPError）
 - 近鉄 ニュース https://www.kintetsu.co.jp/news/（HTTPError）
