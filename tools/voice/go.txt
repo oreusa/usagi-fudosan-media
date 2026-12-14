@@ -1,5 +1,3 @@
 tools/voice/manpuku-1216.json
-tools/voice/manpuku-1216x.json
 tools/voice/marunouchi-1216.json
 tools/voice/marunouchi-1216x.json
-# 12/16
