@@ -112,8 +112,13 @@ def name_of(title):
             if 2 <= len(pre) <= 24:
                 n = pre + " " + n
         return n
+    # 12/15 夜の見回り：「ゴーゴーカレー永福町店、12月15日オープン！永福町の「福」にちなんだ…「ゴーゴーみくじ」」で
+    # 「福」…「ゴーゴーみくじ」をまたいで名前にしていた → 題の頭の「〇〇店、」を先に・かぎかっこの中に別のかぎかっこを入れない
+    m = re.match(r"\s*([^「」『』、。！!？?\s]{2,30}?店)[、,\s]", title)
+    if m:
+        return m.group(1)
     for a, b in (("「", "」"), ("『", "』"), ("“", "”")):
-        for m in re.finditer(re.escape(a) + r"(.{2,40}?)" + re.escape(b), title):
+        for m in re.finditer(re.escape(a) + r"([^「」『』“”]{2,40}?)" + re.escape(b), title):
             n = m.group(1).strip()
             if not re.search(r"^(初|新|話題|待望|ついに)$", n):
                 return n
