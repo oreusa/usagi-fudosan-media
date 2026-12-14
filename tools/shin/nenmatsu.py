@@ -7,6 +7,7 @@ import datetime, hashlib, os, re
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[（(][^）)]{0,30}(?:公式追補|追補|夜の|月の|確認済|照合)[^）)]{0,30}[）)]", "", v)   # 12/15 夜の書き手メモのかっこ（「そごう千葉店（全館営業の公式追補）」）は落とす
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
         _d = 0
         for _i, _c in enumerate(v):
