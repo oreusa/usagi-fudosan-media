@@ -45,8 +45,8 @@ else:
     I.update(hook_en='Shibuya Blue Cave 2026',page=[[69,"冬の夜の記録",24,215],[114,"青の洞窟 SHIBUYA",30,235],[164,"青い並木の夜",44,240]],hook=[["渋谷が、",54],["17日間だけ青くなる",56]])
     top=[[62,"青の洞窟 SHIBUYA",30,235],[108,"青い並木の夜",40,240],[146,"SHIBUYA BLUE CAVE 2026",20,200]]
     L=["2026年12月27日（日）まで","17:00〜22:00（雨で変わることあり）","青の光 約50万球","渋谷公園通り〜代々木公園ケヤキ並木","初登場 青の洞窟 THE BLUE TREE","JR原宿駅・明治神宮前駅から歩いて約10分"]
-E=copy.deepcopy(I)
+E=copy.deepcopy(I)  # 12/14 夜の見直し：案内の字を大きく（24px）
 E.update(scene=f'{W}/sc-last.png',pic=[152,392,192,552],inset=30,tag='o',rule=172,hook=[],hook_end=0,dur=15.6,open=[1.2,3.0],dive=[13.4,15.6],base_dur=9.2,base_dive=[7.0,9.2],
-  page=top+[[600,L[0],30,240],[648,L[1],24,232],[688,L[2],22,225],[728,L[3],24,232],[768,L[4],24,232],[806,L[5],24,232]]  # 12/14 夜の見直し：案内の字を大きく)
+  page=top+[[592,L[0],28,240],[634,L[1],24,232],[672,L[2],22,225],[710,L[3],24,232],[748,L[4],24,232],[786,L[5],24,232]])
 json.dump(I,open(W+'/in.json','w'),ensure_ascii=False); json.dump(E,open(W+'/end.json','w'),ensure_ascii=False)
 print(r,'d=',d,'spd=',spd,'missing:',miss)
