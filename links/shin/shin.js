@@ -362,3 +362,6 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 (function(){document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".kt-f button");if(!b)return;var f=b.parentNode,p=b.getAttribute("data-p")||"",sc=f.closest("section")||document;[].forEach.call(f.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});[].forEach.call(sc.querySelectorAll("tbody tr[data-p]"),function(r){r.style.display=(!p||r.getAttribute("data-p")===p)?"":"none"})})})();
 /* 12/14 夜 UIUX：解体の計算で、再読込すると欄は40坪なのにボタンは30坪のまま（ブラウザが欄だけ戻す）→ 欄の値にボタンを合わせる */
 (function(){function s(){var i=document.getElementById("kt-tsubo");if(!i)return;[].forEach.call(document.querySelectorAll(".kt-q button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===i.value)})}addEventListener("pageshow",function(){s();setTimeout(s,300)});document.addEventListener("DOMContentLoaded",s)})();
+
+/* 12/14 夜 UIUX：店名で検索中に「話題の初出店」が上に残り、同じ店が2回出た → 検索中は初出店をたたむ */
+(function(){document.addEventListener("input",function(e){var i=e.target;if(!i||!i.closest||!i.closest("#kss"))return;var f=document.getElementById("kft");if(f)f.style.display=i.value.trim()?"none":""})})();
