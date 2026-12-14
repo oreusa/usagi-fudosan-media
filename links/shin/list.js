@@ -117,13 +117,16 @@ function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1
 function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
 function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(x.a||x.p):esc(x.a||x.p)}
 var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
+/* 12/14 夜の競合UI/UX（Walker 型）：泊まり・一覧にも点灯の「いま点灯中／何時から／きょうは終了」（odekake.js の tenko と同じ） */
+function tnk(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(x.h||"");if(!m||!x.s||!x.e||x.sh||(x.k!=="light"&&x.k!=="xmas"))return "";var n=new Date(Date.now()+324e5),d=n.toISOString().slice(0,10),t=n.getUTCHours()*60+n.getUTCMinutes();if(d<x.s||d>x.e)return "";if(x.nd&&x.nd.indexOf(d)>=0)return '<b class="lit off">きょうは点灯なし</b>';var a=+m[1]*60+(+m[2]),b=+m[3]*60+(+m[4]),bh=(+m[3]>=24?(+m[3]-24):+m[3])+":"+m[4];
+ if(t>=a&&t<b||t+1440<b)return '<b class="lit on">いま点灯中・'+bh+'まで</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
 function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(PG.near?"|"+S.o[0]:"");if(cache[key])return cache[key];var a;
   var hr=x.o?"/o/"+x.o:x.sp?x.sp:(x.u||"#");
   if(VIEW==="list")a=el('<a class="lr" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'">'+(x.im?'<span class="lim" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'"><img alt="" loading="'+LZ+'" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'"></span>':"")+
    '<span class="lb2"><span class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</span><b>'+esc(x.t)+'</b>'+(x.hk?'<small class="hk1">'+esc(x.hk)+'</small>':"")+
    '<small>'+[when(x),sub(x)].filter(Boolean).join("・")+'</small></span><i class="ch">›</i></a>');
   else a=el('<a class="cd" href="'+esc(hr)+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):"var(--chip)")+'">'+(x.im?'<img alt="" loading="'+LZ+'" decoding="async" onerror="this.onerror=null;if(this.src.indexOf(\'/ph/m/\')>0)this.src=this.src.replace(\'/ph/m/\',\'/ph/\');else this.remove()" src="'+sm(x)+'">':tile(x))+'</div>'+
-   '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
+   '<div class="lb">'+(x.g[0]&&x.g[0]!=="その他"?'<span class="g">'+esc(x.g[0])+'</span>':"")+'<span>'+esc(x.p)+'</span>'+badge(x)+'</div><h4>'+esc(x.t)+'</h4><div class="dt">'+tnk(x)+(when(x)||"&nbsp;")+'</div><div class="vn">'+sub(x)+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[key]=a}
 var grid=$("#grid"),first=true;
