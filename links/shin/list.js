@@ -51,7 +51,7 @@ function favSave(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}}
 
 /* いまから行ける：出発する所と、そこから何分か（直線距離からの目安） */
 var ORG=RG.org||[["梅田",34.7025,135.4959],["なんば",34.6666,135.5011],["京都駅",34.9858,135.7588],["三宮",34.6946,135.1955],["奈良駅",34.6809,135.8197],["大津駅",35.0031,135.8648],["和歌山駅",34.2325,135.1913]];
-var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",k:Q.get("k")||"",w:Q.get("w")||(PG.tabs?PG.tabs[0][0]:""),n:24,o:null,m:+(Q.get("m")||(PG.near?60:0))};
+var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",k:Q.get("k")||"",w:Q.get("w")||(PG.tabs?PG.tabs[0][0]:""),n:24,o:null,m:+(Q.get("m")||(PG.near?60:0))};if(KT){(function(){var d=Q.get("d");if(d==="later")S.d=-1;else if(/^\d{8}$/.test(d||"")){var n=Math.round((Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))-KT0)/864e5);if(n>=0&&n<14)S.d=n}})()}
 try{var so=JSON.parse(localStorage.getItem("ls_org")||"null");if(so&&so.length===3)S.o=so}catch(e){}
 if(!S.o)S.o=ORG[0];
 function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
@@ -73,7 +73,7 @@ function pick(){var L=IT.filter(function(x){
     L.sort(function(a,b){return (a._fz-b._fz)||(S.w==="done"?b._t-a._t:a._t-b._t)})}
   return L}
 /* 12/14 夜の競合UI/UX調べ（PC幅で開店・閉店を操作）：閉まるで日付を押すと「これから」に切り替わっていた → 閉まるの中で日付を絞る */function kday(x){return x.w===(S.w==="close"?"close":"soon")&&(S.d<0?x._fz||x._n>=14:!x._fz&&x._n===S.d)}
-function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});
+function saveQ(){var u=new URLSearchParams(location.search);["p","k","w"].forEach(function(k){if(S[k])u.set(k,S[k]);else u.delete(k)});/* 12/14 夜の UI/UX 調べ：開店の日付を選んでもURLが同じで、送った先・読み直しで日付が消えた → ?d=20261220（その先は d=later）で残す */if(KT){if(S.d==null)u.delete("d");else u.set("d",S.d<0?"later":new Date(KT0+S.d*864e5).toISOString().slice(0,10).replace(/-/g,""))}
   history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:""))}
 
 var DT=dd(TD);
