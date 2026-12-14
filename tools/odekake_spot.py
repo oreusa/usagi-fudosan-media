@@ -77,9 +77,11 @@ def _og_intro(d, nm):
     if len(d) < 30 or re.search(r"公式(サイト|ホームページ|ウェブサイト)です。?$|へようこそ|Official|オフィシャルサイト|ページが見つかりません|404|cookie|Cookie|JavaScript", d) and len(d) < 80: return ""
     out = ""
     for z in re.split(r"(?<=[。！!])", d):
+        if not re.search(r"[。！!]$", z.strip()): break  # 12/14 夜の UI/UX 調べ（ムーミン谷「は、20」で切れた）：途中で切れた文は引かない
         if len(out) + len(z) > 120: break
         out += z
-    out = (out or d[:110].rstrip("、 ") + "…").strip()
+    out = out.strip()
+    if len(out) < 30: return ""  # 文の途中を「…」で切った引用は出さない（出典リンクだけにする）
     return out.replace("「", "『").replace("」", "』")
 
 def tint(h, a):  # 府県の色を白に寄せる（a=白の割合）
