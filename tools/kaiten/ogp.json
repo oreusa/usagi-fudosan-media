@@ -1503,6 +1503,12 @@
 "site": "GRAND FRONT OSAKA SHOPS & REST",
 "tried": "2026-12-04"
 },
+"https://www.grandfront-osaka.jp/event/5894/": {
+"desc": "グランフロント大阪の公式サイト。グランフロント大阪のワクワクするイベント情報を是非チェックしてください。",
+"img": "https://www.gfo-sc.jp/files/20261210/1330e813e90c3cf09ec7ee581728c19a9c9bb6e4.jpeg",
+"site": "グランフロント大阪｜GRAND FRONT OSAKA",
+"tried": "2026-12-14"
+},
 "https://www.grandfront-osaka.jp/event/5894/ https://www.beams.co.jp/shop/bhu/": {
 "err": "URL can't contain control characters. '/event/5894/ https://www.beams.co.jp/shop",
 "tried": "2026-12-13"
