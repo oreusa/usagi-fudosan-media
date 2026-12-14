@@ -1410,10 +1410,8 @@
 "tried": "2026-12-13"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
-"desc": "",
-"img": "",
-"site": "wan-time.jp",
-"tried": "2026-12-11"
+"err": "<urlopen error timed out>",
+"tried": "2026-12-14"
 },
 "https://wanna-manna.com/archives/1741": {
 "desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",

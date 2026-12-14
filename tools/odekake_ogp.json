@@ -39,7 +39,7 @@
 "desc": "",
 "img": "",
 "site": "awaji-botanicalgarden.com",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://awaji-seikaiha.com/naminoritei/news/newyear2027/": {
 "desc": "新たな年の幕開けをお祝いする「波乗亭ニューイヤーコンサート」が、2027年も開催決定！お正月にお馴染みの曲を、和楽器・和太鼓・ダンス・オペラなどの多種多様な演目のコラボレーションで、新年のお祝いにぴったりの豪華なステージをお送りいたします。また、ご来場者全員へのお餅プレゼントや、獅子舞のパフォーマンスなど、公演だけではないお楽しみもいっぱい！",
@@ -181,7 +181,7 @@
 "desc": "",
 "img": "",
 "site": "hosotsuji-ihee-museum.com",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://illuminagegroup.com/ja/events/osaka": {
 "desc": "大阪城イルミナージュ2026は大阪城西の丸庭園で2026年11月20日〜2027年2月14日に開催。テーマは「天下一統 光の章」。大阪城天守閣を背景に、豊臣秀吉の物語をLEDとネオンで描く歴史イルミネーション。",
@@ -293,7 +293,7 @@
 },
 "https://katsuo-ji-temple.or.jp/autumn/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://keihanna-park.net/event/19th_photocontest/": {
 "desc": "恒例の公募写真展。 けいはんな記念公園の四季折々の景色をプロ・アマのカメラマンが撮った写真を展示します。",
@@ -347,7 +347,7 @@
 "desc": "",
 "img": "",
 "site": "koka-skr.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://kyoto-seika.ac.jp/news/2026/pn05ej000000z58g-att/news_2026.11.20-2.pdf": {
 "desc": "",
@@ -535,7 +535,7 @@
 "desc": "",
 "img": "",
 "site": "ncmoa.art",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://nesta.co.jp/event/580/": {
 "desc": "大自然を舞台にしたアクティビティをはじめ、手ぶらで楽しめる本格BBQ、天然温泉、プールなど日帰りでも宿泊でも楽しめる大自然の冒険テーマパークです。",
@@ -705,7 +705,7 @@
 },
 "https://totteoki.kyoto.travel/events/12138/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://tove-moomins.exhibit.jp/": {
 "desc": "神戸市立博物館にて2026年10月10日（土）～12月13日（日）開催",
@@ -721,7 +721,7 @@
 },
 "https://umedameetsheart.com/": {
 "err": "<urlopen error [Errno -3] Temporary failure in name resolution>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://umie.jp/news": {
 "desc": "神戸ハーバーランド 大型商業施設「ウミエ」",
@@ -733,7 +733,7 @@
 "desc": "",
 "img": "",
 "site": "wakayamajo.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://wbsj-kyoto.net/tanchoukailist/%E5%88%9D%E5%BF%83%E8%80%85%E5%A4%A7%E6%AD%93%E8%BF%8E%EF%BC%81%E9%B4%A8%E5%B7%9D%E6%8E%A2%E9%B3%A5%E4%BC%9A%E3%80%80%E3%80%80%E3%80%801%E6%9C%8831%E6%97%A5%EF%BC%88%E6%97%A5%EF%BC%89%EF%BC%88/": {
 "desc": "全国初の支部として1936年に発足して以来、愛鳥精神の普及と野鳥保護に取り組んできました。現在、約800名の会員を擁し、年間100回以上の探鳥会を開催すると同時に、野鳥保護のための各種調査を実施しています。",
@@ -890,13 +890,13 @@
 "desc": "",
 "img": "",
 "site": "city.asago.hyogo.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.city.daito.lg.jp/soshiki/56/65351.html": {
 "desc": "",
 "img": "",
 "site": "city.daito.lg.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.city.fukuchiyama.lg.jp/soshiki/30/18343.html": {
 "desc": "福知山市のオフィシャルホームページ",
@@ -1065,10 +1065,9 @@
 },
 "https://www.city.kusatsu.shiga.jp/citysales/odekakenavi/shokan20260930.html": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-05"
+"tried": "2026-12-14"
 },
 "https://www.city.kusatsu.shiga.jp/kurashi/chikicommunity/tabunkakyosei/measures/yasaniti_kouza.html": {
 "desc": "",
@@ -1088,14 +1087,13 @@
 "desc": "",
 "img": "",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.city.kusatsu.shiga.jp/kusatsujuku/honjin/honjin_2026winter.html": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-05"
+"tried": "2026-12-14"
 },
 "https://www.city.kyotanabe.lg.jp/0000024492.html": {
 "desc": "",
@@ -1174,7 +1172,7 @@
 "desc": "",
 "img": "",
 "site": "city.sakurai.lg.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.city.sanda.lg.jp/kanko_bunka_sports/event/25700.html": {
 "desc": "住所:兵庫県三田市屋敷町7番33号 開館時間:10時～17時休館日:毎週月曜日(月曜日が祝日の場合はその翌平日休館)、年末年始（12月28日～翌年1月4日）",
@@ -1268,7 +1266,7 @@
 "desc": "",
 "img": "",
 "site": "eco-hyogo.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.eikando.or.jp/lp/2026/index.html": {
 "desc": "浄土宗西山禅林寺派総本山永観堂禅林寺 秋の永観堂 特別寺宝展 11月11日から12月6日 京都 紅葉も見どころ 夜もライトアップで見学できます。",
@@ -1320,7 +1318,7 @@
 "desc": "",
 "img": "",
 "site": "hakodateyama.com",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.hankyu-dept.co.jp/honten/event/": {
 "desc": "大阪・梅田の阪急百貨店、阪急うめだ本店の英国フェアやハワイフェアなど海外フェアや、北海道や九州など日本各地の物産展のほか催し・イベントスケジュールをお届け。9階 催場、祝祭広場、阪急うめだホール、1階 コトコトステージ11など。",
@@ -1348,15 +1346,15 @@
 },
 "https://www.hepfive.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.herbis.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.hhp.co.jp/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.hidenaga-yamatokoriyama.jp/exhibition/": {
 "desc": "「豊臣兄弟！大和郡山 大河ドラマ館」のご案内と、歴史が息づくまちの魅力を発信する、奈良県大和郡山市の公式サイトです。",
@@ -1426,7 +1424,7 @@
 },
 "https://www.hyakusaiji.jp/": {
 "err": "<urlopen error [Errno 111] Connection refused>",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.hyogo-koukohaku.jp/modules/event/index.php?action=PageView&page_id=375": {
 "desc": "兵庫県立考古博物館公式ウェブサイトのクラフトバンドでつくる弥生のカゴのページです。",
@@ -1497,7 +1495,7 @@
 "desc": "",
 "img": "",
 "site": "jonangu.com",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.kaiyukan.com/": {
 "desc": "大阪にある世界最大級の水族館「海遊館」。大きなジンベエザメたちが悠々と泳ぐ巨大な水槽や、自然を体感するエリアなどで、たくさんの感動に出会えます。ダイナミックな太平洋をめぐる旅へ出かけましょう。",
@@ -1521,13 +1519,13 @@
 "desc": "",
 "img": "",
 "site": "keihan.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf": {
 "desc": "",
 "img": "",
 "site": "keihan.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.kidsplaza.or.jp/event/2026/12/002973/": {
 "desc": "お正月 オリジナル缶バッジをゲットしよう！｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
@@ -1761,13 +1759,13 @@
 },
 "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html": {
 "err": "The read operation timed out",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.momak.go.jp/Japanese/exhibitionarchive/2026/468.html": {
 "desc": "",
 "img": "",
 "site": "momak.go.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.momaw.jp/exhibit/2026col_painting_sculpture/": {
 "desc": "「ジョージ・シーガル《煉瓦の壁ぞいに歩く男》から」と「和歌山ゆかりの画家と彫刻家を中心に」の2つのコーナーにて、作品を紹介しています。 エントランスホールでは、2016年に収蔵した國府理《ROBO Whale》を収蔵以来初公開。",
@@ -1791,7 +1789,7 @@
 "desc": "",
 "img": "",
 "site": "南海電気鉄道株式会社",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.nankai.co.jp/traffic/digital/nazotoki_2026.html": {
 "desc": "南海電鉄の鉄道情報。列車運行状況、ダイヤ検索、路線図、関西空港アクセスガイド、特急券、お得なきっぷ、バリアフリー情報などをご紹介しています。",
@@ -1867,7 +1865,7 @@
 },
 "https://www.osaka-airport.co.jp/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.osaka-art-museum.jp/special_exhibition/mindai": {
 "desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
@@ -1883,13 +1881,13 @@
 },
 "https://www.pref.nara.jp/67882.htm": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.pref.nara.lg.jp/n008/p164026.html": {
 "desc": "",
 "img": "",
 "site": "奈良県",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.pref.nara.lg.jp/n046/p107032.html": {
 "desc": "",
@@ -1931,13 +1929,13 @@
 "desc": "",
 "img": "",
 "site": "大阪府",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.pref.osaka.lg.jp/hodo/fumin/o120130/prs_51036.html": {
 "desc": "",
 "img": "",
 "site": "大阪府",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.pref.osaka.lg.jp/o120180/senshunm/tyokubaijo/nazo_event/event.html": {
 "desc": "南大阪地域に隠された数々の謎。手がかりをもとに謎を解き、物語を進めながら地域を巡る謎解きゲームです。あなたはすべての謎を解き明かし、ゴールにたどり着くことができるでしょうか。 ぜひこの機会に、南大阪地域の魅力を体感しながら謎解きの冒険をお楽しみください。",
@@ -1955,13 +1953,13 @@
 "desc": "",
 "img": "",
 "site": "滋賀県",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.premiumoutlets.co.jp/kobesanda/information/": {
 "desc": "",
 "img": "",
 "site": "premiumoutlets.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.rokkosan.com/": {
 "desc": "神戸・六甲山公式おでかけサイトは、豊かな自然の中で楽しむアウトドア（BBQ、アスレチック）やアート、自然・夜景鑑賞、ツアー、体験などざまざまなイベント・プランをご用意しています。また、六甲山でしか味わえないグルメや限定グッズなどおでかけ・観光の際に欲しい情報を紹介します！",
@@ -2067,7 +2065,7 @@
 },
 "https://www.tennoji-park.jp/event/detail/dd2f82b9-280e-4e35-92e6-39564f794961": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.tenryuji.com/": {
 "desc": "臨済宗大本山「天龍寺」の公式ホームページです。天龍寺の参拝・交通案内、境内・山内案内、行事案内などを掲載しています。天龍寺は京都屈指の観光地、嵯峨嵐山に建つ臨済宗の禅刹。曹源池庭園は、国の史跡・特別名勝第一号に指定され、1994年世界文化遺産に登録されてます。",
@@ -2217,13 +2215,13 @@
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.westjr.co.jp/press/article/2026/09/30/items/260930_00_press_lucuasouth.pdf": {
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.yabu-kankou.jp/sightseeing/hachikougen-ski": {
 "desc": "標高1,221ｍの鉢伏山（はちぶせやま）中腹に開けたスキー場。全てのコースが見渡せるワイドなビッグゲレンデ。山頂部分からはハチ北高原スキー場に接続。中央ペアリフト沿いのスノーパーク「ＴＨＥ ＰＡＲＫＳ」は関西最大級。初心...",
@@ -2247,7 +2245,7 @@
 "desc": "",
 "img": "",
 "site": "淀川河川公園 | 都会の中の自然にでかけよう!発見しよう!",
-"tried": "2026-12-11"
+"tried": "2026-12-14"
 },
 "https://www.yumebutai.co.jp/?mode=pc": {
 "desc": "淡路夢舞台は、兵庫県淡路市にある自然豊かなリゾート施設。温室植物園、野外劇場、レストラン、国際会議場、ホテルなどがあり、子供とのお出かけにやデートスポットにオススメです。",
