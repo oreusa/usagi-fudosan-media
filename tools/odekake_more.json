@@ -2668,6 +2668,26 @@
    "src": "https://www.hyogo-koukohaku.jp/modules/event/index.php?action=PageView&page_id=380",
    "park": "大中遺跡公園64台・野添であい公園50台、各9〜21時・普通車300円/日",
    "price": "参加無料、一部は観覧券必要"
+  },
+  "京都市 福田美術館": {
+   "note": "12/30〜1/1休館。企画展1/17まで。",
+   "day": "1214 15:30",
+   "src": "https://fukuda-art-museum.jp/info/202612034909"
+  },
+  "西陣織あさぎ美術館 四条烏丸館": {
+   "note": "12/28〜1/8休館。",
+   "day": "1214 15:30",
+   "src": "https://asagi-museum.jp/topics/2026/2378/"
+  },
+  "西陣織あさぎ美術館 丹後館": {
+   "note": "12/28〜1/3休館。",
+   "day": "1214 15:30",
+   "src": "https://asagi-museum.jp/topics/2026/2378/"
+  },
+  "西陣織あさぎ美術館 大阪・中之島館": {
+   "note": "12/31・1/2・3は10〜17時開館。1/1休館。",
+   "day": "1214 15:30",
+   "src": "https://asagi-museum.jp/topics/2026/2378/"
   }
  }
 }
