@@ -9,7 +9,7 @@ var NX=(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])
 var SC={"楽天":"#BF0000","Yahoo!":"#6B3FD4","Amazon":"#E38800"};
 var MYK="kau_my",MY=[];try{MY=JSON.parse(localStorage.getItem(MYK)||"[]")}catch(e){MY=[]}
 function saveMy(){try{localStorage.setItem(MYK,JSON.stringify(MY))}catch(e){}}
-function yen(v){return Math.round(v).toLocaleString()+"円"}
+function yen(v){return Math.round(v).toLocaleString()+"円"}/* 12/14 夜 UIUX：紙コップ 2.45円と2.64円がどちらも「3円」で「Yahoo!が安い」と見えた→100円未満の1個あたりは小数1けた */function yu(v){return v<100?(Math.round(v*10)/10).toLocaleString(undefined,{minimumFractionDigits:v<10?1:0,maximumFractionDigits:1})+"円":yen(v)}
 function per(c,o){if(c.unit!=="1L・1kg")return c.unit+"あたり";return o.ut||(/\d\s*(kg|g)(?![a-z])/i.test(o.a||"")?"1kgあたり":"1Lあたり")}
 function icon(k){return '<svg viewBox="0 0 24 24">'+(D.ic[k]||"")+'</svg>'}
 function amzUrl(c){return "https://www.amazon.co.jp/s?k="+encodeURIComponent(c.nm+(c.unit==="1L・1kg"?" 詰め替え":""))+"&tag="+D.amz}
@@ -54,7 +54,7 @@ var q=$("#q"),sug=$("#sug");
 function hit(v){v=kana(v);if(!v)return [];var out=[];D.cats.forEach(function(c){if(kana(c.nm).indexOf(v)>=0)out.push(c)});
   Object.keys(SYN).forEach(function(s){if((s.indexOf(v)===0||v.indexOf(s)===0)&&BY[SYN[s]]&&out.indexOf(BY[SYN[s]])<0)out.push(BY[SYN[s]])});return out.slice(0,6)}
 q.addEventListener("input",function(){var v=q.value.trim();if(!v){sug.classList.remove("op");return}var L=hit(v);
-  sug.innerHTML=L.length?L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yen(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の21種類から選んでください</p>';sug.classList.add("op")});
+  sug.innerHTML=L.length?L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yu(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の21種類から選んでください</p>';sug.classList.add("op")});
 sug.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;q.blur();sug.classList.remove("op");openKind(BY[b.dataset.k])});
 
 /* ブラックフライデー（夜が確かめた行だけ・11/25 1:59 まで） */
@@ -77,7 +77,7 @@ function nxCard(c){var b=c.best,sh=c.sh,ot=["楽天","Yahoo!"].filter(function(w
    /* 12/14 夜の UI/UX 調べ：くらべる2店目が無いのに「楽天が安い」と言っていた → 1店だけの時は勝ちを出さない */'<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+(ot?'が安い':'の値段だけ')+'</span>'+(ot?'<span class="nxot">'+ot+'は'+Math.round(sh[ot].u).toLocaleString("ja-JP")+'円</span>':'<span class="nxot">'+["楽天","Yahoo!"].filter(function(w){return w!==b.w})[0]+'には同じ物なし</span>')+'</span></button>'}
 function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var m=null,md=0;c.o.forEach(function(o){var d=drop(o);if(d>md){md=d;m=o}});if(m)L.push([c,m,md])});L.sort(function(a,b){return b[2]-a[2]});
   x.innerHTML=L.length?'<section class="nxp nxdp'+(L.length<4?' nxdpS':'')+'"><div class="nxh"><h2>いま値下がり中</h2><small>30日で最安・'+L.length+'種類</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
-    return '<button class="kc nxdc" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yen(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
+    return '<button class="kc nxdc" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yu(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
 function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});
   return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(c.dr?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
    '<span class="kp"><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span>円</strong></span>'+
@@ -110,18 +110,18 @@ function thick(c,o){if(c.k!=="tp")return "";var n=o.n||"",t=/ダブル/.test(n)?
 function row(c,o,i){var d=drop(o);
   return '<a class="of" href="'+esc(o.url)+'" target="_blank" rel="noopener sponsored" style="--sc:'+SC[o.w]+'"><span class="oi">'+(o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy">':icon(c.k))+'</span>'+
    '<span class="ot"><span class="sp">'+o.w+'</span>'+thick(c,o)+'<b>'+esc(o.n)+'</b><small>'+esc(o.a)+(o.rc?'・★'+o.av+'（'+o.rc+'件）':"")+'</small>'+(d?'<em class="dr">30日でいちばん安い・'+d+'%下がった</em>':"")+'</span>'+
-   '<span class="oprc"><strong>'+yen(o.p)+'</strong><small>'+per(c,o)+' '+yen(o.u)+'</small><small class="prl" style="display:block;width:max-content;margin:2px 0 0 auto;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.7">PR</small></span></a>'}
+   '<span class="oprc"><strong>'+yen(o.p)+'</strong><small>'+per(c,o)+' '+yu(o.u)+'</small><small class="prl" style="display:block;width:max-content;margin:2px 0 0 auto;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.7">PR</small></span></a>'}
 function openKind(c){if(!c)return;var sh=c.sh,b=c.best,mx=0,bf=bfOf(c.k),amz=bf.filter(function(x){return x.w==="Amazon"})[0];
   Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});var on=MY.indexOf(c.k)>=0,d=drop(b);
   var cmp=["楽天","Yahoo!"].map(function(w){var o=sh[w];if(!o)return '<div class="srow no"><span class="sn">'+w+'</span><span class="ssv">今回は見つかりませんでした</span></div>';
-     var tie=w!==b.w&&Math.round(o.u)===Math.round(b.u);return '<div class="srow'+(w===b.w||tie?" win":"")+'" style="--sc:'+SC[w]+'"><span class="sn">'+w+'</span><i class="sb"><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><span class="ssv"><b>'+yen(o.u)+'</b>'+(w===b.w?'<em>いちばん安い</em>':tie?'<em>いちばん安い（同じ値段）</em>':'<em>+'+yen(o.u-b.u)+'</em>')+'</span></div>'}).join("")+
+     var tie=w!==b.w&&Math.round(o.u)===Math.round(b.u);return '<div class="srow'+(w===b.w||tie?" win":"")+'" style="--sc:'+SC[w]+'"><span class="sn">'+w+'</span><i class="sb"><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><span class="ssv"><b>'+yu(o.u)+'</b>'+(w===b.w?'<em>いちばん安い</em>':tie?'<em>いちばん安い（同じ値段）</em>':'<em>+'+yu(o.u-b.u)+'</em>')+'</span></div>'}).join("")+
    '<a class="srow amz" style="--sc:'+SC.Amazon+'" href="'+esc(amz?amz.url:amzUrl(c))+'" target="_blank" rel="noopener sponsored"><span class="sn">Amazon</span><span class="ssv">'+(amz?'<b>'+esc(amz.p)+'</b><em>ブラックフライデー・'+esc(amz.n)+'</em>':'<b class="lk">値段を見る ›</b><em>Amazonは値段を自動で調べられないため、検索が開きます</em>')+'</span></a>';
   S_.sheet('<div class="bd kw"><div class="lb"><span class="g">'+per(c,b)+'で比べています</span><span>'+c.o.length+'件から</span></div>'+
    '<h2><span class="ki">'+icon(c.k)+'</span>'+esc(c.nm)+'</h2>'+
    '<section class="pc"><h3>お店ごとのいちばん安い値段<small>'+per(c,b)+'・送料込み・'+when(D.at)+' に調べた</small></h3><div class="cmpS">'+cmp+'</div></section>'+
    '<section class="best" style="--sc:'+SC[b.w]+'"><div class="bt"><span class="sp">'+b.w+'</span><span class="cr2">いちばん安い</span></div>'+
    '<div class="bb">'+(b.img?'<img src="'+esc(b.img)+'" alt="">':'')+'<div><b>'+esc(b.n)+'</b><small>'+esc(b.a)+'・'+esc(b.s||"")+'</small>'+(b.rc?'<small>★'+b.av+'（'+b.rc+'件のレビュー）</small>':"")+'</div></div>'+
-   '<div class="bp"><div><small>値段（送料込み）</small><strong><span data-n="'+b.p+'" data-f="1">0</span>円</strong></div><div><small>'+per(c,b)+'</small><strong>'+yen(b.u)+'</strong></div></div>'+
+   '<div class="bp"><div><small>値段（送料込み）</small><strong><span data-n="'+b.p+'" data-f="1">0</span>円</strong></div><div><small>'+per(c,b)+'</small><strong>'+yu(b.u)+'</strong></div></div>'+
    (b.h?'<div class="hs"><small>この30日の値段'+(d?'・<b class="up">いまがいちばん安い（'+d+'%下がった）</b>':'')+'</small>'+spark(b.h)+'</div>':"")+
    '<a class="go" href="'+esc(b.url)+'" target="_blank" rel="noopener sponsored">'+b.w+'で見る<small class="prl" style="display:inline-block;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.75;font-weight:600">PR</small></a></section>'+
    (bf.length?'<section class="pc"><h3>ブラックフライデー<small>11/25 1:59まで</small></h3>'+bf.map(function(x){return '<a class="of" href="'+esc(x.url)+'" target="_blank" rel="noopener sponsored" style="--sc:'+(SC[x.w]||"#888")+'"><span class="ot"><span class="sp">'+x.w+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.q||"")+(x.cp?'・'+esc(x.cp):"")+'</small></span><span class="oprc"><strong>'+esc(x.p)+'</strong></span></a>'}).join("")+'</section>':"")+
