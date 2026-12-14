@@ -5206,7 +5206,7 @@
 "dirs": {
 "christmas": 29,
 "hatsumode": 11,
-"hatsuuri": 43,
+"hatsuuri": 48,
 "kaiten": 543,
 "kawaru": 2,
 "nenmatsu": 17,
@@ -5220,7 +5220,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 464
+"n": 465
 },
 "/chika-kanto": {
 "k": "rows",
@@ -5251,7 +5251,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 227
+"n": 232
 },
 "/ikura": {},
 "/illumination": {
@@ -5502,7 +5502,7 @@
 },
 "/uru": {}
 },
-"sitemap": 1103
+"sitemap": 1108
 },
 "関西": {
 "dirs": {
@@ -5513,7 +5513,7 @@
 "kaiten": 195,
 "kawaru": 6,
 "nenmatsu": 15,
-"o": 218,
+"o": 217,
 "toshikoshi": 16
 },
 "pages": {
@@ -5523,7 +5523,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 258
+"n": 265
 },
 "/chika-kansai": {
 "k": "rows",
@@ -5736,7 +5736,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 790
+"sitemap": 789
 }
 }
 }
