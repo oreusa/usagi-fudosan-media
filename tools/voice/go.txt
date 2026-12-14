@@ -1,1 +1,1 @@
-tools/voice/nabana-1215x.json
+tools/voice/aodo-1215.json
