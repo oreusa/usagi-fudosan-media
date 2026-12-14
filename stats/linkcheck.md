@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-15 07:18 JST・2698件・HPの全ページ）
+# リンクの確かめ（2026-12-15 07:20 JST・2698件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／4・紅葉 9／1・イルミ 85／6・初もうで 29／2・おでかけ 1050／8・ほか 680／13
+種類ごと（見た数／開けない数）：不動産 845／4・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1050／8・ほか 680／11
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -12,7 +12,6 @@
 - ✗ [おでかけ] 新春定例探鳥会 ～2027年鳥見初め～（links/index.html）UnicodeEncodeError https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
@@ -24,7 +23,6 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/bc6c2d.html）404 https://mint-kobe.jp/wp3/wp-content/uploads/2026/11/345f4f80546ca3b58567bc2253330dec.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/61a416.html）URLError https://illuminagegroup.com/ja/events/kobe/countdown/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
