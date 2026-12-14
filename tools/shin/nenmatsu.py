@@ -234,6 +234,10 @@ def kawaru(path, region, today=None):
     for it in its:
         n = (datetime.date.fromisoformat(it["s"]) - jt).days
         it["bg"] = f"あと{n}日" if n > 0 else "きょうから" if n == 0 else f"{-n}日前から"
+        # 12/14 夜の UI/UX 調べ：開いた板の大きな字が「終わりまで あと13日」（＝ページを下げる日まで）で、12/13だけの臨時便も12/27まで続くように見えた → 変わる日・期間の終わりから言う
+        _end = datetime.date.fromisoformat(it["e"]) - datetime.timedelta(days=14); m = (_end - jt).days
+        it["big"] = (f"あと{n}日で変わります" if n > 0 else "きょうから変わります" if n == 0 and m <= 0 else
+                     (f"{_end.month}/{_end.day}まで（あと{m}日）" if m > 0 else "きょうまで" if m == 0 else f"{-n}日前に変わりました"))
         how = it["rows"][1][1]
         if how and "公式で確認" not in how: it["hk"] = how if len(how) <= 60 else re.split(r"[、。]", how)[0][:60]
         it["_o"] = (0, n) if n >= 0 else (1, -n)
