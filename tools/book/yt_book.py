@@ -84,6 +84,15 @@ def main():
         z = lambda t: t.isoformat().replace("+00:00", "Z")
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
                                                          "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
+        # 12/15 月：関東 19:30 の枠が 12/14・12/15 とも Buffer「1日の投稿の上限」でエラー（朝の関西は公開）＝今は1日1本。
+        # 上限は config の yt_daily（既定1）。1本の日は関西と関東を1日おき（奇数日＝関東を先）。エラーの予約は毎時の回に「!!」で出す。
+        for x in have:
+            if x.get("status") == "error":
+                print(f"!! YouTube 予約がエラー {d} {x.get('dueAt', '')[:16]}（Buffer で公開されていない）")
+        have = [x for x in have if x.get("status") != "error"]
+        cap = int(CFG.get("yt_daily", 1))
+        if cap < 2 and int(d[-2:]) % 2 == 1:
+            src = dict(sorted(src.items(), key=lambda kv: {"kanto": 0, "long": 1, "kansai": 2}[kv[0]]))
         for area, rec in src.items():
             if not rec or not rec.get("video_url"):
                 continue
@@ -99,8 +108,8 @@ def main():
             if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
                 continue
             # 同じ日に同じ地域がもう入っていないか（記録が消えた時の二重よけ：その日の YouTube が2本あれば止める）
-            if len(have) >= 2:
-                st[area] = {"note": "その日の YouTube がもう2本ある（上限）"}; continue
+            if len(have) >= cap:
+                st[area] = {"note": f"その日の YouTube がもう{cap}本ある（上限）"}; continue
             inp = {"channelId": ch, "text": desc_of(rec, area), "schedulingType": "automatic", "mode": "customScheduled",
                    "dueAt": z(due.astimezone(timezone.utc)), "source": "townnote-book",
                    "assets": [{"video": {"url": rec["video_url"]}}],
