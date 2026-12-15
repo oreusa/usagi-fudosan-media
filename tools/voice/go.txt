@@ -1,4 +1,4 @@
-# 12/15 21:45 12/17 の声
+# 12/15 21:55 12/17 の声（枝を作り直したのでもう1回）
 tools/voice/yumenarie-1217.json
 tools/voice/yumenarie-1217x.json
 tools/voice/artrink-1217.json
