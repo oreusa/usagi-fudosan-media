@@ -384,6 +384,8 @@ def lalaport(have):
             if not d:
                 continue
             closing = lab == "クローズ" or (re.search(r"営業終了", ttl) and not re.search(r"リニューアルオープン|移転", ttl))
+            iten = bool(re.search(r"営業(を)?終了", ttl) and "移転" in ttl and not re.search(r"移転.{0,15}\d{1,2}\s*/\s*\d{1,2}", z2h(ttl)))  # 12/15 燈：「1/11で今の区画を終了・春に移転」が開店と出ていた
+            closing = closing or iten
             k = "close" if closing else ("pop" if "期間限定" in lab + ttl else "open")
             if re.search(r"営業終了.*リニューアルオープン|リニューアルオープン", ttl):
                 d2 = [md_date(x) for x in re.findall(r"\d{1,2}\s*/\s*\d{1,2}", z2h(ttl))]
@@ -400,7 +402,7 @@ def lalaport(have):
                 continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
-            pt = {"close": f"{at}のお店。この日で営業を終えます。", "pop": f"{at}に、期間限定で出るお店。",
+            pt = {"close": (f"{at}の今の区画はこの日で終わり、館内の新しい区画へ移ります。" if iten else f"{at}のお店。この日で営業を終えます。"), "pop": f"{at}に、期間限定で出るお店。",
                   "open": f"{at}で、リニューアルオープン。" if "リニューアル" in ttl else f"{at}に、新しく出るお店。"}[k]
             x = {"d": d.isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt,
                  "pl": (street + "（" + fac + "）")[:70], "tm": "", "u": u, "added": TODAY.isoformat(), "src": "lalaport", "auto": 1}
