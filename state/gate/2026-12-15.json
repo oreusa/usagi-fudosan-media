@@ -72,6 +72,16 @@
    "x": true,
    "th": false
   },
+  "s2": {
+   "ok": true,
+   "time": "10:00",
+   "head": "茨木市中津町1-29 エスペランサ茨木3階・・阪急茨木市駅から徒歩3分に、「QUICKFIT茨木市駅店」が12月20日（",
+   "bad": [],
+   "warn": [],
+   "digest": "dddf952fd2bb20b6",
+   "x": true,
+   "th": true
+  },
   "n3": {
    "ok": true,
    "time": "12:00",
