@@ -1,2 +1,4 @@
-# 12/15 8:45 声2・11 作り直し
+# 12/15 10:15 夜の見直し：読みの直し
 tools/voice/manpuku-1216.json
+tools/voice/marunouchi-1216.json
+tools/voice/marunouchi-1216x.json

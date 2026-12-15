@@ -8,8 +8,8 @@ v=lambda n:f'{VO}/20-{n:02d}.wav'
 MAP={k:f'{r}-{k:02d}' for k in range(1,13)}
 if r=='mr': MAP.update({1:'mr-02',2:'mr-01'})  # 12/15 表紙の窓に暗い空しか映らないので仲通りの絵を1番に
 for kv in sys.argv[2:]: k,s=kv.split('='); MAP[int(k)]=s
-CAP={'mp':[("京都・宇治 萬福寺","Manpuku-ji, Uji"),("隠元禅師が開く","Founded by Ingen"),("1661年 明の形の伽藍","Ming-style, 1661"),("いんげん豆の名の由来","Ingen beans"),("光のアート 2年目","2nd year"),("国宝3棟・重文20棟","3 national treasures"),("木と影を照らす光","Wood and shadow"),("テーマ 国宝を抱く紅龍","The red dragon"),("時を知らせる開梆","The wooden fish"),("土曜は法堂で煎茶会","Tea on Saturdays"),("17:00〜21:00","5 pm to 9 pm"),("金土日だけ 12/18〜","Fri–Sun only")],
-'mr':[("東京 丸の内","Marunouchi, Tokyo"),("25年目の冬","25th winter"),("仲通り 約1.2km","1.2 km street"),("エリアの約200本","200 trees"),("シャンパンゴールド","Champagne gold"),("行幸通り","Gyoko-dori"),("行幸通り 約20本","20 trees"),("石だたみに映る光","Lights on stone"),("有楽町・大手町にも","Also Yurakucho"),("12月は24時まで","Till midnight in Dec"),("16:00 点灯","Lights on at 4 pm"),("2027年2月14日まで","Until Feb 14")]}[r]
+CAP={'mp':[("京都・宇治 萬福寺","Manpuku-ji, Uji"),("隠元禅師が開く","Founded by Ingen"),("1661年 明の形の伽藍","Ming-style, 1661"),("いんげん豆の名の由来","Ingen beans"),("光のアート 2年目","2nd year"),("国宝3棟・重文20棟","3 national treasures"),("木と影を照らす光","Wood and shadow"),("テーマ 国宝を抱く紅龍","The red dragon"),("時を知らせる木の魚","The wooden fish, kaipan"),("煎茶会は完全予約制","Tea by reservation"),("17:00〜21:00","5 pm to 9 pm"),("金土日だけ 12/18〜","Fri–Sun only")],
+'mr':[("東京 丸の内","Marunouchi, Tokyo"),("25年目の冬","25th winter"),("仲通り 約1.2km","1.2 km street"),("エリアの約200本","200 trees"),("シャンパンゴールド","Champagne gold"),("行幸通り","Gyoko-dori"),("行幸通り 約20本","20 trees"),("石だたみに映る光","Lights on stone"),("有楽町・大手町にも","Yurakucho, Otemachi"),("12月は24時まで","Till midnight in Dec"),("16:00 点灯","Lights on at 4 pm"),("2027年2月14日まで","Until Feb 14")]}[r]
 N=12; d=round((82.0-8.0-17.4+0.8*2)/N,3); spd=round(5.0/(d+0.1),3)  # 12/12〜 カットの間は重ねず直に切る（本の出入りの2か所だけ重ねる）＝4.85秒
 VX={'mp':'shots/voice/manpuku-1216x','mr':'shots/voice/marunouchi-1216x'}[r]
 segs=[{'f':f'{W}/intro.mp4','d':8.0,'v':[f'{VX}/20-00.wav'],'va':0.8}]; jobs=[]; miss=[]  # つかみの声は表紙の上で0.8秒から
@@ -40,9 +40,9 @@ I.update(logo=f'{R}/tools/muse_reel/a/'+('logo_k.png' if r=='mp' else 'logo_kant
 if r=='mp':
     I.update(hook_en='Manpuku-ji · Night Light Art 2026',page=[[69,"冬の夜の記録",24,215],[114,"萬福寺",36,235],[164,"明の寺の灯り",46,240]],hook=[["宇治にある、",54],["中国・明の形の寺",56]])
     top=[[62,"萬福寺",34,235],[108,"明の寺の灯り",40,240],[146,"Manpuku-ji Night 2026",20,200]]
-    L=["2027年2月21日までの指定の金・土・日","12月は18〜20日・25〜27日","17:00〜21:00","大人1,000円・中高生500円・小学生以下無料","煎茶会・普茶弁当は4日前までに予約","京阪・JR 黄檗駅から歩いて5分"]
+    L=["2027年2月21日までの指定の金・土・日","12月は18〜20日・25〜27日","17:00〜21:00","大人1,000円・中高生500円・小学生以下無料","煎茶会・普茶弁当は完全予約制","京阪・JR 黄檗駅から歩いて5分"]
 else:
-    I.update(hook_en='Marunouchi Illumination 2026',page=[[69,"冬の夜の記録",24,215],[114,"丸の内",36,235],[164,"金色の並木",46,240]],hook=[["東京駅前の金の並木、",50],["12月25日まで",56]])
+    I.update(hook_en='Marunouchi Illumination 2026',page=[[69,"冬の夜の記録",24,215],[114,"丸の内",36,235],[164,"金色の並木",46,240]],hook=[["行幸通りの金の並木、",50],["12月25日まで",56]])
     top=[[62,"丸の内",34,235],[108,"金色の並木",40,240],[146,"MARUNOUCHI ILLUMINATION 2026",18,200]]
     L=["行幸通り 12/25まで 16:00〜24:00","仲通り 2027/2/14まで 16:00〜23:00","12月は24:00まで（一部例外）","丸の内仲通り 約1.2km","シャンパンゴールドの街路樹","JR東京駅 丸の内南口から徒歩1分"]
 E=copy.deepcopy(I)  # 12/14 夜の見直し：案内の字を大きく（24px）
