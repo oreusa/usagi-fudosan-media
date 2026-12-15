@@ -133,7 +133,7 @@ def pref_of(s):
 
 
 def kind_of(title):
-    if re.search(r"閉店|閉館|営業終了|クローズ", title):
+    if re.search(r"閉店|閉館|休館|営業終了|クローズ", title):  # 12/15 「全館休館」が開店と出ていた（Bunkamura）
         return "close"
     if re.search(r"期間限定|POP\s*-?\s*UP|ポップアップ|ＰＯＰ", title, re.I):
         return "pop"
