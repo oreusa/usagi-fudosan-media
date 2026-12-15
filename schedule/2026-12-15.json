@@ -316,5 +316,23 @@
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-illumi-1215-x21.jpg",
   "image_alt": "姫路・大手前通りのイルミネーション「あたら夜」、1/11（月・祝）まで毎日17:00〜22:00",
   "booked": ""
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "s5",
+  "time": "21:20",
+  "type": "dekiru",
+  "threads_text": "大阪市中央区心斎橋1-5-24（発表表記）に、「V.A. OSAKA」が12月16日（水）にオープンします。\nジュンのファッション・音楽・飲食を組み合わせる新店舗。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "V.A. OSAKA（大阪府大阪市中央区心斎橋1-5-24（発表表記））\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261216-5ffe71?f=th-dekiru-1215s5"
+  ],
+  "x_text": "中央区に「V.A. OSAKA」が12/16（水）オープン\nジュンのファッション・音楽・飲食を組み合わせる新店舗\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "V.A. OSAKAのお知らせです（12/15時点）\nhttps://prtimes.jp/main/html/rd/p/000001520.000006099.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261216-5ffe71?f=x-sokuhou-1215s5"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1215-5.jpg",
+  "image_alt": "大阪市中央区心斎橋1-5-24（発表表記）に、「V.A. OSAKA」が12月16日（水）にオープンします",
+  "booked": ""
  }
 ]
