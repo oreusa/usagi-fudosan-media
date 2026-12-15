@@ -136,6 +136,24 @@
  },
  {
   "date": "2026-12-15",
+  "slot": "s3",
+  "time": "11:25",
+  "type": "dekiru",
+  "threads_text": "奈良市石木町100-1 イオンタウン富雄南・近鉄富雄駅または学園前駅からバス丸山橋下車に、「ウエルシア薬局 イオンタウン富雄南」が12月24日（木）にオープンします。\nイオンタウンに薬局が新規出店。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ウエルシア薬局 イオンタウン富雄南（奈良県奈良市石木町100-1 イオンタウン富雄南・近鉄富雄駅または学園前駅からバス丸山橋下車）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-b3eb89?f=th-dekiru-1215s3"
+  ],
+  "x_text": "奈良・石木町に「ウエルシア薬局 イオンタウン富雄南」が12/24（木）オープン\nイオンタウンに薬局が新規出店\n開いたら、行ってみたいですか？\n#奈良",
+  "x_thread": [
+   "ウエルシア薬局 イオンタウン富雄南のお知らせです（12/15時点）\nhttps://www.aeontown.co.jp/tomiominami/information/detail/?id=004785\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-b3eb89?f=x-sokuhou-1215s3"
+  ],
+  "threads_topic": "奈良",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1215-3.jpg",
+  "image_alt": "奈良市石木町100-1 イオンタウン富雄南・近鉄富雄駅または学園前駅からバス丸山橋下車に、「ウエルシア薬局 イオンタウン富雄南」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-15",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
