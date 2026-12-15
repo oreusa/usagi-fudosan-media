@@ -5985,6 +5985,222 @@
 "nen": "12/31 9〜20時、1/1・2 10〜19時、1/3通常。",
 "ame": "",
 "day": "12/14"
+},
+{
+"name": "東京 葛西地下鉄博物館",
+"url": "https://www.chikahaku.jp/facilities/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "総合指令所の体験・実物展示。10〜17時、入館16:30、大人220円・満4歳〜",
+"day": "12/15"
+},
+{
+"name": "神奈川 はまぎんこども宇宙科学館",
+"url": "https://www.yokohama-kagakukan.jp/info.html",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "プラネタリウムは入館料と別。大人・高400＋600円、小中200＋300円、土曜",
+"day": "12/15"
+},
+{
+"name": "千葉 関宿城博物館",
+"url": "https://www.chiba-muse.or.jp/SEKIYADO/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "水運展示と1/17まで写真展。入場料は現金、売店2/10まで休業予定、12/28",
+"day": "12/15"
+},
+{
+"name": "東京 多摩動物公園",
+"url": "https://www.tokyo-zoo.net/tama/visitor-info/access/",
+"access": {
+"eki": "京王・モノレール多摩動物公園駅徒歩1分、新宿から京王で約40分。一般用園専用駐車場なし。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "神奈川 八景島",
+"url": "https://www.seaparadise.co.jp/access/",
+"access": {
+"eki": "横浜駅YCAT等から直通全日2便、西武柳沢・吉祥寺・高井戸から土日祝のみ1日1便。日別運行は要確認。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "群馬 ぐんまこどもの国",
+"url": "https://gunma-kodomonokuni.jp/access/",
+"access": {
+"eki": "三枚橋駅1.6km徒歩約20分、太田駅約5kmタクシー10分、太田強戸スマートIC約6km車10分。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関東 横浜市電保存館",
+"url": "https://www.shiden.yokohama/facility/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "実車見学・無料運転シミュレーター、Nゲージ100円。大人300円、3歳〜中学生1",
+"day": "12/15"
+},
+{
+"name": "関東 川越まつり会館",
+"url": "https://www.kawagoematsuri.jp/matsurimuseum/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "山車2台と映像。冬9:30〜17:30、最終17時。一般300円、小中100円、",
+"day": "12/15"
+},
+{
+"name": "関東 千葉県立現代産業科学館",
+"url": "https://www.chiba-muse.or.jp/SCIENCE/exhibition/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "屋内常設と放電実験（実施日確認）。9〜16:30、最終16時、通常300/150",
+"day": "12/15"
+},
+{
+"name": "関西 神戸 竹中大工道具館",
+"url": "https://www.dougukan.jp/information?lang=ja",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "室内に7m超の原寸模型。9:30〜16:30、最終16時、一般1,000円・中学",
+"day": "12/15"
+},
+{
+"name": "関西 神戸海洋博物館",
+"url": "https://kobe-maritime-museum.com/price/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "船の模型・映像、カワサキワールド共通券。10〜18時、最終17:30、大人900",
+"day": "12/15"
+},
+{
+"name": "関西 大阪企業家ミュージアム",
+"url": "https://www.kigyoka.jp/about/outline.html",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "大阪産業創造館B1、火木金土10〜17、水曜20時まで、最終30分前。大人500",
+"day": "12/15"
+},
+{
+"name": "関東 江戸東京たてもの園",
+"url": "https://www.tatemonoen.jp/raien/access.php",
+"access": {
+"eki": "武蔵小金井駅北口2・3番バス約5分＋西口停留所徒歩5分。東小金井北口はCoCoバス約6分＋入口停留所徒歩10分。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関東 大谷資料館",
+"url": "https://www.oya909.co.jp/access/",
+"access": {
+"eki": "JR宇都宮駅西口6番約30分、東武駅前約20分、大谷・立岩行き資料館入口から徒歩約5分。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関東 水戸市役所",
+"url": "https://www.city.mito.lg.jp/page/1139.html",
+"access": {
+"eki": "水戸駅南口2番の市役所経由約5分、庁舎入口近くの敷地内停留所は平日のみ。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関西 人と防災未来センター",
+"url": "https://www.hitobou.com/event/summer/2026/30/",
+"access": {
+"eki": "阪神岩屋・春日野道から南へ徒歩10分、JR灘駅南口から約15分。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関西 大阪くらしの今昔館",
+"url": "https://www.osaka-angenet.jp/konjyakukan/access/",
+"access": {
+"eki": "天神橋筋六丁目3号出口から連絡、JR天満駅から北へ650m。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関西 堺ミュシャ館",
+"url": "https://mucha.sakai-bunshin.com/common/access-2/",
+"access": {
+"eki": "JR堺市改札右・陸橋でベルマージュ、弐番館二つの玄関の左、受付2階。有料駐車・サービス券なし。",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
 }
 ]
 }
