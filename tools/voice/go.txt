@@ -1,5 +1,4 @@
-# 12/15 21:55 12/17 の声（枝を作り直したのでもう1回）
+# 12/15 23:15 夜の台本照合で直した声
 tools/voice/yumenarie-1217.json
 tools/voice/yumenarie-1217x.json
 tools/voice/artrink-1217.json
-tools/voice/artrink-1217x.json
