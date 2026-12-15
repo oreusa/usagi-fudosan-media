@@ -1409,6 +1409,52 @@
    "n": "イマーシブジャーニー 大阪",
    "d": "2026-12-19",
    "what": "8階の会場へは、プラザの専用エレベーターで上がります（ホテルの受付は通りません）。チケットの買い方は公式で。"
+  },
+  "油そば・まぜそばロマン": {
+   "n": "油そば・まぜそば ロマン",
+   "area": "大阪・堺市",
+   "d": "2026-11-06",
+   "p": "大阪",
+   "what": "ららぽーと堺 1階（スタジアムフード）の油そば・まぜそばの店",
+   "tm": "平日11:00〜19:00（LO18:30）・土日祝10:00〜21:00（LO20:30）",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/2270446.html"
+  },
+  "京都北白川ラーメン魁力屋神戸森友店": {
+   "n": "京都北白川 ラーメン魁力屋 神戸森友店",
+   "area": "兵庫・神戸市西区",
+   "d": "2026-11-17",
+   "p": "兵庫",
+   "what": "カウンター13席・6人がけ5卓・4人がけ3卓",
+   "tm": "毎日10:30〜24:00（LO23:45）",
+   "park": "21台",
+   "u": "https://shop.kairikiya.co.jp/stores/217"
+  },
+  "core’s": {
+   "n": "CORE’s",
+   "area": "大阪・堺市",
+   "d": "2026-10-26",
+   "p": "大阪",
+   "what": "ららぽーと堺 3階のカレーとナンの店（グルメ＆フーズ）",
+   "tm": "平日10:00〜20:00・土日祝10:00〜21:00",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646565.html"
+  },
+  "hmv": {
+   "n": "HMV",
+   "area": "大阪・堺市",
+   "d": "2026-11-17",
+   "p": "大阪",
+   "what": "ららぽーと堺 3階。CD・DVD・トレーディングカードなどを扱う",
+   "tm": "平日10:00〜20:00・土日祝10:00〜21:00",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646566.html"
+  },
+  "madrasrecoveryshiatsushoes": {
+   "n": "madras Recovery Shiatsu Shoes",
+   "area": "大阪・門真市",
+   "d": "2026-11-11",
+   "p": "大阪",
+   "what": "三井アウトレットパーク 大阪門真 2階（アウトレットのフロア）の靴とバッグの店",
+   "tm": "10:00〜21:00",
+   "u": "https://mitsui-shopping-park.com/mop/osakakadoma/shop/3678900.html"
   }
  }
 }
