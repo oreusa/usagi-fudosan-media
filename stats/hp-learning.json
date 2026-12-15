@@ -1,23 +1,23 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "types": [
   {
    "type": "入口",
    "ext7": 13,
-   "ext_prev7": 5,
-   "views7": 57
+   "ext_prev7": 4,
+   "views7": 56
   },
   {
    "type": "おでかけ",
    "ext7": 2,
    "ext_prev7": 0,
-   "views7": 36
+   "views7": 35
   },
   {
    "type": "1件ページ",
-   "ext7": 62,
-   "ext_prev7": 10,
-   "views7": 62
+   "ext7": 58,
+   "ext_prev7": 18,
+   "views7": 58
   },
   {
    "type": "イルミ",
@@ -35,7 +35,7 @@
    "type": "不動産リスト",
    "ext7": 0,
    "ext_prev7": 0,
-   "views7": 18
+   "views7": 17
   },
   {
    "type": "地価ランキング",

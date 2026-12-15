@@ -7,6 +7,7 @@ import datetime, hashlib, os, re
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[（(][^）)]{0,30}(?:公式追補|追補|夜の|月の|確認済|照合)[^）)]{0,30}[）)]", "", v)   # 12/15 夜の書き手メモのかっこ（「そごう千葉店（全館営業の公式追補）」）は落とす
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
         _d = 0
         for _i, _c in enumerate(v):
@@ -31,7 +32,7 @@ def mclean(v):
     for sent in re.split(r"(?<=。)", v):
         if not _MEMO.search(sent): out.append(sent); continue
         sep = "、" if "、" in sent else "・"
-        _cl = [c for c in re.split(r"、", sent.rstrip("。")) if not re.search(r"[はがも]\s*(?:不明|未確認|要確認|未照合|確認中)\s*$", c)]   # 12/12「混雑の時間帯・駐車場は不明」は 丸ごと落とす（前は「混雑の時間帯」だけ残った）
+        _cl = [c for c in re.split(r"、", sent.rstrip("。")) if not re.search(r"(?:[はがも]\s*)?(?:不明|未確認|要確認|未照合|確認中)\s*(?:[（(][^）)]*[）)])?\s*$", c)]   # 12/15 夜の UI/UX：「受取時刻・残枠未確認」が「受取時刻」だけ残った → 未確認で終わる区切りは丸ごと落とす   # 12/12「混雑の時間帯・駐車場は不明」は 丸ごと落とす（前は「混雑の時間帯」だけ残った）
         keep = [s for c in _cl for s in re.split(r"[・／]", c) if s.strip() and not _MEMO.search(s)]
         if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
     return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
@@ -256,9 +257,10 @@ def cake(path, region, today=None):
     for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 6 or r[0] not in (region, "全国"): continue
         rg, n, sime, uke, net, urls = r[:6]
-        mm = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?", sime)
+        mm = re.search(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])(?:\s*(\d{1,2}):(\d{2}))?", re.sub(r"20\d\d/", "", sime))   # 12/15「2026/12/20」で月を26と読んで組み立てが落ちた → 年を外して読む
         if not mm: continue
-        dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
+        try: dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
+        except ValueError: continue
         if dl < today: continue
         # 12/12 夜 本番の絵：「締切 12/12 20:00」が21時過ぎも「きょう締切」で出ていた → 時刻が過ぎたきょうの締切は外す（日本の時刻）
         _now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)

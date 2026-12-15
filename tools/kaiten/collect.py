@@ -112,8 +112,13 @@ def name_of(title):
             if 2 <= len(pre) <= 24:
                 n = pre + " " + n
         return n
+    # 12/15 夜の見回り：「ゴーゴーカレー永福町店、12月15日オープン！永福町の「福」にちなんだ…「ゴーゴーみくじ」」で
+    # 「福」…「ゴーゴーみくじ」をまたいで名前にしていた → 題の頭の「〇〇店、」を先に・かぎかっこの中に別のかぎかっこを入れない
+    m = re.match(r"\s*([^「」『』、。！!？?\s]{2,30}?店)[、,\s]", title)
+    if m:
+        return m.group(1)
     for a, b in (("「", "」"), ("『", "』"), ("“", "”")):
-        for m in re.finditer(re.escape(a) + r"(.{2,40}?)" + re.escape(b), title):
+        for m in re.finditer(re.escape(a) + r"([^「」『』“”]{2,40}?)" + re.escape(b), title):
             n = m.group(1).strip()
             if not re.search(r"^(初|新|話題|待望|ついに)$", n):
                 return n
@@ -391,8 +396,8 @@ def lalaport(have):
             if not n:
                 continue
             u = "https://mitsui-shopping-park.com" + path
-            if (u, n) in have:
-                continue
+            if (u, n) in have or ("D", d.isoformat(), n.split()[0].lower()) in have:
+                continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
             pt = {"close": f"{at}のお店。この日で営業を終えます。", "pop": f"{at}に、期間限定で出るお店。",
@@ -413,6 +418,7 @@ def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
     have = {(x["u"], x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
+    have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower()) for x in items if x.get("n") and x.get("d")}
     seen = {}
     if os.path.exists(SEEN):
         seen = {k: v for k, v in json.load(open(SEEN, encoding="utf-8")).items() if (TODAY - datetime.date.fromisoformat(v)).days <= 14}
