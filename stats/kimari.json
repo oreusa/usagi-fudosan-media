@@ -1,6 +1,6 @@
 {
  "day": "2026-12-15",
- "at": "2026-12-15T19:14:43+09:00",
+ "at": "2026-12-15T20:13:26+09:00",
  "bad": 2,
  "rows": [
   {
@@ -48,7 +48,7 @@
    "purpose": "決まった時刻に必ず出す",
    "kimari": "予約の失敗は30分後にやり直し、失敗のまま残さない",
    "ok": false,
-   "detail": "予約の失敗 0枠・Buffer の失敗 1本",
+   "detail": "予約の失敗 0枠・Buffer の失敗 2本",
    "te": "state/booked/きょう.json の error を読み、文か絵を直す"
   },
   {
@@ -72,7 +72,7 @@
    "purpose": "載せられる新しい商品が毎日ある",
    "kimari": "台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった）",
    "ok": true,
-   "detail": "新しい商品 39件",
+   "detail": "新しい商品 92件",
    "te": "akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る"
   },
   {
