@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 4118・crawler 1168・OAI-SearchBot 744・Reflectionbot 32・bingbot 20",
+   "num": "HeadlessChrome 4118・crawler 1173・OAI-SearchBot 744・Reflectionbot 32・bingbot 20",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -242,7 +242,7 @@
   {
    "id": "room",
    "name": "楽天ROOM",
-   "num": "フォロワー 261（7日で -5）・載っている商品 1400（きのうから +65）・楽天の成果 7日 0件",
+   "num": "フォロワー 261（7日で -5）・載っている商品 1402（きのうから +67）・楽天の成果 7日 0件",
    "line": "商品が1日10件ふえる・フォロワー 週+10・週に1つ売れる",
    "ans": "外れ",
    "why": "台本を出しても、載っていなければ0。載っても、見る人（フォロワー）が増えなければ売れない",
