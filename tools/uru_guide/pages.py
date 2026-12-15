@@ -62,7 +62,7 @@ PAGES = [
    {"sn": "WINDOW", "h2": "確認書の窓口（大阪・兵庫の大きな市）", "html": '<ul class="gl"><li><b>神戸市</b>：建築住宅局 安全対策課。郵送か持参で申し込み、確認書は郵送で届きます（2週間ほど）。返信用の封筒に切手が要ります。<a href="https://www.city.kobe.lg.jp/a92551/akiya_tokurei.html" target="_blank" rel="noopener">神戸市のページ</a></li><li><b>堺市</b>：住宅施策推進課。電子申請もできます。申請から交付まで1週間ほど。相続した人全員の住民票の写しが要ります。<a href="https://www.city.sakai.lg.jp/kurashi/jutaku/jutaku/akiya_rikatsuyou/akiyajyoutoshotoku3000.html" target="_blank" rel="noopener">堺市のページ</a></li><li><b>大阪市</b>：区役所ごとに手引きを出しています。家のある区の区役所のページで「被相続人居住用家屋等確認書」を探してください。</li><li>ほかの市町村も、市役所・町役場で受け付けています。すぐには出ないので、確定申告に間に合うよう早めに。</li></ul>'},
    {"sn": "WHEN", "h2": "いつ何をするか", "html": '<ol class="gf"><li>売る前：建った年（昭和56年5月31日以前か）を登記事項証明書や固定資産税の通知で確かめる。</li><li>売る前：家ごと売るなら耐震の工事、土地で売るなら取り壊し。取り壊しは<a href="/uru-kaitai-shimekiri">市の解体の補助の締め切り</a>も見る。</li><li>売った後：市区町村に確認書を申し込む。</li><li>売った翌年の確定申告（2〜3月）で、確認書を付けて申告する。</li></ol><div class="gq" style="margin-top:12px"><a href="/uru-kouken">親が認知症で家を売る時</a><a href="/uru-nagaya">長屋を売る時</a></div>'},
   ]},
- {"slug": "kaitai-shimekiri", "want": "売るか迷っている", "en": "DEADLINES",
+ {"slug": "kaitai-shimekiri", "want": "解体の見積り", "en": "DEADLINES",
   "title": "大阪・兵庫 解体の補助金 締め切り一覧 2026年度｜受付中の市とあと何日",
   "desc": "大阪府・兵庫県の市の「古い家・空き家の解体の補助金」を、締め切りが近い順に一覧にしました。受付中か終わったか、上限の金額、市の公式ページへのリンク。毎朝作り直しています。",
   "h1": "大阪・兵庫 解体の補助金 締め切り一覧",

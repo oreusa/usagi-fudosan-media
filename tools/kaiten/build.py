@@ -776,10 +776,10 @@ def quick_next(x, near):
         dy = datetime.date.fromisoformat(y["d"])
         li += (f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜すぐ下 近くの新しいお店"><b>{dy.month}/{dy.day} {"閉店" if y["k"] == "close" else "開店"}</b>'
                f'<span>{E(y["n"])}</span></a></li>')
-    n = sum(1 for y in SP if y["p"] == x["p"])
+    n = sum(1 for y in SP if y["p"] == x["p"] and y.get("k") != "close" and y["d"] >= TODAY.isoformat())  # 12/15 夜：押した先（これから）と数をそろえる
     _c = _plc(x)[1]
     return (f'<section class="sp-nx" data-city="{E(_c)}"><h2>{E(hd)}</h2><ul>{li}</ul>'
-            f'<a class="al" href="/kaiten#p={E(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}の新しいお店をぜんぶ見る（{n}件） →</a>'
+            f'<a class="al" href="/kaiten?w=soon&amp;p={urllib.parse.quote(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}のこれから開くお店をぜんぶ見る（{n}件） →</a>'
             + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 10) else "")
             + '</section>')  # 12/11 machi.js（わたしの街 tn_machi）は本番の新しい土台で動いておらず、12/6 からある わたしの街（sora.js・tn_mine）と重なっていた → 外した
 
@@ -840,7 +840,7 @@ def store_page(x, shell, near):
         rows.append(("求人", f'<a href="{E(_sh["job"])}" target="_blank" rel="noopener" data-k="1店｜求人">このお店のスタッフ募集（公式） ↗</a>'))
     rows.append(("元の発表", f'<a href="{E(x["u"])}" target="_blank" rel="noopener" data-k="1店｜公式の発表">{E(srcname)} ↗</a>'))
     chk = datetime.date.fromisoformat(x.get("checked") or x.get("added") or TODAY.isoformat())
-    body = (f'<nav class="sp-bc" aria-label="現在地"><a href="/kaiten">関西の開店・閉店ニュース</a> › <a href="/kaiten#p={E(x["p"])}">{E(x["p"])}</a> › {E(x["n"])}</nav>'
+    body = (f'<nav class="sp-bc" aria-label="現在地"><a href="/kaiten">関西の開店・閉店ニュース</a> › <a href="/kaiten?p={urllib.parse.quote(x["p"])}">{E(x["p"])}</a> › {E(x["n"])}</nav>'
             f'<div class="sp-hero"><div class="dc cmb" style="--pc:{PCM.get(x["p"], "#8a8f98")}"><div class="ib"><svg viewBox="0 0 24 24">{ICON[ic]}</svg><span class="lb">{LBL.get(g, "SHOP")}</span></div></div>'
             f'<div><div class="tp"><span class="gn">{svg(ic)}{"" if g == "その他" else E(g)}</span><span class="tag {x["k"]}">{E(x.get("sub") or lab)}</span>'
             + (f'<span class="hs">{E(hatsu(x))}</span>' if hatsu(x) else "") + f'</div><h1>{E(x["n"])}</h1></div></div>'
