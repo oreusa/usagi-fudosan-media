@@ -32,7 +32,7 @@ def mclean(v):
     for sent in re.split(r"(?<=。)", v):
         if not _MEMO.search(sent): out.append(sent); continue
         sep = "、" if "、" in sent else "・"
-        _cl = [c for c in re.split(r"、", sent.rstrip("。")) if not re.search(r"[はがも]\s*(?:不明|未確認|要確認|未照合|確認中)\s*$", c)]   # 12/12「混雑の時間帯・駐車場は不明」は 丸ごと落とす（前は「混雑の時間帯」だけ残った）
+        _cl = [c for c in re.split(r"、", sent.rstrip("。")) if not re.search(r"(?:[はがも]\s*)?(?:不明|未確認|要確認|未照合|確認中)\s*(?:[（(][^）)]*[）)])?\s*$", c)]   # 12/15 夜の UI/UX：「受取時刻・残枠未確認」が「受取時刻」だけ残った → 未確認で終わる区切りは丸ごと落とす   # 12/12「混雑の時間帯・駐車場は不明」は 丸ごと落とす（前は「混雑の時間帯」だけ残った）
         keep = [s for c in _cl for s in re.split(r"[・／]", c) if s.strip() and not _MEMO.search(s)]
         if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
     return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
