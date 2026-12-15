@@ -396,8 +396,8 @@ def lalaport(have):
             if not n:
                 continue
             u = "https://mitsui-shopping-park.com" + path
-            if (u, n) in have:
-                continue
+            if (u, n) in have or ("D", d.isoformat(), n.split()[0].lower()) in have:
+                continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
             pt = {"close": f"{at}のお店。この日で営業を終えます。", "pop": f"{at}に、期間限定で出るお店。",
@@ -418,6 +418,7 @@ def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
     have = {(x["u"], x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
+    have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower()) for x in items if x.get("n") and x.get("d")}
     seen = {}
     if os.path.exists(SEEN):
         seen = {k: v for k, v in json.load(open(SEEN, encoding="utf-8")).items() if (TODAY - datetime.date.fromisoformat(v)).days <= 14}
