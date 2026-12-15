@@ -29,7 +29,7 @@ ITEMS = [
  ("奈良","天理市 光の祭典","天理市｜田井庄池公園","2026-12-06","2027-01-16",True,"https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html","11/16〜1/17"),
  ("奈良","桜井イルミネーション","桜井市｜桜井駅 南口・北口",None,None,True,"https://www.city.sakurai.lg.jp/","11/21〜1/24"),
  ("奈良","イルミネーション in かしはら","橿原市｜大和八木駅・畝傍駅","2026-12-05","2027-01-31",True,"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html","12/6〜1/31"),
- ("奈良","馬見クリスマス きらめきマルシェ","河合町｜馬見丘陵公園",None,None,True,"https://www.pref.nara.jp/67882.htm","12/20〜12/25"),
+ ("奈良","馬見クリスマス きらめきマルシェ","河合町｜馬見丘陵公園","2026-12-19","2026-12-25",True,"https://www.pref.nara.lg.jp/n157/event/00001.html",None),
  ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯",None,None,True,"https://rurie.jp/","2/8〜2/14（一部有料）"),
  ("滋賀","HIKARIUM 冬のファンタジーガーデン","米原市｜ローザンベリー多和田","2026-10-09","2027-02-14",False,"https://www.illumi.rb-tawada.com/",None),
  ("滋賀","もりやま冬ホタル","守山市｜守山駅前広場ほか","2026-11-27","2027-01-29",True,"https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/",None),  # 11/9 夜#133 公式 17:30〜22:00
