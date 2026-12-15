@@ -1,0 +1,63 @@
+# mk17.py yn|ar : 12/17〜 新しい形（owner 12/15「伸びない」→ 0秒から山場・約38秒）。mk16 の本の設定はそのまま、最後の案内ページだけに使う。
+#  cut1 = 山場のカットを全画面＋つかみの字（hook17.py）＋つかみの声を0.3秒から
+#  cut2〜8 = 1カット約3.4〜5秒（声の長さ＋0.6秒）・直に切る・声 idx0〜6
+#  最後 = 本の案内ページ（end.json を逆再生）・案内の声 idx7＋締めの声 x1
+# 使い方：動画を /tmp/h17/m/<名>.mp4 に置き python3 tools/muse_reel/mk17.py yn → jobs.txt → sc-last.png → intro.py end.json end-fwd.mp4 → 逆再生 outro.mp4 → mixv.py
+import json, sys, os, copy, wave, subprocess as sp
+R = '/home/user/usagi-fudosan-media'; H = '/tmp/h17'
+r = sys.argv[1]; W = f'{H}/{r}'; os.makedirs(W + '/p', exist_ok=True); M = f'{H}/m'
+VO = {'yn': 'shots/voice/yumenarie-1217', 'ar': 'shots/voice/artrink-1217'}[r]; VX = VO + 'x'
+v = lambda n: f'{VO}/20-{n:02d}.wav'
+def dur(f): w = wave.open(f); return w.getnframes() / w.getframerate()
+MAP = {k: f'{r}-{k:02d}' for k in range(1, 9)}
+for kv in sys.argv[2:]: k, s = kv.split('='); MAP[int(k)] = s
+CAP = {'yn': [("夢幻龍の回廊", "The dream dragon"), ("絵行灯の道 約100m", "100 m of lanterns"), ("手作りの竹行灯", "Handmade bamboo lights"), ("ききょう灯りの庭", "Bellflower lights"),
+              ("明智光秀ゆかりの谷性寺", "Kokusho-ji"), ("灯華和傘の社", "Glowing umbrellas"), ("光の海のくじら", "A whale of light"), ("ペット同伴OK", "Pets welcome")],
+       'ar': [("横浜 アートリンク", "Art Rink, Yokohama"), ("22回目の冬", "22nd winter"), ("Ice Coming Together", "This year's theme"), ("明治〜大正の倉庫", "Built 1911–1913"),
+              ("貸靴つき 大人2,000円", "Skates included"), ("付添観覧300円", "Watch for 300 yen"), ("12/19〜25は22時まで", "Till 10 pm, Dec 19–25"), ("2027年2月14日まで", "Until Feb 14")]}[r]
+HOOK = {'yn': ["京都・亀岡の竹林、", "12月26日まで"], 'ar': ["赤レンガの前で、", "夜までスケート"]}[r]
+sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=True)
+x0 = dur(f'{VX}/20-00.wav'); d1 = round(max(4.0, 0.3 + x0 + 0.45), 2)
+segs = []; jobs = []; miss = []
+for k in range(1, 9):
+    src = MAP[k]; n, _, fl = src.partition(':'); p = f'{W}/p/p{k:02d}.mp4'; mp = f'{M}/{n}.mp4'
+    d = d1 if k == 1 else round(max(3.4, dur(v(k - 2)) + 0.6), 2)
+    if not os.path.exists(mp): miss.append(n); continue
+    L = float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp]).decode())
+    sx = round(min(1.0, (L - 0.15) / (d + 0.1)), 3)  # 5秒の閃をほぼ等速（カットが4.85秒より短いので速くならない）
+    ex = (',hflip' if 'f' in fl else '') + (',reverse' if 'r' in fl else '')
+    vf = f"hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
+    if k == 1:  # つかみの字：0.1秒で出て、カットの終わり0.35秒前に消える
+        jobs.append(f'ffmpeg -v error -y -i {mp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
+    else:
+        jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "{vf}" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
+    j, e = CAP[k - 1]; fs = 32 if len(j) <= 11 else 28 if len(j) <= 13 else 24
+    seg = {'f': p, 'd': d, **({'cut': True} if k > 1 else {})}
+    if k == 1: seg.update(v=[f'{VX}/20-00.wav'], va=0.3)  # 1カット目は字幕を出さない（つかみの字と重なる）
+    else: seg.update(j=j, e=e, fs=fs, v=[v(k - 2)])
+    segs.append(seg)
+v7 = dur(v(7)); x1 = dur(f'{VX}/20-01.wav'); vb = round(1.0 + v7 + 0.35, 2); ED = round(max(8.0, vb + x1 + 0.9), 2)
+segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7), f'{VX}/20-01.wav'], 'vb': vb})
+json.dump({'segs': segs}, open(W + '/spec.json', 'w'), ensure_ascii=False, indent=0)
+open(W + '/jobs.txt', 'w').write('\n'.join(jobs) + '\n')
+# 本は 12/7 に OK の形（布の表紙 nuno.png・fx midori）。最後の案内ページだけ。
+NUNO = '/mnt/project-files/reel-research/hon1207/nuno.png'
+grade = {"gain": [1.3, 0.95, 0.7], "bright": 0.62, "sat": 0.85, "con": 1.1}
+I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419], "pagebox": [284, 829, 563, 1409], "pic": [152, 392, 192, 552], "inset": 30, "push": 0.22,
+     "rule": 172, "hook_end": 0, "hook": [], "fx": "midori", "tag": "o",
+     "fxp": {"plate": [564, 1237, 22], "logo": [564, 928, 300], "erase": [504, 819, 624, 1039, 190], "glints": [[569, 793], [494, 898], [669, 993]]},
+     "hook_scale": 1.1, "mv": "kirameki", "grade": grade, "beam_col": [150, 115, 80], "dust_col": [255, 235, 210],
+     "plate_fill": [255, 238, 200, 245], "plate_shadow": [20, 10, 0, 160], "motes": 0, "dust": 0, "spk": 0}
+# 逆再生で使う：前から見て 0.8〜2.2秒で本が開き、ED-2.2〜ED で絵へ入る → 逆にすると「最後のカット→引いて案内ページ→本が閉じる」
+I.update(dur=ED + 0.8, open=[0.6, 1.8], dive=[ED + 0.8 - 2.2, ED + 0.8])
+I.update(logo=f'{R}/tools/muse_reel/a/' + ('logo_k.png' if r == 'yn' else 'logo_kanto.png'), plate_t=('亀岡' if r == 'yn' else '横浜'))
+if r == 'yn':
+    top = [[62, "夢ナリエ", 34, 235], [108, "竹林の光の龍", 40, 240], [146, "KAMEOKA YUMENARIE 2026", 18, 200]]
+    L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円・5歳〜小学生500円", "4歳以下無料・ペット同伴OK", "JR亀岡駅南口から40系統 猪倉 約30分", "帰りの最終バス 19:30"]
+else:
+    top = [[62, "アートリンク", 34, 235], [108, "赤レンガのスケート", 40, 240], [146, "ART RINK IN AKARENGA 2026", 18, 200]]
+    L = ["2027年2月14日まで（1/13休み）", "12月 平日13:00〜21:00・土日11:00〜21:00", "12/19〜25は11:00〜22:00", "大人2,000円（1/4から1,700円）", "3歳〜高校生1,200円・貸靴つき・手袋必須", "馬車道駅・日本大通り駅から徒歩約6分"]
+I['page'] = top + [[592, L[0], 28, 240], [634, L[1], 24, 232], [672, L[2], 22, 225], [710, L[3], 24, 232], [748, L[4], 24, 232], [786, L[5], 24, 232]]
+json.dump(I, open(W + '/end.json', 'w'), ensure_ascii=False)
+tot = sum(s['d'] for s in segs) - 0.8
+print(r, 'cuts', [s['d'] for s in segs], 'total', round(tot, 1), 'missing:', miss)
