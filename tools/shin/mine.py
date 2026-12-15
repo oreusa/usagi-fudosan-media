@@ -60,10 +60,12 @@ def build(od_items, kai_items, towns, td, path):
         L = sorted([x for x in kai_items if x.get("w") == w], key=lambda x: x.get("id", ""))
         for x in L:
             add(x, kind, [x["t"], x.get("sp") or "/kaiten", x.get("d", "")], cap)
-    # 12/15 夜の UI/UX：「みやこじま」「ちよだく」とひらがなで打つと0件 → 6つ目に読み（tools/shin/yomi.json・pykakasi で作った表）
+    # 12/15 夜の UI/UX：「みやこじま」「ちよだく」とひらがなで打つと0件 → 6つ目に読み（関西 tools/shin/yomi.json・関東 data/yomi.json・pykakasi で作った表）
     import os
-    try: _Y = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "yomi.json"), encoding="utf-8"))
-    except Exception: _Y = {}
+    _Y = {}
+    for _yp in ("yomi.json", "../data/yomi.json"):  # 関西 tools/shin/yomi.json・関東 data/yomi.json（同じ中身の写しのため両方見る）
+        try: _Y = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _yp), encoding="utf-8")); break
+        except Exception: pass
     tw = [[t["n"], t["p"], t.get("id", ""), t.get("r8"), t.get("xy"), _Y.get(t["n"], "")] for t in towns]  # 12/6 xy＝空の「街の灯」の位置
     # 12/6 1件ページの「この近くで、ほかに」：ページ → 街（無ければ府県）
     W = {}

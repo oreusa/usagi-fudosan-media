@@ -6201,6 +6201,78 @@
 "nen": "",
 "ame": "",
 "day": "12/15"
+},
+{
+"name": "関西 奈良 なら工藝館",
+"url": "https://nara-kogeikan.city.nara.nara.jp/information/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "屋内・常設工芸展示、10〜18時、最終17:30、無料",
+"day": "12/15"
+},
+{
+"name": "関西 滋賀 琵琶湖博物館",
+"url": "https://www.biwahaku.jp/guide/price.html",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "常設展示は屋内、9:30〜17時、入館16時まで、一般840円・高校生無料、企画",
+"day": "12/15"
+},
+{
+"name": "関西 大阪府立弥生文化博物館",
+"url": "https://yayoi-bunka.com/guide/",
+"access": {},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "屋内で弥生時代の展示、音声ガイド・ベビーカー2台・車椅子3台は貸出無料（入館料と",
+"day": "12/15"
+},
+{
+"name": "関西 京都鉄道博物館",
+"url": "https://www.kyotorailwaymuseum.jp/about/info/",
+"access": {
+"eki": "梅小路京都西駅徒歩約2分。館駐車場なし、公園おもいやり駐車場は対象者専用",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関西 和歌山県立自然博物館",
+"url": "https://www.shizenhaku.wakayama-c.ed.jp/guidance.html",
+"access": {
+"eki": "JR海南駅から和歌山市方面バス約10分、琴の浦下車すぐ、無料駐車場あり",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
+},
+{
+"name": "関西 奈良県立万葉文化館",
+"url": "https://www.pref.nara.lg.jp/manyo/access/public-transport/bus/index.html",
+"access": {
+"eki": "近鉄橿原神宮前東口・飛鳥駅から赤かめ約20分「万葉文化館西口」、桜井駅南口から約25分「万葉文化館」、各下車すぐ",
+"toho": "",
+"p": ""
+},
+"faq": [],
+"miru": [],
+"nen": "",
+"ame": "",
+"day": "12/15"
 }
 ]
 }
