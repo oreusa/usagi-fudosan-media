@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-16",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "枚方市川原町14-6 CherryBlossom川原町101に、「ecxia white 枚方店」がきょう12月16日（水）にオープンします。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ecxia white 枚方店（枚方市川原町14-6 CherryBlossom川原町101）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261216-b903ad?f=th-dekiru-1216s1"
+  ],
+  "x_text": "枚方・川原町に「ecxia white 枚方店」がきょう12/16（水）オープン\n開いたら、行ってみたいですか？\n#枚方",
+  "x_thread": [
+   "ecxia white 枚方店のお知らせです（12/16時点）\nhttps://prtimes.jp/main/html/rd/p/000000008.000176132.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261216-b903ad?f=x-sokuhou-1216s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1216-1.jpg",
+  "image_alt": "枚方市川原町14-6 CherryBlossom川原町101に、「ecxia white 枚方店」がきょう12月16日（水）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-16",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
