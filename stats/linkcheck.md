@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-15 16:17 JST・2705件・HPの全ページ）
+# リンクの確かめ（2026-12-15 16:47 JST・2705件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1051／8・ほか 687／21
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1051／8・ほか 687／20
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -18,7 +18,6 @@
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://wan-time.jp/news/grandopen-osakaibaraki/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://prtimes.jp/main/html/rd/p/000000807.000041274.html
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261209-49843a.html）InvalidURL https://widgets.tokubai.co.jp/373388/leaflet_widget （掲載枠）
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
