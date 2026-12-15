@@ -41,7 +41,7 @@ def known(v): return bool(v) and NA not in v[:6] and v not in ("不明", "-", "�
 
 def clause(v, pat):
     """v の中で pat を含む区切り（、。・/）を1つ返す"""
-    for c in re.split(r"[、。；;/]", v or ""):
+    for c in re.split(r"[、。；;]|(?<!\d)/|/(?!\d)", v or ""):  # 12/15 変さがし：「正月（1/1〜1/7）」が「正月（1」で切れていた＝日付の / では切らない
         if re.search(pat, c): return c.strip()
     return ""
 
