@@ -6520,9 +6520,7 @@
 "/okaimono-kbleach": {},
 "/okaimono-longmilk": {},
 "/okaimono-mask": {},
-"/okaimono-mayo": {
-"err": "ERR HTTP Error 500: Internal Server Error"
-},
+"/okaimono-mayo": {},
 "/okaimono-mirin": {},
 "/okaimono-miso": {},
 "/okaimono-mouthwash": {},
@@ -6624,7 +6622,7 @@
 "n": 205
 },
 "/furusato": {
-"at": "2026-12-15",
+"at": "2026-12-16",
 "k": "cats",
 "n": 3
 },
@@ -6789,7 +6787,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 77
+"n": 78
 },
 "/sagasu": {
 "k": "rows",
