@@ -257,9 +257,10 @@ def cake(path, region, today=None):
     for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
         if len(r) < 6 or r[0] not in (region, "全国"): continue
         rg, n, sime, uke, net, urls = r[:6]
-        mm = re.search(r"(\d{1,2})/(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?", sime)
+        mm = re.search(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])(?:\s*(\d{1,2}):(\d{2}))?", re.sub(r"20\d\d/", "", sime))   # 12/15「2026/12/20」で月を26と読んで組み立てが落ちた → 年を外して読む
         if not mm: continue
-        dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
+        try: dl = datetime.date(today.year, int(mm.group(1)), int(mm.group(2)))
+        except ValueError: continue
         if dl < today: continue
         # 12/12 夜 本番の絵：「締切 12/12 20:00」が21時過ぎも「きょう締切」で出ていた → 時刻が過ぎたきょうの締切は外す（日本の時刻）
         _now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
