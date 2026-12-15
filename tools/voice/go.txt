@@ -1,4 +1,2 @@
-# 12/15 23:15 夜の台本照合で直した声
-tools/voice/yumenarie-1217.json
-tools/voice/yumenarie-1217x.json
+# 12/16 8:55 馬車道・日本大通りの読み（ウマクルマミチ／ニッポン）をかなで直す
 tools/voice/artrink-1217.json
