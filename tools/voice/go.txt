@@ -1,2 +1,4 @@
-tools/voice/lf-1213.json
-# lf1213
+# 12/15 10:15 夜の見直し：読みの直し
+tools/voice/manpuku-1216.json
+tools/voice/marunouchi-1216.json
+tools/voice/marunouchi-1216x.json
