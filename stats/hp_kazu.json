@@ -5740,21 +5740,26 @@
 }
 },
 "2026-12-15": {
-"_nosm": [
-"関西 /okaimono",
-"関西 /nesage",
-"関西 /kaimawari"
-],
+"_nosm": [],
 "関東": {
 "dirs": {
-"hatsumode": 11,
-"kaiten": 546,
-"o": 281
+"christmas": 30,
+"hatsumode": 12,
+"hatsuuri": 49,
+"kaiten": 554,
+"kawaru": 2,
+"nenmatsu": 25,
+"o": 281,
+"toshikoshi": 16
 },
 "pages": {
 "/akiya-ranking": {
 "k": "rows",
 "n": 289
+},
+"/cake": {
+"k": "items",
+"n": 447
 },
 "/chika-kanto": {
 "k": "rows",
@@ -5766,7 +5771,7 @@
 },
 "/christmas": {
 "k": "items",
-"n": 6
+"n": 31
 },
 "/fudosan-list": {
 "k": "towns",
@@ -5785,7 +5790,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 10
+"n": 232
 },
 "/ikura": {},
 "/illumination": {
@@ -5880,11 +5885,15 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 598
+"n": 607
 },
 "/kaiten-week": {
 "k": "items",
-"n": 75
+"n": 79
+},
+"/kawaru": {
+"k": "items",
+"n": 15
 },
 "/koyo": {
 "k": "items",
@@ -5892,7 +5901,7 @@
 },
 "/nenmatsu": {
 "k": "items",
-"n": 10
+"n": 103
 },
 "/nesage": {
 "at": "2026-12-15",
@@ -6027,23 +6036,32 @@
 },
 "/toshikoshi": {
 "k": "items",
-"n": 10
+"n": 26
 },
 "/uru": {}
 },
-"sitemap": 1000
+"sitemap": 1133
 },
 "関西": {
 "dirs": {
+"christmas": 24,
 "hatsumode": 23,
+"hatsuuri": 186,
 "jikka": 1,
-"kaiten": 195,
-"o": 217
+"kaiten": 204,
+"kawaru": 7,
+"nenmatsu": 23,
+"o": 216,
+"toshikoshi": 16
 },
 "pages": {
 "/akiya-ranking": {
 "k": "rows",
 "n": 181
+},
+"/cake": {
+"k": "items",
+"n": 263
 },
 "/chika-kansai": {
 "k": "rows",
@@ -6061,6 +6079,11 @@
 "k": "towns",
 "n": 205
 },
+"/furusato": {
+"at": "2026-12-15",
+"k": "cats",
+"n": 3
+},
 "/gyosha": {},
 "/gyosha-jikka": {},
 "/gyosha-kyoyu": {},
@@ -6073,7 +6096,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 895
+"n": 896
 },
 "/ikura": {},
 "/illumination": {
@@ -6159,7 +6182,15 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 330
+"n": 329
+},
+"/kaiten-week": {
+"k": "items",
+"n": 43
+},
+"/kawaru": {
+"k": "items",
+"n": 15
 },
 "/koyo": {
 "k": "items",
@@ -6167,7 +6198,7 @@
 },
 "/nenmatsu": {
 "k": "items",
-"n": 65
+"n": 68
 },
 "/nesage": {
 "at": "2026-12-15",
@@ -6207,13 +6238,14 @@
 "k": "cats",
 "n": 84
 },
+"/otoku": {},
 "/present": {
 "k": "items",
 "n": 56
 },
 "/ranking": {
 "k": "items",
-"n": 76
+"n": 77
 },
 "/sagasu": {
 "k": "rows",
@@ -6245,7 +6277,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 536
+"sitemap": 808
 }
 }
 }
