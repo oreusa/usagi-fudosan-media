@@ -1,14 +1,19 @@
-# 2026-12-14 21:20 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/okaimono https://kansai.townnote.app/uru-nagaya https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/okaimono
+# 2026-12-15 18:19 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru https://kansai.townnote.app/uru-kaitai-shimekiri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/okaimono y0｜いちばん安い値段（トイレットペーパー）｜「170m×48ロールで5,440」の次の行に「円」だけが改行されて落ちている｜文字サイズや余白を調整し、「5,440円」が同じ行に収まるようにする
-？ 目（関西）https://kansai.townnote.app/okaimono：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-nagaya y0｜3つの道｜背景の木のイラストと本文の文字が重なって読みにくい｜背景のイラストの位置をずらすか、文字の背景を白地にするなどしてイラストと重ならないようにする
-？ 目（関東）https://kanto.townnote.app/ y1500｜いま見頃（恵比寿ガーデンプレイス）｜イベント名が「恵比寿ガーデ／イス バカラ シ」と文字が欠けて途切れている｜「恵比寿ガーデンプレイス バカラシャンデリア」など正式名称が正しく収まるように文字サイズや行数を調整する
-？ 目（関東）https://kanto.townnote.app/kaiten y1500｜ハマグリ鍋専門店 本気アサリ｜鍋専門店なのにカテゴリーが「泊まる」になっている｜カテゴリーを「ごはん」に変更する
-？ 目（関東）https://kanto.townnote.app/okaimono：Gemini が答えない
-？ 目：Gemini のエラー 18回（429 503 TimeoutError）・22分
+？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
+？ 目：Gemini のエラー 23回（429 503 TimeoutError）・16分

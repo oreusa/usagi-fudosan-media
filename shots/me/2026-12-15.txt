@@ -1,0 +1,19 @@
+# 2026-12-15 18:19 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru https://kansai.townnote.app/uru-kaitai-shimekiri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
+？ 目：Gemini のエラー 23回（429 503 TimeoutError）・16分
