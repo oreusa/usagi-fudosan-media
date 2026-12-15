@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-15",
+  "slot": "s2",
+  "time": "10:00",
+  "type": "dekiru",
+  "threads_text": "茨木市中津町1-29 エスペランサ茨木3階・・阪急茨木市駅から徒歩3分に、「QUICKFIT茨木市駅店」が12月20日（日）にオープンします。\n茨木市駅から徒歩3分。\n時間は24時間営業・年中無休です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "QUICKFIT茨木市駅店（茨木市中津町1-29 エスペランサ茨木3階・・阪急茨木市駅から徒歩3分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261220-6bf954?f=th-dekiru-1215s2"
+  ],
+  "x_text": "茨木・中津町に「QUICKFIT茨木市駅店」が12/20（日）オープン\n茨木市駅から徒歩3分\n24時間営業・年中無休\n開いたら、行ってみたいですか？\n#茨木",
+  "x_thread": [
+   "QUICKFIT茨木市駅店のお知らせです（12/15時点）\nhttps://prtimes.jp/main/html/rd/p/000000018.000134006.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261220-6bf954?f=x-sokuhou-1215s2"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1215-2.jpg",
+  "image_alt": "茨木市中津町1-29 エスペランサ茨木3階・・阪急茨木市駅から徒歩3分に、「QUICKFIT茨木市駅店」が12月20日（日）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-15",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
