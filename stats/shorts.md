@@ -1,16 +1,23 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
 # 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL
 
-2026-12-12｜関西｜中之島｜TikTok｜8｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7718016942774177032
-2026-12-11｜関西｜今週末で終わる関西の光｜YouTube｜52｜-｜0｜-｜https://www.youtube.com/shorts/B_H-Ule62lw
-2026-12-09｜関西｜摩耶山｜YouTube｜256｜-｜0｜-｜https://www.youtube.com/shorts/jHUHpCDFHZ4
-2026-12-09｜関西｜摩耶山｜TikTok｜65｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7716838627841428744
+2026-12-14｜関西｜ひらかたパーク｜YouTube｜4｜0｜0｜-｜https://www.youtube.com/shorts/9Sl1yBQeoto
+2026-12-14｜関西｜ひらかたパーク｜TikTok｜15｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7718722769906666760
+2026-12-13｜関西｜和歌山｜TikTok｜76｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7718410385207938312
+2026-12-13｜関東｜恵比寿｜TikTok｜46｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7718410021779803400
+2026-12-12｜関西｜中之島｜YouTube｜191｜3｜0｜-｜https://www.youtube.com/shorts/C0-P8q8a2pA
+2026-12-12｜関西｜中之島｜TikTok｜99｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7718016942774177032
+2026-12-12｜関東｜江の島｜YouTube｜219｜2｜0｜-｜https://www.youtube.com/shorts/gQ1SdrGXHJw
+2026-12-12｜関東｜江の島｜TikTok｜78｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7718014171169721652
+2026-12-11｜関西｜今週末で終わる関西の光｜YouTube｜66｜1｜0｜-｜https://www.youtube.com/shorts/B_H-Ule62lw
+2026-12-09｜関西｜摩耶山｜YouTube｜272｜-｜0｜-｜https://www.youtube.com/shorts/jHUHpCDFHZ4
+2026-12-09｜関西｜摩耶山｜TikTok｜68｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7716838627841428744
 2026-12-09｜関東｜表参道｜YouTube｜17｜-｜0｜-｜https://www.youtube.com/shorts/DoBuLTwo2eg
 2026-12-08｜関西｜嵯峨野トロッコ｜TikTok｜72｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716531326354001159
-2026-12-08｜関東｜横浜 ヨルノヨ｜YouTube｜123｜-｜0｜-｜https://www.youtube.com/shorts/vdqElSVip0I
-2026-12-08｜関東｜横浜 ヨルノヨ｜TikTok｜131｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7716532088786160904
+2026-12-08｜関東｜横浜 ヨルノヨ｜YouTube｜141｜1｜0｜-｜https://www.youtube.com/shorts/vdqElSVip0I
+2026-12-08｜関東｜横浜 ヨルノヨ｜TikTok｜138｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7716532088786160904
 2026-12-07｜関西｜仁和寺｜TikTok｜134｜8｜0｜-｜https://www.tiktok.com/@townnote/video/7716105653286145288
-2026-12-07｜関東｜東京メガイルミ｜TikTok｜65｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136929774898439
+2026-12-07｜関東｜東京メガイルミ｜TikTok｜69｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716136929774898439
 2026-12-06｜関西｜東寺｜YouTube｜18｜-｜0｜-｜https://youtube.com/shorts/86opSqZzPlI
 2026-12-06｜関西｜東寺｜YouTube｜47｜-｜0｜-｜https://www.youtube.com/shorts/86opSqZzPlI
 2026-12-06｜関西｜東寺｜TikTok｜37｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7715723219487018258
