@@ -1,4 +1,5 @@
-# 12/15 10:15 夜の見直し：読みの直し
-tools/voice/manpuku-1216.json
-tools/voice/marunouchi-1216.json
-tools/voice/marunouchi-1216x.json
+# 12/15 21:45 12/17 の声
+tools/voice/yumenarie-1217.json
+tools/voice/yumenarie-1217x.json
+tools/voice/artrink-1217.json
+tools/voice/artrink-1217x.json
