@@ -191,6 +191,16 @@
    "digest": "219faf0f7cdb9c10",
    "x": true,
    "th": false
+  },
+  "s5": {
+   "ok": true,
+   "time": "21:20",
+   "head": "大阪市中央区心斎橋1-5-24（発表表記）に、「V.A. OSAKA」が12月16日（水）にオープンします。",
+   "bad": [],
+   "warn": [],
+   "digest": "b6afaf2d8e9e409d",
+   "x": true,
+   "th": true
   }
  }
 }

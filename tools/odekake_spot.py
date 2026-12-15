@@ -185,24 +185,40 @@ def _fresh(t):
         x = re.sub(r' data-s="[^"]*" data-e="[^"]*"', f' data-s="{o["st"]}" data-e="{o["en"] or o["st"]}"', m.group(0), count=1)
         return re.sub(r"<span>[^<]*</span></a>$", f"<span>{e(span)}</span></a>", x)
     return re.sub(r'<a class="fc" href="/o/([0-9a-f]+)"[^>]*>(?:(?!</a>).)*</a>', f, t, flags=re.S)
+# 12/15 見回り：名前が変わって作り直された催し（びわ湖大津館 イルミネーション → 2026「光が織りなす世界旅行」）の古いページが
+# 「終わりました」と出ていた → 同じ名前の頭（空白なし6字）で今の日程のページがあれば、そちらへ案内する
+def _norm(x): return re.sub(r"[\s　・「」『』()（）]", "", x or "")
+def _succ(t):
+    h = re.search(r"<h1>([^<]+)", t)
+    if not h: return None
+    k = _norm(h.group(1))[:6]
+    if len(k) < 4: return None
+    c = [sp for sp in spots if _norm(sp["name"]).startswith(k) and (sp.get("en") or sp.get("st") or "") >= TODAY]
+    return c[0] if c else None
 for f in glob.glob("links/o/*.html"):
     _id = os.path.basename(f)[:-5]
     if _id in _live: os.remove(f); continue
-    try: _t = open(f, encoding="utf-8").read()
+    try: _t = _t0 = open(f, encoding="utf-8").read()
     except Exception: os.remove(f); continue
     _m = re.search(r'data-ended="(\d{4}-\d\d-\d\d)"', _t)
     if _m:
         if (d0 - datetime.date.fromisoformat(_m.group(1))).days > 90: os.remove(f); continue
+        _sc = _succ(_t)
+        if _sc: _t = re.sub(r'<p class="lead" data-ended="[^"]*">.*?</p>', f'<p class="lead" data-ended="{_m.group(1)}"><b>このページは前の案内です。</b>今の日程は <a href="/o/{_sc["id"]}">{e(_sc["name"])}</a> へ。</p>', _t, count=1, flags=re.S)
+        _t = re.sub(r'(<span>日程</span><b>)[^<]*発表前[^<]*(</b>)', r'\1前の案内（今の日程は上のリンク）\2', _t) if _sc else _t
+        if _sc: _t = re.sub(r'の\d{4}年の日程は発表前（[^）]*）。(時間は[^。"]*。)?', f'は前の案内です。今の日程は「{e(_sc["name"])}」のページへ。', _t)
         _t2 = _fresh(_t)
-        if _t2 != _t: open(f, "w", encoding="utf-8").write(_t2)
+        if _t2 != _t0: open(f, "w", encoding="utf-8").write(_t2)
         continue
     # 12/3 夜の見回り：橿原神宮 初詣（12/31〜1/7）が一覧から外れた日に「終わりました」になっていた → 日程の終わりがまだ先なら札を付けない
     _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t)
     if _ed and _ed.group(1) >= TODAY: continue
     _span = re.search(r'<span>日程</span><b>(.*?)</b>', _t)
+    _sc = _succ(_t)
     _back = re.search(r'<a [^>]*href="(/odekake-[a-z]+)"[^>]*>([^<]*おでかけリスト)へ?</a>', _t)
     _bn = (f'<p class="lead" data-ended="{TODAY}"><b>このおでかけは終わりました。</b>' + (f'（日程は {_span.group(1)}）' if _span else '') +
            (f'いま行けるおでかけは <a href="{_back.group(1)}">{_back.group(2)}</a> から。' if _back else 'いま行けるおでかけは <a href="/odekake">関西おでかけリスト</a> から。') + '</p>')
+    if _sc: _bn = f'<p class="lead" data-ended="{TODAY}"><b>このページは前の案内です。</b>今の日程は <a href="/o/{_sc["id"]}">{e(_sc["name"])}</a> へ。</p>'
     _t = _t.replace('<div class="big">', _bn + '<div class="big">', 1)
     _t = re.sub(r'(<span>いまは</span><b[^>]*>)[^<]*(</b>)', r'\1終わりました\2', _t, count=1)
     _t = re.sub(r'<a class="g" href="[^"]*" target="_blank" rel="noopener sponsored">[^<]*</a>', '', _t)  # 終わった催しの券の広告は外す
