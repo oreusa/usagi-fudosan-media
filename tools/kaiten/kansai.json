@@ -1011,7 +1011,7 @@
    "added": "2026-11-22"
   },
   {
-   "d": "2026-12-23",
+   "d": "2026-12-28",
    "k": "open",
    "p": "大阪",
    "n": "みつぼしや アリオ八尾店",
@@ -1021,7 +1021,10 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000057.000033002.html",
    "added": "2026-11-22",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17",
+   "slug": "20261223-a01b02",
+   "moved": "2026-12-23"
   },
   {
    "d": "2026-12-04",
@@ -3518,7 +3521,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000078.000039334.html",
    "added": "2026-12-04",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-12",
@@ -3831,7 +3835,8 @@
    "added": "2026-12-09",
    "src": "prtimes",
    "auto": 1,
-   "sub": "リニューアル"
+   "sub": "リニューアル",
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-16",
@@ -3954,7 +3959,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000010.000145975.html",
    "added": "2026-12-10",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-10",
@@ -3993,7 +3999,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000356.000061742.html",
    "added": "2026-12-10",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-01",
@@ -4415,7 +4422,8 @@
    "added": "2026-12-15",
    "src": "prtimes",
    "auto": 1,
-   "sub": "リニューアル"
+   "sub": "リニューアル",
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-22",
@@ -4428,7 +4436,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000038.000124342.html",
    "added": "2026-12-15",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-21",
@@ -4441,7 +4450,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000015.000082528.html",
    "added": "2026-12-15",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2027-01-15",
@@ -4507,7 +4517,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000001.000196780.html",
    "added": "2026-12-16",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-18",
@@ -4520,7 +4531,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000134.000102762.html",
    "added": "2026-12-16",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2026-12-19",
@@ -4533,7 +4545,8 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000889.000041970.html",
    "added": "2026-12-16",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "rechk": "2026-12-17"
   },
   {
    "d": "2027-01-11",
