@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "crawler 5994・HeadlessChrome 5620・OAI-SearchBot 776・Reflectionbot 35・bingbot 33",
+   "num": "crawler 5994・HeadlessChrome 5620・OAI-SearchBot 778・Reflectionbot 35・bingbot 33",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -4377,6 +4377,10 @@
    [
     "2026-12-16",
     616
+   ],
+   [
+    "2026-12-16",
+    616
    ]
   ],
   "idx": [
@@ -5082,6 +5086,10 @@
    ],
    [
     "2026-12-15",
+    156
+   ],
+   [
+    "2026-12-16",
     156
    ],
    [
