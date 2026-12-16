@@ -15,6 +15,13 @@ KL = {"open": "開店", "pop": "期間限定", "close": "閉店"}
 WD = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+def _pubd(d):
+    """12/16 夜 Google調べ：記事の公開・更新日に先の開店日を入れない（Google は未来の日付を記事の日付に使わない・食い違いの元）。きょう（日本時間）より先ならきょう"""
+    import datetime as _dt
+    t = (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date().isoformat()
+    return min(d, t)
+
+
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v).replace("\u208b", "-")   # 12/12 絵文字（📢）は落とす・下つきの「₋」は「-」
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
@@ -917,7 +924,7 @@ def store_page(x, shell, near):
              'お問い合わせからお送りください（無料で載せます）。</p><p class="sp-more"><a href="/contact" data-k="1店｜お店の方へ">お問い合わせへ →</a></p></section>')
     url = BASE + "kaiten/" + slug(x)
     ldj = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": title[:110], "description": desc,
-            "datePublished": (x.get("added") or x["d"]) + "T07:00:00+09:00", "dateModified": (x.get("checked") or x.get("added") or x["d"]) + "T07:00:00+09:00",
+            "datePublished": _pubd(x.get("added") or x["d"]) + "T07:00:00+09:00", "dateModified": _pubd(x.get("checked") or x.get("added") or x["d"]) + "T07:00:00+09:00",
             "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "TOWN NOTE"}, "publisher": {"@type": "Organization", "name": "TOWN NOTE"},
             "about": {"@type": "Place", "name": x["n"], "address": {"@type": "PostalAddress", "addressRegion": {"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県"), "streetAddress": pl2[:80]}}},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
