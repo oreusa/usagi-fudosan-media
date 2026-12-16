@@ -1,0 +1,16 @@
+# 2026-12-17 05:55 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/fudosan-list https://kansai.townnote.app/chika-kansai https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/fudosan-list
+？ 目（関西）https://kansai.townnote.app/ y0｜クリスマスケーキの予約｜説明文の「何日」の下部が枠からはみ出て切れている｜枠の高さや余白を広げて文字がすべて収まるようにする
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜話題の初出店（イマーシブジャーニー 大阪）｜「12/19（土）・大阪・大阪市」の文字に「あと2日」のラベルが重なって読みにくくなっている｜文字とラベルが重ならないよう余白を空けるか、改行する
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/chika-kansai：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/chika-kansai：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目：Gemini のエラー 35回（429 503 TimeoutError）・23分
