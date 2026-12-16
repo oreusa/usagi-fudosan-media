@@ -433,6 +433,34 @@ def key_name(k):
     return {"cando": "キャンドゥ", "tsuruha": "ツルハ", "sundrug": "サンドラッグ", "sushiro": "スシロー", "mandai": "万代", "kurasushi": "くら寿司", "saizeriya": "サイゼリヤ"}.get(k, k)
 
 
+def recheck(items, limit=15):
+    """12/17 夜の提案（721）：開店日が同じ発表の中で変わっても（みつぼしや 12/23→12/28）、URL が同じだと直らなかった。
+    これから3週間に開く PR TIMES の店を1回15件まで開き直し、題の日付が1つだけで違えば日付を直す（アドレスは slug で前のまま）。"""
+    import hashlib
+    n = 0; moved = []
+    for x in items:
+        if n >= limit: break
+        if x.get("src") != "prtimes" or x.get("k") != "open" or x.get("fix"): continue
+        try:
+            d0 = datetime.date.fromisoformat(x["d"])
+        except Exception:
+            continue
+        if not (TODAY <= d0 <= TODAY + datetime.timedelta(days=21)): continue
+        if x.get("rechk") == TODAY.isoformat(): continue
+        n += 1; x["rechk"] = TODAY.isoformat()
+        try:
+            h = get(x["u"]); time.sleep(1.2)
+        except Exception:
+            continue
+        t = html.unescape((re.search(r"<title>(.*?)</title>", h, re.S) or [None, ""])[1])
+        ds = sorted(set(find_date(t, TODAY)))
+        if len(ds) != 1 or ds[0] == d0 or ds[0] < TODAY: continue
+        if not x.get("slug"):
+            x["slug"] = x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
+        x["moved"] = x["d"]; x["d"] = ds[0].isoformat(); moved.append(x["n"])
+    return moved
+
+
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
@@ -455,6 +483,10 @@ def main():
         a = [x for x in a if nk(x) not in keys]
         items += a
         got[nm] = len(a)
+    try:
+        got["moved"] = recheck(items)
+    except Exception as e:
+        print("ERR recheck", str(e)[:120])
     data["items"] = items
     json.dump(data, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(seen, open(SEEN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
