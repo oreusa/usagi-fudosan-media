@@ -616,7 +616,7 @@
    "p": "大阪",
    "n": "ル・クルーゼ",
    "pt": "ららぽーと門真の2Fに、新しく出るお店。",
-   "pl": "門真市松生町1番11号（ららぽーと門真）",
+   "pl": "門真市松生町1-11 三井アウトレットパーク大阪門真 2F",
    "tm": "",
    "u": "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3680597.html",
    "added": "2026-11-17",
@@ -2209,7 +2209,7 @@
    "n": "V.A. OSAKA",
    "d": "2026-12-16",
    "pl": "大阪府大阪市中央区心斎橋1-5-24（発表表記）",
-   "tm": "",
+   "tm": "V.A. 10:00-20:00 / THE CAFE BY GINZA MUS",
    "pt": "ジュンのファッション・音楽・飲食を組み合わせる新店舗",
    "u": "https://prtimes.jp/main/html/rd/p/000001520.000006099.html",
    "added": "2026-11-27"
@@ -4518,6 +4518,32 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000134.000102762.html",
    "added": "2026-12-16",
    "src": "prtimes",
+   "auto": 1
+  },
+  {
+   "d": "2026-12-19",
+   "k": "open",
+   "p": "大阪",
+   "n": "タイトーFステーション ジョイパーク泉ヶ丘店",
+   "pt": "街の身近なエンターテインメント「タイトーFステーション ジョイパーク泉ヶ丘店」12月19日（土） グランドオープン！",
+   "pl": "堺市",
+   "tm": "",
+   "u": "https://prtimes.jp/main/html/rd/p/000000889.000041970.html",
+   "added": "2026-12-16",
+   "src": "prtimes",
+   "auto": 1
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "大阪",
+   "n": "CITENユナイテッドアローズ",
+   "pt": "ららぽーと堺のお店。この日で営業を終えます。",
+   "pl": "堺市美原区黒山22-1（ららぽーと堺）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3720734.html",
+   "added": "2026-12-16",
+   "src": "lalaport",
    "auto": 1
   }
  ]

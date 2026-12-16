@@ -1270,10 +1270,10 @@
    "made": "2026-12-16"
   },
   "machi-osaka-48": {
-   "hash": "71cdff398df4",
+   "hash": "76293ea319a5",
    "page": "/machi/osaka-48",
    "label": "街の相場",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/machi-osaka-48.jpg?v=71cdff398df4",
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/machi-osaka-48.jpg?v=76293ea319a5",
    "made": "2026-12-16"
   },
   "machi-osaka-49": {
@@ -1746,10 +1746,10 @@
    "made": "2026-12-16"
   },
   "odekake-illumination": {
-   "hash": "a3eda69e4bde",
+   "hash": "bf78d220c947",
    "page": "/illumination",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination.jpg?v=a3eda69e4bde",
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination.jpg?v=bf78d220c947",
    "made": "2026-12-16"
   },
   "odekake-hatsumode": {
@@ -3405,10 +3405,10 @@
    "made": "2026-12-14"
   },
   "odekake-odekake-kyoto": {
-   "hash": "f0a535c54c27",
+   "hash": "cca866b23b33",
    "page": "/odekake-kyoto",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-kyoto.jpg?v=f0a535c54c27",
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-kyoto.jpg?v=cca866b23b33",
    "made": "2026-12-16"
   },
   "odekake-odekake-nara": {
@@ -3853,11 +3853,18 @@
    "made": "2026-12-16"
   },
   "rank-r77": {
-   "hash": "82787bd4e510",
+   "hash": "39437772d927",
    "page": "/ranking#r77",
    "label": "関西まちランキング",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r77.jpg?v=82787bd4e510",
-   "made": "2026-12-15"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r77.jpg?v=39437772d927",
+   "made": "2026-12-16"
+  },
+  "rank-r78": {
+   "hash": "b751ca0b3e44",
+   "page": "/ranking#r78",
+   "label": "関西まちランキング",
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r78.jpg?v=b751ca0b3e44",
+   "made": "2026-12-16"
   }
  }
 }

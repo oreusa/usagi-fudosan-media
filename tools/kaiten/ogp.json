@@ -260,6 +260,12 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-13"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3720734.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3720734/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-16"
+},
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
 "tried": "2026-12-16"
@@ -1253,6 +1259,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/2319/853/2319-853-602688e044d407c0dadb862ddface170-1600x900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-04"
+},
+"https://prtimes.jp/main/html/rd/p/000000889.000041970.html": {
+"desc": "株式会社タイトーのプレスリリース（2026年12月16日 15時00分）街の身近なエンターテインメント「タイトーFステーション ジョイパーク泉ヶ丘店」12月19日（土） グランドオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/41970/889/41970-889-2fe3a527f5a020da4b97a4fc512b708d-871x984.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-16"
 },
 "https://prtimes.jp/main/html/rd/p/000000922.000061261.html": {
 "desc": "株式会社エンドレスのプレスリリース（2026年11月20日 11時01分）イオンモール草津にアクセサリーショップ『LUNA EARTH』が2026年11月27日（金）オープン！330円（税込）から楽しめる、金具の素材やデザインにこだわったアクセサリーが豊富な全国展開",

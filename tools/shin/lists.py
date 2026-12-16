@@ -194,8 +194,10 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         for x in src:
             if not x.get('xy') or x['s'] > TD or x['e'] < TD: continue
             k = norm(x['t'])
-            if k in seen: continue
-            seen.add(k)
+            # 12/16 夜の UI/UX：ENLIGHTENMENT JAPAN が名前違いで2件（公式URL・会期が同じ）→ 公式URL＋会期でも同じ催しとみなす
+            k2 = (x.get('u') or '', x['s'], x['e'])
+            if k in seen or (k2[0] and k2 in seen): continue
+            seen.add(k); seen.add(k2)
             it = dict(x); it['ll'] = [round(36 - x['xy'][1] / 100, 4), round(x['xy'][0] / 82.2 + 134, 4)]
             im.append(it)
     ode('ima', '/ima', 'いまから行ける関西のおでかけ｜近い順・きょう開いている所｜TOWN NOTE',

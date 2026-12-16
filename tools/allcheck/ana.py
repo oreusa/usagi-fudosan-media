@@ -100,6 +100,24 @@ for _f in glob.glob(os.path.join(LINKS, "**", "*.html"), recursive=True):
     _m = re.search(r'<link rel="canonical" href="(https?://[^"]+)"', open(_f, encoding="utf-8", errors="ignore").read(3000))
     if _m and not re.match(r"https://kansai\.townnote\.app", _m.group(1)): _cx.append(os.path.relpath(_f, LINKS))
 if _cx: bad.append(f"× 穴（関西）canonical が外のアドレス {len(_cx)}ページ（例 {_cx[0]}）→ 元の機械か tools/link-fix.json を直す")
+# 12/16 canonical が自分のアドレス以外（関西で link-fix の誤りが外のサイトに化けた）＋ noindex なのにサイトマップにある＝Google に食い違いを伝える。本番の物（page.yml が site を渡す時）だけ数える
+if A[1] and os.environ.get("LIFE_BASE"):   # 公開の機械（page.yml）だけ。手元の関東 site/ は古い出力
+    _base = (os.environ.get("LIFE_BASE") or "https://kanto.townnote.app").rstrip("/")
+    _cx, _ni = [], set()
+    for _f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
+        if SKIP.search(_f): continue
+        _h = open(_f, encoding="utf-8", errors="ignore").read(6000)
+        _m = re.search(r'<link rel="canonical" href="(https?://[^"]+)"', _h)
+        if _m and not _m.group(1).startswith(_base): _cx.append(os.path.relpath(_f, SITE))
+        if re.search(r'<meta name="robots" content="[^"]*noindex', _h):
+            _r = os.path.relpath(_f, SITE)[:-5]; _ni.add(_base + "/" + ("" if _r == "index" else _r))
+    if _cx: bad.append(f"× 穴（関東）canonical が自分のアドレス以外 {len(_cx)}ページ（例 {_cx[0]}）")
+    _sm = set()
+    for _x in glob.glob(os.path.join(SITE, "sitemap*.xml")):
+        _sm |= set(re.findall(r"<loc>([^<]+)</loc>", open(_x, encoding="utf-8", errors="ignore").read()))
+    _both = sorted(u for u in _sm if u.rstrip("/").removesuffix(".html") in _ni)
+    if _both: bad.append(f"× 穴（関東）noindex なのにサイトマップにある {len(_both)}枚（例 {_both[0]}）")
+    print(f"・関東の本番：canonical 外 {len(_cx)}・noindex {len(_ni)}枚・サイトマップ {len(_sm)}枚")
 # 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
 hen = list(hen)
 _kt = "/tmp/akari/data/ana-kanto.txt"

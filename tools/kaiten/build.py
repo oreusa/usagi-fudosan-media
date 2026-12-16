@@ -616,6 +616,16 @@ except Exception:
     OGP = {}
 
 
+def _youbi_ng(t, y0):
+    """12/16 変さがし：発表の文の「11月28日(金)」が本当の曜日と違う（発表の誤り）＝その文は引用しない"""
+    import datetime as _dt
+    for m in re.finditer(r"(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日\s*[（(]([月火水木金土日])[）)]", t or ""):
+        try:
+            if "月火水木金土日"[_dt.date(int(m.group(1) or y0), int(m.group(2)), int(m.group(3))).weekday()] != m.group(4): return True
+        except ValueError: pass
+    return False
+
+
 def og_intro(d):
     """公式の発表の紹介文（ogp.json の desc）を短く。tools/shin/lists.py の _intro と同じ掃除
     （【】・PR TIMES の「〇〇のプレスリリース（日時）」・頭の「株式会社〇〇は、」を外し、文の切れ目で 110字まで）。"""
@@ -725,6 +735,9 @@ def intro_html(x, g, dl, srcname, stn):
     # 12/12 Gemini の目：1つの発表に別の府県の店も入っている時（「福島県に初上陸」が加古川の店に出た）、その紹介文は使わない
     _pf = set(re.findall(r"(北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)(?:都|道|府|県)", og))
     if _pf and x.get("p") not in _pf: og = ""
+    if _youbi_ng(og, (x.get("d") or "2026")[:4]): og = ""
+    og = og.replace("\\", "").strip()   # 12/16 変さがし（関東で見つけた）：「✨新着情報✨ \\2027年春…」の「\\」が本文に出る
+    if re.search(r"新着情報|お知らせ一覧|ニュース一覧", og): og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
