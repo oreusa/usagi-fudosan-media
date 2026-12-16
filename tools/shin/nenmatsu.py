@@ -56,6 +56,8 @@ def clean(v):
             if cs: out.append("、".join(cs))
         else: out.append(s)
     t = "。".join(out)
+    _k = t.count("（") + t.count("(") - t.count("）") - t.count(")")
+    if _k > 0: t += "）" * _k   # 12/16 変さがし：「（浅草梅園の福袋に限る。…残数不明）」の後ろの文を落とすと「）」も消えて片割れが残った
     if not t: return "公式で確認"
     return t + ("（ほかは公式で確認）" if cut else "")
 
