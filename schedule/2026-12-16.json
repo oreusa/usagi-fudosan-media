@@ -202,6 +202,24 @@
  },
  {
   "date": "2026-12-16",
+  "slot": "s4",
+  "time": "13:25",
+  "type": "dekiru",
+  "threads_text": "京都市北区上賀茂本山 京都産業大学 天地館1Fに、「知るカフェ」が12月17日（木）にオープンします。\n時間は12/17は12:00から（10:30から式典）です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "知るカフェ（京都市北区上賀茂本山 京都産業大学 天地館1F）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261217-ee8689?f=th-dekiru-1216s4"
+  ],
+  "x_text": "北区に「知るカフェ」が12/17（木）オープン\n12/17は12:00から（10:30から式典）\n開いたら、何を頼んでみたいですか？\n#京都",
+  "x_thread": [
+   "知るカフェのお知らせです（12/16時点）\nhttps://prtimes.jp/main/html/rd/p/000000078.000039334.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261217-ee8689?f=x-sokuhou-1216s4"
+  ],
+  "threads_topic": "京都",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1216-4.jpg",
+  "image_alt": "京都市北区上賀茂本山 京都産業大学 天地館1Fに、「知るカフェ」が12月17日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-16",
   "slot": "n5",
   "time": "15:00",
   "type": "odekake",
