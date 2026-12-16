@@ -30,10 +30,10 @@ for k in range(1, 9):
     zc = 'crop=iw/1.3:ih/1.3:(iw-iw/1.3)/2:0,' if 'z' in fl else ''  # z＝上寄りに1.3倍（12/16 冒頭の龍を近く大きく）
     vf = f"{zc}hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
     if k == 1:  # つかみの字：0.1秒で出て、カットの終わり0.35秒前に消える
-        jobs.append(f'ffmpeg -v error -y -i {mp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
+        jobs.append(f'ffmpeg -v error -y -i {mp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     else:
         jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "{vf}" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
-    j, e = CAP[k - 1]; fs = 32 if len(j) <= 11 else 28 if len(j) <= 13 else 24
+    j, e = CAP[k - 1]; e = ''; fs = 46 if len(j) <= 11 else 40 if len(j) <= 13 else 34  # 12/16 夜の見直し2：字幕を大きく・英語は外す
     seg = {'f': p, 'd': d, **({'cut': True} if k > 1 else {})}  # p の番号はカット番号のまま
     if k == 1: seg.update(v=[f'{VX}/20-00.wav'], va=0.3)  # 1カット目は字幕を出さない（つかみの字と重なる）
     else: seg.update(j=j, e=e, fs=fs, v=[v(k - 2)])
@@ -55,10 +55,10 @@ I.update(dur=3.4, open=[-3.0, -2.0], dive=[1.2, 3.4])  # 12/16 夜の見直し�
 I.update(logo=f'{R}/tools/muse_reel/a/' + ('logo_k.png' if r == 'yn' else 'logo_kanto.png'), plate_t=('亀岡' if r == 'yn' else '横浜'))
 if r == 'yn':
     top = [[62, "夢ナリエ", 34, 235], [108, "竹林の光の龍", 40, 240], [146, "KAMEOKA YUMENARIE 2026", 18, 200]]
-    L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円・5歳〜小学生500円", "4歳以下無料・ペット同伴OK", "JR亀岡駅南口③から40系統 約30分", "猪倉で降りて歩いて5分", "帰りの最終 平日19:30・土休日19:32"]
+    L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円", "5歳〜小学生500円・4歳以下無料", "ペット同伴OK", "JR亀岡駅南口③から40系統 約30分", "猪倉で降りて歩いて5分", "帰りの最終 平日19:30・土休日19:32"]
 else:
     top = [[62, "アートリンク", 34, 235], [108, "赤レンガのスケート", 40, 240], [146, "ART RINK IN AKARENGA 2026", 18, 200]]
-    L = ["2027年2/14まで・1/13休み・手袋必須", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円・1/4から1,700円", "3歳〜高校生1,200円（貸靴つき）", "馬車道駅・日本大通り駅から徒歩約6分"]
+    L = ["2/14まで（1/13休み）・手袋必須", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円・1/4から1,700円", "3歳〜高校生1,200円（貸靴つき）", "馬車道駅・日本大通り駅から徒歩約6分"]
 sp_ = 330 // (len(L) - 1); fz = 30 if len(L) <= 6 else 28 if len(L) == 7 else 26  # 12/16 夜：字を大きく（絵を縮めて字を上へ）
 I['page'] = top + [[470 + i * sp_, t, fz + (2 if i == 0 else 0), 240 if i == 0 else 232] for i, t in enumerate(L)]
 json.dump(I, open(W + '/end.json', 'w'), ensure_ascii=False)
