@@ -48,6 +48,7 @@ for site, root in (("関西", LINKS), ("関東", SITE)):
 # データの穴
 PF = {"関西": {"大阪": "大阪府", "京都": "京都府", "兵庫": "兵庫県", "奈良": "奈良県", "滋賀": "滋賀県", "和歌山": "和歌山県"},
       "関東": {"東京": "東京都", "神奈川": "神奈川県", "埼玉": "埼玉県", "千葉": "千葉県", "茨城": "茨城県", "栃木": "栃木県", "群馬": "群馬県"}}
+_COUT = {}
 for site, path in (("関西", KS), ("関東", KT)):
     if not os.path.exists(path): continue
     L = json.load(open(path, encoding="utf-8"))["items"]
@@ -64,6 +65,15 @@ for site, path in (("関西", KS), ("関東", KT)):
         hit = [s for s, f in PF[site].items() if f in (x.get("pt") or "")]
         if len(hit) == 1 and x.get("p") != hit[0]:   # 12/11 八潮の店が東京・調布（本社の住所）
             bad.append(f"× 穴（{site}）開店：紹介文は{hit[0]}なのに {x.get('p')} で出ている「{x.get('n')}」")
+        # 12/16 地域の外の店（鹿児島・富山・岩手の店が会社の住所で東京・西宮に化けた）：紹介文に「〇〇県〇〇市に」とあり、その県が地域の外
+        _m = re.search(r"(北海道|東京都|[一-龥]{2,3}[府県])[一-龥ぁ-ん]{1,6}?[市町村区](?:に|で|へ)", x.get("pt") or "")
+        _IN = {"関西": ("大阪府", "京都府", "兵庫県", "奈良県", "滋賀県", "和歌山県"), "関東": ("東京都", "神奈川県", "埼玉県", "千葉県", "茨城県", "栃木県", "群馬県")}[site]
+        if site not in _COUT:
+            try:
+                _COUT[site] = {a[0] for a in json.load(open(os.path.join(ROOT, "tools/kaiten/chiiki_out.json"), encoding="utf-8"))["items"]} if site == "関西" else set(json.load(open(os.path.join(os.path.dirname(KT), "kaiten_chiiki_out.json"), encoding="utf-8"))["names"])
+            except Exception: _COUT[site] = set()
+        if _m and _m.group(1) not in _IN and (x.get("d") or "") >= "2026-11-01" and x.get("n") not in _COUT[site]:
+            bad.append(f"× 穴（{site}）開店：紹介文は{_m.group(1)}なのに地域の中で出ている「{x.get('n')}」→ 関東 data/kaiten_chiiki_out.json・関西 tools/kaiten/chiiki_out.json に足す")
         if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
             pass
 # 12/12 19時 年末の一覧（ケーキ・初売り・年越し・クリスマス）で同じ店が言い方違いで2行（コンラッド大阪（持ち帰り）／（中之島））。
