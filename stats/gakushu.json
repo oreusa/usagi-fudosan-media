@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/15）",
    "num": 50,
-   "line": "1日43人（7日で 616）",
+   "line": "1日43人（7日で 617）",
    "note": ""
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "直接・アプリ 371・ほか（www.facebook.com） 78・ほか（m.facebook.com） 59・X 50・Threads 35・Bing 11・Yahoo 8・ほか（l.facebook.com） 3",
+   "num": "直接・アプリ 372・ほか（www.facebook.com） 78・ほか（m.facebook.com） 59・X 50・Threads 35・Bing 11・Yahoo 8・ほか（l.facebook.com） 3",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "外れ",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "crawler 5994・HeadlessChrome 5620・OAI-SearchBot 778・Reflectionbot 35・bingbot 33",
+   "num": "crawler 5997・HeadlessChrome 5620・OAI-SearchBot 778・Reflectionbot 35・bingbot 33",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -299,7 +299,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（台本）：台本の日付 2026-12-16・1件。akari scripts/room_auto.py と page.yml を見る（決まり：台本は毎日・40件より多く（11/13 オーナー「100倍楽天roomやれ」））",
+   "order": "【決まりと違う】楽天ROOM（台本）：台本の日付 2026-12-16・0件。akari scripts/room_auto.py と page.yml を見る（決まり：台本は毎日・40件より多く（11/13 オーナー「100倍楽天roomやれ」））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -4381,6 +4381,10 @@
    [
     "2026-12-16",
     616
+   ],
+   [
+    "2026-12-16",
+    617
    ]
   ],
   "idx": [
@@ -5086,6 +5090,10 @@
    ],
    [
     "2026-12-15",
+    156
+   ],
+   [
+    "2026-12-16",
     156
    ],
    [
