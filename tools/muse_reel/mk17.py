@@ -6,7 +6,7 @@
 import json, sys, os, copy, wave, subprocess as sp
 R = '/home/user/usagi-fudosan-media'; H = '/tmp/h17'
 r = sys.argv[1]; W = f'{H}/{r}'; os.makedirs(W + '/p', exist_ok=True); M = f'{H}/m'
-VO = {'yn': 'shots/voice/yumenarie-1217', 'ar': 'shots/voice/artrink-1217'}[r]; VX = VO + 'x'
+VO = {'yn': 'shots/voice/yumenarie-1217', 'ar': 'shots/voice/artrink-1217', 'md': 'shots/voice/midosuji-1218', 'yf': 'shots/voice/yoyogi-1218'}[r]; VX = VO + 'x'
 v = lambda n: f'{VO}/20-{n:02d}.wav'
 def dur(f): w = wave.open(f); return w.getnframes() / w.getframerate()
 MAP = {k: f'{r}-{k:02d}' for k in range(1, 9)}
@@ -38,8 +38,11 @@ for k in range(1, 9):
     if k == 1: seg.update(v=[f'{VX}/20-00.wav'], va=0.3)  # 1カット目は字幕を出さない（つかみの字と重なる）
     else: seg.update(j=j, e=e, fs=fs, v=[v(k - 2)])
     segs.append(seg)
-v7 = dur(v(7)); x1 = dur(f'{VX}/20-01.wav'); vb = round(1.0 + v7 + 0.35, 2); ED = round(max(8.0, vb + x1 + 0.9), 2)
-segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7), f'{VX}/20-01.wav'], 'vb': vb})
+v7 = dur(v(7)); x1 = dur(f'{VX}/20-01.wav'); vb = round(1.0 + v7 + 0.35, 2)
+if os.environ.get('NO_X1'):  # 12/16 owner「全部やばい・危機感」→ 最後を短く（締めの声なし・最後まで見られる割合を上げる）
+    ED = round(max(5.5, 1.0 + v7 + 1.0), 2); segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7)]})
+else:
+    ED = round(max(8.0, vb + x1 + 0.9), 2); segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7), f'{VX}/20-01.wav'], 'vb': vb})
 json.dump({'segs': segs}, open(W + '/spec.json', 'w'), ensure_ascii=False, indent=0)
 open(W + '/jobs.txt', 'w').write('\n'.join(jobs) + '\n')
 # 本は 12/7 に OK の形（布の表紙 nuno.png・fx midori）。最後の案内ページだけ。
