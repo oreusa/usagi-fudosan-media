@@ -94,6 +94,12 @@ for site, d in (("関西", os.path.join(ROOT, "tools/nenmatsu")), ("関東", "/t
             c[(r[0], re.sub(r"[（(].*$", "", r[2]).strip())] += 1
         dup = [k[1] for k, v in c.items() if v > 1 and k[1]]
         if dup: bad.append(f"× 穴（{site}）年末の一覧 {os.path.basename(f)}：同じ店が2行 {len(dup)}件（例「{dup[0]}」）")
+# 12/16 canonical が外のサイトになっているページ（link-fix.json の誤りで 六甲山・高槻市・AFPBB に化けていた）＝Google に「写し」と伝わる
+_cx = []
+for _f in glob.glob(os.path.join(LINKS, "**", "*.html"), recursive=True):
+    _m = re.search(r'<link rel="canonical" href="(https?://[^"]+)"', open(_f, encoding="utf-8", errors="ignore").read(3000))
+    if _m and not re.match(r"https://kansai\.townnote\.app", _m.group(1)): _cx.append(os.path.relpath(_f, LINKS))
+if _cx: bad.append(f"× 穴（関西）canonical が外のアドレス {len(_cx)}ページ（例 {_cx[0]}）→ 元の機械か tools/link-fix.json を直す")
 # 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
 hen = list(hen)
 _kt = "/tmp/akari/data/ana-kanto.txt"
