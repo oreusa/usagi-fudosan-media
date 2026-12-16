@@ -127,9 +127,16 @@ def name_of(title):
     m = re.match(r"\s*([^「」『』、。！!？?\s]{2,30}?店)[、,\s]", title)
     if m:
         return m.group(1)
+    # 12/17 夜の UI/UX：「109シネマズ二子玉川、12月1日（火）リニューアルオープン！…映画『アット・ザ・ベンチ』」の映画名を店名にしていた
+    # → 題の頭が「名前、○月○日…オープン」ならその名前。後ろのかぎかっこは映画・メニュー・催しの名前なら使わない
+    m = re.match(r"\s*([^「」『』、。！!？?]{2,30}?)[、,]\s*\d{1,2}月\d{1,2}日[^、。！!]{0,14}(?:オープン|OPEN|開店|開業)", title)
+    if m:
+        return m.group(1).strip()
     for a, b in (("「", "」"), ("『", "』"), ("“", "”")):
         for m in re.finditer(re.escape(a) + r"([^「」『』“”]{2,40}?)" + re.escape(b), title):
             n = m.group(1).strip()
+            if re.search(r"(映画|作品|アニメ|ドラマ|メニュー|新商品|イベント|キャンペーン|フェア|展)\s*$", title[:m.start()]):
+                continue
             if not re.search(r"^(初|新|話題|待望|ついに)$", n):
                 return n
     return ""
