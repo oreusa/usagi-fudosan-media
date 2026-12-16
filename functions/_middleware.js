@@ -3,6 +3,13 @@
 async function onRequest0(ctx) {
   const { request } = ctx;
   const url = new URL(request.url);
+  // 12/16 Google 対策：Google は前のアドレスを 11/2 から読みに来ておらず、301 に気づいていない。
+  // 前のアドレスにだけ「前のアドレスのページ一覧」（/sitemap-old.xml）を置き、Search Console の前のプロパティに送って読み直させる（各ページは 301 で新しい方へ）。
+  if (url.hostname === "townnote.pages.dev" && !request.headers.get("x-tn-host") && url.pathname === "/sitemap-old.xml") {
+    const sm = await ctx.env.ASSETS.fetch(new Request(new URL("/sitemap-all.xml", url).toString()));
+    const body = (await sm.text()).split("https://kansai.townnote.app/").join("https://townnote.pages.dev/");
+    return new Response(body, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  }
   if (url.hostname === "townnote.pages.dev" && !request.headers.get("x-tn-host") && (request.method === "GET" || request.method === "HEAD")) {
     return Response.redirect("https://kansai.townnote.app" + url.pathname + url.search, 301);
   }

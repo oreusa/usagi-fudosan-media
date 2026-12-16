@@ -67,7 +67,7 @@ select,input{{font:inherit;font-size:16px;width:100%;box-sizing:border-box;paddi
 <div class="card">
 <div class="step"><p class="q">01<b>お家の種類</b></p><div class="chips" id="ty"><button type="button" data-v="m" aria-pressed="true">マンション</button><button type="button" data-v="k" aria-pressed="false">一戸建て</button><button type="button" data-v="t" aria-pressed="false">土地</button></div></div>
 <div class="step"><p class="q">02<b>お家のある市区町村</b></p><select id="ci" aria-label="市区町村"></select></div>
-<div class="step"><p class="q">03<b id="al">専有面積</b></p><div class="row"><input id="ar" type="number" inputmode="decimal" min="10" max="2000" placeholder="例 70"><span>㎡</span></div><p class="hint">分からなければ空のままで大丈夫です（よくある広さで出します）。</p></div>
+<div class="step"><p class="q">03<b id="al">専有面積</b></p><div class="row"><input id="ar" type="number" inputmode="decimal" aria-labelledby="al ah" min="10" max="2000" placeholder="例 70"><span>㎡</span></div><p class="hint">分からなければ空のままで大丈夫です（よくある広さで出します）。</p></div>
 </div>
 <div class="res" id="res" aria-live="polite"><div class="lb" id="rl"></div><div class="big" id="rb"></div><div class="lb" id="rh"></div><ul id="ru"></ul>
 <a class="go" id="go" href="https://px.a8.net/svt/ejp?a8mat={A8}" rel="nofollow sponsored noopener" target="_blank" data-k="いくら｜AI査定">このお家の値段を、AIでくわしく見る（無料）<small>ざっくりAI査定＋（広告）・電話ラッシュなし</small></a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat={A8}" alt="" style="position:absolute;width:1px;height:1px;opacity:0">

@@ -1,18 +1,21 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
 # 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL
 
-2026-12-14｜関西｜ひらかたパーク｜YouTube｜4｜0｜0｜-｜https://www.youtube.com/shorts/9Sl1yBQeoto
-2026-12-14｜関西｜ひらかたパーク｜TikTok｜15｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7718722769906666760
-2026-12-13｜関西｜和歌山｜TikTok｜76｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7718410385207938312
-2026-12-13｜関東｜恵比寿｜TikTok｜46｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7718410021779803400
-2026-12-12｜関西｜中之島｜YouTube｜191｜3｜0｜-｜https://www.youtube.com/shorts/C0-P8q8a2pA
+2026-12-15｜関西｜なばなの里｜YouTube｜4｜-｜-｜-｜https://www.youtube.com/shorts/DubTIoVQ1k8
+2026-12-15｜関西｜なばなの里｜TikTok｜11｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719126601530690824
+2026-12-14｜関西｜ひらかたパーク｜YouTube｜13｜-｜-｜-｜https://www.youtube.com/shorts/9Sl1yBQeoto
+2026-12-14｜関西｜ひらかたパーク｜TikTok｜73｜2｜0｜0｜https://www.tiktok.com/@townnote/video/7718722769906666760
+2026-12-14｜関東｜東京ミッドタウン｜TikTok｜44｜1｜0｜0｜https://www.tiktok.com/@townnote/video/7718723022009502984
+2026-12-13｜関西｜和歌山｜TikTok｜86｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7718410385207938312
+2026-12-13｜関東｜恵比寿｜TikTok｜60｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7718410021779803400
+2026-12-12｜関西｜中之島｜YouTube｜191｜-｜-｜-｜https://www.youtube.com/shorts/C0-P8q8a2pA
 2026-12-12｜関西｜中之島｜TikTok｜99｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7718016942774177032
-2026-12-12｜関東｜江の島｜YouTube｜219｜2｜0｜-｜https://www.youtube.com/shorts/gQ1SdrGXHJw
+2026-12-12｜関東｜江の島｜YouTube｜219｜-｜-｜-｜https://www.youtube.com/shorts/gQ1SdrGXHJw
 2026-12-12｜関東｜江の島｜TikTok｜78｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7718014171169721652
-2026-12-11｜関西｜今週末で終わる関西の光｜YouTube｜66｜1｜0｜-｜https://www.youtube.com/shorts/B_H-Ule62lw
+2026-12-11｜関西｜今週末で終わる関西の光｜YouTube｜68｜-｜-｜-｜https://www.youtube.com/shorts/B_H-Ule62lw
 2026-12-09｜関西｜摩耶山｜YouTube｜272｜-｜0｜-｜https://www.youtube.com/shorts/jHUHpCDFHZ4
 2026-12-09｜関西｜摩耶山｜TikTok｜68｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7716838627841428744
-2026-12-09｜関東｜表参道｜YouTube｜17｜-｜0｜-｜https://www.youtube.com/shorts/DoBuLTwo2eg
+2026-12-09｜関東｜表参道｜YouTube｜18｜-｜-｜-｜https://www.youtube.com/shorts/DoBuLTwo2eg
 2026-12-08｜関西｜嵯峨野トロッコ｜TikTok｜72｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7716531326354001159
 2026-12-08｜関東｜横浜 ヨルノヨ｜YouTube｜141｜1｜0｜-｜https://www.youtube.com/shorts/vdqElSVip0I
 2026-12-08｜関東｜横浜 ヨルノヨ｜TikTok｜138｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7716532088786160904

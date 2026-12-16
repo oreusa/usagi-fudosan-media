@@ -7,7 +7,7 @@
 },
 "https://art.parco.jp/otherspace/detail/?id=2041": {
 "err": "HTTP Error 503: Service Temporarily Unavailable",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://bandainamco-am.co.jp/others/capsule-toy-store/store/nambaparks/": {
 "desc": "ガシャポンのデパートなんばパークス店の店舗情報、取り扱いアイテム、住所、営業時間、電話番号をご紹介します。また、取り扱いアイテムの最新在庫状況もご確認頂けるので、お求めのアイテムがあれば事前にご確認頂けます。",
@@ -262,13 +262,13 @@
 },
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://nikke-parktown.com/shop/pdfimage.jsp?id=310": {
 "desc": "",
 "img": "",
 "site": "nikke-parktown.com",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://noescape.co.jp/osaka/sp/": {
 "desc": "大阪の大規模リアル体験脱出ゲーム店です。予約不要で2人からの完全貸切で脱出ゲームをお楽しみ頂けます。大阪観光はもちろん、デートや謎解き好きにもおすすめ。安心の低価格で本格的な謎解き・非現実体験を楽しめます。",
@@ -286,7 +286,7 @@
 "desc": "",
 "img": "",
 "site": "onthepage.jp",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
 "desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
@@ -322,7 +322,7 @@
 "desc": "",
 "img": "",
 "site": "PR TIMES",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
 "desc": "",
@@ -377,6 +377,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/196193/1/196193-1-804ba5544e6876ec99ad3a2ff7d679fb-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-08"
+},
+"https://prtimes.jp/main/html/rd/p/000000001.000196780.html": {
+"desc": "ニッカホーム株式会社のプレスリリース（2026年12月16日 10時54分）ニッカホームが兵庫県明石市に「塗替えニッカ」を1月にオープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/196780/1/196780-1-f62e710d177dd37a074f9b27ccfafd4d-1195x790.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-16"
 },
 "https://prtimes.jp/main/html/rd/p/000000003.000190710.html": {
 "desc": "株式会社 Shiki Groupのプレスリリース（2026年12月11日 16時24分）京都の伝統工芸と現代デザインが融合するブティックホテル「Hanamiya Hotel（華宮ホテル）」が京都に開業",
@@ -810,6 +816,12 @@
 "site": "PR TIMES",
 "tried": "2026-12-04"
 },
+"https://prtimes.jp/main/html/rd/p/000000113.000143963.html": {
+"desc": "株式会社SENKAのプレスリリース（2026年12月16日 10時00分）【NEW OPEN】「買取専科 姫路駅前店」が12月16日(水)にオープンいたしました！",
+"img": "https://prcdn.freetls.fastly.net/release_image/143963/113/143963-113-955071f6e3be2f1aef49e9fa20f5a37f-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-16"
+},
 "https://prtimes.jp/main/html/rd/p/000000117.000104161.html": {
 "desc": "株式会社カナダグースジャパンのプレスリリース（2026年11月24日 10時10分）カナダグース、大阪・心斎橋にフラッグシップストアをオープン",
 "img": "https://prcdn.freetls.fastly.net/release_image/104161/117/104161-117-15cb11dfd3acee5791f0aded35a4c965-1805x2257.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -827,6 +839,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/51512/134/51512-134-2438cb5d801e011e6e7d7501f1a4d714-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "PR TIMES",
 "tried": "2026-12-09"
+},
+"https://prtimes.jp/main/html/rd/p/000000134.000102762.html": {
+"desc": "株式会社MOFFのプレスリリース（2026年12月16日 13時00分）柵もガラスもない“水モート”展示で没入体験！鳥が間近に迫る「バードルーム」やカピバラ・ナマケモノなど27種が集結『Moff animal cafe ラソラ川西店』2026年12月18日（金）オープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/102762/134/102762-134-a14f8063921e2c889d16caa935a865be-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-16"
 },
 "https://prtimes.jp/main/html/rd/p/000000136.000035358.html": {
 "desc": "株式会社日と々とのプレスリリース（2026年12月9日 10時00分）「パンとエスプレッソと」が手掛ける“パンが主役のデリカテッセン”「日と々と」が2026年12月10日（木）大阪・堂島にグランドオープン！",
@@ -1484,7 +1502,7 @@
 },
 "https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
 "err": "HTTP Error 405: Not Allowed",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
 "err": "<urlopen error timed out>",
@@ -1504,15 +1522,15 @@
 },
 "https://www.2ndstreet.jp/shop/details?shopsId=32257": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.anytimefitness.co.jp/izumi26go/": {
 "desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
@@ -1530,7 +1548,7 @@
 "desc": "",
 "img": "",
 "site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.books-ogaki.co.jp/post/70520": {
 "desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
@@ -1554,7 +1572,7 @@
 "desc": "",
 "img": "",
 "site": "d-kintetsu.co.jp",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
 "desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
@@ -1594,7 +1612,7 @@
 "desc": "",
 "img": "",
 "site": "h2o-retailing.co.jp",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
@@ -1616,11 +1634,11 @@
 },
 "https://www.instagram.com/canvas_coffee_ashiya/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.instagram.com/craneparkbb/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.jr-plus.co.jp/news/2026/12/000955/": {
 "desc": "【PLUSTA新大阪幹線中央改札内が増床リニューアル！当社限定・当社先行発売の商品が登場】のページです。",
@@ -1642,7 +1660,7 @@
 },
 "https://www.kuzuha-mall.com/event/detail/?id=002841": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.le-sserafim.jp/news/281a764b180f": {
 "desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
@@ -1696,7 +1714,7 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.otakaraya-shop.jp/ikedahonmachi/": {
 "desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 池田本町店」にお任せください！【お電話】【メール】での査定予約も承っています。",
@@ -1742,7 +1760,7 @@
 },
 "https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
-"tried": "2026-12-13"
+"tried": "2026-12-16"
 },
 "https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",

@@ -19,7 +19,8 @@ def table():
     except Exception: pass
     try: fix.update(json.load(open(os.path.join(R, "tools/link-fix.json"), encoding="utf-8")).get("fix", {}))
     except Exception: pass
-    return {a: b for a, b in fix.items() if b}
+    # 12/16 うちのページ（townnote.app・*.pages.dev）を「切れたリンク」として外のURLに替えない（canonical まで外のサイトになり検索から落ちていた）
+    return {a: b for a, b in fix.items() if b and not re.search(r"townnote\.app|\.pages\.dev", a)}
 
 
 def main(root):
