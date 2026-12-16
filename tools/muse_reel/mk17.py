@@ -44,7 +44,7 @@ open(W + '/jobs.txt', 'w').write('\n'.join(jobs) + '\n')
 # 本は 12/7 に OK の形（布の表紙 nuno.png・fx midori）。最後の案内ページだけ。
 NUNO = '/mnt/project-files/reel-research/hon1207/nuno.png'
 grade = {"gain": [1.3, 0.95, 0.7], "bright": 0.62, "sat": 0.85, "con": 1.1}
-I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419], "pagebox": [284, 829, 563, 1409], "pic": [152, 392, 192, 552], "inset": 30, "push": 0.6,
+I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419], "pagebox": [284, 829, 563, 1409], "pic": [187, 357, 192, 412], "inset": 30, "push": 0.8,
      "rule": 172, "hook_end": 0, "hook": [], "fx": "midori", "tag": "o",
      "fxp": {"plate": [564, 1237, 22], "logo": [564, 928, 300], "erase": [504, 819, 624, 1039, 190], "glints": [[569, 793], [494, 898], [669, 993]]},
      "hook_scale": 1.1, "mv": "kirameki", "grade": grade, "beam_col": [150, 115, 80], "dust_col": [255, 235, 210],
@@ -57,9 +57,9 @@ if r == 'yn':
     L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円・5歳〜小学生500円", "4歳以下無料・ペット同伴OK", "JR亀岡駅南口③から40系統 約30分", "猪倉で降りて歩いて5分", "帰りの最終 平日19:30・土休日19:32"]
 else:
     top = [[62, "アートリンク", 34, 235], [108, "赤レンガのスケート", 40, 240], [146, "ART RINK IN AKARENGA 2026", 18, 200]]
-    L = ["2027年2月14日まで（1/13休み）", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円（1/4から1,700円）・貸靴つき", "3歳〜高校生1,200円・手袋必須", "馬車道駅・日本大通り駅から徒歩約6分"]
-sp_ = 214 // (len(L) - 1); fz = 24 if len(L) <= 6 else 22 if len(L) == 7 else 21
-I['page'] = top + [[592 + i * sp_, t, (26 if i == 0 else fz), 240 if i == 0 else 232] for i, t in enumerate(L)]
+    L = ["2027年2/14まで・1/13休み・手袋必須", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円・1/4から1,700円", "3歳〜高校生1,200円（貸靴つき）", "馬車道駅・日本大通り駅から徒歩約6分"]
+sp_ = 330 // (len(L) - 1); fz = 30 if len(L) <= 6 else 28 if len(L) == 7 else 26  # 12/16 夜：字を大きく（絵を縮めて字を上へ）
+I['page'] = top + [[470 + i * sp_, t, fz + (2 if i == 0 else 0), 240 if i == 0 else 232] for i, t in enumerate(L)]
 json.dump(I, open(W + '/end.json', 'w'), ensure_ascii=False)
 open(W + '/outro.sh', 'w').write(f"ffmpeg -v error -y -i {W}/end-fwd.mp4 -vf 'reverse,trim=0:2.2,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={ED - 2.2 + 0.5:.2f}' -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {W}/outro.mp4\n")
 tot = sum(s['d'] for s in segs) - 0.8
