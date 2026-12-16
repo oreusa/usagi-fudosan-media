@@ -410,7 +410,7 @@ def details(name, items, region, site, machi=None, today=None):
             sub = f"{it['p']}・初詣2027"
             desc = f"{n}（{it.get('a') or pf}）の初詣2027。時間：{rv.get('時間', '公式で確認')}。" + (f"車・混雑：{rv['車・混雑']}。" if rv.get('車・混雑') else "")
         elif name == "toshikoshi":
-            title = f"{n}{'' if re.search(r'20\d\d', n) else ' 2026-2027'}｜大晦日の時間・人数・料金｜{pf}｜{site}"  # 12/16 夜 2330 §4：「カウントダウン2027 2026-2027」と年が重なった
+            title = f"{n}{'' if re.search(r'20\d\d|\d\d[-–〜~]\d\d', n) else ' 2026-2027'}｜大晦日の時間・人数・料金｜{pf}｜{site}"  # 12/16 夜 2330 §4：「カウントダウン2027 2026-2027」と年が重なった
             sub = f"{pf}・除夜の鐘・年越し"
             desc = f"{n}（{it.get('v') or pf}）。12/31の時間：{rv.get('12/31の時間', '公式で確認')}。人数・料金：{rv.get('人数・料金', '公式で確認')}。"
         elif name == "kawaru":
