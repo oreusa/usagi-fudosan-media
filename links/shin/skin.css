@@ -167,7 +167,7 @@ html.sk .s3 .sn,html.sk .itt .en2,html.sk p.mk3,html.sk .hero .en,html.sk .head 
 html.sk a.co::before{content:none!important;display:none!important}
 /* 2. 色の太い縦線つきの見出し・灰色の帯 → 字だけの見出し（600・#1D1D1F） */
 html.sk .pane>h2,html.sk .faq>h2,html.sk .ps>h2,html.sk .wrap>h2,html.sk .kt-c .kt-o{border-left:0!important;padding-left:0!important;background:none!important;color:#1D1D1F!important;font-weight:600!important}
-html.sk .pane>h2,html.sk .faq>h2,html.sk .ps>h2,html.sk .wrap>h2{font-size:22px!important;letter-spacing:-.01em!important;line-height:1.3!important}
+html.sk .pane>h2,html.sk .faq>h2,html.sk .ps>h2,html.sk .wrap>h2{font-size:21px!important;letter-spacing:-.01em!important;line-height:1.3!important}
 html.sk .wrap>a.fc{border-left-width:1px!important;border-left-color:rgba(0,0,0,.1)!important}
 /* 3. 真ん中ぞろえの題 → 左ぞろえ */
 html.sk .itt>h2,html.sk .hero>h1,html.sk .hero>p{text-align:left!important}
@@ -211,22 +211,22 @@ html.sk .cmpt-h{margin:0 0 12px;font:600 20px/1.35 var(--sans);color:#1D1D1F;let
 html.sk .cmpt-k{display:flex;height:36px;padding:3px;border-radius:11px;border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#2BB3A3,#3A86C8) border-box}
 html.sk .cmpt-k button{flex:1;border:0;border-radius:8px;background:none;font:500 13px/1 var(--sans);color:#6E6E73;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.sk .cmpt-k button.on{background:#1D1D1F;color:#fff;font-weight:600}
-html.sk .cmpt-s{margin:10px 0 4px;font-size:13px;line-height:1.6;color:#6E6E73}
+html.sk .cmpt-s{margin:10px 0 4px;font-size:12.5px;line-height:1.6;color:#6E6E73}
 html.sk .cmpt-l{list-style:none;margin:0;padding:0}
 html.sk .cmpt-l li a{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:13px 0 12px;border-bottom:1px solid #E5E5EA;text-decoration:none;color:#1D1D1F}
 html.sk .cmpt-l .n{font-size:15px;font-weight:500}
 html.sk .cmpt-l .n em{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid #1D1D1F;font:600 11px/1.6 var(--sans);font-style:normal;vertical-align:1px}
 html.sk .cmpt-l li.me .n{font-weight:700}
 html.sk .cmpt-l b{font:600 15px/1.4 var(--sans);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-html.sk .cmpt-l b small{margin-left:2px;font-size:12px;font-weight:400;color:#6E6E73}
-html.sk .cmpt-l b u,html.sk .cmpt-few{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid #F29E4C;font:600 11px/1.7 var(--sans);text-decoration:none;color:#B4610F;vertical-align:1px}
+html.sk .cmpt-l b small{margin-left:2px;font-size:11.5px;font-weight:400;color:#6E6E73}
+html.sk .cmpt-l b u,html.sk .cmpt-few{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid #F29E4C;font:600 10.5px/1.7 var(--sans);text-decoration:none;color:#B4610F;vertical-align:1px}
 html.sk .cmpt-l .bar{grid-column:1/-1;display:block;height:3px;border-radius:3px;background:#F0F0F3;overflow:hidden}
 html.sk .cmpt-l .bar i{display:block;height:100%;border-radius:3px;background:#C7C7CC}
 html.sk .cmpt-l li.me .bar i{background:linear-gradient(120deg,#2BB3A3,#3A86C8)}
 html.sk .cmpt-l .bar i.neg{background:#E5A5A0}
 html.sk .cmpt-go{position:relative;display:block;margin:18px 0 0;padding:16px 46px 16px 18px;border-radius:18px;background:#1D1D1F;color:#fff;text-decoration:none}
 html.sk .cmpt-go b{display:block;font:600 16px/1.4 var(--sans)}
-html.sk .cmpt-go small{display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.75)}
+html.sk .cmpt-go small{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.75)}
 html.sk .cmpt-go i{position:absolute;right:18px;top:50%;transform:translateY(-52%);font-style:normal;font-size:24px}
 html.sk.nt[data-k] .cmpt-h,html.sk.nt[data-k] .cmpt-l li a{color:#F5F5F7}
 html.sk.nt[data-k] .cmpt-k{background:linear-gradient(#0A0E18,#0A0E18) padding-box,linear-gradient(120deg,#2BB3A3,#3A86C8) border-box}
@@ -240,4 +240,4 @@ html.sk.nt[data-k] .cmpt-l .n em{border-color:#F5F5F7}
 html.sk.nt[data-k] .cmpt-go{background:#F5F5F7;color:#0A0E18}
 html.sk.nt[data-k] .cmpt-go small{color:rgba(10,14,24,.7)}
 html.sk.nt[data-k] .cmpt-l b u,html.sk.nt[data-k] .cmpt-few{color:#F6C66B;border-color:#F6C66B}
-@media (max-width:359px){html.sk .skc .nav a,html.sk .skc .nav button{font-size:10px;letter-spacing:-.03em;white-space:nowrap}}
+@media (max-width:359px){html.sk .skc .nav a,html.sk .skc .nav button{font-size:9.5px;letter-spacing:-.03em;white-space:nowrap}}
