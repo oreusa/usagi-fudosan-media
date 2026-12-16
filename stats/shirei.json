@@ -24,7 +24,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（台本）：台本の日付 2026-12-16・3件。akari scripts/room_auto.py と page.yml を見る（決まり：台本は毎日・40件より多く（11/13 オーナー「100倍楽天roomやれ」））",
+   "order": "【決まりと違う】楽天ROOM（台本）：台本の日付 2026-12-16・0件。akari scripts/room_auto.py と page.yml を見る（決まり：台本は毎日・40件より多く（11/13 オーナー「100倍楽天roomやれ」））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -33,7 +33,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 2件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
+   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 0件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -93,7 +93,7 @@
    "to": "投稿の回",
    "item": "post",
    "order": "いちばん来た型「dekiru」の枠を1つ増やし、いちばん来なかった型の枠と入れ替える（本数は増やさない）",
-   "why": "この7日 80人",
+   "why": "この7日 81人",
    "kind": "作る",
    "days": 8,
    "ng": [
