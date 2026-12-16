@@ -793,6 +793,26 @@ def intro_html(x, g, dl, srcname, stn):
 _SHOSAI = None
 
 
+def perk_split(p):
+    """12/17 オープン記念の文を「中身」と「条件」に分ける。条件＝なくなり次第・数量限定・1人1回・併用・除外・条件・限り だけの短い区切り。
+    区切りは 、 と 。 だけ（かっこの中では切らない）。中身が空になる時は分けない。"""
+    seg, buf, dep = [], "", 0
+    for ch in p:
+        if ch in "（(「": dep += 1
+        if ch in "）)」": dep = max(0, dep - 1)
+        if ch in "、。" and dep == 0:
+            if buf.strip(): seg.append(buf.strip())
+            buf = ""
+        else:
+            buf += ch
+    if buf.strip(): seg.append(buf.strip())
+    cond = re.compile(r"^(なくなり次第(終了)?|数量限定|(お)?1人1回(限り)?|併用(制限あり|不可)|一部除外.*|.{0,8}除外|.{0,12}条件(あり|は公式)?.*|.{0,6}限り)$")
+    a = [x for x in seg if not (len(x) <= 25 and (cond.match(x) or all(cond.match(y) for y in x.split("・"))))]
+    b = [x for x in seg if x not in a]
+    if not a or not b: return p, ""
+    return "、".join(a), "・".join(b)
+
+
 def shosai(n, d=""):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
@@ -800,6 +820,8 @@ def shosai(n, d=""):
     if _SHOSAI is None:
         try:
             _SHOSAI = mclean_all(json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"])
+            # 12/17 夜の「不明」「未確認」は欄に出さない（中身の無い行は読む人に何も伝えない）
+            _SHOSAI = {k: {f: v for f, v in x.items() if not (isinstance(v, str) and re.fullmatch(r"\s*(不明|未確認|未定|未発表|―|-)\s*", v))} for k, x in _SHOSAI.items() if isinstance(x, dict)}
         except Exception:
             _SHOSAI = {}
     k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
@@ -888,7 +910,10 @@ def store_page(x, shell, near):
     if _sh.get("what"):  # 12/11 【夜 開店 詳しく】7つ目：その店だけの事（公式の発表から夜が調べた1〜2文）
         rows.insert(0, ("どんな店", E(_sh["what"])))
     if _sh.get("perk"):
-        rows.append(("オープン記念", E(_sh["perk"])))
+        _pk, _jk = perk_split(_sh["perk"])
+        rows.append(("オープン記念", E(_pk)))
+        if _jk:  # 12/17 欄分け：先着・なくなり次第・1人1回などの条件は別の行に（読む人が「もらえるか」をすぐ分かる）
+            rows.append(("記念の条件", E(_jk)))
     if _sh.get("park"):
         rows.append(("駐車場", E(_sh["park"] if re.search(r"[台し]", _sh["park"]) else _sh["park"] + "台")))
     if _sh.get("flyer"):
