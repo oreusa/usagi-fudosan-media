@@ -43,7 +43,7 @@ open(W + '/jobs.txt', 'w').write('\n'.join(jobs) + '\n')
 # 本は 12/7 に OK の形（布の表紙 nuno.png・fx midori）。最後の案内ページだけ。
 NUNO = '/mnt/project-files/reel-research/hon1207/nuno.png'
 grade = {"gain": [1.3, 0.95, 0.7], "bright": 0.62, "sat": 0.85, "con": 1.1}
-I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419], "pagebox": [284, 829, 563, 1409], "pic": [152, 392, 192, 552], "inset": 30, "push": 0.22,
+I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419], "pagebox": [284, 829, 563, 1409], "pic": [152, 392, 192, 552], "inset": 30, "push": 0.6,
      "rule": 172, "hook_end": 0, "hook": [], "fx": "midori", "tag": "o",
      "fxp": {"plate": [564, 1237, 22], "logo": [564, 928, 300], "erase": [504, 819, 624, 1039, 190], "glints": [[569, 793], [494, 898], [669, 993]]},
      "hook_scale": 1.1, "mv": "kirameki", "grade": grade, "beam_col": [150, 115, 80], "dust_col": [255, 235, 210],
