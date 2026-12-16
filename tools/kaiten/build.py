@@ -75,6 +75,9 @@ def _autobad(x):
     if "リニューアル" in pt and not re.search(r"オープン|開店|出店|開業|OPEN", pt): return True
     return False
 items = [x for x in items if not _autobad(x)]
+# 12/16 関西の外の店（岩手のサロンが西宮に化けた等）を落とす：tools/kaiten/chiiki_out.json（名前と日付）
+_cout = {tuple(a) for a in json.load(open(os.path.join(HERE, "chiiki_out.json"), encoding="utf-8")).get("items", [])}
+items = [x for x in items if (x.get("n"), x.get("d")) not in _cout]
 for _x in items:
     if _x.get("src") == "prtimes" and re.fullmatch(_GENN, _x.get("n", "").strip()):
         _c = [c for c in re.findall(r"「([^」]{3,40})」", _x.get("pt", "")) if re.search(r"店|館|ストア|STORE|SHOP", c) and not re.fullmatch(_GENN, c)]
