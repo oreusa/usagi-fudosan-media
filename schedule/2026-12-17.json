@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-17",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "加古川市加古川町寺家町173-1 ニッケパークタウン本館2階フードテラス・JR加古川駅徒歩約5分に、「丸亀製麺 ニッケパークタウン加古川店」が12月18日（金）にオープンします。\n本館2階フードテラスにうどん店が出店。\n時間は10:00〜20:00です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "丸亀製麺 ニッケパークタウン加古川店（兵庫県加古川市加古川町寺家町173-1 ニッケパークタウン本館2階フードテラス・JR加古川駅徒歩約5分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261218-41441b?f=th-dekiru-1217s1"
+  ],
+  "x_text": "加古川・加古川町に「丸亀製麺 ニッケパークタウン加古川店」が12/18（金）オープン\n本館2階フードテラスにうどん店が出店\n10:00〜20:00\n開いたら、何を頼んでみたいですか？\n#加古川",
+  "x_thread": [
+   "丸亀製麺 ニッケパークタウン加古川店のお知らせです（12/17時点）\nhttps://nikke-parktown.com/shop/pdfimage.jsp?id=310\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261218-41441b?f=x-sokuhou-1217s1"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1217-1.jpg",
+  "image_alt": "加古川市加古川町寺家町173-1 ニッケパークタウン本館2階フードテラス・JR加古川駅徒歩約5分に、「丸亀製麺 ニッケパークタウン加古川店」が12月18日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-17",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
