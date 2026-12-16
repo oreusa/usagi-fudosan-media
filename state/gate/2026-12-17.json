@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-17",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪急今津線で、仁川が逆瀬川を抜いて3位になりました。1年で1日1,953人ふえています。",
+   "bad": [],
+   "warn": [],
+   "digest": "53070b4bb113b59c",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "天王寺・天王寺MIO本館11階で「葬送のフリーレンCafe」がきょう12/17（木）スタート",
+   "bad": [],
+   "warn": [],
+   "digest": "439f18cf49a8c642",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "亀岡市の中古一戸建て、昨年度の平均は1,489万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "80bb869c9a3daf1a",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "12月19日（土）から、京都市京セラ美術館で「日展」の京都展が始まります。",
+   "bad": [],
+   "warn": [],
+   "digest": "c023a52077bd590c",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "本町駅の2番出口直結「ソラリア西鉄ホテル大阪本町」があす12/18（金）開業",
+   "bad": [],
+   "warn": [],
+   "digest": "253333bd3fb3485b",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "紀の川・貴志川町に「マクドナルド 貴志川店」があす12/18（金）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "fb9a88ce6b2d9df4",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "天王寺MIO本館の11階で、「葬送のフリーレンCafe」がきょう12月17日（木）から始まります。",
+   "bad": [],
+   "warn": [],
+   "digest": "b84f03d335a115bb",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "川西・ラソラ川西2階に動物カフェ「Moff animal cafe」があす12/18（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "997d4006777fd1f4",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "紀の川市貴志川町に、「マクドナルド 貴志川店」があす12月18日（金）にできる予定です。",
+   "bad": [],
+   "warn": [],
+   "digest": "0f63b8913f7ba8ab",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "関西のイルミネーション、いま開催中の67か所を府県ごとにまとめました。",
+   "bad": [],
+   "warn": [],
+   "digest": "0f9b1237bd422af1",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "川西能勢口駅の西改札口とつながる「ラソラ川西」の2階に、動物カフェ「Moff animal cafe」があす12月18日",
+   "bad": [],
+   "warn": [],
+   "digest": "d204b7c3699ea492",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "梅田・ヒルトンプラザ イースト8階に、大型VR「イマーシブジャーニー 大阪」が12/19（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "14f67afc038698cb",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "和歌山市紀三井寺の商業地、1㎡11.5万円。1年で2.7%上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "633e3e97aaeb91c5",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "京都・二条城の南に「マクドナルド 二条城南店」が12/21（月）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "c28c6f26c57b672a",
+   "x": true,
+   "th": false
+  }
+ }
+}
