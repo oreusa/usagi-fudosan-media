@@ -14,9 +14,9 @@ for kv in sys.argv[2:]: k, s = kv.split('='); MAP[int(k)] = s
 CAP = {'yn': [("夢幻龍の回廊", "The dream dragon"), ("絵行灯の道 約100m", "100 m of lanterns"), ("手作りの竹行灯", "Handmade bamboo lights"), ("ききょう灯りの庭", "Bellflower lights"),
               ("明智光秀ゆかりの谷性寺", "Kokusho-ji"), ("灯華和傘の社", "Glowing umbrellas"), ("光の海のくじら", "A whale of light"), ("ペット同伴OK", "Pets welcome")],
        'ar': [("横浜 アートリンク", "Art Rink, Yokohama"), ("22回目の冬", "22nd winter"), ("Ice Coming Together", "This year's theme"), ("明治〜大正の倉庫", "Built 1911–1913"),
-              ("貸靴つき 大人2,000円", "Skates included"), ("付添観覧300円", "Watch for 300 yen"), ("12/19〜25は22時まで", "Till 10 pm, Dec 19–25"), ("2027年2月14日まで", "Until Feb 14")]}[r]
-HOOK = {'yn': ["京都・亀岡の竹林、", "12月26日まで"], 'ar': ["赤レンガの前で、", "夜までスケート"]}[r]
-sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=True)
+              ("大人2,000円・1/4から1,700円", "Skates included"), ("付添観覧300円", "Watch for 300 yen"), ("12/19〜25は22時まで", "Till 10 pm, Dec 19–25"), ("2027年2月14日まで", "Until Feb 14")]}[r]
+HOOK = {'yn': ["京都・亀岡、竹林に光の龍", "12月26日まで"], 'ar': ["横浜・赤レンガで夜スケート", "12/19〜25は22時まで"]}[r]  # 12/16 夜の見直し：地名と期限を初コマから
+sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=True, env={**os.environ, 'HOOK_Y': '0.70'})  # 景色の主役（龍・倉庫）を隠さないよう下へ
 x0 = dur(f'{VX}/20-00.wav'); d1 = round(max(4.0, 0.3 + x0 + 0.45), 2)
 segs = []; jobs = []; miss = []
 for k in range(1, 9):
@@ -26,7 +26,8 @@ for k in range(1, 9):
     L = float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp]).decode())
     sx = round(min(1.0, (L - 0.15) / (d + 0.1)), 3)  # 5秒の閃をほぼ等速（カットが4.85秒より短いので速くならない）
     ex = (',hflip' if 'f' in fl else '') + (',reverse' if 'r' in fl else '')
-    vf = f"hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
+    zc = 'crop=iw/1.3:ih/1.3:(iw-iw/1.3)/2:0,' if 'z' in fl else ''  # z＝上寄りに1.3倍（12/16 冒頭の龍を近く大きく）
+    vf = f"{zc}hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
     if k == 1:  # つかみの字：0.1秒で出て、カットの終わり0.35秒前に消える
         jobs.append(f'ffmpeg -v error -y -i {mp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     else:
@@ -49,15 +50,17 @@ I = {"cover": NUNO, "scene": f"{W}/sc-last.png", "board": [279, 857, 553, 1419],
      "hook_scale": 1.1, "mv": "kirameki", "grade": grade, "beam_col": [150, 115, 80], "dust_col": [255, 235, 210],
      "plate_fill": [255, 238, 200, 245], "plate_shadow": [20, 10, 0, 160], "motes": 0, "dust": 0, "spk": 0}
 # 逆再生で使う：前から見て 0.8〜2.2秒で本が開き、ED-2.2〜ED で絵へ入る → 逆にすると「最後のカット→引いて案内ページ→本が閉じる」
-I.update(dur=ED + 0.8, open=[0.6, 1.8], dive=[ED + 0.8 - 2.2, ED + 0.8])
+I.update(dur=3.4, open=[-3.0, -2.0], dive=[1.2, 3.4])  # 12/16 夜の見直し：本は開いたまま・逆にした最初の2.2秒で絵から案内へ引き、あとは大きいまま止める（閉じない）
 I.update(logo=f'{R}/tools/muse_reel/a/' + ('logo_k.png' if r == 'yn' else 'logo_kanto.png'), plate_t=('亀岡' if r == 'yn' else '横浜'))
 if r == 'yn':
     top = [[62, "夢ナリエ", 34, 235], [108, "竹林の光の龍", 40, 240], [146, "KAMEOKA YUMENARIE 2026", 18, 200]]
-    L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円・5歳〜小学生500円", "4歳以下無料・ペット同伴OK", "JR亀岡駅南口から40系統 猪倉 約30分", "帰りの最終バス 19:30"]
+    L = ["12月26日（土）まで・雨天中止", "17:00〜21:00（受付20:30まで）", "中学生以上1,000円・5歳〜小学生500円", "4歳以下無料・ペット同伴OK", "JR亀岡駅南口③から40系統 約30分", "猪倉で降りて歩いて5分", "帰りの最終 平日19:30・土休日19:32"]
 else:
     top = [[62, "アートリンク", 34, 235], [108, "赤レンガのスケート", 40, 240], [146, "ART RINK IN AKARENGA 2026", 18, 200]]
-    L = ["2027年2月14日まで（1/13休み）", "12月 平日13:00〜21:00・土日11:00〜21:00", "12/19〜25は11:00〜22:00", "大人2,000円（1/4から1,700円）", "3歳〜高校生1,200円・貸靴つき・手袋必須", "馬車道駅・日本大通り駅から徒歩約6分"]
-I['page'] = top + [[592, L[0], 28, 240], [634, L[1], 24, 232], [672, L[2], 22, 225], [710, L[3], 24, 232], [748, L[4], 24, 232], [786, L[5], 24, 232]]
+    L = ["2027年2月14日まで（1/13休み）", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円（1/4から1,700円）・貸靴つき", "3歳〜高校生1,200円・手袋必須", "馬車道駅・日本大通り駅から徒歩約6分"]
+sp_ = 214 // (len(L) - 1); fz = 24 if len(L) <= 6 else 22 if len(L) == 7 else 21
+I['page'] = top + [[592 + i * sp_, t, (26 if i == 0 else fz), 240 if i == 0 else 232] for i, t in enumerate(L)]
 json.dump(I, open(W + '/end.json', 'w'), ensure_ascii=False)
+open(W + '/outro.sh', 'w').write(f"ffmpeg -v error -y -i {W}/end-fwd.mp4 -vf 'reverse,trim=0:2.2,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={ED - 2.2 + 0.5:.2f}' -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {W}/outro.mp4\n")
 tot = sum(s['d'] for s in segs) - 0.8
 print(r, 'cuts', [s['d'] for s in segs], 'total', round(tot, 1), 'missing:', miss)

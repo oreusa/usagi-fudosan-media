@@ -7,7 +7,8 @@ out, lines = sys.argv[1], sys.argv[2:]
 sizes = [96, 116][:len(lines)] if len(lines) == 2 else [88] * len(lines)
 fonts = [ImageFont.truetype(F, s) for s in sizes]
 gap = 26; hs = [f.getbbox(t)[3] - f.getbbox(t)[1] for f, t in zip(fonts, lines)]
-tot = sum(hs) + gap * (len(lines) - 1); y0 = int(H * 0.40 - tot / 2)
+tot = sum(hs) + gap * (len(lines) - 1); import os
+y0 = int(H * float(os.environ.get('HOOK_Y', '0.40')) - tot / 2)
 band = Image.new('L', (W, H), 0); d = ImageDraw.Draw(band)
 d.rectangle([0, y0 - 70, W, y0 + tot + 70], fill=150)
 band = band.filter(ImageFilter.GaussianBlur(60))
