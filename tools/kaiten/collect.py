@@ -187,6 +187,9 @@ def from_release(u, t, pub, h):
         if re.search(r"代表|運営|は、|が運営|本社", a) or not re.search(r"\d|丁目|番地", a):
             continue
         a = re.split(r"[)）](?!.*[（(])", a)[0] if a.count(")") + a.count("）") > a.count("(") + a.count("（") else a
+        if a.count("(") + a.count("（") > a.count(")") + a.count("）"):   # 12/16 変さがし：「店名(住所…」が60字で切れて かっこが閉じない → 住所だけ（切れた最後の語は外す）
+            _i = max(a.rfind("("), a.rfind("（")); _in = a[_i + 1:]
+            a = (_in.rsplit(" ", 1)[0] if " " in _in.strip() else _in) if re.match(r"\S{2,3}[都道府県]", _in) else a[:_i].strip(" ・")
         if pref_of(a) or (shops and re.match(r"\S+?[市区町村]", a)):
             addr = a
             break
