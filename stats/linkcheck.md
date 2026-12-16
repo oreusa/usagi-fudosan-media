@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-16 21:14 JST・2713件・HPの全ページ）
+# リンクの確かめ（2026-12-16 21:33 JST・2713件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／6・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1051／8・ほか 694／23
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1051／16・ほか 694／23
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -12,6 +12,14 @@
 - ✗ [おでかけ] 新春定例探鳥会 ～2027年鳥見初め～（links/index.html）UnicodeEncodeError https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
+- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
+- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
+- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
