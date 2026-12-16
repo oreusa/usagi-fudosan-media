@@ -1,4 +1,4 @@
-# 12/16 21:50 12/18 分の声（御堂筋・代々木）
+# 12/16 21:50 12/18 分の声（御堂筋・代々木）（2回目・枝を作り直したため）
 tools/voice/midosuji-1218.json
 tools/voice/midosuji-1218x.json
 tools/voice/yoyogi-1218.json
