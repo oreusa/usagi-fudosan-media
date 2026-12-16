@@ -1369,7 +1369,7 @@ html.nt{--kf:#B79BF2}
 .kd small{font-size:10px;line-height:1;color:var(--sub)}
 .kd b{font:600 18px/1.1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .kd i{font:600 10px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--kf);min-height:10px}
-.kd.sat small{color:#3D6FD1}.kd.sun small{color:#D1463D}
+.kd.sat small{color:#366BCC}.kd.sun small{color:#C63C35}
 html.nt .kd.sat small{color:#8FB0F0}html.nt .kd.sun small{color:#F08F88}
 .kd.zero{opacity:.5}
 .kd.later b{color:var(--kf)}
