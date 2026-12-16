@@ -400,6 +400,9 @@ def details(name, items, region, site, machi=None, today=None):
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
         elif name == "nenmatsu":
             title = f"{n}の年末年始のごみ収集2026-2027｜最終日・年始の開始・粗大ごみ・役所の休み｜{site}"
+            # 12/16 夜の調べ（2330 §4）：「五條市（昨年の案内・2025〜2026）…2026-2027」と年が2つ混ざった題 → 今季が未発表の所は題でそう言う
+            if "昨年の案内" in n:
+                title = f"{re.sub(r'（.*?）', '', n)}の年末年始のごみ収集｜2026-2027は未発表・昨年の日程｜{site}"
             sub = f"{pf}・年末年始のごみと役所"
             desc = f"{n}の年末年始。ごみの収集：{rv.get('ごみの収集', '公式で確認')}。役所の休み：{rv.get('役所の休み', '公式で確認')}。"
         elif name == "hatsumode":
@@ -407,7 +410,7 @@ def details(name, items, region, site, machi=None, today=None):
             sub = f"{it['p']}・初詣2027"
             desc = f"{n}（{it.get('a') or pf}）の初詣2027。時間：{rv.get('時間', '公式で確認')}。" + (f"車・混雑：{rv['車・混雑']}。" if rv.get('車・混雑') else "")
         elif name == "toshikoshi":
-            title = f"{n} 2026-2027｜大晦日の時間・人数・料金｜{pf}｜{site}"
+            title = f"{n}{'' if re.search(r'20\d\d', n) else ' 2026-2027'}｜大晦日の時間・人数・料金｜{pf}｜{site}"  # 12/16 夜 2330 §4：「カウントダウン2027 2026-2027」と年が重なった
             sub = f"{pf}・除夜の鐘・年越し"
             desc = f"{n}（{it.get('v') or pf}）。12/31の時間：{rv.get('12/31の時間', '公式で確認')}。人数・料金：{rv.get('人数・料金', '公式で確認')}。"
         elif name == "kawaru":
