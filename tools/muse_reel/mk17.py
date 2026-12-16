@@ -20,6 +20,7 @@ sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=T
 x0 = dur(f'{VX}/20-00.wav'); d1 = round(max(4.0, 0.3 + x0 + 0.45), 2)
 segs = []; jobs = []; miss = []
 for k in range(1, 9):
+    if MAP[k] == '-': continue  # 7=- でそのカット（字と声ごと）を外す（12/16 閃が描き直せない時の逃げ道）
     src = MAP[k]; n, _, fl = src.partition(':'); p = f'{W}/p/p{k:02d}.mp4'; mp = f'{M}/{n}.mp4'
     d = d1 if k == 1 else round(max(3.4, dur(v(k - 2)) + 0.6), 2)
     if not os.path.exists(mp): miss.append(n); continue
@@ -33,7 +34,7 @@ for k in range(1, 9):
     else:
         jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "{vf}" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     j, e = CAP[k - 1]; fs = 32 if len(j) <= 11 else 28 if len(j) <= 13 else 24
-    seg = {'f': p, 'd': d, **({'cut': True} if k > 1 else {})}
+    seg = {'f': p, 'd': d, **({'cut': True} if k > 1 else {})}  # p の番号はカット番号のまま
     if k == 1: seg.update(v=[f'{VX}/20-00.wav'], va=0.3)  # 1カット目は字幕を出さない（つかみの字と重なる）
     else: seg.update(j=j, e=e, fs=fs, v=[v(k - 2)])
     segs.append(seg)
