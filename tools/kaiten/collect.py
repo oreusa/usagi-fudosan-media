@@ -327,6 +327,10 @@ def chains(have):
             pt = re.search(r"[（(](" + ALLP + r")", title)
             if pt and pt.group(1) not in PREFS:
                 continue
+            # 12/16 「鹿児島県霧島市に〜」「岩手県奥州市に〜」の発表が会社の住所（東京・西宮）で入っていた → 題の「〇〇県〇〇市に」が地域の外なら入れない
+            pt2 = re.search(r"(" + ALLP + r")[一-龥ぁ-ん]{1,6}?[市町村区](?:に|で|へ)", title)
+            if pt2 and pt2.group(1) not in PREFS:
+                continue
             if n_open >= 15:
                 break
             try:
