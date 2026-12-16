@@ -1,4 +1,2 @@
-# 12/15 10:15 夜の見直し：読みの直し
-tools/voice/manpuku-1216.json
-tools/voice/marunouchi-1216.json
-tools/voice/marunouchi-1216x.json
+# 12/16 10:20 夜の見直し：帰りの最終は平日19:30・土休日19:32＝「夜7時半ごろ」
+tools/voice/yumenarie-1217.json
