@@ -49,6 +49,7 @@ for site, root in (("関西", LINKS), ("関東", SITE)):
 PF = {"関西": {"大阪": "大阪府", "京都": "京都府", "兵庫": "兵庫県", "奈良": "奈良県", "滋賀": "滋賀県", "和歌山": "和歌山県"},
       "関東": {"東京": "東京都", "神奈川": "神奈川県", "埼玉": "埼玉県", "千葉": "千葉県", "茨城": "茨城県", "栃木": "栃木県", "群馬": "群馬県"}}
 _COUT = {}
+hen = []
 for site, path in (("関西", KS), ("関東", KT)):
     if not os.path.exists(path): continue
     L = json.load(open(path, encoding="utf-8"))["items"]
@@ -74,6 +75,11 @@ for site, path in (("関西", KS), ("関東", KT)):
             except Exception: _COUT[site] = set()
         if _m and _m.group(1) not in _IN and (x.get("d") or "") >= "2026-11-01" and x.get("n") not in _COUT[site]:
             bad.append(f"× 穴（{site}）開店：紹介文は{_m.group(1)}なのに地域の中で出ている「{x.get('n')}」→ 関東 data/kaiten_chiiki_out.json・関西 tools/kaiten/chiiki_out.json に足す")
+        # 12/16 地名で見る：関東の行なのに名前・紹介文に関西の場所（心斎橋・梅田・ルクア 等）、関西の行なのに関東の場所（銀座・渋谷・新宿 等）
+        _OTHER = {"関東": r"心斎橋|梅田|ルクア|なんば|難波|天王寺|阪急うめだ|三宮|河原町|大阪|京都|神戸", "関西": r"銀座|渋谷|新宿|池袋|表参道|秋葉原|丸の内|横浜|東京駅|原宿"}[site]
+        _hit2 = re.search(_OTHER, (x.get("n") or "") + " " + (x.get("pt") or ""))
+        if _hit2 and not re.search(_OTHER, x.get("pl") or "") and (x.get("d") or "") >= "2026-12-01" and x.get("n") not in _COUT.get(site, set()) and not re.search(r"大阪王将|京都銀行|神戸屋|東京|横浜家系|渋谷|新宿", x.get("n") or "" if site == "関西" else ""):
+            hen.append(f"？ 変（{site}）開店：名前・紹介文に「{_hit2.group(0)}」があるのに場所は別「{x.get('n')}」（{(x.get('pl') or '')[:20]}）→ 本当に地域の中か公式で見る")
         if x.get("k") == "open" and len(nm) <= 3 and not x.get("fac"):
             pass
 # 12/12 19時 年末の一覧（ケーキ・初売り・年越し・クリスマス）で同じ店が言い方違いで2行（コンラッド大阪（持ち帰り）／（中之島））。
@@ -89,7 +95,7 @@ for site, d in (("関西", os.path.join(ROOT, "tools/nenmatsu")), ("関東", "/t
         dup = [k[1] for k, v in c.items() if v > 1 and k[1]]
         if dup: bad.append(f"× 穴（{site}）年末の一覧 {os.path.basename(f)}：同じ店が2行 {len(dup)}件（例「{dup[0]}」）")
 # 12/12 関東は公開の機械（page.yml）が「本番に出す物そのもの」を数えて data/ana-kanto.txt に書く → ここで読む（手元の関東は開店しか作れないため）
-hen = []
+hen = list(hen)
 _kt = "/tmp/akari/data/ana-kanto.txt"
 if not A[1] and os.path.exists(_kt):
     for l in open(_kt, encoding="utf-8").read().split("\n"):
