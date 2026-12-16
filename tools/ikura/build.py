@@ -87,7 +87,7 @@ select,input{{font:inherit;font-size:16px;width:100%;box-sizing:border-box;paddi
 <div class="card">
 <div class="step"><p class="q">01<b>お家の種類</b></p><div class="chips" id="ty"><button type="button" data-v="m" aria-pressed="true">マンション</button><button type="button" data-v="k" aria-pressed="false">一戸建て</button><button type="button" data-v="t" aria-pressed="false">土地</button></div></div>
 <div class="step"><p class="q">02<b>お家のある市区</b></p><select id="ci" aria-label="市区"></select><p class="hint" id="cn"></p></div>
-<div class="step"><p class="q">03<b id="al">専有面積</b></p><div class="row"><input id="ar" type="number" inputmode="decimal" min="10" max="2000" placeholder="例 70"><span>㎡</span></div><p class="hint" id="ah">分からなければ空のままで大丈夫です（この街の平均で出します）。</p></div>
+<div class="step"><p class="q">03<b id="al">専有面積</b></p><div class="row"><input id="ar" type="number" inputmode="decimal" aria-labelledby="al ah" min="10" max="2000" placeholder="例 70"><span>㎡</span></div><p class="hint" id="ah">分からなければ空のままで大丈夫です（この街の平均で出します）。</p></div>
 </div>
 <div class="res" id="res" aria-live="polite"><div class="lb" id="rl"></div><div class="big" id="rb"></div><div class="lb">目安の幅（実際の値段は、お家の状態・駅からの近さ・築年で上下します）</div><ul id="ru"></ul>
 <a class="go" id="go" href="/moushikomi?lite=1" data-k="いくら｜正確な値段を聞く">このお家の査定を相談する（無料）<small>売るか決めていなくても大丈夫です。メールだけなら、お電話はしません</small></a></div>
