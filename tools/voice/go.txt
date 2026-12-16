@@ -1,2 +1,5 @@
-# 12/16 10:20 夜の見直し：帰りの最終は平日19:30・土休日19:32＝「夜7時半ごろ」
-tools/voice/yumenarie-1217.json
+# 12/16 21:50 12/18 分の声（御堂筋・代々木）
+tools/voice/midosuji-1218.json
+tools/voice/midosuji-1218x.json
+tools/voice/yoyogi-1218.json
+tools/voice/yoyogi-1218x.json
