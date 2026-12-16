@@ -367,5 +367,5 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 /* 12/14 夜 UIUX：店名で検索中に「話題の初出店」が上に残り、同じ店が2回出た → 検索中は初出店をたたむ */
 (function(){document.addEventListener("input",function(e){var i=e.target;if(!i||!i.closest||!i.closest("#kss"))return;var f=document.getElementById("kft");if(f)f.style.display=i.value.trim()?"none":""})})();
 
-/* 12/16 夜の調べ⑥：1店ページの「開店・閉店ニュースへ戻る」で一覧の条件（日付・種類・地域）が消えた → 一覧から来た時はその条件つきのURLへ戻す */
-(function(){try{if(!/^\/(shin\/)?kaiten\/./.test(location.pathname))return;var r=new URL(document.referrer);if(r.origin!==location.origin||!/^\/(shin\/)?kaiten(\.html)?$/.test(r.pathname)||!r.search)return;var f=function(){document.querySelectorAll('a[href="/kaiten"]').forEach(function(a){a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f()}catch(e){}})();
+/* 12/16 夜の調べ⑥・12/17 683：詳しいページから一覧へ戻ると、選んでいた条件（日付・種類・地域）が消えた → 一覧（?つき）から来た時は、同じ一覧へのリンクを条件つきに（開店・おでかけ・初詣など全部） */
+(function(){try{if(location.pathname.split("/").filter(Boolean).length<2)return;var r=new URL(document.referrer);if(r.origin!==location.origin||!r.search)return;var rp=r.pathname.replace(/^\/shin\//,"/").replace(/\.html$/,"");var f=function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.indexOf("?")<0&&h.replace(/\.html$/,"")===rp)a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();addEventListener("load",f);setTimeout(f,1500)}catch(e){}})();
