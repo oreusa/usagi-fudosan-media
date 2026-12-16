@@ -19,6 +19,12 @@ HOOK = {'yn': ["京都・亀岡、竹林に光の龍", "12月26日まで"], 'ar'
 sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=True, env={**os.environ, 'HOOK_Y': '0.70'})  # 景色の主役（龍・倉庫）を隠さないよう下へ
 x0 = dur(f'{VX}/20-00.wav'); d1 = round(max(4.0, 0.3 + x0 + 0.45), 2)
 segs = []; jobs = []; miss = []
+# 12/16 owner「もっと動きを入れないとおもんなくなる」→ MOVE=1 で1カットごとに寄る・横・引く・上へ を交互に足す（zoompan・1コマずつ）
+_N = 'on/(30*4.6)'
+MV = [f"scale=1296:2304,zoompan=z='1+0.12*{_N}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30",
+      f"scale=1296:2304,zoompan=z='1.12':x='(iw-iw/zoom)*(1-{_N})':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30",
+      f"scale=1296:2304,zoompan=z='1.12-0.12*{_N}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30",
+      f"scale=1296:2304,zoompan=z='1.12':x='iw/2-iw/zoom/2':y='(ih-ih/zoom)*(1-{_N})':d=1:s=1080x1920:fps=30"]
 for k in range(1, 9):
     if MAP[k] == '-': continue  # 7=- でそのカット（字と声ごと）を外す（12/16 閃が描き直せない時の逃げ道）
     src = MAP[k]; n, _, fl = src.partition(':'); p = f'{W}/p/p{k:02d}.mp4'; mp = f'{M}/{n}.mp4'
@@ -28,7 +34,7 @@ for k in range(1, 9):
     sx = round(min(1.0, (L - 0.15) / (d + 0.1)), 3)  # 5秒の閃をほぼ等速（カットが4.85秒より短いので速くならない）
     ex = (',hflip' if 'f' in fl else '') + (',reverse' if 'r' in fl else '')
     zc = 'crop=iw/1.3:ih/1.3:(iw-iw/1.3)/2:0,' if 'z' in fl else ''  # z＝上寄りに1.3倍（12/16 冒頭の龍を近く大きく）
-    vf = f"{zc}hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
+    vf = f"{zc}hqdn3d=1.2:1.2:3:3,setpts=PTS/{sx}{ex},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{MV[k % 4] if os.environ.get('MOVE') else 'null'},eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.7"
     if k == 1:  # つかみの字：0.1秒で出て、カットの終わり0.35秒前に消える
         jobs.append(f'ffmpeg -v error -y -i {mp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     else:
