@@ -4,8 +4,8 @@
 html.nx{--nxc:#fff;--nxb:rgba(17,24,39,.07);--nxs:0 1px 2px rgba(16,24,40,.04),0 12px 32px -14px rgba(16,24,40,.16);--nxr:22px;--nxg:#F5F5F7;--ac:#2F66D9;--acs:color-mix(in srgb,var(--ac) 10%,#fff)}
 html.nx.nt{--nxc:rgba(20,26,40,.86);--nxb:rgba(255,255,255,.08);--nxs:0 14px 36px -16px rgba(0,0,0,.7);--nxg:rgba(255,255,255,.05);--acs:color-mix(in srgb,var(--ac) 22%,#141A28)}
 html.nx-ie{--ac:#2F66D9}html.nx-ie.nt{--ac:#8FB2FF}
-html.nx-kau{--ac:#14936F}html.nx-kau.nt{--ac:#5FD1A8}
-html.nx-kt{--ac:#8656D9}html.nx-kt.nt{--ac:#C2A6FF}
+html.nx-kau{--ac:#007E5B}html.nx-kau.nt{--ac:#5FD1A8}
+html.nx-kt{--ac:#8151D4}html.nx-kt.nt{--ac:#C2A6FF}
 
 html.nx .nxp{position:relative;background:var(--nxc);border:1px solid var(--nxb);border-radius:var(--nxr);box-shadow:var(--nxs);padding:18px 16px 16px;margin:18px 0}
 html.nx.nt .nxp{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
