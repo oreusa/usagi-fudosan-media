@@ -306,7 +306,7 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 (function(){try{var p=location.pathname.replace(/\.html$/,"").replace(/^\/shin\//,"/");if(p!=="/kaiten")return;
   var go=function(){if(document.getElementById("kss"))return true;var dj=document.getElementById("d"),h=document.querySelector("main h1,#main h1,h1");if(!dj||!h)return false;
     var D;try{D=JSON.parse(dj.textContent).items||[]}catch(e){return true}
-    var N=function(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[\s　・\-ー]/g,"")},E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    var N=function(s){/* 12/16 SÉON と SEON を同じに（アクセントを外す） */s=String(s||"").normalize("NFKC");try{s=s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").normalize("NFC")}catch(e){}return s.toLowerCase().replace(/[\s　・\-ー]/g,"")},E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
     D.forEach(function(x){x._n=N(x.t+" "+(x.a||"")+" "+(x.p||"")+" "+(x.hk||""))});
     window.SHAFT(h).insertAdjacentHTML("afterend",'<div id="kss" role="search"><style>#kss{margin:12px 0 4px;position:relative}#kss input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;border:1px solid var(--line,rgba(127,127,127,.4));border-radius:12px;background:var(--bg,transparent);color:inherit}#kss ol{list-style:none;margin:6px 0 0;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--line,rgba(127,127,127,.3))}#kss ol:empty{display:none}#kss li a{display:block;padding:10px 14px;color:inherit;text-decoration:none;border-top:1px solid var(--line,rgba(127,127,127,.2))}#kss li:first-child a{border-top:0}#kss li b{display:block;font-size:15px}#kss li small{font-size:12px;opacity:.75}</style><input type="search" id="kssi" placeholder="お店の名前で探す（例：ニトリ・スタバ）" autocomplete="off" aria-label="お店の名前で探す"><ol id="ksso"></ol></div>');
     var inp=document.getElementById("kssi"),ol=document.getElementById("ksso");
@@ -366,3 +366,6 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 
 /* 12/14 夜 UIUX：店名で検索中に「話題の初出店」が上に残り、同じ店が2回出た → 検索中は初出店をたたむ */
 (function(){document.addEventListener("input",function(e){var i=e.target;if(!i||!i.closest||!i.closest("#kss"))return;var f=document.getElementById("kft");if(f)f.style.display=i.value.trim()?"none":""})})();
+
+/* 12/16 夜の調べ⑥：1店ページの「開店・閉店ニュースへ戻る」で一覧の条件（日付・種類・地域）が消えた → 一覧から来た時はその条件つきのURLへ戻す */
+(function(){try{if(!/^\/(shin\/)?kaiten\/./.test(location.pathname))return;var r=new URL(document.referrer);if(r.origin!==location.origin||!/^\/(shin\/)?kaiten(\.html)?$/.test(r.pathname)||!r.search)return;var f=function(){document.querySelectorAll('a[href="/kaiten"]').forEach(function(a){a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f()}catch(e){}})();
