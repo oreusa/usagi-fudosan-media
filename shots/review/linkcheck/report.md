@@ -2,24 +2,17 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 21001 |
-| 🔗 Unique      | 4196  |
-| ✅ Successful  | 5006  |
-| ⏳ Timeouts    | 9     |
-| 🔀 Redirected  | 850   |
-| 👻 Excluded    | 15313 |
+| 🔍 Total       | 21082 |
+| 🔗 Unique      | 4211  |
+| ✅ Successful  | 5029  |
+| ⏳ Timeouts    | 11    |
+| 🔀 Redirected  | 855   |
+| 👻 Excluded    | 15369 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 15    |
-| ⛔ Unsupported | 658   |
+| 🚫 Errors      | 9     |
+| ⛔ Unsupported | 664   |
 
 ## Errors per input
-
-### Errors in links/kaiten/20261201-f79863.html
-
-* [503] <https://www.atpress.ne.jp/news/652774> (at 67:1464) | Rejected status code: 503 Service Unavailable
-* [503] <https://www.atpress.ne.jp/news/652774> (at 67:1620) | Rejected status code: 503 Service Unavailable
-* [503] <https://www.atpress.ne.jp/news/652774> (at 67:980) | Rejected status code: 503 Service Unavailable
-* [503] <https://www.atpress.ne.jp/releases/652774/img_652774_1.jpg> (at 67:850) | Rejected status code: 503 Service Unavailable
 
 ### Errors in links/kaiten/20261204-29fd23.html
 
@@ -38,11 +31,7 @@
 ### Errors in links/kaiten/20270101-09eaf5.html
 
 * [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1336) | Rejected status code: 405 Method Not Allowed
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1523) | Error (cached)
-
-### Errors in links/o/20de3c13.html
-
-* [503] <https://www.atpress.ne.jp/news/8085636> (at 56:51415) | Rejected status code: 503 Service Unavailable
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1523) | Rejected status code: 405 Method Not Allowed
 
 ### Errors in links/o/2485277c.html
 
@@ -50,11 +39,7 @@
 
 ### Errors in links/o/d3c4a478.html
 
-* [ERROR] <https://umedameetsheart.com/> (at 56:51767) | Connection failed. Check network connectivity and firewall settings
-
-### Errors in links/o/f362acc9.html
-
-* [404] <https://www.afpbb.com/articles/-/3648165> (at 3:301) | Rejected status code: 404 Not Found
+* [ERROR] <https://umedameetsheart.com/> (at 56:51766) | Connection failed. Check network connectivity and firewall settings
 
 ## Timeouts per input
 
@@ -63,17 +48,25 @@
 * [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1215) | Request timed out
 * [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1380) | Request timed out
 
+### Timeouts in links/o/032b8cd0.html
+
+* [TIMEOUT] <https://ncmoa.art/archives/10044> (at 55:46552) | Request timed out
+
 ### Timeouts in links/o/2de3620a.html
 
 * [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51425) | Request timed out
 
 ### Timeouts in links/o/45a97cd8.html
 
-* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51831) | Request timed out
+* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51830) | Request timed out
 
 ### Timeouts in links/o/48f790f5.html
 
 * [TIMEOUT] <https://www.hepfive.jp/> (at 56:51403) | Request timed out
+
+### Timeouts in links/o/6dc2b869.html
+
+* [TIMEOUT] <https://ncmoa.art/archives/10116> (at 56:46166) | Request timed out
 
 ### Timeouts in links/o/771bc470.html
 
@@ -85,10 +78,10 @@
 
 ### Timeouts in links/o/c3ec0737.html
 
-* [TIMEOUT] <https://www.herbis.jp/> (at 56:51645) | Request timed out
+* [TIMEOUT] <https://www.herbis.jp/> (at 56:51644) | Request timed out
 
 ### Timeouts in links/o/ffe5d747.html
 
 * [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:47826) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49571226676?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49762492842?check_suite_focus=true)
