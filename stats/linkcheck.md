@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-16 12:15 JST・2708件・HPの全ページ）
+# リンクの確かめ（2026-12-16 13:15 JST・2709件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／6・紅葉 9／1・イルミ 85／6・初もうで 29／2・おでかけ 1051／8・ほか 689／23
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 9／1・イルミ 85／5・初もうで 29／2・おでかけ 1051／8・ほか 690／22
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -21,6 +21,7 @@
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261209-49843a.html）InvalidURL https://widgets.tokubai.co.jp/373388/leaflet_widget （掲載枠）
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/023ca9.html）404 https://www.ikarisuper.com/wp/wp-content/uploads/2026/12/8ba833a79cf8bb18d3f52c385138bddf.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
@@ -28,19 +29,16 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/35283a.html）404 https://www.fournines.co.jp/information/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%BA-%E7%9B%B4%E5%96%B6%E5%BA%97%E3%83%BB%E5%B0%82%E9%96%80%E5%BA%97-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%96%B6%E6%A5%AD/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/7517e5.html）502 https://www.daiei.co.jp/stores/d0812/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/bc6c2d.html）404 https://mint-kobe.jp/wp3/wp-content/uploads/2026/11/345f4f80546ca3b58567bc2253330dec.pdf
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
 - ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/9760d1.html）404 https://www.city.katano.osaka.jp/docs/2023112800014/file_contents/nennmatu.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/61a416.html）URLError https://illuminagegroup.com/ja/events/kobe/countdown/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
-- ✗ [イルミ] 大阪城イルミナージュ（links/illumination-osaka.html）URLError https://illuminagegroup.com/ja/events/osaka
-- ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
+- ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）404 https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 高槻市高槻市 高槻城公園の北エリア約14,000㎡、令和8年度末に一次開園（予定（links/fudosan-list.html）404 https://www.city.takatsuki.osaka.jp/uploaded/attachment/51872.pdf
