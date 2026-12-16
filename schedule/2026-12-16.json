@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-16",
+  "slot": "s2",
+  "time": "10:00",
+  "type": "dekiru",
+  "threads_text": "京都市東山区梅本町249-1 1階に、「吾座（あざ）」がきょう12月16日（水）にオープンします。\n日本酒・焼酎の個性を生かしたカクテルバー。\n時間は17:00〜23:00、LO22:30、日月休です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "吾座（あざ）（京都府京都市東山区梅本町249-1 1階）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261216-7c70e6?f=th-dekiru-1216s2"
+  ],
+  "x_text": "東山区・梅本町に「吾座（あざ）」がきょう12/16（水）オープン\n日本酒・焼酎の個性を生かしたカクテルバー\n17:00〜23:00、LO22:30、日月休\n開いたら、行ってみたいですか？\n#京都",
+  "x_thread": [
+   "吾座（あざ）のお知らせです（12/16時点）\nhttps://prtimes.jp/main/html/rd/p/000000001.000192463.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261216-7c70e6?f=x-sokuhou-1216s2"
+  ],
+  "threads_topic": "京都",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1216-2.jpg",
+  "image_alt": "京都市東山区梅本町249-1 1階に、「吾座（あざ）」がきょう12月16日（水）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-16",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
