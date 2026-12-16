@@ -1775,6 +1775,7 @@
 "https://www.city.osaka.lg.jp/suminoe/page/0000692550.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000692551.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000692577.html",
+"https://www.city.osaka.lg.jp/suminoe/page/0000693443.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000693772.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000693773.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000693806.html",
@@ -1803,6 +1804,7 @@
 "https://www.city.osaka.lg.jp/toshikeikaku/page/0000691258.html",
 "https://www.city.osaka.lg.jp/toshikeikaku/page/0000692822.html",
 "https://www.city.osaka.lg.jp/toshikeikaku/page/0000693505.html",
+"https://www.city.osaka.lg.jp/toshikeikaku/page/0000693843.html",
 "https://www.city.osaka.lg.jp/toshikotsu/page/0000692491.html",
 "https://www.city.osaka.lg.jp/toshiseibi/page/0000623655.html",
 "https://www.city.osaka.lg.jp/toshiseibi/page/0000692390.html",
@@ -2016,6 +2018,7 @@
 "https://www.city.sakai.lg.jp/kurashi/doro/doboku/hamadera_koutuukisei.html",
 "https://www.city.sakai.lg.jp/kurashi/gomi/gomi_recy/bunbetsu/shigen/sodaigomi/index.html",
 "https://www.city.sakai.lg.jp/kurashi/index.html",
+"https://www.city.sakai.lg.jp/kurashi/jutaku/jutaku/singikai/sumaiplan_publiccoments.html",
 "https://www.city.sakai.lg.jp/kurashi/shohi/access_fusei.html",
 "https://www.city.sakai.lg.jp/kurashi/sports/oshirase/baraikeoshirase.html",
 "https://www.city.sakai.lg.jp/kurashi/todokede/kakushushoumei_shotoku/cvservice.html",
@@ -3192,6 +3195,7 @@
 "https://www.hankyu-hanshin.co.jp/release/2026/12/c394c27cdd16c5f192e9c0ee663ba5dfa4a564ac.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/cd9f03162b845d37b3918dd6dcf255b78a4f07f9.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/ebac8ed5999d73fd5cba8cc18fcefd72b7a05c91.pdf",
+"https://www.hankyu-hanshin.co.jp/release/2026/12/ed38a87c8403624c0484e35593497b54364db6a9.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/f15af021bdcf43db219f558c0c5a4dfd859a5c00.pdf",
 "https://www.hankyu-hanshin.co.jp/sitemap.html",
 "https://www.hankyu-hanshin.co.jp/sustainability/",
@@ -3292,6 +3296,7 @@
 "https://subway.osakametro.co.jp/news/news/other/20261204_30000kei_15syunen_goods.php",
 "https://subway.osakametro.co.jp/news/news/other/20261210_odekake_kids_pass.php",
 "https://subway.osakametro.co.jp/news/news/other/20261214_senior_owabi.php",
+"https://subway.osakametro.co.jp/news/news/other/20261216_r8_20th_goods.php",
 "https://subway.osakametro.co.jp/news/news/other/2026_omnews_s171.php",
 "https://subway.osakametro.co.jp/news/news/other/2026_omquiz_s07.php",
 "https://subway.osakametro.co.jp/news/news/other/2026_omquiz_s08.php",
@@ -3809,6 +3814,13 @@
 "cat": "seido",
 "t": "令和７年国勢調査 人口等基本集計 奈良県結果",
 "url": "https://www.pref.nara.lg.jp/n003/p149092.html"
+},
+{
+"date": "2026-12-16",
+"src": "Osaka Metro ニュース",
+"cat": "dekiru",
+"t": "今里筋線開業20周年イベントで新商品を販売します！",
+"url": "https://subway.osakametro.co.jp/news/news/other/20261216_r8_20th_goods.php"
 }
 ]
 }
