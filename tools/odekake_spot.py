@@ -325,8 +325,13 @@ for sp in spots:
                + "&location=" + urllib.parse.quote(q) + "&details=" + urllib.parse.quote(f"公式ページ：{sp['url']}\nTOWN NOTE：{BASE}/o/{sp['id']}"))
         act += f'<a class="g" href="{e(_cu)}" target="_blank" rel="noopener" data-k="1件｜カレンダー">{"行く日をカレンダーに入れる" if _short else f"{_e.month}/{_e.day}までをカレンダーに入れる"}</a>'
     ads = False
+    _mo = MORE.get(re.sub(r"\s+", "", nm)) or {}
+    _collab = "コラボ" in (_mo.get("price", "") + _mo.get("note", "")) if isinstance(_mo, dict) else False
+    if _collab and _mo.get("src"):   # 12/16 夜の提案：コラボの催しで「前売り券」が施設の通常券を向いていた → コラボ券は公式へ・通常券はそうと書く
+        act += f'<a class="g" href="{e(_mo["src"])}" target="_blank" rel="noopener" data-k="1件｜コラボ券 公式">コラボ券は公式で見る</a>'
     for x in TK.get(nm, []):
-        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener sponsored">{e(x[0])}を見る</a>'; ads = True
+        _lb = "施設の通常の入場券（コラボ券ではありません）" if _collab else x[0]
+        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener sponsored">{e(_lb)}を見る</a>'; ads = True
     yh = ""
     if yado.get(sp["key"]):
         ads = True
