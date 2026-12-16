@@ -135,6 +135,9 @@ def _gan(t):
     return ""
 
 
+ID_KEEP = {"交野市": "交野市（昨年の案内・2025–2026）"}
+
+
 def gomi(path, region):
     its = []
     for _r in _rows(path, region):
@@ -145,7 +148,9 @@ def gomi(path, region):
         if any(re.match(r"\s*https?://", v or "") for v in _x):
             print("!! nenmatsu gomi 欄ずれ", n); sh, sodai, mochi, yaku = [("公式で確認" if re.match(r"\s*https?://", v or "") else v) for v in _x]
         us = urls.split()
-        its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
+        # 12/16 昨年の案内を今季に差し替えた市は、名前から「（昨年の案内…）」を外してもページのアドレス（id）を変えない
+        _idn = ID_KEEP.get(n, n)
+        its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(_idn.encode()).hexdigest()[:6],
                     "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
