@@ -1,16 +1,10 @@
-# 2026-12-16 14:51 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/jikka https://kansai.townnote.app/uru-akiya-3000 https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/jikka
-？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
+# 2026-12-16 21:14 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/jikka https://kansai.townnote.app/uru-akiya-3000 https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/jikka
+？ 目（関西）https://kansai.townnote.app/ y0｜おでかけ｜見出しの「おでかけ」の文字が黒く、背景の写真に重なって読めない｜文字色を白にする
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜マクドナルド 篠山店｜説明文に「篠山ファーカス店と別」という内部メモのような記述がある｜正式な紹介文に書き直すか削除する
+？ 目（関西）https://kansai.townnote.app/odekake y1500｜和歌山城 光と幻想の夜｜現在時刻（21:01）を過ぎているのに「いま点灯中・21:00まで」と表示されている｜点灯終了の表示に切り替えるか、ラベルを非表示にする
+？ 目（関西）https://kansai.townnote.app/odekake y1500｜御堂筋イルミネーション2026｜「いま点灯中」ラベルの右横に「12/31」が不自然に回り込んで改行されている｜日付のテキスト（12/31（木）まで）がラベルの下の行に配置されるよう改行する
+？ 目（関西）https://kansai.townnote.app/jikka y0｜年末年始、実家に帰ったら話しておく5つ｜右側の説明文（家族がそろ時期だからこそ…）が背景の雪山に重なって薄く読めない｜文字色を濃くするか背景の不透明度を上げて読みやすくする（「家族がそろう」に修正する）
+？ 目（関西）https://kansai.townnote.app/uru-akiya-3000 y1500｜無料で相談する｜「無料で相談するお名前は後でも大丈夫」とボタン名と補足文が繋がって意味が通らない文になっている｜「無料で相談する」をボタンとして独立させ、「お名前は後でも大丈夫・メールかお電話でお返事」と改行して分ける
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/jikka：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/jikka：Gemini が答えない
-？ 目：Gemini のエラー 39回（429 503 TimeoutError）・23分
+？ 目（関東）https://kanto.townnote.app/jikka y0｜「年末年始、実家に帰ったら話しておく5つ」の枠内｜「家族がそろう…」の文字が背景の雪山（白い部分）と重なって薄く読みにくい｜文字色を濃くするか、文字の背景に半透明の黒などを敷いて読めるようにする
+？ 目：Gemini のエラー 2回（503 TimeoutError）・12分
