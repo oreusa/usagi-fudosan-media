@@ -81,15 +81,15 @@ function c(k){{try{{if(localStorage.getItem("usagi_owner")==="1")return;navigato
 c("表示：いくら"+(document.referrer&&!/lifenote-kanto\\.pages/.test(document.referrer)?"（外から）":""));
 var LB={{m:["専有面積","例 70","マンション",70],k:["土地の広さ","例 100","一戸建て",100],t:["土地の広さ","例 100","土地",100]}};
 function fill(){{var cur=ci.value;ci.innerHTML='<option value="">市区町村を選んでください</option>';var pp="";Object.keys(D).forEach(function(k){{var p=k.split("|")[0];if(p!==pp){{var g=document.createElement("optgroup");g.label=p;ci.appendChild(g);pp=p}}var o=document.createElement("option");o.value=k;o.textContent=k.split("|")[1];ci.lastChild.appendChild(o)}});if(cur)ci.value=cur}}
-function man(n){{return n>=10000?(Math.floor(n/1000)/10)+"億":Math.round(n).toLocaleString()}}
+function man(n){{return n>=10000?(Math.floor(n/1000)/10)+"億":Math.round(n).toLocaleString()}}function yen(n){{return n>=10000?(Math.floor(n/1000)/10)+"億円":Math.round(n).toLocaleString()+"万円"}}
 function calc(){{var k=ci.value,r=$("res");$("al").textContent=LB[ty][0];ar.placeholder=LB[ty][1];if(!k){{r.style.display="none";return}}
 var x=D[k],a=parseFloat(ar.value),nm=k.split("|")[1],est,u;if(!(a>0))a=LB[ty][3];
 if(ty==="m"){{est=x.m*a;u=["1㎡あたりの目安 "+x.m+"万円（中古マンション）","住宅地の平均 1㎡ "+x.l+"万円（地価公示）"];$("rh").textContent="目安の幅（駅からの近さ・築年・階で上下します）"}}
 else{{est=x.l*a;u=["住宅地の平均 1㎡ "+x.l+"万円（地価公示）"];$("rh").textContent=ty==="k"?"土地の分の目安（建物の分は築年で変わるので、下のAI査定で確かめられます）":"目安の幅（形・道路・駅からの近さで上下します）"}}
 $("rl").textContent=nm+"の"+LB[ty][2]+"（"+Math.round(a)+"㎡）";
-$("rb").innerHTML=man(est*0.8)+"〜"+man(est*1.2)+"<small>万円</small>";
+$("rb").innerHTML=yen(est*0.8)+"〜"+yen(est*1.2);
 $("ru").innerHTML=u.map(function(s){{return"<li>"+s+"</li>"}}).join("");
-$("hito").href="/moushikomi?lite=1&want="+encodeURIComponent("査定してほしい")+"&machi="+x.id+"&memo="+encodeURIComponent(nm+"・"+LB[ty][2]+"・"+Math.round(a)+"㎡・目安"+man(est*0.8)+"〜"+man(est*1.2)+"万円");
+$("hito").href="/moushikomi?lite=1&want="+encodeURIComponent("査定してほしい")+"&machi="+x.id+"&memo="+encodeURIComponent(nm+"・"+LB[ty][2]+"・"+Math.round(a)+"㎡・目安"+man(est*0.8)+"〜"+yen(est*1.2)+"");
 var first=r.style.display!=="block";r.style.display="block";if(first&&window.__ikU)setTimeout(function(){{r.scrollIntoView({{behavior:"smooth",block:"center"}})}},60);c("いくら｜出した｜"+ty+"｜"+nm)}}
 $("ty").addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;ty=b.dataset.v;[].forEach.call($("ty").children,function(x){{x.setAttribute("aria-pressed",x===b)}});calc()}});
 ci.addEventListener("change",function(){{window.__ikU=1;calc()}});ar.addEventListener("input",calc);
