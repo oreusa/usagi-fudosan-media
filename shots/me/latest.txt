@@ -1,19 +1,16 @@
-# 2026-12-15 18:19 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru https://kansai.townnote.app/uru-kaitai-shimekiri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru
+# 2026-12-16 14:51 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/jikka https://kansai.townnote.app/uru-akiya-3000 https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/jikka
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/uru：Gemini が答えない
-？ 目：Gemini のエラー 23回（429 503 TimeoutError）・16分
+？ 目（関東）https://kanto.townnote.app/jikka：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/jikka：Gemini が答えない
+？ 目：Gemini のエラー 39回（429 503 TimeoutError）・23分
