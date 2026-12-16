@@ -237,6 +237,24 @@
  },
  {
   "date": "2026-12-16",
+  "slot": "s5",
+  "time": "15:20",
+  "type": "dekiru",
+  "threads_text": "川西市栄町11-1 ラソラ川西 2階に、「Moff animal cafe ラソラ川西店」が12月18日（金）にオープンします。\n柵もガラスもない“水モート”展示で没入体験。\n時間は10:00〜20:00(最終入園 19:30)です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "Moff animal cafe ラソラ川西店（川西市栄町11-1 ラソラ川西 2階）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261218-68629e?f=th-dekiru-1216s5"
+  ],
+  "x_text": "川西・栄町に「Moff animal cafe ラソラ川西店」が12/18（金）オープン\n柵もガラスもない“水モート”展示で没入体験\n10:00〜20:00(最終入園 19:30)\n開いたら、行ってみたいですか？\n#川西",
+  "x_thread": [
+   "Moff animal cafe ラソラ川西店のお知らせです（12/16時点）\nhttps://prtimes.jp/main/html/rd/p/000000134.000102762.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261218-68629e?f=x-sokuhou-1216s5"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1216-5.jpg",
+  "image_alt": "川西市栄町11-1 ラソラ川西 2階に、「Moff animal cafe ラソラ川西店」が12月18日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-16",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
