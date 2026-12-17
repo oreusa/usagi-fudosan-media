@@ -70,6 +70,7 @@ for _k, _g in _du.items():
         if _keep:
             for x in _g:
                 if x.get("src") == "prtimes" and (re.fullmatch(r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア", x.get("n", "").strip()) or any(x.get("n", "") in k.get("n", "") for k in _keep)): _drop.add(id(x))
+_DROPPED = [x for x in items if id(x) in _drop]
 items = [x for x in items if id(x) not in _drop]
 # 12/12 23時 Gemini の目：URL が違っても、同じ日に手の行の店名（空白を外す）が自動の行の題に入っていれば自動の行を落とす。
 # 名前が「総合店」などふつうの言葉だけの自動の行は、題の「」から店らしい名前を拾い直す。開店でない発表（リニューアルだけ）は落とす
@@ -83,6 +84,7 @@ def _autobad(x):
     if any(m and len(m) >= 4 and m in pt for m in _man.get(x.get("d"), [])): return True
     if "リニューアル" in pt and not re.search(r"オープン|開店|出店|開業|OPEN", pt): return True
     return False
+_DROPPED += [x for x in items if _autobad(x)]
 items = [x for x in items if not _autobad(x)]
 # 12/16 関西の外の店（岩手のサロンが西宮に化けた等）を落とす：tools/kaiten/chiiki_out.json（名前と日付）
 _cout = {tuple(a) for a in json.load(open(os.path.join(HERE, "chiiki_out.json"), encoding="utf-8")).get("items", [])}
@@ -1069,6 +1071,25 @@ os.makedirs(SPD, exist_ok=True)
 for f in os.listdir(SPD):  # 一覧から外れたお店の古いページは消す（同じ印は同じ中身で作り直す）
     if f.endswith(".html"):
         os.remove(os.path.join(SPD, f))
+# 12/17 22時 同じ店の2行をまとめると、落とした行の1店ページのアドレス（投稿・検索から来る）が消えていた（みつぼしや 20261223-a01b02）。
+# → 落とした行のアドレスには、残した行のページへ案内するだけの小さなページを置く（noindex・canonical は残した方）。
+def moved_pages(spd, kept):
+    n = 0
+    for x in _DROPPED:
+        try:
+            k = next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
+            if not k or slug(k) == slug(x): continue
+            to = "/kaiten/" + slug(k); nm = html.escape(k["n"])
+            open(os.path.join(spd, slug(x) + ".html"), "w", encoding="utf-8").write(
+                f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{nm}｜TOWN NOTE</title>'
+                f'<meta name="robots" content="noindex"><link rel="canonical" href="https://kansai.townnote.app{to}"><meta http-equiv="refresh" content="0;url={to}"></head>'
+                f'<body data-moved="1" style="font-family:sans-serif;padding:24px"><p>このお店のページは <a href="{to}">{nm}</a> にまとめました。</p></body></html>')
+            n += 1
+        except Exception:
+            pass
+    return n
+
+
 SHELL = open(os.environ.get("KAITEN_OUT") or os.path.join(ROOT, "links", "kaiten.html"), encoding="utf-8").read()
 made = []
 noidx = []  # 12/4 検索に出さない1店（サイトマップに入れない）
@@ -1083,6 +1104,7 @@ for x in SP:
         noidx.append(slug(x))
     else:
         made.append(slug(x))
+print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):
