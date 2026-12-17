@@ -57,6 +57,20 @@ def card(x, today):
             f'<h3>{E(x["t"])}</h3><p class="m k">{E(l1)}</p><p class="m">{E(x.get("v") or x.get("a") or "")}</p></a>')
 
 
+def ldate(x, today):
+    """12/17 表示の「8/20（金）開店」の年は、アドレス（id）の日付にいちばん近い年（固定した slug でも数か月しかずれない）。前は今の月から±6か月で決めていて、来年8月の開店を今年の8月＝今週に入れていた"""
+    m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
+    i = (x.get("id") or "")[:8]
+    try: base = datetime.date(int(i[:4]), int(i[4:6]), int(i[6:8]))
+    except ValueError: base = today
+    if not m: return base if re.match(r"\d{8}", i) else None
+    mo, da = int(m.group(1)), int(m.group(2)); c = []
+    for y in (base.year - 1, base.year, base.year + 1):
+        try: c.append(datetime.date(y, mo, da))
+        except ValueError: pass
+    return min(c, key=lambda v: abs((v - base).days)) if c else None
+
+
 def gcard(c):
     """共通のカード（c: href t img bd l1 l2 f p k s e q）"""
     im = (f'<img src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if c.get("img") else
@@ -107,11 +121,8 @@ def kaiten(path, L, ver, region="関西"):
     if len(its) < 20: return False
     def iso(x):
         # 12/17 slug の日付は「アドレスを固定した日」のことがある（マクドナルド 緑橋 20261216-… は 12/21 開店）→ 表示の日付「12/21（月）開店」から
-        m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
-        if m:
-            mo, da = int(m.group(1)), int(m.group(2)); y = today.year + (1 if mo < today.month - 6 else (-1 if mo > today.month + 6 else 0))
-            try: return datetime.date(y, mo, da).isoformat()
-            except ValueError: pass
+        v = ldate(x, today)
+        if v: return v.isoformat()
         i = x["id"][:8]; return f"{i[:4]}-{i[4:6]}-{i[6:8]}"
     def city(x):
         a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or "")
@@ -235,12 +246,8 @@ def cover(path, L, ver, region, opath, kpath):
     soon = sorted([x for x in od if D(x["s"]) > today and (D(x["s"]) - today).days <= 21], key=lambda x: (0 if x.get("im") else 1, x["s"]))
     # 新しい店（開店一覧のデータ）
     def kiso(x):
-        m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
-        if not m: return None
-        mo, da = int(m.group(1)), int(m.group(2)); y = today.year + (1 if mo < today.month - 6 else (-1 if mo > today.month + 6 else 0))
-        try: return datetime.date(y, mo, da)
-        except ValueError: return None
-    kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
+        return ldate(x, today)
+    kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 0 <= (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
     kn = sorted(kn, key=lambda x: (0 if x.get("im") else 1, kiso(x)))
     def kc(x):
         a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or ""); mm = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
