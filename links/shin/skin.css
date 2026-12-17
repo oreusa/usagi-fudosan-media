@@ -120,6 +120,8 @@ html.nt .skc{--kf:#B79BF2}
 .skc .top1 img{width:100%!important;height:300px!important;object-fit:cover;border-radius:0!important;display:block;margin:0!important}
 .skc .top1 figcaption{position:absolute;right:10px;bottom:34px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;background:rgba(0,0,0,.45);color:#fff!important;padding:2px 8px;border-radius:99px;font-size:10px;margin:0!important}
 .skc .top1 figcaption a{color:#fff!important}
+.skc .brand b,.skc .soe,.skc .son,.skc html.s3 .sod .son{font-size:12px!important;letter-spacing:.18em!important}
+.skc .nxsi small,.skc .lb span,.skc .lb .g,.skc .lb .lt,.skc .kph figcaption,.skc .kph figcaption a,.skc .mph-k figcaption,.skc .top1 figcaption{font-size:12px!important}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
