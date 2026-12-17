@@ -60,7 +60,7 @@ def pct(v):
     return ("+" if v > 0 else ("−" if v < 0 else "")) + f"{abs(v):.1f}%"
 
 
-def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head="", ph=""):
+def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head="", ph="", hero=""):
     old = os.path.join(L, "shin", "_old", name + ".html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
     head = page[page.find("<head>") + 6: page.find("</head>")]
@@ -71,10 +71,11 @@ def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head=""
            f'<span class="q"><b>{E(h1)}</b><small>{E(sub)}</small></span><span id="qn" hidden></span></button>'
            f'<div class="sf" hidden><input type="search" id="qi" placeholder="{E(ph or "街の名前（例：吹田市）")}" enterkeyhint="search" aria-label="言葉で探す"><button type="button" id="qx">閉じる</button></div>'
            + (f'<div class="chips" role="toolbar" aria-label="絞り込み">{ch}</div>' if ch else "") + '</div>')
+    if hero: top = hero + '<span id="qn" hidden></span>'
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
     scripts = "".join(re.findall(r'<script id="cfg" type="application/json">.*?</script>', page, re.S))
     import v2list
-    body = (f'<body class="v2l v2f" data-l="{E(name)}"><h1 class="vh">{E(h1)}</h1>{top}<main id="main">{body}'
+    body = (f'<body class="v2l v2f" data-l="{E(name)}">' + ("" if hero else f'<h1 class="vh">{E(h1)}</h1>') + f'{top}<main id="main">{body}'
             '<p class="none" hidden>当てはまる物がありません。言葉を短くするか、チップを「すべて」にしてください。</p></main>'
             f'{ix}{bar}{v2list.nav("find") if not bar else ""}<div class="sheetx" id="hozon" hidden></div>')
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
@@ -149,7 +150,7 @@ def run(L, ver):
         IE.update({t["id"]: t for t in (_data(open(os.path.join(L, "shin", "ie.html"), encoding="utf-8").read()).get("towns") or [])})
     except Exception:
         pass
-    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai), ("jikka", jikka)):
+    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai), ("jikka", jikka), ("uru", uru)):
         try:
             out[nm] = fn(os.path.join(L, "shin", nm + ".html"), L, ver)
         except Exception as e:
@@ -247,5 +248,33 @@ def jikka(path, L, ver, region="関西"):
     chips = [("all", region, n_all)] + chips
     out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段と順番", chips, body, bar=bar)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
+    open(path, "w", encoding="utf-8").write(s)
+    return out
+
+
+def uru(path, L, ver, region="関西"):
+    """家を売る前に（/uru ← shin/uru.html）：写真の上＋白いシート＋3つの順番＋街の売れた値段＋読み物＋下の帯"""
+    if not os.path.exists(path): return False
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    d = _data(page); h = d.get("html") or ""
+    MAP, lab = _lab(L)
+    tw = {t["id"]: t for t in json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8")) if t.get("la")}
+    T = [t for t in IE.values() if t.get("m") and t["m"][0] >= 20 and t["id"] in tw]
+    if len(T) < 10 or not MAP or not h: return False
+    T.sort(key=lambda t: -t["m"][0])
+    go = re.search(r'href="(/moushikomi[^"]+)"', h); go = html.unescape(go.group(1)) if go else "/moushikomi?lite=1"
+    cards = [card(f"/machi/{t['id']}", t["n"], "中古マンションの平均", (f"{t['m'][0]}件・地価 {pct(t['r8'])}" if t.get("r8") is not None else f"{t['m'][0]}件の平均"), man(t["m"][1]),
+                  mp=(*xy(tw[t["id"]]), 26 if t["n"].endswith("区") else 60), p=t["p"], q=f"{t['n']} {t.get('k', '')}") for t in T[:24]]
+    hero = ('<div class="hero"><img src="/assets/ph/m/9873561d.webp" alt="" width="390" height="260" fetchpriority="high">'
+            '<a class="hb" href="/fudosan-list" aria-label="家と土地へ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>'
+            f'<div class="sheet"><h1>家を売る前に</h1><p class="sub">{region}{len(IE)}の街の、実際に売れた値段から</p>'
+            f'<div class="st3"><a href="#towns"><b>1</b><span>相場を見る</span></a><a href="/ikura"><b>2</b><span>30秒で目安</span></a><a href="{E(go)}"><b>3</b><span>無料で聞く</span></a></div>'
+            '<p class="now"><i></i>売るか決めていなくても大丈夫・名字だけでOK</p></div>')
+    doc = re.sub(r'<input [^>]*>|<div id="tqo"></div>', "", h)
+    body = defs(MAP) + '<div id="towns"></div>' + sec("あなたの街の売れた値段", cards, f"{len(IE)}の街", "/fudosan-list") + f'<div class="doc">{doc}</div>'
+    bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・名字だけでOK・約1分</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
+    out = render(path, L, ver, "uru", page, "家を売る前に", "", [], body, bar=bar, hero=hero)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar nohead"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
