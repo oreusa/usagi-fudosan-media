@@ -133,7 +133,7 @@ def ie(path, L, ver, region="関西"):
         av = sum(v) / len(v)
         pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH[p]}.webp", p=p, q=p))
     secs += sec("府県ごとの地価", pc, f"{len(pc)}府県")
-    secs += '<p class="src">ⓘ 写真：' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</p>'
+    secs += '<details class="src cr1"><summary>ⓘ 写真の出どころ</summary>' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</details>'
     # 2 上がった街
     up = sorted([t for t in T if t.get("r8") is not None], key=lambda t: -t["r8"])[:12]
     def upc(i, t):  # 12/17 第7版：2025年と2026年の棒2本＋「205の街で◯位」（ハート・札は外す）
@@ -237,6 +237,7 @@ def kaitai(path, L, ver, region="関西"):
     i = h.find('<section id="kaitai"'); doc = h[i:] if i > 0 else ""
     tail = re.search(r'<section id="rank".*?</table></div>(.*?)</section>', h, re.S)
     notes = tail.group(1) if tail else ""
+    if notes.strip(): notes = f'<details class="nt1"><summary>順位の決め方と、載っていない市</summary>{notes}</details>'  # 第7版の採点：文字の壁→閉じて1行
     doc = re.sub(r'<a class="dbtn[^"]*"[^>]*>.*?</a>|<button[^>]*>.*?</button>', "", notes + doc, flags=re.S)
     # 12/17 第2版：締め切りが近い補助（受付中の市の本文から、今日より後でいちばん近い締め切り）。日数は見た時に JS で数え直す
     import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kaitai"))
@@ -244,6 +245,7 @@ def kaitai(path, L, ver, region="関西"):
         import kigen as KG; DRX = KG._D; today = KG._today()
     except Exception:
         DRX = None; today = datetime.date.today()
+    RA = {n: a.strip() for pf, rk, hr, n, sm, a, nt in rows}
     dl = []
     for nm, st, tx, href in re.findall(r'<div class="kt-hj"><b>([^<]+)</b>(?:<span[^>]*>[^<]*</span>)?<em class="([^"]*)">[^<]*</em><p>(.*?)</p><a href="([^"]+)"', h, re.S):
         if st or not DRX: continue
@@ -261,7 +263,9 @@ def kaitai(path, L, ver, region="関西"):
         dt, pos = min(ds)
         cap = set(re.findall(r"上限\s*([\d,]+万円)", t))  # 上限が1つだけの時だけ書く（制度が2つ・地区で違う時は書かない）
         if any((d0, n0) == (dt, nm) for d0, n0, *_ in dl): continue
-        dl.append((dt, nm, (f"上限{next(iter(cap))}" if len(cap) == 1 else "上限と条件は市のページで") + ("・ほかの締め切りもあり" if len(ds) > 1 else ""), href))
+        ra = RA.get(nm, "")  # ランキングの上限額が、この締め切りの本文にも書いてある時だけ使う（別の制度の額を書かない）
+        capx = next(iter(cap)) if len(cap) == 1 else (ra if ra and ra.replace(",", "") in t.replace(",", "") else "")
+        dl.append((dt, nm, f"上限{capx}" if capx else "上限は市のページで", href))
     dl.sort()
     dlc = "".join(f'<a class="dc" href="{E(u)}" target="_blank" rel="noopener" data-d="{d.isoformat()}"><b class="ato">あと<span>{(d - today).days}</span>日</b><span class="dn">{E(n)}　{d.month}/{d.day}まで</span><small>{E(c)}</small></a>' for d, n, c, u in dl[:12])
     dls = ('<section class="blk"><div class="sh"><h2>締め切りが近い補助</h2><span class="more">受付中だけ</span></div><div class="row">' + dlc + '</div><p class="src">ⓘ 市の公式の本文の締め切り・予算で早く終わることも</p></section>'
@@ -307,7 +311,7 @@ def jikka(path, L, ver, region="関西"):
     bar = '<div class="bar"><div><b>何から始める？</b><u>3問・約30秒・名前は不要</u></div><a class="go" href="/jikka/shindan/" data-k="下の帯｜診断する">診断する</a></div>'
     chips = [("p:" + p, p, len(by[p])) for p in PREF if p in by]
     chips = [("all", region, n_all)] + chips
-    out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段・空き家・次の順番", chips, body, bar=bar)
+    out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段・空き家・次の順番", [], body, bar=bar)  # 第7版の採点：チップは街の1段だけ
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
@@ -422,10 +426,10 @@ function draw(){var x=D.filter(function(d){return d.i===cur})[0];if(!x)return;va
    var mx=Math.max(pr,K[ty]);vs='<p class="u"><b>'+f(pr)+'万円</b><span class="bw"><i style="width:'+(pr/mx*100).toFixed(0)+'%"></i></span><span class="nm">'+x.n+'</span></p><p><b>'+f(K[ty])+'万円</b><span class="bw"><i style="width:'+(K[ty]/mx*100).toFixed(0)+'%"></i></span><span class="nm">近畿の平均</span></p>'}
   s3+=x.r8!=null?st(sg(x.r8),"%","地価・1年",x.r8>0):""}
  else{a=x.h&&x.h[0]>=5?x.h:null;lb=x.n+"の実家、売るといくら？";if(a){big=f(a[1]);em="一戸建て・2025年に"+f(a[0])+"件売れた平均"}else{em="一戸建ての売れた数が少なく、平均を出していません"}
-  if(x.a){var d=x.a[1]-x.a[0];s3+=st(f(Math.abs(d)),d<0?"戸減":"戸増","空き家・5年で");if(x.a[2])s3+=st((x.a[1]/x.a[2]*100).toFixed(1),"%","空き家の割合")}
+  if(x.a){var d=x.a[1]-x.a[0];s3+=st(f(Math.abs(d)),d<0?"戸減":"戸増","空き家・5年前より");if(x.a[2])s3+=st((x.a[1]/x.a[2]*100).toFixed(1),"%","空き家の割合")}
   if(x.o)s3+=st(x.o.toFixed(1),"%","65歳以上");
   var jp=document.querySelector(".jpr");if(jp)jp.textContent=a?x.n+"なら平均"+f(a[1])+"万円":"街の売れた値段から"}
- $(".hx").innerHTML=x.ph?'<img src="/assets/ph/m/'+x.ph+'.webp" alt="" width="390" height="292"><span class="cr">'+(x.pc||"")+'</span>':map(x);
+ $(".hx").innerHTML=x.ph?'<img src="/assets/ph/m/'+x.ph+'.webp" alt="" width="390" height="292"><span class="cr">写真 '+(x.pc||"")+'</span>':map(x);
  $(".ans2 span").textContent=lb;$(".ans2 b").innerHTML=big+(big!=="—"?"<small>万円</small>":"");$(".ans2 em").textContent=em;
  $(".st3b").innerHTML=s3;var v=$(".vs");if(v){v.innerHTML=vs;v.hidden=!vs}
  var sm=document.querySelector(".top .sp small");if(sm)sm.textContent=x.n+(mode==="uru"?" · 2025年に売れた値段から":" · 売れた値段・空き家・次の順番");
@@ -438,7 +442,10 @@ W.addEventListener("click",function(e){var b=e.target.closest(".tyc button");if(
 $("select").addEventListener("change",function(e){pick(e.target.value)});
 try{var s=localStorage.getItem("tn_town");if(s&&D.some(function(d){return d.i===s}))cur=s}catch(_){}draw()})()</script>"""
 
-TPH = {}  # 街の写真（明るい昼・使ってよい物）：id → (写真の番号, 出どころの短い字)。photo-probe の結果を確かめてから入れる
+try:  # 街の写真（明るい昼・使ってよい物・12/17 photo-probe の205枚から月が目で選んだ34枚）：id → (写真の番号, 出どころの短い字)。区役所・駅のホーム・昔の写真・暗い物は外した
+    TPH = {k: (v["im"], v["cr"]) for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_photos.json"), encoding="utf-8")).items()}
+except Exception:
+    TPH = {}
 
 
 def answer(L, mode):
@@ -459,7 +466,9 @@ def answer(L, mode):
     tw = [x for x in tw if "x" in x]
     tw.sort(key=lambda x: (PREF.index(x["p"]) if x["p"] in PREF else 9, x["i"]))
     top = sorted(tw, key=lambda x: -(x.get("h") or [0])[0])[:8]
-    first = top[0]
+    wp = sorted([x for x in tw if x.get("ph") and (x.get("h") or [0])[0] >= 50], key=lambda x: -(x.get("h") or [0])[0])
+    if wp and wp[0] not in top: top = [wp[0]] + top[:7]
+    first = wp[0] if wp else top[0]  # はじめて来た人には写真のある街（覚えた街があればそちら）
     opts = "".join(f'<optgroup label="{p}">' + "".join(f'<option value="{x["i"]}"{" selected" if x is first else ""}>{E(x["n"])}</option>' for x in tw if x["p"] == p) + "</optgroup>" for p in PREF)
     tc = ('<div class="tc" role="toolbar" aria-label="街をえらぶ">' + "".join(f'<button type="button" data-i="{x["i"]}" aria-pressed="{"true" if x is first else "false"}"{" class=on" if x is first else ""}>{E(x["n"])}</button>' for x in top)
           + f'<label class="tsel"><span>ほかの街</span><select aria-label="ほかの街をえらぶ">{opts}</select></label></div>')

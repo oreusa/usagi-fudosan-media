@@ -193,3 +193,10 @@ body.hasbar{padding-bottom:96px}
 .mo{display:block;width:100%;height:48px;margin-top:12px;border:0;border-radius:14px;background:#f7f8f7;font:inherit;font-size:14px;font-weight:600;color:#111}
 .hatsu .src{margin:12px 0 0}.hatsu>main>.src,.hatsu main>.src{margin:20px 24px 0}
 .cd2{font-size:13px;color:#17703d;font-weight:600;margin-top:4px}
+/* 12/17 第7版の採点の直し */
+.tomei .doc{margin:28px 20px 0;padding:6px 20px 18px;background:#f7f8f7;border-radius:20px}.tomei .doc .dsec{padding-top:0}.tomei .doc .dno{margin-top:14px;background:#fff}
+.tomei .doc h2{margin:14px 0 8px;font-weight:600}.tomei .doc details{border-bottom-color:#ebeeeb}
+.nt1 summary,.cr1 summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:#333;cursor:pointer}
+details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
+.tomei .cmap{margin:0 auto;max-width:calc(100% - 40px)}
+.tbl a{gap:14px}
