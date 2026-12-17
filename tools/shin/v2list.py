@@ -67,10 +67,10 @@ def odays(x, today):
     s, e = D(x.get("s")), D(x.get("e"))
     y = {"t": x.get("t", ""), "rows": [["時間", x.get("h") or ""]], "s": x.get("s", ""), "e": x.get("e", ""), "hk": x.get("hk") or ""}
     try:
-        if K.unsure(y): return "?"
+        ks = v2._ks()
+        if K.unsure(y) and not ks.get(re.sub(r"\s+", "", y["t"])): return "?"
         pr = K.period(y, today) or ((s, e or s, None) if s else None)
         if not pr: return None
-        ks = v2._ks()
         if (ks.get(re.sub(r"\s+", "", y["t"])) or {}).get("ima") is False: return "R"  # 予約制（kaisaibi.json の ima:false）
         if pr[2] is None and K.dow_only(y) is None and not ks.get(re.sub(r"\s+", "", y["t"])): return None
         nx = next((today + datetime.timedelta(days=i) for i in range(1, 120) if K.is_open(y, today + datetime.timedelta(days=i), ks, pr)), None)
