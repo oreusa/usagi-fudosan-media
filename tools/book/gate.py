@@ -22,6 +22,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "allcheck"))
 import postlink  # noqa: E402
+import kisai  # noqa: E402  12/17 オーナー「絶対記載間違いはだめ」：本文の店名・日付と行き先の1店ページを照らす
 
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8"))
 NG = json.load(open(os.path.join(ROOT, "tools", "allcheck", "ngwords.json"), encoding="utf-8"))
@@ -151,6 +152,7 @@ def check_one(dr, d, tab, seen_heads):
     # 見出しとリンク先・絵（postlink.py と同じ点検）
     _, links, pl_bad = postlink.check(dr)
     bad += pl_bad
+    bad += kisai.check_row(dr)
     # 1本目の最後の行（決まりの1行）
     line = tab.get("last_line_override") or CFG.get("last_line")
     # 12/9〜 素の形の試し：config.json の free_style（from・slots）の枠は決まりの最後の行を求めない（Threads 11/27〜 全部の型で約1/5・同じ型の文の続きを疑う）
