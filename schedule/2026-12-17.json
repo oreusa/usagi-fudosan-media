@@ -200,6 +200,24 @@
  },
  {
   "date": "2026-12-17",
+  "slot": "s3",
+  "time": "15:20",
+  "type": "dekiru",
+  "threads_text": "大阪市浪速区湊町1-2-3 マルイト難波ビル3階(ジュンク堂書店 難波店内)・難波駅から徒歩1分に、「セルフカフェ」が12月25日（金）にオープンします。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "セルフカフェ（大阪市浪速区湊町1-2-3 マルイト難波ビル3階(ジュンク堂書店 難波店内)・難波駅から徒歩1分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261225-a1c69e?f=th-dekiru-1217s3"
+  ],
+  "x_text": "浪速区・湊町に「セルフカフェ」が12/25（金）オープン\n開いたら、何を頼んでみたいですか？\n#大阪",
+  "x_thread": [
+   "セルフカフェのお知らせです（12/17時点）\nhttps://prtimes.jp/main/html/rd/p/000001252.000045400.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261225-a1c69e?f=x-sokuhou-1217s3"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1217-3.jpg",
+  "image_alt": "大阪市浪速区湊町1-2-3 マルイト難波ビル3階(ジュンク堂書店 難波店内)・難波駅から徒歩1分に、「セルフカフェ」が12月25日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-17",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
