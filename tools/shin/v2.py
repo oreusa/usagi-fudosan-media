@@ -204,7 +204,8 @@ def convert(path, L, rel, kind):
     lead = re.search(r'<p class="dtx olead[^"]*">(.*?)</p>', osp, re.S)
     off = re.search(r'<a class="dbtn" href="([^"]+)"', osp)
     mp = re.search(r'<a class="dbtn2"[^>]*href="(https://www\.google\.com/maps/[^"]+)"', osp) or re.search(r'href="(https://www\.google\.com/maps/search/[^"]+)"', osp)
-    cal = re.search(r'<a class="dbtn2[^"]*" href="(https://calendar\.google\.com/[^"]+)"[^>]*>(.*?)</a>', osp, re.S)
+    cals = re.findall(r'<a class="dbtn2[^"]*" href="(https://calendar\.google\.com/[^"]+)"[^>]*>(.*?)</a>', osp, re.S)
+    cal = bool(cals)  # 12/18 会場ごとに最終日が違う催し（足立 光の祭典）はカレンダーが2つ＝全部出す
     note = "".join(re.findall(r'<p class="dnote(?! dnbx)[^"]*">.*?</p>', osp, re.S))
     kfix = "".join(re.findall(r'<p class="dnote dnbx">.*?</p>', osp, re.S))
     _, plv = pick(rows, [r"^場所", r"会場", r"住所"])
@@ -243,7 +244,7 @@ def convert(path, L, rel, kind):
             + ('<script>(function(){var p=document.querySelector(".now[data-od]");if(!p)return;var L=p.dataset.od.split(","),t=new Date(),z=function(n){return(n<10?"0":"")+n},T=t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate());'
                'var n=L.filter(function(d){return d>=T})[0];if(!n){p.hidden=true;return}var d=new Date(n+"T00:00:00");'
                'p.lastChild.textContent=n===T?"きょう開いています · 開く日だけの催し":"きょうは休み · 次は "+(d.getMonth()+1)+"/"+d.getDate()+"（"+"日月火水木金土"[d.getDay()]+"）"})()</script>' if _od else "")
-            + (f'<a class="cal" href="{cal.group(1)}" target="_blank" rel="noopener" data-k="v2｜カレンダー">{tx(cal.group(2))}</a>' if cal else "")
+            + ("".join(f'<a class="cal" href="{_cu}" target="_blank" rel="noopener" data-k="v2｜カレンダー">{tx(_ct)}</a>' for _cu, _ct in cals))
             + (f'<hr><dl class="dl">{dl}</dl>' if dl else "")
             + kfix
             + (f'<hr><h2 class="s">{KIND.get(kind, "どんな所？")}</h2><p class="t">{lead.group(1)}</p>' if lead else "")
