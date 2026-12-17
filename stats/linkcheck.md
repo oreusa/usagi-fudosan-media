@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-17 13:44 JST・2730件・HPの全ページ）
+# リンクの確かめ（2026-12-17 13:46 JST・2730件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／5・初もうで 29／1・おでかけ 1051／16・ほか 712／27
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 29／1・おでかけ 1051／9・ほか 712／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -8,6 +8,7 @@
 - ✗ [おでかけ] 第41回クリスマス大合唱の夕べ（links/index.html）UnicodeEncodeError https://www.gobo-shibun.jp/topix/第41回クリスマス大合唱の夕べ開催/
 - ✗ [おでかけ] ながはま寄席「新春 上方落語競演会」（links/index.html）UnicodeEncodeError https://nagahama-bunspo-hall.com/evevt/ながはま寄席「新春
 - ✗ [おでかけ] 令和９年湖北児童生徒書き初め展（links/index.html）UnicodeEncodeError https://nagahama-bunspo-hall.com/evevt/令和９年湖北児童生徒書き初め展/
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 2027 ニューイヤー・コンサート ～オペレッタ、遥かなる夢の旅路へ～（links/index.html）UnicodeEncodeError https://nishi-bunka.or.jp/2027-ニューイヤー・コンサート-～オペレッタ、遥か/
 - ✗ [おでかけ] 新春定例探鳥会 ～2027年鳥見初め～（links/index.html）UnicodeEncodeError https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
@@ -46,6 +47,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/bc6c2d.html）404 https://mint-kobe.jp/wp3/wp-content/uploads/2026/11/345f4f80546ca3b58567bc2253330dec.pdf
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/toshikoshi/61a416.html）URLError https://illuminagegroup.com/ja/events/kobe/countdown/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
