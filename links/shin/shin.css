@@ -1585,3 +1585,7 @@ html.nx-kt:not(.nt) #kmr{margin:0!important}
 a .cd,a.sac,.grid .cd,.sod,.krw{transition:transform .15s ease}
 a:active .cd,a.sac:active,.grid a:active,.sod:active,a.krw:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}a:active .cd,a.sac:active,.grid a:active,.sod:active,a.krw:active{transform:none}}
+/* 12/17 20:15 手本の① 続き：件数の段（日付行と同じ数）を消し「地図で見る」だけ右に小さく */
+html.pgod:not(.nt) .m2cnt{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:-6px 0 8px!important;padding:0!important;border:0!important;min-height:0!important}
+html.pgod:not(.nt) .m2cnt>h3#ch{display:none!important}
+html.pgod:not(.nt) .m2cnt .tomap{font-size:13px!important;padding:8px 12px!important;min-height:36px!important}
