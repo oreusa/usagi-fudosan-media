@@ -270,3 +270,10 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .mn .mls small{font-size:13px;color:#777;font-weight:400}
 .mn .mft{display:flex;gap:18px;padding-top:6px}
 .sheetx .mn .mft a{font-size:13.5px;color:#666;font-weight:500;min-height:44px}
+/* 12/18 表紙のいちばん下（灰色の字と大きな空白で押せるか分からない）→ 開け閉めの行に */
+.ix{margin:0 20px}
+.sec+.ix,.ix:first-of-type{margin-top:28px;border-top:1px solid #ececec}
+.ix summary{list-style:none;justify-content:space-between;min-height:54px;border-bottom:1px solid #ececec;font-size:15px;font-weight:500;color:#222}
+.ix summary::-webkit-details-marker{display:none}
+.ix summary::after{content:"";width:8px;height:8px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.ix details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
