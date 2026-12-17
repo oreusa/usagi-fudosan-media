@@ -896,8 +896,11 @@ def store_page(x, shell, near):
     _ad = re.sub(r"[（(][^（）()]{0,30}[）)]", "", pl2 or "")
     _ad = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}徒歩\d+分|・?[^・]{0,16}駅直結", "", _ad)
     _ad = re.sub(r"\s*(地下)?\d+階|\s*B?\d+F\b", "", _ad).strip("・ ")
-    if re.search(r"\d+[-−‐ー－]\d+", _ad):
+    _mlab = "地図アプリで開く"
+    if re.search(r"\d", _ad):   # 番地（2-4-7・前田17・五丁目）まで分かる → 住所で探す
         q = urllib.parse.quote(PF + _ad + " " + re.sub(r"（.*?）|「|」", " ", x["n"]).strip())
+    elif re.fullmatch(r"(.{1,4}?[都道府県])?.{1,8}?[市区町村郡]", _ad or ""):   # 12/17 owner「かなり危ない」：市までしか分からない店は店名で探すと同じ名前の別の店へ行く → 市の地図だけ・ボタンにそう書く
+        q = urllib.parse.quote(PF + _ad if not _ad.startswith(PF) else _ad); _mlab = "この辺りの地図（番地は未発表）"
     host = urllib.parse.urlparse(x["u"]).netloc.replace("www.", "")
     srcname = "PR TIMES（会社の発表）" if "prtimes" in host else ("ららぽーとの公式のお知らせ" if "mitsui-shopping-park" in host else host)
     lab = {"open": "開店", "pop": "期間限定", "close": "閉店"}[x["k"]]
@@ -953,7 +956,7 @@ def store_page(x, shell, near):
             '<dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"
             '<div class="sp-btn">'
             f'<a class="p" href="{E(x["u"])}" target="_blank" rel="noopener" data-k="1店｜公式の発表ボタン">公式の発表を見る ↗</a>'
-            f'<a class="s" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener" data-k="1店｜地図アプリ">地図アプリで開く</a>'
+            f'<a class="s" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener" data-k="1店｜地図アプリ">{_mlab}</a>'
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
