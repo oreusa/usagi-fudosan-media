@@ -86,7 +86,12 @@ def boxes(kind, rows, s, e, today, osp):
             n = (s - today).days
             m = re.search(r'data-k="(\w+)"', osp); k = (m.group(1) if m else "open")
             verb = {"close": "閉店", "pop": "はじまる"}.get(k, "オープン")
-            B.append((("あと" + str(n) + "日") if n > 0 else ("きょう" if n == 0 else md(s)), md(s) + " " + verb, "cd"))
+            fz = re.search(r'class="sp-when[^"]*"[^>]*><b>([^<]+)<small>', osp)
+            if fz and not re.fullmatch(r"\s*\d{1,2}/\d{1,2}\s*", fz.group(1)):
+                # 12/18 手本スレッドの確かめ（TOKIO KYOTO）：日が未発表（1月中旬など）の店に、アドレスの日付から「あと14日 1/1オープン」と出ていた → 発表の言葉だけ・あと何日は出さない
+                B.append((re.sub(r"^\d{4}年", "", fz.group(1).strip()), verb + "（日は未発表）", ""))
+            else:
+                B.append((("あと" + str(n) + "日") if n > 0 else ("きょう" if n == 0 else md(s)), md(s) + " " + verb, "cd"))
         else:
             if today < s: B.append(("あと" + str((s - today).days) + "日", md(s) + ("から" if e and e != s else ""), "cd"))
             elif e and today <= e: B.append((("あと" + str((e - today).days) + "日") if e > today else "きょう まで", md(e) + "まで", "cd"))
