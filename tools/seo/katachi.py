@@ -14,6 +14,8 @@ E = lambda s: html.escape(str(s or ""), quote=True)
 NA = "公式で確認"
 SEGS = ("hatsumode", "toshikoshi", "christmas", "hatsuuri", "nenmatsu", "kawaru")
 PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
+# 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始の営業」
+EIGYO = re.compile(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず")
 LBL = {"hatsumode": "初詣", "toshikoshi": "年越し・除夜の鐘", "christmas": "クリスマスの催し", "hatsuuri": "初売り・福袋", "nenmatsu": "年末年始のごみと役所", "kawaru": "変わる予定"}
 SITE = "TOWN NOTE" if os.path.basename(os.path.abspath(R)) == "links" else "LIFE NOTE"
 HOST = "https://kansai.townnote.app" if SITE == "TOWN NOTE" else "https://kanto.townnote.app"
@@ -89,7 +91,7 @@ def std(seg, rv, ac):
         owari = "元日（1/1）の朝まで" if re.search(r"1/1|0:\d\d|元日|元旦", jikan) else ("12/31" if jikan else "")
     elif seg == "hatsuuri":
         ryo_l = "福袋"
-        h = take("初売り"); ryo = take("福袋"); used.add("閉店時刻")
+        h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")
         x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
         # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
@@ -156,7 +158,7 @@ def cal(seg, h1, pf, rows, url, path):
     elif seg == "hatsuuri":
         x = md(d.get("いつ"))
         if not x: return ""
-        _, m, dd = x[0]; a = f"2027{m:02d}{dd:02d}"; lbl = f"{m}/{dd}の初売りをカレンダーに入れる"; t = f"初売り：{h1}"
+        _, m, dd = x[0]; a = f"2027{m:02d}{dd:02d}"; _w = "年始の営業" if EIGYO.search(d.get("福袋", "")) else "初売り"; lbl = f"{m}/{dd}の{_w}をカレンダーに入れる"; t = f"{_w}：{h1}"
     else: return ""
     import datetime as dt
     b = (dt.date(int(a[:4]), int(a[4:6]), int(a[6:])) + dt.timedelta(days=1)).strftime("%Y%m%d")
@@ -168,7 +170,7 @@ def cal(seg, h1, pf, rows, url, path):
 def faq(seg, h1, rows):
     d = dict(rows); qa = []
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
-    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append((f"{h1}の初売りはいつから？" if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
+    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
     if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
     if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))

@@ -98,7 +98,10 @@ def hatsuuri(path, region):
         elif _yasumi and re.match(r"\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*\S", clean(hatsu)):
             # 12/13 見回り：「1/1・2休業、1/3 10:00〜20:00」が「初売り 1/1・2休業」と出ていた → 休みの部分を外して初売りの日だけ
             hs = _short(re.sub(r"^\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*", "", clean(hatsu)))
-        it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
+        # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始営業」（企画があると読ませない）
+        _eigyo = bool(re.search(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず", clean(fuku))) or bool(re.match(r"\s*(年始営業|年始初営業)", clean(hatsu)))
+        if _eigyo: it["rows"][1][0] = "年始の営業"
+        it["hk"] = "　".join(x for x in ([(("年始営業 " if _eigyo else "初売り ") + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         fk = re.sub(r"^福袋(?:は|の|：|:)?\s*", "", fk) if fk else fk  # 12/17 夜の提案：「福袋 福袋は11/27〜」の二重を消す
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
@@ -398,12 +401,13 @@ def details(name, items, region, site, machi=None, today=None):
     for it in items:
         n, pf, rows = it["t"], it.get("a") or it["p"], it.get("rows", [])
         rv = {a: b for a, b in rows}
+        if "年始の営業" in rv: rv.setdefault("初売り", rv["年始の営業"])  # 12/17 名前を変えた欄も同じに読む
         if name == "hatsuuri":
             title = f"{n}の初売り2027はいつ？元日の営業・福袋・閉店時刻｜{pf}｜{site}"
             sub = f"{pf}・初売り2027"
             desc = f"{n}の2027年の初売り。元日・1/2：{rv.get('元日・1/2', '公式で確認')}。初売り：{rv.get('初売り', '公式で確認')}。福袋：{rv.get('福袋', '公式で確認')}。"
             # 12/11 初売りの日がまだ出ていない店（8割）は、分かっている「年始の営業時間」を題と説明の頭に（「店名 元日 営業」で探す人に合わせる）
-            if not re.search(r"\d", rv.get('初売り', '')) and re.search(r"\d", rv.get('元日・1/2', '')):
+            if ("年始の営業" in rv or not re.search(r"\d", rv.get('初売り', ''))) and re.search(r"\d", rv.get('元日・1/2', '') + rv.get('年始の営業', '')):
                 title = f"{n}の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜{pf}｜{site}"
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
         elif name == "nenmatsu":
