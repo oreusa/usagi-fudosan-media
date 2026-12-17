@@ -123,6 +123,9 @@ html.nt .skc{--kf:#B79BF2}
 .skc .brand b,.skc .soe,.skc .son,.skc html.s3 .sod .son{font-size:12px!important;letter-spacing:.18em!important}
 .skc .nxsi small,.skc .lb span,.skc .lb .g,.skc .lb .lt,.skc .kph figcaption,.skc .kph figcaption a,.skc .mph-k figcaption,.skc .top1 figcaption{font-size:12px!important}
 .skc html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) #sora,.skc html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) #sky,.skc html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .lk-hero{display:none!important}
+.skc @view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media (prefers-reduced-motion:reduce){.skc @view-transition{navigation:none}}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
