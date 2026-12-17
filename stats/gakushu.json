@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/16）",
    "num": 59,
-   "line": "1日43人（7日で 590）",
+   "line": "1日43人（7日で 592）",
    "note": ""
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "直接・アプリ 361・ほか（www.facebook.com） 78・ほか（m.facebook.com） 52・X 41・Threads 35・Bing 11・Yahoo 9・インスタ 1",
+   "num": "直接・アプリ 363・ほか（www.facebook.com） 78・ほか（m.facebook.com） 52・X 41・Threads 35・Bing 11・Yahoo 9・インスタ 1",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "外れ",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -4448,7 +4448,7 @@
    ],
    [
     "2026-12-17",
-    590
+    592
    ]
   ],
   "idx": [
