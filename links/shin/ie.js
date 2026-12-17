@@ -45,8 +45,9 @@ if(NX){var MT=[["up","地価の動き"]].concat(avM?[["m","マンション"],["h
  '<div class="fnd"><label class="fin">'+S_.IC.find+'<input id="q" type="search" placeholder="街の名前で探す（例：'+esc(D.ph||'吹田、すいた')+'）" autocomplete="off" enterkeyhint="search"></label>'+
  '<div class="sug" id="sug"></div><button class="geo" id="geo">'+S_.IC.map+'<span>いまいる場所の街を見る</span></button></div></section>'+
  '<div id="sent"></div><section class="nxp nxie"><div class="nxh"><h2>街の値段マップ</h2><small>押すと、その府県の街だけ</small></div>'+
- '<div class="bar nxbar" id="bar"><div class="seg" id="seg"></div></div>'+
- '<div class="nxmt" id="mt" role="tablist">'+MT.map(function(m){return '<button type="button" data-o="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+
+ /* 12/17 手本⑤：府県と見る物のチップ2段を1段に（横に流す・間に細い線） */
+ '<div class="bar nxbar nx1" id="bar"><div class="nxmt" id="mt" role="tablist">'+MT.map(function(m){return '<button type="button" data-o="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+
+ '<i class="nxdv" aria-hidden="true"></i><div class="seg" id="seg"></div></div>'+
  '<div class="nxsp"><div class="nxpb" id="pb"></div>'+
  '<div class="nxside"><div class="nxlg" id="mlg"></div><div class="cnt"><h3 id="ch"></h3><small id="cs"></small></div><ol class="rk nxl" id="rk"></ol><div id="mr"></div></div></div></section>'+
  (window.TN_IEG?'<section class="nxp nxgo"><div class="nxh"><h2>家のこと、ほかに</h2></div><nav class="nxt" aria-label="家と土地のほかのページ">'+[].concat.apply([],window.TN_IEG.map(function(g){return g.i})).filter(function(x){return !/^\/fudosan-list/.test(x[3])}).map(function(x){return '<a href="'+x[3]+'"><svg viewBox="0 0 24 24">'+(QI[x[2]]||QI.rank)+'</svg><b>'+esc(x[0])+'</b><small>'+esc(QD[x[3]]||"")+'</small></a>'}).join("")+'</nav></section>':'')+
