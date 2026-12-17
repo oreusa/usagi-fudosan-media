@@ -232,6 +232,8 @@ if __name__ == "__main__":
             print("v2 表紙（関東）：", v2list.cover(os.path.join(L, "index.html"), L, lambda f: ver(L, f), "関東", os.path.join(L, "odekake.html"), os.path.join(L, "kaiten.html")))
             import v2fudo
             print("v2 おかいもの（関東）：", v2fudo.run_kanto(L, lambda f: ver(L, f)))
+            import v2kisetsu
+            print("v2 季節（関東）：", v2kisetsu.run_kanto(L, lambda f: ver(L, f)))
         except Exception as ex:
             print("v2 一覧 できなかった", repr(ex))
     if not flat:
