@@ -90,6 +90,17 @@ def obadge(x, today, on, e):
     return '<span class="bd"><i></i>開催中</span>'
 
 
+# 12/18 手本スレッドの頼み：ロゴだけ・白ばかりの開店写真（白が64%以上か、横長のロゴ）は写真にせず分野の面に。
+# 一覧は kanri/kakunin/logo_probe.py が写真を測って作る（logo_img.json）
+try: LOGO = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo_img.json"), encoding="utf-8")))
+except Exception: LOGO = set()
+
+
+def kim(x):
+    v = x.get("im") or ""
+    return "" if v in LOGO else v
+
+
 def card(x, today):
     s, e = D(x.get("s")), D(x.get("e"))
     on = s and e and s <= today <= e
@@ -194,7 +205,7 @@ def kaiten(path, L, ver, region="関西"):
         if x.get("w") == "close": f.append("close")
         if "初" in bg or "1号" in bg or "上陸" in bg: f.append("first")
         badge = f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else ""
-        C.append({"href": x["sp"], "t": x["t"], "img": x.get("im"), "bd": badge, "l1": x.get("d", ""), "l2": city(x),
+        C.append({"href": x["sp"], "t": x["t"], "img": kim(x), "bd": badge, "l1": x.get("d", ""), "l2": city(x),
                   "f": " ".join(f), "p": x.get("p", ""), "k": x.get("w", ""), "s": iso(x), "e": iso(x), "kk": "k",
                   "q": " ".join(str(x.get(k) or "") for k in ("t", "a", "p", "k", "hk", "bg"))})
     soon = sorted([c for c in C if "soon" in c["f"]], key=lambda c: (not c.get("img"), c["s"]))
@@ -312,11 +323,11 @@ def cover(path, L, ver, region, opath, kpath):
     def kiso(x):
         return ldate(x, today)
     kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 0 <= (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
-    kn = sorted(kn, key=lambda x: (0 if x.get("im") else 1, kiso(x)))
+    kn = sorted(kn, key=lambda x: (0 if kim(x) else 1, kiso(x)))
     def kc(x):
         a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or ""); mm = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
         bg = x.get("bg") or ""
-        return {"href": x["sp"], "t": x["t"], "img": x.get("im") or "", "bd": f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else "", "l1": x.get("d", ""),
+        return {"href": x["sp"], "t": x["t"], "img": kim(x), "bd": f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else "", "l1": x.get("d", ""),
                 "l2": (mm.group(0) if mm else x.get("p", "")), "kk": "k", "s": "", "e": "", "p": x.get("p", ""), "k": "", "q": x["t"]}
     def sec(title, href, n, cards, tab):
         if not cards: return ""
