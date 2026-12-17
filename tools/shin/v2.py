@@ -106,8 +106,11 @@ def boxes(kind, rows, s, e, today, osp):
     if v and not re.search(r"公式で確認|確認中", tx(v)):
         t = tx(v)
         # 12/18 東京メガイルミ「未就学6歳未満無料」が「無料」の札になっていた → 子ども・条件つきの無料は札にしない（円があれば円）
-        m = next((x for x in re.finditer(r"無料|[\d,]+円", t)
-                  if not (x.group(0) == "無料" and re.search(r"歳|未満|以下|小学|未就学|幼児|乳児|障が?い|同伴|中学|高校|学生|シニア|会員|初回|先着|一部|のみ|対象", t[max(0, x.start() - 14):x.start()]) or re.search(r"有料|円", t[x.end():x.end() + 10]))), None)
+        def _bad(x):
+            if x.group(0) != "無料": return False
+            return bool(re.search(r"歳|未満|以下|小学|未就学|幼児|乳児|障が?い|同伴|中学|高校|学生|シニア|会員|初回|先着|一部|のみ|対象", t[max(0, x.start() - 14):x.start()])
+                        or re.search(r"\d円|有料|入園料|入場料|入館料", t))  # 12/18 イルミナイト「マッピング観覧無料、自然文化園入園料 高校生以上260円」→ 円があれば円
+        m = next((x for x in re.finditer(r"無料|[\d,]+円", t) if not _bad(x)), None)
         if m:
             lab = re.search(r"(一般|大人|中学生以上|高校生以上|おとな)", t)
             B.append((m.group(0), (lab.group(1) if lab else k)[:10], ""))
