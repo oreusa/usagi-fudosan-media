@@ -1,12 +1,11 @@
-# リンクの確かめ（2026-12-18 05:28 JST・2745件・HPの全ページ）
+# リンクの確かめ（2026-12-18 07:15 JST・2822件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／7・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1050／12・ほか 727／27
+種類ごと（見た数／開けない数）：不動産 845／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1050／11・ほか 803／20
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] ガチャガチャ展 in 大阪（links/index.html）503 https://www.tv-osaka.co.jp/event/gacha/
-- ✗ [おでかけ] お正月の2日間 スポーツ施設無料開放（links/index.html）TimeoutError https://www.kyoto-sports.or.jp/new-year_2027/
 - ✗ [おでかけ] 新春のつどい～つながる・楽しむ・元気になる～（links/index.html）502 https://www.city.kakogawa.lg.jp/cgi-bin/recruit.php/7/detail/1684?ck=1
 - ✗ [おでかけ] 第62回加古川市文化まつり 東播磨の和太鼓祭り（links/index.html）502 https://www.city.kakogawa.lg.jp/cgi-bin/recruit.php/7/detail/1677?ck=1
 - ✗ [おでかけ] はじめてのポーセラーツ体験教室（links/index.html）502 https://www.city.kakogawa.lg.jp/cgi-bin/recruit.php/7/detail/1678?ck=1
@@ -35,14 +34,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/bc6c2d.html）404 https://mint-kobe.jp/wp3/wp-content/uploads/2026/11/345f4f80546ca3b58567bc2253330dec.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/12a791.html）404 https://www.porta.co.jp/storage/files/HP%E7%94%A8%E4%BB%AE%E5%8E%9F%E7%A8%BF.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/35283a.html）404 https://www.fournines.co.jp/information/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%BA-%E7%9B%B4%E5%96%B6%E5%BA%97%E3%83%BB%E5%B0%82%E9%96%80%E5%BA%97-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%96%B6%E6%A5%AD/
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/5ceaa4.html）404 https://www.ca4la.com/shop/news/pg/1schedule2027/
-- ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
-- ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
+- ✗ [ほか] 町の公式の案内を見る ↗（links/shin/nenmatsu/7d76dd.html）404 https://www.town.kamigori.hyogo.jp/importantnewslist/7924.html
 - ✗ [イルミ] umie ウィンターイルミネーション（links/illumination-hyogo.html）503 https://umie.jp/news
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
@@ -52,8 +44,6 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 国税庁2023年に相続した実家 税の特例は今年12/31までの売却条件を満たせば（links/fudosan-list.html）503 https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm
-- ✗ [不動産] 国税庁「タックスアンサー」（links/gyosha-jikka.html）503 https://www.nta.go.jp/taxes/shiraberu/taxanswer/index2.htm
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
