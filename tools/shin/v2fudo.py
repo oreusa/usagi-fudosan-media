@@ -140,9 +140,16 @@ def ie(path, L, ver, region="関西"):
     return render(path, L, ver, "ie", page, f"{region}の家と土地", f"{len(T)}の街 · 2026年の地価と売れた値段", chips, defs(MAP) + secs)
 
 
+IE = {}
+
+
 def run(L, ver):
     out = {}
-    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai)):
+    try:  # 家と土地の街の数（実家の値段にも使う）。ie を v2 にする前に読む
+        IE.update({t["id"]: t for t in (_data(open(os.path.join(L, "shin", "ie.html"), encoding="utf-8").read()).get("towns") or [])})
+    except Exception:
+        pass
+    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai), ("jikka", jikka)):
         try:
             out[nm] = fn(os.path.join(L, "shin", nm + ".html"), L, ver)
         except Exception as e:
@@ -203,6 +210,42 @@ def kaitai(path, L, ver, region="関西"):
     for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
     chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]
     out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市 · 公式で確かめた上限額", chips, body, bar=bar)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
+    open(path, "w", encoding="utf-8").write(s)
+    return out
+
+
+def jikka(path, L, ver, region="関西"):
+    """実家・空き家ノート（/jikka/ ← shin/jikka.html）"""
+    if not os.path.exists(path): return False
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    d = _data(page); h = d.get("html") or ""
+    MAP, lab = _lab(L)
+    tw = {t["id"]: t for t in json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8")) if t.get("la")}
+    by = {}
+    for x in d.get("tw") or []:  # 12/17 一覧の全部の街（HTML は大阪だけ・ほかは JS が出していた）。値段は家と土地の表（レインズ 2025年度）
+        t = tw.get(x["id"]); n = x["n"]
+        if not t or not os.path.exists(os.path.join(L, "shin", "jikka", x["id"] + ".html")): continue
+        W = 26 if n.endswith("区") else 60
+        hh = (IE.get(x["id"]) or {}).get("h")
+        by.setdefault(x["p"], []).append(card(f"/jikka/{x['id']}", n, "一戸建ての平均" if hh else "実家のこと・順番", "レインズ 2025年度" if hh else "売れた値段は少なく出せません", man(hh[1]) if hh else "", mp=(*xy(t), W), p=x["p"], q=f"{n} {t.get('k', '')} {t.get('s', '')} {x.get('k', '')}"))
+    n_all = sum(len(v) for v in by.values())
+    if n_all < 50 or not MAP: return False
+    steps = [("1", "名義を確かめる", "相続の登記は、知った日から3年以内に", "/jikka/shindan/"), ("2", "中の物を片付ける", "片付けの費用の目安", "/kaitai-ranking#katazuke"),
+             ("3", "売る・貸す・残すを決める", "街の売れた値段から", "/uru"), ("4", "古ければ解体も", "補助のある市のランキング", "/kaitai-ranking")]
+    ls = ('<section class="blk"><div class="sh"><h2>実家のこと、この順番で</h2><a href="/jikka/shindan/" class="more">3問の診断 ' + CHEV + '</a></div><div class="ls">'
+          + "".join(f'<a href="{u}"><i>{a}</i><div><b>{E(b)}</b><small>{E(c)}</small></div>{CHEV}</a>' for a, b, c, u in steps) + '</div></section>')
+    body = defs(MAP)
+    for i, p in enumerate([p for p in PREF if p in by]):
+        body += sec(f"{p}の一戸建てが売れた値段" if i == 0 else f"{p}の街", by[p], f"{len(by[p])}の街", key=p)
+        if i == 0: body += ls
+    note = re.search(r'<p class="dnote">.*?</p>', h, re.S)
+    body += f'<div class="doc">{note.group(0)}</div>' if note else ""
+    bar = '<div class="bar"><div><b>何から始める？</b><u>3問・約30秒・名前は要りません</u></div><a class="go" href="/jikka/shindan/" data-k="下の帯｜診断する">診断する</a></div>'
+    chips = [("p:" + p, p, len(by[p])) for p in PREF if p in by]
+    chips = [("all", region, n_all)] + chips
+    out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段と順番", chips, body, bar=bar)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
