@@ -93,7 +93,9 @@ def boxes(kind, rows, s, e, today, osp):
             else: B.append((md(s), "終わりました" if e and e < today else "", "cd"))
     else:
         k, v = pick(rows, [r"^いつ", r"日程", r"期間", r"日にち"])
-        if v: B.append((tx(v)[:12], k, ""))
+        if v:
+            t = tx(v); t1 = re.split(r"[（(、。]", t)[0].strip()[:12]  # 12/17 「1/3から（1/1・2は」と途中で切れていた → かっこの前まで
+            if t1: B.append((t1, (re.search(r"[（(](.{1,12}?)[）)]", t).group(1) if re.search(r"[（(](.{1,12}?)[）)]", t) else k), ""))
     # 2つ目：料金
     k, v = pick(rows, [r"料金", r"入場", r"拝観", r"値段", r"価格"])
     if v and not re.search(r"公式で確認|確認中", tx(v)):
