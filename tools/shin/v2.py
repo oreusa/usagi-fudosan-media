@@ -140,10 +140,11 @@ def open_days(h1, s, e, today, rows):
     try: import v2kisetsu as K
     except Exception: return None, False
     x = {"t": re.sub(r"<[^>]+>", "", h1), "rows": [[k, tx(v)] for k, v in rows], "s": s.isoformat() if s else "", "e": e.isoformat() if e else "", "hk": ""}
-    if K.unsure(x): return None, True
+    ks = _ks()
+    if K.unsure(x) and not ks.get(re.sub(r"\s+", "", x["t"])): return None, True  # 12/18 開催日の表にあれば表の日で
     pr = K.period(x, today) or ((s, e or s, None) if s else None)
     if not pr: return None, False
-    ks = _ks(); every = True; od = []
+    every = True; od = []
     k = ks.get(re.sub(r"\s+", "", x["t"]))
     if pr[2] is not None or K.dow_only(x) is not None or k: every = False
     if every: return None, False
