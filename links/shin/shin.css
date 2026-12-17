@@ -1589,3 +1589,8 @@ a:active .cd,a.sac:active,.grid a:active,.sod:active,a.krw:active{transform:scal
 html.pgod:not(.nt) .m2cnt{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:-6px 0 8px!important;padding:0!important;border:0!important;min-height:0!important}
 html.pgod:not(.nt) .m2cnt>h3#ch{display:none!important}
 html.pgod:not(.nt) .m2cnt .tomap{font-size:13px!important;padding:8px 12px!important;min-height:36px!important}
+/* 12/17 手本⑤：家と土地の府県チップと見る物チップを1段に */
+html.nx-ie .nxbar.nx1{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:12px!important}
+html.nx-ie .nxbar.nx1::-webkit-scrollbar{display:none}
+html.nx-ie .nxbar.nx1>.seg,html.nx-ie .nxbar.nx1>.nxmt{flex:none!important;display:flex!important;flex-wrap:nowrap!important;overflow:visible!important;margin:0!important;width:auto!important}
+html.nx-ie .nxbar.nx1>.nxdv{flex:none;width:1px;height:24px;background:#dadce0}
