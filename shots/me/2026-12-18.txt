@@ -1,0 +1,13 @@
+# 2026-12-18 02:48 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/tomari https://kansai.townnote.app/odekake-osaka https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/tomari
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目：Gemini のエラー 34回（429 503 TimeoutError）・22分

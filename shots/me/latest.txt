@@ -1,9 +1,13 @@
-# 2026-12-17 21:20 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/fudosan-list https://kansai.townnote.app/chika-kansai https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/fudosan-list
+# 2026-12-18 02:48 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/tomari https://kansai.townnote.app/odekake-osaka https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/tomari
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten y0｜画面上部のサブタイトル｜「新しいお店・閉まるお店を、公式の発表で」と文末が途切れている｜「新しいお店・閉まるお店を、公式の発表でお届け」など文末を完結した文にする
-？ 目（関西）https://kansai.townnote.app/odekake y0｜スポット｜2件目のカードの写真が読み込まれず、プレースホルダー（アイコンと「スポット」の文字）のままになっている｜正しいスポットの写真を表示する
-？ 目（関西）https://kansai.townnote.app/fudosan-list y0｜街の値段マップ｜説明文が「押すと、その府県の街だけ」で途切れている｜「押すと、その府県の街だけ表示されます」のように文末まで記載する
-？ 目（関東）https://kanto.townnote.app/kaiten y1500｜西松屋 まるひろ入間SC店｜左側の画像枠に写真やアイコンが表示されておらず空の枠になっている｜店舗の写真またはデフォルトのアイコンを表示する
-？ 目（関東）https://kanto.townnote.app/fudosan-list：Gemini が答えない
-？ 目：Gemini のエラー 9回（429 503 TimeoutError）・24分
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目：Gemini のエラー 34回（429 503 TimeoutError）・22分
