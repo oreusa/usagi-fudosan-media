@@ -270,7 +270,7 @@ if yado[0] < yado[1] * 0.7 and yado[1] >= 10: order("月の朝", "aff", "宿が�
 
 # 7 申し込みまでの道
 st = {s["name"]: s["n"] for s in sei.get("steps", [])}
-_n2 = tot(lambda k: k.startswith("申し込み｜次へ｜2")) + tot(lambda k: k == "申し込み｜かんたん｜表示")  # 連絡先を書く所まで来た人（かんたん相談は最初から連絡先が見える）
+_n2 = tot(lambda k: k.startswith("申し込み｜次へ｜2")) + tot(lambda k: k in ("申し込み｜欄｜email", "申し込み｜欄｜tel"))  # 12/18 連絡先を書く所まで来た人＝2枚目へ進んだか連絡先の欄を触った人。前は「かんたん相談を開いた」132 も足していて、書きはじめ2 より多い数になっていた
 if st: st = {k2: v2 for k, v in st.items() for k2, v2 in ([("連絡先の画面まで進んだ", max(_n2, v)), (k, v)] if k == "送信した（反響）" else [(k, v)])}
 sent = st.get("送信した（反響）", 0); sent_old = ago("lead_sent")
 ln = rung(sent, [1, 3, 10, 20, 40])
