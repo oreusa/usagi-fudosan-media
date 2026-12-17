@@ -564,7 +564,9 @@ try:
     _n = 0
     for _f in sorted(os.listdir(os.path.join(L, 'kaiten'))):
         if not re.match(r'^\d{8}-[0-9a-f]+\.html$', _f): continue
-        _p = os.path.join(L, 'kaiten', _f); _d = _Y.shop(_p, [['関西おでかけリスト', '/odekake'], ['今から行ける所', '/ima'], ['関西のイルミネーション', '/illumination']])
+        _p = os.path.join(L, 'kaiten', _f)
+        if 'data-moved="1"' in open(_p, encoding='utf-8').read(): continue  # まとめた店の前のアドレス（案内だけ・tools/kaiten/build.py moved_pages）
+        _d = _Y.shop(_p, [['関西おでかけリスト', '/odekake'], ['今から行ける所', '/ima'], ['関西のイルミネーション', '/illumination']])
         if not _d: continue
         _ti, _de = _Y.meta(_p)
         _c = {'nav': [{'t': '開店閉店', 'ic': 'now', 'href': '/kaiten'}], 'menu': {'k': 'New Shops', 'items': [['関西の開店・閉店', '/kaiten', 1]]},
