@@ -1,4 +1,4 @@
-# 12/17 18:20 12/19 分の声（神戸メリケン・お台場）
+# 12/17 18:25 12/19 の声を夜の台本見直しで直した
 tools/voice/kobe-1219.json
 tools/voice/kobe-1219x.json
 tools/voice/odaiba-1219.json
