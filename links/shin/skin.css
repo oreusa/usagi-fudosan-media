@@ -126,6 +126,8 @@ html.nt .skc{--kf:#B79BF2}
 .skc @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media (prefers-reduced-motion:reduce){.skc @view-transition{navigation:none}}
+.skc header.top a.brand{padding-top:2px!important;padding-bottom:2px!important;margin-top:-2px!important;margin-bottom:-2px!important}
+.skc header.top button.tg{height:44px!important;min-height:44px!important;margin-top:-1px!important;margin-bottom:-1px!important}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
