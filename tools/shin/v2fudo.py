@@ -136,7 +136,12 @@ def ie(path, L, ver, region="関西"):
     secs += '<p class="src">ⓘ 写真：' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</p>'
     # 2 上がった街
     up = sorted([t for t in T if t.get("r8") is not None], key=lambda t: -t["r8"])[:12]
-    secs += sec("地価が上がった街", [card(href(t), t["n"], "住宅地の地価・1年", l2(t), pct(t["r8"]), mp=mp(t), rk=i + 1, p=t["p"], q=q(t)) for i, t in enumerate(up)], f"{len(T)}の街", "#all")
+    def upc(i, t):  # 12/17 第7版：2025年と2026年の棒2本＋「205の街で◯位」（ハート・札は外す）
+        c = card(href(t), t["n"], "2年続けて上がった" if (t.get("r7") or 0) > 0 else "住宅地の地価・1年", f"{len(T)}の街で{i + 1}位", "", mp=mp(t), p=t["p"], q=q(t))
+        if t.get("r7") is not None:
+            c = re.sub(r'<svg class="mpv".*?</svg>', lambda _m: bars2(t["r7"], t["r8"]), c, count=1, flags=re.S)
+        return re.sub(r'<button type="button" class="hr".*?</button>', "", c, count=1, flags=re.S).replace('<a class="c"', '<a class="c bars"', 1)
+    secs += sec("地価が上がった街", [upc(i, t) for i, t in enumerate(up)], f"{len(T)}の街", "#all")
     secs += ('<a class="cta" href="/ikura"><span><b>うちの家、いくらで売れる？</b><small>街をえらんで30秒・名前も要りません</small></span>'
              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>')
     # 3 中古マンションが手ごろ・4 一戸建て
@@ -213,6 +218,8 @@ def kaitai(path, L, ver, region="関西"):
         if not xy0: continue
         end = "受付終了" in sm
         c = card(href, n, sm.replace("・", " · "), note or "条件は市のページで", amt, mp=(xy0[0], xy0[1], 60), rk=int(rk), p=p, q=f"{n} {pf} {note}", kk="ie")
+        sv = sil(L, n, p)
+        if sv: c = re.sub(r'<svg class="mpv".*?</svg>', lambda _m: sv, c, count=1, flags=re.S)
         if end: c = c.replace('<span class="bd">', '<span class="bd off">', 1)
         cards.append(c)
     R = re.search(r'var R=(\{.*?\}),K=', d.get("js") or "")
@@ -265,7 +272,7 @@ def kaitai(path, L, ver, region="関西"):
     pc = {}
     for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
     chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]
-    out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市 · 公式で確かめた上限額", chips, body, bar=bar)
+    out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市の上限と締め切り", chips, body, bar=bar)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
@@ -463,3 +470,68 @@ def answer(L, mode):
             f'<div class="hx"></div><div class="ans2"><span>{E(first["n"])}</span><b>—</b><em></em></div><div class="st3b"></div>'
             + ('<div class="vs" hidden></div>' if mode == "uru" else "") + f'<p class="src">{src}</p></div>'
             f'<script id="tw2" type="application/json">{data}</script>' + ANS_JS)
+
+
+_MUNI = None
+
+
+def _muni(L):
+    global _MUNI
+    if _MUNI is None:
+        try:
+            _MUNI = json.load(open(os.path.join(L, "townnotes", "kansai.json"), encoding="utf-8"))["muni"]["features"]
+        except Exception:
+            _MUNI = []
+    return _MUNI
+
+
+def _polys(g):
+    ps = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+    return [[((c[0] - 134) * 82.2, (36 - c[1]) * 100) for c in poly[0]] for poly in ps]
+
+
+def _chaikin(r, n=3):
+    for _ in range(n):
+        q = []
+        for i in range(len(r)):
+            (x1, y1), (x2, y2) = r[i], r[(i + 1) % len(r)]
+            q += [(.75 * x1 + .25 * x2, .75 * y1 + .25 * y2), (.25 * x1 + .75 * x2, .25 * y1 + .75 * y2)]
+        r = q
+    return r
+
+
+def _pd(pl, sm=False):
+    if sm: pl = [_chaikin(r) for r in pl]
+    return "".join("M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in r) + "Z" for r in pl)
+
+
+def sil(L, name, p=""):
+    """12/17 第7版（gen7.py）：その市の形を緑で塗った絵（1枚ずつ形がちがう・角を丸める）。政令市は区を合わせた形。見つからなければ ""（地図の点に戻す）"""
+    F_ = _muni(L)
+    fs = [f for f in F_ if f["properties"]["n"] == name and (not p or f["properties"]["p"] == p)] or [f for f in F_ if f["properties"].get("c") == name]
+    if not fs: return ""
+    t = [r for f in fs for r in _polys(f["geometry"])]
+    xs = [x for r in t for x, _ in r]; ys = [y for r in t for _, y in r]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2; W = max(max(xs) - min(xs), max(ys) - min(ys)) * 1.7
+    x0, y0 = cx - W / 2, cy - W / 2
+    nb = []
+    for f in F_:
+        for r in _polys(f["geometry"]):
+            if any(x0 - W < x < x0 + 2 * W and y0 - W < y < y0 + 2 * W for x, y in r[::max(1, len(r) // 20)]): nb.append(r); break
+    sw = W / 160
+    return (f'<svg class="mpv" viewBox="{x0:.2f} {y0:.2f} {W:.2f} {W:.2f}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            f'<rect x="{x0 - W:.2f}" y="{y0 - W:.2f}" width="{3 * W:.2f}" height="{3 * W:.2f}" fill="#e8eef0"/>'
+            f'<path d="{_pd(nb)}" fill="#f6f7f4" stroke="#e1e4dc" stroke-width="{sw:.3f}" stroke-linejoin="round"/>'
+            f'<path d="{_pd(t, True)}" fill="#17703d" stroke="#fff" stroke-width="{sw * 2.2:.3f}" stroke-linejoin="round"/></svg>')
+
+
+def bars2(a, b):
+    """12/17 第7版（gen7b.py）：2025年と2026年の地価の棒2本"""
+    mx = max(15.0, abs(a), abs(b)); H = 150
+    def bar(x, v, c, lab, w):
+        hh = max(H * abs(v) / mx, 2)
+        return (f'<rect x="{x}" y="{190 - hh:.1f}" width="56" height="{hh:.1f}" rx="10" fill="{c}"/>'
+                f'<text x="{x + 28}" y="{180 - hh:.1f}" text-anchor="middle" font-size="17" font-weight="{w}" fill="#111">{"+" if v > 0 else ("−" if v < 0 else "")}{abs(v):g}%</text>'
+                f'<text x="{x + 28}" y="214" text-anchor="middle" font-size="14" fill="#7a7a7a">{lab}</text>')
+    return ('<svg class="mpv" viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#f2f6f3"/>'
+            + bar(52, a, "#bcd8c6", "2025年", 500) + bar(132, b, "#17703d", "2026年", 600) + "</svg>")
