@@ -405,6 +405,19 @@ def cover(path, L, ver, region, opath, kpath):
         return (f'<section class="sec" data-tab="{tab}"{" hidden" if tab != "today" else ""}><div class="sh"><h2>{E(title)}</h2><a href="{href}">{n}件 '
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
                 f'<div class="row">{"".join(gcard(c) for c in cards[:12])}</div></section>')
+    # 12/18 owner「ホーム分かりにくい・工夫してちゃんと」：今週オープンの店は写真の無い灰色の箱が並んでいた → 日付の札＋店名＋場所の行（写真がある店だけ右に小さく）
+    WD = "月火水木金土日"
+    def ksec(kn):
+        if not kn: return ""
+        rows = ""; pd = None
+        for x in sorted(kn, key=lambda x: kiso(x))[:6]:
+            c = kc(x); d = kiso(x); same = d == pd; pd = d  # 同じ日が続く時は日付の札を1回だけ
+            th = f'<img src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="56" height="56" onerror="this.remove()">' if c["img"] else ""
+            rows += (f'<a class="kr" href="{E(c["href"])}"><span class="kd">{"" if same else f"<small>{d.month}月</small><b>{d.day}</b><small>{WD[d.weekday()]}</small>"}</span>'
+                     f'<span class="kt"><b>{E(c["t"])}</b><small>{E(c["l2"])}{" · " + E(x.get("bg")) if x.get("bg") and x.get("bg") != "開店" else ""}</small></span>{th}</a>')
+        return (f'<section class="sec ks" data-tab="today"><div class="sh"><h2>今週オープンの店</h2><a href="/kaiten">{len(kn)}件 '
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
+                f'<div class="kl">{rows}</div></section>')
     # 12/18 伏せ採点「1画面目に大きな写真が無い」→ いま行ける1件目（写真あり）だけ幅いっぱいの大きなカード
     # 12/18 手本 recheck6：千葉ポートタワーの夏の HDR 写真がクリスマスの1件目に → 月が目で選んだ写真（photo_ok.json の hero_odekake）の催しだけ
     try:
@@ -415,7 +428,7 @@ def cover(path, L, ver, region, opath, kpath):
     hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
     if _hx: now = [x for x in now if x is not _hx]
     secs = hero + (sec("いま、行ける", "/odekake", len(now) + (1 if _hx else 0), [oc(x) for x in now], "today")
-            + sec("今週オープンの店", "/kaiten", len(kn), [kc(x) for x in kn], "today")
+            + ksec(kn)
             + sec("光・イルミ", "/odekake?g=light", len(light), [oc(x) for x in light], "today")
             + sec("まもなく終わる展示", "/odekake?g=art&c=end", len(endart), [oc(x) for x in endart], "today")
             + sec("今週末に行ける", "/odekake?c=we", len(wkend), [oc(x) for x in wkend], "we")

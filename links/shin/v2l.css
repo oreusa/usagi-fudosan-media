@@ -279,3 +279,14 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .ix details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .sheetx .mn .mwh a{flex-direction:column}.mn .mwh small{font-size:11.5px;color:#555;font-weight:500;margin-top:1px}
 .mn .mls small{font-size:14px;color:#555}
+/* 12/18 表紙の今週オープンの店＝日付の札の行 */
+.ks .kl{margin:0 20px;border-radius:18px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.07);padding:4px 14px}
+.ks .kr{display:flex;align-items:center;gap:14px;min-height:68px;border-bottom:1px solid #f0f0f0;color:#111}
+.ks .kr:last-child{border-bottom:0}
+.ks .kd{flex:none;width:46px;display:flex;flex-direction:column;align-items:center;line-height:1.1;color:#17703d}
+.ks .kd b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.ks .kd small{font-size:11px;color:#555}
+.ks .kt{flex:1;min-width:0}
+.ks .kt b{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ks .kt small{display:block;font-size:13px;color:#555;margin-top:2px}
+.ks .kr img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover}
