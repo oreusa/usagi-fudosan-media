@@ -147,3 +147,26 @@ body.hasbar{padding-bottom:96px}
 .none2{padding:28px 24px;color:#6b6b6b;text-align:center;font-size:14px}
 .xmas .src{font-size:13px;color:#8a8a8a;margin:24px 24px 0;line-height:1.7}.xmas .src::before{content:"ⓘ ";}
 .xmas .nav{border-top:0;box-shadow:0 -6px 24px rgba(0,0,0,.06)}
+/* 12/17 売る・実家 透明感の形（uru4・jikka4・tomei.md） */
+.tomei{color:#111}
+.tc,.tyc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 20px 2px;align-items:center}.tc::-webkit-scrollbar{display:none}
+.tc button,.tyc button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid #e9e9e9;background:#fff;font:inherit;font-size:14px;color:#333;white-space:nowrap}
+.tc button.on,.tyc button.on{background:#111;border-color:#111;color:#fff}
+.tc .tsel{font-weight:500;color:#333;padding:0 6px}
+.tyc{padding-top:8px}
+.hx{position:relative;margin:14px 20px 0;border-radius:24px;aspect-ratio:4/3;overflow:hidden;background:#eef3ef;box-shadow:0 14px 34px rgba(17,40,25,.10)}
+.hx img,.hx svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hx .cr{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 8px;font-size:11px;color:#333}
+.ans2{position:relative;margin:-56px 32px 0;z-index:2;background:#fff;border-radius:20px;padding:16px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.ans2 span{display:block;font-size:13px;color:#6b6b6b}.ans2 b{display:block;font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#111;font-feature-settings:"tnum"}
+.ans2 b small{font-size:17px;font-weight:500;margin-left:3px}.ans2 em{display:block;font-style:normal;font-size:13px;color:#17703d;font-weight:600}
+.st3b{display:flex;margin:22px 24px 0}.st3b div{flex:1;text-align:center}.st3b b{display:block;font-size:22px;font-weight:600;color:#111;font-feature-settings:"tnum";line-height:1.3}.st3b b.g{color:#17703d}
+.st3b b small{font-size:13px;font-weight:500;margin-left:1px}.st3b span{display:block;font-size:13px;color:#777;margin-top:2px}
+.vs{margin:22px 24px 0}.vs p{display:flex;align-items:center;gap:10px;font-size:13px;color:#6b6b6b;margin-top:8px}.vs p b{flex:none;width:84px;font-size:14px;font-weight:600;color:#111;font-feature-settings:"tnum"}
+.vs .bw{flex:1;min-width:0}.vs p i{display:block;height:6px;border-radius:3px;background:#e7ebe8}.vs p.u i{background:#17703d}.vs .nm{flex:none;width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tomei .src{font-size:13px;color:#8a8a8a;margin:14px 24px 0;line-height:1.6}
+.tomei .sh h2{font-weight:600;letter-spacing:.02em}.tomei .sec,.tomei .blk{padding-top:28px}
+.tomei .ls a{border-bottom-color:#f0f0f0}.tomei .ls i{background:#f1f5f2;color:#17703d;border:0}
+.tomei .ph{box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.tomei .bar{border-top:0;box-shadow:0 -6px 24px rgba(0,0,0,.06)}.tomei .go{border-radius:14px;background:#111}
+.tomei .calc,.tomei .kp div{border:0;background:#f7f8f7;border-radius:20px}
