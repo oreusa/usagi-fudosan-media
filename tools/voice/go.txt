@@ -1,2 +1,5 @@
-# 12/17 9:30 代々木の声3・5・6を直した（夜の台本見直し）
-tools/voice/yoyogi-1218.json
+# 12/17 18:20 12/19 分の声（神戸メリケン・お台場）
+tools/voice/kobe-1219.json
+tools/voice/kobe-1219x.json
+tools/voice/odaiba-1219.json
+tools/voice/odaiba-1219x.json
