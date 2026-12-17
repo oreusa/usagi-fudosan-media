@@ -422,7 +422,11 @@ def cover(path, L, ver, region, opath, kpath):
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        _u = set(); _ph = {}
+        for _k, _L in (("od", ([_hx] if _hx else []) + now), ("li", [x for x in light if x.get("im") in _HERO] + light), ("fr", free)):
+            _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
+            if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free), "now": len(now) + (1 if _hx else 0), "ph": _ph}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
