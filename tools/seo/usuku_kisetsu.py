@@ -13,7 +13,8 @@ def text_len(s):
     return len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", b)).strip())
 # 12/11 Google は表紙まで「読んだが登録しない」。数えると季節の1件は「そのページだけの字」が中央139字（初売り494枚・どれも楽天の広告リンク付き）
 # ＝広告だけ違う同じページの山に見える。全体の字数ではなく「ほかの2枚までにしか出ない文」の字数（自前の字）で決める：自前 OWN_MIN 字未満は薄い。
-OWN_MIN = 250
+# 12/17 Google は関西・関東とも0枚登録（表紙も「クロール済み・未登録」）。Google に出すのは自前の字が400字以上の厚い1件だけにし、残りは noindex で待たせる（書き足されれば自動で戻る）
+OWN_MIN = 400
 import collections
 _cnt = collections.Counter(); _segs = {}
 def _seg_list(s):
