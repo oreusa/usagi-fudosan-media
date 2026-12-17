@@ -277,7 +277,7 @@ var TW=null,TWP=fetch("/assets/towns.json").then(function(r){return r.json()}).t
 function pct(v){return (v>0?"+":v<0?"−":"±")+Math.abs(v).toFixed(1)+"%"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]})}
 function twRow(t){return '<a class="tw" style="--pc:'+PC[t.p]+'" href="/machi/'+t.id+'" data-k="街｜'+esc(t.n)+'"><i>'+t.p+'</i><b>'+esc(t.n)+'<small>住宅地 1年の動き・'+t.p+'で'+t.rk+'位／'+t.of+'</small></b><em style="color:'+(t.r8>0?PC[t.p]:"#7A6E66")+'">'+pct(t.r8)+'</em></a>'}
-function find(q){q=q.replace(/\s/g,"");var r=box.querySelector(".fr"),fn=box.querySelector(".fn");r.className="fr blk";r.innerHTML="";
+function find(q){q=q.replace(/\s/g,"").replace(/^(東京都|北海道|大阪府|京都府|.{2,3}?県)(?=.)/,"");/* 12/17 夜：「大阪府池田市」で0件 */var r=box.querySelector(".fr"),fn=box.querySelector(".fn");r.className="fr blk";r.innerHTML="";
  if(!q){fn.textContent="市・区・町の名前を入れるか、下から選んでください（関西 "+(TW?TW.length:"")+" の街）";return;}
  var qq=q.replace(/(市|区|町|村|駅)$/,"");if(qq.length<2)qq=q;/* 11/6 夜：「北区」で上北山村・北山村が出ないよう、1文字では探さない */
  var kn=/^[\u3041-\u3096\u30a1-\u30fcー]+$/.test(q)?q.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}):"";/* 11/6 夜：ひらがな・カタカナでも探せる */
