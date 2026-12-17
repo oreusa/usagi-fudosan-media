@@ -1548,3 +1548,23 @@ html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .hero>.h1p{font-size:14px!import
 html.pgod:not(.nt) .knlb,html.pgod:not(.nt) #st{display:none!important}
 html.pgod:not(.nt) #tnk>*:not(style)~*:not(style){display:none!important}
 html.pgod:not(.nt) #tnk{margin:4px 0 2px!important}
+/* 12/17 採点①：開店一覧のカードをおでかけ一覧と同じ形に（白地・正方形の写真16角・題15/600・日付は濃い緑1色・札は灰色1色） */
+html.nx-kt:not(.nt) .krw{gap:14px!important;padding:12px 0!important;align-items:flex-start!important}
+html.nx-kt:not(.nt) .krw .kth{width:84px!important;height:84px!important;min-width:84px!important;flex:0 0 84px!important;border-radius:16px!important;background:#f1f1f3!important;overflow:hidden}
+html.nx-kt:not(.nt) .krw .kth img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:16px!important}
+html.nx-kt:not(.nt) .krw .kth.nxkt svg{fill:#9aa0a6!important;color:#9aa0a6!important;opacity:.8}
+html.nx-kt:not(.nt) .krw b{font-size:15px!important;font-weight:600!important;line-height:1.35!important;color:#151515!important}
+html.nx-kt:not(.nt) .krw .kin{font-size:13px!important;color:#5f6368!important}
+html.nx-kt:not(.nt) .krw small em,html.nx-kt:not(.nt) .krw small span{color:#5f6368!important;font-size:12px!important}
+html.nx-kt:not(.nt) .krw small em i{background:#9aa0a6!important}
+html.nx-kt:not(.nt) .krw .ksp{background:#f1f1f3!important;color:#3c4043!important;font-size:12px!important;font-weight:600!important;border-radius:999px!important;padding:1px 8px!important}
+html.nx-kt:not(.nt) .kgh b{color:#17703d!important;font-weight:700!important}
+html.nx-kt:not(.nt) .kgh .kl{background:none!important;color:#17703d!important;font-weight:600!important;padding:0!important;border:0!important}
+html.nx-kt:not(.nt) .kcal .kd{background:#fff!important;border:1px solid #e3e3e6!important;color:#151515!important;box-shadow:none!important}
+html.nx-kt:not(.nt) .kcal .kd small,html.nx-kt:not(.nt) .kcal .kd i{color:#5f6368!important;font-style:normal}
+html.nx-kt:not(.nt) .kcal .kd b{color:#151515!important}
+html.nx-kt:not(.nt) .kcal .kd[aria-pressed=true]{background:#222!important;border-color:#222!important}
+html.nx-kt:not(.nt) .kcal .kd[aria-pressed=true] *{color:#fff!important}
+html.nx-kt:not(.nt) .krw{display:grid!important;grid-template-columns:84px minmax(0,1fr) 12px!important}
+html.nx-kt:not(.nt) .krw .kth.nxkt{--gc:#9aa0a6!important}
+html.nx-kt:not(.nt) .krw .kth.nxkt svg path{fill:#9aa0a6!important}
