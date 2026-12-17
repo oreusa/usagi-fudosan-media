@@ -218,6 +218,24 @@
  },
  {
   "date": "2026-12-17",
+  "slot": "s4",
+  "time": "17:00",
+  "type": "dekiru",
+  "threads_text": "大阪市北区天神橋5丁目6-28 天神のきょういち 屋上(ジャンカラ ヨイドコロ天満店のビル)に、「ASOBeeeBAR」が12月18日（金）にオープンします。\n天満最大の遊び場が屋上に誕生。\n時間は24時間です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ASOBeeeBAR（大阪市北区天神橋5丁目6-28 天神のきょういち 屋上(ジャンカラ ヨイドコロ天満店のビル)）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261218-c7349a?f=th-dekiru-1217s4"
+  ],
+  "x_text": "北区・天神橋に「ASOBeeeBAR」が12/18（金）オープン\n天満最大の遊び場が屋上に誕生\n24時間\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "ASOBeeeBARのお知らせです（12/17時点）\nhttps://prtimes.jp/main/html/rd/p/000000466.000017032.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261218-c7349a?f=x-sokuhou-1217s4"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1217-4.jpg",
+  "image_alt": "大阪市北区天神橋5丁目6-28 天神のきょういち 屋上(ジャンカラ ヨイドコロ天満店のビル)に、「ASOBeeeBAR」が12月18日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-17",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
