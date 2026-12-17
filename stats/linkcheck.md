@@ -1,4 +1,4 @@
-# リンクの確かめ（2026-12-17 13:37 JST・2731件・HPの全ページ）
+# リンクの確かめ（2026-12-17 13:39 JST・2731件・HPの全ページ）
 
 種類ごと（見た数／開けない数）：不動産 845／6・紅葉 9／1・イルミ 85／5・初もうで 29／1・おでかけ 1051／8・ほか 712／27
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
@@ -10,7 +10,6 @@
 - ✗ [おでかけ] 令和９年湖北児童生徒書き初め展（links/index.html）UnicodeEncodeError https://nagahama-bunspo-hall.com/evevt/令和９年湖北児童生徒書き初め展/
 - ✗ [おでかけ] 2027 ニューイヤー・コンサート ～オペレッタ、遥かなる夢の旅路へ～（links/index.html）UnicodeEncodeError https://nishi-bunka.or.jp/2027-ニューイヤー・コンサート-～オペレッタ、遥か/
 - ✗ [おでかけ] 新春定例探鳥会 ～2027年鳥見初め～（links/index.html）UnicodeEncodeError https://www.kobe-park.or.jp/shinrin/eventlist/新春定例探鳥会%E3%80%80～-2027年鳥見初め-～/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/4c833599.html）URLError https://www.kyoto-ga.jp/event/umekouji/index.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
@@ -18,7 +17,6 @@
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://wan-time.jp/news/grandopen-osakaibaraki/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）UnicodeEncodeError https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）522 https://gs-tea.jp/event/popup_hankyu_nishinomiya_2026
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
