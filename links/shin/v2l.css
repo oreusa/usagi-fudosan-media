@@ -228,7 +228,7 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 /* 12/18 手本 recheck6：♡が空の青と混ざって青く見えた → 濃い灰の面＋白の線 */
 .hr path{fill:rgba(17,17,17,.55)}
 /* 12/18 下のメニュー（menu-v3）：見出し・2列のカード・線の絵 */
-.sheetx.mnu{max-height:88vh;background:#fff}
+.sheetx.mnu{top:0;max-height:none;border-radius:0;box-shadow:none;padding-top:calc(16px + env(safe-area-inset-top));background:#fff}
 .mn .mt{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .mn .mt h2{margin:0;font-size:22px;font-weight:700}
 .mn .mx{width:44px;height:44px;border-radius:22px;background:#f2f4f2;border:0;font-size:18px;color:#444}

@@ -110,12 +110,26 @@ def kim(x):
     return v if v.startswith(OKHOST) else ""
 
 
+def hm(t):
+    """12/18 手本：「25:00まで」→「翌1:00まで」"""
+    m = re.match(r"(\d{1,2}):(\d\d)", t or "")
+    return f"翌{int(m.group(1)) - 24}:{m.group(2)}" if m and int(m.group(1)) >= 24 else t
+
+
+def basho(x):
+    """12/18 手本：カードの場所の行に説明文（「梅田からなんばまで約4kmの光の道。17時ごろ〜」）が入っていた → 短い場所の名前だけ"""
+    for v in (x.get("v"), x.get("a"), x.get("hk")):
+        v = (v or "").strip()
+        if v and len(v) <= 22 and not re.search(r"[。！？]|ごろ|から|まで|約\d", v): return v
+    return x.get("p", "")
+
+
 def card(x, today):
     s, e = D(x.get("s")), D(x.get("e"))
     on = s and e and s <= today <= e
     l1 = (md(s) + "から") if s and s > today else (("〜" + md(e)) if e else "")
     m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
-    if on and m and e: l1 = f"〜{e.month}/{e.day} · {m.group(1)}まで"
+    if on and m and e: l1 = f"〜{e.month}/{e.day} · {hm(m.group(1))}まで"
     try:  # 12/18 手本 recheck5：曜日だけ開く催し（ほしだ＝土日祝）はカードにも「土日祝だけ」
         import v2
         _dw = (v2._ks().get(re.sub(r"\s+", "", x.get("t", ""))) or {}).get("dow")
@@ -131,7 +145,7 @@ def card(x, today):
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
     return (f'<a class="c" href="/o/{E(x["o"])}" data-f="{fl}" data-p="{E(x.get("p", ""))}" data-k="{E(x.get("k", ""))}" data-q="{E(txt[:240])}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}">'
             f'<div class="ph">{im}{bd}<button type="button" class="hr" aria-label="保存する" data-u="/o/{E(x["o"])}" data-t="{E(x["t"][:60])}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
-            f'<p class="m k">{E(l1)}</p><h3>{E(x["t"])}</h3><p class="m">{E(x.get("v") or x.get("a") or "")}</p></a>')
+            f'<p class="m k">{E(l1)}</p><h3>{E(x["t"])}</h3><p class="m">{E(basho(x))}</p></a>')
 
 
 def ldate(x, today):
@@ -359,9 +373,9 @@ def cover(path, L, ver, region, opath, kpath):
     def oc(x):
         s, e = D(x.get("s")), D(x["e"]); on = s and s <= today <= e
         m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
-        l1 = (md(s) + "から") if s and s > today else (f"〜{e.month}/{e.day} · {m.group(1)}まで" if on and m else "〜" + md(e))
+        l1 = (md(s) + "から") if s and s > today else (f"〜{e.month}/{e.day} · {hm(m.group(1))}まで" if on and m else "〜" + md(e))
         bd = obadge(x, today, on, e)
-        return {"href": "/o/" + x["o"], "t": x["t"], "img": ("/assets/ph/m/" + x["im"]) if x.get("im") else "", "bd": bd, "l1": l1, "l2": x.get("v") or x.get("a") or "",
+        return {"href": "/o/" + x["o"], "t": x["t"], "img": ("/assets/ph/m/" + x["im"]) if x.get("im") else "", "bd": bd, "l1": l1, "l2": basho(x),
                 "s": x.get("s", ""), "e": x.get("e", ""), "p": x.get("p", ""), "k": x.get("k", ""), "q": x["t"]}
     key = lambda x: (0 if x.get("im") else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
     now = sorted([x for x in od if D(x["s"]) <= today], key=key)
@@ -408,7 +422,7 @@ def cover(path, L, ver, region, opath, kpath):
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
