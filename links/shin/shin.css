@@ -1552,7 +1552,6 @@ html.pgod:not(.nt) #tnk{margin:4px 0 2px!important}
 html.nx-kt:not(.nt) .krw{gap:14px!important;padding:12px 0!important;align-items:flex-start!important}
 html.nx-kt:not(.nt) .krw .kth{width:84px!important;height:84px!important;min-width:84px!important;flex:0 0 84px!important;border-radius:16px!important;background:#f1f1f3!important;overflow:hidden}
 html.nx-kt:not(.nt) .krw .kth img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:16px!important}
-html.nx-kt:not(.nt) .krw .kth.nxkt svg{fill:#9aa0a6!important;color:#9aa0a6!important;opacity:.8}
 html.nx-kt:not(.nt) .krw b{font-size:15px!important;font-weight:600!important;line-height:1.35!important;color:#151515!important}
 html.nx-kt:not(.nt) .krw .kin{font-size:13px!important;color:#5f6368!important}
 html.nx-kt:not(.nt) .krw small em,html.nx-kt:not(.nt) .krw small span{color:#5f6368!important;font-size:12px!important}
@@ -1566,8 +1565,6 @@ html.nx-kt:not(.nt) .kcal .kd b{color:#151515!important}
 html.nx-kt:not(.nt) .kcal .kd[aria-pressed=true]{background:#222!important;border-color:#222!important}
 html.nx-kt:not(.nt) .kcal .kd[aria-pressed=true] *{color:#fff!important}
 html.nx-kt:not(.nt) .krw{display:grid!important;grid-template-columns:84px minmax(0,1fr) 12px!important}
-html.nx-kt:not(.nt) .krw .kth.nxkt{--gc:#9aa0a6!important}
-html.nx-kt:not(.nt) .krw .kth.nxkt svg path{fill:#9aa0a6!important}
 /* 12/17 採点②：家と土地の棒は黒1色の細い棒（数字だけ緑／灰）・押す所を44px に */
 html.nx-ie:not(.nt) .pbb{height:4px!important;background:#ececef!important;border-radius:2px!important}
 html.nx-ie:not(.nt) .pbb i{background:#222!important;height:4px!important;border-radius:2px!important;box-shadow:none!important}
@@ -1594,3 +1591,20 @@ html.nx-ie .nxbar.nx1{display:flex!important;flex-wrap:nowrap!important;align-it
 html.nx-ie .nxbar.nx1::-webkit-scrollbar{display:none}
 html.nx-ie .nxbar.nx1>.seg,html.nx-ie .nxbar.nx1>.nxmt{flex:none!important;display:flex!important;flex-wrap:nowrap!important;overflow:visible!important;margin:0!important;width:auto!important}
 html.nx-ie .nxbar.nx1>.nxdv{flex:none;width:1px;height:24px;background:#dadce0}
+/* 12/17 20:40 手本の採点①⑤：週末の天気は後から（約1秒）入り一覧を86px押し下げ（CLS）・取れない時は消えてまた上がる・関東は2段 → 一覧の頭では出さない（関西関東とも同じ） */
+html.pgod:not(.nt) #tnk{display:none!important}
+/* 12/17 20:40 手本の採点②：押す所を44px以上に（下の府県リンク 35px・地図で見る 36px・頭のロゴ 40px・夜の切り替え 42px）。ロゴと切り替えは外の余白を同じだけ引いて、並びは動かさない */
+#fkn a{display:inline-flex!important;align-items:center!important;min-height:44px!important}
+html.pgod:not(.nt) .m2cnt .tomap{min-height:44px!important}
+header.top a.brand{padding-top:2px!important;padding-bottom:2px!important;margin-top:-2px!important;margin-bottom:-2px!important}
+header.top button.tg{height:44px!important;min-height:44px!important;margin-top:-1px!important;margin-bottom:-1px!important}
+/* 12/17 20:40 手本の採点④：家と土地の府県の行の写真を72px・角12に。下の街のランキングの行も同じ形（左に角12の四角＝順位）にそろえる */
+html.nx-ie .nxpb .pbi{width:72px!important;height:72px!important;flex:none!important;border-radius:12px!important;overflow:hidden!important}
+html.nx-ie .nxpb .pbi img{width:72px!important;height:72px!important;object-fit:cover!important;border-radius:12px!important}
+html.nx-ie ol.nxl>li>button{min-height:72px!important;align-items:center!important}
+html.nx-ie ol.nxl>li>button>em{flex:none!important;width:48px!important;height:48px!important;border-radius:12px!important;background:#f1f3f4!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-style:normal!important;font-weight:700!important;font-size:15px!important;color:#202124!important;margin-right:4px!important}
+html.nx-ie .nxpb .pbr.pbp{grid-template-columns:72px minmax(48px,auto) 1fr auto!important;column-gap:12px!important}
+/* 12/17 20:40 手本の採点③：写真の無い店の四角が灰色で負け → 分野の色を薄く敷き、印を分野の色で大きく（発表に写真が無い店＝ローソン・ダイソー等の店舗一覧のページ） */
+html.nx-kt:not(.nt) .krw .kth.nxkt{background:color-mix(in srgb,var(--gc) 16%,#fff)!important;border:0!important}
+html.nx-kt:not(.nt) .krw .kth.nxkt svg{width:36px!important;height:36px!important;opacity:1!important}
+html.nx-kt:not(.nt) .krw .kth.nxkt svg,html.nx-kt:not(.nt) .krw .kth.nxkt svg path{fill:color-mix(in srgb,var(--gc) 85%,#000)!important;color:color-mix(in srgb,var(--gc) 85%,#000)!important}
