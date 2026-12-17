@@ -106,7 +106,7 @@ def form(pre=""):
 <button type="submit" id="sb">送信する</button>
 <p class="er" id="er" role="alert"></p>
 </form>
-<div class="done" id="done" data-nosnippet><div class="sn">THANK YOU</div><b>ご相談を受け付けました</b><p>内容を確かめて、ご連絡いたします。<br>しばらくお待ちください。</p>
+<div class="done" id="done" data-nosnippet>
 <div class="sd" id="sd"></div></div>
 </section>"""
 
@@ -132,7 +132,7 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  if(!d.name){er.textContent="お名前・会社名を書いてください";return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){er.textContent="メールアドレスを正しく書いてください";return}
  if(!document.getElementById("ag").checked){er.textContent="プライバシーポリシーへの同意にチェックしてください";return}
- if(d.hp){f.style.display="none";document.getElementById("done").style.display="block";return}
+ if(d.hp){f.style.display="none";(function(e){if(!e.querySelector(".sn"))e.insertAdjacentHTML("afterbegin",'<div class="sn">THANK YOU</div><b>ご相談を受け付けました</b><p>内容を確かめて、ご連絡いたします。<br>しばらくお待ちください。</p>');e.style.display="block"})(document.getElementById("done"));return}
  sb.disabled=true;sb.textContent="送っています…";
  var p1=fetch(KV,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.ok}).catch(function(){return false});
  var jt=new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace("T"," ");
@@ -151,7 +151,7 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  "◆ 次にすること":"このメールに「返信」すると、そのまま "+d.name+" 様に届きます"};
  var p2=fetch(MAIL,{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify(m)}).then(function(r){return r.json()}).then(function(j){return !!j&&String(j.success)==="true"}).catch(function(){return false});
  Promise.all([p1,p2]).then(function(a){
-  if(a[0]||a[1]){f.style.display="none";document.getElementById("done").style.display="block";document.getElementById("form").scrollIntoView();sold(d.place);
+  if(a[0]||a[1]){f.style.display="none";(function(e){if(!e.querySelector(".sn"))e.insertAdjacentHTML("afterbegin",'<div class="sn">THANK YOU</div><b>ご相談を受け付けました</b><p>内容を確かめて、ご連絡いたします。<br>しばらくお待ちください。</p>');e.style.display="block"})(document.getElementById("done"));document.getElementById("form").scrollIntoView();sold(d.place);
    try{if(localStorage.getItem("usagi_owner")!=="1"){navigator.sendBeacon&&navigator.sendBeacon("/c",JSON.stringify({k:"業者さま｜送信"}))}}catch(x){}}
   else{sb.disabled=false;sb.textContent="送信する";er.textContent="送れませんでした。時間をおいて、もう一度お試しください"}});
 });
