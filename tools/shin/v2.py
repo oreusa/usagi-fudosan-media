@@ -104,7 +104,10 @@ def boxes(kind, rows, s, e, today, osp):
     # 2つ目：料金
     k, v = pick(rows, [r"料金", r"入場", r"拝観", r"値段", r"価格"])
     if v and not re.search(r"公式で確認|確認中", tx(v)):
-        t = tx(v); m = re.search(r"無料|[\d,]+円", t)
+        t = tx(v)
+        # 12/18 東京メガイルミ「未就学6歳未満無料」が「無料」の札になっていた → 子ども・条件つきの無料は札にしない（円があれば円）
+        m = next((x for x in re.finditer(r"無料|[\d,]+円", t)
+                  if not (x.group(0) == "無料" and re.search(r"歳|未満|以下|小学|未就学|幼児|乳児|障が?い|同伴|中学|高校|学生|シニア|会員|初回|先着|一部|のみ|対象", t[max(0, x.start() - 14):x.start()]) or re.search(r"有料|円", t[x.end():x.end() + 10]))), None)
         if m:
             lab = re.search(r"(一般|大人|中学生以上|高校生以上|おとな)", t)
             B.append((m.group(0), (lab.group(1) if lab else k)[:10], ""))
@@ -114,6 +117,7 @@ def boxes(kind, rows, s, e, today, osp):
         t = ampm(tx(v)); m = re.search(r"\d{1,2}:\d\d\s*[〜~～-]\s*\d{1,2}:\d\d", t) or re.search(r"\d{1,2}:\d\d[^、。・（(]{0,6}", t)
         if m:
             rest = re.split(r"[（(、。]", tx(t.replace(m.group(0), "", 1)).strip("（）()・、。 "))[0].strip("・ ")
+            if re.match(r"\d{1,2}/\d{1,2}|\d{4}/", rest or ""): rest = ""  # 12/18「10/31～2027」と日付の切れはしが札の下に出ていた
             B.append((re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜"), (rest[:10] if rest else k), ""))
     return B[:3]
 

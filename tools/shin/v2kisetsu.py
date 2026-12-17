@@ -88,6 +88,7 @@ def is_open(x, day, ks, pr):
     if "months" in k:
         return day.day in (k["months"].get(str(day.month)) or [])
     if iso in (k.get("yasumi") or []): return False
+    if any(a <= iso <= b for a, b in (k.get("yasumi_kikan") or [])): return False  # 12/18 東京メガイルミ 12/24〜1/1 の休業が「開く日」になっていた
     return True
 
 
