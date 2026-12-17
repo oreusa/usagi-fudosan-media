@@ -187,6 +187,8 @@ def genre(x):
     # 12/17 PC の目視：ジム・ゲーセン・買取・酒の店が「その他」、スキー場が「泊まる」→ 名前で強く決まる物を先に
     for nm, ic, w in STRONG:
         if re.search(w, x["n"]): return nm, ic
+    # 12/17 v2 の一覧づくりで：介護付き老人ホーム「ベストライフ大阪平野」が名前の「ライフ」でスーパーになっていた → 紹介文の介護・保育を先に
+    if re.search(STRONG[0][2], x.get("pt", "")): return STRONG[0][0], STRONG[0][1]
     t = x["n"] + " " + x.get("pt", "")
     # 12/13 夜の Google調べ：「フレンチ系メンズ」の服の店が「ごはん」（フレンチ）になっていた → 服の言葉が先
     if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|セットアップ|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t):
@@ -221,7 +223,7 @@ def hatsu(x):
     t = m.group(0)
     # 12/17 PC の目視：札「して千葉県初」＝前のひらがなまで拾っていた → 地名の前のひらがなを外す
     if m.group(1):
-        g = re.sub(r"^[ぁ-んー]+", "", m.group(1))
+        g = re.sub(r"^[ぁ-んァ-ンー]{1,2}(?=(関西|近畿|日本|国内|大阪|京都|兵庫|神戸|奈良|滋賀|和歌山|.{1,3}[府県市]$))|^[ぁ-んー]+", "", m.group(1))
         if not g: return "初出店"
         t = t.replace(m.group(1), g, 1)
     return t if len(t) <= 6 else (g + "初" if m.group(1) else "初出店")

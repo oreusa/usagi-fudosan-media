@@ -226,5 +226,6 @@ if __name__ == "__main__":
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import v2list
             print("v2 一覧 おでかけ：", v2list.odekake(os.path.join(L, "shin", "odekake.html"), L, lambda f: ver(L, f)))
+            print("v2 一覧 開店：", v2list.kaiten(os.path.join(L, "shin", "kaiten.html"), L, lambda f: ver(L, f)))
         except Exception as ex:
             print("v2 一覧 できなかった", repr(ex))

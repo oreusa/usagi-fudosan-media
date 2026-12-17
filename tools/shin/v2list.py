@@ -57,6 +57,94 @@ def card(x, today):
             f'<h3>{E(x["t"])}</h3><p class="m k">{E(l1)}</p><p class="m">{E(x.get("v") or x.get("a") or "")}</p></a>')
 
 
+def gcard(c):
+    """共通のカード（c: href t img bd l1 l2 f p k s e q）"""
+    im = (f'<img src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if c.get("img") else
+          '<span class="np" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b5b5b5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
+    return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
+            f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
+            f'<h3>{E(c["t"])}</h3><p class="m k">{E(c.get("l1", ""))}</p><p class="m">{E(c.get("l2", ""))}</p></a>')
+
+
+def render(path, L, ver, page, name, h1, sub, n, chips, secs, pre=""):
+    old = os.path.join(L, "shin", "_old", name + ".html"); os.makedirs(os.path.dirname(old), exist_ok=True)
+    open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+    head = page[page.find("<head>") + 6: page.find("</head>")]
+    head = re.sub(r'<link rel="stylesheet" href="/shin/shin\.css[^"]*">|<link rel="preload" href="/shin/sora\.js[^"]*" as="script">|<script>try\{if\(localStorage\.getItem\("usagi_theme"\).*?</script>|<script type="speculationrules">.*?</script>|<script>try\{if\(localStorage\.getItem\("tn_ty2"\).*?</script>|<link rel="stylesheet" href="/shin/look\.css[^"]*"[^>]*>|<script src="/shin/look\.js[^"]*" defer></script>', "", head, flags=re.S)
+    ch = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-c="{E(k)}" aria-pressed="{"true" if k == "all" else "false"}">{E(t)}<em>{c}</em></button>' for k, t, c in chips if c or k == "all")
+    sec = ""
+    for key, title, cards in secs:
+        if not cards: continue
+        sec += (f'<section class="sec" data-g="{E(key)}"><div class="sh"><h2>{E(title)}</h2><a href="?g={E(key)}" class="more" data-g="{E(key)}"><span class="n">{len(cards)}</span>件 '
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
+                f'<div class="row">{"".join(gcard(c) for c in cards)}</div></section>')
+    top = ('<div class="top"><button type="button" class="sp" id="q" aria-label="言葉で探す">'
+           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+           f'<span class="q"><b>{E(h1)}</b><small><span id="qn">{n}</span>件 · {E(sub)}</small></span></button>'
+           '<div class="sf" hidden><input type="search" id="qi" placeholder="例：今週 カフェ 梅田" enterkeyhint="search" aria-label="言葉で探す"><button type="button" id="qx">閉じる</button></div>'
+           f'<div class="chips" role="toolbar" aria-label="絞り込み">{ch}</div></div>')
+    ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
+    scripts = "".join(re.findall(r'<script id="(?:cfg|d)" type="application/json">.*?</script>', page, re.S))
+    body = (f'<body class="v2l" data-l="{E(name)}"><h1 class="vh">{E(h1)}（{n}件）</h1>{top}<main id="main">{pre}{sec}<p class="none" hidden>当てはまる物がありません。言葉を短くするか、チップを「すべて」にしてください。</p></main>'
+            f'{ix}{nav("find")}<div class="sheetx" id="hozon" hidden></div>')
+    out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
+           + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
+           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
+           + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*"]},"eagerness":"moderate"}]}</script>'
+           + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
+    open(path, "w", encoding="utf-8").write(out)
+    return True
+
+
+def kaiten(path, L, ver, region="関西"):
+    """開店・閉店の一覧（/kaiten）"""
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
+    if not m: return False
+    d = json.loads(m.group(1)); today = datetime.date.today()
+    its = [x for x in d.get("items", []) if x.get("sp") and re.match(r"\d{8}", x.get("id", ""))]
+    if len(its) < 20: return False
+    def iso(x):
+        # 12/17 slug の日付は「アドレスを固定した日」のことがある（マクドナルド 緑橋 20261216-… は 12/21 開店）→ 表示の日付「12/21（月）開店」から
+        m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
+        if m:
+            mo, da = int(m.group(1)), int(m.group(2)); y = today.year + (1 if mo < today.month - 6 else (-1 if mo > today.month + 6 else 0))
+            try: return datetime.date(y, mo, da).isoformat()
+            except ValueError: pass
+        i = x["id"][:8]; return f"{i[:4]}-{i[4:6]}-{i[6:8]}"
+    def city(x):
+        a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or "")
+        m = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
+        return (m.group(1) + (m.group(2) or "") if m and m.group(1).endswith("市") else (m.group(0) if m else a[:10])) or x.get("p", "")
+    wk_end = today + datetime.timedelta(days=6 - today.weekday())
+    C = []
+    for x in its:
+        dd = D(iso(x)); bg = x.get("bg") or ""
+        f = []
+        if x.get("w") == "soon": f.append("soon")
+        if x.get("w") == "soon" and dd and dd <= wk_end: f.append("wk")
+        if x.get("w") == "done": f.append("done")
+        if x.get("w") == "close": f.append("close")
+        if "初" in bg or "1号" in bg or "上陸" in bg: f.append("first")
+        badge = f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else ""
+        C.append({"href": x["sp"], "t": x["t"], "img": x.get("im"), "bd": badge, "l1": x.get("d", ""), "l2": city(x),
+                  "f": " ".join(f), "p": x.get("p", ""), "k": x.get("w", ""), "s": iso(x), "e": iso(x), "kk": "k",
+                  "q": " ".join(str(x.get(k) or "") for k in ("t", "a", "p", "k", "hk", "bg"))})
+    soon = sorted([c for c in C if "soon" in c["f"]], key=lambda c: (not c.get("img"), c["s"]))
+    wk = [c for c in soon if "wk" in c["f"]]; later = [c for c in soon if "wk" not in c["f"]]
+    done = sorted(sorted([c for c in C if "done" in c["f"]], key=lambda c: c["s"], reverse=True), key=lambda c: not c.get("img"))
+    close = sorted([c for c in C if "close" in c["f"]], key=lambda c: c["s"])
+    for c in wk + later: c["k"] = "wk" if c in wk else "later"
+    secs = [("wk", "今週オープン", wk), ("later", "これから開く", later), ("done", "この30日に開いた", done), ("close", "閉店のお知らせ", close)]
+    for k, _, cs in secs:
+        for c in cs: c["k"] = k
+    prefs = [p for p in PREF if any(c["p"] == p for c in C)] if region == "関西" else sorted({c["p"] for c in C}, key=lambda p: -sum(1 for c in C if c["p"] == p))
+    chips = [("all", "すべて", len(C)), ("soon", "これから", len(soon)), ("first", "初出店など", sum(1 for c in C if "first" in c["f"])), ("done", "開いた", len(done)), ("close", "閉店", len(close))] + \
+            [("p:" + p, p, sum(1 for c in C if c["p"] == p)) for p in prefs]
+    return render(path, L, ver, page, "kaiten", f"{region}の開店・閉店", "公式の発表から", len(C), chips, secs)
+
+
 def odekake(path, L, ver):
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
