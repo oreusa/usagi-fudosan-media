@@ -10,7 +10,7 @@ try{(function(){if(window.__sq)return;window.__sq=1;var d=document;if(HTMLScript
 
 /* 12/1 見本 ?mihon=4（季節の空・いまここ・バーにホーム）を街のページなど shin.js の無いページにも → sora.js */
 /* 12/1 23:45 owner「本番は？」→ 季節の空を全員のふだんの形に（tn_sora2・"0" の時だけ外す）。?mihon=0 で前の形・?mihon=4 で戻す */
-try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}var H=document.documentElement;if(v==="0"){H.classList.add("nosora");return}if(window.__sorl)return;if(/^\/(o|kaiten)\/[\w-]+(\.html)?$/.test(location.pathname))H.classList.add("svr",/^\/o\//.test(location.pathname)?"svo":"svk");addEventListener("load",function(){setTimeout(function(){if(!document.querySelector(".soh"))H.classList.add("nosora")},3000)});window.__sorl=1;var s=document.createElement("script");s.src="/shin/sora.js?v=46";document.head.appendChild(s)})()}catch(e){}
+try{(function(){var q=location.search.match(/[?&]mihon=([04])\b/),v=null;try{if(q)localStorage.setItem("tn_sora2",q[1]==="4"?"1":"0");v=localStorage.getItem("tn_sora2")}catch(e){}var H=document.documentElement;if(v==="0"){H.classList.add("nosora");return}if(window.__sorl)return;if(/^\/(o|kaiten)\/[\w-]+(\.html)?$/.test(location.pathname))H.classList.add("svr",/^\/o\//.test(location.pathname)?"svo":"svk");addEventListener("load",function(){setTimeout(function(){if(!document.querySelector(".soh"))H.classList.add("nosora")},3000)});window.__sorl=1;var s=document.createElement("script");s.src="/shin/sora.js?v=47";document.head.appendChild(s)})()}catch(e){}
 (function(){
 "use strict";
 if(window.__sk)return;window.__sk=1;
