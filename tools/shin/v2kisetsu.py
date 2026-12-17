@@ -142,6 +142,8 @@ def xmas(path, L, ver, region="関西"):
     except Exception:
         OI = {}
     items = [dict(x, im=OI[x["t"]]["im"], crb=OI[x["t"]]["cr"]) if not x.get("im") and x["t"] in OI else x for x in items]
+    NOIMG = {"162eb27e.webp"}  # 文字の入った画像（スマホの日付・看板の字）はカードに使わない
+    items = [dict(x, im="") if x.get("im") in NOIMG else x for x in items]
     days = [today + datetime.timedelta(n) for n in range((xd - today).days + 1)]
     rows, undated = [], []
     for x in items:
@@ -174,12 +176,11 @@ def xmas(path, L, ver, region="関西"):
     chips = '<button type="button" class="xk on" data-x="all" aria-pressed="true">すべて</button>' + "".join(
         f'<button type="button" class="xk" data-x="p:{p}" aria-pressed="false">{p}</button>' for p in pfs) + '<button type="button" class="xk" data-x="free" aria-pressed="false">無料だけ</button>'
     left = (xd - today).days
-    HB = ["b52ba8a6", "379ffe6f"]  # 明るい昼の写真だけ（透明感の決まり4）：中之島公会堂・馬見の花
-    im = next((r[0] for h in HB for r in rows if (r[0].get("im") or "").startswith(h)), None)
-    cr = ""
-    if im:
-        for o in (F._data(open(os.path.join(L, "shin", "_old", "odekake.html"), encoding="utf-8").read()).get("items") or []) if os.path.exists(os.path.join(L, "shin", "_old", "odekake.html")) else []:
-            if o.get("im") == im["im"] and o.get("cr"): cr = o["cr"]; break
+    # 頭の写真：明るい昼で、下のカードに出ない写真（手本スレッドの採点：同じ写真が2回出る）。関西＝神戸港
+    HERO = {"関西": ("d2913a56.webp", "神戸港", "663highland（CC BY 2.5・Wikimedia Commons）")}
+    im, cr = None, ""
+    if region in HERO:
+        h_ = HERO[region]; im = {"im": h_[0], "t": h_[1]}; cr = h_[2]
     n = len(rows) + len(undated)
     hero = ((f'<div class="hero xh"><img src="/assets/ph/m/{E(im["im"])}" alt="" width="390" height="300" fetchpriority="high">'
              + '<a class="hb" href="/odekake" aria-label="おでかけへ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>'
