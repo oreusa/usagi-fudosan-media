@@ -15,8 +15,8 @@ CAP = {'yn': [("夢幻龍の回廊", "The dream dragon"), ("絵行灯の道 約1
               ("明智光秀ゆかりの谷性寺", "Kokusho-ji"), ("灯華和傘の社", "Glowing umbrellas"), ("光の海のくじら", "A whale of light"), ("ペット同伴OK", "Pets welcome")],
        'ar': [("横浜 アートリンク", "Art Rink, Yokohama"), ("22回目の冬", "22nd winter"), ("Ice Coming Together", "This year's theme"), ("明治〜大正の倉庫", "Built 1911–1913"),
               ("大人2,000円・1/4から1,700円", "Skates included"), ("付添観覧300円", "Watch for 300 yen"), ("12/19〜25は22時まで", "Till 10 pm, Dec 19–25"), ("2027年2月14日まで", "Until Feb 14")],
-       'md': [("", ""), ("全長約4km・5つのエリア", ""), ("1940年代から現代へ", ""), ("エリアごとに色が変わる", ""), ("北御堂のデジタルアート", ""), ("梅田吸気塔のライトアップ", ""), ("来年5月で開通90年", ""), ("17時ごろ〜25時", "")],
-       'yf': [("", ""), ("代々木公園で初開催", ""), ("17の光のゾーン", ""), ("高さ約30mの木が歌う", ""), ("足元に光の絵", ""), ("360個以上のランタン", ""), ("高さ約3mの光のドーム", ""), ("日時指定・当日券なし", "")]}[r]
+       'md': [("", ""), ("全長約4km・5つのエリア", ""), ("1940年代から現代へ", ""), ("エリアごとに色が変わる", ""), ("北御堂のデジタルアート", ""), ("梅田吸気塔のライトアップ", ""), ("2027年5月で開通90年", ""), ("17時ごろ〜翌1時", "")],
+       'yf': [("", ""), ("代々木公園で初開催", ""), ("17の光のゾーン", ""), ("歌声に合わせて光る30mの木", ""), ("足元に光の絵", ""), ("360個以上のランタン", ""), ("高さ約3mの光のドーム", ""), ("日時指定・会場の当日券なし", "")]}[r]
 HOOK = {'yn': ["京都・亀岡、竹林に光の龍", "12月26日まで"], 'ar': ["横浜・赤レンガで夜スケート", "12/19〜25は22時まで"],
         'md': ["大阪・御堂筋、4kmの光の道", "12月31日まで"], 'yf': ["代々木公園に、光の森", "1月11日まで"]}[r]  # 12/16 夜の見直し：地名と期限を初コマから
 sp.run(['python3', 'tools/muse_reel/hook17.py', f'{W}/hook.png', *HOOK], check=True, env={**os.environ, 'HOOK_Y': '0.70'})  # 景色の主役（龍・倉庫）を隠さないよう下へ
@@ -35,7 +35,8 @@ for k in range(1, 9):
     still = not os.path.exists(mp) and os.path.exists(f'{M}/{n}.png')  # 12/17 閃の動画が上限の日は絵＋カメラの動き
     if still:
         mv = MV[k % 4]
-        vf = f"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{mv},eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.5"
+        cool = 'colorbalance=rs=-0.18:rm=-0.12:bs=0.22:bm=0.14,hue=s=0.55,' if 'c' in fl else ''  # c＝白〜青寄りに（エリアごとの色の違い）
+        vf = f"{cool}scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{mv},eq=gamma=1.08:saturation=1.08,unsharp=5:5:0.5"
         inp = f'-loop 1 -framerate 30 -t {d+0.6} -i {M}/{n}.png'
         if k == 1:
             jobs.append(f'ffmpeg -v error -y {inp} -loop 1 -t {d+0.6} -i {W}/hook.png -an -filter_complex "[0:v]{vf}[b];[1:v]format=rgba,fade=t=out:st={d-0.35:.2f}:d=0.3:alpha=1[h];[b][h]overlay=0:0:shortest=1" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
@@ -53,13 +54,14 @@ for k in range(1, 9):
      else:
          jobs.append(f'ffmpeg -v error -y -i {mp} -an -vf "{vf}" -t {d+0.6} -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {p}')
     j, e = CAP[k - 1]; e = ''; fs = 46 if len(j) <= 11 else 40 if len(j) <= 13 else 34  # 12/16 夜の見直し2：字幕を大きく・英語は外す
+    if os.environ.get('BIGCAP'): fs = 66 if len(j) <= 9 else 58 if len(j) <= 11 else 50 if len(j) <= 13 else 44  # 12/17 夜「字幕約1.6倍」
     seg = {'f': p, 'd': d, **({'cut': True} if k > 1 else {})}  # p の番号はカット番号のまま
     if k == 1: seg.update(v=[f'{VX}/20-00.wav'], va=0.3)  # 1カット目は字幕を出さない（つかみの字と重なる）
     else: seg.update(j=j, e=e, fs=fs, v=[v(k - 2)])
     segs.append(seg)
 v7 = dur(v(7)); x1 = dur(f'{VX}/20-01.wav'); vb = round(1.0 + v7 + 0.35, 2)
 if os.environ.get('NO_X1'):  # 12/16 owner「全部やばい・危機感」→ 最後を短く（締めの声なし・最後まで見られる割合を上げる）
-    ED = round(max(5.5, 1.0 + v7 + 1.0), 2); segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7)]})
+    ED = round(max(float(os.environ.get('ED_MIN', '5.5')), 1.0 + v7 + 1.0), 2); segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7)]})
 else:
     ED = round(max(8.0, vb + x1 + 0.9), 2); segs.append({'f': f'{W}/outro.mp4', 'd': ED, 'v': [v(7), f'{VX}/20-01.wav'], 'vb': vb})
 json.dump({'segs': segs}, open(W + '/spec.json', 'w'), ensure_ascii=False, indent=0)
@@ -83,7 +85,7 @@ elif r == 'md':
     L = ["12月31日（木）まで", "17時ごろ〜25時（翌1時）", "阪神前〜難波西口 約4km", "北御堂デジタルアート 〜23時", "梅田〜なんばの地下鉄駅から", "大阪・光の饗宴2026"]
 elif r == 'yf':
     top = [[62, "代々木の光の森", 34, 235], [108, "森を歩く1.8km", 40, 240], [146, "YOYOGI FOREST OF LIGHTS", 18, 200]]
-    L = ["2027年1月11日（月・祝）まで", "17:30〜 最終入場21時・22時閉場", "大人 平日3,200円・土日祝3,800円", "12/23〜25は大人4,600円", "中高生1,600円〜・小学生800円〜", "未就学児は大人1人に2名まで無料", "JR原宿駅から徒歩約3分", "会場の当日券なし（空きはネットで）"]
+    L = ["2027年1月11日（月・祝）まで", "17:30〜 最終入場21時・22時閉場", "会場の当日券なし・空きは当日もネット", "大人 平日3,200円・土日祝3,800円", "12/23〜25は大人4,600円", "中高生1,600円〜・小学生800円〜", "未就学児は有料券の大人1人に2名無料", "JR原宿駅から徒歩約3分"]
 else:
     top = [[62, "アートリンク", 34, 235], [108, "赤レンガのスケート", 40, 240], [146, "ART RINK IN AKARENGA 2026", 18, 200]]
     L = ["2/14まで（1/13休み）・手袋必須", "12月 平日13〜21時・土日11〜21時", "12/19〜25は11〜22時", "12/28〜1/3は11〜19時", "1/4から 平日13〜19時・土日11〜20時", "大人2,000円・1/4から1,700円", "3歳〜高校生1,200円（貸靴つき）", "馬車道駅・日本大通り駅から徒歩約6分"]
