@@ -171,7 +171,7 @@ def gomi(path, region):
         # 12/16 昨年の案内を今季に差し替えた市は、名前から「（昨年の案内…）」を外してもページのアドレス（id）を変えない
         _idn = ID_KEEP.get(n, n)
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(_idn.encode()).hexdigest()[:6],
-                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],
+                    "rows": [["ごみの収集", clean(sh)]] + [[k_, v_] for k_, v_ in (["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]) if v_ and v_ != "公式で確認"] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],  # 12/17 PC の目視：「公式で確認」だけの欄は出さない
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
@@ -418,7 +418,10 @@ def details(name, items, region, site, machi=None, today=None):
                 title = f"{n}の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜{pf}｜{site}"
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
         elif name == "nenmatsu":
-            title = f"{n}の年末年始のごみ収集2026-2027｜最終日・年始の開始・粗大ごみ・役所の休み｜{site}"
+            # 12/17 PC の目視：中身が「公式で確認」なのに題で「粗大ごみ・役所の休み」をうたっていた → 題は分かっている欄だけ
+            _kn = lambda k: (rv.get(k) or "公式で確認") != "公式で確認"
+            _tt = "・".join((["最終日・年始の開始"] if _kn("ごみの収集") else []) + [k for k in ("粗大ごみ", "役所の休み") if _kn(k)]) or "公式の案内"
+            title = f"{n}の年末年始のごみ収集2026-2027｜{_tt}｜{site}"
             # 12/16 夜の調べ（2330 §4）：「五條市（昨年の案内・2025〜2026）…2026-2027」と年が2つ混ざった題 → 今季が未発表の所は題でそう言う
             if "昨年の案内" in n:
                 title = f"{re.sub(r'（.*?）', '', n)}の年末年始のごみ収集｜2026-2027は未発表・昨年の日程｜{site}"

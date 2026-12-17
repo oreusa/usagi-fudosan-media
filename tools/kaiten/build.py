@@ -972,15 +972,18 @@ def store_page(x, shell, near):
         # 12/11 ほかの店のカード（1店あたり全文）を最大13枚付けていた＝そのページだけの字が13％（中央241字／全体1,627字）で、どのページも似て見える。
         # Google は表紙まで「読んだが登録しない」。ほかの店は 名前と日だけの短いリンクにする（行き先は同じ）。
         _qn = {id(y) for y in (sb + sc)[:3]}  # 上の「近くで新しく開くお店」に出した3店は、ここでくり返さない
-        body += '<ul class="sp-ls">'
-        for y in [y for y in (sb[:6] + sc[:6]) if id(y) not in _qn][:5]:
-            dy = datetime.date.fromisoformat(y["d"]); shown.add(id(y))
-            body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}</a></li>'
-        body += "</ul></section>"
+        _ys = [y for y in (sb[:6] + sc[:6]) if id(y) not in _qn][:5]
+        if _ys:  # 12/17 PC の目視：上に出した3店を除くと空になり、見出しの下に空の一覧が出ていた
+            body += '<ul class="sp-ls">'
+            for y in _ys:
+                dy = datetime.date.fromisoformat(y["d"]); shown.add(id(y))
+                body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}</a></li>'
+            body += "</ul>"
+        body += "</section>"
     mk, mu, mn = machi_nums(pl2)
     if mn:
-        body += (f'<section class="sp-sec"><h2>この街の数字</h2><p class="sp-chk">{E(mn)}（国の地価公示などの公式の数字）</p>'
-                 f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場も見る →</a></p></section>')
+        # 12/17 PC の目視：どの1店ページにも同じ「この街の数字」（地価・人口）の文が入り、ジムにまで出ていた＝同じ文の山 → 数字の文は外し、相場への1行だけ
+        body += f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場を見る →</a></p>'
     # 12/11 外した：body += shop_links(x)。店の名前をそのまま楽天・Yahoo で検索する広告リンクが317枚すべてに付いていた（例「伊藤潤二 POP UP STORE 残叫 守口」で検索）＝
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
     body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
