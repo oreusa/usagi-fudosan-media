@@ -109,6 +109,20 @@ def ie(path, L, ver, region="関西"):
         if t.get("h"): return "一戸建て " + man(t["h"][1])
         return f"{t['p']}で{t.get('rk')}位" if t.get("rk") else ""
     secs = ""
+    # 12/17 第2版：205の街の地価の動きを色で塗った地図（towns.json r8）
+    pts = [(xy(LL[t["id"]]), t) for t in T if t["id"] in LL and t.get("r8") is not None]
+    if pts:
+        xs = [p[0][0] for p in pts]; ys = [p[0][1] for p in pts]
+        x0, x1, y0, y1 = min(xs) - 4, max(xs) + 4, min(ys) - 4, max(ys) + 4
+        def col(v): return "#0f5a30" if v >= 5 else ("#3f9a5e" if v >= 2 else ("#a6d3b3" if v >= 0 else "#c4c4c4"))
+        dots = "".join(f'<a href="/machi/{t["id"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="{col(t["r8"])}" stroke="#fff" stroke-width=".35"><title>{E(t["n"])} {pct(t["r8"])}</title></circle></a>' for (x, y), t in sorted(pts, key=lambda p: p[1]["r8"]))
+        top2 = sorted(pts, key=lambda p: -p[1]["r8"])[:1] + [p for p in sorted(pts, key=lambda p: -p[1]["r8"]) if p[1]["p"] != "大阪"][:1]
+        lab = "".join(f'<span class="mlab" style="left:{(x - x0) / (x1 - x0) * 100:.1f}%;top:{(y - y0) / (y1 - y0) * 100:.1f}%"><b>{pct(t["r8"])}</b>{E(t.get("s") or t["n"])}</span>' for (x, y), t in top2)
+        secs += (f'<section class="blk"><div class="cmap" style="aspect-ratio:{(x1 - x0) / (y1 - y0):.3f}"><svg viewBox="{x0:.1f} {y0:.1f} {x1 - x0:.1f} {y1 - y0:.1f}" role="img" aria-label="{len(pts)}の街の地価の動き">'
+                 f'<rect x="{x0 - 50:.0f}" y="{y0 - 50:.0f}" width="{x1 - x0 + 100:.0f}" height="{y1 - y0 + 100:.0f}" fill="#dfe9f0"/><use href="#ld" fill="#f3f4f1"/><use href="#mbp" fill="none" stroke="#d6d8d2" stroke-width=".25"/>{dots}</svg>'
+                 f'<span class="mt">{len(pts)}の街の地価　2026年・1年</span>{lab}</div>'
+                 '<p class="lg"><i style="background:#0f5a30"></i>+5%〜<i style="background:#3f9a5e"></i>+2〜5%<i style="background:#a6d3b3"></i>0〜2%<i style="background:#c4c4c4"></i>下がった</p>'
+                 '<p class="src">出どころ：国土交通省・各府県「令和8年地価公示」住宅地の変動率（街ごと）</p></section>')
     # 1 府県ごと（写真）
     pc = []
     for p in PREF:
@@ -212,7 +226,35 @@ def kaitai(path, L, ver, region="関西"):
     tail = re.search(r'<section id="rank".*?</table></div>(.*?)</section>', h, re.S)
     notes = tail.group(1) if tail else ""
     doc = re.sub(r'<a class="dbtn[^"]*"[^>]*>.*?</a>|<button[^>]*>.*?</button>', "", notes + doc, flags=re.S)
-    body = (defs(MAP) + sec("上限が高い市", cards, f"{len(cards)}市", "#kaitai") + calc
+    # 12/17 第2版：締め切りが近い補助（受付中の市の本文から、今日より後でいちばん近い締め切り）。日数は見た時に JS で数え直す
+    import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kaitai"))
+    try:
+        import kigen as KG; DRX = KG._D; today = KG._today()
+    except Exception:
+        DRX = None; today = datetime.date.today()
+    dl = []
+    for nm, st, tx, href in re.findall(r'<div class="kt-hj"><b>([^<]+)</b>(?:<span[^>]*>[^<]*</span>)?<em class="([^"]*)">[^<]*</em><p>(.*?)</p><a href="([^"]+)"', h, re.S):
+        if st or not DRX: continue
+        t = re.sub(r"<[^>]+>", "", tx); fy = today.year if today.month >= 4 else today.year - 1; ds = []
+        for m in DRX.finditer(t):
+            after = t[m.end():m.end() + 8]; before = t[max(0, m.start() - 2):m.start()]
+            if not (re.match(r"[）)]?(まで|が締め切り|が締切|締め切り|締切|必着|が期限)", after) or "〜" in before or "～" in before) or t[m.end():m.end() + 1] in "〜～": continue
+            y, mo, dd = m.group(1), int(m.group(2)), m.group(3)
+            if not 1 <= mo <= 12: continue
+            y = int(y) if y else (fy if mo >= 4 else fy + 1)
+            try: dt = (datetime.date(y + (mo == 12), mo % 12 + 1, 1) - datetime.timedelta(days=1)) if dd.startswith("末") else datetime.date(y, mo, int(dd))
+            except ValueError: continue
+            if dt >= today: ds.append((dt, m.start()))
+        if not ds: continue
+        dt, pos = min(ds)
+        cap = set(re.findall(r"上限\s*([\d,]+万円)", t))  # 上限が1つだけの時だけ書く（制度が2つ・地区で違う時は書かない）
+        if any((d0, n0) == (dt, nm) for d0, n0, *_ in dl): continue
+        dl.append((dt, nm, (f"上限{next(iter(cap))}" if len(cap) == 1 else "上限と条件は市のページで") + ("・ほかの締め切りもあり" if len(ds) > 1 else ""), href))
+    dl.sort()
+    dlc = "".join(f'<a class="dc" href="{E(u)}" target="_blank" rel="noopener" data-d="{d.isoformat()}"><b class="ato">あと<span>{(d - today).days}</span>日</b><span class="dn">{E(n)}　{d.month}/{d.day}まで</span><small>{E(c)}</small></a>' for d, n, c, u in dl[:12])
+    dls = ('<section class="blk"><div class="sh"><h2>締め切りが近い補助</h2><span class="more">受付中だけ</span></div><div class="row">' + dlc + '</div><p class="src">市の公式ページで確かめた本文の締め切り。予算がなくなると早く終わることがあります。</p></section>'
+           '<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".dc[data-d]").forEach(function(a){var d=new Date(a.dataset.d+"T00:00:00"),n=Math.round((d-t)/864e5);if(n<0)a.remove();else a.querySelector(".ato span").textContent=n})})()</script>') if dl else ""
+    body = (defs(MAP) + dls + sec("上限が高い市", cards, f"{len(cards)}市", "#kaitai") + calc
             + f'<div class="doc">{doc}</div>')
     bar = f'<div class="bar"><div><b>うちの場合はいくら？</b><u>無料・書くのは3つだけ</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
     pc = {}
