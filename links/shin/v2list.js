@@ -11,7 +11,7 @@ if(!D.body.dataset.l)cards.forEach(function(c){var s=P(c.dataset.s),e=P(c.datase
 /* 言葉 → チップ（「今週末 無料 京都」など） */
 var KT=D.body.dataset.l==="kaiten",MAP=KT?[[/これから|近日|予定/,"soon"],[/初出店|初上陸|1号店|初/,"first"],[/閉店|閉まる/,"close"],[/開いた|オープンした/,"done"]]:[[/今週末|週末|土日/,"we"],[/無料|タダ|0円/,"free"],[/もうすぐ終わ|まもなく終|最終/,"end"],[/これから|近日/,"soon"]],PF=["大阪","京都","兵庫","奈良","滋賀","和歌山"];
 function match(c){if(c.dataset.gone)return false;
- if(cur!=="all"){if(cur.indexOf("p:")===0){if(c.dataset.p!==cur.slice(2))return false}else if((" "+c.dataset.f+" ").indexOf(" "+cur+" ")<0)return false}
+ if(cur!=="all"){if(cur.indexOf("p:")===0){if(c.dataset.p!==cur.slice(2))return false}else if(cur.indexOf("g:")===0){if(c.dataset.gn!==cur.slice(2))return false}else if((" "+c.dataset.f+" ").indexOf(" "+cur+" ")<0)return false}
  if(G&&c.dataset.k!==G)return false;
  return words.every(function(w){return c.dataset.q.indexOf(w)>=0||c.dataset.p===w})}
 function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(".c",s).forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});s.hidden=!k||(G&&s.dataset.g!==G);var nn=$(".n",s);if(nn)nn.textContent=k;if(!s.hidden)n+=k});

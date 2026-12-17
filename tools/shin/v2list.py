@@ -148,7 +148,7 @@ def gcard(c):
     im = ('<span class="np g-shop" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
     if c.get("img"):  # 絵の上に写真を重ね、読めない時は写真を消して絵を見せる（12/18）
         im += f'<img class="ov" src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">'
-    return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
+    return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-gn="{E(c.get("gn", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
             f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
             f'<h3>{E(c["t"])}</h3><p class="m k">{E(c.get("l1", ""))}</p><p class="m">{E(c.get("l2", ""))}</p></a>')
 
@@ -181,6 +181,37 @@ def render(path, L, ver, page, name, h1, sub, n, chips, secs, pre=""):
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
     return True
+
+
+def _genres():
+    """12/18 手本スレッド「開店にジャンルのチップが無い」：開店の組み立て（関西 tools/kaiten/build.py・関東 scripts/kaiten.py）の GEN・STRONG を ast で読み、同じ決まりで分ける"""
+    import ast
+    here = os.path.dirname(os.path.abspath(__file__))
+    for f in (os.path.join(here, "..", "kaiten", "build.py"), os.path.join(here, "kaiten.py")):
+        if not os.path.exists(f): continue
+        tr = ast.parse(open(f, encoding="utf-8").read()); got = {}
+        for nd in tr.body:
+            if isinstance(nd, ast.Assign) and len(nd.targets) == 1 and getattr(nd.targets[0], "id", "") in ("GEN", "STRONG"):
+                try: got[nd.targets[0].id] = ast.literal_eval(nd.value)
+                except Exception: pass
+        if "GEN" in got: return got.get("STRONG", []), got["GEN"]
+    return [], []
+
+
+_GS, _GG = None, None
+
+
+def kgenre(x):
+    global _GS, _GG
+    if _GG is None: _GS, _GG = _genres()
+    n = x.get("t") or ""; t = n + " " + str(x.get("hk") or "") + " " + str(x.get("ds") or "")
+    for nm, _, w in _GS:
+        if re.search(w, n): return nm
+    if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t): return "服・雑貨"
+    for src in (n, t):
+        for nm, _, w in _GG:
+            if re.search(w, src): return nm
+    return ""
 
 
 def kaiten(path, L, ver, region="関西"):
@@ -218,7 +249,7 @@ def kaiten(path, L, ver, region="関西"):
         badge = f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else ""
         C.append({"href": x["sp"], "t": x["t"], "img": kim(x), "bd": badge, "l1": x.get("d", ""), "l2": city(x),
                   "f": " ".join(f), "p": x.get("p", ""), "k": x.get("w", ""), "s": iso(x), "e": iso(x), "kk": "k",
-                  "q": " ".join(str(x.get(k) or "") for k in ("t", "a", "p", "k", "hk", "bg"))})
+                  "q": " ".join(str(x.get(k) or "") for k in ("t", "a", "p", "k", "hk", "bg")), "gn": kgenre(x)})
     soon = sorted([c for c in C if "soon" in c["f"]], key=lambda c: (not c.get("img"), c["s"]))
     wk = [c for c in soon if "wk" in c["f"]]; later = [c for c in soon if "wk" not in c["f"]]
     done = sorted(sorted([c for c in C if "done" in c["f"]], key=lambda c: c["s"], reverse=True), key=lambda c: not c.get("img"))
@@ -230,6 +261,8 @@ def kaiten(path, L, ver, region="関西"):
     prefs = [p for p in PREF if any(c["p"] == p for c in C)] if region == "関西" else sorted({c["p"] for c in C}, key=lambda p: -sum(1 for c in C if c["p"] == p))
     chips = [("all", "すべて", len(C)), ("soon", "これから", len(soon)), ("first", "初出店など", sum(1 for c in C if "first" in c["f"])), ("done", "開いた", len(done)), ("close", "閉店", len(close))] + \
             [("p:" + p, p, sum(1 for c in C if c["p"] == p)) for p in prefs]
+    gns = sorted({c["gn"] for c in C if c.get("gn")}, key=lambda g: -sum(1 for c in C if c.get("gn") == g))
+    chips += [("g:" + g, g, sum(1 for c in C if c.get("gn") == g)) for g in gns]
     return render(path, L, ver, page, "kaiten", f"{region}の開店・閉店", "公式の発表から", len(C), chips, secs)
 
 
