@@ -99,3 +99,15 @@ body.hasbar{padding-bottom:96px}
 .doc a{color:#17703d;text-decoration:underline;text-underline-offset:2px}
 .bd.off{background:#ebebeb;color:#4a4a4a}
 .blk{padding:20px 0 4px}.bar .go{color:#fff}
+.hero{position:relative;height:260px;background:#ddd}.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hb{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.sheet{position:relative;margin-top:-24px;background:#fff;border-radius:24px 24px 0 0;padding:24px 20px 0}
+.sheet h1{font-size:24px;font-weight:700;line-height:1.35}.sheet .sub{font-size:15px;color:#4a4a4a;margin-top:6px}
+.st3{display:flex;margin:20px 0 4px;border:1px solid #ebebeb;border-radius:16px;padding:14px 0}
+.st3 a{flex:1;text-align:center;border-left:1px solid #ebebeb;padding:0 6px;min-height:44px}.st3 a:first-child{border:0}
+.st3 b{display:block;font-size:17px;font-weight:700;line-height:1.3}.st3 span{display:block;font-size:14px;color:#4a4a4a;margin-top:2px}
+.now{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:18px 0 4px;color:#17703d}.now i{flex:none;width:8px;height:8px;border-radius:50%;background:#17703d}
+.doc .dsec{position:relative;padding-top:8px}.doc .dno{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f4f4f4;font-weight:700;font-size:14px;margin-top:20px}
+.doc .dbtn,.doc .dbtn2{display:block;margin:12px 0;padding:14px 16px;border-radius:12px;border:1px solid #ddd;color:#1a1a1a;text-decoration:none;font-weight:600}.doc .dbtn{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.doc .dbtn small,.doc .dbtn2 small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.sh .more{white-space:nowrap;flex:none}
