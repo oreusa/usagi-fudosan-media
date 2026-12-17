@@ -1537,3 +1537,14 @@ html.pgod:not(.nt) .grid.gx{background:#fafafa;border-radius:24px 24px 0 0;paddi
 html.pgod:not(.nt) .cd .dt .lit,html.pgod:not(.nt) .gx .cd .lit{display:block!important;background:none!important;padding:0!important;margin:0 0 2px!important;border-radius:0!important;font-size:12.5px!important;font-weight:600!important;color:#17703d!important;white-space:normal!important}
 html.pgod:not(.nt) .cd .dt .lit.on::before{content:"● "}
 html.pgod:not(.nt) .cd .dt .lit.off{color:#5f6368!important;font-weight:500!important}
+/* 12/17 19:40 手本スレッドの採点④：一覧ページの頭（雪の空・小さい英字・説明2行）を白地の短い頭に。表紙（#san）は除く */
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) #sora,html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) #sky,html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .lk-hero{display:none!important}
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) body{background:#fff!important}
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .hero{padding-top:8px!important;padding-bottom:4px!important;min-height:0!important;background:none!important}
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .hero>h1.h1t{font-size:28px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;margin:4px 0 4px!important;color:#151515!important}
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .hero>h1.h1t::before{display:none!important}
+html:not(.nt):has(.hero>h1.h1t):not(:has(#san)) .hero>.h1p{font-size:14px!important;color:#5f6368!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px!important}
+/* 12/17 採点③：おでかけ一覧の頭を短く（写真の丸の列をやめ・天気は1行） */
+html.pgod:not(.nt) .knlb,html.pgod:not(.nt) #st{display:none!important}
+html.pgod:not(.nt) #tnk>*:not(style)~*:not(style){display:none!important}
+html.pgod:not(.nt) #tnk{margin:4px 0 2px!important}
