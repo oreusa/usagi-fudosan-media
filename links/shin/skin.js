@@ -147,7 +147,7 @@ function build(){
       var o=top.querySelector(".topsg");if(o)o.outerHTML=h;if(tm&&tm[1]==="machi")cmpTowns(M,id,k)}).catch(show)})();
   var sk=document.createElement("div");sk.className="skc";sk.id="sk";
   sk.innerHTML='<div id="sky" aria-hidden="true"><canvas id="stars"></canvas></div>'+
-   '<nav class="nav" id="nav" aria-label="すぐ移動">'+C.nav.map(function(x){return '<a href="'+x[2]+'"'+((x.length>4?x[4]:here(x[2]))?' class="cur"':'')+'>'+(x[3]||IC[x[1]])+'<span>'+x[0]+'</span></a>'}).join("")+'<button class="mn" id="mnb" aria-label="メニュー"><em></em><span>MENU</span></button></nav>'+
+   '<nav class="nav" id="nav" aria-label="すぐ移動">'+C.nav.map(function(x){return '<a href="'+x[2]+'"'+((x.length>4?x[4]:here(x[2]))?' class="cur" aria-current="page"':'')+'>'+(x[3]||IC[x[1]])+'<span>'+x[0]+'</span></a>'}).join("")+'<button class="mn" id="mnb" aria-label="メニュー"><em></em><span>MENU</span></button></nav>'+
    '<div class="mu" id="mu"><div class="bk"></div><div class="pn"><div class="k">'+C.k+'</div><ol>'+(function(){var k=0;return C.menu.map(function(m){if(m[1]==="#")return '<li class="mg">'+m[0]+'</li>';k++;return '<li><a href="'+m[1]+'"'+((m.length>2?m[2]:here(m[1]))?' class="here"':'')+' style="transition-delay:'+(60+k*30)+'ms"><small>'+(k<10?'0':'')+k+'</small>'+m[0]+'</a></li>'}).join("")})()+
    '</ol><div class="rel">'+C.rel.map(function(r){return '<a href="'+r[1]+'">'+r[0]+'</a>'}).join("")+'</div>'+(KN?_SNH:'')+'</div></div>';
   document.body.appendChild(sk);
