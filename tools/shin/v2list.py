@@ -145,7 +145,7 @@ def kaiten(path, L, ver, region="関西"):
     return render(path, L, ver, page, "kaiten", f"{region}の開店・閉店", "公式の発表から", len(C), chips, secs)
 
 
-def odekake(path, L, ver):
+def odekake(path, L, ver, region="関西"):
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
     m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
@@ -168,7 +168,8 @@ def odekake(path, L, ver):
            "soon": sum(1 for x in items if D(x["s"]) and D(x["s"]) > today)}
     chips = [("all", "すべて"), ("we", "今週末"), ("end", "まもなく終了"), ("free", "無料"), ("soon", "これから")]
     ch = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-c="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}<em>{cnt[k]}</em></button>' for k, t in chips if cnt[k] or k == "all")
-    ch += "".join(f'<button type="button" class="chip" data-c="p:{p}" aria-pressed="false">{p}<em>{sum(1 for x in items if x.get("p") == p)}</em></button>' for p in PREF if any(x.get("p") == p for x in items))
+    _pf = PREF if region == "関西" else sorted({x.get("p") for x in items if x.get("p")}, key=lambda p: -sum(1 for x in items if x.get("p") == p))
+    ch += "".join(f'<button type="button" class="chip" data-c="p:{p}" aria-pressed="false">{p}<em>{sum(1 for x in items if x.get("p") == p)}</em></button>' for p in _pf if any(x.get("p") == p for x in items))
     secs = ""
     lab = dict(GEN)
     order = sorted({x["k"] for x in items}, key=lambda k: -sum(1 for x in items if x["k"] == k))
@@ -177,10 +178,10 @@ def odekake(path, L, ver):
         secs += (f'<section class="sec" data-g="{E(k)}"><div class="sh"><h2>{E(lab.get(k, "そのほか"))}</h2><a href="?g={E(k)}" class="more" data-g="{E(k)}"><span class="n">{len(g)}</span>件 '
                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
                  f'<div class="row">{"".join(card(x, today) for x in g)}</div></section>')
-    h1 = "関西のおでかけ"
+    h1 = region + "のおでかけ"
     top = ('<div class="top"><button type="button" class="sp" id="q" aria-label="言葉で探す">'
            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
-           f'<span class="q"><b>{h1}</b><small><span id="qn">{len(items)}</span>件 · いつでも · 府県すべて</small></span></button>'
+           f'<span class="q"><b>{h1}</b><small><span id="qn">{len(items)}</span>件 · いつでも · {"府県" if region == "関西" else "都県"}すべて</small></span></button>'
            f'<div class="sf" hidden><input type="search" id="qi" placeholder="例：今週末 無料 イルミ 京都" enterkeyhint="search" aria-label="言葉で探す"><button type="button" id="qx">閉じる</button></div>'
            f'<div class="chips" role="toolbar" aria-label="絞り込み">{ch}</div></div>')
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
