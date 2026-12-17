@@ -69,3 +69,31 @@ body.v2l{font-family:"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",system-ui
 .tab{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 4px 8px;font-size:12px;color:#5c5c5c;border-bottom:2px solid transparent;min-height:52px}
 .tab.on{color:#1a1a1a;font-weight:600;border-color:#1a1a1a}
 .v2c a.sp{color:#1a1a1a}
+/* 12/17 不動産・おかいもの v2（tools/shin/v2fudo.py） */
+.ph.mp{background:#f3f4f1}.ph.mp svg.mpv{position:absolute;inset:0;width:100%;height:100%}
+.rk{position:absolute;left:10px;bottom:8px;font:700 22px/1 system-ui,sans-serif;color:#1a1a1a}
+.bd b{font-weight:700}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 20px 4px;padding:18px 20px;border-radius:16px;background:#1a1a1a;color:#fff;min-height:64px}
+.cta b{display:block;font-size:16px;font-weight:650}.cta small{display:block;font-size:14px;color:#d6d6d6;margin-top:2px}
+.src{margin:28px 20px 0;font-size:13px;color:#4a4a4a;line-height:1.7}
+.bar{position:fixed;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #ebebeb;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 8px;z-index:9}
+.bar b{display:block;font-size:16px;font-weight:700}.bar u{font-size:14px;color:#1a1a1a}
+.go{flex:none;height:48px;padding:0 22px;border-radius:12px;background:#1a1a1a;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center}
+body.hasbar{padding-bottom:96px}
+.seg{display:flex;background:#f4f4f4;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:none;font:inherit;font-size:14px;color:#4a4a4a}
+.seg button.on{background:#fff;color:#1a1a1a;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.calc{margin:0 20px;border:1px solid #e6e6e6;border-radius:16px;padding:16px}
+.calc .big{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-top:14px}.calc .big small{font-size:15px;font-weight:600;margin-left:2px}
+.calc p{font-size:14px;color:#4a4a4a}
+.tb{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tb button{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1px solid #ddd;background:#fff;font:inherit;font-size:14px}
+.tb button.on{border:2px solid #1a1a1a;font-weight:600}
+.ls{padding:0 20px}.ls a{display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid #ebebeb}
+.ls i{flex:none;width:32px;height:32px;border-radius:50%;background:#f4f4f4;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.ls b{display:block;font-size:15px;font-weight:600}.ls small{display:block;font-size:14px;color:#4a4a4a}.ls div{flex:1;min-width:0}
+.doc{padding:8px 20px 0}.doc h2{font-size:20px;font-weight:650;margin:28px 0 10px}.doc h3{font-size:16px;font-weight:650;margin:18px 0 6px}
+.doc p,.doc li{font-size:15px;line-height:1.8;color:#333}.doc ul,.doc ol{padding-left:1.3em}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.doc th,.doc td{border-bottom:1px solid #ebebeb;padding:8px 6px;text-align:left;vertical-align:top}
+.doc details{border-bottom:1px solid #ebebeb}.doc summary{min-height:52px;display:flex;align-items:center;font-size:15px;font-weight:600;cursor:pointer}
+.doc a{color:#17703d;text-decoration:underline;text-underline-offset:2px}
