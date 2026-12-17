@@ -248,3 +248,8 @@ if __name__ == "__main__":
             print("v2 不動産：", v2fudo.run(L, lambda f: ver(L, f)))
         except Exception as ex:
             print("v2 不動産 できなかった", repr(ex))
+        try:  # 12/17 季節 v2（tools/shin/v2kisetsu.py・まずクリスマス）
+            import v2kisetsu
+            print("v2 季節：", v2kisetsu.run(L, lambda f: ver(L, f)))
+        except Exception as ex:
+            print("v2 季節 できなかった", repr(ex))
