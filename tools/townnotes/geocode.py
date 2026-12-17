@@ -31,6 +31,7 @@ for _f in ('links/shin/koyo.html', 'links/shin/illumination.html', 'links/shin/o
                     '<div class="t">' + html.escape(_x.get('t', '')) + '</div><div class="m">' + html.escape(_x.get('a', '')) + '｜' + html.escape(_x.get('v', '')) + '</div></a>')
     except Exception as e:
         print('新しい土台のカードは読めず', _f, e)
+CHOU = [(34.6863, 135.52), (35.0212, 135.7556), (34.69126, 135.18308), (34.6851, 135.8329), (35.0045, 135.8686), (34.226, 135.1675)]  # 大阪府庁・京都府庁・兵庫県庁・奈良県庁・滋賀県庁・和歌山県庁
 old = json.load(open(OUT)) if os.path.exists(OUT) else {}
 res = {}
 for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', src, re.S):
@@ -61,6 +62,8 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', src, re.S):
     for kind, fn, q in tries:
         if not q: continue
         r = fn(q)
+        # 12/17 夜 C-3：市町村が分からない時「兵庫」で引くと兵庫県庁（神戸）が返り、丹波の催しが神戸の場所になっていた → 府県庁に落ちた答えは使わない（言葉に「庁」が無ければ）
+        if r and '庁' not in q and any(abs(r[0] - a) < (0.0015 if kind == 'city' else 0.0004) and abs(r[1] - b) < (0.0015 if kind == 'city' else 0.0004) for a, b in CHOU): print('府県庁の場所なので外した', title, q, r); continue
         if r and ok(pref, *r) and (kind == 'city' or near(r)): got = [round(r[0], 5), round(r[1], 5), kind]; break
         if r and ok(pref, *r): print('遠すぎて外した', title, q, r)
     res[title] = got or [None, None, 'none']
