@@ -176,13 +176,22 @@ def kaiten(path, L, ver, region="関西"):
     return render(path, L, ver, page, "kaiten", f"{region}の開店・閉店", "公式の発表から", len(C), chips, secs)
 
 
+def dupe(L, o):
+    """12/18 同じ催しの2枚目（1件ページの canonical が別の /o/ を指す＝SAME）は一覧に出さない（夜の UI/UX 調べ：上野スカイブリッジが2枚・宿の距離が違う）"""
+    f = os.path.join(L, "o", o + ".html")
+    try: h = open(f, encoding="utf-8").read(6000)
+    except OSError: return False
+    m = re.search(r'<link rel="canonical" href="[^"]*/o/([0-9a-f]+)"', h)
+    return bool(m and m.group(1) != o)
+
+
 def odekake(path, L, ver, region="関西"):
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
     m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
     if not m: return False
     d = json.loads(m.group(1)); today = datetime.date.today()
-    items = [x for x in d.get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today]
+    items = [x for x in d.get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today and not dupe(L, x["o"])]
     if len(items) < 20: return False
     old = os.path.join(L, "shin", "_old", "odekake.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
