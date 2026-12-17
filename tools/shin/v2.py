@@ -222,7 +222,15 @@ if __name__ == "__main__":
             except Exception as ex:
                 print("v2 できなかった", d, f, repr(ex))
     print("v2 1件ページ：", n)
-    # 一覧（おでかけ）：tools/shin/v2list.py
+    # 一覧（おでかけ・開店）：tools/shin/v2list.py（関東は site/odekake.html・site/kaiten.html）
+    if flat:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import v2list
+            print("v2 一覧 おでかけ（関東）：", v2list.odekake(os.path.join(L, "odekake.html"), L, lambda f: ver(L, f), "関東"))
+            print("v2 一覧 開店（関東）：", v2list.kaiten(os.path.join(L, "kaiten.html"), L, lambda f: ver(L, f), "関東"))
+        except Exception as ex:
+            print("v2 一覧 できなかった", repr(ex))
     if not flat:
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
