@@ -3,9 +3,9 @@
  "types": [
   {
    "type": "入口",
-   "ext7": 4,
+   "ext7": 5,
    "ext_prev7": 13,
-   "views7": 35
+   "views7": 36
   },
   {
    "type": "おでかけ",
