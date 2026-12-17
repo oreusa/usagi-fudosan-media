@@ -1,6 +1,7 @@
 /* 新しいHP：関西おでかけ。役目＝行きたい所がすぐ見つかる。こだわり＝ストーリー・写真・扇のカード。 */
 (function(){
 "use strict";
+document.documentElement.classList.add("pgod");/* 12/17 一覧の手本（東京アートビート）の CSS は shin.css の html.pgod */
 var S_=window.SHIN,$=S_.$,$$=S_.$$,el=S_.el,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,dd=S_.dd,RM=S_.RM,D=S_.data;
 var dow=dd(TD).getUTCDay(),SAT=new Date(dd(TD).getTime()+((6-dow+7)%7)*864e5).toISOString().slice(0,10),SUN=new Date(dd(SAT).getTime()+864e5).toISOString().slice(0,10);
 if(dow===0){SAT=TD;SUN=TD}
