@@ -7,6 +7,40 @@ try:
 except ImportError:
     from shin_yari import sell_cfg  # 関東 scripts/shin_yari.py
 
+# 12/17 夜 C-3：「12/12・13・19・20・24の5日だけ」の催しを、間の日にも「きょう開いている」と出していた → 飛び飛びの日を読んで、その日だけにする
+_TS = None
+def _tsuika():
+    global _TS
+    if _TS is None:
+        _TS = {}
+        for f in ('tools/yoru_tsuika.json', 'scripts/yoru_tsuika.json'):
+            try:
+                d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', f), encoding='utf-8'))
+                for v in (d if isinstance(d, list) else [v for vs in d.values() if isinstance(vs, list) for v in vs]):
+                    if isinstance(v, dict) and v.get('name'): _TS[re.sub(r'\s+', '', v['name'])] = v
+            except Exception: pass
+    return _TS
+_DAYS = re.compile(r'((?:\d{1,2}/)?\d{1,2}(?:日)?(?:\s*[・、,]\s*(?:\d{1,2}/)?\d{1,2}(?:日)?){1,12})\s*(?:の\s*\d+\s*日)?\s*(?:だけ|のみ|限定)')
+def tobi(x, TD):
+    """飛び飛びの開催日が書いてあれば、TD（YYYY-MM-DD）がその日か。書いていなければ None"""
+    # 夜の FAQ で「毎日開催？」「〜以降に出る日は？」の答えが日の並び＋だけ／のみ の時だけ（ショー・入場料・時間の FAQ は催し全体の日ではない）
+    m = None
+    for q, a in (_tsuika().get(re.sub(r'\s+', '', x.get('t', '')), {}).get('faq') or []):
+        if re.search(r'毎日|開催|出る日|やっている|会える日|やる日', q) and not re.search(r'ショー|入場料|料金|階段|何時|点灯|時間', q):
+            m = re.match(r'\s*(?:\d{4}年)?\s*(?:土日の|週末の)?\s*' + _DAYS.pattern, a)
+            if m: break
+    if not m: return None
+    y, mo = int(TD[:4]), None; ds = set()
+    for tok in re.split(r'[・、,]', m.group(1)):
+        tok = tok.strip().rstrip('日')
+        if '/' in tok: mo, d = map(int, tok.split('/'))
+        elif mo: d = int(tok)
+        else: return None
+        if not (1 <= mo <= 12 and 1 <= d <= 31): return None
+        yy = y + (1 if mo < int(TD[5:7]) - 6 else 0) - (1 if mo > int(TD[5:7]) + 6 else 0)
+        ds.add(f'{yy:04d}-{mo:02d}-{d:02d}')
+    return TD in ds if len(ds) >= 2 else None
+
 PREFS = ['大阪', '京都', '兵庫', '奈良', '滋賀', '和歌山']
 EMO = re.compile('[\U0001F000-\U0001FAFF☀-➿️⛩]+')
 ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n in [
@@ -193,6 +227,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     for src in (items, il, ky):
         for x in src:
             if not x.get('xy') or x['s'] > TD or x['e'] < TD: continue
+            if tobi(x, TD) is False: continue
             k = norm(x['t'])
             # 12/16 夜の UI/UX：ENLIGHTENMENT JAPAN が名前違いで2件（公式URL・会期が同じ）→ 公式URL＋会期でも同じ催しとみなす
             k2 = (x.get('u') or '', x['s'], x['e'])
@@ -349,7 +384,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         def dj(name):
             t = open(os.path.join(L, 'shin', name + '.html'), encoding='utf-8').read()
             return json.loads(html.unescape(re.search(r'id="d" type="application/json">(.*?)</script>', t, re.S).group(1)).replace('<\\/', '</'))
-        now = [x for x in items if x['s'] <= TD <= x['e']]
+        now = [x for x in items if x['s'] <= TD <= x['e'] and tobi(x, TD) is not False]
         pc = {p: sum(1 for x in now if x['p'] == p) for p in PREFS}
         ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im')]  # 11/21 表紙の顔：中身に合う・きれいな写真を先に
         top, used = [], set()
