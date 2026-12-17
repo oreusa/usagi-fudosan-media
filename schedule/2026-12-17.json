@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-17",
+  "slot": "s2",
+  "time": "10:00",
+  "type": "dekiru",
+  "threads_text": "八尾市光町2-3 アリオ八尾3階・近鉄八尾駅約5分に、「飯・汁・魚 みつぼしや アリオ八尾店」が12月23日（水）にオープンします。\n焼き魚・ごはん・汁物の定食。\n時間は11:00〜22:00、LO21:30です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "飯・汁・魚 みつぼしや アリオ八尾店（大阪府八尾市光町2-3 アリオ八尾3階・近鉄八尾駅約5分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261223-0a90ec?f=th-dekiru-1217s2"
+  ],
+  "x_text": "八尾・光町に「飯・汁・魚 みつぼしや アリオ八尾店」が12/23（水）オープン\n焼き魚・ごはん・汁物の定食\n11:00〜22:00、LO21:30\n開いたら、何を頼んでみたいですか？\n#八尾",
+  "x_thread": [
+   "飯・汁・魚 みつぼしや アリオ八尾店のお知らせです（12/17時点）\nhttps://prtimes.jp/main/html/rd/p/000000057.000033002.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261223-0a90ec?f=x-sokuhou-1217s2"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1217-2.jpg",
+  "image_alt": "八尾市光町2-3 アリオ八尾3階・近鉄八尾駅約5分に、「飯・汁・魚 みつぼしや アリオ八尾店」が12月23日（水）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-17",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
