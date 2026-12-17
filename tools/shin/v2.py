@@ -60,6 +60,18 @@ def dates_of(page, osp):
         return None, None
 
 
+def ampm(t):
+    """12/17 手本スレッド：「PM2:00〜PM11:00」が数の箱で「2:00〜PM11:」と崩れていた → 24時間の形に"""
+    def f(m):
+        h = int(m.group(2)) % 12 + (12 if m.group(1) in ("PM", "午後") else 0)
+        return f"{h}:{m.group(3)}"
+    t = re.sub(r"(AM|PM|午前|午後)\s*(\d{1,2})[:：](\d\d)", f, t)
+    def g(m):
+        h = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
+        return f"{h}:{m.group(2)}"
+    return re.sub(r"(\d{1,2})[:：](\d\d)\s*(AM|PM)", g, t)
+
+
 def pick(rows, keys):
     for k, v in rows:
         if any(re.search(x, k) for x in keys): return k, v
@@ -92,7 +104,7 @@ def boxes(kind, rows, s, e, today, osp):
     # 3つ目：時間
     k, v = pick(rows, [r"時間", r"点灯", r"開館", r"営業"])
     if v:
-        t = tx(v); m = re.search(r"\d{1,2}:\d\d\s*[〜~～-]\s*\d{1,2}:\d\d", t) or re.search(r"\d{1,2}:\d\d[^、。・（(]{0,6}", t)
+        t = ampm(tx(v)); m = re.search(r"\d{1,2}:\d\d\s*[〜~～-]\s*\d{1,2}:\d\d", t) or re.search(r"\d{1,2}:\d\d[^、。・（(]{0,6}", t)
         if m:
             rest = re.split(r"[（(、。]", tx(t.replace(m.group(0), "", 1)).strip("（）()・、。 "))[0].strip("・ ")
             B.append((re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜"), (rest[:10] if rest else k), ""))
@@ -152,7 +164,8 @@ def convert(path, L, rel, kind):
     B = boxes(kind, rows, s, e, today, osp)
     st = status(kind, s, e, today, rows)
     used = {"いまは"}
-    dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{v}</dd></div>' for k, v in rows if k not in used)
+    # 12/17 手本スレッド：「入場 公式で確認」のように中身の無い行は表に出さない（確かめてほしい所は下の一文 dnbx に出る）
+    dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{v}</dd></div>' for k, v in rows if k not in used and not re.fullmatch(r"(公式で確認|確認中|未定|ー|-)", tx(v)))
 
     # 下の段（近くの宿・近くの店など）はそのまま中身を使い、見た目だけ v2.css で
     rest = re.sub(r'<div class="tmap(?! smap)[^"]*">.*?</div>', "", rest, flags=re.S)
@@ -207,3 +220,11 @@ if __name__ == "__main__":
             except Exception as ex:
                 print("v2 できなかった", d, f, repr(ex))
     print("v2 1件ページ：", n)
+    # 一覧（おでかけ）：tools/shin/v2list.py
+    if not flat:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import v2list
+            print("v2 一覧 おでかけ：", v2list.odekake(os.path.join(L, "shin", "odekake.html"), L, lambda f: ver(L, f)))
+        except Exception as ex:
+            print("v2 一覧 できなかった", repr(ex))
