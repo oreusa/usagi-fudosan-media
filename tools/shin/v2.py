@@ -241,3 +241,8 @@ if __name__ == "__main__":
             print("v2 表紙：", v2list.cover(os.path.join(L, "shin", "cover.html"), L, lambda f: ver(L, f), "関西", os.path.join(L, "shin", "odekake.html"), os.path.join(L, "shin", "kaiten.html")))
         except Exception as ex:
             print("v2 一覧 できなかった", repr(ex))
+        try:  # 12/17 不動産・おかいもの v2（tools/shin/v2fudo.py）
+            import v2fudo
+            print("v2 不動産：", v2fudo.run(L, lambda f: ver(L, f)))
+        except Exception as ex:
+            print("v2 不動産 できなかった", repr(ex))
