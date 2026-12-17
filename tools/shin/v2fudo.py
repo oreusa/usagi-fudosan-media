@@ -142,9 +142,67 @@ def ie(path, L, ver, region="関西"):
 
 def run(L, ver):
     out = {}
-    for nm, fn in (("ie", ie),):
+    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai)):
         try:
             out[nm] = fn(os.path.join(L, "shin", nm + ".html"), L, ver)
         except Exception as e:
             out[nm] = "×" + repr(e)[:120]
+    return out
+
+
+def _lab(L):
+    try:
+        m = json.load(open(os.path.join(L, "shin", "map.json"), encoding="utf-8"))
+    except Exception:
+        return {}, {}
+    lab = {}
+    for n, x, y, p, *_ in m["lab"]:
+        lab.setdefault((n, p), (x, y)); lab.setdefault((n, ""), (x, y))
+    return m, lab
+
+
+def kaitai(path, L, ver, region="関西"):
+    """解体の補助金ランキング（/kaitai-ranking ← shin/kaitai-ranking.html）"""
+    if not os.path.exists(path): return False
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    d = _data(page); h = d.get("html") or ""
+    MAP, lab = _lab(L)
+    rows = re.findall(r'<tr data-p="([^"]+)"><th>(\d+)位</th><td><a href="([^"]+)"[^>]*>([^<]+)</a><small[^>]*>([^<]*)</small>.*?</td><td><b>([^<]+)</b>(?:<small[^>]*>([^<]*)</small>)?</td></tr>', h, re.S)
+    if len(rows) < 10 or not MAP: return False
+    cards = []
+    for pf, rk, href, n, sm, amt, note in rows:
+        p = pf[:-1] if pf[-1] in "府県" else pf
+        CEN = {"大阪市": ("中央区", "大阪"), "京都市": ("中京区", "京都"), "神戸市": ("中央区", "兵庫"), "堺市": ("堺区", "大阪")}
+        xy0 = lab.get((n, p)) or lab.get(CEN.get(n, ("", ""))) or lab.get((n, ""))
+        if not xy0: continue
+        end = "受付終了" in sm
+        c = card(href, n, sm.replace("・", " · "), note or "条件は市のページで", amt, mp=(xy0[0], xy0[1], 60), rk=int(rk), p=p, q=f"{n} {pf} {note}", kk="ie")
+        if end: c = c.replace('<span class="bd">', '<span class="bd off">', 1)
+        cards.append(c)
+    R = re.search(r'var R=(\{.*?\}),K=', d.get("js") or "")
+    R = json.loads(R.group(1)) if R else {"wood": [3, 5, "木造"], "steel": [4, 7, "鉄骨造"], "rc": [6, 8, "鉄筋コンクリート造"]}
+    go = re.search(r'id="kt-go" href="([^"]+)"', h); go = html.unescape(go.group(1)) if go else "/moushikomi?lite=1"
+    calc = ('<section class="blk"><div class="sh"><h2>30秒で費用の目安</h2><a href="#kaitai" class="more">くわしく ' + CHEV + '</a></div>'
+            '<div class="calc" id="kc" data-r="' + E(json.dumps(R, ensure_ascii=False)) + '"><div class="seg" role="group" aria-label="建物の種類">'
+            + "".join(f'<button type="button" data-k="{k}"{" class=on" if k == "wood" else ""}>{E(v[2].replace("鉄筋コンクリート造", "鉄筋"))}</button>' for k, v in R.items())
+            + '</div><div class="tb" role="group" aria-label="広さ">' + "".join(f'<button type="button" data-v="{v}"{" class=on" if v == 30 else ""}>{v}坪</button>' for v in (20, 25, 30, 35, 40, 50))
+            + f'</div><div class="big" aria-live="polite"><span id="kv">{R["wood"][0] * 30}万〜{R["wood"][1] * 30}</span><small>万円</small></div><p id="kl">木造30坪・建物だけの目安。塀・庭木・荷物は別</p></div></section>'
+            '<script>(function(){var k=document.getElementById("kc"),R=JSON.parse(k.dataset.r),t="wood",v=30;function d(){k.querySelector("#kv").textContent=(R[t][0]*v)+"万〜"+(R[t][1]*v);k.querySelector("#kl").textContent=R[t][2]+v+"坪・建物だけの目安。塀・庭木・荷物は別";'
+            'k.querySelectorAll(".seg button").forEach(function(b){b.classList.toggle("on",b.dataset.k===t)});k.querySelectorAll(".tb button").forEach(function(b){b.classList.toggle("on",+b.dataset.v===v)})}'
+            'k.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.k)t=b.dataset.k;if(b.dataset.v)v=+b.dataset.v;d()})})()</script>')
+    # 読み物（費用・補助の中身・片付け・順番）は前の中身をそのまま v2 の字で
+    i = h.find('<section id="kaitai"'); doc = h[i:] if i > 0 else ""
+    tail = re.search(r'<section id="rank".*?</table></div>(.*?)</section>', h, re.S)
+    notes = tail.group(1) if tail else ""
+    doc = re.sub(r'<a class="dbtn[^"]*"[^>]*>.*?</a>|<button[^>]*>.*?</button>', "", notes + doc, flags=re.S)
+    body = (defs(MAP) + sec("上限が高い市", cards, f"{len(cards)}市", "#kaitai") + calc
+            + f'<div class="doc">{doc}</div>')
+    bar = f'<div class="bar"><div><b>うちの場合はいくら？</b><u>無料・書くのは3つだけ</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
+    pc = {}
+    for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
+    chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]
+    out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市 · 公式で確かめた上限額", chips, body, bar=bar)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
+    open(path, "w", encoding="utf-8").write(s)
     return out

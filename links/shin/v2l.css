@@ -97,3 +97,5 @@ body.hasbar{padding-bottom:96px}
 .doc table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.doc th,.doc td{border-bottom:1px solid #ebebeb;padding:8px 6px;text-align:left;vertical-align:top}
 .doc details{border-bottom:1px solid #ebebeb}.doc summary{min-height:52px;display:flex;align-items:center;font-size:15px;font-weight:600;cursor:pointer}
 .doc a{color:#17703d;text-decoration:underline;text-underline-offset:2px}
+.bd.off{background:#ebebeb;color:#4a4a4a}
+.blk{padding:20px 0 4px}.bar .go{color:#fff}
