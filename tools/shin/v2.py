@@ -121,6 +121,8 @@ def boxes(kind, rows, s, e, today, osp):
         if m:
             rest = re.split(r"[（(、。]", tx(t.replace(m.group(0), "", 1)).strip("（）()・、。 "))[0].strip("・ ")
             if re.match(r"\d{1,2}/\d{1,2}|\d{4}/", rest or ""): rest = ""  # 12/18「10/31～2027」と日付の切れはしが札の下に出ていた
+            # 12/18 手本 recheck5：足立 光の祭典「元渕江公園は12/25まで」を10字で切り「元渕江公園は12/2」と読めた → 数字の途中では切らない。時間が2つ以上ある時は「会場・日で違う」
+            if rest and len(rest) > 10 and re.search(r"\d", rest[8:12]): rest = "会場・日で違う" if len(re.findall(r"\d{1,2}:\d\d\s*[〜~～-]", t)) >= 2 else ""
             B.append((re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜"), (rest[:10] if rest else k), ""))
     return B[:3]
 

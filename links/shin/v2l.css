@@ -220,3 +220,8 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .sec.big1 .ph{aspect-ratio:16/10;border-radius:20px}
 .sec.big1 h3{font-size:20px;line-height:1.35;-webkit-line-clamp:2}
 .sec.big1 .m{font-size:14px}
+
+/* 12/18 伏せ採点：大きなカードの題と場所の行が詰まる */
+.sec.big1 .m.k{margin:12px 0 6px}
+.sec.big1 h3{margin:0 0 8px}
+.sec.big1 h3+.m{margin-top:0;color:#5f6368}

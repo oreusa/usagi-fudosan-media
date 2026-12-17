@@ -364,6 +364,8 @@ def cmp_shop(c, o):
         if oo and o.get("u") is not None:
             m = min(oo, key=lambda x: x["u"]); uu = f'{m["u"]:.1f}円' if m["u"] < 10 else f'{round(m["u"]):,}円'
             return f"{w}の値段（{m.get('w')}のいちばん安い物は{uu}）"
+        # 12/18 手本 recheck5：食洗機用洗剤は楽天だけで、もう片方を書いていなかった → 取れていない事をそのまま書く（「無い」とは言わない）
+        if w in ("楽天", "Yahoo!"): return f"{w}の値段（{'Yahoo!' if w == '楽天' else '楽天'}は比べる品がまだ取れていない）"
         return f"{w}の値段"
     m = min(oth, key=lambda x: x["u"])
     if m["u"] <= o["u"]: return f"{w}と{m.get('w')}が同じ値段"
