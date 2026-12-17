@@ -192,12 +192,13 @@ def convert(path, L, rel, kind):
 
 
 if __name__ == "__main__":
-    L = sys.argv[1] if len(sys.argv) > 1 else "links"
+    L = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "links"
     if os.environ.get("TN_V2") == "0":
         print("v2：止めている（TN_V2=0）"); sys.exit(0)
     n = {}
+    flat = "--flat" in sys.argv  # 関東（akari site/）は 1件が site/o・site/kaiten にある
     for d, kind in DIRS.items():
-        dd = os.path.join(L, "shin", d)
+        dd = os.path.join(L, d) if flat else os.path.join(L, "shin", d)
         if not os.path.isdir(dd): continue
         for f in sorted(os.listdir(dd)):
             if not f.endswith(".html"): continue
