@@ -322,10 +322,10 @@ def uru(path, L, ver, region="関西"):
             '<a class="hb" href="/fudosan-list" aria-label="家と土地へ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>'
             f'<div class="sheet"><h1>家を売る前に</h1><p class="sub">{region}{len(IE)}の街の、実際に売れた値段から</p>'
             f'<div class="st3"><a href="#towns"><b>1</b><span>相場を見る</span></a><a href="/ikura"><b>2</b><span>30秒で目安</span></a><a href="{E(go)}"><b>3</b><span>無料で聞く</span></a></div>'
-            '<p class="now"><i></i>売るか決めていなくても大丈夫・名字だけでOK</p></div>')
+            '<p class="now"><i></i>売るか決めていなくても大丈夫・お名前は任意</p></div>')
     doc = re.sub(r'<input [^>]*>|<div id="tqo"></div>', "", h)
     body = defs(MAP) + answer(L, "uru") + '<div id="towns"></div>' + sec("あなたの街の売れた値段", cards, f"{len(IE)}の街", "/fudosan-list") + f'<div class="doc">{doc}</div>'
-    bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・名字だけでOK・約1分</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
+    bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・書くのは3つだけ・約1分</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
     out = render(path, L, ver, "uru", page, "家を売る前に", "", [], body, bar=bar, hero=hero)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar nohead"', 1)
     open(path, "w", encoding="utf-8").write(s)
