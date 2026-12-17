@@ -1,5 +1,2 @@
-# 12/17 18:25 12/19 の声を夜の台本見直しで直した
+# 12/17 21:20 神戸の声2（数を外した）
 tools/voice/kobe-1219.json
-tools/voice/kobe-1219x.json
-tools/voice/odaiba-1219.json
-tools/voice/odaiba-1219x.json
