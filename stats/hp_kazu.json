@@ -6829,14 +6829,13 @@
 "_nosm": [],
 "関東": {
 "dirs": {
-"christmas": 30,
-"hatsumode": 14,
-"hatsuuri": 54,
-"kaiten": 568,
-"kawaru": 3,
-"nenmatsu": 30,
-"o": 279,
-"toshikoshi": 17
+"christmas": 18,
+"hatsumode": 4,
+"hatsuuri": 8,
+"kaiten": 443,
+"nenmatsu": 9,
+"o": 230,
+"toshikoshi": 1
 },
 "pages": {
 "/akiya-ranking": {
@@ -6917,7 +6916,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 218
+"n": 215
 },
 "/jikka": {
 "k": "tw",
@@ -6971,11 +6970,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/kaiten-week": {
 "k": "items",
-"n": 74
+"n": 76
 },
 "/kawaru": {
 "k": "items",
@@ -6992,39 +6991,39 @@
 "/nesage": {
 "at": "2026-12-17",
 "k": "rows",
-"n": 246
+"n": 247
 },
 "/odekake": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 213
+"n": 216
 },
 "/okaimono": {
 "at": "2026-12-17",
@@ -7119,7 +7118,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 131
+"n": 134
 },
 "/toshikoshi": {
 "k": "items",
@@ -7127,19 +7126,19 @@
 },
 "/uru": {}
 },
-"sitemap": 1160
+"sitemap": 878
 },
 "関西": {
 "dirs": {
-"christmas": 24,
-"hatsumode": 24,
-"hatsuuri": 187,
+"christmas": 11,
+"hatsumode": 12,
+"hatsuuri": 5,
 "jikka": 1,
-"kaiten": 222,
-"kawaru": 5,
-"nenmatsu": 28,
-"o": 213,
-"toshikoshi": 17
+"kaiten": 58,
+"kawaru": 1,
+"nenmatsu": 4,
+"o": 88,
+"toshikoshi": 11
 },
 "pages": {
 "/akiya-ranking": {
@@ -7148,7 +7147,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 190
+"n": 183
 },
 "/chika-kansai": {
 "k": "rows",
@@ -7216,7 +7215,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 128
+"n": 120
 },
 "/jikka": {
 "k": "tw",
@@ -7269,11 +7268,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 336
+"n": 341
 },
 "/kaiten-week": {
 "k": "items",
-"n": 31
+"n": 33
 },
 "/kawaru": {
 "k": "items",
@@ -7370,7 +7369,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 835
+"sitemap": 305
 }
 }
 }
