@@ -1,14 +1,14 @@
-# リンクの確かめ（2026-12-17 18:01 JST・2735件・HPの全ページ）
+# リンクの確かめ（2026-12-17 18:11 JST・2735件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 29／1・おでかけ 1051／5・ほか 717／25
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 29／1・おでかけ 1051／4・ほか 717／26
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 京都 日本画新展 2027（links/index.html）TimeoutError https://ja.kyoto.travel/event/single.php?event_id=5661
-- ✗ [おでかけ] 第61回 京の冬の旅（links/index.html）TimeoutError https://ja.kyoto.travel/specialopening/winter/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/7f9a9651.html）503 https://www.kobe-port-tower.com/info/moomin/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
