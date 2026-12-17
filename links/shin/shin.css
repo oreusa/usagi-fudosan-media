@@ -1532,3 +1532,8 @@ html:not(.nt) .gx .cd .dt{color:#1f8a4c!important}
 /* 12/17 使いやすさくらべ（Apple・Pinterest は12px未満0）：小さすぎる字を12px以上に。英字の見出しは字間で同じ見た目 */
 .brand b,.soe,.son,html.s3 .sod .son{font-size:12px!important;letter-spacing:.18em!important}
 .nxsi small,.lb span,.lb .g,.lb .lt,.kph figcaption,.kph figcaption a,.mph-k figcaption,.top1 figcaption{font-size:12px!important}
+/* 12/17 19:30 見やすさ（手本スレッドの見直し）：①ジャンルの段を空の絵から離し #fafafa の面に ②点灯の札を緑の文字1行に（色を3つにしない） */
+html.pgod:not(.nt) .grid.gx{background:#fafafa;border-radius:24px 24px 0 0;padding-top:20px;position:relative;z-index:1}
+html.pgod:not(.nt) .cd .dt .lit,html.pgod:not(.nt) .gx .cd .lit{display:block!important;background:none!important;padding:0!important;margin:0 0 2px!important;border-radius:0!important;font-size:12.5px!important;font-weight:600!important;color:#1f8a4c!important;white-space:normal!important}
+html.pgod:not(.nt) .cd .dt .lit.on::before{content:"● "}
+html.pgod:not(.nt) .cd .dt .lit.off{color:rgba(21,21,21,.52)!important;font-weight:500!important}
