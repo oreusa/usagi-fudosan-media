@@ -1568,3 +1568,9 @@ html.nx-kt:not(.nt) .kcal .kd[aria-pressed=true] *{color:#fff!important}
 html.nx-kt:not(.nt) .krw{display:grid!important;grid-template-columns:84px minmax(0,1fr) 12px!important}
 html.nx-kt:not(.nt) .krw .kth.nxkt{--gc:#9aa0a6!important}
 html.nx-kt:not(.nt) .krw .kth.nxkt svg path{fill:#9aa0a6!important}
+/* 12/17 採点②：家と土地の棒は黒1色の細い棒（数字だけ緑／灰）・押す所を44px に */
+html.nx-ie:not(.nt) .pbb{height:4px!important;background:#ececef!important;border-radius:2px!important}
+html.nx-ie:not(.nt) .pbb i{background:#222!important;height:4px!important;border-radius:2px!important;box-shadow:none!important}
+html.nx-ie:not(.nt) .pbr b:not(.up){color:#5f6368!important}
+html.nx-ie:not(.nt) .nxmt button{min-height:44px!important}
+html.nx-ie:not(.nt) .seg button{min-height:44px!important}
