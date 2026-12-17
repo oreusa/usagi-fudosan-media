@@ -855,11 +855,12 @@ def quick_next(x, near):
     except Exception:
         sb, sc = [], []
     ok = {id(y) for y in SP}
-    pick = [y for y in (sb + sc) if id(y) in ok][:3]
+    pick = [y for y in (sb + sc) if id(y) in ok and y["d"] >= TODAY.isoformat()][:3]
     hd = "近くで新しく開くお店" if pick else f'{x["p"]}で新しく開くお店'
     for c, y in (near or []):
         if len(pick) >= 3: break
-        if isinstance(c, str) and id(y) in ok and y not in pick: pick.append(y)
+        if isinstance(c, str) and id(y) in ok and y not in pick and y["d"] >= TODAY.isoformat(): pick.append(y)
+    pick = [y for y in pick if y["d"] >= TODAY.isoformat()]   # 12/17 夜 C-2：「近くで新しく開く」に、もう開いた 12/1・12/16 が混ざっていた → きょう以降だけ
     if not pick: return ""
     if any(y.get("k") == "close" for y in pick):   # 12/11 夜：閉店の店が並ぶのに見出しが「新しく開くお店」だった
         hd = "近くのお店の開店・閉店" if hd.startswith("近く") else f'{x["p"]}のお店の開店・閉店'
