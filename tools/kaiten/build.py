@@ -848,7 +848,7 @@ def shosai(n, d=""):
     if k in _SHOSAI:
         return _SHOSAI[k]
     for a, b in _SHOSAI.items():
-        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3]):
+        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
             return b
     return {}
 
