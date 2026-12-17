@@ -92,6 +92,7 @@ else:
 sp_ = 330 // (len(L) - 1); fz = 30 if len(L) <= 6 else 28 if len(L) == 7 else 26  # 12/16 夜：字を大きく（絵を縮めて字を上へ）
 I['page'] = top + [[470 + i * sp_, t, fz + (2 if i == 0 else 0), 240 if i == 0 else 232] for i, t in enumerate(L)]
 json.dump(I, open(W + '/end.json', 'w'), ensure_ascii=False)
-open(W + '/outro.sh', 'w').write(f"ffmpeg -v error -y -i {W}/end-fwd.mp4 -vf 'reverse,trim=0:2.2,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={ED - 2.2 + 0.5:.2f}' -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {W}/outro.mp4\n")
+TQ = float(os.environ.get('OUT_Q', '1.0'))  # 12/17 夜の見直し2：案内へ引く所を速く（0.45＝約1秒）→ 全文が読める時間を長く
+open(W + '/outro.sh', 'w').write(f"ffmpeg -v error -y -i {W}/end-fwd.mp4 -vf 'reverse,trim=0:2.2,setpts=(PTS-STARTPTS)*{TQ},tpad=stop_mode=clone:stop_duration={ED - 2.2*TQ + 0.5:.2f}' -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p {W}/outro.mp4\n")
 tot = sum(s['d'] for s in segs) - 0.8
 print(r, 'cuts', [s['d'] for s in segs], 'total', round(tot, 1), 'missing:', miss)
