@@ -71,6 +71,15 @@ def _ix_body(name, data, root):
         else: label = "このページのおでかけ一覧"
         pg = data.get("page") if isinstance(data.get("page"), dict) else {}
         if pg.get("p"): items = [x for x in items if x.get("p") == pg["p"]]  # 府県・都県のページはその府県だけ（JS の絞り込みと同じ）
+        if name.startswith("ima"):  # 12/18 手本スレッド：/ima の下の一覧に、きょう休み（月曜休館など）の所が残っていた（上のカードは外れる）→ 同じ休館の決まり（kyukan.shut）で外す
+            try:
+                import sys as _s, datetime as _dt
+                _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+                import kyukan as _ky
+                _td = (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date()
+                items = [x for x in items if not _ky.shut(x.get("dy") or "", x.get("cl") or "", _td)]
+            except Exception as _e:
+                print("ix ima 休館の絞り", _e)
         for x in items[:1500]:  # 12/11 初売りが455館になり、400より後の55ページが HTML のどこからもたどれなかった
             t = x.get("t")
             if not t: continue
