@@ -229,6 +229,7 @@ if __name__ == "__main__":
             import v2list
             print("v2 一覧 おでかけ（関東）：", v2list.odekake(os.path.join(L, "odekake.html"), L, lambda f: ver(L, f), "関東"))
             print("v2 一覧 開店（関東）：", v2list.kaiten(os.path.join(L, "kaiten.html"), L, lambda f: ver(L, f), "関東"))
+            print("v2 表紙（関東）：", v2list.cover(os.path.join(L, "index.html"), L, lambda f: ver(L, f), "関東", os.path.join(L, "odekake.html"), os.path.join(L, "kaiten.html")))
         except Exception as ex:
             print("v2 一覧 できなかった", repr(ex))
     if not flat:
@@ -237,5 +238,6 @@ if __name__ == "__main__":
             import v2list
             print("v2 一覧 おでかけ：", v2list.odekake(os.path.join(L, "shin", "odekake.html"), L, lambda f: ver(L, f)))
             print("v2 一覧 開店：", v2list.kaiten(os.path.join(L, "shin", "kaiten.html"), L, lambda f: ver(L, f)))
+            print("v2 表紙：", v2list.cover(os.path.join(L, "shin", "cover.html"), L, lambda f: ver(L, f), "関西", os.path.join(L, "shin", "odekake.html"), os.path.join(L, "shin", "kaiten.html")))
         except Exception as ex:
             print("v2 一覧 できなかった", repr(ex))
