@@ -25,12 +25,15 @@ var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.
 /* 言葉で探す */
 var sp=$("button#q"),sf=$(".sf"),qi=$("#qi");
 function openQ(){if(!sf){location.href="/odekake#q";return}sp.hidden=true;sf.hidden=false;qi.focus()}
-function closeQ(){sf.hidden=true;sp.hidden=false;qi.value="";words=[];draw()}
+function closeQ(){sf.hidden=true;sp.hidden=false;qi.value="";words=[];draw();setQ("")}
 if(sp){sp.onclick=openQ;$("#qx").onclick=closeQ}
 if(qi)qi.addEventListener("input",function(){var t=qi.value.trim();cur="all";
  MAP.forEach(function(m){if(m[0].test(t)){cur=m[1];t=t.replace(m[0]," ")}});
  PF.forEach(function(p){if(t.indexOf(p)>=0&&cur==="all"){cur="p:"+p;t=t.replace(p," ")}});
- words=t.split(/[\s　]+/).filter(function(w){return w&&w.length>0});draw()});
+ words=t.split(/[\s　]+/).filter(function(w){return w&&w.length>0});draw();setQ(qi.value.trim())});
+/* 12/18 打った言葉をアドレスに残す（1件を見て戻っても消えない） */
+function setQ(v){try{var u=new URL(location.href);if(v)u.searchParams.set("q",v);else u.searchParams.delete("q");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
+if(qi&&sf){var q0=null;try{q0=new URL(location.href).searchParams.get("q")}catch(e){}if(q0){sp.hidden=true;sf.hidden=false;qi.value=q0;qi.dispatchEvent(new Event("input"))}}
 /* ♡ 保存 */
 function svGet(){try{return JSON.parse(localStorage.getItem("tn_saved")||"[]")}catch(e){return[]}}
 function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80)))}catch(e){}}
