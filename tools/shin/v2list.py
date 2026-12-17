@@ -44,8 +44,8 @@ def card(x, today):
     m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
     if on and m and e: l1 = f"〜{e.month}/{e.day} · {m.group(1)}まで"
     bd = ""
-    if on and x.get("k") == "light": bd = '<span class="bd"><i></i>開催中</span>'
-    elif on and e and (e - today).days <= 7: bd = '<span class="bd">まもなく終了</span>'
+    if on and e and (e - today).days <= 7: bd = '<span class="bd">まもなく終了</span>'
+    elif on: bd = '<span class="bd"><i></i>開催中</span>'  # 12/17 手本の採点：開催中の札は全部の開催中にそろえる（光だけにしない）
     elif s and s > today and (s - today).days <= 7: bd = '<span class="bd">まもなく開始</span>'
     im = (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if x.get("im") else
           '<span class="np" aria-hidden="true"></span>')
@@ -223,7 +223,7 @@ def cover(path, L, ver, region, opath, kpath):
         s, e = D(x.get("s")), D(x["e"]); on = s and s <= today <= e
         m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
         l1 = (md(s) + "から") if s and s > today else (f"〜{e.month}/{e.day} · {m.group(1)}まで" if on and m else "〜" + md(e))
-        bd = '<span class="bd"><i></i>開催中</span>' if on and x.get("k") == "light" else ('<span class="bd">まもなく終了</span>' if on and (e - today).days <= 7 else "")
+        bd = ('<span class="bd">まもなく終了</span>' if (e - today).days <= 7 else '<span class="bd"><i></i>開催中</span>') if on else ""
         return {"href": "/o/" + x["o"], "t": x["t"], "img": ("/assets/ph/m/" + x["im"]) if x.get("im") else "", "bd": bd, "l1": l1, "l2": x.get("v") or x.get("a") or "",
                 "s": x.get("s", ""), "e": x.get("e", ""), "p": x.get("p", ""), "k": x.get("k", ""), "q": x["t"]}
     key = lambda x: (0 if x.get("im") else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
