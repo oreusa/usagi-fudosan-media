@@ -208,3 +208,6 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .ph .np.g-food{background:#fdf0e3;color:#b0662a}.ph .np.g-koyo{background:#fbe9de;color:#b2522a}.ph .np.g-flower{background:#fbedf2;color:#b14f74}
 .ph .np.g-animal{background:#f3efe6;color:#7a6440}.ph .np.g-spot{background:#e9f2f0;color:#357567}
 .ph .np.g-shop{background:#eef3f1;color:#4f7f72}
+
+/* 12/18 写真は絵の上に重ねる（読めない時は onerror で写真を消し、絵が見える） */
+.ph img.ov{position:absolute;inset:0}
