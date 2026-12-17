@@ -1511,3 +1511,21 @@ html.pgod:not(.nt) .grid .cd .dt{font-size:12.5px!important;font-weight:600!impo
 html.pgod:not(.nt) .grid .cd .vn{font-size:12.5px!important;color:rgba(21,21,21,.52)!important}
 html.pgod:not(.nt) .grid{row-gap:22px!important}
 html:not(.nt) .dc.ph1 .big>div.lg{grid-template-columns:1fr!important;row-gap:4px}
+
+/* 12/17 おでかけ一覧を種類ごとの段に（横に流す・カード150px・写真は正方形） */
+.grid.gx{display:block!important;margin:0 -16px}
+.gx .gxs{margin:0 0 26px}
+.gx h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 16px 10px;font-size:20px;font-weight:300;line-height:1.3}
+.gx h3 em{font-style:normal;font-size:13px;opacity:.5;margin-left:8px;font-weight:400}
+.gx .gxa{font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:8px 0 8px 12px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.gx .gxr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gx .gxr::-webkit-scrollbar{display:none}
+.gx .gxr>.cd{flex:0 0 150px!important;width:150px!important;max-width:150px!important;grid-column:auto!important;scroll-snap-align:start;scroll-margin-left:16px}
+.gx .cd .im,.gx .cd .im img{height:auto!important;aspect-ratio:1/1;border-radius:16px!important;object-fit:cover}
+.gx .cd .hk,.gx .cd .lb{display:none!important}
+.gx .cd h4{font-size:14.5px!important;font-weight:600!important;line-height:1.35!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 0 3px!important}
+.gx .cd .dt{font-size:12.5px!important;font-weight:600!important}
+html:not(.nt) .gx .cd .dt{color:#1f8a4c!important}
+.gx .cd .vn{font-size:12.5px!important;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx .cd .hv{transform:scale(.85)}
+.gx .cd .lit{font-size:12px!important;white-space:nowrap;padding:3px 8px!important}
