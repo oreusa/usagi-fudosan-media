@@ -1,29 +1,75 @@
-# リンクの確かめ（2026-12-17 18:14 JST・2735件・HPの全ページ）
+# リンクの確かめ（2026-12-17 18:19 JST・2735件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／6・紅葉 9／1・イルミ 85／9・初もうで 29／1・おでかけ 1051／19・ほか 717／31
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 29／1・おでかけ 1051／66・ほか 717／25
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 第16回 大和な雛まつり（links/index.html）URLError https://www.yk-kankou.jp/eventDetail29.html
-- ✗ [おでかけ] 第66回 大和郡山お城まつり（links/index.html）URLError https://www.yk-kankou.jp/event/blog.html
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
-- ✗ [おでかけ] 六甲山アスレチックパーク GREENIA「Chibidoland」（links/index.html）URLError https://www.rokkosan.com/greenia/pickup/special/6031/
-- ✗ [おでかけ] 六甲山スノーパーク 冬季営業（links/index.html）URLError https://www.rokkosan.com/ski/information/
-- ✗ [おでかけ] ソリごたつ・スノーボウリング（links/index.html）URLError https://www.rokkosan.com/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/082075ea.html）URLError https://higashiomi-j.com/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1035e8e6.html）URLError https://hakubutu.wakayama.jp/exhibit/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）URLError https://www.tsurumi-ryokuchi.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/24fad350.html）URLError https://www.kiboupark-shiga.or.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/61a83072.html）URLError https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6b78725c.html）URLError https://rokkomeetsart.jp/hikarinomori/
+- ✗ [おでかけ] 黒松の湯 たびのホテル加古川別府駅前2.3km・★4.61・5,280円〜（links/o/0ed91452.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=196260
+- ✗ [おでかけ] エバーホテルはりま加古川0.4km・★4.11・3,800円〜（links/o/0ed91452.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=84881
+- ✗ [おでかけ] 二宮旅館1.9km・★4.63・3,500円〜（links/o/0f7097c1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=106178
+- ✗ [おでかけ] 神戸北野ホテル2.1km・★4.63・20,590円〜（links/o/0f7097c1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=5506
+- ✗ [おでかけ] ホテルピエナ神戸1.8km・★4.59・3,500円〜（links/o/0f7097c1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=214
+- ✗ [おでかけ] KYOSTAYいろは 東寺別館0.2km・★4.78・6,000円〜（links/o/0fce13b1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=158655
+- ✗ [おでかけ] Sunrise Suites(サンライズ スイーツ)0.2km・★4.75・6,（links/o/0fce13b1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=164555
+- ✗ [おでかけ] KYOSTAYいろは 東寺本館0.2km・★4.67・7,400円〜（links/o/0fce13b1.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=168215
+- ✗ [おでかけ] ホテルランドマーク和歌山1.8km・★4.45・5,486円〜（links/o/1035e8e6.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=5728
+- ✗ [おでかけ] Hotel Noum OSAKA0.6km・★4.67・4,455円〜（links/o/1071ceb6.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=176746
+- ✗ [おでかけ] ザ ロイヤルパーク キャンバス 大阪北浜0.2km・★4.61・6,360円〜（links/o/1071ceb6.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=172212
+- ✗ [おでかけ] プレミアホテル-CABIN PRESIDENT-大阪0.6km・★4.52・4,（links/o/1071ceb6.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=160775
+- ✗ [おでかけ] アズイン東近江能登川駅前0.5km・★4.22・4,700円〜（links/o/11e0b3ba.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=106091
+- ✗ [おでかけ] Nazuna 京都 御所0.6km・★5.0・37,905円〜（links/o/13806b94.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=176559
+- ✗ [おでかけ] THE JUNEI HOTEL 京都御所西0.6km・★4.77・17,670円（links/o/13806b94.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=162620
+- ✗ [おでかけ] ホテル ニューミフク1.1km・★4.39・6,200円〜（links/o/1412d8d9.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=13858
+- ✗ [おでかけ] ホテルルートイン甲賀水口 -国道1号-1.6km・★4.24・5,900円〜（links/o/1412d8d9.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=166236
+- ✗ [おでかけ] Ferie奈良1.4km・★5.0・5,500円〜（links/o/149a85f2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=161089
+- ✗ [おでかけ] レジデンスFerie奈良駅前1.5km・★4.89・11,000円〜（links/o/149a85f2.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=184854
+- ✗ [おでかけ] 天然温泉 飛鳥の湯 スーパーホテルPremierJR奈良駅1.4km・★4.54（links/o/149a85f2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=76939
+- ✗ [おでかけ] 京都駅前町家・嘉右衛門0.3km・★5.0・15,750円〜（links/o/15b03c50.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=165219
+- ✗ [おでかけ] Rinn Kyoto Station0.1km・★4.83・4,980円〜（links/o/15b03c50.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=178333
+- ✗ [おでかけ] えんまんゲストハウス大阪2.2km・★5.0・3,300円〜（links/o/15d4d935.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=151159
+- ✗ [おでかけ] RYOKAN優勝館0.9km・★4.9・14,300円〜（links/o/15d4d935.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=196545
+- ✗ [おでかけ] 水月旅館2.8km・★4.6・2,000円〜（links/o/15d4d935.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=69359
+- ✗ [おでかけ] ログハウス・バディ6.8km・★4.89・7,581円〜（links/o/1652ff06.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=192011
+- ✗ [おでかけ] FORZA ホテルフォルツァ大阪なんば道頓堀0.3km・★4.75・8,100円（links/o/1a882f81.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=182489
+- ✗ [おでかけ] ホリデイ・イン大阪難波 by IHG0.2km・★4.69・6,000円〜（links/o/1a882f81.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=75192
+- ✗ [おでかけ] クロスホテル大阪(オリックスホテルズ&amp;リゾーツ)0.2km・★4.55・（links/o/1a882f81.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=7801
+- ✗ [おでかけ] 沖縄民宿かりゆし 本館0.4km・★4.64・2,232円〜（links/o/1ac9cf85.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=143241
+- ✗ [おでかけ] ホテルルートイン大阪岸和田ー東岸和田駅前/関西空港ー1.8km・★4.37・4,（links/o/1b2cd001.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=177129
+- ✗ [おでかけ] 宿坊 桜池院0.5km・★4.7・36,000円〜（links/o/1b74528b.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=54921
+- ✗ [おでかけ] ダイワロイネットホテル京都テラス八条 PREMIER0.3km・★4.56・6,（links/o/215a8f47.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=173030
+- ✗ [おでかけ] ベッセルイン滋賀守山駅前(守山・栗東・草津)3.2km・★4.44・4,433円（links/o/24fad350.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=162727
+- ✗ [おでかけ] 南禅寺 八千代7.2km・★5.0・22,000円〜（links/o/326f7e77.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=40344
+- ✗ [おでかけ] タッセルホテル 三条白川0.2km・★4.72・10,000円〜（links/o/354230b9.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=178952
+- ✗ [おでかけ] アーバンホテル三木1.6km・★4.12・7,000円〜（links/o/3af98fde.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=158721
+- ✗ [おでかけ] エオの森研修センター2.7km・★4.11・4,950円〜（links/o/3af98fde.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=72756
+- ✗ [おでかけ] うらっしゃ屋2.5km・★4.86・4,000円〜（links/o/3db6708e.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=188756
+- ✗ [おでかけ] 琵琶湖ホテル1.8km・★4.52・12,000円〜（links/o/3e8a3167.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=4843
+- ✗ [おでかけ] ホテル ディスカバー 京都 長岡京2.1km・★3.77・5,900円〜（links/o/4ac964dd.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=176945
+- ✗ [おでかけ] 京都“元祖川床”発祥の老舗料理旅館 貴船ふじや3.3km・★4.71・12,10（links/o/4db675ef.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=67265
+- ✗ [おでかけ] 柿本家3.3km・★4.66・8,540円〜（links/o/4f7c155a.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=105993
+- ✗ [おでかけ] RakutenSTAY x Shamaison 大阪出来島駅前4.0km・★4.（links/o/63dbc210.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=171065
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/7f9a9651.html）503 https://www.kobe-port-tower.com/info/moomin/
+- ✗ [おでかけ] あすかの民宿 若葉3.0km・★3.77・6,600円〜（links/o/816ae278.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=29965
+- ✗ [おでかけ] すみよし旅館3.0km・★4.1・5,900円〜（links/o/91d32b91.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=108967
+- ✗ [おでかけ] 祇をん 玄松0.2km・★4.98・15,433円〜（links/o/964b65c6.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=198718
+- ✗ [おでかけ] ゲストハウスガーデンズMIHAMA2.2km・★4.83・18,000円〜（links/o/9c574685.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=181514
+- ✗ [おでかけ] 古民家ハウスーOLUOLUー1.7km・★4.75・8,800円〜（links/o/a5c1bba8.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=172492
+- ✗ [おでかけ] SPA&amp;HOTEL水春 松井山手4.6km・★4.36・7,811円〜（links/o/a7056073.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=172623
+- ✗ [おでかけ] 奈良のバケーションハウス テラス京終1.6km・★4.77・9,000円〜（links/o/aff95bdd.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=182595
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/be66a7ba.html）URLError https://www.rokkosan.com/museum/sikigarden/?lang=en
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c1de31e6.html）URLError https://www.rokkosan.com/top/facility/gt/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f9860219.html）URLError https://rokkomeetsart.jp/
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
+- ✗ [おでかけ] 夢咲館0.5km・★3.86・33,000円〜（links/o/bb0c8bb4.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=158866
+- ✗ [おでかけ] ABホテル湖南2.9km・★4.15・3,200円〜（links/o/d546d883.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=181295
+- ✗ [おでかけ] 国分屋0.8km・★4.07・6,000円〜（links/o/daa3e243.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=107717
+- ✗ [おでかけ] 京都 御室 花伝抄(共立リゾート)(2026年7月グランドオープン)1.3km・（links/o/e34b4221.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=196796
+- ✗ [おでかけ] 有馬温泉 旅湯 アブリーゴ0.9km・★5.0・64,800円〜（links/o/e3a708c4.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=136920
+- ✗ [おでかけ] ホーム・ステイ・椛 三条 京都0.3km・★4.75・4,702円〜（links/o/e8ebd88e.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=173207
+- ✗ [おでかけ] 福の屋旅館4.6km・★4.25・5,000円〜（links/o/eca6ae04.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=52960
+- ✗ [おでかけ] 永源寺温泉 八風の湯 宿「八風別館」0.5km・★4.36・11,000円〜（links/o/f76e5a83.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=147618
+- ✗ [おでかけ] T・SQUARE2.3km・★4.75・26,180円〜（links/o/fa588471.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=187390
+- ✗ [おでかけ] ゲストハウス木音0.7km・★4.33・4,200円〜（links/o/fafe39d8.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=136258
+- ✗ [おでかけ] レフ関空泉佐野 by ベッセルホテルズ|REF関空泉佐野|サウナ付大浴場(関西空（links/o/fd58d523.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=183997
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://nambaparks.com/shopnews/31883
