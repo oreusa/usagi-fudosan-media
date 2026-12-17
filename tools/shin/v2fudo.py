@@ -5,7 +5,9 @@ import datetime, html, json, os, re
 
 E = html.escape
 PREF = ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"]
-PH = {"大阪": "e41c4c1b", "京都": "9873561d", "兵庫": "d2913a56", "滋賀": "bb99bc31", "奈良": "b48bdd2e", "和歌山": "3db431ab"}
+PH = {"大阪": "e41c4c1b", "京都": "9e7c0c81", "兵庫": "d2913a56", "滋賀": "bb99bc31", "奈良": "b48bdd2e", "和歌山": "342d4a95"}  # 12/17 透明感の決まり4＝明るい昼の写真だけ（京都の夜の紅葉・和歌山の夜をやめた）
+PHC = {"大阪": "中之島・Guilhem Vellut（CC BY 2.0）", "京都": "京都タワー・m-louis（CC BY-SA 4.0）", "兵庫": "神戸港・663highland（CC BY 2.5）",
+       "滋賀": "彦根城・Jnn（CC BY 2.1 jp）", "奈良": "平城宮跡・663highland（CC BY-SA 4.0）", "和歌山": "白良浜・663highland（CC BY 2.5）"}  # どれも Wikimedia Commons
 CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 HEART = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
 
@@ -75,7 +77,7 @@ def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head=""
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
     scripts = "".join(re.findall(r'<script id="cfg" type="application/json">.*?</script>', page, re.S))
     import v2list
-    body = (f'<body class="v2l v2f" data-l="{E(name)}">' + ("" if hero else f'<h1 class="vh">{E(h1)}</h1>') + f'{top}<main id="main">{body}'
+    body = (f'<body class="v2l v2f tomei" data-l="{E(name)}">' + ("" if hero else f'<h1 class="vh">{E(h1)}</h1>') + f'{top}<main id="main">{body}'
             '<p class="none" hidden>当てはまる物がありません。言葉を短くするか、チップを「すべて」にしてください。</p></main>'
             f'{ix}{bar}{v2list.nav("find") if not bar else ""}<div class="sheetx" id="hozon" hidden></div>')
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
@@ -122,7 +124,7 @@ def ie(path, L, ver, region="関西"):
                  f'<rect x="{x0 - 50:.0f}" y="{y0 - 50:.0f}" width="{x1 - x0 + 100:.0f}" height="{y1 - y0 + 100:.0f}" fill="#dfe9f0"/><use href="#ld" fill="#f3f4f1"/><use href="#mbp" fill="none" stroke="#d6d8d2" stroke-width=".25"/>{dots}</svg>'
                  f'<span class="mt">{len(pts)}の街の地価　2026年・1年</span>{lab}</div>'
                  '<p class="lg"><i style="background:#0f5a30"></i>+5%〜<i style="background:#3f9a5e"></i>+2〜5%<i style="background:#a6d3b3"></i>0〜2%<i style="background:#c4c4c4"></i>下がった</p>'
-                 '<p class="src">出どころ：国土交通省・各府県「令和8年地価公示」住宅地の変動率（街ごと）</p></section>')
+                 '<p class="src">ⓘ 令和8年地価公示（国土交通省・各府県）住宅地の街ごとの変動率</p></section>')
     # 1 府県ごと（写真）
     pc = []
     for p in PREF:
@@ -131,6 +133,7 @@ def ie(path, L, ver, region="関西"):
         av = sum(v) / len(v)
         pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH[p]}.webp", p=p, q=p))
     secs += sec("府県ごとの地価", pc, f"{len(pc)}府県")
+    secs += '<p class="src">ⓘ 写真：' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</p>'
     # 2 上がった街
     up = sorted([t for t in T if t.get("r8") is not None], key=lambda t: -t["r8"])[:12]
     secs += sec("地価が上がった街", [card(href(t), t["n"], "住宅地の地価・1年", l2(t), pct(t["r8"]), mp=mp(t), rk=i + 1, p=t["p"], q=q(t)) for i, t in enumerate(up)], f"{len(T)}の街", "#all")
@@ -254,7 +257,7 @@ def kaitai(path, L, ver, region="関西"):
         dl.append((dt, nm, (f"上限{next(iter(cap))}" if len(cap) == 1 else "上限と条件は市のページで") + ("・ほかの締め切りもあり" if len(ds) > 1 else ""), href))
     dl.sort()
     dlc = "".join(f'<a class="dc" href="{E(u)}" target="_blank" rel="noopener" data-d="{d.isoformat()}"><b class="ato">あと<span>{(d - today).days}</span>日</b><span class="dn">{E(n)}　{d.month}/{d.day}まで</span><small>{E(c)}</small></a>' for d, n, c, u in dl[:12])
-    dls = ('<section class="blk"><div class="sh"><h2>締め切りが近い補助</h2><span class="more">受付中だけ</span></div><div class="row">' + dlc + '</div><p class="src">市の公式ページで確かめた本文の締め切り。予算がなくなると早く終わることがあります。</p></section>'
+    dls = ('<section class="blk"><div class="sh"><h2>締め切りが近い補助</h2><span class="more">受付中だけ</span></div><div class="row">' + dlc + '</div><p class="src">ⓘ 市の公式の本文の締め切り・予算で早く終わることも</p></section>'
            '<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".dc[data-d]").forEach(function(a){var d=new Date(a.dataset.d+"T00:00:00"),n=Math.round((d-t)/864e5);if(n<0)a.remove();else a.querySelector(".ato span").textContent=n})})()</script>') if dl else ""
     body = (defs(MAP) + dls + sec("上限が高い市", cards, f"{len(cards)}市", "#kaitai") + calc
             + f'<div class="doc">{doc}</div>')
@@ -263,7 +266,7 @@ def kaitai(path, L, ver, region="関西"):
     for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
     chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]
     out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市 · 公式で確かめた上限額", chips, body, bar=bar)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
@@ -298,7 +301,7 @@ def jikka(path, L, ver, region="関西"):
     chips = [("p:" + p, p, len(by[p])) for p in PREF if p in by]
     chips = [("all", region, n_all)] + chips
     out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段・空き家・次の順番", chips, body, bar=bar)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
@@ -321,7 +324,7 @@ def uru(path, L, ver, region="関西"):
     body = defs(MAP) + answer(L, "uru") + '<div id="towns"></div>' + sec("あなたの街の売れた値段", cards, f"{len(IE)}の街", "/fudosan-list") + f'<div class="doc">{doc}</div>'
     bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・お名前は任意</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
     out = render(path, L, ver, "uru", page, "うちの家、いくらで売れる？", "2025年に売れた値段から", [], body, bar=bar)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
