@@ -358,7 +358,13 @@ def cmp_shop(c, o):
     # 12/18 手本スレッド：粉ミルクで「つよいこ」と「はぐくみ」を比べて「楽天が安い」と出ていた → 同じ品（名前が似ている物）とだけ比べる
     oth = [x for x in (c.get("o") or [])[1:] if (x.get("w") or "") != w and x.get("u") is not None and same_item(o.get("n", ""), x.get("n", ""))]
     if not w: return ""
-    if not oth or o.get("u") is None: return f"{w}の値段"
+    if not oth or o.get("u") is None:
+        # 12/18 手本スレッド：乾電池・麦茶が「楽天の値段」だけ → もう片方の店のいちばん安い単価も（同じ品と言えない時は「別の品」と書く）
+        oo = [x for x in (c.get("o") or []) if (x.get("w") or "") not in ("", w) and x.get("u") is not None]
+        if oo and o.get("u") is not None:
+            m = min(oo, key=lambda x: x["u"]); uu = f'{m["u"]:.1f}円' if m["u"] < 10 else f'{round(m["u"]):,}円'
+            return f"{w}の値段（{m.get('w')}のいちばん安い物は{uu}）"
+        return f"{w}の値段"
     m = min(oth, key=lambda x: x["u"])
     if m["u"] <= o["u"]: return f"{w}と{m.get('w')}が同じ値段"
     return f"{w}が安い（{m.get('w')}より）"
