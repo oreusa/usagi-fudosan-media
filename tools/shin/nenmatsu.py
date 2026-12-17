@@ -356,6 +356,32 @@ def pages2(region, site, cpath, tpath):
     return out
 
 
+# 12/17 PC の目視「初売り 横浜 何時から」に答える上位ページが無い → 一覧の上に「街ごと・初売りの日と時間（早い順）」の表。よそに無い、うちだけの表
+_MACHI = {"関西": ["梅田", "なんば", "難波", "心斎橋", "天王寺", "あべの", "京橋", "京都", "神戸", "三宮", "西宮", "堺", "奈良", "和歌山", "大津", "草津", "枚方", "高槻"],
+          "関東": ["横浜", "新宿", "池袋", "渋谷", "銀座", "日本橋", "上野", "立川", "吉祥寺", "町田", "川崎", "大宮", "浦和", "千葉", "船橋", "柏", "藤沢", "所沢"]}
+def hatsu_table(h, region):
+    import html as _h
+    rows = {}
+    for it in h:
+        hk = it.get("hk", "").split("　")[0]
+        m = re.match(r"(?:初売り|年始営業) (\d{1,2})/(\d{1,2})", hk); tmm = re.search(r"\d{1,2}:\d\d", hk)
+        if not m: continue
+        mc = next((k for k in _MACHI.get(region, []) if k in it["t"]), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
+        if not mc: continue
+        mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
+        rows.setdefault(mc, []).append((int(m.group(1)), int(m.group(2)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
+    rows = {k: sorted(v)[:6] for k, v in rows.items() if v}
+    if not rows: return ""
+    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
+    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売りの日と開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
+    for mc in [k for k in _MACHI[region] if k in rows]:
+        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
+        for mo, d, tm, n, i in rows[mc]:
+            o += f'<tr><td style="padding:4px 6px;white-space:nowrap">{mo}/{d}</td><td style="padding:4px 6px;white-space:nowrap">{(_h.escape(tm.lstrip("0") if not tm.startswith("0:") else tm) + "から") if tm != "99:99" else "時刻は公式で"}</td><td style="padding:4px 6px"><a href="/hatsuuri/{i}" data-k="初売り｜街の表">{_h.escape(n)}</a></td></tr>'
+        o += "</table>"
+    return o + "</section>"
+
+
 def pages(region, site, hpath, gpath):
     """[(name, url, title, desc, page, items)]。5件未満のページは作らない"""
     out = []
@@ -364,7 +390,7 @@ def pages(region, site, hpath, gpath):
         out.append(("hatsuuri", "/hatsuuri", f"{region}の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（{len(h)}店）｜{site}",
                     f"{region}（" + ("梅田・なんば・天王寺・京都・神戸" if region == "関西" else "横浜・新宿・池袋・銀座・大宮・千葉") + f"）の百貨店・ショッピングセンター{len(h)}店の、初売りは何日の何時から・元日の休み・福袋の予約や抽選・閉店時刻を、各店の公式ページからまとめました。",
                     {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "初売り・福袋", "view": "list",
-                     "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。",
+                     "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。" + hatsu_table(h, region),
                      "pr": {"h": "ネットで買える福袋", "t": "楽天市場の福袋2027を見る", "u": RAKUTEN, "n": "楽天市場の検索ページです（広告・PR）。"}}, h))
     g = gomi(gpath, region)
     if len(g) >= 5:
