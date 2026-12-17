@@ -375,7 +375,9 @@ def cover(path, L, ver, region, opath, kpath):
         return ldate(x, today)
     kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 0 <= (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
     # 12/18 伏せ採点「並べ写真・暗い写真が混ざる」→ 月が目で見て明るい1枚の写真と決めた物（photo_ok.json）を先に
-    try: _ok = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8")))
+    try:
+        _ok = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8"))
+        _ok = set(_ok.get("kaiten", []) if isinstance(_ok, dict) else _ok)  # 12/18 関西は build.py の表（ok・hero）と同じファイル＝開店の分は "kaiten"
     except Exception: _ok = set()
     _okb = {u.split("?")[0] for u in _ok}
     kn = sorted(kn, key=lambda x: (0 if kim(x) and kim(x).split("?")[0] in _okb else 1 if kim(x) else 2, kiso(x)))
@@ -390,7 +392,12 @@ def cover(path, L, ver, region, opath, kpath):
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
                 f'<div class="row">{"".join(gcard(c) for c in cards[:12])}</div></section>')
     # 12/18 伏せ採点「1画面目に大きな写真が無い」→ いま行ける1件目（写真あり）だけ幅いっぱいの大きなカード
-    _hx = next((x for x in now if x.get("im")), None)
+    # 12/18 手本 recheck6：千葉ポートタワーの夏の HDR 写真がクリスマスの1件目に → 月が目で選んだ写真（photo_ok.json の hero_odekake）の催しだけ
+    try:
+        _hj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8"))
+        _HERO = set(_hj.get("hero_odekake", [])) if isinstance(_hj, dict) else set()
+    except Exception: _HERO = set()
+    _hx = next((x for x in now if x.get("im") in _HERO), None)
     hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
     if _hx: now = [x for x in now if x is not _hx]
     secs = hero + (sec("いま、行ける", "/odekake", len(now) + (1 if _hx else 0), [oc(x) for x in now], "today")

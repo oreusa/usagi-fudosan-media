@@ -119,6 +119,7 @@ def std(seg, rv, ac):
     if not yoyaku:
         y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
         yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
+    if seg == "hatsuuri" and yoyaku and ryo and yoyaku in ryo: yoyaku = ""  # 12/18 手本 recheck6：柏高島屋の予約の欄が福袋の欄と同じ文 → 福袋の欄だけに
     if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
         ryo = clause(allv, r"無料|自由参拝")
         if ryo and ryo in jikan: ryo = ""  # 時間の欄と同じ文なら料金には書かない
