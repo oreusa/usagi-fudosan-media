@@ -405,10 +405,10 @@ function qbox(){var W=D.getElementById("sq");if(!W)return;var I=W.querySelector(
   Q.forEach(function(x){if(ws.every(function(t){return x[5].indexOf(t)>=0})){var L=G[x[0]];if(L&&L.length<30)L.push(x)}});
   var n=0,h="";["m","k","o","g"].forEach(function(k){var L=G[k];if(!L.length)return;L.sort(function(a,b){return(nz(a[1]).indexOf(ws[0])===0?0:1)-(nz(b[1]).indexOf(ws[0])===0?0:1)});n+=L.length;
    h+='<p class="sqt" style="--a:'+KN[k][1]+'"><i></i>'+KN[k][0]+'<small>'+L.length+(L.length>=30?'+':'')+'</small></p>'+L.slice(0,k==="m"?4:8).map(function(x){return '<a class="sqi" href="'+E(x[3])+'"><b>'+E(x[1])+'</b><small>'+E(x[0]==="k"?ktFix(x[2]):x[2])+'</small></a>'}).join("")});
-  R.hidden=false;R.innerHTML=n?h:'<p class="sqm">「'+E(I.value)+'」は見つかりませんでした。店の名前・街の名前（例：梅田、吹田市）・イベントの名前で探してください。</p>'}
+  R.hidden=false;R.innerHTML=n?h:'<p class="sqm">「'+E(I.value)+'」は見つかりませんでした。店の名前・街の名前（例：梅田、吹田市）・イベントの名前で探してください。</p>'+'<p class="sqm">ほかの探し方：<a href="/odekake">おでかけの一覧</a>・<a href="/kaiten">開店・閉店</a>・<a href="/fudosan-list">街の家と土地</a></p>'}
  I.addEventListener("focus",function(){load(function(){if(I.value)run()})});
  I.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){load(run)},120)});
- I.addEventListener("keydown",function(e){if(e.key==="Escape"){I.value="";run();I.blur()}if(e.key==="Enter"){var a=R.querySelector("a");if(a){e.preventDefault();location.href=a.getAttribute("href")}}})}
+ I.addEventListener("keydown",function(e){if(e.key==="Escape"){I.value="";run();I.blur()}if(e.key==="Enter"){var a=R.querySelectorAll("a");e.preventDefault();if(a.length===1){location.href=a[0].getAttribute("href")}else{I.blur();R.scrollIntoView({block:"start",behavior:"smooth"})}}/* 12/17 夜 C-1：「京都」で Enter すると候補の1つ目（不動産の街）へ飛んでいた → 候補が1つの時だけ飛び、それ以外は候補の一覧を見せる */})}
 /* 12/6 owner「常に見てもらえるHP・使いやすく」→ わたしの街：街を1回選ぶと、その街の もうすぐ開くお店・閉まるお店・今週のおでかけ を毎日ここに（/shin/mine.json・この端末だけに覚える） */
 function mine(){var B=D.getElementById("smn");if(!B)return;var J=null,me=null,pf=null,AR='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
  try{me=JSON.parse(localStorage.getItem("tn_mine")||"null")}catch(e){}
