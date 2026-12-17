@@ -111,3 +111,7 @@ body.hasbar{padding-bottom:96px}
 .doc .dbtn,.doc .dbtn2{display:block;margin:12px 0;padding:14px 16px;border-radius:12px;border:1px solid #ddd;color:#1a1a1a;text-decoration:none;font-weight:600}.doc .dbtn{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .doc .dbtn small,.doc .dbtn2 small{display:block;font-weight:400;font-size:14px;opacity:.85}
 .sh .more{white-space:nowrap;flex:none}
+.ph.pd{background:#fff;border:1px solid #ebebeb}.ph.pd img{object-fit:contain;padding:12px}
+.c h3.h1l{min-height:0;-webkit-line-clamp:1}
+.pr{font-size:17px;font-weight:700;margin-top:2px}.pr small{font-size:14px;font-weight:400;color:#4a4a4a;margin-left:4px}
+.pr0{margin:12px 20px 0;font-size:13px;color:#4a4a4a}
