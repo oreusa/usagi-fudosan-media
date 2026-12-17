@@ -340,11 +340,23 @@ def uru(path, L, ver, region="関西"):
     return out
 
 
+def _nk(t):
+    t = re.sub(r"【[^】]*】|\[[^\]]*\]|（[^）]*）|\([^)]*\)|送料無料|ポイント\S*|あす楽|\d+個|\d+本|\d+缶|\d+袋|まとめ買い|セット|ケース", "", t or "")
+    return re.sub(r"[\s・/／\-]+", "", t)[:40]
+
+
+def same_item(a, b):
+    import difflib
+    a, b = _nk(a), _nk(b)
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
+
+
 def cmp_shop(c, o):
     """12/18 手本スレッドの確かめ：同じ値段でも「楽天が安い」、比べる店が無くても「楽天が安い」と出ていた。
     ほかの店の同じ単価の品と比べて、本当に安い時だけ「が安い」"""
     w = o.get("w") or ""
-    oth = [x for x in (c.get("o") or [])[1:] if (x.get("w") or "") != w and x.get("u") is not None]
+    # 12/18 手本スレッド：粉ミルクで「つよいこ」と「はぐくみ」を比べて「楽天が安い」と出ていた → 同じ品（名前が似ている物）とだけ比べる
+    oth = [x for x in (c.get("o") or [])[1:] if (x.get("w") or "") != w and x.get("u") is not None and same_item(o.get("n", ""), x.get("n", ""))]
     if not w: return ""
     if not oth or o.get("u") is None: return f"{w}の値段"
     m = min(oth, key=lambda x: x["u"])
