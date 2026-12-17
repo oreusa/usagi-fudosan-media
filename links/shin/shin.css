@@ -1478,3 +1478,23 @@ html.nt .dnote.dnbx{background:rgba(14,20,36,.72);color:#C9CCD6}
 /* 12/13 夜（Astra）実測：ページ一覧（.ix）が #app の外にあり、下の固定バーが最終行に重なってタップを奪っていた → #app の後ろに物があるページだけ、末尾にバーの高さ＋安全領域の余白 */
 body:has(#app~.ix)::after,body:has(#app~* .ix)::after{content:"";display:block;height:calc(96px + var(--safe,0px))}
 /* 12/14 見回り：/ranking が 390px で横に 1124px はみ出し＝look.css の .rkc（数字カードの grid 1fr auto）が順位の箱 div.rkc にも当たっていた */div.rkc:has(>article.rc){display:block;padding:0;margin:0;background:none;border:0;box-shadow:none;border-radius:0}
+
+/* 12/17 手本（Airbnb・R不動産）：おでかけ1件の写真を一番上・白い面・ボタン2つ・表は名前｜中身。夜の色は今のまま */
+html,body{overflow-x:clip}
+.top1{width:100vw;margin:0 0 0 calc(50% - 50vw)!important;position:relative}
+.top1 img{width:100%!important;height:300px!important;object-fit:cover;border-radius:0!important;display:block;margin:0!important}
+.top1 figcaption{position:absolute;right:10px;bottom:34px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;background:rgba(0,0,0,.45);color:#fff!important;padding:2px 8px;border-radius:99px;font-size:10px;margin:0!important}
+.top1 figcaption a{color:#fff!important}
+html:not(.nt) .dc.ph1{background:#fafafa;border-radius:24px 24px 0 0;margin-top:-24px!important;position:relative;padding-top:8px}
+.dc.ph1 .hero{padding-top:12px!important}
+.dc.ph1 h1.h1t{margin-top:8px!important}
+html:not(.nt) .dc.ph1 .svw{display:flex!important;gap:8px;width:100%;margin:12px 0!important}
+html:not(.nt) .dc.ph1 .svw .svb,html:not(.nt) .dc.ph1 .svw summary{height:44px!important;border:1px solid #222!important;background:#fff!important;border-radius:999px!important;flex:1;justify-content:center;font-size:14px!important;font-weight:600!important;color:#222!important}
+.dc.ph1 .svw details{flex:1}
+.dc.ph1 .svw summary span,.dc.ph1 .svw .svb span{white-space:nowrap;font-size:13.5px!important}
+.dc.ph1 .svw summary svg{flex:none}
+html:not(.nt) .dc.ph1 .big>div{display:grid!important;grid-template-columns:64px 1fr;column-gap:12px;align-items:baseline;padding:14px 16px!important;border-bottom:1px solid rgba(21,21,21,.06)}
+html:not(.nt) .dc.ph1 .big>div>span{font-size:12px!important;color:rgba(21,21,21,.52)!important}
+html:not(.nt) .dc.ph1 .big>div>b{font-size:16px!important;font-weight:600!important;color:#151515!important}
+html:not(.nt) .dc.ph1 .big{border:1px solid rgba(21,21,21,.06);box-shadow:none!important}
+html:not(.nt) .dc.ph1 .svw details{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
