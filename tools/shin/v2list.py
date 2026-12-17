@@ -126,7 +126,7 @@ def card(x, today):
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
     return (f'<a class="c" href="/o/{E(x["o"])}" data-f="{fl}" data-p="{E(x.get("p", ""))}" data-k="{E(x.get("k", ""))}" data-q="{E(txt[:240])}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}">'
             f'<div class="ph">{im}{bd}<button type="button" class="hr" aria-label="保存する" data-u="/o/{E(x["o"])}" data-t="{E(x["t"][:60])}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
-            f'<h3>{E(x["t"])}</h3><p class="m k">{E(l1)}</p><p class="m">{E(x.get("v") or x.get("a") or "")}</p></a>')
+            f'<p class="m k">{E(l1)}</p><h3>{E(x["t"])}</h3><p class="m">{E(x.get("v") or x.get("a") or "")}</p></a>')
 
 
 def ldate(x, today):
@@ -150,7 +150,7 @@ def gcard(c):
         im += f'<img class="ov" src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">'
     return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-gn="{E(c.get("gn", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
             f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
-            f'<h3>{E(c["t"])}</h3><p class="m k">{E(c.get("l1", ""))}</p><p class="m">{E(c.get("l2", ""))}</p></a>')
+            f'<p class="m k">{E(c.get("l1", ""))}</p><h3>{E(c["t"])}</h3><p class="m">{E(c.get("l2", ""))}</p></a>')  # 12/18 伏せ採点：日付を題の上に（題が1行の時に行がずれない）
 
 
 def render(path, L, ver, page, name, h1, sub, n, chips, secs, pre=""):
@@ -367,7 +367,11 @@ def cover(path, L, ver, region, opath, kpath):
     def kiso(x):
         return ldate(x, today)
     kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 0 <= (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
-    kn = sorted(kn, key=lambda x: (0 if kim(x) else 1, kiso(x)))
+    # 12/18 伏せ採点「並べ写真・暗い写真が混ざる」→ 月が目で見て明るい1枚の写真と決めた物（photo_ok.json）を先に
+    try: _ok = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8")))
+    except Exception: _ok = set()
+    _okb = {u.split("?")[0] for u in _ok}
+    kn = sorted(kn, key=lambda x: (0 if kim(x) and kim(x).split("?")[0] in _okb else 1 if kim(x) else 2, kiso(x)))
     def kc(x):
         a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or ""); mm = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
         bg = x.get("bg") or ""
@@ -378,14 +382,18 @@ def cover(path, L, ver, region, opath, kpath):
         return (f'<section class="sec" data-tab="{tab}"{" hidden" if tab != "today" else ""}><div class="sh"><h2>{E(title)}</h2><a href="{href}">{n}件 '
                 '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
                 f'<div class="row">{"".join(gcard(c) for c in cards[:12])}</div></section>')
-    secs = (sec("いま、行ける", "/odekake", len(now), [oc(x) for x in now], "today")
+    # 12/18 伏せ採点「1画面目に大きな写真が無い」→ いま行ける1件目（写真あり）だけ幅いっぱいの大きなカード
+    _hx = next((x for x in now if x.get("im")), None)
+    hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
+    if _hx: now = [x for x in now if x is not _hx]
+    secs = hero + (sec("いま、行ける", "/odekake", len(now) + (1 if _hx else 0), [oc(x) for x in now], "today")
             + sec("今週オープンの店", "/kaiten", len(kn), [kc(x) for x in kn], "today")
             + sec("光・イルミ", "/odekake?g=light", len(light), [oc(x) for x in light], "today")
             + sec("まもなく終わる展示", "/odekake?g=art&c=end", len(endart), [oc(x) for x in endart], "today")
             + sec("今週末に行ける", "/odekake?c=we", len(wkend), [oc(x) for x in wkend], "we")
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
-    tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("down", "値下がり", "/nesage" if region == "関西" else "/okaimono"), ("ie", "家と土地", "/fudosan-list")]
+    tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("down", "日用品", "/nesage" if region == "関西" else "/okaimono"), ("ie", "家と土地", "/fudosan-list")]
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
         f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_I[k]}</svg>{t}</a>' for k, t, h in tabs) + "</div>"

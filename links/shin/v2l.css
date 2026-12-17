@@ -211,3 +211,12 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 
 /* 12/18 写真は絵の上に重ねる（読めない時は onerror で写真を消し、絵が見える） */
 .ph img.ov{position:absolute;inset:0}
+
+/* 12/18 伏せ採点：日付を題の上（小さい字）・題は2行まで・場所は最後／表紙の1件目は幅いっぱいの大きなカード */
+.c .m.k{margin-top:10px}
+.c .m.k+h3{margin-top:2px;min-height:0}
+.sec.big1 .row{display:block;padding:0 20px}
+.sec.big1 .c{width:100%}
+.sec.big1 .ph{aspect-ratio:16/10;border-radius:20px}
+.sec.big1 h3{font-size:20px;line-height:1.35;-webkit-line-clamp:2}
+.sec.big1 .m{font-size:14px}
