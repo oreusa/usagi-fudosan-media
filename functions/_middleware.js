@@ -38,7 +38,10 @@ async function onRequest0(ctx) {
 // ?look=0 で前の見た目（その端末で覚える）。戻す時は LOOK を "" にする。
 function look(res) {
   if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
-  return new HTMLRewriter().on("head", { element(e) { e.append(LOOK, { html: true }); } }).transform(res);
+  // 12/17 新しい設計 v2 の1件ページ（<html data-v2="1">・tools/shin/v2.py）は look.css を読まない（今の形に重ねない）
+  let v2 = false;
+  return new HTMLRewriter().on("html", { element(e) { if (e.getAttribute("data-v2")) v2 = true; } })
+    .on("head", { element(e) { if (!v2) e.append(LOOK, { html: true }); } }).transform(res);
 }
 const LOOK = '<script>try{if(localStorage.getItem("tn_ty2")!=="0"&&!/[?&]ty=0/.test(location.search))document.documentElement.classList.add("lk-t1")}catch(e){}try{var v=localStorage.getItem("tn_lk2")||"f",m=location.search.match(/[?&]look=([abcdef0])/);if(m){v=m[1];localStorage.setItem("tn_lk2",v)}if(v!=="0"){var h=document.documentElement;h.classList.add("lk","lk-"+v);if(v==="d"||v==="e"||v==="f")h.classList.add("lk-a","lk-d");if(v==="f")h.classList.add("lk-e")}}catch(e){}</script><link rel="stylesheet" href="/shin/look.css?v=40" id="lkcss"><script src="/shin/look.js?v=37" defer></script>';
 const SKIN = '<script>document.documentElement.classList.add("sk");try{if(localStorage.getItem("usagi_theme")==="night")document.documentElement.classList.add("nt")}catch(e){}</script><link rel="stylesheet" href="/shin/skin.css"><script src="/shin/skin.js" defer></script>';

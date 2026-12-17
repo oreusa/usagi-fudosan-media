@@ -1,0 +1,208 @@
+"""12/17 22時 新しい設計 v2（手本スレッドの kanri/kaizou/mihon-1217/shinsekkei・伏せ採点で Airbnb +4〜5）の「1件」ページ。
+今の形（shin.css＋sora.js の皮＋look.css）の上に重ねず、1件のページを新しい決まりで最初から組み直す。
+- 対象：おでかけ1件 /o/*・開店1店 /kaiten/*・季節の1件（初詣・初売り・クリスマス・年越し・かわる）
+- 作り直す前の形は links/shin/_old/<同じ道>.html に残す（noindex）。?ab=old でその端末は前の形・?ab=new で新しい形。
+- head（title・説明・canonical・構造化データ・noindex など）はそのまま使う。中身（日付・場所・公式のリンク）も前の形の HTML から取るだけで、字を足したり変えたりしない。
+- 毎回の組み立ての最後（tools/seo/usuku_kisetsu.py の後）に動く。もう v2 のページは飛ばす。
+python3 tools/shin/v2.py links
+"""
+import os, re, sys, json, html, hashlib, datetime
+
+MARK = 'data-v2="1"'
+DIRS = {"o": "o", "kaiten": "kaiten", "hatsumode": "hatsumode", "hatsuuri": "hatsuuri", "christmas": "christmas", "toshikoshi": "toshikoshi", "kawaru": "kawaru"}
+WD = "月火水木金土日"
+KIND = {"o": "どんな催し？", "kaiten": "どんな店？", "hatsumode": "どんな所？", "hatsuuri": "どんな初売り？", "christmas": "どんな催し？", "toshikoshi": "どんな催し？", "kawaru": "どう変わる？"}
+BACK = {"o": "/odekake", "kaiten": "/kaiten", "hatsumode": "/hatsumode", "hatsuuri": "/hatsuuri", "christmas": "/christmas", "toshikoshi": "/toshikoshi", "kawaru": "/kawaru"}
+
+SV = lambda d: f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+I_BACK = SV('<path d="M15 5l-7 7 7 7"/>')
+I_SHARE = SV('<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>')
+I_HEART = SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')
+
+
+def tx(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
+
+
+def md(d):
+    return f"{d.month}/{d.day}（{WD[d.weekday()]}）"
+
+
+def ver(L, f):
+    try: return hashlib.md5(open(os.path.join(L, "shin", f), "rb").read()).hexdigest()[:8]
+    except Exception: return "1"
+
+
+def rows_of(osp):
+    out = []
+    for m in re.finditer(r'<div(?: class="w")?><span>(.*?)</span><b[^>]*>(.*?)</b></div>', osp, re.S):
+        k, v = tx(m.group(1)), m.group(2).strip()
+        if k and tx(v): out.append((k, v))
+    return out
+
+
+def dates_of(page, osp):
+    """(始まり, 終わり) を構造化データ（Event）か開店の data-d から"""
+    s = e = None
+    m = re.search(r'data-d="(\d{4}-\d\d-\d\d)"', osp)
+    if m: s = e = m.group(1)
+    if not s:
+        for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+            try: g = json.loads(j)
+            except Exception: continue
+            for x in (g.get("@graph") if isinstance(g, dict) and g.get("@graph") else (g if isinstance(g, list) else [g])):
+                if isinstance(x, dict) and x.get("@type") == "Event" and x.get("startDate"):
+                    s = x["startDate"][:10]; e = (x.get("endDate") or x["startDate"])[:10]; break
+            if s: break
+    try:
+        return datetime.date.fromisoformat(s), datetime.date.fromisoformat(e)
+    except Exception:
+        return None, None
+
+
+def pick(rows, keys):
+    for k, v in rows:
+        if any(re.search(x, k) for x in keys): return k, v
+    return None, None
+
+
+def boxes(kind, rows, s, e, today, osp):
+    B = []
+    # 1つ目：いつ（あと何日）
+    if s:
+        if kind == "kaiten":
+            n = (s - today).days
+            m = re.search(r'data-k="(\w+)"', osp); k = (m.group(1) if m else "open")
+            verb = {"close": "閉店", "pop": "はじまる"}.get(k, "オープン")
+            B.append((("あと" + str(n) + "日") if n > 0 else ("きょう" if n == 0 else md(s)), md(s) + " " + verb, "cd"))
+        else:
+            if today < s: B.append(("あと" + str((s - today).days) + "日", md(s) + ("から" if e and e != s else ""), "cd"))
+            elif e and today <= e: B.append((("あと" + str((e - today).days) + "日") if e > today else "きょう まで", md(e) + "まで", "cd"))
+            else: B.append((md(s), "終わりました" if e and e < today else "", "cd"))
+    else:
+        k, v = pick(rows, [r"^いつ", r"日程", r"期間", r"日にち"])
+        if v: B.append((tx(v)[:12], k, ""))
+    # 2つ目：料金
+    k, v = pick(rows, [r"料金", r"入場", r"拝観", r"値段", r"価格"])
+    if v and not re.search(r"公式で確認|確認中", tx(v)):
+        t = tx(v); m = re.search(r"無料|[\d,]+円", t)
+        if m:
+            lab = re.search(r"(一般|大人|中学生以上|高校生以上|おとな)", t)
+            B.append((m.group(0), (lab.group(1) if lab else k)[:10], ""))
+    # 3つ目：時間
+    k, v = pick(rows, [r"時間", r"点灯", r"開館", r"営業"])
+    if v:
+        t = tx(v); m = re.search(r"\d{1,2}:\d\d\s*[〜~～-]\s*\d{1,2}:\d\d", t) or re.search(r"\d{1,2}:\d\d[^、。・（(]{0,6}", t)
+        if m:
+            rest = re.split(r"[（(、。]", tx(t.replace(m.group(0), "", 1)).strip("（）()・、。 "))[0].strip("・ ")
+            B.append((re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜"), (rest[:10] if rest else k), ""))
+    return B[:3]
+
+
+def status(kind, s, e, today, rows):
+    if not s: return ""
+    if kind == "kaiten":
+        return "オープンしました" if s <= today else ""
+    if s <= today <= (e or s):
+        k, v = pick(rows, [r"休み", r"休館", r"定休"])
+        return "いま開催中" + (" · " + tx(v)[:24] if v else "")
+    return ""
+
+
+def convert(path, L, rel, kind):
+    page = open(path, encoding="utf-8").read()
+    if MARK in page or "<article class=\"pre\">" not in page: return False
+    # 前の形を残す（?ab=old）
+    old = os.path.join(L, "shin", "_old", rel)
+    os.makedirs(os.path.dirname(old), exist_ok=True)
+    open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+
+    head = page[page.find("<head>") + 6: page.find("</head>")]
+    head = re.sub(r'<link rel="stylesheet" href="/shin/shin\.css[^"]*">|<link rel="preload" href="/shin/sora\.js[^"]*" as="script">|<script>try\{if\(localStorage\.getItem\("usagi_theme"\).*?</script>|<script type="speculationrules">.*?</script>|<script>try\{if\(localStorage\.getItem\("tn_ty2"\).*?</script>|<link rel="stylesheet" href="/shin/look\.css[^"]*"[^>]*>|<script src="/shin/look\.js[^"]*" defer></script>', "", head, flags=re.S)
+    art = re.search(r'<article class="pre">(.*?)</article>', page, re.S)
+    if not art: return False
+    a = art.group(1)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", a, re.S)
+    h1 = h1.group(1).strip() if h1 else ""
+    m = re.search(r'<section class="dsec osp"[^>]*>(.*?)</section>', a, re.S)
+    osp = m.group(1) if m else ""
+    rest = a[m.end():] if m else a
+    today = datetime.date.today()
+    rows = rows_of(osp)
+    s, e = dates_of(page, osp)
+    # 写真
+    ph = re.search(r'<figure class="(?:kph|sp-ph)">\s*<img src="([^"]+)"[^>]*>(?:<figcaption>(.*?)</figcaption>)?</figure>', osp, re.S)
+    lead = re.search(r'<p class="dtx olead[^"]*">(.*?)</p>', osp, re.S)
+    off = re.search(r'<a class="dbtn" href="([^"]+)"', osp)
+    mp = re.search(r'<a class="dbtn2"[^>]*href="(https://www\.google\.com/maps/[^"]+)"', osp) or re.search(r'href="(https://www\.google\.com/maps/search/[^"]+)"', osp)
+    cal = re.search(r'<a class="dbtn2[^"]*" href="(https://calendar\.google\.com/[^"]+)"[^>]*>(.*?)</a>', osp, re.S)
+    note = "".join(re.findall(r'<p class="dnote(?! dnbx)[^"]*">.*?</p>', osp, re.S))
+    kfix = "".join(re.findall(r'<p class="dnote dnbx">.*?</p>', osp, re.S))
+    _, plv = pick(rows, [r"^場所", r"会場", r"住所"])
+    pl = tx(plv)
+    pl2 = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}(徒歩|約|分|直結)[^・]*", "", pl).strip("・ ")
+    sub = re.split(r"[。（(]", pl2)[0][:40] if pl2 else ""
+    pname = re.sub(r"^(大阪|京都|兵庫|奈良|滋賀|和歌山)・", "", sub)
+    pname = re.sub(r"^.{2,3}?[都道府県](?!立)", "", pname)
+    pname = re.sub(r"^[^\s・\d]{1,6}?[市町村](?!立)(?:[^\s・\d]{1,4}?区)?の?", "", pname) or pname
+    mm = re.match(r"^[^\s]{0,12}\d[\d\-－‐丁目番地号]*\s*(\D.+)$", pname)
+    if mm: pname = mm.group(1)
+    pname = re.split(r"\s*(?:地下)?\d+階|\s*B?\d+F\b", pname)[0].strip()
+    pname = re.split(r"[、]| (?=\d)", pname)[0][:22]
+    B = boxes(kind, rows, s, e, today, osp)
+    st = status(kind, s, e, today, rows)
+    used = {"いまは"}
+    dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{v}</dd></div>' for k, v in rows if k not in used)
+
+    # 下の段（近くの宿・近くの店など）はそのまま中身を使い、見た目だけ v2.css で
+    rest = re.sub(r'<div class="tmap(?! smap)[^"]*">.*?</div>', "", rest, flags=re.S)
+    rest = re.sub(r' style="[^"]*"', "", rest)
+
+    sd = f' data-s="{s.isoformat()}" data-e="{(e or s).isoformat()}" data-k="{kind}"' if s else ""
+    hero = (f'<div class="hero">{ph.group(0).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')
+    hero += (f'<a class="hb hl" href="{BACK.get(kind, "/")}" aria-label="一覧へ戻る" data-k="v2｜戻る">{I_BACK}</a>'
+             f'<button type="button" class="hb hs" aria-label="送る" data-k="v2｜送る">{I_SHARE}</button>'
+             f'<button type="button" class="hb hh" aria-label="保存する" aria-pressed="false" data-k="v2｜保存">{I_HEART}</button></div>')
+    stb = "".join(f'<div{" class=\"" + c + "\"" if c else ""}><b>{html.escape(a1)}</b><span>{html.escape(b1)}</span></div>' for a1, b1, c in B)
+    body = (f'<body class="v2d">{hero}<main class="sheet"{sd}><h1>{h1}</h1>'
+            + (f'<p class="sub">{html.escape(sub)}</p>' if sub else "")
+            + (f'<div class="st">{stb}</div>' if B else "")
+            + (f'<p class="now"><i></i>{html.escape(st)}</p>' if st else "")
+            + (f'<a class="cal" href="{cal.group(1)}" target="_blank" rel="noopener" data-k="v2｜カレンダー">{tx(cal.group(2))}</a>' if cal else "")
+            + (f'<hr><dl class="dl">{dl}</dl>' if dl else "")
+            + kfix
+            + (f'<hr><h2 class="s">{KIND.get(kind, "どんな所？")}</h2><p class="t">{lead.group(1)}</p>' if lead else "")
+            + (f'<div class="nt">{note}</div>' if note else "")
+            + f'<div class="rest">{rest}</div></main>')
+    tail = page[page.find("</article>") + len("</article>"):]
+    tail = tail[tail.find("</div>") + 6:] if tail.lstrip().startswith("</div>") or "</div>" in tail[:40] else tail
+    ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page[page.find("</article>"):], re.S))
+    scripts = "".join(re.findall(r'<script id="(?:cfg|d)" type="application/json">.*?</script>', page, re.S))
+    bar = (f'<div class="bar"><div class="bl"><b>{html.escape(pname or h1[:20])}</b>'
+           + (f'<a href="{mp.group(1)}" target="_blank" rel="noopener" data-k="v2｜地図">地図で行き方を見る</a>' if mp else "")
+           + "</div>" + (f'<a class="go" href="{off.group(1)}" target="_blank" rel="noopener" data-k="v2｜公式">公式で見る</a>' if off else "") + "</div>")
+    out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
+           + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
+           + head + f'<link rel="stylesheet" href="/shin/v2.css?v={ver(L, "v2.css")}">'
+           + '<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/shin/*"}}]},"eagerness":"moderate"}]}</script>'
+           + '</head>' + body + ix + bar + scripts
+           + f'<script src="/shin/v2.js?v={ver(L, "v2.js")}" defer></script><script src="/shin/bx.js?v=1" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
+    open(path, "w", encoding="utf-8").write(out)
+    return True
+
+
+if __name__ == "__main__":
+    L = sys.argv[1] if len(sys.argv) > 1 else "links"
+    if os.environ.get("TN_V2") == "0":
+        print("v2：止めている（TN_V2=0）"); sys.exit(0)
+    n = {}
+    for d, kind in DIRS.items():
+        dd = os.path.join(L, "shin", d)
+        if not os.path.isdir(dd): continue
+        for f in sorted(os.listdir(dd)):
+            if not f.endswith(".html"): continue
+            try:
+                if convert(os.path.join(dd, f), L, d + "/" + f, kind): n[d] = n.get(d, 0) + 1
+            except Exception as ex:
+                print("v2 できなかった", d, f, repr(ex))
+    print("v2 1件ページ：", n)
