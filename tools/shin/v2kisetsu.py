@@ -217,17 +217,160 @@ def xmas(path, L, ver, region="関西"):
     return out
 
 
+# ---- 初売り（/hatsuuri）第7版（hatsu7・gen7c.py）----
+_DSPEC = re.compile(r"^(?:(元日)|(\d{1,2})/(\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)(?:〜(?:(\d{1,2})/)?(\d{1,2}))?)")
+_TM = re.compile(r"(\d{1,2}):(\d\d)")
+
+
+def _clauses(t):
+    t = t.replace("（", "(").replace("）", ")")
+    t = re.sub(r"\([^)]*\)", "", t)  # かっこの中（L.O. など）は読まない
+    return [c.strip() for c in re.split(r"[、。；;]|・(?=\d{1,2}/\d)|／", t) if c.strip()]
+
+
+def _dates(m, Y):
+    """日付の書き方 → 1/1〜1/3 のうち当たる日（1・2・3）"""
+    if m.group(1): return {1}
+    mo, d0 = int(m.group(2)), int(m.group(3))
+    out = set()
+    if mo == 1: out.add(d0)
+    for v in re.findall(r"・(?:(\d{1,2})/)?(\d{1,2})", m.group(4) or ""):
+        if int(v[0] or mo) == 1: out.add(int(v[1]))
+    if m.group(6):
+        mo2, d2 = int(m.group(5) or mo), int(m.group(6))
+        a = datetime.date(Y - 1 if mo == 12 else Y, mo, d0); b = datetime.date(Y - 1 if mo2 == 12 else Y, mo2, d2)
+        for k in (1, 2, 3):
+            if a <= datetime.date(Y, 1, k) <= b: out.add(k)
+    return {k for k in out if k in (1, 2, 3)}
+
+
+def nenshi(x, Y):
+    """{1: "9:00" or "休", 2: …, 3: …}。日付と時刻が同じ文の中に書かれている時だけ（分からない日は入れない）"""
+    rw = dict((r[0], r[1]) for r in x.get("rows") or [] if len(r) > 1)
+    out = {}
+    for key in ("元日・1/2", "年始の営業", "初売り"):
+        for c in _clauses(rw.get(key, "")):
+            m = _DSPEC.match(c)
+            if not m: continue
+            ds = _dates(m, Y); rest = c[m.end():]
+            if not ds: continue
+            if re.search(r"休|定休|閉", rest[:12]): st = "休"
+            else:
+                t = _TM.search(rest[:16])
+                if not t or "以降" in rest[:t.start()] or "から通常" in rest: continue
+                st = f"{int(t.group(1))}:{t.group(2)}"
+            for k in ds: out.setdefault(k, st)
+    return out
+
+
+def fuku_deadline(x, today):
+    """福袋の申し込みの締め切り（「12/20 20時まで」「12/25 10:00まで」のように日付のすぐ後が まで の物だけ）"""
+    rw = dict((r[0], r[1]) for r in x.get("rows") or [] if len(r) > 1)
+    best = None
+    for m in re.finditer(r"(?:(20\d\d)/)?(\d{1,2})/(\d{1,2})(?:\([月火水木金土日]\))?\s*(?:(\d{1,2})(?::(\d\d)|時))?\s*まで", rw.get("福袋", "")):
+        if "一部" in re.split(r"[、。]", rw.get("福袋", "")[:m.start()])[-1]: continue
+        mo, dd = int(m.group(2)), int(m.group(3))
+        y = int(m.group(1) or (today.year if mo >= today.month - 1 else today.year + 1))
+        try: dt = datetime.date(y, mo, dd)
+        except ValueError: continue
+        if dt < today: continue
+        tm = (f"{int(m.group(4))}:{m.group(5) or '00'}") if m.group(4) else ""
+        if not best or dt < best[0]: best = (dt, tm)
+    return best
+
+
+BAG = '<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
+BLD = '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>'
+
+
+def hatsu(path, L, ver, region="関西"):
+    if not os.path.exists(path): return False
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    d = F._data(page); items = d.get("items") or []
+    today = datetime.date.today()
+    Y = today.year + 1 if today.month >= 7 else today.year
+    nd = datetime.date(Y, 1, 1)
+    if len(items) < 50 or today > datetime.date(Y, 1, 3): return False
+    WD = "月火水木金土日"
+    rows = []
+    for x in items:
+        p = x.get("p", "")
+        if region == "関西" and p not in F.PREF: continue
+        if region != "関西" and (not p or len(p) > 4 or p == "全国"): continue
+        rows.append((x, nenshi(x, Y)))
+    try:
+        TWN = sorted({(t["s"], t["p"]) for t in json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8")) if len(t.get("s", "")) >= 3 and not t["s"].endswith("区")}, key=lambda r: -len(r[0]))
+    except Exception:
+        TWN = []
+    def city(x):  # 市町の名前は街の表にある名前だけ（文から切り出すと「内店（庄内西町」のように崩れる）。無ければ府県
+        txt = " ".join(str(x.get(k) or "") for k in ("mq", "v", "a"))
+        for n, p in TWN:
+            if p == x.get("p") and n in txt: return n
+        return x.get("p", "")
+    def tline(k):
+        L_ = [(x, o[k]) for x, o in rows if o.get(k) and o[k] != "休"]
+        L_.sort(key=lambda r: (tuple(int(v) for v in r[1].split(":")), r[0]["t"]))
+        return L_
+    seg, tabs = "", ""
+    for k in (1, 2, 3):
+        dk = datetime.date(Y, 1, k)
+        lab = f"1/{k}（{WD[dk.weekday()]}）" + ("元日" if k == 1 else "")
+        L_ = tline(k); n_closed = sum(1 for x, o in rows if o.get(k) == "休")
+        seg += f'<button type="button" data-k="{k}"{" class=on" if k == 1 else ""} aria-pressed="{"true" if k == 1 else "false"}">{lab}</button>'
+        rr = "".join(f'<a href="{E(x.get("sp") or "#")}" data-p="{E(x.get("p", ""))}"{" hidden" if i >= 12 else ""}><time>{t}</time><i class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BLD if re.search("百貨|阪急|阪神|大丸|高島屋|近鉄|そごう|松坂屋", x["t"]) else BAG}</svg></i>'
+                     f'<div><b>{E(x["t"])}</b><small>{E(city(x))}</small></div></a>' for i, (x, t) in enumerate(L_[:80]))
+        tabs += (f'<div class="tbl" data-k="{k}"{"" if k == 1 else " hidden"}>{rr}'
+                 + (f'<button type="button" class="mo">もっと見る（{min(len(L_), 80) - 12}件）</button>' if len(L_) > 12 else "")
+                 + f'<p class="src">ⓘ この日に開く時刻が公式に書かれた {len(L_)}店・休みは {n_closed}店</p></div>')
+    first = tline(1)
+    fk = [(x, fuku_deadline(x, today)) for x, o in rows]
+    fk = sorted([(x, f) for x, f in fk if f], key=lambda r: (r[1][0], r[0]["t"]))[:12]
+    if len(fk) < 3: fk = []  # 少ない時は段を出さない（一部の品だけの締め切りを全体の締め切りに見せない）
+    dl = "".join(f'<div class="dc"><span class="ato">あと<span>{(f[0] - today).days}</span>日</span><span class="dn">{E(x["t"])}</span>'
+                 f'<small>{f[0].month}/{f[0].day}{(" " + f[1]) if f[1] else ""}まで・福袋の申し込み</small></div>' for x, f in fk)
+    left = (nd - today).days
+    kh = region == "関西"  # 頭の写真（明るい昼のモール）は関西だけ。関東は写真なしの白いカード
+    hero = (('<div class="hero xh"><img src="/assets/ph/m/8051bba2.webp" alt="" width="390" height="292" fetchpriority="high">'
+            '<a class="hb" href="/odekake" aria-label="おでかけへ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>') if kh else "") + (
+            f'<div class="sheet{"" if kh else " np"}"><p class="eyebrow">{region}の初売り・福袋</p><h1>{len(rows)}店の元日と三が日</h1>'
+            f'<p class="cd" id="cd" data-x="{nd.isoformat()}"><b>{"きょう" if left == 0 else f"あと{left}日"}</b><span>元日まで</span></p>'
+            + (f'<p class="cd2">いちばん早い店は 1/1 {first[0][1]}（{E(first[0][0]["t"][:20])}）</p>' if first else "") + '</div>')
+    body = '<div class="blk xs">'
+    if dl:
+        body += f'<div class="sh"><h2>福袋、申し込みの締め切り</h2><span class="more">{len(fk)}件</span></div><div class="row">{dl}</div>'
+    pfs = [p for p in F.PREF if any(x.get("p") == p for x, o in rows)] if region == "関西" else sorted({x.get("p") for x, o in rows}, key=lambda p: -sum(1 for x, o in rows if x.get("p") == p))
+    body += ('<div class="sh" style="margin-top:18px"><h2>開く時刻、早い順</h2></div>'
+             f'<div class="xc hs" role="group" aria-label="日にち">{seg}</div>'
+             '<div class="xc hp" role="toolbar" aria-label="府県"><button type="button" class="xk on" data-x="all" aria-pressed="true">すべて</button>'
+             + "".join(f'<button type="button" class="xk" data-x="{p}" aria-pressed="false">{p}</button>' for p in pfs) + '</div>'
+             f'<div class="tbx">{tabs}</div></div>'
+             '<p class="src">ⓘ 時刻と締め切りは各店の公式の案内から。「公式で確認」の店は入れていません。お出かけ前に公式を確かめてください。'
+             + ('上の写真：イオンモール橿原（Nankou Oronain・CC BY-SA 3.0・Wikimedia Commons）' if kh else '') + '</p>')
+    js = ('<script>(function(){var D=document,S=[].slice.call(D.querySelectorAll(".hs button")),P=[].slice.call(D.querySelectorAll(".hp .xk")),T=[].slice.call(D.querySelectorAll(".tbl")),k="1",p="all",open={};'
+          'var cd=D.getElementById("cd");if(cd){var t=new Date();t.setHours(0,0,0,0);var L=Math.round((new Date(cd.dataset.x+"T00:00")-t)/864e5);if(L>=0)cd.querySelector("b").textContent=L?"あと"+L+"日":"きょう"}'
+          '[].slice.call(D.querySelectorAll(".dc .ato span")).forEach(function(){});'
+          'function go(){T.forEach(function(t){var on=t.dataset.k===k;t.hidden=!on;if(!on)return;var n=0;[].slice.call(t.querySelectorAll("a")).forEach(function(a){var ok=p==="all"||a.dataset.p===p;if(ok)n++;a.hidden=!ok||(!open[k]&&n>12)});var m=t.querySelector(".mo");if(m)m.hidden=!!open[k]||n<=12});'
+          'S.forEach(function(b){var o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});P.forEach(function(b){var o=b.dataset.x===p;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)})}'
+          'S.forEach(function(b){b.onclick=function(){k=b.dataset.k;go()}});P.forEach(function(b){b.onclick=function(){p=b.dataset.x;go()}});'
+          'T.forEach(function(t){var m=t.querySelector(".mo");if(m)m.onclick=function(){open[k]=1;go()}});go()})();</script>')
+    out = F.render(path, L, ver, "hatsuuri", page, f"{region}の初売り・福袋", "", [], body + js, hero=hero)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei nohead xmas hatsu"', 1)
+    open(path, "w", encoding="utf-8").write(s)
+    return out
+
+
 def run_kanto(L, ver):
     """関東（akari site/・平たい置き場）：クリスマス"""
     try:
-        return {"christmas": xmas(os.path.join(L, "christmas.html"), L, ver, "関東")}
+        return {"christmas": xmas(os.path.join(L, "christmas.html"), L, ver, "関東"), "hatsuuri": hatsu(os.path.join(L, "hatsuuri.html"), L, ver, "関東")}
     except Exception as e:
         return {"christmas": "×" + repr(e)[:120]}
 
 
 def run(L, ver):
     out = {}
-    for nm, fn in (("christmas", xmas),):
+    for nm, fn in (("christmas", xmas), ("hatsuuri", hatsu)):
         try:
             out[nm] = fn(os.path.join(L, "shin", nm + ".html"), L, ver)
         except Exception as e:
