@@ -153,7 +153,7 @@ GEN = [  # (名前, 目印の絵, 言葉)
     ("車・家電", "car", r"自動車|バイク|タイヤ|カー用品|家電|電機|ヤマダデンキ|ビックカメラ|ヨドバシ|エディオン|ケーズデンキ|ジョーシン|アップガレージ|ナップス|ライダース"),
     ("施設", "bldg", r"モール|ショッピングセンター|SC|駅ビル|百貨店|商業施設|ルミネ|パルコ|PARCO|ららぽーと|アウトレット|ビル"),
 ]
-STRONG = [("その他", "shop", r"コインランドリー|ランドリー|WASH|介護|デイサービス|老人ホーム|グループホーム|サービス付き高齢者|保育園|こども園|学童"),  # 12/17 夜 C-2：ホテル一体型のコインランドリーが「泊まる」・介護の施設が「スーパー」
+STRONG = [("くらし・介護", "shop", r"コインランドリー|ランドリー|WASH|介護|デイサービス|老人ホーム|グループホーム|サービス付き高齢者|保育園|こども園|学童"),  # 12/17 夜 C-2：ホテル一体型のコインランドリーが「泊まる」・介護の施設が「スーパー」
           ("美容・からだ", "spark", r"LifeFit|chocoZAP|チョコザップ|エニタイム|ANYTIME|カーブス|RIZAP|ライザップ|ジム|フィットネス"),
           ("遊び・体験", "star", r"タイトー|TAITO|ゲーセン|ラウンドワン|ROUND1|アニタッチ|スキー場|スノーパーク|ふれあい"),
           ("スーパー・コンビニ", "cart", r"リカーマウンテン|リカー|酒販|酒のやまや|カクヤス"),
@@ -203,7 +203,7 @@ def genre(x):
 
 
 LBL = {"カフェ": "CAFE", "パン・スイーツ": "SWEETS", "ごはん": "FOOD", "スーパー・コンビニ": "MARKET", "ドラッグ・薬": "DRUG",
-       "服・雑貨": "SHOP", "美容・からだ": "BEAUTY", "遊び・体験": "PLAY", "泊まる": "HOTEL", "車・家電": "CAR", "施設": "MALL", "その他": "SHOP"}
+       "服・雑貨": "SHOP", "美容・からだ": "BEAUTY", "遊び・体験": "PLAY", "泊まる": "HOTEL", "車・家電": "CAR", "施設": "MALL", "くらし・介護": "LIFE", "その他": "SHOP"}
 # おでかけのカード（assets/cardmark.js）と同じ府県の色
 PCM = {"大阪": "#B97A62", "京都": "#8A7495", "兵庫": "#4F6681", "奈良": "#6F8C68", "滋賀": "#5F8F98", "和歌山": "#C4925A",
        "東京": "#4F86C6", "群馬": "#9C7BB8", "栃木": "#D2697E", "千葉": "#D9775A", "埼玉": "#E09A3E", "神奈川": "#3FA3B5", "茨城": "#5FA06A"}
@@ -328,7 +328,7 @@ def card(x):
             '</div></div></article>')
 
 
-GENS = [g for g, _, _ in GEN] + ["その他"]
+GENS = [g for g, _, _ in GEN] + ["くらし・介護", "その他"]
 gcount = {}
 for x in live:
     gcount[genre(x)[0]] = gcount.get(genre(x)[0], 0) + 1
@@ -433,7 +433,7 @@ TOP = ('<div class="kbar"><div class="seg" role="group" aria-label="見るもの
        + "".join(f'<button type="button" data-p="{p}" aria-pressed="false">{p}<small></small></button>' for p in PREFS)
        + '<button type="button" data-p="♡" aria-pressed="false">♡ 保存<small id="n-fav"></small></button></div></div>'
        '<div class="kbar2"><div class="row" id="kgen" role="group" aria-label="ジャンル"><button type="button" data-g="" aria-pressed="true">ぜんぶ</button>'
-       + "".join(f'<button type="button" data-g="{g}" aria-pressed="false">{svg(ic)}{g}</button>' for g, ic, _ in GEN + [("その他", "shop", "")] if gcount.get(g))
+       + "".join(f'<button type="button" data-g="{g}" aria-pressed="false">{svg(ic)}{g}</button>' for g, ic, _ in GEN + [("くらし・介護", "shop", ""), ("その他", "shop", "")] if gcount.get(g))
        + '</div><label class="sch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
        '<input id="kq" type="search" placeholder="お店・駅・街の名前で探す" enterkeyhint="search" autocomplete="off"></label></div>'
        '<p class="sum" id="ksum"></p>'
