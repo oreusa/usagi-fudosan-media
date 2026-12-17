@@ -200,3 +200,11 @@ body.hasbar{padding-bottom:96px}
 details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .tomei .cmap{margin:0 auto;max-width:calc(100% - 40px)}
 .tbl a{gap:14px}
+
+/* 12/18 写真の無いカード＝分野の色の面＋絵（灰色の空の四角にしない） */
+.ph .np{color:#5b6b63}
+.ph .np.g-light{background:#fbf3dc;color:#a07818}.ph .np.g-xmas{background:#e9f3ec;color:#2f7a4c}.ph .np.g-art{background:#eef0f8;color:#4b5a95}
+.ph .np.g-fes{background:#fcebe6;color:#b5503a}.ph .np.g-play{background:#e8f2fb;color:#2f6e9e}.ph .np.g-quest{background:#f1ecf8;color:#6c4c9a}
+.ph .np.g-food{background:#fdf0e3;color:#b0662a}.ph .np.g-koyo{background:#fbe9de;color:#b2522a}.ph .np.g-flower{background:#fbedf2;color:#b14f74}
+.ph .np.g-animal{background:#f3efe6;color:#7a6440}.ph .np.g-spot{background:#e9f2f0;color:#357567}
+.ph .np.g-shop{background:#eef3f1;color:#4f7f72}

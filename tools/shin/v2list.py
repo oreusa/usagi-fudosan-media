@@ -37,6 +37,26 @@ def weekend(today):
     return sat, sat + datetime.timedelta(days=1)
 
 
+# 12/18 写真の無いカード＝分野の色の面＋分野の絵（手本スレッドの決まり・灰色の空の四角は使わない）
+NPI = {"light": '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>',
+       "xmas": '<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v4"/>',
+       "art": '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.3"/>',
+       "fes": '<path d="M7 3v18M17 3v18"/><rect x="5" y="6" width="14" height="5" rx="2.5"/><rect x="5" y="13" width="14" height="5" rx="2.5"/>',
+       "play": '<circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/>',
+       "quest": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',
+       "food": '<path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M9 8c0-1.5 1-1.5 1-3M13 8c0-1.5 1-1.5 1-3"/>',
+       "koyo": '<path d="M12 21v-6M12 3l2 4 4-1-1 4 3 2-4 1 1 3-5-2-5 2 1-3-4-1 3-2-1-4 4 1z"/>',
+       "flower": '<circle cx="12" cy="9" r="2"/><path d="M12 5a2 2 0 1 1 2 2 2 2 0 1 1-2 2 2 2 0 1 1-2-2 2 2 0 1 1 2-2zM12 11v10M12 17c-2-2-4-2-5-1M12 15c2-2 4-2 5-1"/>',
+       "animal": '<circle cx="7" cy="9" r="1.7"/><circle cx="12" cy="7" r="1.7"/><circle cx="17" cy="9" r="1.7"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1.5C10 19 8 19 8 17z"/>',
+       "spot": '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'}
+
+
+def npanel(k):
+    k = k if k in NPI else "spot"
+    return (f'<span class="np g-{k}" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{NPI[k]}</svg></span>')
+
+
 def card(x, today):
     s, e = D(x.get("s")), D(x.get("e"))
     on = s and e and s <= today <= e
@@ -48,7 +68,7 @@ def card(x, today):
     elif on: bd = '<span class="bd"><i></i>開催中</span>'  # 12/17 手本の採点：開催中の札は全部の開催中にそろえる（光だけにしない）
     elif s and s > today and (s - today).days <= 7: bd = '<span class="bd">まもなく開始</span>'
     im = (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if x.get("im") else
-          '<span class="np" aria-hidden="true"></span>')
+          npanel(x.get("k", "")))
     wk = weekend(today)
     fl = " ".join(f for f, ok in (("we", s and e and s <= wk[1] and e >= wk[0]), ("end", on and e and (e - today).days <= 7), ("free", x.get("f")), ("soon", s and s > today)) if ok)
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
@@ -74,7 +94,7 @@ def ldate(x, today):
 def gcard(c):
     """共通のカード（c: href t img bd l1 l2 f p k s e q）"""
     im = (f'<img src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if c.get("img") else
-          '<span class="np" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b5b5b5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
+          '<span class="np g-shop" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
     return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
             f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
             f'<h3>{E(c["t"])}</h3><p class="m k">{E(c.get("l1", ""))}</p><p class="m">{E(c.get("l2", ""))}</p></a>')
@@ -262,10 +282,10 @@ def cover(path, L, ver, region, opath, kpath):
     secs = (sec("いま、行ける", "/odekake", len(now), [oc(x) for x in now], "today")
             + sec("今週オープンの店", "/kaiten", len(kn), [kc(x) for x in kn], "today")
             + sec("光・イルミ", "/odekake?g=light", len(light), [oc(x) for x in light], "today")
-            + sec("まもなく終わる展示", "/odekake?g=art", len(endart), [oc(x) for x in endart], "today")
-            + sec("今週末に行ける", "/odekake", len(wkend), [oc(x) for x in wkend], "we")
-            + sec("今週末、無料で", "/odekake", len(free), [oc(x) for x in free], "we")
-            + sec("もうすぐ始まる", "/odekake", len(soon), [oc(x) for x in soon], "we"))
+            + sec("まもなく終わる展示", "/odekake?g=art&c=end", len(endart), [oc(x) for x in endart], "today")
+            + sec("今週末に行ける", "/odekake?c=we", len(wkend), [oc(x) for x in wkend], "we")
+            + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
+            + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("down", "値下がり", "/nesage" if region == "関西" else "/okaimono"), ("ie", "家と土地", "/fudosan-list")]
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'

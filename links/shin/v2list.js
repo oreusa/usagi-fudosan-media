@@ -21,7 +21,7 @@ function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(
 chips.forEach(function(b){b.onclick=function(){cur=(cur===b.dataset.c&&cur!=="all")?"all":b.dataset.c;draw()}});
 /* 分野の「N件 >」：その分野だけを並べて見る */
 $$(".more").forEach(function(a){a.onclick=function(e){e.preventDefault();G=G===a.dataset.g?null:a.dataset.g;draw();scrollTo({top:0});history.replaceState(null,"",G?"?g="+G:location.pathname)}});
-var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);
+var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=(we|free|end|soon|first|close|done)\b/.exec(location.search);if(qc)cur=qc[1];
 /* 言葉で探す */
 var sp=$("button#q"),sf=$(".sf"),qi=$("#qi");
 function openQ(){if(!sf){location.href="/odekake#q";return}sp.hidden=true;sf.hidden=false;qi.focus()}
@@ -45,7 +45,7 @@ $$(".nav a").forEach(function(a){var n=a.dataset.n;if(n==="find")a.onclick=funct
  if(n==="save")a.onclick=function(e){e.preventDefault();var L=svGet().slice().reverse();sheet("<h2>保存</h2>"+(L.length?L.map(function(x){return'<a href="'+x.u+'">'+(x.t||x.u).replace(/</g,"&lt;")+"</a>"}).join(""):"<p>♡を押すと、ここに出ます。</p>"))};
  if(n==="mine")a.onclick=function(e){e.preventDefault();var P=/kanto/.test(location.hostname)?["東京","神奈川","千葉","埼玉","茨城","栃木","群馬"]:["大阪","京都","兵庫","奈良","滋賀","和歌山"];
   sheet("<h2>わたしの街</h2><p>府県を選ぶと、その府県のおでかけだけを出します。</p>"+P.map(function(p){return'<a href="/odekake?p='+encodeURIComponent(p)+'">'+p+"</a>"}).join("")+'<a href="/?ab=old#mine">市・区まで選ぶ（前の形）</a>')};
- if(n==="menu")a.onclick=function(e){e.preventDefault();var u=$(".ix ul");sheet("<h2>メニュー</h2>"+(u?u.innerHTML.replace(/<\/?li>/g,""):""))}});
+ if(n==="menu")a.onclick=function(e){e.preventDefault();var u=$(".ix.nv ul")||$(".ix ul");sheet("<h2>メニュー</h2>"+(u?u.innerHTML.replace(/<\/?li>/g,""):""))}});
 /* 表紙のタブ（今日・今週末は中で切り替え） */
 $$(".tab[data-tab]").forEach(function(t){if(t.getAttribute("href")!=="#")return;t.onclick=function(e){e.preventDefault();var k=t.dataset.tab;
  $$(".tab[role=tab]").forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
