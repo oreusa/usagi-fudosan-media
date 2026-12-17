@@ -137,7 +137,9 @@ def kaiten(path, L, ver, region="関西"):
     m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
     if not m: return False
     d = json.loads(m.group(1)); today = datetime.date.today()
-    its = [x for x in d.get("items", []) if x.get("sp") and re.match(r"\d{8}", x.get("id", ""))]
+    # 12/18 まとめた1枚（「chocoZAP（4店）」）は1店ずつのカードに戻す（各店の名前・ページへ行けるように）
+    its = [y for x in d.get("items", []) for y in (x.get("g") or [x])]
+    its = [x for x in its if x.get("sp") and re.match(r"\d{8}", x.get("id", ""))]
     if len(its) < 20: return False
     def iso(x):
         # 12/17 slug の日付は「アドレスを固定した日」のことがある（マクドナルド 緑橋 20261216-… は 12/21 開店）→ 表示の日付「12/21（月）開店」から
