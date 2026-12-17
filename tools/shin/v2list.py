@@ -407,6 +407,9 @@ def cover(path, L, ver, region, opath, kpath):
             + sec("今週末に行ける", "/odekake?c=we", len(wkend), [oc(x) for x in wkend], "we")
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
+    try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception: pass
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
