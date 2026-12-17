@@ -64,3 +64,8 @@ body.v2l{font-family:"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP",system-ui
 @view-transition{navigation:auto}
 ::view-transition-group(*){animation-duration:.22s}
 @media (prefers-reduced-motion:reduce){.top .sp{animation:none}.hr.pop svg{animation:none}::view-transition-group(*){animation:none}}
+.tabs{display:flex;gap:4px;margin:6px -20px 0;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 4px 8px;font-size:12px;color:#5c5c5c;border-bottom:2px solid transparent;min-height:52px}
+.tab.on{color:#1a1a1a;font-weight:600;border-color:#1a1a1a}
+.v2c a.sp{color:#1a1a1a}

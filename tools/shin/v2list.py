@@ -195,3 +195,90 @@ def odekake(path, L, ver, region="関西"):
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
     return True
+
+
+TAB_I = {"today": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+         "we": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+         "new": '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/>', "down": '<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+         "ie": '<path d="M3 11l9-7 9 7M5 10v10h14V10"/>'}
+
+
+def _data(p):
+    try:
+        s = open(p, encoding="utf-8").read()
+        return json.loads(re.search(r'<script id="d" type="application/json">(.*?)</script>', s, re.S).group(1))
+    except Exception:
+        return {}
+
+
+def cover(path, L, ver, region, opath, kpath):
+    """12/17 表紙（top.html）：検索の丸＋アイコンのタブ1段（今日・今週末 は中で切り替え／新しい店・値下がり・家と土地 は一覧へ）＋横流しの段"""
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    today = datetime.date.today(); wk = weekend(today)
+    od = [x for x in _data(opath).get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today]
+    kd = _data(kpath).get("items", [])
+    if len(od) < 20: return False
+    def oc(x):
+        s, e = D(x.get("s")), D(x["e"]); on = s and s <= today <= e
+        m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
+        l1 = (md(s) + "から") if s and s > today else (f"〜{e.month}/{e.day} · {m.group(1)}まで" if on and m else "〜" + md(e))
+        bd = '<span class="bd"><i></i>開催中</span>' if on and x.get("k") == "light" else ('<span class="bd">まもなく終了</span>' if on and (e - today).days <= 7 else "")
+        return {"href": "/o/" + x["o"], "t": x["t"], "img": ("/assets/ph/m/" + x["im"]) if x.get("im") else "", "bd": bd, "l1": l1, "l2": x.get("v") or x.get("a") or "",
+                "s": x.get("s", ""), "e": x.get("e", ""), "p": x.get("p", ""), "k": x.get("k", ""), "q": x["t"]}
+    key = lambda x: (0 if x.get("im") else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
+    now = sorted([x for x in od if D(x["s"]) <= today], key=key)
+    endart = sorted([x for x in od if D(x["s"]) <= today and x.get("k") == "art"], key=lambda x: (0 if x.get("im") else 1, x["e"]))
+    light = sorted([x for x in od if D(x["s"]) <= today and x.get("k") in ("light", "xmas")], key=key)
+    wkend = sorted([x for x in od if D(x["s"]) <= wk[1] and D(x["e"]) >= wk[0]], key=key)
+    free = sorted([x for x in wkend if x.get("f")], key=key)
+    soon = sorted([x for x in od if D(x["s"]) > today and (D(x["s"]) - today).days <= 21], key=lambda x: (0 if x.get("im") else 1, x["s"]))
+    # 新しい店（開店一覧のデータ）
+    def kiso(x):
+        m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
+        if not m: return None
+        mo, da = int(m.group(1)), int(m.group(2)); y = today.year + (1 if mo < today.month - 6 else (-1 if mo > today.month + 6 else 0))
+        try: return datetime.date(y, mo, da)
+        except ValueError: return None
+    kn = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and (kiso(x) - today).days <= 6 - today.weekday()]  # 今週（日曜まで）＝開店一覧の「今週オープン」と同じ数
+    kn = sorted(kn, key=lambda x: (0 if x.get("im") else 1, kiso(x)))
+    def kc(x):
+        a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or ""); mm = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
+        bg = x.get("bg") or ""
+        return {"href": x["sp"], "t": x["t"], "img": x.get("im") or "", "bd": f'<span class="bd">{E(bg)}</span>' if bg and bg != "開店" else "", "l1": x.get("d", ""),
+                "l2": (mm.group(0) if mm else x.get("p", "")), "kk": "k", "s": "", "e": "", "p": x.get("p", ""), "k": "", "q": x["t"]}
+    def sec(title, href, n, cards, tab):
+        if not cards: return ""
+        return (f'<section class="sec" data-tab="{tab}"{" hidden" if tab != "today" else ""}><div class="sh"><h2>{E(title)}</h2><a href="{href}">{n}件 '
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>'
+                f'<div class="row">{"".join(gcard(c) for c in cards[:12])}</div></section>')
+    secs = (sec("いま、行ける", "/odekake", len(now), [oc(x) for x in now], "today")
+            + sec("今週オープンの店", "/kaiten", len(kn), [kc(x) for x in kn], "today")
+            + sec("光・イルミ", "/odekake?g=light", len(light), [oc(x) for x in light], "today")
+            + sec("まもなく終わる展示", "/odekake?g=art", len(endart), [oc(x) for x in endart], "today")
+            + sec("今週末に行ける", "/odekake", len(wkend), [oc(x) for x in wkend], "we")
+            + sec("今週末、無料で", "/odekake", len(free), [oc(x) for x in free], "we")
+            + sec("もうすぐ始まる", "/odekake", len(soon), [oc(x) for x in soon], "we"))
+    tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("down", "値下がり", "/nesage" if region == "関西" else "/okaimono"), ("ie", "家と土地", "/fudosan-list")]
+    tb = '<div class="tabs" role="tablist">' + "".join(
+        f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
+        f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_I[k]}</svg>{t}</a>' for k, t, h in tabs) + "</div>"
+    old = os.path.join(L, "shin", "_old", "cover.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
+    open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+    head = page[page.find("<head>") + 6: page.find("</head>")]
+    head = re.sub(r'<link rel="stylesheet" href="/shin/shin\.css[^"]*">|<link rel="preload" href="/shin/sora\.js[^"]*" as="script">|<script>try\{if\(localStorage\.getItem\("usagi_theme"\).*?</script>|<script type="speculationrules">.*?</script>|<script>try\{if\(localStorage\.getItem\("tn_ty2"\).*?</script>|<link rel="stylesheet" href="/shin/look\.css[^"]*"[^>]*>|<script src="/shin/look\.js[^"]*" defer></script>|<link rel="preload"[^>]*as="image"[^>]*>', "", head, flags=re.S)
+    top = ('<div class="top"><a class="sp" href="/odekake#q" aria-label="言葉で探す">'
+           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+           f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 京都」でも探せる</small></span></a>{tb}</div>'.replace("京都", "京都" if region == "関西" else "横浜"))
+    ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    h1t = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else f"TOWN NOTE {region}"
+    body = (f'<body class="v2l v2c" data-l="cover"><h1 class="vh">{E(h1t)}</h1>{top}<main id="main">{secs}</main>{ix}{nav("home")}<div class="sheetx" id="hozon" hidden></div>')
+    scripts = "".join(re.findall(r'<script type="application/ld\+json">.*?</script>', page[page.find("</head>"):], re.S))
+    out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
+           + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
+           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
+           + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*","/odekake","/kaiten"]},"eagerness":"moderate"}]}</script>'
+           + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
+    open(path, "w", encoding="utf-8").write(out)
+    return True
