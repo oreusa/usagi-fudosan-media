@@ -24,6 +24,7 @@ def _pubd(d):
 
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"^[\s］\]）)」』】〕、。，,・:：;；]+", "", v)   # 12/17 夜 C-2：「］11:00〜20:00」「］東京都中央区」＝頭に残った閉じかっこ・句読点を外す
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"＜[^＞]{1,20}＞|【アクセス】|〒\d{3}[-－‐]\d{4}\s*|^\d{3}[-－‐]\d{4}\s+", "", re.sub(r"^[\s＞>｜|]+", "", v)).replace("・｜", "・")   # 12/17 owner「絶対記載間違いはだめ」：頭の「＞」「｜」・〒番号・＜兵庫県 神戸市＞の見出し・【アクセス】を出さない
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v).replace("\u208b", "-")   # 12/12 絵文字（📢）は落とす・下つきの「₋」は「-」
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
         _d = 0
@@ -895,7 +896,7 @@ def store_page(x, shell, near):
     # 12/17 夜【夜 HP見た】地図の行き先が違う店（OWNDAYS 下北沢＝閉店した旧店・Anker＝八重洲のミッドタウン・三軒茶屋＝駅の案内が混入）→ 番地まで分かる店は「住所（建物）＋店名」で、駅の案内・階・かっこは外す
     _ad = re.sub(r"[（(][^（）()]{0,30}[）)]", "", pl2 or "")
     _ad = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}徒歩\d+分|・?[^・]{0,16}駅直結", "", _ad)
-    _ad = re.sub(r"\s*(地下)?\d+階|\s*B?\d+F\b", "", _ad).strip("・ ")
+    _ad = re.sub(r"\s*(地下)?\d+階|\s*B?\d+F\b", "", _ad.split("・")[0].split("、")[0]).strip("・ 〜~")   # 「・」の後（駅・出口の案内）は地図の検索に入れない
     _mlab = "地図アプリで開く"
     if re.search(r"\d", _ad):   # 番地（2-4-7・前田17・五丁目）まで分かる → 住所で探す
         q = urllib.parse.quote(PF + _ad + " " + re.sub(r"（.*?）|「|」", " ", x["n"]).strip())
