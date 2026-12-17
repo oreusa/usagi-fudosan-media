@@ -96,9 +96,18 @@ try: LOGO = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__fi
 except Exception: LOGO = set()
 
 
+# 12/18 手本スレッド：関東 /kaiten の画像39枚が壊れていた。①自分の写真の名前だけ（"09fcae32.webp"）→ /09fcae32.webp で404 ②nishimatsuya.local など
+# 読めないアドレス ③よそのサイトの画像を直に（アトレ・エトモ＝点検中や403で出ない・公式の OGP はカードに使わない決まり）。
+# → 自分の写真は /assets/ph/m/、よそは発表の配信（PR TIMES・@Press）だけ。それ以外は写真なしの絵。読み込みに失敗した時も絵（gcard の onerror）。
+OKHOST = ("https://prcdn.freetls.fastly.net/", "https://www.atpress.ne.jp/")
+
+
 def kim(x):
     v = x.get("im") or ""
-    return "" if v in LOGO else v
+    if not v or v in LOGO: return ""
+    if v.startswith("/"): return v
+    if "://" not in v: return "/assets/ph/m/" + v
+    return v if v.startswith(OKHOST) else ""
 
 
 def card(x, today):
@@ -111,8 +120,7 @@ def card(x, today):
     bd = obadge(x, today, on, e)  # 12/17 開催中の札は全部の開催中にそろえる／12/18 開く日だけの催しは休みの日に「きょうは休み」
     if bd: pass
     elif s and s > today and (s - today).days <= 7: bd = '<span class="bd">まもなく開始</span>'
-    im = (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if x.get("im") else
-          npanel(x.get("k", "")))
+    im = npanel(x.get("k", "")) + (f'<img class="ov" src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">' if x.get("im") else "")
     wk = weekend(today)
     fl = " ".join(f for f, ok in (("we", s and e and s <= wk[1] and e >= wk[0]), ("end", on and e and (e - today).days <= 7), ("free", x.get("f")), ("soon", s and s > today)) if ok)
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
@@ -137,8 +145,9 @@ def ldate(x, today):
 
 def gcard(c):
     """共通のカード（c: href t img bd l1 l2 f p k s e q）"""
-    im = (f'<img src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if c.get("img") else
-          '<span class="np g-shop" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
+    im = ('<span class="np g-shop" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/></svg></span>')
+    if c.get("img"):  # 絵の上に写真を重ね、読めない時は写真を消して絵を見せる（12/18）
+        im += f'<img class="ov" src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">'
     return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
             f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
             f'<h3>{E(c["t"])}</h3><p class="m k">{E(c.get("l1", ""))}</p><p class="m">{E(c.get("l2", ""))}</p></a>')
