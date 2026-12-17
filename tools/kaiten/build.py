@@ -892,6 +892,12 @@ def store_page(x, shell, near):
     city = (re.match(r"(.{1,6}?[市区町村])", pl2) or [None, ""])[1] if pl2 else ""
     area = city if city.startswith(x["p"]) else PF + city
     q = urllib.parse.quote(re.sub(r"（.*?）|「|」", " ", x["n"]) + " " + (pl2 or x["p"]))
+    # 12/17 夜【夜 HP見た】地図の行き先が違う店（OWNDAYS 下北沢＝閉店した旧店・Anker＝八重洲のミッドタウン・三軒茶屋＝駅の案内が混入）→ 番地まで分かる店は「住所（建物）＋店名」で、駅の案内・階・かっこは外す
+    _ad = re.sub(r"[（(][^（）()]{0,30}[）)]", "", pl2 or "")
+    _ad = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}徒歩\d+分|・?[^・]{0,16}駅直結", "", _ad)
+    _ad = re.sub(r"\s*(地下)?\d+階|\s*B?\d+F\b", "", _ad).strip("・ ")
+    if re.search(r"\d+[-−‐ー－]\d+", _ad):
+        q = urllib.parse.quote(PF + _ad + " " + re.sub(r"（.*?）|「|」", " ", x["n"]).strip())
     host = urllib.parse.urlparse(x["u"]).netloc.replace("www.", "")
     srcname = "PR TIMES（会社の発表）" if "prtimes" in host else ("ららぽーとの公式のお知らせ" if "mitsui-shopping-park" in host else host)
     lab = {"open": "開店", "pop": "期間限定", "close": "閉店"}[x["k"]]
