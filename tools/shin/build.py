@@ -17,6 +17,8 @@ TPL = open(os.path.join(R, 'tools/shin/page.tpl.html'), encoding='utf-8').read()
 sys.path.insert(0, os.path.join(R, 'tools/shin'))
 from ix import ix_html as IX, pre_html as PRE
 ver = lambda f: hashlib.sha1(open(os.path.join(L, 'shin', f), 'rb').read()).hexdigest()[:8]
+# 12/17 速さ：表紙の LCP 11.2秒。sora.js は shin.js が動いてから読み始めていた（直列）→ 頭で先に読み始める（preload）。版は shin.js の中の ?v= と同じ
+_sora_v = lambda: (re.search(r'sora\.js\?v=(\w+)', open(os.path.join(L, 'shin', 'shin.js'), encoding='utf-8').read()) or re.search('(.*)', '')).group(1)
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 # 11/19 owner「入れ替える」：新しいページは今の URL（/odekake・/fudosan-list・/okaimono）で出す（functions/ が /shin/* を読む）
 URL = {'odekake': '/odekake', 'ie': '/fudosan-list', 'kau': '/okaimono'}
@@ -125,7 +127,7 @@ def write(name, title, cfg, data, js=None):
             {"@context": "https://schema.org", "@type": "Organization", "name": "TOWN NOTE 編集部", "url": SITE + "/", "logo": SITE + "/assets/icon-192.png",
              "sameAs": [x[1] for x in ((data.get("sns") if isinstance(data, dict) else None) or cfg.get("sns") or [])]}], ensure_ascii=False) + '</script>'
     page = (TPL.replace('__TITLE__', html.escape(title)).replace('__HEAD__', head).replace('__CFG__', J(cfg)).replace('__DATA__', J(data))
-            .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
+            .replace('__CV__', ver('shin.css')).replace('__JV__', ver('shin.js')).replace('__SV__', _sora_v()).replace('__PAGE__', js).replace('__PV__', ver(js + '.js')))
     # 11/20 検索の機械にも中身とリンクが見えるように、ページの下の「一覧」を HTML のまま（tools/shin/ix.py）
     # 12/11 MENU は JS が描く＝HTML に a が無く、/christmas・/toshikoshi・/present とその1件41枚が「表紙からたどれない迷子」だった（gsc/tsunagari.py）。
     # 全部の一覧への a を HTML のまま置く（一覧と同じ たたんだ形）。

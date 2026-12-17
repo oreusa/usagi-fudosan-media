@@ -40,8 +40,9 @@ AWAY = {"kansai": r"東京|秋葉原|渋谷|新宿|池袋|銀座|有楽町|丸�
 # → ほかの地方の府県名（題・駅）も AWAY に足す（その地方の府県は足さない）
 _OTHER = ["北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島", "新潟", "富山", "石川", "福井", "山梨", "長野", "岐阜", "静岡", "愛知", "三重",
           "鳥取", "島根", "岡山", "広島", "山口", "徳島", "香川", "愛媛", "高知", "福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄",
-          "松山", "高松", "倉敷", "伊達", "大洲", "旭川", "函館", "新潟", "浜松", "静岡", "岐阜", "四日市", "那覇"]
-_OTHER += {"kansai": ["茨城", "栃木", "群馬", "埼玉", "神奈川"], "kanto": ["滋賀", "奈良", "兵庫", "和歌山"]}[REGION]
+          "松山", "高松", "倉敷", "伊達", "大洲", "旭川", "函館", "新潟", "浜松", "静岡", "岐阜", "四日市", "那覇",
+          "白馬", "軽井沢", "ニセコ", "富良野", "蓼科", "越後湯沢"]  # 12/16 夜：「白馬・エコーランドに1号店」が本社（目黒）の住所で関東に入った
+_OTHER += {"kansai": ["茨城", "栃木", "群馬", "埼玉", "神奈川", "横浜", "川崎", "船橋", "大宮", "浦和", "八王子", "町田"], "kanto": ["滋賀", "奈良", "兵庫", "和歌山", "川西", "西宮", "尼崎", "芦屋", "宝塚", "伊丹", "豊中", "吹田", "枚方", "姫路", "梅田", "心斎橋"]}[REGION]  # 12/16 夜 P0：「ラソラ川西」が本社（石岡）の住所で関東に入った
 _NG = {"kansai": {"福島", "長野", "山口"}, "kanto": {"石川", "宮崎", "島根", "佐賀", "富山", "山口"}}[REGION]  # その地方にも同じ地名（大阪の福島区・河内長野、横浜の石川町・宮崎台、足立の島根、江東の佐賀）
 _RX = {"岡山": "(?<!大)岡山", "浜松": "浜松(?!町)", "大分": "大分(?!け|割)"}  # 大岡山（大田区）・浜松町（港区）を外す
 AWAY = AWAY + "|" + "|".join(_RX.get(w, w) for w in sorted(set(_OTHER) - _NG, key=len, reverse=True))
@@ -126,9 +127,16 @@ def name_of(title):
     m = re.match(r"\s*([^「」『』、。！!？?\s]{2,30}?店)[、,\s]", title)
     if m:
         return m.group(1)
+    # 12/17 夜の UI/UX：「109シネマズ二子玉川、12月1日（火）リニューアルオープン！…映画『アット・ザ・ベンチ』」の映画名を店名にしていた
+    # → 題の頭が「名前、○月○日…オープン」ならその名前。後ろのかぎかっこは映画・メニュー・催しの名前なら使わない
+    m = re.match(r"\s*([^「」『』、。！!？?]{2,30}?)[、,]\s*\d{1,2}月\d{1,2}日[^、。！!]{0,14}(?:オープン|OPEN|開店|開業)", title)
+    if m:
+        return m.group(1).strip()
     for a, b in (("「", "」"), ("『", "』"), ("“", "”")):
         for m in re.finditer(re.escape(a) + r"([^「」『』“”]{2,40}?)" + re.escape(b), title):
             n = m.group(1).strip()
+            if re.search(r"(映画|作品|アニメ|ドラマ|メニュー|新商品|イベント|キャンペーン|フェア|展)\s*$", title[:m.start()]):
+                continue
             if not re.search(r"^(初|新|話題|待望|ついに)$", n):
                 return n
     return ""
@@ -208,7 +216,8 @@ def from_release(u, t, pub, h):
     st = ""
     m = re.search(r"[「『]?([^\s「」『』、。:：]{1,14}?駅)[」』]?[^\n。]{0,24}?徒歩\s*(?:約)?\s*(\d{1,2})\s*分", z2h(body))
     if m:
-        st = f"{m.group(1)}から徒歩{m.group(2)}分"
+        # 12/17 「最寄り駅は渋沢駅」の「は渋沢駅」を駅名にしていた → 頭の助詞を外す
+        st = f"{re.sub(r'^(?:最寄り?駅?)?[はのがもでにへと]+', '', m.group(1))}から徒歩{m.group(2)}分"
     tm = ""
     m = re.search(r"営業時間\s*(?:[:：]|は)?\s*([^\n]{3,50})", z2h(body))  # 11/25「営業時間はは昼12時」になっていた
     if m:
@@ -432,6 +441,34 @@ def key_name(k):
     return {"cando": "キャンドゥ", "tsuruha": "ツルハ", "sundrug": "サンドラッグ", "sushiro": "スシロー", "mandai": "万代", "kurasushi": "くら寿司", "saizeriya": "サイゼリヤ"}.get(k, k)
 
 
+def recheck(items, limit=15):
+    """12/17 夜の提案（721）：開店日が同じ発表の中で変わっても（みつぼしや 12/23→12/28）、URL が同じだと直らなかった。
+    これから3週間に開く PR TIMES の店を1回15件まで開き直し、題の日付が1つだけで違えば日付を直す（アドレスは slug で前のまま）。"""
+    import hashlib
+    n = 0; moved = []
+    for x in items:
+        if n >= limit: break
+        if x.get("src") != "prtimes" or x.get("k") != "open" or x.get("fix"): continue
+        try:
+            d0 = datetime.date.fromisoformat(x["d"])
+        except Exception:
+            continue
+        if not (TODAY <= d0 <= TODAY + datetime.timedelta(days=21)): continue
+        if x.get("rechk") == TODAY.isoformat(): continue
+        n += 1; x["rechk"] = TODAY.isoformat()
+        try:
+            h = get(x["u"]); time.sleep(1.2)
+        except Exception:
+            continue
+        t = html.unescape((re.search(r"<title>(.*?)</title>", h, re.S) or [None, ""])[1])
+        ds = sorted(set(find_date(t, TODAY)))
+        if len(ds) != 1 or ds[0] == d0 or ds[0] < TODAY: continue
+        if not x.get("slug"):
+            x["slug"] = x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
+        x["moved"] = x["d"]; x["d"] = ds[0].isoformat(); moved.append(x["n"])
+    return moved
+
+
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
@@ -454,6 +491,10 @@ def main():
         a = [x for x in a if nk(x) not in keys]
         items += a
         got[nm] = len(a)
+    try:
+        got["moved"] = recheck(items)
+    except Exception as e:
+        print("ERR recheck", str(e)[:120])
     data["items"] = items
     json.dump(data, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(seen, open(SEEN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

@@ -304,8 +304,24 @@ for sp in spots:
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
     # 11/20 料金が分かる時は「入場：公式で確認」を出さない（下の「料金」の行で分かる）
     if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else "公式で確認"}</b></div>'
-    for lb, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")):
-        if mo.get(k): big += f'<div class="w"><span>{lb}</span><b style="font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700;line-height:1.7">{e(mo[k])}</b></div>'
+    # 12/17 夜の提案（687/688/694/698）：「時間」「料金」の1つの欄に、最終入場・受付・予約・申込が混ざって読みにくかった → 区切りごとに別の欄へ（文はそのまま・並べ替えるだけ）
+    def _wake(t, rx):
+        seg, cur, dep = [], "", 0   # かっこの中では切らない（「（開場17:00、最終入場21:30）」）
+        for ch in (t or ""):
+            dep += ch in "（(" ; dep -= ch in "）)"
+            if dep <= 0 and ch in "、／":
+                seg.append(cur.strip()); cur = ""; dep = 0
+            else:
+                cur += ch
+        seg = [x for x in seg + [cur.strip()] if x]
+        if len(seg) < 2: return t, ""
+        a_ = [x for x in seg if not re.match(rx, x)]; b_ = [x for x in seg if re.match(rx, x)]
+        return ("、".join(a_), "、".join(b_)) if a_ and b_ else (t, "")
+    _rows = []
+    _t, _t2 = _wake(mo.get("time"), r"(最終|受付|入場は|入館は|入園は)")
+    _pr, _pr2 = _wake(mo.get("price"), r"(要予約|予約|事前予約|申込|申し込み|整理券|抽選|先着)")
+    for lb, v in (("時間", _t), ("最終・受付", _t2), ("料金", _pr), ("予約・申込", _pr2), ("駐車場", mo.get("park"))):
+        if v: big += f'<div class="w"><span>{lb}</span><b style="font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700;line-height:1.7">{e(v)}</b></div>'
     big += f'<div class="w"><span>場所</span><b>{e(where if where.startswith(fu) else fu + where)}</b></div>'
     q = sp["map"] or (sp["place"] + " " + sp["city"])
     act = f'<a class="o" href="{e(sp["url"])}" target="_blank" rel="noopener">公式ページで最新の情報を見る</a>'
@@ -325,8 +341,13 @@ for sp in spots:
                + "&location=" + urllib.parse.quote(q) + "&details=" + urllib.parse.quote(f"公式ページ：{sp['url']}\nTOWN NOTE：{BASE}/o/{sp['id']}"))
         act += f'<a class="g" href="{e(_cu)}" target="_blank" rel="noopener" data-k="1件｜カレンダー">{"行く日をカレンダーに入れる" if _short else f"{_e.month}/{_e.day}までをカレンダーに入れる"}</a>'
     ads = False
+    _mo = MORE.get(re.sub(r"\s+", "", nm)) or {}
+    _collab = "コラボ" in (_mo.get("price", "") + _mo.get("note", "")) if isinstance(_mo, dict) else False
+    if _collab and _mo.get("src"):   # 12/16 夜の提案：コラボの催しで「前売り券」が施設の通常券を向いていた → コラボ券は公式へ・通常券はそうと書く
+        act += f'<a class="g" href="{e(_mo["src"])}" target="_blank" rel="noopener" data-k="1件｜コラボ券 公式">コラボ券は公式で見る</a>'
     for x in TK.get(nm, []):
-        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener sponsored">{e(x[0])}を見る</a>'; ads = True
+        _lb = "施設の通常の入場券（コラボ券ではありません）" if _collab else x[0]
+        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener sponsored">{e(_lb)}を見る</a>'; ads = True
     yh = ""
     if yado.get(sp["key"]):
         ads = True

@@ -24,6 +24,8 @@ import html as _h
 _kp = os.path.join(HERE, "kanto_hojo.tsv")
 _rows = [l.rstrip("\n").split("\t") for l in open(_kp, encoding="utf-8") if l.strip() and not l.startswith("#")] if os.path.exists(_kp) else []
 _rows = [r for r in _rows if len(r) == 5]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen as _kigen
+_rows = [[r[0], r[1], _kigen.fix_st(r[1], r[2]), r[3], r[4]] for r in _rows]  # 12/17 締め切り後は受付終了
 _E = _h.escape
 _kh = ""
 if _rows:

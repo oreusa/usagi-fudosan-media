@@ -246,3 +246,43 @@ def pre_html(data):
     """読み物のページ（data に html がある物）は、#app の中に同じ文を HTML のまま置く（JS が描くと入れ替わる）"""
     if not isinstance(data, dict) or not isinstance(data.get("html"), str) or not data["html"].strip(): return ""
     return f'<article class="pre"><h1>{E(data.get("h1", ""))}</h1>{data["html"]}</article>'
+
+
+def answers(items, td, ok=None, n=5):
+    """12/17 owner「HPリニューアル」見本：表紙の1画面目に「今日・今週末」の答え（日・時間・場所・料金）をカードで。
+    items＝おでかけ（s・e・t・p・v・h・f・o・vb）、ok(x, 日)＝その日に開いているか（tobi・開催日の表。False だけ外す）"""
+    import datetime as _d
+    try: t0 = _d.date.fromisoformat(td)
+    except Exception: t0 = _d.date.today()
+    sat = t0 + _d.timedelta(days=(5 - t0.weekday()) % 7)
+    if t0.weekday() == 6: sat = t0 - _d.timedelta(days=1)
+    sun = sat + _d.timedelta(days=1)
+    S, U = sat.isoformat(), sun.isoformat()
+    ok = ok or (lambda x, d: None)
+    def row(x, days=""):
+        r = {k: x[k] for k in ("t", "o", "p", "s", "e", "im") if x.get(k)}
+        hm = __import__("re").search(r"\d{1,2}:\d\d\s*[-〜~～]\s*\d{1,2}:\d\d|\d{1,2}:\d\d", str(x.get("h") or ""))
+        if hm: r["h"] = hm.group(0).replace(" ", "")  # 時間だけ（「月曜休館」などは出さない）
+        v = x.get("v") or x.get("a")
+        if v: r["v"] = _kr(v, 18)
+        if x.get("f") == 1: r["f"] = 1
+        if days: r["dd"] = days
+        return r
+    def rank(L):
+        # 人気（vb）→ 写真がある（大きな催し）→ 時間が分かる。子ども教室など小さな催しが上に来ないように
+        return sorted(L, key=lambda x: (-(x.get("vb") or 0) // 6, 0 if x.get("im") else 1, 0 if x.get("k") in ("light", "fes", "xmas", "art", "spot", "play", "shop") else 1, 0 if __import__("re").search(r"\d:\d\d", str(x.get("h") or "")) else 1, x["e"]))
+    td_, seen, pp = [], set(), {}
+    for x in rank([x for x in (items or []) if x.get("t") and x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False]):
+        if x["t"] in seen or pp.get(x.get("p"), 0) >= 1: continue  # 府県・都県がかたよらないように1つずつ
+        seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; td_.append(row(x))
+        if len(td_) >= n: break
+    we, seen, pp = [], set(), {}
+    for x in rank([x for x in (items or []) if x.get("t") and x.get("s", "9") <= U and x.get("e", "") >= S]):
+        if x["t"] in seen: continue
+        ds = [w for w, d in (("土", S), ("日", U)) if x["s"] <= d <= x["e"] and ok(x, d) is not False]
+        if not ds or pp.get(x.get("p"), 0) >= 1: continue
+        seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; we.append(row(x, "・".join(ds)))
+        if len(we) >= n: break
+    n_td = sum(1 for x in (items or []) if x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False)
+    n_we = sum(1 for x in (items or []) if x.get("s", "9") <= U and x.get("e", "") >= S)
+    return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td}

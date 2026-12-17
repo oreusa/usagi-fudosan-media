@@ -23,6 +23,7 @@ src = lambda s: f'<p class="kt-s">出どころ：<a href="{s[1]}" target="_blank
 import ast as _ast
 _t = open(os.path.join(ROOT, "tools", "fudosan_list", "towns.py"), encoding="utf-8").read()
 _a = _t.index("J_CITY = ["); J_CITY = _ast.literal_eval(_t[_a + 9:_t.index("\n]\n", _a) + 2])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen as _kigen; J_CITY = _kigen.fix_j(J_CITY)  # 12/17 締め切り後は受付終了
 _ns = {}; exec(re.search(r"^J_DATE = .*$", _t, re.M).group(0), _ns); J_DATE = _ns["J_DATE"]
 _hj = [(c, h, tx, st, u) for c, rows in J_CITY for h, tx, st, u in rows if "解体" in h]
 # 11/15 同じ市に制度が2つある時は、見出しに制度の名前を足す（重なって見えないように）
@@ -121,10 +122,11 @@ JS = ('<script>(function(){var O=false;try{O=localStorage.getItem("usagi_owner")
       'c("表示：解体・片付けの費用"+(document.referrer&&!/townnote\\.(pages|app)/.test(document.referrer)?"（外から）":""));'
       'document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-k]"):null;if(a)c("クリック：解体・片付けの費用｜"+a.getAttribute("data-k"));});'
       'var R=' + json.dumps(R, ensure_ascii=False) + ',K=' + json.dumps(K, ensure_ascii=False) + ',$=function(i){return document.getElementById(i)},mode="k",used=false,cur="";'
-      'function show(){var l,v,w;if(mode==="k"){var r=R[$("kt-kind").value],t=Math.max(5,Math.min(300,Math.round(+$("kt-tsubo").value||0)));'
-      'l=r[2]+t+"坪の解体の目安";v=(r[0]*t)+"万〜"+(r[1]*t)+"万円";w="解体の見積り";}'
+      'function show(){var l,v,w,ok=true;if(mode==="k"){var r=R[$("kt-kind").value],raw=parseFloat($("kt-tsubo").value),t=0;'
+      'if(!(raw>0)){ok=false;l="広さ（坪）を入れると目安が出ます";v="—";}'
+      'else{t=Math.max(5,Math.min(300,Math.round(raw)));l=r[2]+t+"坪の解体の目安"+(t!==raw?"（"+raw+"坪→"+t+"坪で計算・5〜300坪）":"");v=(r[0]*t)+"万〜"+(r[1]*t)+"万円";}w="解体の見積り";}'
       'else{var k=K[$("kt-ma").value];l=k[2]+"の片付けの目安";v=k[0]+"万〜"+k[1]+"万円"+k[3];w="片付け・遺品整理の見積り";}'
-      '$("kt-ol").textContent=l;$("kt-ov").textContent=v;$("kt-go").href="/moushikomi?lite=1&want="+encodeURIComponent(w)+"&memo="+encodeURIComponent(l+" "+v);cur=mode==="k"?"k."+$("kt-kind").value+"."+t:"t."+$("kt-ma").value;'
+      '$("kt-ol").textContent=l;$("kt-ov").textContent=v;$("kt-go").href="/moushikomi?lite=1&want="+encodeURIComponent(w)+(ok?"&memo="+encodeURIComponent(l+" "+v):"");cur=mode==="k"?"k."+$("kt-kind").value+"."+t:"t."+$("kt-ma").value;'
       'document.querySelector(".kt-o span").textContent=mode==="k"?"建物だけの目安です。塀・庭木・家の中の荷物は別にかかります。":"荷物の量や階段の有無で変わります。";}'
       'function use(){setTimeout(function(){try{localStorage.setItem("tn_kt",cur);}catch(e){}},0);if(!used){used=true;c("解体・片付けの費用｜計算した｜"+(mode==="k"?"解体":"片付け"));}show();}'
       '["kt-kind","kt-tsubo","kt-ma"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="kt-tsubo")document.querySelectorAll(".kt-q button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===$("kt-tsubo").value);});use();});});'

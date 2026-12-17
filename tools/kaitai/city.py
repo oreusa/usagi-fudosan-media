@@ -15,7 +15,7 @@ E = html.escape
 CITY = {
     "丹波市": ("tamba", "兵庫県", 160, "4/5"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", None, None), "四條畷市": ("shijonawate", "大阪府", None, None), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
    
-    "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 100, None), "神戸市": ("kobe", "兵庫県", None, None),
+    "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 100, "4/5"), "神戸市": ("kobe", "兵庫県", None, None),
     "奈良市": ("nara", "奈良県", 30, "1/2"), "姫路市": ("himeji", "兵庫県", 50, "1/3"), "尼崎市": ("amagasaki", "兵庫県", 50, "2/3"),
     "和歌山市": ("wakayama", "和歌山県", 50, "2/3"), "豊中市": ("toyonaka", "大阪府", 40, None), "高槻市": ("takatsuki", "大阪府", 45, None),
     "枚方市": ("hirakata", "大阪府", 20, None), "八尾市": ("yao", "大阪府", 40, None), "加古川市": ("kakogawa", "兵庫県", 25, "1/5"),
@@ -33,7 +33,8 @@ def load():
     t = open(os.path.join(ROOT, "tools", "fudosan_list", "towns.py"), encoding="utf-8").read()
     a = t.index("J_CITY = ["); J = ast.literal_eval(t[a + 9:t.index("\n]\n", a) + 2])
     ns = {}; exec(re.search(r"^J_DATE = .*$", t, re.M).group(0), ns)
-    return J, ns["J_DATE"]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen  # 12/17 締め切り後は受付終了
+    return kigen.fix_j(J), ns["J_DATE"]
 
 
 def cut(tx, n=88):

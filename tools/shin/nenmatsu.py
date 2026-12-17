@@ -88,8 +88,11 @@ def hatsuuri(path, region):
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
         # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
+        # 12/17 PC の目視：そごう千葉「初売り 12/31は全館10:00〜19:00」＝大晦日の時間を初売りとして出していた → 12/2x・12/3x で始まる欄は初売りに出さない
+        if re.match(r"\s*12/[23]\d", clean(hatsu)): hatsu = "未確認"; it["rows"][1][1] = "公式で確認"  # 12/17 夜 C-3：一覧の欄にも大晦日の時間が残っていた
         _yasumi = re.search(r"1/1・2\s*休|1/1(?:〜\d)?\s*休", clean(hatsu))
         hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if _yasumi else "")), _short(clean(fuku), 22)
+        if re.search(r"別案内|^\s*年始(初)?営業", clean(fuku)): fk = ""  # 12/17 夜 C-3：柏モディ「年始営業のみ、個店例外・福袋は別案内」が「福袋 のみ」と出ていた
         # 12/13 穴さがし：初売りの欄が「1/1〜3休業」だけの店は「初売り 1/1〜3休業」と出ていた（休みを初売りと読める）→ 休みの欄は初売りに出さない
         if _yasumi and re.fullmatch(r"[\d/〜・\s]*休(業|み)?[。]?", clean(hatsu)):
             hs = ""
@@ -98,7 +101,12 @@ def hatsuuri(path, region):
         elif _yasumi and re.match(r"\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*\S", clean(hatsu)):
             # 12/13 見回り：「1/1・2休業、1/3 10:00〜20:00」が「初売り 1/1・2休業」と出ていた → 休みの部分を外して初売りの日だけ
             hs = _short(re.sub(r"^\s*1/1(?:・2|〜\d)?\s*休(?:業|み)?[、。]\s*", "", clean(hatsu)))
-        it["hk"] = "　".join(x for x in ([("初売り " + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
+        if hs and not re.search(r"\d{1,2}/\d{1,2}", hs): hs = ""  # 12/17 PC の目視：「初売り 売場・福袋ごとの条件は別」など日付の無い文を初売りの行に出さない
+        # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始営業」（企画があると読ませない）
+        _eigyo = bool(re.search(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず", clean(fuku))) or bool(re.match(r"\s*(年始営業|年始初営業)", clean(hatsu)))
+        if _eigyo: it["rows"][1][0] = "年始の営業"
+        it["hk"] = "　".join(x for x in ([(("年始営業 " if _eigyo else "初売り ") + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
+        fk = re.sub(r"^福袋(?:は|の|：|:)?\s*", "", fk) if fk else fk  # 12/17 夜の提案：「福袋 福袋は11/27〜」の二重を消す
         it["d"] = ("福袋 " + fk) if fk else ""
         it["_ok"] = bool(hs or gj)
         # 12/13 夜（Astra）の提案「まだ申し込める福袋を先頭に」：福袋の欄に「締切 12/20」があり、まだ過ぎていない店は札をつけて締切の近い順に一番上へ
@@ -109,9 +117,12 @@ def hatsuuri(path, region):
             try:
                 _dd = datetime.date(_y, int(_m.group(1)), int(_m.group(2)))
                 if _dd >= _tj: it["_dl"] = (_dd - _tj).days; it["bg"] = f"福袋 申込{_dd.month}/{_dd.day}まで"
+                else: it["d"] = "福袋の予約は終了"  # 12/17 PC の目視：締切 12/15 を過ぎても締切の文を出していた（柏・横浜高島屋）
             except ValueError: pass
+        it["_hs"] = bool(hs)
         its.append(it)
-    its.sort(key=lambda x: (x.pop("_dl"), not x.pop("_ok")))  # 申し込める福袋（締切の近い順）→ 分かっている店 → 「公式で確認」だけの店
+    # 12/17 PC の目視「先頭に初売りの日・何時からが無い」：初売りの日が分かる店を先に（その中は申し込める福袋の締切が近い順）
+    its.sort(key=lambda x: (not x.pop("_hs"), x.pop("_dl"), not x.pop("_ok")))  # 申し込める福袋（締切の近い順）→ 分かっている店 → 「公式で確認」だけの店
     return its
 
 
@@ -129,8 +140,19 @@ def _gan(t):
     if not t or "公式で確認" in t: return ""
     # 12/12 夜 変さがし：「の年始営業初日 1/3」「1/1・2休業」が「元日 営業」と出ていた → 初日が 1/2・1/3 なら元日は休み
     # 12/13 穴さがし：「新年営業1/4 10:00から」が「元日 営業」と出ていた → 年始の初日が 1/2 以降なら元日は休み
+    # 12/17 夜の提案（ライフ等 30店）：「1/1〜3休業」が「元日 休み」だけになり 1/2・3 も休みと読めなかった → 何日まで休みかをそのまま出す
+    m = re.search(r"1/1\s*[〜~～-]\s*(?:1/)?([3-9])\s*(?:日)?\s*(?:まで)?\s*休", t)
+    if m: return f"1/1〜{m.group(1)} 休み"
+    # 12/17 夜の提案770：「元日休館、1/2・3 10:00〜20:00」（ビック埼玉3店）が「元日・1/2 休み」と出ていた → 1/2 に時刻があれば 1/2 は営業
+    # 12/17 PC の目視：「1/1 店舗休業、1/2 10:00〜」（三越）・「元日全館休業、2027/1/2 10:00〜」（そごう千葉）が「元日・1/2 休み」と出ていた → 休の前に「店舗・全館」が挟まっても読む
+    # 12/17 夜 C-3：酒々井「2027/1/1〜1/3 NEW YEAR SALE」が「元日・1/2 休み」と出ていた → 1/1 から始まる期間で「休」が無ければ元日は営業
+    if re.search(r"(?<![\d])1/1\s*[〜~～]\s*(?:1/)?\d", t) and "休" not in t: return "元日 営業"
+    if re.search(r"(?<![\d/])(1/1|元日)\s*(?:は)?\s*\d{1,2}[:：時]", t) and "休" not in t: return "元日 営業"
+    if re.search(r"(元日|1/1)[^、。,\d]{0,4}休", t) and re.search(r"1/2(?:[・、]\s*3)?\s*(?:は)?\s*\d{1,2}[:：時]", t): return "元日 休み"
     m = re.search(r"(?:新年|年始)(?:初)?営業\s*1/([2-9])", t)
-    if m: return "元日・1/2 休み" if int(m.group(1)) >= 3 else "元日 休み"
+    if m:
+        k = int(m.group(1))
+        return "元日 休み" if k == 2 else "元日・1/2 休み" if k == 3 else f"1/1〜{k - 1} 休み"
     if re.search(r"(初日|から|〜|は)\s*1/[23]|1/[23]\s*から|1/1・2\s*休|1/1(?:〜\d)?\s*休", t) and not re.search(r"1/1\s*\d", t): return "元日・1/2 休み" if re.search(r"1/3|1/1・2", t) else "元日 休み"
     if "休" in t: return "元日・1/2 休み" if re.search(r"1/2|1・2|2日|1/1・2", t) else "元日 休み"
     if "営業" in t: return "元日 営業"
@@ -153,7 +175,7 @@ def gomi(path, region):
         # 12/16 昨年の案内を今季に差し替えた市は、名前から「（昨年の案内…）」を外してもページのアドレス（id）を変えない
         _idn = ID_KEEP.get(n, n)
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(_idn.encode()).hexdigest()[:6],
-                    "rows": [["ごみの収集", clean(sh)], ["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],
+                    "rows": [["ごみの収集", clean(sh)]] + [[k_, v_] for k_, v_ in (["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]) if v_ and v_ != "公式で確認"] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],  # 12/17 PC の目視：「公式で確認」だけの欄は出さない
                     "d": "年末年始", "mq": f"{n}役所 {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
@@ -338,15 +360,41 @@ def pages2(region, site, cpath, tpath):
     return out
 
 
+# 12/17 PC の目視「初売り 横浜 何時から」に答える上位ページが無い → 一覧の上に「街ごと・初売りの日と時間（早い順）」の表。よそに無い、うちだけの表
+_MACHI = {"関西": ["梅田", "なんば", "難波", "心斎橋", "天王寺", "あべの", "京橋", "京都", "神戸", "三宮", "西宮", "堺", "奈良", "和歌山", "大津", "草津", "枚方", "高槻"],
+          "関東": ["横浜", "新宿", "池袋", "渋谷", "銀座", "日本橋", "上野", "立川", "吉祥寺", "町田", "川崎", "大宮", "浦和", "千葉", "船橋", "柏", "藤沢", "所沢"]}
+def hatsu_table(h, region):
+    import html as _h
+    rows = {}
+    for it in h:
+        hk = it.get("hk", "").split("　")[0]
+        m = re.match(r"(?:初売り|年始営業) (\d{1,2})/(\d{1,2})", hk); tmm = re.search(r"\d{1,2}:\d\d", hk)
+        if not m: continue
+        mc = next((k for k in _MACHI.get(region, []) if k in it["t"]), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
+        if not mc: continue
+        mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
+        rows.setdefault(mc, []).append((int(m.group(1)), int(m.group(2)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
+    rows = {k: sorted(v)[:6] for k, v in rows.items() if v}
+    if not rows: return ""
+    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
+    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売りの日と開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
+    for mc in [k for k in _MACHI[region] if k in rows]:
+        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
+        for mo, d, tm, n, i in rows[mc]:
+            o += f'<tr><td style="padding:4px 6px;white-space:nowrap">{mo}/{d}</td><td style="padding:4px 6px;white-space:nowrap">{(_h.escape(tm.lstrip("0") if not tm.startswith("0:") else tm) + "から") if tm != "99:99" else "時刻は公式で"}</td><td style="padding:4px 6px"><a href="/hatsuuri/{i}" data-k="初売り｜街の表">{_h.escape(n)}</a></td></tr>'
+        o += "</table>"
+    return o + "</section>"
+
+
 def pages(region, site, hpath, gpath):
     """[(name, url, title, desc, page, items)]。5件未満のページは作らない"""
     out = []
     h = hatsuuri(hpath, region)
     if len(h) >= 5:
         out.append(("hatsuuri", "/hatsuuri", f"{region}の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（{len(h)}店）｜{site}",
-                    f"{region}の百貨店・ショッピングセンター{len(h)}店の、元日の休み・初売りの日と時間・福袋の予約や抽選・閉店時刻を、各店の公式ページからまとめました。",
+                    f"{region}（" + ("梅田・なんば・天王寺・京都・神戸" if region == "関西" else "横浜・新宿・池袋・銀座・大宮・千葉") + f"）の百貨店・ショッピングセンター{len(h)}店の、初売りは何日の何時から・元日の休み・福袋の予約や抽選・閉店時刻を、各店の公式ページからまとめました。",
                     {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "初売り・福袋", "view": "list",
-                     "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。",
+                     "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。" + hatsu_table(h, region),
                      "pr": {"h": "ネットで買える福袋", "t": "楽天市場の福袋2027を見る", "u": RAKUTEN, "n": "楽天市場の検索ページです（広告・PR）。"}}, h))
     g = gomi(gpath, region)
     if len(g) >= 5:
@@ -390,16 +438,23 @@ def details(name, items, region, site, machi=None, today=None):
     for it in items:
         n, pf, rows = it["t"], it.get("a") or it["p"], it.get("rows", [])
         rv = {a: b for a, b in rows}
+        if "年始の営業" in rv: rv.setdefault("初売り", rv["年始の営業"])  # 12/17 名前を変えた欄も同じに読む
         if name == "hatsuuri":
             title = f"{n}の初売り2027はいつ？元日の営業・福袋・閉店時刻｜{pf}｜{site}"
             sub = f"{pf}・初売り2027"
             desc = f"{n}の2027年の初売り。元日・1/2：{rv.get('元日・1/2', '公式で確認')}。初売り：{rv.get('初売り', '公式で確認')}。福袋：{rv.get('福袋', '公式で確認')}。"
             # 12/11 初売りの日がまだ出ていない店（8割）は、分かっている「年始の営業時間」を題と説明の頭に（「店名 元日 営業」で探す人に合わせる）
-            if not re.search(r"\d", rv.get('初売り', '')) and re.search(r"\d", rv.get('元日・1/2', '')):
+            if ("年始の営業" in rv or not re.search(r"\d", rv.get('初売り', ''))) and re.search(r"\d", rv.get('元日・1/2', '') + rv.get('年始の営業', '')):
                 title = f"{n}の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜{pf}｜{site}"
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
         elif name == "nenmatsu":
-            title = f"{n}の年末年始のごみ収集2026-2027｜最終日・年始の開始・粗大ごみ・役所の休み｜{site}"
+            # 12/17 PC の目視：中身が「公式で確認」なのに題で「粗大ごみ・役所の休み」をうたっていた → 題は分かっている欄だけ
+            _kn = lambda k: (rv.get(k) or "公式で確認") != "公式で確認"
+            _tt = "・".join((["最終日・年始の開始"] if _kn("ごみの収集") else []) + [k for k in ("粗大ごみ", "役所の休み") if _kn(k)]) or "公式の案内"
+            title = f"{n}の年末年始のごみ収集2026-2027｜{_tt}｜{site}"
+            # 12/16 夜の調べ（2330 §4）：「五條市（昨年の案内・2025〜2026）…2026-2027」と年が2つ混ざった題 → 今季が未発表の所は題でそう言う
+            if "昨年の案内" in n:
+                title = f"{re.sub(r'（.*?）', '', n)}の年末年始のごみ収集｜2026-2027は未発表・昨年の日程｜{site}"
             sub = f"{pf}・年末年始のごみと役所"
             desc = f"{n}の年末年始。ごみの収集：{rv.get('ごみの収集', '公式で確認')}。役所の休み：{rv.get('役所の休み', '公式で確認')}。"
         elif name == "hatsumode":
@@ -407,7 +462,7 @@ def details(name, items, region, site, machi=None, today=None):
             sub = f"{it['p']}・初詣2027"
             desc = f"{n}（{it.get('a') or pf}）の初詣2027。時間：{rv.get('時間', '公式で確認')}。" + (f"車・混雑：{rv['車・混雑']}。" if rv.get('車・混雑') else "")
         elif name == "toshikoshi":
-            title = f"{n} 2026-2027｜大晦日の時間・人数・料金｜{pf}｜{site}"
+            title = f"{n}{'' if re.search(r'20\d\d|\d\d[-–〜~]\d\d', n) else ' 2026-2027'}｜大晦日の時間・人数・料金｜{pf}｜{site}"  # 12/16 夜 2330 §4：「カウントダウン2027 2026-2027」と年が重なった
             sub = f"{pf}・除夜の鐘・年越し"
             desc = f"{n}（{it.get('v') or pf}）。12/31の時間：{rv.get('12/31の時間', '公式で確認')}。人数・料金：{rv.get('人数・料金', '公式で確認')}。"
         elif name == "kawaru":

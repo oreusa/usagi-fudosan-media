@@ -17,6 +17,9 @@ def fp(path):
         return None
     h = open(f, encoding="utf-8", errors="ignore").read()
     h = re.sub(r"<script>\(function\(\)\{.*?sendBeacon.*?</script>", "", h, flags=re.S)  # 数え用
+    # 12/17 夜の提案808：毎朝の作り直しで「○年○月○日 更新」と modified_time だけが変わり、536枚中502枚が毎日 lastmod=きょうになっていた
+    #   → 日付の印は指紋から外す（中身が本当に変わった日だけ進める）
+    h = re.sub(r'<meta property="article:modified_time"[^>]*>|"dateModified":\s*"[^"]*"|\d{4}年\d{1,2}月\d{1,2}日\s*更新', "", h)
     return hashlib.sha1(h.encode()).hexdigest()[:16]
 
 sm = open(SM, encoding="utf-8").read()

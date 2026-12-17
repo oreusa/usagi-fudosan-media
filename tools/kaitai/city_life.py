@@ -53,6 +53,8 @@ def first_view(s, city, word, cap, st, ended, tx, date):
 
 rows = [l.rstrip("\n").split("\t") for l in open(os.path.join(HERE, "kanto_hojo.tsv"), encoding="utf-8") if l.strip() and not l.startswith("#")]
 rows = [r for r in rows if len(r) == 5 and r[0] in SLUG]
+sys.path.insert(0, HERE); import kigen as _kigen
+rows = [[r[0], r[1], _kigen.fix_st(r[1], r[2]), r[3], r[4]] for r in rows]  # 12/17 締め切り後は受付終了
 base = open(os.path.join(AK, "site", "kaitai.html"), encoding="utf-8").read()
 for city, tx, st, u, d in rows:
     slug, pref = SLUG[city]; ended = st in END; s = base

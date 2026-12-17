@@ -7,6 +7,68 @@ try:
 except ImportError:
     from shin_yari import sell_cfg  # 関東 scripts/shin_yari.py
 
+# 12/17 夜 C-3：「12/12・13・19・20・24の5日だけ」の催しを、間の日にも「きょう開いている」と出していた → 飛び飛びの日を読んで、その日だけにする
+_TS = None
+def _tsuika():
+    global _TS
+    if _TS is None:
+        _TS = {}
+        for f in ('tools/yoru_tsuika.json', 'scripts/yoru_tsuika.json'):
+            try:
+                d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', f), encoding='utf-8'))
+                for v in (d if isinstance(d, list) else [v for vs in d.values() if isinstance(vs, list) for v in vs]):
+                    if isinstance(v, dict) and v.get('name'): _TS[re.sub(r'\s+', '', v['name'])] = v
+            except Exception: pass
+    return _TS
+_DAYS = re.compile(r'((?:\d{1,2}/)?\d{1,2}(?:日)?(?:\s*[・、,]\s*(?:\d{1,2}/)?\d{1,2}(?:日)?){1,12})\s*(?:の\s*\d+\s*日)?\s*(?:だけ|のみ|限定)')
+# 12/17 夜 C-23：土日祝だけ・月の決まった日だけ・休みの日がある催しを「きょう開いている」に出していた → 開催日の表（夜の【夜 開催日】・公式で確かめた物）で決める
+_KD = None
+HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'}
+def _kaisaibi():
+    global _KD
+    if _KD is None:
+        try: _KD = {re.sub(r'\s+', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaisaibi.json'), encoding='utf-8')).items()}
+        except Exception: _KD = {}
+    return _KD
+def kaisai(x, TD):
+    """開催日の表にあれば TD に開いているか（True/False）。無ければ None"""
+    r = _kaisaibi().get(re.sub(r'\s+', '', x.get('t', '')))
+    if not r: return None
+    if TD in set(r.get('yasumi') or []): return False
+    for a, b in (r.get('yasumi_kikan') or []):
+        if a <= TD <= b: return False
+    if r.get('days'): return TD in set(r['days'])
+    mo = (r.get('months') or {}).get(str(int(TD[5:7])))
+    if mo is not None: return int(TD[8:]) in mo
+    if r.get('dow'):
+        w = datetime.date.fromisoformat(TD).weekday()
+        if (r.get('from') or '') <= TD <= (r.get('to') or '9999'):
+            return ('土' in r['dow'] and w == 5) or ('日' in r['dow'] and w == 6) or ('祝' in r['dow'] and TD in HOLI) or any(c in r['dow'] for c in '月火水木金'[w:w+1])
+        return False
+    return None
+
+def tobi(x, TD):
+    """飛び飛びの開催日が書いてあれば、TD（YYYY-MM-DD）がその日か。書いていなければ None"""
+    k = kaisai(x, TD)
+    if k is not None: return k
+    # 夜の FAQ で「毎日開催？」「〜以降に出る日は？」の答えが日の並び＋だけ／のみ の時だけ（ショー・入場料・時間の FAQ は催し全体の日ではない）
+    m = None
+    for q, a in (_tsuika().get(re.sub(r'\s+', '', x.get('t', '')), {}).get('faq') or []):
+        if re.search(r'毎日|開催|出る日|やっている|会える日|やる日', q) and not re.search(r'ショー|入場料|料金|階段|何時|点灯|時間', q):
+            m = re.match(r'\s*(?:\d{4}年)?\s*(?:土日の|週末の)?\s*' + _DAYS.pattern, a)
+            if m: break
+    if not m: return None
+    y, mo = int(TD[:4]), None; ds = set()
+    for tok in re.split(r'[・、,]', m.group(1)):
+        tok = tok.strip().rstrip('日')
+        if '/' in tok: mo, d = map(int, tok.split('/'))
+        elif mo: d = int(tok)
+        else: return None
+        if not (1 <= mo <= 12 and 1 <= d <= 31): return None
+        yy = y + (1 if mo < int(TD[5:7]) - 6 else 0) - (1 if mo > int(TD[5:7]) + 6 else 0)
+        ds.add(f'{yy:04d}-{mo:02d}-{d:02d}')
+    return TD in ds if len(ds) >= 2 else None
+
 PREFS = ['大阪', '京都', '兵庫', '奈良', '滋賀', '和歌山']
 EMO = re.compile('[\U0001F000-\U0001FAFF☀-➿️⛩]+')
 ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n in [
@@ -193,6 +255,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     for src in (items, il, ky):
         for x in src:
             if not x.get('xy') or x['s'] > TD or x['e'] < TD: continue
+            if tobi(x, TD) is False: continue
+            if (_kaisaibi().get(re.sub(r'\s+', '', x.get('t', ''))) or {}).get('ima') is False: continue  # 完全予約制など「いまから」行けない
             k = norm(x['t'])
             # 12/16 夜の UI/UX：ENLIGHTENMENT JAPAN が名前違いで2件（公式URL・会期が同じ）→ 公式URL＋会期でも同じ催しとみなす
             k2 = (x.get('u') or '', x['s'], x['e'])
@@ -349,7 +413,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         def dj(name):
             t = open(os.path.join(L, 'shin', name + '.html'), encoding='utf-8').read()
             return json.loads(html.unescape(re.search(r'id="d" type="application/json">(.*?)</script>', t, re.S).group(1)).replace('<\\/', '</'))
-        now = [x for x in items if x['s'] <= TD <= x['e']]
+        now = [x for x in items if x['s'] <= TD <= x['e'] and tobi(x, TD) is not False]
         pc = {p: sum(1 for x in now if x['p'] == p) for p in PREFS}
         ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im')]  # 11/21 表紙の顔：中身に合う・きれいな写真を先に
         top, used = [], set()
@@ -410,6 +474,11 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             from ix import week as _week
             D2['wk'] = _week(items, kt, [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in sorted([t_ for t_ in ie['towns'] if t_.get('r8') is not None], key=lambda t_: -t_['r8'])[:5]], kau['cats'], TD, '関西')
         except Exception as _e: print('wk', _e)
+        # 12/17 owner「HPリニューアル」見本：1画面目に今日・今週末の答え（日・時間・場所）
+        try:
+            from ix import answers as _ans
+            D2['ans'] = _ans(items + [x for x in il + ky if x.get('t')], TD, tobi)
+        except Exception as _e: print('ans', _e)
         # 12/6 owner「常に見てもらえるHP」→ わたしの街（トップで街を選ぶと、その街の新しい店・閉まる店・おでかけ）
         try:
             import mine as _mine
