@@ -54,6 +54,7 @@ def cards(p):
 
 def status(u):
     ctx = ssl.create_default_context()
+    u = urllib.parse.quote(u, safe=":/?#[]@!$&'()*+,;=%~")   # 12/17 日本語の入った公式URL（…/新春定例探鳥会/）が UnicodeEncodeError で「✗」になっていた → %エンコードしてから見る
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(u, method=method, headers={"User-Agent": UA, "Accept-Language": "ja"})
