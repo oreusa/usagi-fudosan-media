@@ -322,9 +322,9 @@ def hatsu(path, L, ver, region="関西"):
         L_ = tline(k); n_closed = sum(1 for x, o in rows if o.get(k) == "休")
         seg += f'<button type="button" data-k="{k}"{" class=on" if k == 1 else ""} aria-pressed="{"true" if k == 1 else "false"}">{lab}</button>'
         rr = "".join(f'<a href="{E(x.get("sp") or "#")}" data-p="{E(x.get("p", ""))}"{" hidden" if i >= 12 else ""}><time>{t}</time>'
-                     f'<div><b>{E(x["t"])}</b><small>{E(city(x))}</small></div></a>' for i, (x, t) in enumerate(L_[:80]))
+                     f'<div><b>{E(x["t"])}</b><small>{E(city(x))}</small></div></a>' for i, (x, t) in enumerate(L_))  # 12/18 手本 recheck5：1/3 は118店あり80で切ると日本橋・柏高島屋が出なかった → 全部
         tabs += (f'<div class="tbl" data-k="{k}"{"" if k == 1 else " hidden"}>{rr}'
-                 + (f'<button type="button" class="mo">もっと見る（{min(len(L_), 80) - 12}件）</button>' if len(L_) > 12 else "")
+                 + (f'<button type="button" class="mo" data-l="もっと見る（{len(L_) - 12}件）">もっと見る（{len(L_) - 12}件）</button>' if len(L_) > 12 else "")
                  + f'<p class="src">この日に開く時刻が公式に書かれた {len(L_)}店・休みは {n_closed}店</p></div>')
     first = tline(1)
     fk = [(x, fuku_deadline(x, today)) for x, o in rows]
@@ -353,10 +353,10 @@ def hatsu(path, L, ver, region="関西"):
     js = ('<script>(function(){var D=document,S=[].slice.call(D.querySelectorAll(".hs button")),P=[].slice.call(D.querySelectorAll(".hp .xk")),T=[].slice.call(D.querySelectorAll(".tbl")),k="1",p="all",open={};'
           'var cd=D.getElementById("cd");if(cd){var t=new Date();t.setHours(0,0,0,0);var L=Math.round((new Date(cd.dataset.x+"T00:00")-t)/864e5);if(L>=0)cd.querySelector("b").textContent=L?"あと"+L+"日":"きょう"}'
           '[].slice.call(D.querySelectorAll(".dc .ato span")).forEach(function(){});'
-          'function go(){T.forEach(function(t){var on=t.dataset.k===k;t.hidden=!on;if(!on)return;var n=0;[].slice.call(t.querySelectorAll("a")).forEach(function(a){var ok=p==="all"||a.dataset.p===p;if(ok)n++;a.hidden=!ok||(!open[k]&&n>12)});var m=t.querySelector(".mo");if(m)m.hidden=!!open[k]||n<=12});'
+          'function go(){T.forEach(function(t){var on=t.dataset.k===k;t.hidden=!on;if(!on)return;var n=0;[].slice.call(t.querySelectorAll("a")).forEach(function(a){var ok=p==="all"||a.dataset.p===p;if(ok)n++;a.hidden=!ok||(!open[k]&&n>12)});var m=t.querySelector(".mo");if(m){m.style.display=n<=12?"none":"";m.textContent=open[k]?"閉じる":"もっと見る（"+(n-12)+"件）"}});'
           'S.forEach(function(b){var o=b.dataset.k===k;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});P.forEach(function(b){var o=b.dataset.x===p;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)})}'
           'S.forEach(function(b){b.onclick=function(){k=b.dataset.k;go()}});P.forEach(function(b){b.onclick=function(){p=b.dataset.x;go()}});'
-          'T.forEach(function(t){var m=t.querySelector(".mo");if(m)m.onclick=function(){open[k]=1;go()}});go()})();</script>')
+          'T.forEach(function(t){var m=t.querySelector(".mo");if(m)m.onclick=function(){open[k]=open[k]?0:1;go();if(!open[k])t.scrollIntoView({block:"start"})}});go()})();</script>')
     out = F.render(path, L, ver, "hatsuuri", page, f"{region}の初売り・福袋", "", [], body + js, hero=hero)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei nohead xmas hatsu"', 1)
     open(path, "w", encoding="utf-8").write(s)

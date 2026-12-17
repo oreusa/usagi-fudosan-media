@@ -116,6 +116,11 @@ def card(x, today):
     l1 = (md(s) + "から") if s and s > today else (("〜" + md(e)) if e else "")
     m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
     if on and m and e: l1 = f"〜{e.month}/{e.day} · {m.group(1)}まで"
+    try:  # 12/18 手本 recheck5：曜日だけ開く催し（ほしだ＝土日祝）はカードにも「土日祝だけ」
+        import v2
+        _dw = (v2._ks().get(re.sub(r"\s+", "", x.get("t", ""))) or {}).get("dow")
+        if _dw and not (v2._ks().get(re.sub(r"\s+", "", x.get("t", ""))) or {}).get("days"): l1 = (l1 + " · " if l1 else "") + f"{_dw}だけ"
+    except Exception: pass
     bd = ""
     bd = obadge(x, today, on, e)  # 12/17 開催中の札は全部の開催中にそろえる／12/18 開く日だけの催しは休みの日に「きょうは休み」
     if bd: pass
@@ -330,7 +335,9 @@ def odekake(path, L, ver, region="関西"):
 TAB_I = {"today": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
          "we": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
          "new": '<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/>', "down": '<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
-         "ie": '<path d="M3 11l9-7 9 7M5 10v10h14V10"/>'}
+         "ie": '<path d="M3 11l9-7 9 7M5 10v10h14V10"/>',
+         "light": '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+         "free": '<path d="M4 8h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M10 8v12" stroke-dasharray="2 2"/>'}
 
 
 def _data(p):
@@ -393,7 +400,7 @@ def cover(path, L, ver, region, opath, kpath):
             + sec("今週末に行ける", "/odekake?c=we", len(wkend), [oc(x) for x in wkend], "we")
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
-    tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("down", "日用品", "/nesage" if region == "関西" else "/okaimono"), ("ie", "家と土地", "/fudosan-list")]
+    tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
         f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_I[k]}</svg>{t}</a>' for k, t, h in tabs) + "</div>"

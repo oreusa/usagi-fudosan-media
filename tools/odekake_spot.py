@@ -299,6 +299,12 @@ for sp in spots:
     if mo.get("price"): qa.append((f"{nm}の料金は？", f"{mo['price']}です。"))
     fq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa]}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ev, bc, fq]}, ensure_ascii=False).replace("</", "<\\/")
+    # 12/18 手本 recheck5：曜日だけ開く催し（ほしだ＝土日祝）は日程の欄にも書く（tools/kaisaibi.json の dow）
+    try:
+        _kd = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kaisaibi.json"), encoding="utf-8"))
+        _kd = next((v for k, v in _kd.items() if re.sub(r"\s+", "", k) == re.sub(r"\s+", "", nm)), {})
+        if _kd.get("dow") and not _kd.get("days") and _kd["dow"] not in when: when = f"{when}の{_kd['dow']}だけ（平日は休み）" if _kd["dow"] == "土日祝" else f"{when}の{_kd['dow']}だけ"
+    except Exception: pass
     big = f'<div class="w"><span>日程</span><b>{e(when)}</b></div>'
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
