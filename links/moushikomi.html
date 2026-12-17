@@ -149,7 +149,7 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  if(!d.email&&!okT){er.textContent="電話番号を正しく書いてください";return}
  if(!d.place){er.textContent="お家の場所を書いてください";return}
  if(!document.getElementById("ag").checked){er.textContent="プライバシーポリシーへの同意にチェックしてください";return}
- if(d.hp){f.style.display="none";(function(e){e.innerHTML='<div class="sn">THANK YOU</div><b>お申し込みを受け付けました</b><p>2営業日以内に、書いていただいたメールかお電話へご連絡します。<br>お電話は、知らない番号からになります。<br>会社のご紹介は、お話をうかがってからです。</p>';e.style.display="block"})(document.getElementById("done"));return}
+ if(d.hp){f.style.display="none";(function(e){e.innerHTML='<div class="sn">THANK YOU</div><b>お申し込みを受け付けました</b><p>2営業日以内に、書いていただいたメールかお電話へご連絡します。<br>お電話は、知らない番号からになります。<br>会社のご紹介は、お話をうかがってからです。</p>';if(e.getAttribute("data-lite")){var b=e.querySelector("b"),q=e.querySelector("p");if(b)b.textContent="受け付けました";if(q)q.innerHTML="2営業日以内に、メールかお電話でお返事します。<br>しばらくお待ちください。"}e.style.display="block"})(document.getElementById("done"));return}
  sb.disabled=true;sb.textContent="送っています…";
  var p1=fetch(KV,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.ok}).catch(function(){return false});
  var jt=new Date(Date.now()+9*3600e3).toISOString().slice(0,16).replace("T"," ");
@@ -166,7 +166,7 @@ f.addEventListener("submit",function(e){e.preventDefault();er.textContent="";
  "◆ 次にすること":d.email?("このメールに「返信」すると、そのまま "+d.name+" 様に届きます（電話がある場合はお電話でも可）"):("メールアドレスの記入がありません。"+d.name+" 様へ、上の電話番号にお電話してください（このメールに返信しても届きません）")};
  var p2=fetch(MAIL,{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify(m)}).then(function(r){return r.json()}).then(function(j){return !!j&&String(j.success)==="true"}).catch(function(){return false});
  Promise.all([p1,p2]).then(function(a){
-  if(a[0]||a[1]){f.style.display="none";(function(e){e.innerHTML='<div class="sn">THANK YOU</div><b>お申し込みを受け付けました</b><p>2営業日以内に、書いていただいたメールかお電話へご連絡します。<br>お電話は、知らない番号からになります。<br>会社のご紹介は、お話をうかがってからです。</p>';e.style.display="block"})(document.getElementById("done"));window.scrollTo(0,0);
+  if(a[0]||a[1]){f.style.display="none";(function(e){e.innerHTML='<div class="sn">THANK YOU</div><b>お申し込みを受け付けました</b><p>2営業日以内に、書いていただいたメールかお電話へご連絡します。<br>お電話は、知らない番号からになります。<br>会社のご紹介は、お話をうかがってからです。</p>';if(e.getAttribute("data-lite")){var b=e.querySelector("b"),q=e.querySelector("p");if(b)b.textContent="受け付けました";if(q)q.innerHTML="2営業日以内に、メールかお電話でお返事します。<br>しばらくお待ちください。"}e.style.display="block"})(document.getElementById("done"));window.scrollTo(0,0);
    try{if(localStorage.getItem("usagi_owner")!=="1"){var b=JSON.stringify({k:"申し込み｜送信"});navigator.sendBeacon&&navigator.sendBeacon("/c",b);if(LT)navigator.sendBeacon&&navigator.sendBeacon("/c",JSON.stringify({k:"申し込み｜かんたん｜送信"}))}}catch(x){}}
   else{sb.disabled=false;sb.textContent="送信する";er.textContent="送れませんでした。時間をおいて、もう一度お試しください"}});
 });})();</script>
@@ -223,7 +223,7 @@ var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>メールか電話、どち�
 var tt=$("ttw");
 var ag=f.querySelector(".ag span");if(ag)ag.innerHTML='<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（ご相談は、まず運営窓口に届きます。会社へお伝えするのは、ご希望をうかがった後だけです）';
 $("sb").textContent="この内容で聞く（無料）";
-var dn=$("done");if(dn){var b=dn.querySelector("b"),p=dn.querySelector("p");if(b)b.textContent="受け付けました";if(p)p.innerHTML="2営業日以内に、メールかお電話でお返事します。<br>しばらくお待ちください。";}
+var dn=$("done");if(dn)dn.setAttribute("data-lite","1");/* 12/18 受付の文は送れた時に入る→ lite の言い方はそこで（下の e.getAttribute("data-lite")） */
 var bk=document.querySelector("a.back");if(bk){bk.href="/kaitai";bk.textContent=/\/kaitai/.test(document.referrer)?"費用の目安にもどる":"先に、費用の目安を見る";}
 /* 11/12 街ページ・地価の「いくらで売れるか聞く」からも、名前なしの3つだけで聞ける（来てすぐ名前と連絡先の画面だと、書きはじめる人が1割に届かなかった） */
 if(/査定|売/.test(W)){if(h)h.textContent="いくらで売れそうか聞く";document.title="いくらで売れるか聞く｜TOWN NOTE";
