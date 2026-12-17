@@ -373,3 +373,10 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 
 /* 12/16 夜の調べ⑥・12/17 683：詳しいページから一覧へ戻ると、選んでいた条件（日付・種類・地域）が消えた → 一覧（?つき）から来た時は、同じ一覧へのリンクを条件つきに（開店・おでかけ・初詣など全部） */
 (function(){try{if(location.pathname.split("/").filter(Boolean).length<2)return;var r=new URL(document.referrer);if(r.origin!==location.origin||!r.search)return;var rp=r.pathname.replace(/^\/shin\//,"/").replace(/\.html$/,"");var f=function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.indexOf("?")<0&&h.replace(/\.html$/,"")===rp)a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();addEventListener("load",f);setTimeout(f,1500)}catch(e){}})();
+/* 12/17 手本③：押したカードの写真が次のページの一番上の写真へつながって動く（対応しない端末・動きを減らす設定では何もしない） */
+try{(function(){if(!("onpagereveal" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+function clr(){[].forEach.call(document.querySelectorAll("img"),function(i){if(i.style.viewTransitionName)i.style.viewTransitionName=""})}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.origin!==location.origin)return;var im=a.querySelector("img");clr();if(im)im.style.viewTransitionName="pic"},true);
+addEventListener("pageshow",clr);
+addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var im=document.querySelector(".sp-ph img,.top1 img,.hero img");if(im)im.style.viewTransitionName="pic"});
+})()}catch(e){}
