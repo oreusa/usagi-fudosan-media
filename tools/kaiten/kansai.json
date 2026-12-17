@@ -687,8 +687,9 @@
    "added": "2026-11-18",
    "src": "prtimes",
    "auto": 1,
-   "sub": "リニューアル",
-   "fix": 1
+   "sub": "再",
+   "fix": 1,
+   "mae": "夜の確かめ：再オープン。落雷での休止後12/15営業再開。詳細は営業再開、一覧は開店。新店集計は0。 根拠 https://osaka-wheel.com/  https://prtimes.jp/main/html/rd/p/000000075.000030897.html  https://osaka-wheel.com/news_detail.php?id=2820"
   },
   {
    "d": "2026-11-18",
@@ -1770,7 +1771,9 @@
    "tm": "11:00〜22:00、LO21:30",
    "pt": "焼き魚・ごはん・汁物の定食",
    "u": "https://prtimes.jp/main/html/rd/p/000000057.000033002.html",
-   "added": "2026-11-27"
+   "added": "2026-11-27",
+   "sub": "期間限定",
+   "mae": "夜の確かめ：期間違い。旧個票 https://kansai.townnote.app/kaiten/20261223-0a90ec と同じ八尾市光町2-3アリオ八尾3F。運営と改訂した企業配信が12/23→12/28を明記。先のR3「12/23正」をこの行で訂正する。残す見出し・いつ・要約を12/28、企画は12/28〜1/17、12/23〜25キャンディすくいは中止。両個票は互いを別店扱い、新店数は店舗として1。 根拠 https://prtimes.jp/main/html/rd/p/000000057.000033002.html  https://cosmicdiner.jp/info/"
   },
   {
    "k": "open",
@@ -2013,7 +2016,9 @@
    "tm": "24時間",
    "pt": "八幡南山に新規出店",
    "u": "https://crewrecruiting.mcdonalds.co.jp/map/26606",
-   "added": "2026-11-27"
+   "added": "2026-11-27",
+   "sub": "移転",
+   "mae": "夜の確かめ：移転。旧1号線八幡店（戸津水戸城36-1）は11/29閉店、旧店の掲示で12/23移転予定。来店向け公式の八幡南山68-1を採用し、旧表示76と時間「24時間」を保留。新規としない。 根拠 https://map.mcdonalds.co.jp/map/26606  https://alco-uj.com/heiten-yawata20261031/  https://map.yahoo.co.jp/v3/place/ye6Tl0oOLP-  https://www.hotpepper.jp/strJ000807332/"
   },
   {
    "k": "open",
@@ -2340,7 +2345,9 @@
    "tm": "6:00〜24:00",
    "pt": "国道9号線沿い",
    "u": "https://crewrecruiting.mcdonalds.co.jp/map/g26608",
-   "added": "2026-11-27"
+   "added": "2026-11-27",
+   "sub": "移転",
+   "mae": "夜の確かめ：移転。旧9号線亀岡店（安町大池19-1）は11/29閉店、12/9篠町浄法寺中村45-1へ。新しい店名だけでなく同市・同ブランドの直近閉店や旧店掲示も照合。 根拠 https://map.mcdonalds.co.jp/map/26608  https://asobi-and-play.jp/mcdonalds-kameoka-relocation-2026/  https://tabelog.com/kyoto/A2608/A260801/26025474/  https://www.hotpepper.jp/strJ000905720/"
   },
   {
    "k": "open",
@@ -3265,7 +3272,9 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000012.000057207.html",
    "added": "2026-12-02",
    "src": "prtimes",
-   "auto": 1
+   "auto": 1,
+   "sub": "期間限定",
+   "mae": "夜の確かめ：期間違い。京都パルスプラザで1/8〜11の期間催事。「1/8オープン」の常設店扱いではなく日程の掲載へ。 根拠 https://prtimes.jp/main/html/rd/p/000000012.000057207.html  https://japan-attractions.jp/ja/hands-on_activities/japan-food-festival-kyoto/"
   },
   {
    "d": "2026-12-04",
@@ -3416,7 +3425,9 @@
    "pl": "京都市下京区河原町通四条下ル2丁目稲荷町318-6 GOOD NATURE STATION 3F",
    "tm": "11:00〜19:00（L.O.18:30）",
    "u": "https://prtimes.jp/main/html/rd/p/000000269.000054899.html",
-   "added": "2026-12-03"
+   "added": "2026-12-03",
+   "sub": "リニューアル",
+   "mae": "夜の確かめ：改装。同一施設3F、2019/12開店記録・2025/12訪問例。12/8は品揃え・注文・会計の刷新。内装工事は不明。店名のリニューアル注記はあるが、一覧と日付欄の「開店」は揃える。 根拠 https://prtimes.jp/main/html/rd/p/000000269.000054899.html  https://goodnaturestation.com/restaurant/rau_cafe/  https://tabelog.com/kyoto/A2601/A260201/26033525/"
   },
   {
    "d": "2026-12-04",
@@ -3960,7 +3971,9 @@
    "added": "2026-12-10",
    "src": "prtimes",
    "auto": 1,
-   "rechk": "2026-12-17"
+   "rechk": "2026-12-17",
+   "sub": "再",
+   "mae": "夜の確かめ：前からある。2017年開業。12/19は今季の営業開始予定、積雪等で変更の可能性。/kaiten と /kaiten-week の「開店」集計から外し、冬のおでかけでは「今季営業開始予定」。 根拠 https://mineyama-resort.com/  https://www.mineyama-resort.com/information/  https://mineyama-kogen-resort.com/news/3656/"
   },
   {
    "d": "2026-12-10",
@@ -4027,8 +4040,9 @@
    "added": "2026-12-10",
    "src": "prtimes",
    "auto": 1,
-   "sub": "リニューアル",
-   "slug": "20261211-afd596"
+   "sub": "再",
+   "slug": "20261211-afd596",
+   "mae": "夜の確かめ：再オープン。2025/2/15から西心斎橋2-10-33 2・3階。詳細見出しはリニューアル、一覧は開店。新店には含めない。 根拠 https://prtimes.jp/main/html/rd/p/000000087.000172503.html  https://tabelog.com/osaka/A2701/A270201/27146966/  https://prtimes.jp/main/html/rd/p/000000086.000172503.html"
   },
   {
    "d": "2027-01-04",
@@ -4203,8 +4217,9 @@
    "added": "2026-12-12",
    "src": "yoru",
    "auto": 1,
-   "sub": "リニューアル",
-   "fix": 1
+   "sub": "再",
+   "fix": 1,
+   "mae": "夜の確かめ：再オープン。2025/4・8・9の来店例、12/15休業後に新装再開。詳細のリニューアルは一覧・集計にも反映。 根拠 https://www.tomato-a.co.jp/assets/pdf/to_senri-expo-park.pdf  https://prtimes.jp/main/html/rd/p/000000318.000065562.html  https://tabelog.com/osaka/A2706/A270602/27056046/dtlrvwlst/"
   },
   {
    "d": "2026-12-18",
@@ -4465,7 +4480,8 @@
    "added": "2026-12-15",
    "src": "prtimes",
    "auto": 1,
-   "sub": "リニューアル"
+   "sub": "再",
+   "mae": "夜の確かめ：前からある。同所旧名Cafe 1923、2015/6/13の開店記録。1/15は販売コースの刷新、一覧末尾「開店」を「コース刷新」へ。 根拠 https://prtimes.jp/main/html/rd/p/000000829.000036445.html  https://tabelog.com/osaka/A2701/A270402/27085859/"
   },
   {
    "d": "2027-01-11",
