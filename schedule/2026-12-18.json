@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-18",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "ららぽーと和泉 3階（和泉市あゆみ野4-4-7）に、「Anker Store Select ららぽーと和泉」が12月24日（木）にオープンします。\nAnkerの人気製品を厳選した店。\n時間は平日10:00〜20:00、土日祝・特定日10:00〜21:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "Anker Store Select ららぽーと和泉（ららぽーと和泉 3階（和泉市あゆみ野4-4-7））\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-2158bb?f=th-dekiru-1218s1"
+  ],
+  "x_text": "ららぽーと和泉 3階（和泉に「Anker Store Select ららぽーと和泉」が12/24（木）オープン\nAnkerの人気製品を厳選した店\n平日10:00〜20:00、土日祝・特定日10:00〜21:00\n開いたら、行ってみたいですか？\n#ららぽーと和泉",
+  "x_thread": [
+   "Anker Store Select ららぽーと和泉のお知らせです（12/18時点）\nhttps://corp.ankerjapan.com/news/661\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-2158bb?f=x-sokuhou-1218s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1218-1.jpg",
+  "image_alt": "ららぽーと和泉 3階（和泉市あゆみ野4-4-7）に、「Anker Store Select ららぽーと和泉」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-18",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
