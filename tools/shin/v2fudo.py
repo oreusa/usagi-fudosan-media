@@ -150,12 +150,20 @@ def run(L, ver):
         IE.update({t["id"]: t for t in (_data(open(os.path.join(L, "shin", "ie.html"), encoding="utf-8").read()).get("towns") or [])})
     except Exception:
         pass
-    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai), ("jikka", jikka), ("uru", uru)):
+    for nm, fn in (("ie", ie), ("kaitai-ranking", kaitai), ("jikka", jikka), ("uru", uru), ("kau", oka)):
         try:
             out[nm] = fn(os.path.join(L, "shin", nm + ".html"), L, ver)
         except Exception as e:
             out[nm] = "×" + repr(e)[:120]
     return out
+
+
+def run_kanto(L, ver):
+    """関東（akari site/・平たい置き場）：おかいものだけ"""
+    try:
+        return {"okaimono": oka(os.path.join(L, "okaimono.html"), L, ver, "関東", "okaimono")}
+    except Exception as e:
+        return {"okaimono": "×" + repr(e)[:120]}
 
 
 def _lab(L):
@@ -278,3 +286,42 @@ def uru(path, L, ver, region="関西"):
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar nohead"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
+
+
+def oka(path, L, ver, region="関西", name="kau"):
+    """日用品の値段くらべ（/okaimono ← 関西 shin/kau.html・関東 okaimono.html）"""
+    if not os.path.exists(path): return False
+    page = open(path, encoding="utf-8").read()
+    if 'data-v2="1"' in page: return False
+    d = _data(page); cats = d.get("cats") or []
+    if len(cats) < 10: return False
+    gk = {}
+    for g, ks in d.get("groups") or []:
+        for k in ks: gk.setdefault(k, g)
+    def drop(o):
+        h = [v for v in (o.get("h") or []) if v]
+        return round((1 - o["p"] / max(h)) * 100) if h and max(h) > o["p"] else 0
+    def pcard(c, o, grid=False):
+        dp = drop(o); g = gk.get(c["k"], "その他")
+        u = (f'{o["u"]:.1f}円' if o["u"] < 10 else f'{round(o["u"]):,}円') if o.get("u") is not None else f'{o["p"]:,}円'
+        bd = f'<span class="bd">値下がり −{dp}%</span>' if dp >= 10 else ""
+        ext = o.get("w") or ""
+        return (f'<a class="c" href="{E(o["url"])}" target="_blank" rel="sponsored noopener" data-f="{"down" if dp >= 10 else ""}" data-p="{E(g)}" data-k="" data-q="{E((c["nm"] + " " + o.get("n", "") + " " + g)[:240])}" data-s="" data-e="">'
+                f'<div class="ph pd"><img src="{E(o.get("img", ""))}" alt="" loading="lazy" decoding="async" width="164" height="164" referrerpolicy="no-referrer">{bd}'
+                f'<button type="button" class="hr" aria-label="保存する" data-u="{E("/okaimono#" + c["k"])}" data-t="{E(c["nm"])}" data-kk="kau">{HEART}</button></div>'
+                f'<h3 class="h1l">{E(c["nm"])}</h3><p class="pr">{u}<small>{E(c.get("unit", ""))}あたり</small></p>'
+                f'<p class="m">{E(o.get("a", ""))}で{o["p"]:,}円 · {E(ext)}が安い</p></a>')
+    best = [(c, c["o"][0]) for c in cats if c.get("o")]
+    down = sorted([x for x in best if drop(x[1]) >= 10], key=lambda x: -drop(x[1]))
+    body = sec("いま値下がり中", [pcard(c, o) for c, o in down], "30日でいちばん下がった順") if down else ""
+    order = [g for g, _ in d.get("groups") or []]
+    for g in order + ["その他"]:
+        cs = [pcard(c, o) for c, o in best if gk.get(c["k"], "その他") == g]
+        body += sec(g, cs, f"{len(cs)}品", key=g)
+    foot = re.search(r'"foot":\s*"((?:[^"\\]|\\.)*)"', page)
+    note = json.loads('"' + foot.group(1) + '"') if foot else "このページのお店へのリンクは広告（PR）です。"
+    body += f'<p class="src">{note}</p>'
+    at = d.get("at", "")[:16]
+    chips = [("all", "すべて", len(best))] + ([("down", "値下がり", len(down))] if down else []) + [("p:" + g, g, sum(gk.get(c["k"], "その他") == g for c, _ in best)) for g in order if any(gk.get(c["k"]) == g for c, _ in best)]
+    sub = f"{len(best)}品 · 楽天とYahoo!の送料込み" + (f" · {int(at[5:7])}/{int(at[8:10])} 調べ" if len(at) >= 16 else "")
+    return render(path, L, ver, name, page, "日用品の値段くらべ", sub, chips, '<p class="pr0">広告（PR）を含みます</p>' + body, ph="例：トイレットペーパー 洗剤")
