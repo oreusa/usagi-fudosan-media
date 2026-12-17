@@ -474,6 +474,11 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             from ix import week as _week
             D2['wk'] = _week(items, kt, [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in sorted([t_ for t_ in ie['towns'] if t_.get('r8') is not None], key=lambda t_: -t_['r8'])[:5]], kau['cats'], TD, '関西')
         except Exception as _e: print('wk', _e)
+        # 12/17 owner「HPリニューアル」見本：1画面目に今日・今週末の答え（日・時間・場所）
+        try:
+            from ix import answers as _ans
+            D2['ans'] = _ans(items + [x for x in il + ky if x.get('t')], TD, tobi)
+        except Exception as _e: print('ans', _e)
         # 12/6 owner「常に見てもらえるHP」→ わたしの街（トップで街を選ぶと、その街の新しい店・閉まる店・おでかけ）
         try:
             import mine as _mine
