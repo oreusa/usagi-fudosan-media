@@ -112,5 +112,13 @@
   "threads": "6b23300eb6be098f5944a44f",
   "threads_img": 1,
   "twitter": "6b23300e9cdc00899a679edc"
+ },
+ "s3": {
+  "time": "15:20",
+  "digest": "dfbcf2ea55016141",
+  "at": "2026-12-17T14:59:35+09:00",
+  "threads": "6b237a47b22d0a9fb24de864",
+  "threads_img": 1,
+  "twitter": "6b237a484de1011d29fe4029"
  }
 }
