@@ -263,7 +263,7 @@ def kaitai(path, L, ver, region="関西"):
     for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
     chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]
     out = render(path, L, ver, "kaitai-ranking", page, "解体の補助金", f"{region}{len(cards)}市 · 公式で確かめた上限額", chips, body, bar=bar)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
@@ -287,19 +287,18 @@ def jikka(path, L, ver, region="関西"):
     if n_all < 50 or not MAP: return False
     steps = [("1", "名義を確かめる", "相続の登記は、知った日から3年以内に", "/jikka/shindan/"), ("2", "中の物を片付ける", "片付けの費用の目安", "/kaitai-ranking#katazuke"),
              ("3", "売る・貸す・残すを決める", "街の売れた値段から", "/uru"), ("4", "古ければ解体も", "補助のある市のランキング", "/kaitai-ranking")]
-    ls = ('<section class="blk"><div class="sh"><h2>実家のこと、この順番で</h2><a href="/jikka/shindan/" class="more">3問の診断 ' + CHEV + '</a></div><div class="ls">'
-          + "".join(f'<a href="{u}"><i>{a}</i><div><b>{E(b)}</b><small>{E(c)}</small></div>{CHEV}</a>' for a, b, c, u in steps) + '</div></section>')
-    body = defs(MAP) + answer(L, "jikka")
+    ls = ('<section class="blk"><div class="sh"><h2>実家のこと、この順番で</h2><a href="/jikka/shindan/" class="more">くわしく ' + CHEV + '</a></div><div class="ls">'
+          + "".join(f'<a href="{u}"><i>{a}</i><div><b>{E(b)}</b><small{" class=jpr" if a == "3" else ""}>{E(c)}</small></div>{CHEV}</a>' for a, b, c, u in steps) + '</div></section>')
+    body = defs(MAP) + answer(L, "jikka") + ls
     for i, p in enumerate([p for p in PREF if p in by]):
         body += sec(f"{p}の一戸建てが売れた値段" if i == 0 else f"{p}の街", by[p], f"{len(by[p])}の街", key=p)
-        if i == 0: body += ls
     note = re.search(r'<p class="dnote">.*?</p>', h, re.S)
     body += f'<div class="doc">{note.group(0)}</div>' if note else ""
-    bar = '<div class="bar"><div><b>何から始める？</b><u>3問・約30秒・名前は要りません</u></div><a class="go" href="/jikka/shindan/" data-k="下の帯｜診断する">診断する</a></div>'
+    bar = '<div class="bar"><div><b>何から始める？</b><u>3問・約30秒・名前は不要</u></div><a class="go" href="/jikka/shindan/" data-k="下の帯｜診断する">診断する</a></div>'
     chips = [("p:" + p, p, len(by[p])) for p in PREF if p in by]
     chips = [("all", region, n_all)] + chips
-    out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段と順番", chips, body, bar=bar)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar"', 1)
+    out = render(path, L, ver, "jikka", page, "実家・空き家ノート", f"{region}{n_all}の街 · 売れた値段・空き家・次の順番", chips, body, bar=bar)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
@@ -318,16 +317,11 @@ def uru(path, L, ver, region="関西"):
     go = re.search(r'href="(/moushikomi[^"]+)"', h); go = html.unescape(go.group(1)) if go else "/moushikomi?lite=1"
     cards = [card(f"/machi/{t['id']}", t["n"], "中古マンションの平均", (f"{t['m'][0]}件・地価 {pct(t['r8'])}" if t.get("r8") is not None else f"{t['m'][0]}件の平均"), man(t["m"][1]),
                   mp=(*xy(tw[t["id"]]), 26 if t["n"].endswith("区") else 60), p=t["p"], q=f"{t['n']} {t.get('k', '')}") for t in T[:24]]
-    hero = ('<div class="hero"><img src="/assets/ph/m/9873561d.webp" alt="" width="390" height="260" fetchpriority="high">'
-            '<a class="hb" href="/fudosan-list" aria-label="家と土地へ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>'
-            f'<div class="sheet"><h1>家を売る前に</h1><p class="sub">{region}{len(IE)}の街の、実際に売れた値段から</p>'
-            f'<div class="st3"><a href="#towns"><b>1</b><span>相場を見る</span></a><a href="/ikura"><b>2</b><span>30秒で目安</span></a><a href="{E(go)}"><b>3</b><span>無料で聞く</span></a></div>'
-            '<p class="now"><i></i>売るか決めていなくても大丈夫・お名前は任意</p></div>')
     doc = re.sub(r'<input [^>]*>|<div id="tqo"></div>', "", h)
     body = defs(MAP) + answer(L, "uru") + '<div id="towns"></div>' + sec("あなたの街の売れた値段", cards, f"{len(IE)}の街", "/fudosan-list") + f'<div class="doc">{doc}</div>'
-    bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・書くのは3つだけ・約1分</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
-    out = render(path, L, ver, "uru", page, "家を売る前に", "", [], body, bar=bar, hero=hero)
-    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar nohead"', 1)
+    bar = f'<div class="bar"><div><b>うちの家、いくら？</b><u>無料・お名前は任意</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
+    out = render(path, L, ver, "uru", page, "うちの家、いくらで売れる？", "2025年に売れた値段から", [], body, bar=bar)
+    s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f"', '<body class="v2l v2f hasbar tomei"', 1)
     open(path, "w", encoding="utf-8").write(s)
     return out
 
@@ -405,45 +399,64 @@ def _tw2(L):
     return out
 
 
-ANS_JS = r'''<script>(function(){var W=document.getElementById("ans");if(!W)return;var D=JSON.parse(document.getElementById("tw2").textContent),K=JSON.parse(W.dataset.k),mode=W.dataset.m,ty="h",cur=W.dataset.i;
-var f=function(v){return Math.round(v).toLocaleString("ja-JP")},sg=function(v){return(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"};
+ANS_JS = r"""<script>(function(){var W=document.getElementById("ans");if(!W)return;var D=JSON.parse(document.getElementById("tw2").textContent),K=JSON.parse(W.dataset.k),mode=W.dataset.m,ty="h",cur=W.dataset.i;
+var f=function(v){return Math.round(v).toLocaleString("ja-JP")},sg=function(v){return(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)},$=function(s){return W.querySelector(s)};
 var NM={h:"一戸建て",m:"マンション",t:"土地"};
-function box(b,u,s){return'<div><b>'+b+'<small>'+u+'</small></b><span>'+s+'</span></div>'}
-function draw(){var x=D.filter(function(d){return d.i===cur})[0];if(!x)return;var h="",k="";
- W.querySelector(".tn").textContent=x.n+(mode==="uru"?"の"+NM[ty]:"の実家のまわり");
- if(mode==="uru"){var a=x[ty];if(!a||a[0]<5){h=x.n+"の"+NM[ty]+"は、2025年に売れた数が少なく、平均を出していません。";}
-  else{var pr=ty==="t"?a[2]:a[1],df=Math.round(pr-K[ty]);h=x.n+"の"+NM[ty]+"は、2025年に<b>"+f(a[0])+"件</b>売れました。平均は<b>"+f(pr)+"万円</b>で、近畿の平均より<b>"+f(Math.abs(df))+"万円"+(df>=0?"高い":"安い")+"</b>街です。";
-   k=box(f(pr),"万円","売れた平均（"+f(a[0])+"件）")+(ty==="h"?box(f(a[2]),"㎡","土地の広さの平均")+box(Math.round(a[4]),"年","建ってからの年数の平均"):ty==="m"?box(f(a[2]),"㎡","広さの平均")+box(Math.round(a[3]),"年","建ってからの年数の平均"):box(a[1].toFixed(1),"万円","1㎡あたりの平均")+box(f(a[3]),"㎡","広さの平均"));}
-  if(x.r8!=null)k+='<div><b class="g">'+sg(x.r8)+'</b><span>住宅地の地価・1年'+(x.rk?"（"+x.of+"の街で"+x.rk+"位）":"")+'</span></div>';}
- else{var hh=x.h&&x.h[0]>=5?x.h:null;if(x.a){var d=x.a[1]-x.a[0];h=x.n+"の空き家は、5年で<b>"+f(Math.abs(d))+"戸"+(d<0?"へった":"ふえた")+"</b>街です。"}
-  h+=hh?"一戸建ては2025年に<b>"+f(hh[0])+"件</b>売れ、平均は<b>"+f(hh[1])+"万円</b>でした。":"一戸建ての売れた数は少なく、平均を出していません。";
-  if(hh)k+=box(f(hh[1]),"万円","一戸建ての売れた平均");if(x.a){var d2=x.a[1]-x.a[0];k+=box(f(x.a[1]),"戸","空き家（2018年から "+(d2>0?"+":"−")+f(Math.abs(d2))+"）");if(x.a[2])k+=box((x.a[1]/x.a[2]*100).toFixed(1),"%","空き家の割合（2023年）")}
-  if(x.o)k+=box(x.o.toFixed(1),"%","65歳以上の人の割合（2025年）");
-  W.querySelectorAll(".jx").forEach(function(e){e.textContent=x.n});var pr=W.parentNode.querySelector(".jpr");if(pr)pr.textContent=hh?x.n+"なら平均"+f(hh[1])+"万円":"街の売れた値段から";}
- W.querySelector(".vd").innerHTML=h;W.querySelector(".kp").innerHTML=k;W.querySelector("select").value=cur;
- W.querySelectorAll(".ty button").forEach(function(b){b.classList.toggle("on",b.dataset.t===ty);b.setAttribute("aria-pressed",b.dataset.t===ty)});
+function st(b,u,s,g){return'<div><b'+(g?' class="g"':'')+'>'+b+'<small>'+u+'</small></b><span>'+s+'</span></div>'}
+function map(x){var w=x.w*2.4,h=w*.75;return'<svg viewBox="'+(x.x-w/2).toFixed(2)+' '+(x.y-h/2).toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="'+(x.x-200)+'" y="'+(x.y-200)+'" width="400" height="400" fill="#e3edf3"/><use href="#ld" fill="#f6f7f4"/><use href="#mbp" fill="none" stroke="#d9dcd5" stroke-width="'+(w/180).toFixed(3)+'"/><circle cx="'+x.x+'" cy="'+x.y+'" r="'+(w/14).toFixed(2)+'" fill="#17703d" fill-opacity=".12"/><circle cx="'+x.x+'" cy="'+x.y+'" r="'+(w/60).toFixed(2)+'" fill="#17703d" stroke="#fff" stroke-width="'+(w/160).toFixed(3)+'"/></svg>'}
+function draw(){var x=D.filter(function(d){return d.i===cur})[0];if(!x)return;var lb="",big="—",em="",s3="",vs="",a;
+ if(mode==="uru"){a=x[ty];lb=x.n+"の"+NM[ty]+"・売れた平均";
+  if(!a||a[0]<5){em="2025年に売れた数が少なく、平均を出していません"}
+  else{var pr=ty==="t"?a[2]:a[1];big=f(pr);em="2025年に"+f(a[0])+"件";
+   s3=ty==="h"?st(f(a[2]),"㎡","土地")+st(Math.round(a[4]),"年","建ってから"):ty==="m"?st(f(a[2]),"㎡","広さ")+st(Math.round(a[3]),"年","建ってから"):st(f(a[3]),"㎡","広さ")+st(a[1].toFixed(1),"万円","1㎡あたり");
+   var mx=Math.max(pr,K[ty]);vs='<p class="u"><b>'+f(pr)+'万円</b><span class="bw"><i style="width:'+(pr/mx*100).toFixed(0)+'%"></i></span><span class="nm">'+x.n+'</span></p><p><b>'+f(K[ty])+'万円</b><span class="bw"><i style="width:'+(K[ty]/mx*100).toFixed(0)+'%"></i></span><span class="nm">近畿の平均</span></p>'}
+  s3+=x.r8!=null?st(sg(x.r8),"%","地価・1年",x.r8>0):""}
+ else{a=x.h&&x.h[0]>=5?x.h:null;lb=x.n+"の実家、売るといくら？";if(a){big=f(a[1]);em="一戸建て・2025年に"+f(a[0])+"件売れた平均"}else{em="一戸建ての売れた数が少なく、平均を出していません"}
+  if(x.a){var d=x.a[1]-x.a[0];s3+=st(f(Math.abs(d)),d<0?"戸減":"戸増","空き家・5年で");if(x.a[2])s3+=st((x.a[1]/x.a[2]*100).toFixed(1),"%","空き家の割合")}
+  if(x.o)s3+=st(x.o.toFixed(1),"%","65歳以上");
+  var jp=document.querySelector(".jpr");if(jp)jp.textContent=a?x.n+"なら平均"+f(a[1])+"万円":"街の売れた値段から"}
+ $(".hx").innerHTML=x.ph?'<img src="/assets/ph/m/'+x.ph+'.webp" alt="" width="390" height="292"><span class="cr">'+(x.pc||"")+'</span>':map(x);
+ $(".ans2 span").textContent=lb;$(".ans2 b").innerHTML=big+(big!=="—"?"<small>万円</small>":"");$(".ans2 em").textContent=em;
+ $(".st3b").innerHTML=s3;var v=$(".vs");if(v){v.innerHTML=vs;v.hidden=!vs}
+ var sm=document.querySelector(".top .sp small");if(sm)sm.textContent=x.n+(mode==="uru"?" · 2025年に売れた値段から":" · 売れた値段・空き家・次の順番");
+ if(!$('.tc button[data-i="'+cur+'"]')){var b=document.createElement("button");b.type="button";b.dataset.i=cur;b.textContent=x.n;$(".tc").insertBefore(b,$(".tc button"))}
+ W.querySelectorAll(".tc button").forEach(function(b){var o=b.dataset.i===cur;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+ W.querySelectorAll(".tyc button").forEach(function(b){var o=b.dataset.t===ty;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});$("select").value=cur;
  var go=document.querySelector(".bar .go");if(go&&go.dataset.base)go.href=go.dataset.base+"&town="+encodeURIComponent(x.n)}
-W.addEventListener("click",function(e){var b=e.target.closest(".ty button");if(b){ty=b.dataset.t;draw()}});
-W.querySelector("select").addEventListener("change",function(e){cur=e.target.value;try{localStorage.setItem("tn_town",cur)}catch(_){};draw()});
-try{var s=localStorage.getItem("tn_town");if(s&&D.some(function(d){return d.i===s}))cur=s}catch(_){}draw()})()</script>'''
+function pick(i){cur=i;try{localStorage.setItem("tn_town",cur)}catch(_){};draw()}
+W.addEventListener("click",function(e){var b=e.target.closest(".tyc button");if(b){ty=b.dataset.t;draw()}var c=e.target.closest(".tc button");if(c)pick(c.dataset.i)});
+$("select").addEventListener("change",function(e){pick(e.target.value)});
+try{var s=localStorage.getItem("tn_town");if(s&&D.some(function(d){return d.i===s}))cur=s}catch(_){}draw()})()</script>"""
+
+TPH = {}  # 街の写真（明るい昼・使ってよい物）：id → (写真の番号, 出どころの短い字)。photo-probe の結果を確かめてから入れる
 
 
 def answer(L, mode):
-    """売る・実家の「街をえらぶ→1文の答え＋数4つ」（HTML は最初の街で書いておき、JS が選んだ街に書き換える）"""
+    """売る・実家の答え（透明感の形 uru4・jikka4）：街のチップ→（売る：種類）→街の写真か地図＋浮かせた白いカード＋数3つ＋近畿の平均とくらべる線＋ⓘ1行。
+    HTML は最初の街で書いておき、JS が選んだ街（tn_town）に書き換える"""
     tw = _tw2(L); K = _kinki(L)
     if len(tw) < 50 or not K: return ""
+    try:
+        T = {t["id"]: t for t in json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8")) if t.get("la")}
+    except Exception:
+        T = {}
+    for x in tw:
+        t = T.get(x["i"])
+        if t:
+            x["x"], x["y"] = [round(v, 2) for v in xy(t)]; x["w"] = 26 if x["n"].endswith("区") else 60
+        ph = TPH.get(x["i"])
+        if ph: x["ph"], x["pc"] = ph
+    tw = [x for x in tw if "x" in x]
     tw.sort(key=lambda x: (PREF.index(x["p"]) if x["p"] in PREF else 9, x["i"]))
-    first = max(tw, key=lambda x: (x.get("h") or [0])[0])
+    top = sorted(tw, key=lambda x: -(x.get("h") or [0])[0])[:8]
+    first = top[0]
     opts = "".join(f'<optgroup label="{p}">' + "".join(f'<option value="{x["i"]}"{" selected" if x is first else ""}>{E(x["n"])}</option>' for x in tw if x["p"] == p) + "</optgroup>" for p in PREF)
-    ty = ('<div class="ty" role="group" aria-label="何を売りますか">'
-          '<button type="button" data-t="h" class="on" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>一戸建て</button>'
-          '<button type="button" data-t="m" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>マンション</button>'
-          '<button type="button" data-t="t" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18l4-6 3 3 4-6 3 9"/></svg>土地</button></div>') if mode == "uru" else ""
-    src = ("出どころ：近畿レインズ「2025年度 年刊市況レポート」の成約の平均・国土交通省 令和8年地価公示（住宅地）" if mode == "uru"
-           else "出どころ：近畿レインズ「2025年度 年刊市況レポート」・総務省「住宅・土地統計調査」（2018・2023年）・国勢調査（2025年）")
+    tc = ('<div class="tc" role="toolbar" aria-label="街をえらぶ">' + "".join(f'<button type="button" data-i="{x["i"]}" aria-pressed="{"true" if x is first else "false"}"{" class=on" if x is first else ""}>{E(x["n"])}</button>' for x in top)
+          + f'<label class="tsel"><span>ほかの街</span><select aria-label="ほかの街をえらぶ">{opts}</select></label></div>')
+    tyc = ('<div class="tyc" role="group" aria-label="何を売りますか">' + "".join(f'<button type="button" data-t="{k}" aria-pressed="{"true" if k == "h" else "false"}"{" class=on" if k == "h" else ""}>{n}</button>' for k, n in (("h", "一戸建て"), ("m", "マンション"), ("t", "土地"))) + '</div>') if mode == "uru" else ""
+    src = ("ⓘ 近畿レインズ 2025年度の成約・地価公示 2026年" if mode == "uru" else "ⓘ 近畿レインズ 2025年度・住宅土地統計・国勢調査")
     data = json.dumps(tw, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    head = ('<section class="blk"><div class="sh"><h2>何を売りますか</h2></div>' + ty + '</section>') if mode == "uru" else ""
-    return (f'<div id="ans" data-m="{mode}" data-i="{first["i"]}" data-k="{E(json.dumps(K))}">' + head + f'<section class="blk" data-m="{mode}" data-i="{first["i"]}" data-k="{E(json.dumps(K))}"><div class="sh"><h2 class="tn">{E(first["n"])}</h2>'
-            f'<label class="tsel"><span>街を変える</span><select aria-label="街をえらぶ">{opts}</select></label></div>'
-            '<p class="vd"></p><div class="kp"></div>' + f'<p class="src">{src}</p></section></div>'
+    return (f'<div id="ans" data-m="{mode}" data-i="{first["i"]}" data-k="{E(json.dumps(K))}">{tc}{tyc}'
+            f'<div class="hx"></div><div class="ans2"><span>{E(first["n"])}</span><b>—</b><em></em></div><div class="st3b"></div>'
+            + ('<div class="vs" hidden></div>' if mode == "uru" else "") + f'<p class="src">{src}</p></div>'
             f'<script id="tw2" type="application/json">{data}</script>' + ANS_JS)
