@@ -200,9 +200,11 @@ def kaiten(path, L, ver, region="関西"):
         if v: return v.isoformat()
         i = x["id"][:8]; return f"{i[:4]}-{i[4:6]}-{i[6:8]}"
     def city(x):
-        a = re.sub(r"^.{2,3}?[都道府県](?!立)", "", x.get("a") or "")
-        m = re.match(r"(.{1,5}?[市郡])(.{1,4}?[区町])?", a)
-        return (m.group(1) + (m.group(2) or "") if m and m.group(1).endswith("市") else (m.group(0) if m else a[:10])) or x.get("p", "")
+        # 12/18 手本スレッド：「県横浜市」「筑区池辺町4035-」「玄坂2丁目」（都筑区の「都」・道玄坂の「道」を府県と読んでいた）・文が入る → 府県は名前で外し、市区町村が読めない時は府県
+        a = re.sub(r"^[〒\s]*\d{3}-?\d{4}\s*", "", (x.get("a") or "").strip())
+        a = re.sub(r"^(北海道|東京都|京都府|大阪府|.{2,3}県)", "", a)
+        m = re.match(r"(.{1,5}?市)(.{1,4}?区)?|.{1,4}?区|.{1,5}?郡.{1,4}?[町村]|.{1,4}?[町村]", a)
+        return (m.group(0) if m else "") or x.get("p", "")
     wk_end = today + datetime.timedelta(days=6 - today.weekday())
     C = []
     for x in its:

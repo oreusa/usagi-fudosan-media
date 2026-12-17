@@ -22,6 +22,8 @@ chips.forEach(function(b){b.onclick=function(){cur=(cur===b.dataset.c&&cur!=="al
 /* 分野の「N件 >」：その分野だけを並べて見る */
 $$(".more").forEach(function(a){a.onclick=function(e){e.preventDefault();G=G===a.dataset.g?null:a.dataset.g;draw();scrollTo({top:0});history.replaceState(null,"",G?"?g="+G:location.pathname)}});
 var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=(we|free|end|soon|first|close|done)\b/.exec(location.search);if(qc)cur=qc[1];
+/* 12/18 1店ページの「東京のこれから開くお店をぜんぶ見る」＝?w=soon&p=東京：これからのチップを選び、府県でも絞る */
+var qw=/[?&]w=(soon|done|close)\b/.exec(location.search);if(qw){if(qp)words=[decodeURIComponent(qp[1])];cur=qw[1]}
 /* 言葉で探す */
 var sp=$("button#q"),sf=$(".sf"),qi=$("#qi");
 function openQ(){if(!sf){location.href="/odekake#q";return}sp.hidden=true;sf.hidden=false;qi.focus()}
