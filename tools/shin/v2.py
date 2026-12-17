@@ -209,7 +209,8 @@ def convert(path, L, rel, kind):
     kfix = "".join(re.findall(r'<p class="dnote dnbx">.*?</p>', osp, re.S))
     _, plv = pick(rows, [r"^場所", r"会場", r"住所"])
     pl = tx(plv)
-    pl2 = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}(徒歩|約|分|直結)[^・]*", "", pl).strip("・ ")
+    # 12/18 手本スレッド：「東京・中野区中野4-9-26 アトレ中野4F（JR中野駅の新改札直結）」が「東京・中野区中」に切れていた → 「・」で分けた区切りごとに、番地の無い駅からの道の区切りだけ外す
+    pl2 = "・".join(x for x in pl.split("・") if not (re.search(r"(駅|線)", x) and re.search(r"(徒歩|約|分|直結)", x) and not re.search(r"\d+(-|丁目|番)", x))).strip("・ ")
     sub = re.split(r"[。（(]", pl2)[0][:40] if pl2 else ""
     pname = re.sub(r"^(大阪|京都|兵庫|奈良|滋賀|和歌山)・", "", sub)
     pname = re.sub(r"^.{2,3}?[都道府県](?!立)", "", pname)

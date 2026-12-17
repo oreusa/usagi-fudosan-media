@@ -994,7 +994,7 @@ def store_page(x, shell, near):
             body += '<ul class="sp-ls">'
             for y in _ys:
                 dy = datetime.date.fromisoformat(y["d"]); shown.add(id(y))
-                body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}</a></li>'
+                body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}{("（閉店）" if y.get("k") == "close" else "（開いた）") if dy < TODAY else ""}</a></li>'
             body += "</ul>"
         body += "</section>"
     mk, mu, mn = machi_nums(pl2)
