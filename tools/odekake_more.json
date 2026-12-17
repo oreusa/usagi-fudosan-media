@@ -450,7 +450,7 @@
    "day": "2026-11-24"
   },
   "ひこにゃん彦根城に眠る謎を解け！（謎解き）": {
-   "time": "キットの販売は 8:30〜16:30（17:00には退出）",
+   "time": "キットの販売は 8:30〜16:30（17:00には退出）（最終入場 16:30）",
    "price": "キット1,000円＋彦根城の入場料（一般1,000円・小中学生300円）",
    "src": "https://p-con.iroawase.jp/hikonyan/",
    "day": "2026-11-25",
@@ -501,7 +501,7 @@
    "note": "大手前通り・姫山公園・三の丸広場の広域企画。"
   },
   "ネスタリゾート神戸NESTAILLUMINA": {
-   "time": "18:00〜22:00",
+   "time": "18:00〜22:00（最終入場 21:00）",
    "note": "小学生以下と愛犬は入場無料です。",
    "src": "https://nesta.co.jp/event/580/",
    "day": "2026-11-20"
@@ -2742,6 +2742,66 @@
   "ALLOFEVANGELION（エヴァ30周年展）": {
    "time": "〜17:00（最終入場 16:30）",
    "src": "https://www.hirakatapark.co.jp/topics/ao-eva/",
+   "day": "2026-12-17"
+  },
+  "第33回企画展「ハニワのふるさと－新池遺跡－」": {
+   "time": "〜17:00（最終入場 16:30）",
+   "src": "https://www.city.takatsuki.osaka.jp/site/history/181916.html",
+   "day": "2026-12-17"
+  },
+  "魯山人の宇宙魂を刳る美がほしい": {
+   "time": "〜19:30（最終入場 19:00）",
+   "src": "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html",
+   "day": "2026-12-17"
+  },
+  "ルーシー・リー展東西をつなぐ優美のうつわ": {
+   "time": "〜20:00（最終入場 19:30）",
+   "src": "https://www.aham.jp/exhibition/future/lucie_rie/",
+   "day": "2026-12-17"
+  },
+  "共催展「唐古・鍵遺跡と平等坊・岩室遺跡大和の弥生環濠集落」「老農中村直三の軌跡」": {
+   "time": "〜17:00（最終入場 16:30）",
+   "src": "https://www.pref.nara.lg.jp/site/bunkamura/hist/exhi/r8_karako.html",
+   "day": "2026-12-17"
+  },
+  "城南宮しだれ梅と椿まつり": {
+   "time": "〜16:30（最終入場 16:00）",
+   "src": "https://www.jonangu.com/shidareume.html",
+   "day": "2026-12-17"
+  },
+  "京の冬の旅東寺五重塔初層公開": {
+   "time": "〜17:00（最終入場 16:30）",
+   "src": "https://ja.kyoto.travel/event/single.php?event_id=15862",
+   "day": "2026-12-17"
+  },
+  "空中庭園Xmas": {
+   "time": "〜22:30（最終入場 22:00）",
+   "src": "https://www.skybldg.co.jp/observatory/information/",
+   "day": "2026-12-17"
+  },
+  "京都日本画新展2027": {
+   "time": "〜19:30（最終入場 19:00）",
+   "src": "https://www.mistore.jp/store/kyoto/shops/other/museum.html",
+   "day": "2026-12-17"
+  },
+  "大ゴッホ展アルルの跳ね橋": {
+   "time": "〜17:30（最終入場 17:00）",
+   "src": "https://www.grand-van-gogh.com/The-Langlois-Bridge-at-Arles/outline/kobe/",
+   "day": "2026-12-17"
+  },
+  "第50回「むかしのくらし－むかしのことは今につながる・未来へつながる－」展": {
+   "time": "〜18:00（最終入場 17:30）",
+   "src": "https://itami-im.jp/exhibitions/mukashi50/",
+   "day": "2026-12-17"
+  },
+  "企画展「伊藤家の家計簿－小野藩家老家のくらし－」": {
+   "time": "〜17:00（最終入場 16:30）",
+   "src": "https://www.city.ono.hyogo.jp/soshikikarasagasu/kokokan/kaisaiitiran/kikakuten/15320.html",
+   "day": "2026-12-17"
+  },
+  "特別展「茅渟の海大阪湾～響かせよう豊かな海のハーモニー～」": {
+   "time": "〜17:00（最終入場 16:00）",
+   "src": "https://www.city.kishiwada.lg.jp/site/shizenshi/8tokubetsutenchinunoumi.html",
    "day": "2026-12-17"
   }
  }
