@@ -318,11 +318,11 @@ def hatsu(path, L, ver, region="関西"):
         lab = f"1/{k}（{WD[dk.weekday()]}）" + ("元日" if k == 1 else "")
         L_ = tline(k); n_closed = sum(1 for x, o in rows if o.get(k) == "休")
         seg += f'<button type="button" data-k="{k}"{" class=on" if k == 1 else ""} aria-pressed="{"true" if k == 1 else "false"}">{lab}</button>'
-        rr = "".join(f'<a href="{E(x.get("sp") or "#")}" data-p="{E(x.get("p", ""))}"{" hidden" if i >= 12 else ""}><time>{t}</time><i class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BLD if re.search("百貨|阪急|阪神|大丸|高島屋|近鉄|そごう|松坂屋", x["t"]) else BAG}</svg></i>'
+        rr = "".join(f'<a href="{E(x.get("sp") or "#")}" data-p="{E(x.get("p", ""))}"{" hidden" if i >= 12 else ""}><time>{t}</time>'
                      f'<div><b>{E(x["t"])}</b><small>{E(city(x))}</small></div></a>' for i, (x, t) in enumerate(L_[:80]))
         tabs += (f'<div class="tbl" data-k="{k}"{"" if k == 1 else " hidden"}>{rr}'
                  + (f'<button type="button" class="mo">もっと見る（{min(len(L_), 80) - 12}件）</button>' if len(L_) > 12 else "")
-                 + f'<p class="src">ⓘ この日に開く時刻が公式に書かれた {len(L_)}店・休みは {n_closed}店</p></div>')
+                 + f'<p class="src">この日に開く時刻が公式に書かれた {len(L_)}店・休みは {n_closed}店</p></div>')
     first = tline(1)
     fk = [(x, fuku_deadline(x, today)) for x, o in rows]
     fk = sorted([(x, f) for x, f in fk if f], key=lambda r: (r[1][0], r[0]["t"]))[:12]
@@ -335,7 +335,7 @@ def hatsu(path, L, ver, region="関西"):
             '<a class="hb" href="/odekake" aria-label="おでかけへ戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></div>') if kh else "") + (
             f'<div class="sheet{"" if kh else " np"}"><p class="eyebrow">{region}の初売り・福袋</p><h1>{len(rows)}店の元日と三が日</h1>'
             f'<p class="cd" id="cd" data-x="{nd.isoformat()}"><b>{"きょう" if left == 0 else f"あと{left}日"}</b><span>元日まで</span></p>'
-            + (f'<p class="cd2">いちばん早い店は 1/1 {first[0][1]}（{E(first[0][0]["t"][:20])}）</p>' if first else "") + '</div>')
+            + (f'<p class="cd2">いちばん早い店は 1/1 {first[0][1]}</p>' if first else "") + '</div>')
     body = '<div class="blk xs">'
     if dl:
         body += f'<div class="sh"><h2>福袋、申し込みの締め切り</h2><span class="more">{len(fk)}件</span></div><div class="row">{dl}</div>'
@@ -345,7 +345,7 @@ def hatsu(path, L, ver, region="関西"):
              '<div class="xc hp" role="toolbar" aria-label="府県"><button type="button" class="xk on" data-x="all" aria-pressed="true">すべて</button>'
              + "".join(f'<button type="button" class="xk" data-x="{p}" aria-pressed="false">{p}</button>' for p in pfs) + '</div>'
              f'<div class="tbx">{tabs}</div></div>'
-             '<p class="src">ⓘ 時刻と締め切りは各店の公式の案内から。「公式で確認」の店は入れていません。お出かけ前に公式を確かめてください。'
+             '<p class="src">時刻と締め切りは各店の公式の案内から。「公式で確認」の店は入れていません。お出かけ前に公式を確かめてください。'
              + ('上の写真：イオンモール橿原（Nankou Oronain・CC BY-SA 3.0・Wikimedia Commons）' if kh else '') + '</p>')
     js = ('<script>(function(){var D=document,S=[].slice.call(D.querySelectorAll(".hs button")),P=[].slice.call(D.querySelectorAll(".hp .xk")),T=[].slice.call(D.querySelectorAll(".tbl")),k="1",p="all",open={};'
           'var cd=D.getElementById("cd");if(cd){var t=new Date();t.setHours(0,0,0,0);var L=Math.round((new Date(cd.dataset.x+"T00:00")-t)/864e5);if(L>=0)cd.querySelector("b").textContent=L?"あと"+L+"日":"きょう"}'
