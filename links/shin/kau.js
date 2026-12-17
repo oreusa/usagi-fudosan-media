@@ -20,7 +20,7 @@ function shops(c){var b={};c.o.forEach(function(o){if(!b[o.w]||o.u<b[o.w].u)b[o.
 /* 12/13 夜（Astra）実操作：①クエン酸の中にドライフルーツが混ざる ②1kgあたりと1Lあたりが同じ順位に並ぶ → 半分以上の品が種類の名前を含む時は含まない品を外す・量の単位はいちばん安い品と同じ物だけで比べる */
 function clean(c){try{var nm=String(c.nm||"").replace(/[\s・（）()]/g,"");if(nm.length>=2){var hit=c.o.filter(function(o){return String(o.n||"").replace(/\s/g,"").indexOf(nm)>=0});if(hit.length>=Math.ceil(c.o.length/2)&&hit.length<c.o.length)c.o=hit}
  if(c.unit==="1L・1kg"&&c.o.length){var u0=per(c,c.o[0]);c.o=c.o.filter(function(o){return per(c,o)===u0})}}catch(e){}}
-function stat(){var win={"楽天":0,"Yahoo!":0},dr=0;D.cats.forEach(function(c){clean(c);c.best=c.o[0];c.sh=shops(c);if(c.sh["楽天"]&&c.sh["Yahoo!"]){win[c.best.w]=(win[c.best.w]||0)+1;win.n=(win.n||0)+1}/* 12/14 2店そろった物だけ勝ち負けに数える */c.dr=0;c.o.forEach(function(o){var d=drop(o);if(d){dr++;c.dr=Math.max(c.dr,d)}})});return {win:win,dr:dr}}
+function stat(){var win={"楽天":0,"Yahoo!":0},dr=0;D.cats.forEach(function(c){clean(c);c.best=c.o[0];c.sh=shops(c);if(c.sh["楽天"]&&c.sh["Yahoo!"]){var tie=yu(c.sh["楽天"].u)===yu(c.sh["Yahoo!"].u);/* 12/17 夜 C-4：同じ値段も先の店の勝ちに数えていた → 同じ値段は別に数える */if(tie)win.t=(win.t||0)+1;else win[c.best.w]=(win[c.best.w]||0)+1;win.n=(win.n||0)+1}/* 12/14 2店そろった物だけ勝ち負けに数える */c.dr=0;c.o.forEach(function(o){var d=drop(o);if(d){dr++;c.dr=Math.max(c.dr,d)}})});return {win:win,dr:dr}}
 var ST=stat(),BY={};D.cats.forEach(function(c){BY[c.k]=c});
 function when(at){var m=/(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(at||"");return m?(+m[2])+"月"+(+m[3])+"日 "+m[4]:""}
 function kana(s){return String(s||"").replace(/[ァ-ン]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/\s/g,"")}
@@ -43,7 +43,7 @@ else S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">
 
 function head(){if(NX){$("#at").textContent=when(D.at)+" に調べた値段・"+D.cats.reduce(function(s,c){return s+c.o.length},0)+"件から";dpBox();return}$("#tl").innerHTML=
   '<button data-a="w"><small>楽天の方が安い（楽天とYahoo!で比べて）</small><b><span data-n="'+(ST.win["楽天"]||0)+'">0</span><u>/ '+(ST.win.n||0)+'種類</u></b></button>'+
-  '<button data-a="w"><small>Yahoo!の方が安い（楽天とYahoo!で比べて）</small><b><span data-n="'+(ST.win["Yahoo!"]||0)+'">0</span><u>/ '+(ST.win.n||0)+'種類</u></b></button>'+
+  '<button data-a="w"><small>Yahoo!の方が安い（楽天とYahoo!で比べて）</small><b><span data-n="'+(ST.win["Yahoo!"]||0)+'">0</span><u>/ '+(ST.win.n||0)+'種類'+(ST.win.t?'・同じ値段 '+ST.win.t:'')+'</u></b></button>'+
   '<button data-a="drop"><small>値下がり中</small><b><span data-n="'+ST.dr+'">0</span><u>件</u></b><i>→</i></button>';
   $("#at").textContent=when(D.at)+" に調べた値段・"+D.cats.reduce(function(s,c){return s+c.o.length},0)+"件から";S_.counts($("#tl"))}
 head();
