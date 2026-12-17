@@ -1529,3 +1529,6 @@ html:not(.nt) .gx .cd .dt{color:#1f8a4c!important}
 .gx .cd .vn{font-size:12.5px!important;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gx .cd .hv{transform:scale(.85)}
 .gx .cd .lit{font-size:12px!important;white-space:nowrap;padding:3px 8px!important}
+/* 12/17 使いやすさくらべ（Apple・Pinterest は12px未満0）：小さすぎる字を12px以上に。英字の見出しは字間で同じ見た目 */
+.brand b,.soe,.son,html.s3 .sod .son{font-size:12px!important;letter-spacing:.18em!important}
+.nxsi small,.lb span,.lb .g,.lb .lt,.kph figcaption,.kph figcaption a,.mph-k figcaption,.top1 figcaption{font-size:12px!important}
