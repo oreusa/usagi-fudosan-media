@@ -127,3 +127,23 @@ body.hasbar{padding-bottom:96px}
 .kp b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2}.kp b small{font-size:13px;font-weight:600;margin-left:1px}.kp b.g{color:#17703d}.kp span{display:block;font-size:13px;color:#4a4a4a;margin-top:2px;line-height:1.4}
 .tsel{position:relative;display:flex;align-items:center;gap:2px;font-size:14px;font-weight:600;min-height:44px;flex:none}.tsel select{position:absolute;inset:0;opacity:0;font-size:16px}
 .tsel span::after{content:"›";margin-left:4px;font-size:18px}
+/* 12/17 季節 v2（クリスマス）＋透明感の決まり（tomei.md：写真に膜をかけない・白いカードを浮かせる・枠線の箱なし・数字600） */
+.xmas{background:#fff;color:#111}
+.hero.xh{margin:12px 20px 0;height:auto;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(17,40,25,.10);background:#eef3ef}
+.hcr{position:absolute;right:10px;bottom:62px;max-width:70%;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xmas .sheet{margin:-56px 32px 0;border-radius:20px;padding:16px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.08);z-index:2}
+.eyebrow{font-size:13px;color:#6b6b6b}.xmas .sheet h1{font-size:22px;font-weight:600;letter-spacing:.01em;margin-top:2px}.xmas .sheet .sub{font-size:13px;color:#6b6b6b;margin-top:4px}
+.cd{display:flex;align-items:baseline;gap:8px;margin-top:10px}.cd b{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:#111;font-feature-settings:"tnum"}.cd span{font-size:14px;color:#17703d;font-weight:600}
+.xs{padding-top:24px}.xl0{font-size:14px;color:#6b6b6b;padding:0 24px 10px}
+.ds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 8px;scroll-snap-type:x proximity;scroll-padding-inline:20px}
+.ds button{flex:0 0 62px;height:84px;border:0;border-radius:18px;background:#f7f8f7;font:inherit;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start}
+.ds span{font-size:12px;color:#777}.ds b{font-size:22px;font-weight:600;line-height:1.2;font-feature-settings:"tnum"}.ds em{font-style:normal;font-size:12px;color:#17703d;font-weight:600}
+.ds .we span{color:#17703d}.ds .xd b::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#17703d;margin:1px auto 0}
+.ds button.on{background:#111;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.16)}.ds button.on span,.ds button.on em{color:#d9e9df}
+.xc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 20px 4px}.xk{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid #e9e9e9;background:#fff;font:inherit;font-size:14px;color:#333}.xk.on{background:#111;border-color:#111;color:#fff}
+.xg{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:0 20px}.xg .c{flex:none;min-width:0}.xg .c[hidden]{display:none}
+.xmas .sh h2{font-weight:600;letter-spacing:.02em}.xmas .ph{border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.08)}.xmas .sec{padding-top:28px}
+.ph.mp.pf .mpv circle{display:none}
+.none2{padding:28px 24px;color:#6b6b6b;text-align:center;font-size:14px}
+.xmas .src{font-size:13px;color:#8a8a8a;margin:24px 24px 0;line-height:1.7}.xmas .src::before{content:"ⓘ ";}
+.xmas .nav{border-top:0;box-shadow:0 -6px 24px rgba(0,0,0,.06)}
