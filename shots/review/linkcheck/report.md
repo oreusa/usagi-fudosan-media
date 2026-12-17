@@ -2,15 +2,15 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 21082 |
-| 🔗 Unique      | 4211  |
-| ✅ Successful  | 5029  |
+| 🔍 Total       | 21130 |
+| 🔗 Unique      | 4225  |
+| ✅ Successful  | 5051  |
 | ⏳ Timeouts    | 11    |
-| 🔀 Redirected  | 855   |
-| 👻 Excluded    | 15369 |
+| 🔀 Redirected  | 858   |
+| 👻 Excluded    | 15389 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 9     |
-| ⛔ Unsupported | 664   |
+| 🚫 Errors      | 13    |
+| ⛔ Unsupported | 666   |
 
 ## Errors per input
 
@@ -37,6 +37,19 @@
 
 * [ERROR] <https://www.hyakusaiji.jp/> (at 56:39608) | Connection refused - server may be down or port blocked
 
+### Errors in links/o/4a49aaa2.html
+
+* [500] <https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D184645> (at 56:48934) | Rejected status code: 500 Internal Server Error
+* [500] <https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D41664> (at 56:49199) | Rejected status code: 500 Internal Server Error
+
+### Errors in links/o/964b65c6.html
+
+* [500] <https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D41664> (at 56:49273) | Error (cached)
+
+### Errors in links/o/9d767526.html
+
+* [500] <https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D184645> (at 55:49700) | Error (cached)
+
 ### Errors in links/o/d3c4a478.html
 
 * [ERROR] <https://umedameetsheart.com/> (at 56:51766) | Connection failed. Check network connectivity and firewall settings
@@ -48,13 +61,14 @@
 * [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1215) | Request timed out
 * [TIMEOUT] <https://wan-time.jp/news/grandopen-osakaibaraki/> (at 67:1380) | Request timed out
 
-### Timeouts in links/o/032b8cd0.html
-
-* [TIMEOUT] <https://ncmoa.art/archives/10044> (at 55:46552) | Request timed out
-
 ### Timeouts in links/o/2de3620a.html
 
-* [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51425) | Request timed out
+* [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51559) | Request timed out
+
+### Timeouts in links/o/32f48265.html
+
+* [TIMEOUT] <https://www.omochaoukoku.com/tojoko/> (at 56:52145) | Request timed out
+* [TIMEOUT] <https://www.omochaoukoku.com/tojoko/> (at 56:52768) | Request timed out
 
 ### Timeouts in links/o/45a97cd8.html
 
@@ -63,10 +77,6 @@
 ### Timeouts in links/o/48f790f5.html
 
 * [TIMEOUT] <https://www.hepfive.jp/> (at 56:51403) | Request timed out
-
-### Timeouts in links/o/6dc2b869.html
-
-* [TIMEOUT] <https://ncmoa.art/archives/10116> (at 56:46166) | Request timed out
 
 ### Timeouts in links/o/771bc470.html
 
@@ -82,6 +92,6 @@
 
 ### Timeouts in links/o/ffe5d747.html
 
-* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:47826) | Request timed out
+* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:47960) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49762492842?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/49951864898?check_suite_focus=true)
