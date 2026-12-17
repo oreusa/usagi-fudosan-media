@@ -106,7 +106,7 @@ def form(pre=""):
 <button type="submit" id="sb">送信する</button>
 <p class="er" id="er" role="alert"></p>
 </form>
-<div class="done" id="done"><div class="sn">THANK YOU</div><b>ご相談を受け付けました</b><p>内容を確かめて、ご連絡いたします。<br>しばらくお待ちください。</p>
+<div class="done" id="done" data-nosnippet><div class="sn">THANK YOU</div><b>ご相談を受け付けました</b><p>内容を確かめて、ご連絡いたします。<br>しばらくお待ちください。</p>
 <div class="sd" id="sd"></div></div>
 </section>"""
 
