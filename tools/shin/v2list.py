@@ -422,8 +422,8 @@ def cover(path, L, ver, region, opath, kpath):
             + sec("今週末、無料で", "/odekake?c=free", len(free), [oc(x) for x in free], "we")
             + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), [oc(x) for x in soon], "we"))
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
-        _u = set(); _ph = {}
-        for _k, _L in (("od", ([_hx] if _hx else []) + now), ("li", [x for x in light if x.get("im") in _HERO] + light), ("fr", free)):
+        _u = set(); _ph = {}; _NOFR = {"4b4fc435.webp"}  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
+        for _k, _L in (("od", ([_hx] if _hx else []) + now), ("li", [x for x in light if x.get("im") in _HERO] + light), ("fr", [x for x in free if x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR])):
             _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
         json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free), "now": len(now) + (1 if _hx else 0), "ph": _ph}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)

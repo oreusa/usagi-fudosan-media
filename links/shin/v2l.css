@@ -277,3 +277,5 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .ix summary::-webkit-details-marker{display:none}
 .ix summary::after{content:"";width:8px;height:8px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
 .ix details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.sheetx .mn .mwh a{flex-direction:column}.mn .mwh small{font-size:11.5px;color:#555;font-weight:500;margin-top:1px}
+.mn .mls small{font-size:14px;color:#555}
