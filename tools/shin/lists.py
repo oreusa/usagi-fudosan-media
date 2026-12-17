@@ -21,8 +21,36 @@ def _tsuika():
             except Exception: pass
     return _TS
 _DAYS = re.compile(r'((?:\d{1,2}/)?\d{1,2}(?:日)?(?:\s*[・、,]\s*(?:\d{1,2}/)?\d{1,2}(?:日)?){1,12})\s*(?:の\s*\d+\s*日)?\s*(?:だけ|のみ|限定)')
+# 12/17 夜 C-23：土日祝だけ・月の決まった日だけ・休みの日がある催しを「きょう開いている」に出していた → 開催日の表（夜の【夜 開催日】・公式で確かめた物）で決める
+_KD = None
+HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'}
+def _kaisaibi():
+    global _KD
+    if _KD is None:
+        try: _KD = {re.sub(r'\s+', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaisaibi.json'), encoding='utf-8')).items()}
+        except Exception: _KD = {}
+    return _KD
+def kaisai(x, TD):
+    """開催日の表にあれば TD に開いているか（True/False）。無ければ None"""
+    r = _kaisaibi().get(re.sub(r'\s+', '', x.get('t', '')))
+    if not r: return None
+    if TD in set(r.get('yasumi') or []): return False
+    for a, b in (r.get('yasumi_kikan') or []):
+        if a <= TD <= b: return False
+    if r.get('days'): return TD in set(r['days'])
+    mo = (r.get('months') or {}).get(str(int(TD[5:7])))
+    if mo is not None: return int(TD[8:]) in mo
+    if r.get('dow'):
+        w = datetime.date.fromisoformat(TD).weekday()
+        if (r.get('from') or '') <= TD <= (r.get('to') or '9999'):
+            return ('土' in r['dow'] and w == 5) or ('日' in r['dow'] and w == 6) or ('祝' in r['dow'] and TD in HOLI) or any(c in r['dow'] for c in '月火水木金'[w:w+1])
+        return False
+    return None
+
 def tobi(x, TD):
     """飛び飛びの開催日が書いてあれば、TD（YYYY-MM-DD）がその日か。書いていなければ None"""
+    k = kaisai(x, TD)
+    if k is not None: return k
     # 夜の FAQ で「毎日開催？」「〜以降に出る日は？」の答えが日の並び＋だけ／のみ の時だけ（ショー・入場料・時間の FAQ は催し全体の日ではない）
     m = None
     for q, a in (_tsuika().get(re.sub(r'\s+', '', x.get('t', '')), {}).get('faq') or []):
@@ -228,6 +256,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         for x in src:
             if not x.get('xy') or x['s'] > TD or x['e'] < TD: continue
             if tobi(x, TD) is False: continue
+            if (_kaisaibi().get(re.sub(r'\s+', '', x.get('t', ''))) or {}).get('ima') is False: continue  # 完全予約制など「いまから」行けない
             k = norm(x['t'])
             # 12/16 夜の UI/UX：ENLIGHTENMENT JAPAN が名前違いで2件（公式URL・会期が同じ）→ 公式URL＋会期でも同じ催しとみなす
             k2 = (x.get('u') or '', x['s'], x['e'])
