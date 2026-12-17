@@ -244,7 +244,7 @@ def kaitai(path, L, ver, region="関西"):
     try:
         import kigen as KG; DRX = KG._D; today = KG._today()
     except Exception:
-        DRX = None; today = datetime.date.today()
+        DRX = None; today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     RA = {n: a.strip() for pf, rk, hr, n, sm, a, nt in rows}
     dl = []
     for nm, st, tx, href in re.findall(r'<div class="kt-hj"><b>([^<]+)</b>(?:<span[^>]*>[^<]*</span>)?<em class="([^"]*)">[^<]*</em><p>(.*?)</p><a href="([^"]+)"', h, re.S):

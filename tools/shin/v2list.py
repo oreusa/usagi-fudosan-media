@@ -57,6 +57,39 @@ def npanel(k):
             f'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{NPI[k]}</svg></span>')
 
 
+def odays(x, today):
+    """12/18 P0（kaizou 170）：開く日だけの催し（飛び飛びの日・曜日だけ・kaisaibi.json）は、開いていない日に「開催中」と出さない。
+    返す値：None＝毎日開く物／"?"＝開く日は公式で／(きょう開くか, 次に開く日)"""
+    try:
+        import v2kisetsu as K, v2
+    except Exception:
+        return None
+    s, e = D(x.get("s")), D(x.get("e"))
+    y = {"t": x.get("t", ""), "rows": [["時間", x.get("h") or ""]], "s": x.get("s", ""), "e": x.get("e", ""), "hk": x.get("hk") or ""}
+    try:
+        if K.unsure(y): return "?"
+        pr = K.period(y, today) or ((s, e or s, None) if s else None)
+        if not pr: return None
+        ks = v2._ks()
+        if (ks.get(re.sub(r"\s+", "", y["t"])) or {}).get("ima") is False: return "R"  # 予約制（kaisaibi.json の ima:false）
+        if pr[2] is None and K.dow_only(y) is None and not ks.get(re.sub(r"\s+", "", y["t"])): return None
+        nx = next((today + datetime.timedelta(days=i) for i in range(1, 120) if K.is_open(y, today + datetime.timedelta(days=i), ks, pr)), None)
+        return (K.is_open(y, today, ks, pr), nx)
+    except Exception:
+        return None
+
+
+def obadge(x, today, on, e):
+    """開催中の札（開く日だけの催しは、きょう休みなら「きょうは休み」）"""
+    if not on: return ""
+    od = odays(x, today)
+    if od == "?": return '<span class="bd">開く日は公式で</span>'
+    if od == "R": return '<span class="bd">予約制</span>'
+    if od and not od[0]: return '<span class="bd">きょうは休み</span>'
+    if e and (e - today).days <= 7: return '<span class="bd">まもなく終了</span>'
+    return '<span class="bd"><i></i>開催中</span>'
+
+
 def card(x, today):
     s, e = D(x.get("s")), D(x.get("e"))
     on = s and e and s <= today <= e
@@ -64,8 +97,8 @@ def card(x, today):
     m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
     if on and m and e: l1 = f"〜{e.month}/{e.day} · {m.group(1)}まで"
     bd = ""
-    if on and e and (e - today).days <= 7: bd = '<span class="bd">まもなく終了</span>'
-    elif on: bd = '<span class="bd"><i></i>開催中</span>'  # 12/17 手本の採点：開催中の札は全部の開催中にそろえる（光だけにしない）
+    bd = obadge(x, today, on, e)  # 12/17 開催中の札は全部の開催中にそろえる／12/18 開く日だけの催しは休みの日に「きょうは休み」
+    if bd: pass
     elif s and s > today and (s - today).days <= 7: bd = '<span class="bd">まもなく開始</span>'
     im = (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164">' if x.get("im") else
           npanel(x.get("k", "")))
@@ -136,7 +169,7 @@ def kaiten(path, L, ver, region="関西"):
     if 'data-v2="1"' in page: return False
     m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
     if not m: return False
-    d = json.loads(m.group(1)); today = datetime.date.today()
+    d = json.loads(m.group(1)); today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     # 12/18 まとめた1枚（「chocoZAP（4店）」）は1店ずつのカードに戻す（各店の名前・ページへ行けるように）
     its = [y for x in d.get("items", []) for y in (x.get("g") or [x])]
     its = [x for x in its if x.get("sp") and re.match(r"\d{8}", x.get("id", ""))]
@@ -192,7 +225,7 @@ def odekake(path, L, ver, region="関西"):
     if 'data-v2="1"' in page: return False
     m = re.search(r'<script id="d" type="application/json">(.*?)</script>', page, re.S)
     if not m: return False
-    d = json.loads(m.group(1)); today = datetime.date.today()
+    d = json.loads(m.group(1)); today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     items = [x for x in d.get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today and not dupe(L, x["o"])]
     if len(items) < 20: return False
     old = os.path.join(L, "shin", "_old", "odekake.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
@@ -257,7 +290,7 @@ def cover(path, L, ver, region, opath, kpath):
     """12/17 表紙（top.html）：検索の丸＋アイコンのタブ1段（今日・今週末 は中で切り替え／新しい店・値下がり・家と土地 は一覧へ）＋横流しの段"""
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
-    today = datetime.date.today(); wk = weekend(today)
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date(); wk = weekend(today)
     od = [x for x in _data(opath).get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today]
     kd = _data(kpath).get("items", [])
     if len(od) < 20: return False
@@ -265,7 +298,7 @@ def cover(path, L, ver, region, opath, kpath):
         s, e = D(x.get("s")), D(x["e"]); on = s and s <= today <= e
         m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
         l1 = (md(s) + "から") if s and s > today else (f"〜{e.month}/{e.day} · {m.group(1)}まで" if on and m else "〜" + md(e))
-        bd = ('<span class="bd">まもなく終了</span>' if (e - today).days <= 7 else '<span class="bd"><i></i>開催中</span>') if on else ""
+        bd = obadge(x, today, on, e)
         return {"href": "/o/" + x["o"], "t": x["t"], "img": ("/assets/ph/m/" + x["im"]) if x.get("im") else "", "bd": bd, "l1": l1, "l2": x.get("v") or x.get("a") or "",
                 "s": x.get("s", ""), "e": x.get("e", ""), "p": x.get("p", ""), "k": x.get("k", ""), "q": x["t"]}
     key = lambda x: (0 if x.get("im") else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))

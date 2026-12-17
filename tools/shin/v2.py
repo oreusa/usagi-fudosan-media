@@ -188,7 +188,7 @@ def convert(path, L, rel, kind):
     m = re.search(r'<section class="dsec osp"[^>]*>(.*?)</section>', a, re.S)
     osp = m.group(1) if m else ""
     rest = a[m.end():] if m else a
-    today = datetime.date.today()
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     rows = rows_of(osp)
     s, e = dates_of(page, osp)
     # 写真

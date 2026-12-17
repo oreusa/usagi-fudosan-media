@@ -123,7 +123,7 @@ def xmas(path, L, ver, region="関西"):
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
     d = F._data(page); items = d.get("items") or []
-    today = datetime.date.today()
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     xd = datetime.date(today.year, 12, 25)
     if not items or today > xd: return False
     MAP, _ = F._lab(L)
@@ -290,7 +290,7 @@ def hatsu(path, L, ver, region="関西"):
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
     d = F._data(page); items = d.get("items") or []
-    today = datetime.date.today()
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     Y = today.year + 1 if today.month >= 7 else today.year
     nd = datetime.date(Y, 1, 1)
     if len(items) < 50 or today > datetime.date(Y, 1, 3): return False
