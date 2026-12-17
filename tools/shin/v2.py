@@ -113,10 +113,52 @@ def boxes(kind, rows, s, e, today, osp):
     return B[:3]
 
 
-def status(kind, s, e, today, rows):
+_KS = None
+def _ks():
+    """開催日の表（関西 tools/kaisaibi.json・関東 data/kaisaibi.json）"""
+    global _KS
+    if _KS is None:
+        _KS = {}
+        h = os.path.dirname(os.path.abspath(__file__))
+        for kp in (("..", "kaisaibi.json"), ("..", "..", "tools", "kaisaibi.json"), ("..", "data", "kaisaibi.json"), ("..", "..", "data", "kaisaibi.json")):
+            f = os.path.join(h, *kp)
+            if os.path.exists(f):
+                try: _KS = {re.sub(r"\s+", "", k): v for k, v in json.load(open(f, encoding="utf-8")).items()}
+                except Exception: pass
+                break
+    return _KS
+
+
+def open_days(h1, s, e, today, rows):
+    """12/18 手本スレッドの確かめ：飛び飛びの日・曜日だけ・休館日のある催しが、開いていない日にも「いま開催中・あと◯日」と出ていた。
+    v2kisetsu と同じ決まり（期間の行・kaisaibi.json・曜日だけ）で、きょうから120日の開く日を返す。毎日開く物は None"""
+    try: import v2kisetsu as K
+    except Exception: return None, False
+    x = {"t": re.sub(r"<[^>]+>", "", h1), "rows": [[k, tx(v)] for k, v in rows], "s": s.isoformat() if s else "", "e": e.isoformat() if e else "", "hk": ""}
+    if K.unsure(x): return None, True
+    pr = K.period(x, today) or ((s, e or s, None) if s else None)
+    if not pr: return None, False
+    ks = _ks(); every = True; od = []
+    k = ks.get(re.sub(r"\s+", "", x["t"]))
+    if pr[2] is not None or K.dow_only(x) is not None or k: every = False
+    if every: return None, False
+    for i in range(120):
+        d = today + datetime.timedelta(days=i)
+        if d > pr[1]: break
+        if K.is_open(x, d, ks, pr): od.append(d)
+    return od, False
+
+
+def status(kind, s, e, today, rows, h1=""):
     if not s: return ""
     if kind == "kaiten":
         return "オープンしました" if s <= today else ""
+    od, uns = open_days(h1, s, e, today, rows) if kind != "kaiten" else (None, False)
+    if uns and s <= today <= (e or s): return "開く日は公式で確かめて"
+    if od is not None:
+        if not od: return ""
+        if od[0] == today: return "きょう開いています · 開く日だけの催し"
+        d = od[0]; return f"きょうは休み · 次は {d.month}/{d.day}（{'月火水木金土日'[d.weekday()]}）"
     if s <= today <= (e or s):
         k, v = pick(rows, [r"休み", r"休館", r"定休"])
         return "いま開催中" + (" · " + tx(v)[:24] if v else "")
@@ -164,7 +206,8 @@ def convert(path, L, rel, kind):
     pname = re.split(r"\s*(?:地下)?\d+階|\s*B?\d+F\b", pname)[0].strip()
     pname = re.split(r"[、]| (?=\d)", pname)[0][:22]
     B = boxes(kind, rows, s, e, today, osp)
-    st = status(kind, s, e, today, rows)
+    st = status(kind, s, e, today, rows, h1)
+    _od = open_days(h1, s, e, today, rows)[0] if kind != "kaiten" and s else None
     used = {"いまは"}
     # 12/17 手本スレッド：「入場 公式で確認」のように中身の無い行は表に出さない（確かめてほしい所は下の一文 dnbx に出る）
     dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{v}</dd></div>' for k, v in rows if k not in used and not re.fullmatch(r"(公式で確認|確認中|未定|ー|-)", tx(v)))
@@ -182,7 +225,10 @@ def convert(path, L, rel, kind):
     body = (f'<body class="v2d">{hero}<main class="sheet"{sd}><h1>{h1}</h1>'
             + (f'<p class="sub">{html.escape(sub)}</p>' if sub else "")
             + (f'<div class="st">{stb}</div>' if B else "")
-            + (f'<p class="now"><i></i>{html.escape(st)}</p>' if st else "")
+            + (f'<p class="now"{(" data-od=" + chr(34) + ",".join(d.isoformat() for d in _od) + chr(34)) if _od else ""}><i></i>{html.escape(st)}</p>' if st else "")
+            + ('<script>(function(){var p=document.querySelector(".now[data-od]");if(!p)return;var L=p.dataset.od.split(","),t=new Date(),z=function(n){return(n<10?"0":"")+n},T=t.getFullYear()+"-"+z(t.getMonth()+1)+"-"+z(t.getDate());'
+               'var n=L.filter(function(d){return d>=T})[0];if(!n){p.hidden=true;return}var d=new Date(n+"T00:00:00");'
+               'p.lastChild.textContent=n===T?"きょう開いています · 開く日だけの催し":"きょうは休み · 次は "+(d.getMonth()+1)+"/"+d.getDate()+"（"+"日月火水木金土"[d.getDay()]+"）"})()</script>' if _od else "")
             + (f'<a class="cal" href="{cal.group(1)}" target="_blank" rel="noopener" data-k="v2｜カレンダー">{tx(cal.group(2))}</a>' if cal else "")
             + (f'<hr><dl class="dl">{dl}</dl>' if dl else "")
             + kfix

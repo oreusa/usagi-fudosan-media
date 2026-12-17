@@ -21,14 +21,16 @@ def period(x, today):
     """(s, e, 日の組 or None)。公式で確かめた「期間」の行を先に読む（s/e は丸めでずれることがある：テレ玉 12/19・20 が s=e=12/19）。
     「12/19・20」の飛び日は日の組。特定日・読めない書き方は s/e、それも無ければ None"""
     rw = dict((r[0], r[1]) for r in x.get("rows") or [] if len(r) > 1)
-    t = rw.get("期間", "")
+    t = rw.get("期間", "") or next((rw[k] for k in ("日程", "いつ", "日にち", "開催日") if rw.get(k)), "")
     def yr(mo):
         return today.year if mo >= 7 or today.month < 7 else today.year + 1
     if "特定日" in t: return None
-    m = re.match(r"\s*(?:(\d{4})/)?(\d{1,2})/(\d{1,2})((?:・\d{1,2})+)(?![/\d〜~])", t)
-    if m:
-        mo = int(m.group(2)); y = int(m.group(1) or yr(mo))
-        ds = [datetime.date(y, mo, int(v)) for v in [m.group(3)] + m.group(4).strip("・").split("・")]
+    m = re.match(r"\s*(?:(\d{4})/)?(\d{1,2})/(\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})+)(?![/\d〜~])", t)
+    if m:  # 12/18「12/12・12/13・12/19」のように月を付けた並びも日の組に
+        mo = int(m.group(2)); ds = []
+        for v in [m.group(3)] + m.group(4).strip("・").split("・"):
+            if "/" in v: mo, v = (int(a) for a in v.split("/"))
+            ds.append(datetime.date(int(m.group(1) or yr(mo)), mo, int(v)))
         return min(ds), max(ds), set(ds)
     m = re.match(r"\s*(?:(\d{4})/)?(\d{1,2})/(\d{1,2})〜(?:(\d{4})/)?(?:(\d{1,2})/)?(\d{1,2})(?![/\d])", t)
     if m:
