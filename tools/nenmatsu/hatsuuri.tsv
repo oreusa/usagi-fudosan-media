@@ -4,7 +4,7 @@
 関西	大阪府	大丸梅田店	元日・1/2休業（通常案内）	1/3の特別時間は未確認	大丸松坂屋オンラインであり。店頭取扱は別、一般承り12/25 10:00まで	不明	https://www.daimaru.co.jp/umedamise/hours.html https://www.daimaru-matsuzakaya.jp/special/fukubukuro/
 関西	大阪府	あべのハルカス近鉄本店	全館時間未確認	全館初売り時刻未確認。対象商品には1/2からの店頭受け取りあり	あり。売場予約、ネット予約、近鉄本店限定の店頭申込型あり（商品別）	不明	https://abenoharukas.d-kintetsu.co.jp/pages/202611fukubukuro_reserve1/index.html https://www.d-kintetsu.co.jp/pages/2027fukubukuro/index.html https://shop.d-kintetsu.co.jp/shop/g/gC261001000002/
 関西	京都府	ジェイアール京都伊勢丹	2027年の全館営業未確認	2027年の全館初売り未確認	あり・オンラインで予約、一部12/31 10階催物場受取。整理券・店頭販売は未確認	不明	https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
-関西	大阪府	泉北高島屋	2027年元日は公式営業時間を要確認	1/3・4限定福袋受付。全館時間未確認	あり・1/3・4限定福袋の店頭抽選応募	不明	https://www.takashimaya.co.jp/senboku/topics/syousai.html?id=17321 https://www.takashimaya.co.jp/store/special/fukubukuro/
+関西	大阪府	泉北高島屋	1/1・1/2休業	1/3 9:30〜19:00。1/3・4は限定福袋の受付	あり・1/3・4限定福袋の店頭抽選応募	不明	https://www.takashimaya.co.jp/base/senboku/pdf/senboku_orikomi_261117.pdf https://www.takashimaya.co.jp/senboku/topics/syousai.html?id=17321
 関東	神奈川県	そごう横浜店	2027年全館営業未確認	2027年全館初売り未確認	あり・食品福袋は公式e.デパートで予約し店頭受取（商品別）	不明	https://www.sogo-seibu.jp/yokohama/topics/food-edepart-fukubukuro-2027
 関東	埼玉県	大宮高島屋	1/1・2全館休業	1/3 10:00から	あり・1/3・4に限定企画の店頭抽選応募	18:00	https://www.takashimaya.co.jp/omiya/businesshours/ https://www.takashimaya.co.jp/store/special/fukubukuro/
 関東	千葉県	柏高島屋	全館営業未確認	1/3・4限定福袋受付。全館時間未確認	あり・限定企画は店頭のみの抽選応募	不明	https://www.takashimaya.co.jp/store/special/fukubukuro/
@@ -52,21 +52,21 @@
 # 12/6 夜【夜 年末年始営業】
 関西	全国	カインズ	店舗ごとに違う（公式の店舗検索で確認）	店舗ごとに違う	公式で確認	12/31は店舗ごとに違う	https://www.cainz.com/information/info_20261130.html
 関東	全国	カインズ	店舗ごとに違う（公式の店舗検索で確認）	店舗ごとに違う	公式で確認	12/31は店舗ごとに違う	https://www.cainz.com/information/info_20261130.html
-関西	京都府	イオンモールKYOTO	1/1 専門店10:00〜21:00、フードフォレスト10:00〜22:00	1/2以降は通常営業（店舗例外あり）	未確認	未確認	https://kyoto.aeonmall.jp/news/mallnews/48d74a16-0be6-472d-bf99-15f5189fd428
-関西	京都府	イオンモール京都桂川	1/1 専門店9:00〜21:00	1/2・3は通常営業	未確認	未確認	https://kyotokatsuragawa.aeonmall.jp/news/mallnews/c9a5bc17-db07-4764-912e-764e15ababe6
-関西	京都府	イオンモール京都五条	1/1 専門店9:00〜21:00	1/2・3は10:00〜21:00	未確認	未確認	https://kyotogojo.aeonmall.jp/news/mallnews/f86640f0-65db-402f-a1ad-a50d69e268d9
-関西	大阪府	イオンモール四條畷	1/1 専門店9:00〜21:00、レストラン11:00〜21:00	1/2以降は通常、専門店10:00〜21:00（一部を除く）	未確認	未確認	https://shijonawate.aeonmall.jp/news/mallnews/ed69f8ff-20fc-4513-acb9-5aeb999ff9a0
-関西	滋賀県	イオンモール草津	1/1 専門店9:00〜21:00、レストラン10:00〜22:00	1/2・3の専門店10:00〜21:00	未確認	未確認	https://kusatsu.aeonmall.jp/news/mallnews/81f278a2-bc88-4067-9784-2e1cdf324cec
+関西	京都府	イオンモールKYOTO	1/1 専門店10:00〜21:00、フードフォレスト10:00〜22:00	1/1 専門店10:00〜21:00、フードフォレスト10:00〜22:00。1/2以降は通常営業（店舗例外あり）	未確認	未確認	https://kyoto.aeonmall.jp/news/mallnews/48d74a16-0be6-472d-bf99-15f5189fd428
+関西	京都府	イオンモール京都桂川	1/1 専門店9:00〜21:00	1/1 専門店9:00〜21:00。1/2・3は通常営業	未確認	未確認	https://kyotokatsuragawa.aeonmall.jp/news/mallnews/c9a5bc17-db07-4764-912e-764e15ababe6
+関西	京都府	イオンモール京都五条	1/1 専門店9:00〜21:00	1/1 専門店9:00〜21:00。1/2・3は10:00〜21:00	未確認	未確認	https://kyotogojo.aeonmall.jp/news/mallnews/f86640f0-65db-402f-a1ad-a50d69e268d9
+関西	大阪府	イオンモール四條畷	1/1 専門店9:00〜21:00、レストラン11:00〜21:00	1/1 専門店9:00〜21:00、レストラン11:00〜21:00。1/2以降は通常、専門店10:00〜21:00（一部を除く）	未確認	未確認	https://shijonawate.aeonmall.jp/news/mallnews/ed69f8ff-20fc-4513-acb9-5aeb999ff9a0
+関西	滋賀県	イオンモール草津	1/1 専門店9:00〜21:00、レストラン10:00〜22:00	1/1 専門店9:00〜21:00、レストラン10:00〜22:00。1/2・3の専門店10:00〜21:00	未確認	未確認	https://kusatsu.aeonmall.jp/news/mallnews/81f278a2-bc88-4067-9784-2e1cdf324cec
 関西	兵庫県	イオンモール伊丹	1/1 専門店9:00〜21:00（一部除く）、3Fレストラン10:00〜22:00	未確認	未確認	未確認	https://itami.aeonmall.jp/news/mallnews/bdeec839-06cf-428e-9204-e49fd060f302 https://itami.aeonmall.jp/news/shopnews/03ebb4c2-b548-4415-bc85-9ff6cdc5f2c4
 関西	奈良県	イオンモール大和郡山	1/1 専門店9:00〜21:00、レストラン10:00〜22:00	通常の専門店10:00〜21:00、年始は個店の時間・休業例外あり	未確認	未確認	https://yamatokoriyama.aeonmall.jp/news/mallnews/407929e0-11c4-414a-a382-785ba750cfac
-関西	奈良県	イオンモール橿原	1/1 本館専門店9:00〜21:00、ウエスト・ビレッジ9:00〜20:00	1/2以降の本館10:00〜21:00	未確認	未確認	https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
-関西	大阪府	イオンモール堺北花田	1/1 専門店9:00〜21:00、4Fレストラン11:00〜22:00	1/2は通常の専門店10:00〜21:00、1/3個店の例外は別案内	未確認	未確認	https://sakaikitahanada.aeonmall.jp/news/mallnews/6032f71d-a67c-4433-b21a-ccacd0afe0ac
-関西	大阪府	ららぽーと堺	1/1 ショップ・サービス・1Fフードスタジアム・3Fフードコート10:00〜19:00、2F飲食11:00〜20:00	1/2・3はこのお知らせに特別時間の記載なし	未確認	未確認	https://mitsui-shopping-park.com/lalaport/sakai/info/3680108.html
-関東	東京都	イオンモールむさし村山	1/1 専門店街9:00〜21:00	1/2・3は10:00〜21:00（通常・一部例外）	未確認	未確認	https://musashimurayama.aeonmall.jp/news/mallnews/bb8572b2-2106-4efc-b724-79eead0006bc
+関西	奈良県	イオンモール橿原	1/1 本館専門店9:00〜21:00、ウエスト・ビレッジ9:00〜20:00	1/1 本館専門店9:00〜21:00、ウエスト・ビレッジ9:00〜20:00。1/2以降の本館10:00〜21:00	未確認	未確認	https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
+関西	大阪府	イオンモール堺北花田	1/1 専門店9:00〜21:00、4Fレストラン11:00〜22:00	1/1 専門店9:00〜21:00、4Fレストラン11:00〜22:00。1/2は通常の専門店10:00〜21:00、1/3個店の例外は別案内	未確認	未確認	https://sakaikitahanada.aeonmall.jp/news/mallnews/6032f71d-a67c-4433-b21a-ccacd0afe0ac
+関西	大阪府	ららぽーと堺	1/1 ショップ・サービス・1Fフードスタジアム・3Fフードコート10:00〜19:00、2F飲食11:00〜20:00	1/1 ショップ・サービス・1Fフードスタジアム・3Fフードコート10:00〜19:00、2F飲食11:00〜20:00。1/2・3はこのお知らせに特別時間の記載なし	未確認	未確認	https://mitsui-shopping-park.com/lalaport/sakai/info/3680108.html
+関東	東京都	イオンモールむさし村山	1/1 専門店街9:00〜21:00	1/1 専門店街9:00〜21:00。1/2・3は10:00〜21:00（通常・一部例外）	未確認	未確認	https://musashimurayama.aeonmall.jp/news/mallnews/bb8572b2-2106-4efc-b724-79eead0006bc
 関東	埼玉県	イオンモール上尾	1/1 専門店とフードフォレスト9:00〜20:00、あげおダイニング10:00〜20:00、イオンスタイル8:00〜22:00	変更対象は大晦日・元日のみ（店舗例外あり）	未確認	未確認	https://ageo.aeonmall.jp/news/mallnews/be0efb4e-08cd-4708-a9fa-945400bb0c12
 関東	神奈川県	CeeU Yokohama	1/1〜3 対象の2〜7階専門店10:00〜19:00、1Fイオンフードスタイル7:00〜23:00。ハック調剤は休業	未確認	未確認	未確認	https://ceeu-yokohama.aeonmall.com/news/detail/311?t=event_news
-関東	千葉県	ららぽーと柏の葉	1/1 物販・フードコート12:00〜19:00、飲食12:00〜20:00	1/2・3 物販10:00〜21:00、飲食11:00〜22:00	未確認	未確認	https://mitsui-shopping-park.com/lalaport/kashiwa/info/3694536.html
-関東	東京都	アーバンドック ららぽーと豊洲	1/1 物販・サービス10:00〜19:00、飲食11:00〜20:00、フードコート11:00〜19:00	1/2以降は通常	未確認	未確認	https://mitsui-shopping-park.com/lalaport/toyosu/info/3680958.html
+関東	千葉県	ららぽーと柏の葉	1/1 物販・フードコート12:00〜19:00、飲食12:00〜20:00	1/1 物販・フードコート12:00〜19:00、飲食12:00〜20:00。1/2・3 物販10:00〜21:00、飲食11:00〜22:00	未確認	未確認	https://mitsui-shopping-park.com/lalaport/kashiwa/info/3694536.html
+関東	東京都	アーバンドック ららぽーと豊洲	1/1 物販・サービス10:00〜19:00、飲食11:00〜20:00、フードコート11:00〜19:00	1/1 物販・サービス10:00〜19:00、飲食11:00〜20:00、フードコート11:00〜19:00。1/2以降は通常	未確認	未確認	https://mitsui-shopping-park.com/lalaport/toyosu/info/3680958.html
 関東	東京都	ららテラス HARUMI FLAG	1/1 休館	1/2・3は10:00〜20:00、1/4から通常	未確認	未確認	https://mitsui-shopping-park.com/lalat-harumiflag/info/3680959.html
 関東	東京都	イオンモール日の出	1/1 専門店街・フードコート9:00〜21:00、レストラン10:00〜22:00	大晦日と元日は変更、一部専門店は三が日も個別案内	未確認	未確認	https://hinode.aeonmall.jp/news/mallnews/7ac32697-26dd-4503-826c-f63b3f2ce245
 関東	神奈川県	ららぽーと海老名	1/1 総合案内所10:00〜19:00、1/2・3は10:00〜20:00（全館開店と別）	未確認	REFLEの数量限定福袋は店頭で12/15〜1/17。全館初売り時刻は本文から確定せず	未確認	https://mitsui-shopping-park.com/lalaport/ebina/hour/ https://mitsui-shopping-park.com/lalaport/ebina/shopnews/3704218.html
@@ -98,7 +98,7 @@
 関西	兵庫県	三宮オーパ2	1/1 2〜7階と8・9階飲食は11:00〜18:00、ダイエーB2〜1階10:00〜22:00。1/2以降通常、個別例外あり。	未確認	未確認	未確認	https://www.opa-club.com/sannomiya2/news-event/contents/243450
 関西	京都府	藤井大丸（公式掲載の営業店舗）	1/1休業、1/2初売り11:00〜20:00、EVISUは12:00〜21:00。	未確認	未確認	未確認	https://fujiidaimaru.co.jp/20261207-2023
 関西	兵庫県	イオンモール神戸南	1/1〜3は通常営業、専門店10:00〜21:00が基本、一部の専門店は別	未確認	福袋は各店	未確認	https://kobeminami.aeonmall.jp/event/8ca8d1de-8a8b-45f2-b5aa-f80ff1349424
-関西	兵庫県	イオンモール加西北条	1/1 9:00〜21:00（一部異なる）	1/2・3の特別時刻はこの案内に記載なし	福袋は各店	未確認	https://www.aeon.jp/sc/kasaihojo/event/event_e97067_as.html
+関西	兵庫県	イオンモール加西北条	1/1 9:00〜21:00（一部異なる）	1/1 9:00〜21:00（一部異なる）。1/2・3の特別時刻はこの案内に記載なし	福袋は各店	未確認	https://www.aeon.jp/sc/kasaihojo/event/event_e97067_as.html
 関西	奈良県	ファーストステージ 奈良本店	新年営業1/4 10:00から（初売り企画の告知なし）	1/1〜3休業	福袋の案内なし	未確認	https://www.firststage.co.jp/furisode/news-column/year-end-new-year-2026-2027/
 関西	奈良県	ファーストステージ 真美ヶ丘店	新年営業1/4 10:00から（初売り企画の告知なし）	1/1〜3休業	福袋の案内なし	未確認	https://www.firststage.co.jp/furisode/news-column/year-end-new-year-2026-2027/
 関西	奈良県	ファーストステージ 富雄南店	新年営業1/4 10:00から（初売り企画の告知なし）	1/1〜3休業	福袋の案内なし	未確認	https://www.firststage.co.jp/furisode/news-column/year-end-new-year-2026-2027/
@@ -805,7 +805,7 @@
 関西	大阪府	万代 平野流町店	1/1〜3は万代の店舗休業、1/4 9:00営業再開。別テナントは同じ日程とは限らない	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/
 関西	大阪府	万代 平野西脇店	1/1〜3は万代の店舗休業、1/4 9:00営業再開。別テナントは同じ日程とは限らない	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/
 関西	大阪府	万代 福島吉野店	1/1〜3は万代の店舗休業、1/4 9:00営業再開。別テナントは同じ日程とは限らない	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/
-関西	大阪府	イオンモール大日	1/1 専門店・フードコート9:00〜21:00、レストラン10:00〜21:00	1/2・3通常営業	未確認	未確認	https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
+関西	大阪府	イオンモール大日	1/1 専門店・フードコート9:00〜21:00、レストラン10:00〜21:00	1/1 専門店・フードコート9:00〜21:00、レストラン10:00〜21:00。1/2・3通常営業	未確認	未確認	https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 関西	大阪府	万代 住之江公園店	1/1・2・3休業、1/4 9:00〜	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/
 関西	大阪府	万代 布施仮設店	1/1・2・3休業、1/4 9:00〜	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/
 関西	大阪府	万代 フレスポ阿波座店	1/1・2・3休業、1/4 9:00〜	未確認	未確認	未確認	https://www.mandai-net.co.jp/news/post-705.html https://www.mandai-net.co.jp/store/osaka-shi/

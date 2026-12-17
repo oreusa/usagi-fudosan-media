@@ -340,6 +340,18 @@ def uru(path, L, ver, region="関西"):
     return out
 
 
+def cmp_shop(c, o):
+    """12/18 手本スレッドの確かめ：同じ値段でも「楽天が安い」、比べる店が無くても「楽天が安い」と出ていた。
+    ほかの店の同じ単価の品と比べて、本当に安い時だけ「が安い」"""
+    w = o.get("w") or ""
+    oth = [x for x in (c.get("o") or [])[1:] if (x.get("w") or "") != w and x.get("u") is not None]
+    if not w: return ""
+    if not oth or o.get("u") is None: return f"{w}の値段"
+    m = min(oth, key=lambda x: x["u"])
+    if m["u"] <= o["u"]: return f"{w}と{m.get('w')}が同じ値段"
+    return f"{w}が安い（{m.get('w')}より）"
+
+
 def oka(path, L, ver, region="関西", name="kau"):
     """日用品の値段くらべ（/okaimono ← 関西 shin/kau.html・関東 okaimono.html）"""
     if not os.path.exists(path): return False
@@ -362,7 +374,7 @@ def oka(path, L, ver, region="関西", name="kau"):
                 f'<div class="ph pd"><img src="{E(o.get("img", ""))}" alt="" loading="lazy" decoding="async" width="164" height="164" referrerpolicy="no-referrer">{bd}'
                 f'<button type="button" class="hr" aria-label="保存する" data-u="{E("/okaimono#" + c["k"])}" data-t="{E(c["nm"])}" data-kk="kau">{HEART}</button></div>'
                 f'<h3 class="h1l">{E(c["nm"])}</h3><p class="pr">{u}<small>{E(c.get("unit", ""))}あたり</small></p>'
-                f'<p class="m">{E(o.get("a", ""))}で{o["p"]:,}円 · {E(ext)}が安い</p></a>')
+                f'<p class="m">{E(o.get("a", ""))}で{o["p"]:,}円 · {E(cmp_shop(c, o))}</p></a>')
     best = [(c, c["o"][0]) for c in cats if c.get("o")]
     down = sorted([x for x in best if drop(x[1]) >= 10], key=lambda x: -drop(x[1]))
     body = sec("いま値下がり中", [pcard(c, o) for c, o in down], "30日でいちばん下がった順") if down else ""
