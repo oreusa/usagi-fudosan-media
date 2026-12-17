@@ -33,7 +33,8 @@ def load():
     t = open(os.path.join(ROOT, "tools", "fudosan_list", "towns.py"), encoding="utf-8").read()
     a = t.index("J_CITY = ["); J = ast.literal_eval(t[a + 9:t.index("\n]\n", a) + 2])
     ns = {}; exec(re.search(r"^J_DATE = .*$", t, re.M).group(0), ns)
-    return J, ns["J_DATE"]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen  # 12/17 締め切り後は受付終了
+    return kigen.fix_j(J), ns["J_DATE"]
 
 
 def cut(tx, n=88):

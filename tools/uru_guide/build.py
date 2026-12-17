@@ -90,7 +90,8 @@ def j_city():
     s = open(R + "tools/fudosan_list/towns.py", encoding="utf-8").read()
     i = s.index("J_CITY = ["); j = s.index("\n]\n", i)
     ns = {}; exec(s[i:j + 3], ns)
-    return ns["J_CITY"]
+    sys.path.insert(0, R + "tools/kaitai"); import kigen  # 12/17 締め切り後は受付終了
+    return kigen.fix_j(ns["J_CITY"])
 
 
 def kaitai_slug():
