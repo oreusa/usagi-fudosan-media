@@ -572,6 +572,21 @@ def gomi_rows(L, region):
     return out
 
 
+def wb(t):
+    """12/18 手本：題が「スタンプラ／リー」と語の途中で割れる → 字の種類が変わる所（ひらがな→カタカナ・漢字 など）と空白の後にだけ <wbr>（CSS は keep-all）"""
+    def k(c):
+        o = ord(c)
+        return "h" if 0x3040 <= o <= 0x309f else "k" if (0x30a0 <= o <= 0x30ff or c == "ー") else "c" if 0x4e00 <= o <= 0x9fff else "s" if c in " 　・" else "a"
+    out, prev = [], ""
+    for c in t:
+        kc_ = k(c)
+        if out and kc_ != prev and prev != "s" and kc_ != "s" and not (prev == "c" and kc_ == "h"): out.append("<wbr>")
+        out.append(html.escape(c))
+        if kc_ == "s": out.append("<wbr>")
+        prev = kc_
+    return "".join(out)
+
+
 def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, hx, E, CHEV):
     WDJ = "月火水木金土日"
     used, uim = set(), set()
@@ -608,7 +623,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     def card(x, cls="cc", w=164, h=164):
         u = "/o/" + x["o"]; l2 = " · ".join(v for v in (tm(x), basho(x)) if v)
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                f'<p class="d">{E(dl(x))}</p><b>{E(x["t"])}</b><p class="p">{E(l2)}</p></a>')
+                f'<p class="d">{E(dl(x))}</p><b>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')
     def sh(title, href="", more="", extra=""):
         return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
     # 1〜3 頭・検索・絵のタブ
