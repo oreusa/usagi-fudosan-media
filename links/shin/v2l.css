@@ -831,3 +831,7 @@ html.v9 .v2h .bd9,html.v9 .v2h #h9>.sec{margin-top:32px!important}
 html.v9 .v2h .sc9{align-items:flex-start!important}
 html.v9 .v2h .c9{display:block!important}
 html.v9 .v2h .hr9 .pl{background:none!important;padding:0!important;font-size:12px!important;font-weight:500!important;color:#8e8e93!important;letter-spacing:.02em!important}
+/* 12/19 b52：段の見出しも明朝（780行の body.v2h #h9 のゴシックより強く）・段の間 24px・カードの下の余白0 */
+html.v9 body.v2h #h9 .bd9 .sh9 h2,html.v9 body.v2h #h9>.sec .sh h2{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;font-weight:600!important;font-size:21px!important;letter-spacing:.02em!important}
+html.v9 .v2h .bd9,html.v9 .v2h #h9>.sec{margin-top:24px!important}
+html.v9 .v2h .sc9{padding-bottom:0!important}
