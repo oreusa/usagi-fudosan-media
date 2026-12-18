@@ -420,3 +420,48 @@ html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 .v2l:not(.v2h) .c h3{word-break:keep-all;overflow-wrap:anywhere}
 .dc{flex:0 0 min(220px,calc((100vw - 52px)/2))}
 .row:has(>.c:only-child)>.c{grid-column:1/-1}.row:has(>.c:only-child)>.c .ph{aspect-ratio:2/1}
+/* ===== 12/18 16:30 ホーム v7（手本 README-v7・お洒落と透明感）html.v7 の時だけ。?ab=v6 で前の形 ===== */
+.v2h .so7,.v2h .dt7,.v2h .en7{display:none}
+html.v7 .v2h{background:#fff;color:#1c1c1c}
+html.v7 .v2h .top{border:0}
+html.v7 .v2h .hd{padding:16px 22px 6px;gap:16px}
+html.v7 .v2h .lg{font:600 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.32em;color:#1c1c1c}
+html.v7 .v2h .lg i{color:#2f6b45;font-style:normal}
+html.v7 .v2h .ar{height:auto;padding:0;background:none;color:#1c1c1c;font-size:13px;font-weight:500}
+html.v7 .v2h .ar svg{width:10px;height:10px}
+html.v7 .v2h .so7{display:grid;place-items:center;width:40px;height:40px;margin-right:-10px;background:none;border:0}
+html.v7 .v2h .top .sp{display:none}
+html.v7 .v2h .top.so .sp{display:flex;margin:10px 22px 0;box-shadow:none;border:1px solid #e4e4e4;border-radius:2px;height:48px}
+html.v7 .v2h .it{gap:22px;justify-content:flex-start;padding:14px 22px 0;margin:0;border:0;overflow-x:auto;scrollbar-width:none}
+html.v7 .v2h .it a{flex:none;display:block;min-height:0;padding:0 0 12px;font-size:14px;color:#9a9a9a;box-shadow:none!important;position:relative;font-weight:400}
+html.v7 .v2h .it a svg{display:none}
+html.v7 .v2h .it a.on{color:#1c1c1c;font-weight:600}
+html.v7 .v2h .it a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:2px;background:#2f6b45;transform:translateX(-50%)}
+html.v7 .v2h .dt7{display:block;padding:22px 22px 10px;font:500 10.5px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;color:#9a9a9a}
+html.v7 .v2h .hb6{margin:0 22px!important}
+html.v7 .v2h .hb6 .pw{border-radius:2px;overflow:hidden}
+html.v7 .v2h .hb6 img{aspect-ratio:3/2!important;border-radius:2px}
+html.v7 .v2h .hb6 .d{padding:14px 0 0;margin:0;font-size:13px;color:#6f6f6f;letter-spacing:.03em}
+html.v7 .v2h .hb6 .ht{padding:0;margin-top:8px;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:23px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+html.v7 .v2h .sec{padding-top:46px;margin-top:0!important}
+html.v7 .v2h .sh{display:grid;grid-template-columns:1fr auto;align-items:end;padding:0 22px 14px!important;margin:0!important;min-height:0}
+html.v7 .v2h .sh .en7{display:block;grid-column:1/-1;font:500 10px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;color:#9a9a9a;margin-bottom:8px}
+html.v7 .v2h .sh h2{font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:18px;font-weight:600;letter-spacing:.04em}
+html.v7 .v2h .sh h2 small{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:12px;color:#6b6b6b;font-weight:500}
+html.v7 .v2h .sh a{font-size:12.5px;color:#6b6b6b;font-weight:400;white-space:nowrap}
+html.v7 .v2h .row{gap:14px;padding:0 22px}
+html.v7 .v2h .cc{width:150px!important;flex:0 0 150px!important}
+html.v7 .v2h .cc .pw{border-radius:2px;overflow:hidden}
+html.v7 .v2h .cc img{aspect-ratio:1/1!important;border-radius:2px}
+html.v7 .v2h .cc b,html.v7 .v2h #we .cc b{height:auto!important;margin-top:10px;font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:14.5px;font-weight:600;letter-spacing:.03em;line-height:1.45}
+html.v7 .v2h .cc .p{margin-top:4px;font-size:12.5px;color:#6f6f6f}
+html.v7 .v2h .pw .hr{width:28px;height:28px;right:9px;top:9px;box-shadow:none;opacity:.95}
+html.v7 .v2h .pw .hr svg{width:16px;height:16px}
+html.v7 .v2h .pw .hr:not(.on) path{stroke-width:1.7}
+html.v7 .v2h .pw .bd{border-radius:20px;padding:5px 10px;font-size:11.5px;font-weight:500;gap:6px}
+html.v7 .v2h .pw .bd i{width:6px;height:6px;background:#2f6b45}
+html.v7 .v2h img{filter:saturate(.85) brightness(1.05) contrast(.94)}
+html.v7 .v2h .ls .lr b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;letter-spacing:.02em}
+html.v7 .v2h .nav{border-top:0;box-shadow:none}
+html.v7 .v2h .nav svg{stroke-width:1.5}
+html.v7 .v2h .nav a{font-size:10.5px;color:#9a9a9a;font-weight:400}html.v7 .v2h .nav a.on{color:#1c1c1c}html.v7 .v2h .nav a.on svg{stroke:#1c1c1c}

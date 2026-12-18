@@ -552,6 +552,9 @@ def cover(path, L, ver, region, opath, kpath):
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
+           + ('<script>if(!/[?&]ab=v6/.test(location.search))document.documentElement.classList.add("v7")</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
+              '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">' if H6 else "")
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*","/odekake","/kaiten"]},"eagerness":"moderate"}]}</script>'
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
@@ -621,7 +624,10 @@ def wb(t):
 def ctitle(t):
     """12/18 14:45 手本：小さいカードで「ALL OF EVANGELION（」と括弧の前で折れ、副題が2行目に回る → 最後の括弧の副題はカードでは外す（前が6字以上の時だけ・1件ページと大きい1件は全部の題）"""
     m = re.match(r"^(.{6,}?)\s*[（(][^（）()]{1,30}[）)]\s*$", t)
-    return m.group(1) if m else t
+    t = m.group(1) if m else t
+    if re.fullmatch(r"[A-Z0-9 &'.,:!\-]{4,}", t) and re.search(r"[A-Z]{3}", t):  # 12/18 v7 手本：英字の大文字だけの題は出さない（ALL OF EVANGELION → All of Evangelion）
+        t = " ".join(w.lower() if i and w.lower() in ("of", "the", "and", "in", "at", "to", "a", "on", "for") else w.capitalize() for i, w in enumerate(t.split(" ")))
+    return t
 
 
 def enc(t, c=""):
@@ -681,8 +687,10 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                 + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b>{wb(ctitle(x["t"]))}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
+    EN7 = {"今週末": "THIS WEEKEND", "もうすぐ終わる": "LAST CHANCE", "新しい店": "NEW OPENINGS", "くらしとお金": "DAILY LIFE", "無料で行ける光・イルミ": "FREE LIGHTS"}
     def sh(title, href="", more="", extra=""):
-        return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
+        en = next((v for k, v in EN7.items() if title.startswith(k)), "")
+        return (f'<div class="sh">' + (f'<small class="en7">{en}</small>' if en else "") + f'<h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
     # 1〜3 頭・検索・絵のタブ
     oth = "https://kanto.townnote.app/" if region == "関西" else "https://kansai.townnote.app/"
     ex = "京都" if region == "関西" else "横浜"
@@ -690,7 +698,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     md_ = today.month * 100 + today.day
     if not (md_ >= 1201 or md_ <= 110): tabs[2] = ("nen", "無料で", "#free")
     top = ('<div class="top" id="top"><div class="hd"><a class="lg" href="/">TOWN <i>NOTE</i></a>'
-           f'<a class="ar" href="{oth}" aria-label="{"関東" if region == "関西" else "関西"}へ切り替える">{region} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a></div>'
+           f'<a class="ar" href="{oth}" aria-label="{"関東" if region == "関西" else "関西"}へ切り替える">{region} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>'
+           '<button type="button" class="so7" aria-label="言葉で探す" onclick="document.getElementById(\'top\').classList.toggle(\'so\')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>'
            '<a class="sp q2" href="/odekake#q" aria-label="言葉で探す"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
            f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 {ex}」「ごみ 年末」でも</small></span></a>'
            '<nav class="it" aria-label="ホームの段">' + "".join(
@@ -708,6 +717,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 + hb(hxd, " h6d") + hb(hx, " h6n"))
     elif hx or hxd:
         hero = hb(hx or hxd, "")
+    _MN = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
+    if hero: hero = f'<p class="dt7">{_MN[today.month - 1]} {today.day} · {["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"][today.weekday()]}</p>' + hero  # 12/18 v7 英字ラベル（v7 の時だけ見せる）
     # 5 今週末
     def opn(x, d):  # 12/18 10:30 手本④：今週末の段は 土・日 に本当に開く物だけ（金曜の夜だけの物・休みの日の物を外す）
         s, e = D(x.get("s")), D(x["e"])
