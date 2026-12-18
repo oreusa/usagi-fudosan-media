@@ -792,6 +792,6 @@ html.v9 .v2h .e9 em i,html.v9 .v2h .pl i{display:inline-block;width:7px;height:7
 html.v9 .v2h .sh9 .pl,html.v9 .v2h .hr9 .pl{color:#8a8a8f!important;letter-spacing:.12em!important;font-weight:600!important}
 html.v9 .v2h .hr9 .pl{letter-spacing:0!important;background:#f5f5f7!important;color:#6e6e73!important}
 html.v9 .v2h .sh9 .pl{padding:0!important;background:none!important;font-size:10.5px!important}
-html.v9 .v2h .c9 b{-webkit-line-clamp:unset!important;display:block!important;height:2.8em;overflow:hidden}
+html.v9 .v2h .c9 b{height:2.8em}
 html.v9 .v2h .gr9{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}html.v9 .v2h .e9{min-width:0}html.v9 .v2h .e9 em{font-size:9.5px!important;letter-spacing:.08em!important}
 html.v9 .v2h .e9{gap:8px!important;padding-right:6px!important}html.v9 .v2h .e9>i{width:48px!important;height:48px!important;flex:0 0 48px!important}html.v9 .v2h .e9 span{font-size:13.5px!important;white-space:nowrap}

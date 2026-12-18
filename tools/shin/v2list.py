@@ -902,7 +902,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         def t9(t):  # 12/18 22時 手本⑤：カードの題は2行で切れずに終わる長さに（「…」で切らない）・区切りの所で短くする
             t = ctitle(t)
             if len(t) <= 24: return t
-            for sep in ("　", " ", "～", "〜", "「", "（", "(", "・", "－", "-", "|", "｜"):
+            for sep in ("～", "〜", "「", "（", "(", "－", "|", "｜", "【"):  # 空白・中点では切らない（「IBARAKI is Blossoming 続 薬屋の巡遊録」が「続」で切れた）
                 i = t.rfind(sep, 8, 25)
                 if i > 0: return t[:i].rstrip("・～〜－-|｜　 ")
             return t
