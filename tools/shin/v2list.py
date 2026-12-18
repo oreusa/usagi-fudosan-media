@@ -592,7 +592,17 @@ def wb(t):
         out.append(html.escape(c))
         if kc_ == "s": out.append("<wbr>")
         prev = kc_
-    return "".join(out)
+    seg = "".join(out).split("<wbr>")
+    if len(seg) > 1 and len(html.unescape(seg[-1]).strip()) <= 2: seg[-2:] = [seg[-2] + seg[-1]]  # 12/18 14:00 手本：最後の1〜2字（「ターナー展」の「展」）だけが次の行に落ちる → 前の語とつなげて1語で下げる
+    return "<wbr>".join(seg)
+
+
+def enc(t, c=""):
+    """12/18 14:00 手本：英字の大文字だけの題（ALL OF EVANGELION）は見出しより重く見える → 字の半分以上が英字なら class en（字を1段軽く）"""
+    ch = [x for x in t if not x.isspace()]
+    e = bool(ch) and sum(1 for x in ch if x.isascii() and x.isalpha()) * 2 >= len(ch)
+    c = (c + " en").strip() if e else c
+    return f' class="{c}"' if c else ""
 
 
 NOTSHOP = re.compile(r"モデルハウス|モデル店|モデル棟|住宅展示場|展示場|分譲|マンションギャラリー")
@@ -643,7 +653,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("〜" + md(D(x["e"])).split("（")[0] if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
+                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b{enc(x["t"])}>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
     def sh(title, href="", more="", extra=""):
         return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
     # 1〜3 頭・検索・絵のタブ
@@ -665,7 +675,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         used.add(x["o"]); uim.add(x["im"])
         u = "/o/" + x["o"]; l1 = " · ".join(v for v in (dl(x), short(x)) if v)  # 12/18 11:46 手本：場所は日付と同じ1行で題の上（「〜2/14 · 東京タワー」）・題は2行まで
         return (f'<a class="hb6{cls}" href="{u}"><div class="pw"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="390" height="195" fetchpriority="high" decoding="async">{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                f'<p class="d">{E(l1)}</p><b class="ht">{wb(x["t"])}</b></a>')
+                f'<p class="d">{E(l1)}</p><b{enc(x["t"], "ht")}>{wb(x["t"])}</b></a>')
     if hx and hxd and hxd["o"] != hx["o"]:  # 昼（日本時間6〜16時）は明るい昼の1件・それ以外は光の1件（開いた時の時刻で、描く前に切り替える）
         hero = ('<script>(function(){var h=(new Date().getUTCHours()+9)%24;if(h>=6&&h<16)document.documentElement.classList.add("dt")})()</script>'
                 + hb(hxd, " h6d") + hb(hx, " h6n"))
