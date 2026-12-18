@@ -644,3 +644,8 @@ body.ok7 .c .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.ok7 .kh .ey{font-size:10.5px;letter-spacing:.24em;color:#9a9a9a;margin:0 0 8px}
 body.ok7 .pr0{margin:28px 20px 0}
 body.ok7 .src{margin-top:8px}
+/* 12/18 19:50 手本：おかいものの段の間（約70px）を詰める・値下がり1品の時は台の余白18% */
+body.ok7 main>.sec{margin-top:32px!important;padding-top:0!important}
+body.ok7 main>.sec .row{padding-bottom:2px!important;margin-bottom:0!important}
+body.ok7 main>.sec .sh{margin-top:0!important}
+body.ok7 .kf.k1 .ph.pd img{padding:18%!important}
