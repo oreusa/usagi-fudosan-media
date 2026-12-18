@@ -85,7 +85,7 @@ def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head=""
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">' + extra_head
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/machi/*","/jikka/*","/kaitai-*","/uru*","/ikura"]},"eagerness":"moderate"}]}</script>'
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
-    open(path, "w", encoding="utf-8").write(out)
+    open(path, "w", encoding="utf-8").write(glass_wrap(out))
     return True
 
 
@@ -624,4 +624,16 @@ def nf_split(s):
             out.append("".join(ph) + '</div><div class="tl7">' + "".join(nf) + "</div>")
         pos = j + 6
     out.append(s[pos:])
-    return "".join(out)
+    return glass_wrap("".join(out))
+
+
+_GW = re.compile(r'(<a class="c(?: [^"]*)?"[^>]*>)(<div class="ph([^"]*)">)((?:(?!<div|</div>).)*)</div>((?:(?!<a[ >]|</a>).)*)</a>', re.S)
+def glass_wrap(s):
+    """12/19 5:15 手本 glass（開店・おかいもの・家と土地ほか一覧）：横並びのカードの字を写真の上のガラスの板（div.cpx）にまとめる。表紙（v2h）は触らない"""
+    if 'class="v2l' not in s or re.search(r'<body[^>]*class="[^"]*v2h', s): return s
+    def f(m):
+        a, ph, pc, inner, rest = m.groups()
+        if not rest.strip() or re.search(r'class="c[^"]*\b(nf|bars)\b', a): return m.group(0)
+        if " pd" in f" {pc}": a = a.replace('class="c', 'class="c pd', 1) if ' pd' not in a else a
+        return f'{a}{ph}{inner}<div class="cpx">{rest}</div></div></a>'
+    return _GW.sub(f, s)
