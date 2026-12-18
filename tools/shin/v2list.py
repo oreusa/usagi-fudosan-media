@@ -536,7 +536,7 @@ def cover(path, L, ver, region, opath, kpath):
                 if _p: _u.add(_p); _ph[_k] = "/assets/ph/m/" + _p; continue
             _x = _x or next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "towns": _ntowns(L)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
     old = os.path.join(L, "shin", "_old", "cover.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
@@ -613,6 +613,12 @@ def gomi_rows(L, region):
         else: yb, ys = "", "役所"
         out.append({"c": city, "g": last, "s": st, "ga": ga, "y": y, "ya": ya, "gb": gb, "gs": gs, "yb": yb, "ys": ys})
     return out
+
+
+def _ntowns(L):
+    """メニュー v7c：家と土地の値段の右の答え「205の街」（地価の値がある街の数）"""
+    try: return sum(1 for t in json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8")) if t.get("r8") or t.get("la")) or None
+    except Exception: return None
 
 
 def tcase(t):
