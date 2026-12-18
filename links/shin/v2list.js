@@ -65,7 +65,13 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  var X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
  var h='<div class="mn m7"><div class="hd7"><div class="rg"><b class="on">'+(KAN?'関東':'関西')+'</b></div><button type="button" class="mx" aria-label="閉じる">'+X+'</button></div>'
  +'<a class="mq" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>行きたい所・お店・街の名前</a>'
- +'<a class="ft" href="/odekake">'+(P.od?'<img src="'+P.od+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+'<span class="l"><b>おでかけ</b><small>'+(J.now?"いま開いている "+J.now+"件":"いま開いている所")+'</small></span></a>'
+ /* 12/19 5:00 owner「ホームはおでかけだけ・ほかはメニューで違う項目にしてページごと分けたら」：大きな4行（分野の色の絵48px・名前・答えの1語・›） */
+ +(function(){var I=function(c,d){return'<i class="b4i" style="background:'+c+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg></i>'};
+ var B=function(h,ic,t,s){return'<a class="b4" href="'+h+'">'+ic+'<b>'+t+'</b><small>'+(s||"")+'</small>'+A+'</a>'};
+ return'<div class="b4s">'+B("/odekake",P.od?'<i class="b4i"><img src="'+P.od+'" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()"></i>':I("#2f6b4f",'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),"おでかけ",J.now?J.now+"件":"")
+ +B("/kaiten",I("#b4532a",'<path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>'),"開店・閉店",J.kaiten_2w!=null?"2週間で"+J.kaiten_2w+"件":"")
+ +B("/okaimono",I("#9a6b0c",'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'),"おかいもの",J.okaimono?J.okaimono+"品":"")
+ +B("/fudosan-list",I("#2b4c7e",'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'),"家と土地",J.towns?J.towns+"の街":"")+'</div>'})()
  +'<div class="dy"><a href="/odekake?c=today"><b>今日</b></a><a href="/odekake?c=tom"><b>明日</b></a><a href="/odekake?c=we"><b>今週末</b> '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end"><b>終了間近</b></a></div>';
  /* 12/18 21:20 owner「ちゃんとジャンル分けないと意味わかんない」→ 段を「ジャンル」「お店・買い物」「家と土地」に分け、ジャンルは色の点と件数（menu.json "g"＝/odekake の段と同じ数） */
  var G=J.g||{},GN=function(k){return G[k]?G[k]+"件":""},D=function(c){return'<i class="gd" style="background:'+c+'"></i>'};
@@ -77,10 +83,8 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  S.push(RG("/odekake?g=quest,fes","#d9603b","体験・祭り",GS("quest","fes")));S.push(RG("/odekake?c=we,free","#7fa98a","今週末・無料",J.we_free?J.we_free+"件":""));
  var M=[];M.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":""));if(ME)M.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
  if(Y(1201,110))M.push(R("/hatsuuri","初売り・福袋","1/1から"));M.push(R("/okaimono","日用品の値段",J.okaimono?J.okaimono+"品":""));
- h+='<div class="sc7"><p class="ey">ジャンル</p><div class="li g7">'+S.join("")+"</div></div>"
- +'<div class="sc7"><p class="ey">お店・買い物</p><div class="li">'+M.join("")+"</div></div>"
- +'<div class="sc7"><p class="ey">家と土地</p><div class="li">'+R("/fudosan-list","家と土地の値段",J.towns?J.towns+"の街":"")+R("/ikura","実家・家を売る","街の相場")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","市ごと")+"</div></div>"
- +'<div class="fo"><a href="/tomari">泊まり</a><a href="/furusato">ふるさと納税</a><a href="/about">このサイトについて</a></div></div>';
+ h+='<div class="sc7"><p class="ey">おでかけのジャンル</p><div class="li g7">'+S.join("")+"</div></div>"
+ +'<div class="fo"><a href="/ikura">実家を売る</a><a href="/kaitai">解体の補助</a><a href="/tomari">泊まり</a><a href="/furusato">ふるさと納税</a><a href="/about">このサイトについて</a></div></div>';
  sheet(h);sh.classList.add("mnu");sh.scrollTop=0;var nv=$$(".nav a"),was=nv.filter(function(x){return x.classList.contains("on")});nv.forEach(function(x){x.classList.toggle("on",x.dataset.n==="menu")});
  var back=function(){nv.forEach(function(x){x.classList.toggle("on",was.indexOf(x)>=0)})};var x=$(".mx",sh);if(x)x.onclick=function(){sh.hidden=true;sh.classList.remove("mnu");back()};
  var ob=new MutationObserver(function(){if(sh.hidden||!sh.classList.contains("mnu")){back();ob.disconnect()}});ob.observe(sh,{attributes:true,attributeFilter:["hidden","class"]})}
