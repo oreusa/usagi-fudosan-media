@@ -2,91 +2,99 @@
  "n1": {
   "time": "07:00",
   "digest": "3322e3817248227c",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a68254df89886e646692",
+  "threads_img": 1
  },
  "x07": {
   "time": "07:00",
   "digest": "09e550e6bf8b392c",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a683025ce1998cba6298"
  },
  "S1": {
   "time": "08:00",
   "digest": "99d29b4e3cba7a3a",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a683bbeddcdd504df5d6",
+  "threads_img": 1
  },
  "n2": {
   "time": "09:00",
   "digest": "4daa38fa5b6fba85",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a684a59049041a61c27a",
+  "threads_img": 1
  },
  "x09": {
   "time": "09:00",
   "digest": "622f20cb2c681b66",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a68554df89886e6466a5"
  },
  "x0930": {
   "time": "09:30",
   "digest": "0714661a58aad7a8",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a68554df89886e6466a6"
  },
  "n3": {
   "time": "12:00",
   "digest": "e222b9c13a27df80",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a686a59049041a61c298",
+  "threads_img": 1
  },
  "x12": {
   "time": "12:00",
   "digest": "b0d26fc3058fa9ca",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a686025ce1998cba62e2"
  },
  "n8": {
   "time": "13:00",
   "digest": "4fc6e51c7f5c079f",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a687a59049041a61c29b",
+  "threads_img": 1
  },
  "n5": {
   "time": "15:00",
   "digest": "7c0d03accdf98b5f",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a68754df89886e6466a8",
+  "threads_img": 1
  },
  "n6": {
   "time": "18:00",
   "digest": "e5b17ead9511e5d3",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a688025ce1998cba62e6",
+  "threads_img": 1
  },
  "x18": {
   "time": "18:00",
   "digest": "f8b344d9b13d990c",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a68954df89886e6466aa"
  },
  "n7": {
   "time": "21:00",
   "digest": "7cf7e3831addf347",
-  "at": "2026-12-19T06:27:48+09:00",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "at": "2026-12-19T06:32:49+09:00",
+  "threads": "6b25a689a59049041a61c29c",
+  "threads_img": 1
  },
  "x21": {
   "time": "21:00",
   "digest": "88a97c6ec5af7796",
-  "at": "2026-12-19T06:27:48+09:00",
+  "at": "2026-12-19T06:32:49+09:00",
   "threads": "X だけの枠",
-  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+  "twitter": "6b25a68a56327681b0c4ce62"
  }
 }
