@@ -821,3 +821,9 @@ html.v9 .v2h .sc9.two .c9 b{height:2.8em!important}
 html.v9 .v2h .sc9{padding-bottom:16px!important}
 html.v9 .v2h .q9{margin-top:14px!important}html.v9 .v2h #h9 h2.lb9{margin:18px 20px 10px!important}html.v9 .v2h .gr9{gap:8px 12px!important}html.v9 .v2h .hr9 .hc .pl{margin-top:0}
 html.v9 .v2h .hr9.l2 img{height:160px!important}
+/* 12/19 1:35 伏せ採点 b50：段の件数は灰にそろえる／カードの題は折り返して全部出す（「…」なし）・カードの高さは段の中で一番長い題に合わせる／段の間32px */
+html.v9 .v2h .sh9 a{color:#6e6e73!important;font-weight:600!important}
+html.v9 .v2h .c9 b,html.v9 .v2h .sc9.two .c9 b{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;height:auto!important}
+html.v9 .v2h .sc9{align-items:stretch}
+html.v9 .v2h .c9{display:flex;flex-direction:column}
+html.v9 .v2h .bd9,html.v9 .v2h #h9>.sec{margin-top:32px!important}
