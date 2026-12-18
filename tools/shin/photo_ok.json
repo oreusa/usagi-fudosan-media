@@ -381,10 +381,29 @@
  ],
  "menu_pref": {
   "od": [
-   "bb99bc31.webp"
+   "bb99bc31.webp",
+   "c841e330.webp"
   ],
   "fr": [
+   "d8c05936.webp",
    "7a8764e1.webp"
   ]
- }
+ },
+ "card_pref": [
+  "2c22e4a7.webp",
+  "3a384877.webp",
+  "c841e330.webp",
+  "bb99bc31.webp",
+  "2bda43bc.webp",
+  "a6494eb3.webp"
+ ],
+ "card_low": [
+  "974ec818.webp",
+  "7fd0e104.webp",
+  "4b7e4199.webp",
+  "98b9e8c4.webp",
+  "503a4d09.webp",
+  "ab1fa43e.webp",
+  "d33da94d.webp"
+ ]
 }
