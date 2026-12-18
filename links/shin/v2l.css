@@ -654,3 +654,19 @@ html.v7 .v2h .hb6 b,html.v7 .v2h .cc b,html.v7 .v2h .ew b{word-break:keep-all;ov
 html.v7 .v2h .cc b.e1,html.v7 .v2h #we .cc b.e1{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;min-height:2.9em}
 html.v7 .v2h .cc b.e1 wbr{display:inline}
 html.v7 .v2h .dt7,html.v7 .v2h .sh .en7{font-size:11px!important;color:#8a8a8a!important}
+/* 12/18 21:00 owner「まじで分かりにくいし、白いだけ」→ ①写真を元の色に（薄める膜をやめる）②ページごとの色（頭の帯・選んだチップ・段の見出しの印・件数）で「いまどのページか」を一目で */
+.v2l img,html.v7 .v2h img,body.v2d img,.mn.m7 .ft img{filter:none!important}
+body.v2l{--c:#2f6b4f;--t:#e9f1eb}
+body.v2l[data-l=kaiten]{--c:#b4532a;--t:#f8ece4}
+body.v2l[data-l=ie],body.v2l[data-l=uru],body.v2l[data-l=jikka],body.v2l[data-l=kaitai-ranking]{--c:#2b4c7e;--t:#e8eef6}
+body.v2l[data-l=kau]{--c:#9a6b0c;--t:#f8f1de}
+body.v2l[data-l=christmas]{--c:#8c2f39;--t:#f6e7e9}
+body.v2l:not(.v2h) .top{background:var(--t)!important;border-bottom:0!important}
+body.v2l:not(.v2h) .top .sp{background:#fff!important}
+body.v2l:not(.v2h) .top .sp .q b{color:var(--c)}
+body.v2l:not(.v2h) .chip.on{color:var(--c)!important;border-color:var(--c)!important;box-shadow:inset 0 -2px 0 var(--c)!important}
+body.v2l:not(.v2h) .chip.on em{color:var(--c)!important}
+body.v2l:not(.v2h) .sec>.sh h2{display:flex;align-items:center;gap:10px}
+body.v2l:not(.v2h) .sec>.sh h2::before{content:"";flex:0 0 4px;height:1em;border-radius:2px;background:var(--c)}
+body.v2l:not(.v2h) .sh .more,body.v2l:not(.v2h) .sh .more .n{color:var(--c)}
+body.v2l:not(.v2h) .sh .more svg{stroke:var(--c)}
