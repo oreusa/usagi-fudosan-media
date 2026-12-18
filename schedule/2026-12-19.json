@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "門真市松生町1番11号 ららぽーと門真 1F 黒門市場に、「ゴンチャ」が12月28日（月）にオープンします。\nららぽーと門真の1Fに、新しく出るお店。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ゴンチャ（門真市松生町1番11号 ららぽーと門真 1F 黒門市場）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261228-20ba08?f=th-dekiru-1219s1"
+  ],
+  "x_text": "門真・松生町に「ゴンチャ」が12/28（月）オープン\nららぽーと門真の1Fに、新しく出るお店\n開いたら、行ってみたいですか？\n#門真",
+  "x_thread": [
+   "ゴンチャのお知らせです（12/19時点）\nhttps://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3690629.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261228-20ba08?f=x-sokuhou-1219s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-1.jpg",
+  "image_alt": "門真市松生町1番11号 ららぽーと門真 1F 黒門市場に、「ゴンチャ」が12月28日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
