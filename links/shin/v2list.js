@@ -71,7 +71,7 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  var S=[];if(Y(1101,1225))S.push(R("/christmas","クリスマス","12/25まで"));if(Y(1201,110))S.push(R("/hatsuuri","初売り・福袋","1/1から"));
  if(Y(1201,1231))S.push(R("/toshikoshi","除夜の鐘・年越し","12/31"));if(Y(1201,115))S.push(R("/hatsumode","初詣","1/1から"));if(Y(1001,1210))S.push(R("/koyo","紅葉",""));
  S.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":"開店・閉店"));if(ME)S.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
- S.push(R("/okaimono","日用品の値段",""));if(Y(1201,110))S.push(R("/nenmatsu","年末のごみ",J.gomi?J.gomi+"市区":""));S.push(R("/furusato","ふるさと納税",Y(901,1231)?"12/31まで":""));
+ S.push(R("/okaimono","日用品の値段",""));S.push(R("/furusato","ふるさと納税",Y(901,1231)?"12/31まで":""));
  h+='<h3>'+(m>=11||m<=2?"この冬":"いま")+'</h3><div class="mls">'+S.join("")+"</div>"
  +'<h3>家と土地</h3><div class="mls">'+R("/ikura","家・実家の値段","")+R("/fudosan-list","土地の値段",J.towns?J.towns+"の街":"")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","")+"</div>"
  +'<div class="mft"><a href="/tomari">泊まり</a><a href="/about">このサイトについて</a></div></div>';
