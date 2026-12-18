@@ -216,6 +216,8 @@ def convert(path, L, rel, kind):
     s, e = dates_of(page, osp)
     # 写真
     ph = re.search(r'<figure class="(?:kph|sp-ph)">\s*<img src="([^"]+)"[^>]*>(?:<figcaption>(.*?)</figcaption>)?</figure>', osp, re.S)
+    _wh = re.search(r"-(\d{3,5})x(\d{3,5})\.(?:jpe?g|png|webp)", ph.group(1)) if ph else None
+    if _wh and int(_wh.group(2)) > int(_wh.group(1)) * 1.15: ph = None  # 12/18 15:25 手本：縦長の発表画像（チラシ・字入りの広告 MICHAEL KORS）は頭に使わない＝クレジットの帯が字に重なる
     if not ph:  # 12/18 15:25 手本：関東の /o/ に写真の箱が無く文字だけ（SHIBUYA SKY）→ og:image がうちの写真なら、出どころ（venue_photos・photos.json）付きで頭に出す
         og = re.search(r'<meta property="og:image" content="https://[^"/]+/assets/ph/([0-9a-f]{8}\.webp)"', page)
         cr = _cr(L, og.group(1)) if og else None
@@ -253,7 +255,7 @@ def convert(path, L, rel, kind):
     rest = re.sub(r' style="[^"]*"', "", rest)
 
     sd = f' data-s="{s.isoformat()}" data-e="{(e or s).isoformat()}" data-k="{kind}"' if s else ""
-    hero = (f'<div class="hero">{ph.group(0).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')
+    hero = (f'<div class="hero">{re.sub(r"プレスリリース・ニュースリリース配信シェアNo\.1｜PR ?T[A-Z]*", "PR TIMES", ph.group(0)).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')  # 12/18 写真の出どころの名前が「プレスリリース・ニュースリリース配信シェアNo.1｜PR T」と切れていた
     hero += (f'<a class="hb hl" href="{BACK.get(kind, "/")}" aria-label="一覧へ戻る" data-k="v2｜戻る">{I_BACK}</a>'
              f'<button type="button" class="hb hs" aria-label="送る" data-k="v2｜送る">{I_SHARE}</button>'
              f'<button type="button" class="hb hh" aria-label="保存する" aria-pressed="false" data-k="v2｜保存">{I_HEART}</button></div>')
