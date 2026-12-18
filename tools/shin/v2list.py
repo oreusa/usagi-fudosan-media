@@ -501,7 +501,9 @@ def cover(path, L, ver, region, opath, kpath):
         f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_I[k]}</svg>{t}</a>' for k, t, h in tabs) + "</div>"
     # ===== 12/18 9:30 ホーム完成形 v6（手本スレッド kanri/kaizou/mihon-1217/home/README-v6.md・伏せ採点 47.3 で1位）=====
     # 1画面目は写真カードだけ（ロゴ・検索・絵のタブ5・大きい1件）→ 今週末 → 年末年始（市の切替＋答え3行＋7日のこよみ）→ もうすぐ終わる → これから開く店 → くらしとお金 → 無料の光
-    H6 = home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, _hx, E, CHEV, hxd=_hxd, dayok=_dayok) if os.environ.get("TN_HOME6", "1") != "0" else None
+    _CP = set(_pj.get("card_pref", [])) if isinstance(_pj, dict) else set(); _CL = set(_pj.get("card_low", [])) if isinstance(_pj, dict) else set()
+    _crank = lambda x: 0 if x.get("im") in _CP else (2 if x.get("im") in _CL else 1)  # 12/18 13:15 手本：カードは目で選んだ明るく物がはっきりした写真を先・混んだ商店街やビル街は後ろ（photo_ok card_pref / card_low）
+    H6 = home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, _hx, E, CHEV, hxd=_hxd, dayok=_dayok, crank=_crank) if os.environ.get("TN_HOME6", "1") != "0" else None
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
         _u = set(H6[2]["uim"]) if H6 else set(); _ph = {}; _NOFR = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp", "c1f5245d.webp", "6a480a83.webp"}  # 12/18 10:30 手本：ホームと同じ写真をメニューで使わない・白いビル(50afa050)・ヤシのアウトレット(137d1032)は外す  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
         # 12/18 手本のメニュー採点：夜の写真は3枚のうち1枚（イルミ）だけ・おでかけと今週末無料は明るい昼の写真（上1/3の明るさ110以上）
@@ -596,7 +598,7 @@ def wb(t):
 NOTSHOP = re.compile(r"モデルハウス|モデル店|モデル棟|住宅展示場|展示場|分譲|マンションギャラリー")
 
 
-def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, hx, E, CHEV, hxd=None, dayok=None):
+def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, hx, E, CHEV, hxd=None, dayok=None, crank=None):
     WDJ = "月火水木金土日"
     used, uim = set(), set()
     def take(xs, n, need_ph=False):
@@ -677,7 +679,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         return not (isinstance(od, tuple) and not od[0])
     NEAR = ("東京", "神奈川") if region == "関東" else ("大阪", "京都", "兵庫")
     wkend = [x for x in wkend if opn(x, wk[0]) or opn(x, wk[1])]
-    wkend = sorted(wkend, key=lambda x: (0 if any(n in (x.get("p") or "") for n in NEAR) else 1, 0 if (dayok and dayok(x)) else 1))  # 手本③ 近い都府県を先・11:20 その中で明るい昼の写真を先、夜の写真は後ろ  # 手本③：わたしの街が無い時は近い都府県を先に（並びは元のまま）
+    wkend = sorted(wkend, key=lambda x: (0 if any(n in (x.get("p") or "") for n in NEAR) else 1, crank(x) if crank else 1, 0 if (dayok and dayok(x)) else 1))  # 手本③ 近い都府県を先・11:20 その中で明るい昼の写真を先、夜の写真は後ろ  # 手本③：わたしの街が無い時は近い都府県を先に（並びは元のまま）
     we = take(wkend, 10, need_ph=True)
     s_we = (f'<section class="sec" id="we">{sh(f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}", "/odekake?c=we", f"週末に開く{len(wkend)}件")}<div class="row cr2">{"".join(card(x, wkd=True) for x in we)}</div></section>') if we else ""
     # 6 年末年始
