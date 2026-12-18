@@ -956,3 +956,19 @@ html.h10 .mo12{display:block;margin:22px 16px 120px;text-align:center;padding:14
 html.h10 body.v2h .nav{background:rgba(255,255,255,.8)!important}html.h10 body.v2h .nav a{font-size:11px;color:#3a3a3c}
 html.h10 #h10 .rw12{padding:0 16px 14px!important;scroll-padding-left:16px}
 html.h10 #h10 .c12 .hr svg,html.h10 #h10 .bg12 .hr svg{width:20px!important;height:20px!important;padding:0!important;background:none!important}
+/* 12/19 5:10 手本 menu12：4分野の大きなガラスの行・おでかけの「いつ」の板・下に3つのタイル */
+#hozon.mnu{background:#eef3f6 radial-gradient(120% 50% at 10% 0%,#dbe9f4 0%,transparent 60%),radial-gradient(90% 40% at 100% 30%,#f3e6dc 0%,transparent 60%),radial-gradient(90% 50% at 0% 80%,#e3efe6 0%,transparent 60%)!important}
+.mn.m12{padding:18px 16px 120px;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#1d1d1f}
+.mn.m12 .hd12{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 16px}.mn.m12 .hd12 b{font-size:22px;font-weight:700}
+.mn.m12 .mx{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.6)}
+.mn.m12 .sp12{height:48px;border-radius:24px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14.5px;color:#3a3a3c;margin-bottom:14px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(30,50,70,.08);text-decoration:none}
+.mn.m12 .b12{display:flex;flex-direction:column;gap:10px}
+.mn.m12 .r12{display:flex;align-items:center;gap:14px;height:84px;border-radius:22px;padding:0 16px 0 12px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.7);text-decoration:none;color:#1d1d1f;position:relative;z-index:1}
+.mn.m12 .ic12{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+.mn.m12 .t12{flex:1;min-width:0}.mn.m12 .t12 b{display:block;font-size:17px;font-weight:700}.mn.m12 .t12 small{display:block;font-size:14px;color:#2c2c2e;margin-top:3px}
+.mn.m12 .ar12{font-size:22px;color:#8e8e93}
+.mn.m12 .pn12{margin-top:-14px;border-radius:0 0 22px 22px;padding:20px 12px 12px;background:rgba(47,107,79,.10);border:1px solid rgba(47,107,79,.15);border-top:0}
+.mn.m12 .pn12 p{margin:0 4px 8px;font-size:12.5px;font-weight:600;color:#2f6b4f}
+.mn.m12 .pl12{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mn.m12 .pl12 a{background:rgba(255,255,255,.8);height:48px;border-radius:24px;display:grid;place-items:center;font-size:14.5px;font-weight:600;color:#1d1d1f;text-decoration:none;border:1px solid rgba(255,255,255,.7)}
+.mn.m12 .sm12{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.mn.m12 .sm12 a{height:74px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.7);color:#1d1d1f;text-decoration:none}.mn.m12 .sm12 i{font-style:normal;font-size:20px}
