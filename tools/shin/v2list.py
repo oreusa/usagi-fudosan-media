@@ -383,6 +383,9 @@ def _data(p):
         return {}
 
 
+_G8 = {}
+
+
 def cover(path, L, ver, region, opath, kpath):
     """12/17 表紙（top.html）：検索の丸＋アイコンのタブ1段（今日・今週末 は中で切り替え／新しい店・値下がり・家と土地 は一覧へ）＋横流しの段"""
     page = open(path, encoding="utf-8").read()
@@ -390,6 +393,9 @@ def cover(path, L, ver, region, opath, kpath):
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date(); wk = weekend(today)
     od = [x for x in _data(opath).get("items", []) if x.get("o") and D(x.get("e")) and D(x["e"]) >= today]
     kd = _data(kpath).get("items", [])
+    global _G8
+    _G8 = {}
+    for _x in od: _G8[_x.get("k") or "spot"] = _G8.get(_x.get("k") or "spot", 0) + 1  # 12/18 21:15 owner「ちゃんとジャンル分け」→ ジャンルごとの件数（/odekake の段の件数と同じ数え方）。menu.json "g" とホーム v9 の入口が読む
     if len(od) < 20: return False
     # 12/18 手本の3体テスト「季節と写真が合わない」：光・クリスマスは夜の写真だけ（写真の上1/3の明るさ75未満＝夜）・
     # 12〜2月は紅葉の写真を出さない・目で外す写真は photo_ok.json の "kisetsu_ng"。合わない物は写真なしの形。
@@ -536,7 +542,7 @@ def cover(path, L, ver, region, opath, kpath):
                 if _p: _u.add(_p); _ph[_k] = "/assets/ph/m/" + _p; continue
             _x = _x or next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "towns": _ntowns(L), "okaimono": _noka(L)}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "towns": _ntowns(L), "okaimono": _noka(L), "g": _G8}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
     old = os.path.join(L, "shin", "_old", "cover.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
