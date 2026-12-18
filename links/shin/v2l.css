@@ -406,3 +406,6 @@ html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 
 /* 12/18 14:00 手本：タブの下線と大きい1件の間12px以上・英字だけの題は1段軽く */
 .v2h .hb6{margin-top:12px}.v2h .hb6 img{aspect-ratio:2.1/1}.v2h b.en{font-weight:500;letter-spacing:.01em}
+/* 12/18 14:45 手本：カードの題は全部600でそろえる・イルミの写真は被写体を大きく少し明るく */
+.v2h .cc b,.v2h .gc b,.v2h .cc b.en{font-weight:600}
+.mtl.li img{object-position:50% 60%;transform:scale(1.32) translateY(-10%);transform-origin:50% 50%;filter:brightness(1.12) saturate(.88)}
