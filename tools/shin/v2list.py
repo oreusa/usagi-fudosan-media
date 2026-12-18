@@ -852,7 +852,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     try: rd = open(os.path.join(L, "_redirects"), encoding="utf-8").read()
     except Exception: rd = ""
     def has(n): return bool(re.search(r"(?m)^/" + re.escape(n) + r"/?\s", rd)) or any(os.path.exists(os.path.join(L, *pp)) for pp in ((n + ".html",), (n, "index.html"), ("shin", n + ".html")))
-    KR = [("ikura", "実家、いま売るといくら？", "街と広さで、去年の売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+    KR = [("fudosan-list", "家と土地", "街ごとの土地の値段", '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'),  # 12/19 b49 ③：ホームの入口から「くらし」へ
+          ("ikura", "実家、いま売るといくら？", "街と広さで、去年の売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
           ("kaitai", "解体の補助", "締め切りが近い市から", '<path d="M4 20h16M6 20V9h6v11M12 13h6v7M9 9V5h9"/>'),
           ("okaimono", "日用品の値段", "同じ品の値段をくらべる", '<path d="M6 4l6 8 6-8M6 12h12M6 16h12M12 12v8"/>')]
     kr = "".join(f'<a class="nr" href="/{h}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></span><span class="t"><b>{t}</b><small>{sub}</small></span>{CHEV}</a>' for h, t, sub, ic in KR if has(h))
@@ -906,12 +907,16 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 i = t.rfind(sep, 8, 25)
                 if i > 0: return t[:i].rstrip("・～〜－-|｜　 ")
             return t
+        def tw(x):  # カードの題が2行になるか（196px−24・14px ≒ 全角12字）
+            vj = (x.get("v") or "").strip()
+            t = vj if (re.fullmatch(r"[\x00-\x7f’‘–—]+", x.get("t") or "") and vj and re.search(r"[ぁ-んァ-ン一-龥]", vj) and len(vj) <= 16) else t9(x["t"])
+            return sum(0.55 if ord(ch) < 128 else 1 for ch in t) > 12
         def c9(x):
             u = "/o/" + x["o"]
             vj = (x.get("v") or "").strip()
             if re.fullmatch(r"[\x00-\x7f’‘–—]+", x.get("t") or "") and vj and re.search(r"[ぁ-んァ-ン一-龥]", vj) and len(vj) <= 16:  # 12/18 23:20 ④：英字だけの題は和文（会場名）を先に・英字は下の行
                 return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                        f'<div class="t"><b>{E(vj)}<span class="en9">{E(tcase(ctitle(x["t"])))}</span></b><small>{E(dl(x))}</small></div></a>')
+                        f'<div class="t"><b>{E(vj)}</b><small>{E(dl(x))}</small></div></a>')
             return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                     f'<div class="t"><b>{wb(tcase(t9(x["t"])))}</b><small>{E(" · ".join(v for v in (short(x), dl(x)) if v))}</small></div></a>')
         top9 = f'<div class="hd9"><a class="lg" href="/">TOWN <b>NOTE</b></a><a class="ar" href="{oth}">{region} ▾</a></div>'
@@ -919,7 +924,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         if hx9:
             u9.add(hx9.get("im")); used.add(hx9["o"]); o9.add(hx9["o"])
             c, _, nm, _ = GC[gof(hx9)]
-            h9 = (f'<a class="hr9" href="/o/{hx9["o"]}"><img src="/assets/ph/m/{E(hx9["im"])}" alt="" width="350" height="230" fetchpriority="high" decoding="async">'
+            _l2 = sum(0.55 if ord(ch) < 128 else 1 for ch in hx9["t"]) > 17  # 12/19 b49：題が2行の時は写真を少し低くして、1画面目に入口が全部入るように
+            h9 = (f'<a class="hr9{" l2" if _l2 else ""}" href="/o/{hx9["o"]}"><img src="/assets/ph/m/{E(hx9["im"])}" alt="" width="350" height="230" fetchpriority="high" decoding="async">'
                   f'<div class="hc"><span class="pl" style="--c:{c}">{nm} · 今週のいちおし</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
         q9 = '<a class="q9" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
         # ジャンルごとの物（いま開いている物・光は light）
@@ -928,6 +934,15 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             pool[gof(x)].append(x)
         # 入口の写真（段のカードと同じでもよいが、入口どうし・大きい1件とは重ねない）
         ent_used = {hx9.get("im")} if hx9 else set()
+        GP = (_pj6.get("genre_pref") or {}) if isinstance(_pj6, dict) else {}
+        GPN = set((_pj6.get("genre_ng") or [])) if isinstance(_pj6, dict) else set()
+        def bsort(xs, g=None, night=False):  # 12/19 0:20 伏せ b49 ②：入口・カードは目で選んだ写真（photo_ok "genre_pref"）→ 明るさ110以上 → 残り
+            pr = list(GP.get(g, [])) if g else []
+            def k(x):
+                im = x.get("im") or ""
+                b = float(_YB.get(im, 120) or 0)
+                return (pr.index(im) if im in pr else 99, 0 if (night or b >= 110) else 1, 1 if im in GPN else 0)
+            return sorted([x for x in xs if (x.get("im") or "") not in GPN] + [x for x in xs if (x.get("im") or "") in GPN], key=k)
         def eimg(xs):
             for x in xs:
                 im = x.get("im")
@@ -953,18 +968,15 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 if im and im not in ent_used and os.path.exists(os.path.join(L, "assets", "ph", "m", im)):
                     ent_used.add(im); return "/assets/ph/m/" + im
             return ""
-        es = [ent("/odekake?g=art", eimg(pool["art"]) or vimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
-              ent("/odekake?g=light", eimg(lp), GC["light"][0], "LIGHTS", "光・イルミ", gn("light"))]
-        # 今週末・無料の入口は冬の昼の明るい写真（光・紅葉・暗い写真＝酒蔵の樽などは外す・明るさは photo_yoru.json の上1/3）
-        frd = sorted([x for x in free if x.get("k") not in ("light", "xmas", "koyo") and float(_YB.get(x.get("im") or "", 120) or 0) >= 105], key=lambda x: -float(_YB.get(x.get("im") or "", 120) or 0))
-        if gn("xmas") >= 10: es.append(ent("/christmas", eimg(pool["xmas"]), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas")))
-        elif len(free) >= 2 and eimg_peek(frd): es.append(ent("/odekake?c=free", eimg(frd), "#3a8fb7", "FREE", "今週末・無料", len(free)))  # 12/18 22時 手本②：日用品の商品写真（絵のシール）は入口に合わない
-        else: es.append(ent("/okaimono", "", "#9a6b0c", "PRICES", "日用品の値段", len(_kc) or ""))
-        es += [ent("/odekake?g=spot,flower,koyo", eimg(pool["spot"]) or eimg([x for x in now if x.get("k") in ("spot", "flower", "koyo", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")]), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
-               ent("/odekake?g=play,animal", eimg(pool["play"]), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
-               ent("/odekake?g=quest,fes", eimg(pool["quest"]), GC["quest"][0], "EVENTS", "体験・祭り", gn("quest")),
-               ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "SHOPS", "新しい店", len(up) or ""),
-               ent("/fudosan-list", (next(("/assets/ph/m/" + v["im"] + ".webp" for v in _tp.values() if isinstance(v, dict) and v.get("im") and os.path.exists(os.path.join(L, "assets", "ph", "m", v["im"] + ".webp"))), "") or eimg([x for x in now if x.get("k") in ("spot", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")])), "#2b4c7e", "HOME", "家と土地", _ntowns(L) or "")]
+        frd = [x for x in free if x.get("k") not in ("light", "xmas", "koyo") and float(_YB.get(x.get("im") or "", 120) or 0) >= 105]  # 今週末・無料の入口は昼の明るい写真
+        es = [ent("/odekake?g=art", eimg(bsort(pool["art"], "art")) or vimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
+              ent("/odekake?g=light", eimg(bsort(lp, "light", True)), GC["light"][0], "LIGHTS", "光・イルミ", gn("light")),
+              ent("/christmas", eimg(bsort(pool["xmas"], "xmas", True)), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas") if gn("xmas") >= 10 else ""),  # 12/19 b49 ③：入口はおでかけの6つ＋新しい店＋今週末・無料（家と土地は下の「くらし」）
+              ent("/odekake?g=spot,flower,koyo", eimg(bsort(pool["spot"], "spot")) or eimg(bsort([x for x in now if x.get("k") not in ("light", "xmas")], "spot")), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
+              ent("/odekake?g=play,animal", eimg(bsort(pool["play"], "play")), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
+              ent("/odekake?g=quest,fes", eimg(bsort(pool["quest"], "quest")), GC["quest"][0], "EVENTS", "体験・祭り", gn("quest")),
+              ent("/odekake?c=free", eimg(bsort(frd, "free")), "#3a8fb7", "FREE", "今週末・無料", len(free)),
+              ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "SHOPS", "新しい店", len(up) or "")]
         g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
         # ジャンルごとの段（大きい1件のジャンルは後ろ・件数の多い順）
         hg = gof(hx9) if hx9 else ""
@@ -974,6 +986,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             xs = pool[g]
             if g == "light": xs = sorted(xs, key=lambda x: (LP.index(x["im"]) if x.get("im") in LP else 99, -float(_YB.get(x.get("im") or "", 0) or 0)))
             if g not in ("light", "xmas") and dayok: xs = sorted(xs, key=lambda x: 0 if dayok(x) else 1)
+            xs = bsort(xs, g, g in ("light", "xmas"))  # 12/19 b49 ②：目で選んだ写真・明るい写真を先（並びは安定ソートで前の順を保つ）
             cs = []
             for x in xs:
                 if ok9(x) and x["o"] not in o9:
@@ -983,7 +996,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             c, b, nm, _ = GC[g]
             href = "/christmas" if g == "xmas" else "/odekake?g=" + ",".join(GK[g])
             bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><h2>{GH[g]}</h2></div><a href="{href}">{gn(g)}件 ›</a></div>'
-                      f'<div class="sc9">{"".join(c9(x) for x in cs)}</div></section>')
+                      f'<div class="sc9{" two" if any(tw(x) for x in cs) else ""}">{"".join(c9(x) for x in cs)}</div></section>')  # 12/19 b49 ⑥：題の2行の高さは2行の題がある段だけ
         v9 = top9 + h9 + q9 + g9 + bands + s_mise + s_kr
         sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v9"))return;var h=document.getElementById("h9"),t=document.getElementById("v7t");'
               'if(h&&t){var f=t.content.cloneNode(true);h.parentNode.replaceChild(f,h)}})()</script>')
