@@ -1,5 +1,3 @@
-# 12/18 23時 12/20 分の声（太陽の塔マッピング・榛名湖花火）再実行
+# 12/18 23時 12/20 分の声の読み直し（灯り・中央口・御沼おかみ神社）
 tools/voice/taiyou-1220.json
-tools/voice/taiyou-1220x.json
 tools/voice/haruna-1220.json
-tools/voice/haruna-1220x.json
