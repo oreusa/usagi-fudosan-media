@@ -473,7 +473,11 @@ body.v2l:not(.v2h) .chip.on{color:#1c1c1c!important;font-weight:600!important;bo
 body.v2l:not(.v2h) .chip em{color:#aaa!important;font-style:normal}
 body.v2l:not(.v2h) .sh h2{font-family:"Shippori Mincho",serif!important;font-weight:600!important;font-size:22px!important;letter-spacing:.02em}
 body.v2l:not(.v2h) .sh .more{color:#6b6b6b!important;font-weight:400!important}
-body.v2l:not(.v2h) .c h3{font-weight:600!important;font-size:14px!important}
+body.v2l:not(.v2h) .c h3{font-weight:500!important;font-size:14px!important}
 body.v2l:not(.v2h) .c .m{color:#666!important}
 body.v2l:not(.v2h) .ph,body.v2l:not(.v2h) .ph img,body.v2l:not(.v2h) .ph .bd{border-radius:6px!important}
 body.v2l:not(.v2h) .ph .bd{font-size:11px!important}
+/* 12/18 16:30 手本の伏せ採点 ②③：今週末などのカードの写真は 4:3（日付と場所まで1画面目）・英字の題は明朝14pxで1行 */
+html.v7 .v2h .cc img{aspect-ratio:4/3!important}
+html.v7 .v2h .cc b.e1,html.v7 .v2h #we .cc b.e1{display:block!important;-webkit-line-clamp:unset!important;font-size:14px;letter-spacing:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+html.v7 .v2h .cc b.e1 wbr{display:none}
