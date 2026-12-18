@@ -935,9 +935,9 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
               ent("/odekake?g=light", eimg(lp), GC["light"][0], "LIGHTS", "光・イルミ", gn("light"))]
         if gn("xmas") >= 10: es.append(ent("/christmas", eimg(pool["xmas"]), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas")))
         else: es.append(ent("/okaimono", (_kc[0]["o"][0].get("img") if _kc and _kc[0]["o"][0].get("img") else ""), "#9a6b0c", "PRICES", "日用品の値段", len(_kc) or ""))
-        es += [ent("/odekake?g=spot", eimg(pool["spot"]) or eimg([x for x in now if x.get("k") in ("spot", "flower", "koyo", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")]), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
-               ent("/odekake?g=play", eimg(pool["play"]), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
-               ent("/odekake?g=quest", eimg(pool["quest"]), GC["quest"][0], "EXPERIENCE", "体験・祭り", gn("quest")),
+        es += [ent("/odekake?g=spot,flower,koyo", eimg(pool["spot"]) or eimg([x for x in now if x.get("k") in ("spot", "flower", "koyo", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")]), GC["spot"][0], "SPOTS", "名所", gn("spot")),
+               ent("/odekake?g=play,animal", eimg(pool["play"]), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
+               ent("/odekake?g=quest,fes", eimg(pool["quest"]), GC["quest"][0], "EXPERIENCE", "体験・祭り", gn("quest")),
                ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "NEW SHOPS", "新しい店", len(up) or ""),
                ent("/fudosan-list", (next(("/assets/ph/m/" + v["im"] + ".webp" for v in _tp.values() if isinstance(v, dict) and v.get("im") and os.path.exists(os.path.join(L, "assets", "ph", "m", v["im"] + ".webp"))), "") or eimg([x for x in now if x.get("k") in ("spot", None, "")])), "#2b4c7e", "HOME", "家と土地", _ntowns(L) or "")]
         g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
@@ -956,7 +956,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 if len(cs) >= 6: break
             if len(cs) < 2: continue
             c, b, nm, _ = GC[g]
-            href = "/christmas" if g == "xmas" else f"/odekake?g={GK[g][0]}"
+            href = "/christmas" if g == "xmas" else "/odekake?g=" + ",".join(GK[g])
             bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><span class="pl">● {nm}</span><h2>{GH[g]}</h2></div><a href="{href}">{gn(g)}件 ›</a></div>'
                       f'<div class="sc9">{"".join(c9(x) for x in cs)}</div></section>')
         v9 = top9 + h9 + q9 + g9 + bands + s_mise + s_kr

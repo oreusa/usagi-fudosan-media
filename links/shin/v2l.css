@@ -776,3 +776,13 @@ html.v9 .v2h .hr9 .pl{background:color-mix(in srgb,var(--c) 9%,#fff)!important}
 html.v9 .v2h .e9 span{font-size:14px;font-weight:600;word-break:keep-all}
 html.v9 .v2h .sh9 h2,html.v9 .v2h .lb9,html.v9 .v2h #h9>.sec .sh h2{letter-spacing:.01em!important}
 html.v9 .v2h .e9 em{letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 12/18 21:35 手本 v9 本番の直し：①段の見出しはゴシック600 19px・字間0（明朝の上書きを ID で消す）③メニューもゴシック ④メニューのおでかけは写真の角18＋白いカード */
+html.v9 body.v2h #h9 h2,html.v9 body.v2h #h9 .sh h2,html.v9 body.v2h #h9 .sh9 h2{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:600!important;font-size:19px!important;letter-spacing:0!important;font-feature-settings:normal!important}
+html.v9 body.v2h #h9 .lb9{font-size:17px!important;font-weight:700!important}
+html.v9 body.v2h #h9 .e9 span{white-space:nowrap}
+.mn.m7 .li b,.mn.m7 .ft b{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:600!important;font-size:16px!important;letter-spacing:0!important;font-feature-settings:normal!important}
+.mn.m7 .ft{display:block;position:relative;text-decoration:none;color:#1d1d1f}
+.mn.m7 .ft img{border-radius:18px!important;aspect-ratio:2/1;filter:none!important}
+.mn.m7 .ft .l{position:relative;display:flex;align-items:center;justify-content:space-between;margin:-40px 14px 0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 16px rgba(30,40,60,.07)}
+.mn.m7 .ft .l b{font-size:18px!important;font-weight:700!important}
+.mn.m7 .ft .l small{font-size:13px;color:#6e6e73}
