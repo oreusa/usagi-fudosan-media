@@ -631,11 +631,13 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         return f'<img src="/assets/ph/m/{E(x["im"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async" onerror="this.remove()">'
     def short(x):  # 12/18 11:20 手本：今週末カードの場所は切れない短い名前（長い会場名は市区「神戸市北区」）
         v = (x.get("v") or "").strip()
-        if v and len(v) <= 9 and not re.search(r"[。！？]", v): return v
+        if v and len(v) <= 6 and not re.search(r"[。！？]", v): return v  # 12/18 12:35 手本：「東京都庭園…」と切れる → 6字まで、長い会場は市区（港区・心斎橋）
         a = re.sub(r"^(東京都|北海道|京都府|大阪府|[^\s]{2,3}県)", "", (x.get("a") or "").strip())
         a = re.sub(r"ほか$", "", a)
-        return a if a and len(a) <= 9 else basho(x)
-    def card(x, cls="cc", w=150, h=113, wkd=False):
+        m = re.match(r"(.+?[市区町村])(.+?区)?", a)
+        if m: a = (m.group(2) if m.group(2) and len(m.group(1) + m.group(2)) > 5 else m.group(1) + (m.group(2) or ""))
+        return a if a and len(a) <= 7 else (v[:6] if v else basho(x))
+    def card(x, cls="cc", w=170, h=213, wkd=False):
         u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("〜" + md(D(x["e"])).split("（")[0] if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
