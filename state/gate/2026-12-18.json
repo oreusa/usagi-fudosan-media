@@ -72,6 +72,16 @@
    "x": true,
    "th": false
   },
+  "s2": {
+   "ok": true,
+   "time": "10:00",
+   "head": "大阪市北区角田町8-7に、「SLEEPY TOFU」が1月1日（金）にオープンします。",
+   "bad": [],
+   "warn": [],
+   "digest": "44e46f1af02f99ac",
+   "x": true,
+   "th": true
+  },
   "n3": {
    "ok": true,
    "time": "12:00",
