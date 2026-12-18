@@ -465,3 +465,15 @@ html.v7 .v2h .ls .lr b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-
 html.v7 .v2h .nav{border-top:0;box-shadow:none}
 html.v7 .v2h .nav svg{stroke-width:1.5}
 html.v7 .v2h .nav a{font-size:10.5px;color:#9a9a9a;font-weight:400}html.v7 .v2h .nav a.on{color:#1c1c1c}html.v7 .v2h .nav a.on svg{stroke:#1c1c1c}
+/* 12/18 手本 h-一覧：一覧の見た目（字のチップ・明朝の見出し・角6）。ホーム（.v2h）は v7 のまま */
+body.v2l:not(.v2h) img{filter:saturate(.88) brightness(1.06) contrast(.95)}
+body.v2l:not(.v2h) .top .sp{box-shadow:none!important;background:#f6f6f4!important;border:0!important}
+body.v2l:not(.v2h) .chip{background:none!important;border:0!important;box-shadow:none!important;color:#8a8a8a!important;font-weight:500!important;padding-left:8px!important;padding-right:8px!important}
+body.v2l:not(.v2h) .chip.on{color:#1c1c1c!important;font-weight:600!important;box-shadow:inset 0 -2px 0 #1c1c1c!important;border-radius:0!important}
+body.v2l:not(.v2h) .chip em{color:#aaa!important;font-style:normal}
+body.v2l:not(.v2h) .sh h2{font-family:"Shippori Mincho",serif!important;font-weight:600!important;font-size:22px!important;letter-spacing:.02em}
+body.v2l:not(.v2h) .sh .more{color:#6b6b6b!important;font-weight:400!important}
+body.v2l:not(.v2h) .c h3{font-weight:600!important;font-size:14px!important}
+body.v2l:not(.v2h) .c .m{color:#666!important}
+body.v2l:not(.v2h) .ph,body.v2l:not(.v2h) .ph img,body.v2l:not(.v2h) .ph .bd{border-radius:6px!important}
+body.v2l:not(.v2h) .ph .bd{font-size:11px!important}

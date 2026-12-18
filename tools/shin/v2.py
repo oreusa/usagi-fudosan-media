@@ -123,7 +123,13 @@ def boxes(kind, rows, s, e, today, osp):
             if re.match(r"\d{1,2}/\d{1,2}|\d{4}/", rest or ""): rest = ""  # 12/18「10/31～2027」と日付の切れはしが札の下に出ていた
             # 12/18 手本 recheck5：足立 光の祭典「元渕江公園は12/25まで」を10字で切り「元渕江公園は12/2」と読めた → 数字の途中では切らない。時間が2つ以上ある時は「会場・日で違う」
             if rest and len(rest) > 10 and re.search(r"\d", rest[8:12]): rest = "会場・日で違う" if len(re.findall(r"\d{1,2}:\d\d\s*[〜~～-]", t)) >= 2 else ""
-            B.append((re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜"), (rest[:10] if rest else k), ""))
+            tt = re.sub(r"\s+", "", m.group(0)).replace("~", "〜").replace("～", "〜")
+            # 12/18 手本：「〜22:30」（始まりの時刻が無い）を「22:30」と札にし、下に「〜」だけ出ていた → 「22:30まで」
+            if "〜" not in tt and re.search(r"[〜~～]\s*$", t[:m.start()]):
+                tt = re.match(r"\d{1,2}:\d\d", tt).group(0) + "まで"
+                rest = re.split(r"[（(、。]", tx(re.sub(r"[〜~～]\s*" + re.escape(m.group(0)), "", t, 1)).strip("（）()・、。 〜"))[0].strip("・ ")
+            if rest and re.fullmatch(r"[〜~～\s・]*", rest): rest = ""
+            B.append((tt, (rest[:10] if rest else k), ""))
     return B[:3]
 
 
@@ -248,7 +254,19 @@ def convert(path, L, rel, kind):
     _od = open_days(h1, s, e, today, rows)[0] if kind != "kaiten" and s else None
     used = {"いまは"}
     # 12/17 手本スレッド：「入場 公式で確認」のように中身の無い行は表に出さない（確かめてほしい所は下の一文 dnbx に出る）
-    dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{v}</dd></div>' for k, v in rows if k not in used and not re.fullmatch(r"(公式で確認|確認中|未定|ー|-)", tx(v)))
+    # 12/18 手本：上の札・小見出しと同じ時間・場所が下の表にもう一度出ていた → 同じ中身の行は1回だけ。場所の「東京都の〇〇」は小見出しと同じ「東京都・〇〇」に
+    _bt = [a1 for a1, b1, c in B if re.match(r"\d{1,2}:\d\d", a1)]
+    def _same(k, v):
+        t = re.sub(r"\s+", "", tx(v)).replace("~", "〜").replace("～", "〜")
+        if re.match(r"^(場所|会場)", k) and sub and re.sub(r"^((?:東京|大阪|京都)[都府]|北海道|.{2,3}?県)の(?=\S)", r"\1・", t) == re.sub(r"\s+", "", sub): return True
+        if re.match(r"^時間", k) and _bt:
+            b1 = next(b for a1, b, c in B if a1 == _bt[0])
+            _t0 = _bt[0].replace("まで", "") if _bt[0].endswith("まで") else _bt[0]
+            _p0 = "〜" + _t0 if _bt[0].endswith("まで") else _t0
+            return t in (_p0, _p0 + "（" + re.sub(r"\s+", "", b1) + "）")
+        return False
+    _plfix = lambda k, v: re.sub(r"^((?:東京|大阪|京都)[都府]|北海道|.{2,3}?県)の(?=\S)", r"\1・", v) if re.match(r"^(場所|会場)", k) else v
+    dl = "".join(f'<div><dt>{html.escape(k)}</dt><dd>{_plfix(k, v)}</dd></div>' for k, v in rows if k not in used and not re.fullmatch(r"(公式で確認|確認中|未定|ー|-)", tx(v)) and not _same(k, v))
 
     # 下の段（近くの宿・近くの店など）はそのまま中身を使い、見た目だけ v2.css で
     rest = re.sub(r'<div class="tmap(?! smap)[^"]*">.*?</div>', "", rest, flags=re.S)
@@ -282,7 +300,7 @@ def convert(path, L, rel, kind):
            + "</div>" + (f'<a class="go" href="{off.group(1)}" target="_blank" rel="noopener" data-k="v2｜公式">公式で見る</a>' if off else "") + "</div>")
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
-           + head + f'<link rel="stylesheet" href="/shin/v2.css?v={ver(L, "v2.css")}">'
+           + head + f'<link rel="stylesheet" href="/shin/v2.css?v={ver(L, "v2.css")}">' + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">'
            + '<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/shin/*"}}]},"eagerness":"moderate"}]}</script>'
            + '</head>' + body + ix + bar + scripts
            + f'<script src="/shin/v2.js?v={ver(L, "v2.js")}" defer></script><script src="/shin/bx.js?v=1" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
