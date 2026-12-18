@@ -385,3 +385,6 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .v2h #we{margin-top:12px}.v2h #we .sh{min-height:36px;padding-top:0;padding-bottom:0}.v2h #we .cc b{margin-top:6px}.v2h .hb6{margin-top:10px}.v2h .hb6 .d{margin-top:5px}
 .v2h .it a{padding-bottom:4px}.v2h .hb6{margin-top:8px}.v2h #we .cc b{margin-top:4px}
 .v2h .sh h2 small{color:#555;font-weight:700}
+/* 12/18 11:20 手本：昼は明るい1件・夜は光の1件（v2list.home6 の html.dt）・検索とタブの間8px */
+html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
+.v2h .it{margin-top:14px}.v2h .hb6{margin-top:4px}.v2h .it a{padding-bottom:2px}
