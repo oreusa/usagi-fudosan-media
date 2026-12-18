@@ -1037,7 +1037,24 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                         cs.append(x); seen10.add(x["o"]); im10.add(im)
                     if len(cs) >= 8: break
                 f10[g] = cs
-            feed = ([(gof(hx9), hx9)] if hx9 else [])
+            # 12/19 5:00 owner「季節は？」：季節の輪と1列の最初の3件は季節の物（12/25 まではクリスマス・昼の明るい写真を先）
+            sea = None
+            if today.month == 12 and today.day <= 25 and ("xmas" in GK or "light" in GK):
+                sx = [x for x in pool.get("xmas", []) + pool.get("light", []) if x.get("im") and (phok(x) or x.get("im") in FORCE) and x.get("im") not in BIGNG and x.get("im") not in LN and x.get("im") not in GPN]
+                sx = sorted(sx, key=lambda x: 0 if (dayok and dayok(x)) else 1)
+                sl, so = [], set()
+                for x in sx:
+                    if x["o"] in so: continue
+                    sl.append(x); so.add(x["o"])
+                    if len(sl) >= 8: break
+                if len(sl) >= 2: sea = ("sea", "クリスマス", sl)
+            feed = []
+            if sea:
+                for x in sea[2]:
+                    if x["o"] in seen10 and not (hx9 and x["o"] == hx9["o"]): continue
+                    feed.append((gof(x), x)); seen10.add(x["o"]); im10.add(x.get("im"))
+                    if len(feed) >= 3: break
+            if hx9 and all(x["o"] != hx9["o"] for _g, x in feed): feed.append((gof(hx9), hx9))
             for i in range(8):
                 for _k, _n, g in T10[1:]:
                     if g in f10 and i < len(f10[g]): feed.append((g, f10[g][i]))
@@ -1050,9 +1067,9 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 return "無料" if x.get("f") else ""
             def cd10(g, x):
                 u = "/o/" + x["o"]; b = bd10(x)
-                return (f'<a class="cd10" href="{u}" data-g="{g}"><div class="im"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="350" height="350" loading="lazy" decoding="async" onerror="this.closest(\'.cd10\').remove()">'
-                        + (f'<span class="bg">{b}</span>' if b else "") + HEART.format(u=u, t=E(x["t"][:60])) + '</div>'
-                        f'<b>{E(tcase(x["t"]))}</b><small>{E(dl(x))}</small></a>')
+                return (f'<a class="cd10" href="{u}" data-g="{g}"><div class="im"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="350" height="438" loading="lazy" decoding="async" onerror="this.closest(\'.cd10\').remove()">'
+                        + (f'<span class="bg">{b}</span>' if b else "") + HEART.format(u=u, t=E(x["t"][:60]))
+                        + f'<div class="cp"><b>{E(tcase(x["t"]))}</b><small>{E(dl(x))}</small></div></div></a>')  # 12/19 5:00 手本 home11：題と日付は写真の下端のガラスの板に
             def chip(k, n, g):
                 if g is None: im = hx9.get("im") if hx9 else ""
                 else: im = (GIMG.get(g) if GIMG.get(g) and os.path.exists(os.path.join(L, "assets", "ph", "m", GIMG[g])) else "") or (f10.get(g) or [{}])[0].get("im") or ""
@@ -1060,10 +1077,44 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 return f'<button type="button" class="ch10{" on" if k == "all" else ""}" data-k="{k}"><i>' + (f'<img src="/assets/ph/m/{E(im)}" alt="" width="44" height="44" decoding="async">' if im else "") + f'</i>{n}</button>'
             shim = next((kc(x)["img"] for x in up if kc(x)["img"]), "") if up else ""
             chips = "".join(chip(*t) for t in T10) + (f'<a class="ch10" href="/kaiten"><i><img src="{E(shim)}" alt="" width="44" height="44" decoding="async"></i>新しい店</a>' if shim else "")
+            # 12/19 5:00 owner「ストーリーにしたりみたいなのも消したんだ」：ジャンルの輪＝ストーリー（押すと全画面・5秒で次へ）
+            def sj(x):
+                return {"t": tcase(x["t"])[:60], "d": dl(x), "v": short(x, True), "im": "/assets/ph/m/" + x["im"], "u": "/o/" + x["o"]}
+            soon = [x for x in now if x.get("im") and (phok(x) or x.get("im") in FORCE) and D(x.get("e")) and 0 <= (D(x["e"]) - today).days <= 7]
+            al, ao = [], set()
+            for x in soon + [x for x in wkend if x.get("im") and (phok(x) or x.get("im") in FORCE)]:
+                if x["o"] in ao or x.get("im") in BIGNG or x.get("im") in GPN: continue
+                al.append(x); ao.add(x["o"])
+                if len(al) >= 8: break
+            SD = {}
+            rings = []
+            if sea: SD["sea"] = [sj(x) for x in sea[2]]; rings.append(("sea", sea[1], sea[2][0]["im"], True))
+            if al: SD["all"] = [sj(x) for x in al]; rings.append(("all", "すべて", al[0]["im"], False))
+            for _k, _n, g in T10[1:]:
+                if f10.get(g):
+                    SD[g] = [sj(x) for x in f10[g]]
+                    gi = GIMG.get(g) if GIMG.get(g) and os.path.exists(os.path.join(L, "assets", "ph", "m", GIMG[g])) else f10[g][0]["im"]
+                    rings.append((g, _n, gi, False))
+            ring = "".join(f'<button type="button" class="rn10{" se" if se else ""}" data-s="{k}"><i><img src="/assets/ph/m/{E(im)}" alt="" width="60" height="60" decoding="async"></i><span>{n}</span></button>' for k, n, im, se in rings)
+            sjs = json.dumps(SD, ensure_ascii=False).replace("</", "<\\/")
+            STJS = ('<script>(function(){var D=JSON.parse(document.getElementById("sd10").textContent),o,L,i,tm,y0;'
+                    'function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}'
+                    'function close(){clearTimeout(tm);if(o){o.remove();o=null;document.documentElement.style.overflow=""}}'
+                    'function show(n,dir){if(n<0)n=0;if(n>=L.length)return close();i=n;var x=L[i],w=o.querySelector(".sw");var im=el("img");im.src=x.im;im.alt="";'
+                    'var f=o.querySelector(".fr");f.innerHTML="";f.appendChild(im);if(dir){f.style.transition="none";f.style.transform="translateX("+(dir*30)+"%)";f.offsetWidth;f.style.transition="transform .25s ease";f.style.transform="none"}'
+                    'o.querySelector(".cpn b").textContent=x.t;o.querySelector(".cpn small").textContent=[x.d,x.v].filter(Boolean).join(" · ");o.querySelector(".cpn").href=x.u;'
+                    'o.querySelectorAll(".pg i").forEach(function(b,k){b.className=k<i?"dn":(k==i?"go":"")});'
+                    'if(L[i+1]){var p=new Image();p.src=L[i+1].im}clearTimeout(tm);tm=setTimeout(function(){show(i+1,1)},5000)}'
+                    'function open(k){L=D[k];if(!L||!L.length)return;o=el("div","sv10");o.innerHTML=\'<div class="pg">\'+L.map(function(){return"<i></i>"}).join("")+\'</div><button type="button" class="xc" aria-label="閉じる">×</button><div class="fr"></div><div class="sw"><span class="lt"></span><span class="rt"></span></div><a class="cpn"><b></b><small></small></a>\';'
+                    'document.body.appendChild(o);document.documentElement.style.overflow="hidden";'
+                    'o.querySelector(".xc").onclick=close;o.querySelector(".lt").onclick=function(){show(i-1,-1)};o.querySelector(".rt").onclick=function(){show(i+1,1)};'
+                    'o.addEventListener("touchstart",function(e){y0=e.touches[0].clientY},{passive:true});o.addEventListener("touchend",function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>80)close();y0=null});'
+                    'show(0,0)}'
+                    'document.querySelectorAll("#h10 .rn10").forEach(function(b){b.addEventListener("click",function(){open(b.dataset.s)})})})()</script>')
             more = "".join(f'<a class="mo10" data-g="{g}" href="/odekake?g={",".join(GK[g])}">{dict((t[2], t[1]) for t in T10 if t[2])[g]}をもっと見る ›</a>' for g in f10 if f10[g])
             h10 = (f'<div id="h10"><div class="tp10"><a class="lg10" href="/">TOWN <b>NOTE</b></a><span class="ar10">{region}</span>'
-                   f'<a class="sp10" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>どこへ行く？<small>{region} · いつでも</small></span></a>'
-                   f'<div class="ct10">{chips}</div></div><div class="fd10">{"".join(cd10(g, x) for g, x in feed)}{more}<a class="mo10 all" href="/odekake">おでかけをすべて見る ›</a></div>'
+                   f'</div><div class="sk10"><a class="sp10" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>どこへ行く？<small>{region} · いつでも</small></span></a>'
+                   f'<div class="st10">{ring}</div><div class="ct10">{chips}</div></div><script type="application/json" id="sd10">{sjs}</script>{STJS}<div class="fd10">{"".join(cd10(g, x) for g, x in feed)}{more}<a class="mo10 all" href="/odekake">おでかけをすべて見る ›</a></div>'
                    '<script>(function(){var r=document.getElementById("h10");r.querySelectorAll("button.ch10").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k;r.querySelectorAll("button.ch10").forEach(function(x){x.classList.toggle("on",x===b)});'
                    'r.querySelectorAll(".cd10").forEach(function(c){c.style.display=(k=="all"||c.dataset.g==k)?"":"none"});r.querySelectorAll(".mo10").forEach(function(m){m.style.display=(k=="all"?m.classList.contains("all"):m.dataset.g==k)?"":"none"});window.scrollTo({top:0})})})})()</script></div>')
         except Exception as _e10:

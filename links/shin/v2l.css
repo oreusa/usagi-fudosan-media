@@ -873,3 +873,50 @@ html.h10 .cd10 b{display:block;font-size:15.5px;font-weight:600;margin-top:11px;
 html.h10 .cd10 small{display:block;font-size:14px;color:#717171;margin-top:2px}
 html.h10 .mo10{display:none;text-align:center;padding:14px;border:1px solid #222;border-radius:10px;font-size:15px;font-weight:600;color:#222;text-decoration:none}
 html.h10 .mo10.all{display:block}
+/* 12/19 5:00 手本 home11 ガラス（owner「透明感あるようなガラスのような仕様」）：配置は home10 のまま見た目だけ。ロゴは流れる・検索とタブだけ貼り付く */
+html.h10 body.v2h{background:#eef3f6 radial-gradient(120% 60% at 10% 0%,#dbe9f4 0%,transparent 60%),radial-gradient(90% 50% at 100% 30%,#f3e6dc 0%,transparent 60%),radial-gradient(90% 60% at 0% 80%,#e3efe6 0%,transparent 60%)!important;background-attachment:fixed!important;min-height:100vh}
+html.h10 .tp10{position:static!important;background:none!important;box-shadow:none!important;margin:0!important;padding:12px 0 0!important;display:flex!important;justify-content:space-between;align-items:center}
+html.h10 .lg10{font-size:13px;letter-spacing:.32em;padding:4px 2px 6px}
+html.h10 .sk10{position:sticky;top:0;z-index:20;padding:8px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+html.h10 .sp10,html.h10 .ch10,html.h10 .cd10 .bg,html.h10 .cd10 .hr,html.h10 .cd10 .cp,html.h10 body.v2h .nav{background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(30,50,70,.10)!important}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+html.h10 .sp10,html.h10 .ch10,html.h10 .cd10 .cp,html.h10 body.v2h .nav{background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+html.h10 .cd10 .cp{background:rgba(255,255,255,.55)!important}
+html.h10 .cd10 .bg,html.h10 .cd10 .hr{background:rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}}
+html.h10 .sp10{margin-top:0!important;height:50px!important;border-radius:25px!important;padding:0 18px!important}
+html.h10 .ct10{gap:8px!important;padding:10px 0 0!important}
+html.h10 .ch10{flex-direction:row!important;gap:7px!important;height:40px;padding:0 14px 0 4px!important;border-radius:20px;font-size:13px!important;font-weight:500;color:#1d1d1f!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(30,50,70,.10)!important}
+html.h10 .ch10.on{background:rgba(29,29,31,.82)!important;color:#fff!important;border-color:rgba(255,255,255,.2)!important;font-weight:600}
+html.h10 .ch10 i{width:32px!important;height:32px!important}
+html.h10 .fd10{padding:8px 0 120px!important;gap:18px!important}
+html.h10 .cd10{border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(30,50,70,.16)}
+html.h10 .cd10 .im{aspect-ratio:4/5!important;border-radius:24px!important}
+html.h10 .cd10 .bg{color:#fff!important;padding:6px 12px!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html.h10 .cd10 .hr{right:12px!important;top:12px!important;width:38px!important;height:38px!important;border-radius:50%!important}
+html.h10 .cd10 .hr svg{width:20px!important;height:20px!important}html.h10 .cd10 .hr path{fill:none!important;stroke:#fff!important}html.h10 .cd10 .hr.on path{fill:#fff!important}
+html.h10 .cd10 .cp{position:absolute;left:10px;right:10px;bottom:10px;border-radius:18px;padding:12px 16px}
+html.h10 .cd10 .cp b{margin:0!important;font-size:15.5px;color:#1d1d1f}html.h10 .cd10 .cp small{font-size:13px!important;color:#515154!important}
+html.h10 .mo10{background:rgba(255,255,255,.55);border-color:rgba(29,29,31,.5)!important;border-radius:20px!important}
+html.h10 body.v2h .nav{left:16px!important;right:16px!important;bottom:18px!important;height:62px!important;border-radius:31px!important;width:auto!important;padding-bottom:0!important}
+/* 12/19 5:00 ストーリーの輪（60px・虹色2.5px・季節は3.5pxで太字）と全画面のストーリー（5秒・左右で前後・下へ払って閉じる・板で1件へ） */
+html.h10 .st10{display:flex;gap:14px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}html.h10 .st10::-webkit-scrollbar{display:none}
+html.h10 .rn10{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#1d1d1f;cursor:pointer;width:68px}
+html.h10 .rn10 i{display:block;width:66px;height:66px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+html.h10 .rn10.se i{padding:3.5px}
+html.h10 .rn10 img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block}
+html.h10 .rn10 span{max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.h10 .rn10.se span{font-weight:700}
+html.h10 .sk10 .ct10{padding-top:8px!important}
+.sv10{position:fixed;inset:0;z-index:1000;background:#000;overflow:hidden;touch-action:pan-x}
+.sv10 .fr{position:absolute;inset:0}.sv10 .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.sv10 .pg{position:absolute;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));display:flex;gap:4px;z-index:3}
+.sv10 .pg i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+.sv10 .pg i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.sv10 .pg i.dn::after{transform:none}.sv10 .pg i.go::after{animation:sv10 5s linear forwards}
+@keyframes sv10{to{transform:none}}
+.sv10 .xc{position:absolute;right:8px;top:calc(max(10px,env(safe-area-inset-top)) + 8px);z-index:4;width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.sv10 .sw{position:absolute;inset:0;display:flex;z-index:2}.sv10 .sw span{flex:1}.sv10 .sw .lt{flex:0 0 35%}
+.sv10 .cpn{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;border-radius:20px;padding:14px 18px;color:#1d1d1f;text-decoration:none;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(0,0,0,.2)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sv10 .cpn{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}}
+.sv10 .cpn b{display:block;font-size:17px;font-weight:700}.sv10 .cpn small{display:block;font-size:13px;color:#3a3a3c;margin-top:3px}
+html.h10 .sk10{background:rgba(238,243,246,.9)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.h10 .sk10{background:rgba(238,243,246,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}}
