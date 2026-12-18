@@ -67,11 +67,18 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  +'<a class="mq" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>行きたい所・お店・街の名前</a>'
  +'<a class="ft" href="/odekake">'+(P.od?'<img src="'+P.od+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+'<span class="l"><b>おでかけ</b><small>'+(J.now?"いま開いている "+J.now+"件":"いま開いている所")+'</small></span></a>'
  +'<div class="dy"><a href="/odekake?c=today"><b>今日</b></a><a href="/odekake?c=tom"><b>明日</b></a><a href="/odekake?c=we"><b>今週末</b> '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end"><b>終了間近</b></a></div>';
- var S=[];if(Y(1101,228))S.push(R("/odekake?g=light","イルミネーション",J.light?J.light+"か所":""));S.push(R("/odekake?c=we,free","今週末・無料",J.we_free?J.we_free+"件":""));
- if(Y(1101,1225))S.push(R("/christmas","クリスマス","12/25まで"));if(Y(1201,110))S.push(R("/hatsuuri","初売り・福袋","1/1から"));if(Y(1001,1210))S.push(R("/koyo","紅葉",""));
- S.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":""));if(ME)S.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
- S.push(R("/okaimono","日用品の値段",J.okaimono?J.okaimono+"品":""));
- h+='<div class="sc7"><p class="ey">'+(m>=11||m<=2?"この冬・お店":"いま・お店")+'</p><div class="li">'+S.join("")+"</div></div>"
+ /* 12/18 21:20 owner「ちゃんとジャンル分けないと意味わかんない」→ 段を「ジャンル」「お店・買い物」「家と土地」に分け、ジャンルは色の点と件数（menu.json "g"＝/odekake の段と同じ数） */
+ var G=J.g||{},GN=function(k){return G[k]?G[k]+"件":""},D=function(c){return'<i class="gd" style="background:'+c+'"></i>'};
+ var RG=function(h,c,t,s){return'<a href="'+h+'">'+D(c)+"<b>"+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</a>"};
+ var S=[];S.push(RG("/odekake?g=art","#6b5ca5","アート・展示",GN("art")));if(Y(1101,228))S.push(RG("/odekake?g=light","#c99a2e","光・イルミ",GN("light")||(J.light?J.light+"か所":"")));
+ if(Y(1101,1225))S.push(RG("/christmas","#8c2f39","クリスマス","12/25まで"));if(Y(1001,1210))S.push(RG("/koyo","#b4532a","紅葉",""));
+ S.push(RG("/odekake?g=spot","#2f6b4f","名所・おでかけ",GN("spot")));S.push(RG("/odekake?g=play","#2b7a9e","遊ぶ",GN("play")));if((G.animal||0)>=3)S.push(RG("/odekake?g=animal","#6f8f3a","動物",GN("animal")));
+ if((G.quest||0)>=3)S.push(RG("/odekake?g=quest","#a0527a","謎解き・体験",GN("quest")));if((G.fes||0)>=3)S.push(RG("/odekake?g=fes","#d0703c","祭り・催し",GN("fes")));
+ S.push(RG("/odekake?c=we,free","#7fa98a","今週末・無料",J.we_free?J.we_free+"件":""));
+ var M=[];M.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":""));if(ME)M.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
+ if(Y(1201,110))M.push(R("/hatsuuri","初売り・福袋","1/1から"));M.push(R("/okaimono","日用品の値段",J.okaimono?J.okaimono+"品":""));
+ h+='<div class="sc7"><p class="ey">ジャンル</p><div class="li g7">'+S.join("")+"</div></div>"
+ +'<div class="sc7"><p class="ey">お店・買い物</p><div class="li">'+M.join("")+"</div></div>"
  +'<div class="sc7"><p class="ey">家と土地</p><div class="li">'+R("/fudosan-list","家と土地の値段",J.towns?J.towns+"の街":"")+R("/ikura","実家・家を売る","街の相場")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","市ごと")+"</div></div>"
  +'<div class="fo"><a href="/tomari">泊まり</a><a href="/furusato">ふるさと納税</a><a href="/about">このサイトについて</a></div></div>';
  sheet(h);sh.classList.add("mnu");sh.scrollTop=0;var nv=$$(".nav a"),was=nv.filter(function(x){return x.classList.contains("on")});nv.forEach(function(x){x.classList.toggle("on",x.dataset.n==="menu")});
