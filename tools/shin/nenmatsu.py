@@ -193,7 +193,10 @@ def _md(t, today):
         m, dd = int(m), int(dd); y = today.year + (1 if m < 6 and today.month >= 6 else 0)
         try: return datetime.date(y, m, dd).isoformat()
         except ValueError: return ""
-    return d(*mm[0]), d(*mm[-1])
+    s0, e0 = d(*mm[0]), d(*mm[-1])
+    if s0 and e0 and e0 < s0:  # 12/17 「一部企画12/25まで、紙芝居は12/19・20」が「12/25〜12/19」になっていた。並びが逆の時は期間として読まない（いちばん遅い日だけ）
+        return "", max(d(*x) for x in mm if d(*x))
+    return s0, e0
 
 
 def christmas(path, region, today=None):

@@ -15,7 +15,7 @@ E = html.escape
 CITY = {
     "丹波市": ("tamba", "兵庫県", 160, "4/5"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", None, None), "四條畷市": ("shijonawate", "大阪府", None, None), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
    
-    "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 100, "4/5"), "神戸市": ("kobe", "兵庫県", None, None),
+    "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 50, "4/5"), "神戸市": ("kobe", "兵庫県", None, None),
     "奈良市": ("nara", "奈良県", 30, "1/2"), "姫路市": ("himeji", "兵庫県", 50, "1/3"), "尼崎市": ("amagasaki", "兵庫県", 50, "2/3"),
     "和歌山市": ("wakayama", "和歌山県", 50, "2/3"), "豊中市": ("toyonaka", "大阪府", 40, None), "高槻市": ("takatsuki", "大阪府", 45, None),
     "枚方市": ("hirakata", "大阪府", 20, None), "八尾市": ("yao", "大阪府", 40, None), "加古川市": ("kakogawa", "兵庫県", 25, "1/5"),
@@ -26,7 +26,7 @@ CITY = {
 }
 END = ("受付停止", "受付終了")
 # 11/28 夜の見直し：順位は「その市のだれでも使える主な制度」の上限。地区だけの別の制度は順位に入れず、市の行に小さく併記（公式で月が確かめた物だけ）
-EXTRA = {"大阪市": ("決まった地区（重点対策地区）の狭い道に面した古い木造は、別の制度で戸建上限170万円", "https://www.city.osaka.lg.jp/toshiseibi/page/0000531835.html")}
+EXTRA = {"東大阪市": ("上限は1棟50万円。世帯の月収（計算後）21.4万円以下で預貯金と有価証券が合わせて1,000万円以下の個人は上限100万円。延床面積×12,000円も上限になる", "https://www.city.higashiosaka.lg.jp/0000022525.html"), "大阪市": ("決まった地区（重点対策地区）の狭い道に面した古い木造は、別の制度で戸建上限170万円", "https://www.city.osaka.lg.jp/toshiseibi/page/0000531835.html")}
 
 
 def load():
@@ -127,7 +127,7 @@ def page(base, city, rows, date, others):
              ("工事が終わったら報告して、補助を受け取る", "報告の期限があります。")]
     jun = ('<section id="tejun" class="ps" style="--c:#4F7BA8"><h2>補助を使う時の順番</h2><ol class="kt-st">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
            + f'</ol><p class="kt-n">順番や書類は市ごとに違います。{E(city)}の手続きは、上の公式ページでご確認ください。</p>'
-           + f'<a class="kt-b" href="/moushikomi?lite=1&amp;want=%E8%A7%A3%E4%BD%93%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%8A&amp;memo={quote(city + " 申請に使う見積り")}&amp;pl={quote(pref + city)}" data-k="見積りを相談｜順番の下">申請に使う見積りを、無料で頼む</a><p class="kt-n" style="text-align:center">無料・書くのは4つだけ・見積りだけでも大丈夫です</p></section>')
+           + f'<a class="kt-b" href="/moushikomi?lite=1&amp;want=%E8%A7%A3%E4%BD%93%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%8A&amp;memo={quote(city + " 申請に使う見積り")}&amp;pl={quote(pref + city)}" data-k="見積りを相談｜順番の下">申請に使う見積りを、無料で頼む</a><p class="kt-n" style="text-align:center">無料・書くのは3つだけ・見積りだけでも大丈夫です</p></section>')
     same = [c for c in others if CITY[c][1] == pref and c != city]; rest = [c for c in others if CITY[c][1] != pref]
     _rk = sorted([CITY[c][2] for c in others if CITY[c][2]], reverse=True)
     _pos = (f'{E(city)}の上限{cap}万円は、関西{len(_rk)}市の中で{_rk.index(cap) + 1}位です。' if cap else '')

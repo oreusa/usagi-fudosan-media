@@ -92,8 +92,16 @@ def std(seg, rv, ac):
     elif seg == "hatsuuri":
         ryo_l = "福袋"
         h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")
-        x = re.match(r"\s*(\d{1,2}/\d{1,2})[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
-        itsu, jikan = (x.group(1) + "から", x.group(2)) if x else (h, "")
+        x = re.match(r"\s*(\d{1,2}/\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
+        itsu, jikan = (x.group(1) + "から", x.group(3)) if x else (h, "")
+        # 12/18 手本スレッドの確かめ：「1/3・4限定福袋受付」が日付 1/3・時間「・4限定福袋受付」になっていた → 日の並び（・4）は日付の側に、
+        # 残りに時刻（H:MM）が無ければ時間の欄には出さない（「何時から」が分からないのに時間に見える）
+        if x and x.group(2):
+            ds = [x.group(1)] + [d if "/" in d else x.group(1).split("/")[0] + "/" + d for d in x.group(2).strip("・").split("・")]
+            itsu = "・".join(ds)
+        if x and not re.search(r"\d{1,2}:\d\d", jikan or ""):
+            if jikan: itsu = f"{itsu}（{re.split(r'[。]', jikan)[0][:24]}）"
+            jikan = ""
         # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
         if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
         # 12/11 初売りの欄が「未確認」の店が8割（年始の営業時間だけ分かっている）→「いつ・時間：まだ確かめられていない」と出て空に見えた。
@@ -111,6 +119,7 @@ def std(seg, rv, ac):
     if not yoyaku:
         y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
         yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
+    if seg == "hatsuuri" and yoyaku and ryo and yoyaku in ryo: yoyaku = ""  # 12/18 手本 recheck6：柏高島屋の予約の欄が福袋の欄と同じ文 → 福袋の欄だけに
     if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
         ryo = clause(allv, r"無料|自由参拝")
         if ryo and ryo in jikan: ryo = ""  # 時間の欄と同じ文なら料金には書かない

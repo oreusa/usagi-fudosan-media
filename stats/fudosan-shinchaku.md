@@ -1,9 +1,10 @@
-# 不動産リストの新着の候補（2026-12-17・22ページを見た）
+# 不動産リストの新着の候補（2026-12-18・22ページを見た）
 
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（34件）
+## 候補（35件）
+- 2026-12-18｜Osaka Metro ニュース｜[dekiru] 今里筋線開業20周年を記念して、今里筋線車両風ラッピング自販機が今里駅に登場！｜https://subway.osakametro.co.jp/news/news/other/20261218_r8_wrapping_jihanki.php
 - 2026-12-17｜大阪市｜[seido] 2026年12月17日 港区役所協働まちづくり推進課 業務委託公募型比較見積案件について【防犯カメラ（街頭用）（港区役所）取外し及び取付け業務】｜https://www.city.osaka.lg.jp/minato/page/0000694738.html
 - 2026-12-16｜奈良県｜[seido] 令和７年国勢調査 人口等基本集計 奈良県結果｜https://www.pref.nara.lg.jp/n003/p149092.html
 - 2026-12-16｜Osaka Metro ニュース｜[dekiru] 今里筋線開業20周年イベントで新商品を販売します！｜https://subway.osakametro.co.jp/news/news/other/20261216_r8_20th_goods.php
@@ -43,5 +44,4 @@
 - 国土交通省 報道発表
 
 ## 開けなかったページ（続けば PAGES のアドレスを直す）
-- 国税庁 https://www.nta.go.jp/（HTTPError）
 - 近鉄 ニュース https://www.kintetsu.co.jp/news/（HTTPError）

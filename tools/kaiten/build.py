@@ -24,6 +24,7 @@ def _pubd(d):
 
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"^[\s］\]）)」』】〕、。，,・:：;；]+", "", v)   # 12/17 夜 C-2：「］11:00〜20:00」「］東京都中央区」＝頭に残った閉じかっこ・句読点を外す
+    if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"＜[^＞]{1,20}＞|【アクセス】|〒\d{3}[-－‐]\d{4}\s*|^\d{3}[-－‐]\d{4}\s+", "", re.sub(r"^[\s＞>｜|]+", "", v)).replace("・｜", "・")   # 12/17 owner「絶対記載間違いはだめ」：頭の「＞」「｜」・〒番号・＜兵庫県 神戸市＞の見出し・【アクセス】を出さない
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v).replace("\u208b", "-")   # 12/12 絵文字（📢）は落とす・下つきの「₋」は「-」
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
         _d = 0
@@ -69,6 +70,7 @@ for _k, _g in _du.items():
         if _keep:
             for x in _g:
                 if x.get("src") == "prtimes" and (re.fullmatch(r"(総合|新|旗艦|本|直営)?店舗?|総合店|ショップ|ストア", x.get("n", "").strip()) or any(x.get("n", "") in k.get("n", "") for k in _keep)): _drop.add(id(x))
+_DROPPED = [x for x in items if id(x) in _drop]
 items = [x for x in items if id(x) not in _drop]
 # 12/12 23時 Gemini の目：URL が違っても、同じ日に手の行の店名（空白を外す）が自動の行の題に入っていれば自動の行を落とす。
 # 名前が「総合店」などふつうの言葉だけの自動の行は、題の「」から店らしい名前を拾い直す。開店でない発表（リニューアルだけ）は落とす
@@ -82,6 +84,7 @@ def _autobad(x):
     if any(m and len(m) >= 4 and m in pt for m in _man.get(x.get("d"), [])): return True
     if "リニューアル" in pt and not re.search(r"オープン|開店|出店|開業|OPEN", pt): return True
     return False
+_DROPPED += [x for x in items if _autobad(x)]
 items = [x for x in items if not _autobad(x)]
 # 12/16 関西の外の店（岩手のサロンが西宮に化けた等）を落とす：tools/kaiten/chiiki_out.json（名前と日付）
 _cout = {tuple(a) for a in json.load(open(os.path.join(HERE, "chiiki_out.json"), encoding="utf-8")).get("items", [])}
@@ -109,7 +112,7 @@ def bucket(x, t=TODAY):
 
 live = [x for x in items if bucket(x)]
 # 12/13 投稿スレッドの気づき：上海の店（ちいかわベーカリー 上海旗艦店）が大阪の1店ページになっていた → 海外の店は外す
-_KAIGAI = re.compile(r"(上海|北京|台北|香港|ソウル|シンガポール|バンコク|ニューヨーク|ロンドン|ロサンゼルス)[^\\s　]{0,6}(店|旗艦店|号店)|(中国|台湾|韓国|海外)・?[^、。\\s]{0,6}(にやってくる|に上陸|にオープン|で開業)")
+_KAIGAI = re.compile(r"(上海|北京|台北|香港|ソウル|シンガポール|バンコク|ニューヨーク|ロンドン|ロサンゼルス|パリ|クアラルンプール|ホーチミン|ハノイ|ジャカルタ|マニラ|ドバイ|シドニー|ハワイ|ホノルル)[^\\s　]{0,6}(店|旗艦店|号店)|(中国|台湾|韓国|海外|マレーシア|タイ|ベトナム|インドネシア|フィリピン|シンガポール|アメリカ|米国|フランス|イギリス|英国|オーストラリア|カナダ|ドバイ|UAE|香港)・?[^、。\\s]{0,6}(にやってくる|に上陸|にオープン|で開業|に初出店|へ初出店|に出店|へ進出|に進出)|海外(初|[0-9０-９]+号)")
 live = [x for x in live if not _KAIGAI.search((x.get('n') or '') + ' ' + (x.get('pt') or ''))]
 # 12/13 夜の Google調べ：同じ発表・同じ日・同じ番地の店が2行（「飯汁魚でお腹いっぱいの幸せ」＝ブランドの言葉と、本当の店名「みつぼしや アリオ八尾店」）
 # → 1つにまとめる。店名らしい方（「店」を含む・場所が長い）を残す。1つの発表で別の場所の店が同じ日に開く時は番地が違うので残る
@@ -150,7 +153,7 @@ GEN = [  # (名前, 目印の絵, 言葉)
     ("車・家電", "car", r"自動車|バイク|タイヤ|カー用品|家電|電機|ヤマダデンキ|ビックカメラ|ヨドバシ|エディオン|ケーズデンキ|ジョーシン|アップガレージ|ナップス|ライダース"),
     ("施設", "bldg", r"モール|ショッピングセンター|SC|駅ビル|百貨店|商業施設|ルミネ|パルコ|PARCO|ららぽーと|アウトレット|ビル"),
 ]
-STRONG = [("その他", "shop", r"コインランドリー|ランドリー|WASH|介護|デイサービス|老人ホーム|グループホーム|サービス付き高齢者|保育園|こども園|学童"),  # 12/17 夜 C-2：ホテル一体型のコインランドリーが「泊まる」・介護の施設が「スーパー」
+STRONG = [("くらし", "shop", r"コインランドリー|ランドリー|WASH|介護|デイサービス|老人ホーム|グループホーム|サービス付き高齢者|保育園|こども園|学童"),  # 12/17 夜 C-2：ホテル一体型のコインランドリーが「泊まる」・介護の施設が「スーパー」
           ("美容・からだ", "spark", r"LifeFit|chocoZAP|チョコザップ|エニタイム|ANYTIME|カーブス|RIZAP|ライザップ|ジム|フィットネス"),
           ("遊び・体験", "star", r"タイトー|TAITO|ゲーセン|ラウンドワン|ROUND1|アニタッチ|スキー場|スノーパーク|ふれあい"),
           ("スーパー・コンビニ", "cart", r"リカーマウンテン|リカー|酒販|酒のやまや|カクヤス"),
@@ -184,6 +187,8 @@ def genre(x):
     # 12/17 PC の目視：ジム・ゲーセン・買取・酒の店が「その他」、スキー場が「泊まる」→ 名前で強く決まる物を先に
     for nm, ic, w in STRONG:
         if re.search(w, x["n"]): return nm, ic
+    # 12/17 v2 の一覧づくりで：介護付き老人ホーム「ベストライフ大阪平野」が名前の「ライフ」でスーパーになっていた → 紹介文の介護・保育を先に
+    if re.search(STRONG[0][2], x.get("pt", "")): return STRONG[0][0], STRONG[0][1]
     t = x["n"] + " " + x.get("pt", "")
     # 12/13 夜の Google調べ：「フレンチ系メンズ」の服の店が「ごはん」（フレンチ）になっていた → 服の言葉が先
     if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|セットアップ|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t):
@@ -198,7 +203,7 @@ def genre(x):
 
 
 LBL = {"カフェ": "CAFE", "パン・スイーツ": "SWEETS", "ごはん": "FOOD", "スーパー・コンビニ": "MARKET", "ドラッグ・薬": "DRUG",
-       "服・雑貨": "SHOP", "美容・からだ": "BEAUTY", "遊び・体験": "PLAY", "泊まる": "HOTEL", "車・家電": "CAR", "施設": "MALL", "その他": "SHOP"}
+       "服・雑貨": "SHOP", "美容・からだ": "BEAUTY", "遊び・体験": "PLAY", "泊まる": "HOTEL", "車・家電": "CAR", "施設": "MALL", "くらし": "LIFE", "その他": "SHOP"}
 # おでかけのカード（assets/cardmark.js）と同じ府県の色
 PCM = {"大阪": "#B97A62", "京都": "#8A7495", "兵庫": "#4F6681", "奈良": "#6F8C68", "滋賀": "#5F8F98", "和歌山": "#C4925A",
        "東京": "#4F86C6", "群馬": "#9C7BB8", "栃木": "#D2697E", "千葉": "#D9775A", "埼玉": "#E09A3E", "神奈川": "#3FA3B5", "茨城": "#5FA06A"}
@@ -218,7 +223,7 @@ def hatsu(x):
     t = m.group(0)
     # 12/17 PC の目視：札「して千葉県初」＝前のひらがなまで拾っていた → 地名の前のひらがなを外す
     if m.group(1):
-        g = re.sub(r"^[ぁ-んー]+", "", m.group(1))
+        g = re.sub(r"^[ぁ-んァ-ンー]{1,2}(?=(関西|近畿|日本|国内|大阪|京都|兵庫|神戸|奈良|滋賀|和歌山|.{1,3}[府県市]$))|^[ぁ-んー]+", "", m.group(1))
         if not g: return "初出店"
         t = t.replace(m.group(1), g, 1)
     return t if len(t) <= 6 else (g + "初" if m.group(1) else "初出店")
@@ -323,7 +328,7 @@ def card(x):
             '</div></div></article>')
 
 
-GENS = [g for g, _, _ in GEN] + ["その他"]
+GENS = [g for g, _, _ in GEN] + ["くらし", "その他"]
 gcount = {}
 for x in live:
     gcount[genre(x)[0]] = gcount.get(genre(x)[0], 0) + 1
@@ -428,7 +433,7 @@ TOP = ('<div class="kbar"><div class="seg" role="group" aria-label="見るもの
        + "".join(f'<button type="button" data-p="{p}" aria-pressed="false">{p}<small></small></button>' for p in PREFS)
        + '<button type="button" data-p="♡" aria-pressed="false">♡ 保存<small id="n-fav"></small></button></div></div>'
        '<div class="kbar2"><div class="row" id="kgen" role="group" aria-label="ジャンル"><button type="button" data-g="" aria-pressed="true">ぜんぶ</button>'
-       + "".join(f'<button type="button" data-g="{g}" aria-pressed="false">{svg(ic)}{g}</button>' for g, ic, _ in GEN + [("その他", "shop", "")] if gcount.get(g))
+       + "".join(f'<button type="button" data-g="{g}" aria-pressed="false">{svg(ic)}{g}</button>' for g, ic, _ in GEN + [("くらし", "shop", ""), ("その他", "shop", "")] if gcount.get(g))
        + '</div><label class="sch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
        '<input id="kq" type="search" placeholder="お店・駅・街の名前で探す" enterkeyhint="search" autocomplete="off"></label></div>'
        '<p class="sum" id="ksum"></p>'
@@ -843,7 +848,7 @@ def shosai(n, d=""):
     if k in _SHOSAI:
         return _SHOSAI[k]
     for a, b in _SHOSAI.items():
-        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3]):
+        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
             return b
     return {}
 
@@ -892,6 +897,15 @@ def store_page(x, shell, near):
     city = (re.match(r"(.{1,6}?[市区町村])", pl2) or [None, ""])[1] if pl2 else ""
     area = city if city.startswith(x["p"]) else PF + city
     q = urllib.parse.quote(re.sub(r"（.*?）|「|」", " ", x["n"]) + " " + (pl2 or x["p"]))
+    # 12/17 夜【夜 HP見た】地図の行き先が違う店（OWNDAYS 下北沢＝閉店した旧店・Anker＝八重洲のミッドタウン・三軒茶屋＝駅の案内が混入）→ 番地まで分かる店は「住所（建物）＋店名」で、駅の案内・階・かっこは外す
+    _ad = re.sub(r"[（(][^（）()]{0,30}[）)]", "", pl2 or "")
+    _ad = re.sub(r"・?[^・]{0,20}(駅|線)[^・]{0,20}徒歩\d+分|・?[^・]{0,16}駅直結", "", _ad)
+    _ad = re.sub(r"\s*(地下)?\d+階|\s*B?\d+F\b", "", _ad.split("・")[0].split("、")[0]).strip("・ 〜~")   # 「・」の後（駅・出口の案内）は地図の検索に入れない
+    _mlab = "地図アプリで開く"
+    if re.search(r"\d", _ad):   # 番地（2-4-7・前田17・五丁目）まで分かる → 住所で探す
+        q = urllib.parse.quote(PF + _ad + " " + re.sub(r"（.*?）|「|」", " ", x["n"]).strip())
+    elif re.fullmatch(r"(.{1,4}?[都道府県])?.{1,8}?[市区町村郡]", _ad or ""):   # 12/17 owner「かなり危ない」：市までしか分からない店は店名で探すと同じ名前の別の店へ行く → 市の地図だけ・ボタンにそう書く
+        q = urllib.parse.quote(PF + _ad if not _ad.startswith(PF) else _ad); _mlab = "この辺りの地図（番地は未発表）"
     host = urllib.parse.urlparse(x["u"]).netloc.replace("www.", "")
     srcname = "PR TIMES（会社の発表）" if "prtimes" in host else ("ららぽーとの公式のお知らせ" if "mitsui-shopping-park" in host else host)
     lab = {"open": "開店", "pop": "期間限定", "close": "閉店"}[x["k"]]
@@ -947,7 +961,7 @@ def store_page(x, shell, near):
             '<dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"
             '<div class="sp-btn">'
             f'<a class="p" href="{E(x["u"])}" target="_blank" rel="noopener" data-k="1店｜公式の発表ボタン">公式の発表を見る ↗</a>'
-            f'<a class="s" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener" data-k="1店｜地図アプリ">地図アプリで開く</a>'
+            f'<a class="s" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener" data-k="1店｜地図アプリ">{_mlab}</a>'
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}の発表をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
@@ -980,7 +994,7 @@ def store_page(x, shell, near):
             body += '<ul class="sp-ls">'
             for y in _ys:
                 dy = datetime.date.fromisoformat(y["d"]); shown.add(id(y))
-                body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}</a></li>'
+                body += f'<li><a href="/kaiten/{slug(y)}" data-k="1店｜同じ建物・近く">{dy.month}/{dy.day} {E(y["n"])}{("（閉店）" if y.get("k") == "close" else "（開いた）") if dy < TODAY else ""}</a></li>'
             body += "</ul>"
         body += "</section>"
     mk, mu, mn = machi_nums(pl2)
@@ -1059,6 +1073,25 @@ os.makedirs(SPD, exist_ok=True)
 for f in os.listdir(SPD):  # 一覧から外れたお店の古いページは消す（同じ印は同じ中身で作り直す）
     if f.endswith(".html"):
         os.remove(os.path.join(SPD, f))
+# 12/17 22時 同じ店の2行をまとめると、落とした行の1店ページのアドレス（投稿・検索から来る）が消えていた（みつぼしや 20261223-a01b02）。
+# → 落とした行のアドレスには、残した行のページへ案内するだけの小さなページを置く（noindex・canonical は残した方）。
+def moved_pages(spd, kept):
+    n = 0
+    for x in _DROPPED:
+        try:
+            k = next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
+            if not k or slug(k) == slug(x): continue
+            to = "/kaiten/" + slug(k); nm = html.escape(k["n"])
+            open(os.path.join(spd, slug(x) + ".html"), "w", encoding="utf-8").write(
+                f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{nm}｜TOWN NOTE</title>'
+                f'<meta name="robots" content="noindex"><link rel="canonical" href="https://kansai.townnote.app{to}"><meta http-equiv="refresh" content="0;url={to}"></head>'
+                f'<body data-moved="1" style="font-family:sans-serif;padding:24px"><p>このお店のページは <a href="{to}">{nm}</a> にまとめました。</p></body></html>')
+            n += 1
+        except Exception:
+            pass
+    return n
+
+
 SHELL = open(os.environ.get("KAITEN_OUT") or os.path.join(ROOT, "links", "kaiten.html"), encoding="utf-8").read()
 made = []
 noidx = []  # 12/4 検索に出さない1店（サイトマップに入れない）
@@ -1073,6 +1106,7 @@ for x in SP:
         noidx.append(slug(x))
     else:
         made.append(slug(x))
+print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):

@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-18",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪急京都線の烏丸駅、1日の利用が1年で3,641人ふえました。",
+   "bad": [],
+   "warn": [],
+   "digest": "1df60754cd030bcd",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "心斎橋・心斎橋PARCO6階で「The Stellar Holiday Co.」がきょう12/18（金）スタート",
+   "bad": [],
+   "warn": [],
+   "digest": "5083c1c439477986",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "橿原市の中古一戸建て、昨年度の平均は1,484万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "d7883bf4af2670d3",
+   "x": false,
+   "th": true
+  },
+  "s1": {
+   "ok": true,
+   "time": "08:20",
+   "head": "ららぽーと和泉 3階（和泉市あゆみ野4-4-7）に、「Anker Store Select ららぽーと和泉」が12月24",
+   "bad": [],
+   "warn": [],
+   "digest": "aafac266477ddffb",
+   "x": true,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "滋賀・米原のスキー場「グランスノー奥伊吹」、12月17日（木）の朝で雪が70cm積もっています。",
+   "bad": [],
+   "warn": [],
+   "digest": "6e0af6b259bc603b",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "堺・泉ヶ丘に「タイトーFステーション ジョイパーク泉ヶ丘店」があす12/19（土）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "0a88ec7f4679e69d",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "加古川・ニッケパークタウン2階に「丸亀製麺 ニッケパークタウン加古川」がきょう12/18（金）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "d3b684b07b4ee6d7",
+   "x": true,
+   "th": false
+  },
+  "s2": {
+   "ok": true,
+   "time": "10:00",
+   "head": "大阪市北区角田町8-7に、「SLEEPY TOFU」が1月1日（金）にオープンします。",
+   "bad": [],
+   "warn": [],
+   "digest": "44e46f1af02f99ac",
+   "x": true,
+   "th": true
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "堺市南区に、「タイトーFステーション ジョイパーク泉ヶ丘店」があす12月19日（土）にできます。",
+   "bad": [],
+   "warn": [],
+   "digest": "453a078f5f0a92b9",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "八幡・八幡南山に「マクドナルド 八幡南山店」が12/23（水）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "443435769242664d",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "尼崎のあまがさきキューズモール3階、「手芸の丸十」があさって12月20日（日）で閉店します。",
+   "bad": [],
+   "warn": [],
+   "digest": "4fd850844462b5df",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "和歌山県の北山村は、和歌山県のほかの市や町と、どこも接していません。",
+   "bad": [],
+   "warn": [],
+   "digest": "ffb29bbda41d9331",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "京都の八幡市に、「マクドナルド 八幡南山店」が12月23日（水）にできる予定です。",
+   "bad": [],
+   "warn": [],
+   "digest": "4db8b603d102dba5",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "住之江・粉浜西に「ケンタッキーフライドチキン 玉出南港通り店」が12/30（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "d6984cb93b9b96ff",
+   "x": true,
+   "th": false
+  },
+  "n9": {
+   "ok": true,
+   "time": "20:00",
+   "head": "迷ったら、最初にやるのは「相場を知る」ことです。",
+   "bad": [],
+   "warn": [],
+   "digest": "851c0e7352fe1ba7",
+   "x": false,
+   "th": true
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "豊中市蛍池東町の商業地、1㎡38.4万円。1年で5.8%上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "7a6f62fa1ca108f6",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "米原・グランスノー奥伊吹、12/17（木）朝の積雪は70cm",
+   "bad": [],
+   "warn": [],
+   "digest": "f5a733043514ad94",
+   "x": true,
+   "th": false
+  }
+ }
+}
