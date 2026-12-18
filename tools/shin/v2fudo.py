@@ -621,10 +621,27 @@ def nf_split(s):
         if m.group(1) == "xg" or not ph:
             out.append("".join(ph + nf) + "</div>")
         else:
-            out.append("".join(ph) + '</div><div class="tl7">' + "".join(nf) + "</div>")
+            if 'data-l="kaiten"' in s[:6000]:  # 12/19 手本 glass ④：開店の文字の行は日付の札＋開店/閉店の札・5行まで＋もっと見る
+                nf = [_kt_row(c) for c in nf]
+                more = (f'<button type="button" class="tl7m" onclick="this.previousElementSibling.classList.add(\'op\');this.remove()">もっと見る（あと{len(nf) - 5}件）</button>' if len(nf) > 5 else "")
+                out.append("".join(ph) + f'</div><div class="tl7 kt{" lm" if more else ""}">' + "".join(nf) + "</div>" + more)
+            else:
+                out.append("".join(ph) + '</div><div class="tl7">' + "".join(nf) + "</div>")
         pos = j + 6
     out.append(s[pos:])
     return glass_wrap("".join(out))
+
+
+_KTR = re.compile(r'<p class="m k">(\d+)/(\d+)（(.)）(開店|閉店|期間限定)</p>')
+def _kt_row(c):
+    """開店の文字の行：「12/18（金）開店」→ 左に日付の札（18／金）・題の前に種類の札"""
+    m = _KTR.search(c)
+    if not m: return c
+    mo, d, w, k = m.groups()
+    cls = {"開店": "op", "閉店": "cl", "期間限定": "pu"}[k]
+    c = c.replace(m.group(0), "", 1)
+    c = re.sub(r'<h3>', f'<span class="kd7" aria-label="{mo}月{d}日"><i>{mo}月</i><b>{d}</b>{w}</span><span class="kk7 {cls}">{k}</span><h3>', c, 1)
+    return c
 
 
 _GW = re.compile(r'(<a class="c(?: [^"]*)?"[^>]*>)(<div class="ph([^"]*)">)((?:(?!<div|</div>).)*)</div>((?:(?!<a[ >]|</a>).)*)</a>', re.S)
@@ -636,4 +653,24 @@ def glass_wrap(s):
         if not rest.strip() or re.search(r'class="c[^"]*\b(nf|bars)\b', a): return m.group(0)
         if " pd" in f" {pc}": a = a.replace('class="c', 'class="c pd', 1) if ' pd' not in a else a
         return f'{a}{ph}{inner}<div class="cpx">{rest}</div></div></a>'
-    return _GW.sub(f, s)
+    s = _GW.sub(f, s)
+    if re.search(r'<body[^>]*data-l="(kau|okaimono)"', s):
+        s = _kau_glass(s)
+    return s
+
+
+_K1 = re.compile(r'(<a class="kf k1"[^>]*>(?:<p class="ey">[^<]*</p>)?<div class="ph[^"]*">)(<img [^>]*>)(<span class="bd">[^<]*</span>)?</div>(<div class="l">.*?</div>)<p class="m">[^<]*</p></a>', re.S)
+def _kau_glass(s):
+    """12/19 手本 glass ⑤：おかいもの。いちばん下がった1品は写真いっぱい・値段と −21% は写真の上のガラスの板（量と合計は行き先の店のページで見られるので外す）。
+    段の中のカードの「楽天の値段」は、同じ店ばかりの時は段の見出しの横に1回だけ"""
+    s = _K1.sub(lambda m: f'{m.group(1)}{m.group(2)}<div class="cpx k1p">{m.group(3) or ""}{m.group(4)}</div></div></a>', s, 1)
+    def sec(m):
+        b = m.group(0)
+        ws = re.findall(r'<p class="m"( title="[^"]*")?>(楽天|Yahoo!)の値段</p>', b)
+        if len(ws) < 2: return b
+        cn = {}
+        for _, x in ws: cn[x] = cn.get(x, 0) + 1
+        w = max(cn, key=cn.get)  # いちばん多い店を見出しの横に1回・ほかの店のカードは札を残す
+        b = re.sub(r'<p class="m"( title="[^"]*")?>' + re.escape(w) + r'の値段</p>', lambda x: f'<p class="m vh"{x.group(1) or ""}>{w}の値段</p>', b)
+        return re.sub(r'(<span class="more">)', f'<span class="sw7">{w}の値段</span>\\1', b, 1)
+    return re.sub(r'<section class="sec" data-g="[^"]*">.*?</section>', sec, s, flags=re.S)

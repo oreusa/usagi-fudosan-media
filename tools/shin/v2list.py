@@ -295,7 +295,7 @@ def kaiten(path, L, ver, region="関西"):
     done = sorted(sorted([c for c in C if "done" in c["f"]], key=lambda c: c["s"], reverse=True), key=lambda c: not c.get("img"))
     close = sorted([c for c in C if "close" in c["f"]], key=lambda c: c["s"])
     for c in wk + later: c["k"] = "wk" if c in wk else "later"
-    secs = [("wk", "今週オープン", wk), ("later", "これから開く", later), ("done", "この30日に開いた", done), ("close", "閉店のお知らせ", close)]
+    secs = [("wk", "今週オープン", wk), ("close", "閉店のお知らせ", close), ("later", "これから開く", later), ("done", "この30日に開いた", done)]  # 12/19 手本 glass ④：閉店を上の方に
     for k, _, cs in secs:
         for c in cs: c["k"] = k
     prefs = [p for p in PREF if any(c["p"] == p for c in C)] if region == "関西" else sorted({c["p"] for c in C}, key=lambda p: -sum(1 for c in C if c["p"] == p))
