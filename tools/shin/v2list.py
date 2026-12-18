@@ -498,7 +498,8 @@ def cover(path, L, ver, region, opath, kpath):
     # 12/18 11:20 手本「夜の写真が暗く重く透明感4」→ 昼（日本時間6〜16時）は、きょう開いている昼の催しの明るい写真を大きい1件に（夕方からは光）。どちらを見せるかは開いた時の時刻で（v2list.home6 の dt）
     _DAYNG = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp", "c1f5245d.webp", "6a480a83.webp"}  # c1f5245d 白くかすんだ海・6a480a83 菜の花（12月に春）
     _dayok = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _DAYNG and (top_b(x["im"]) or 0) >= 110
-    _hxd = next((x for x in now if x.get("im") in _HERO and _dayok(x)), None) or next((x for x in now if _dayok(x) and x.get("im") in set(_pj.get("hero_day", []) if isinstance(_pj, dict) else [])), None)
+    _soft = _pj.get("hero_soft", []) if isinstance(_pj, dict) else []  # 12/18 17:40 手本：大きい1件は光が柔らかく色の少ない写真（月が目で選んだ順）
+    _hxd = next((x for im in _soft for x in now if x.get("im") == im and phok(x)), None) or next((x for x in now if x.get("im") in _HERO and _dayok(x)), None) or next((x for x in now if _dayok(x) and x.get("im") in set(_pj.get("hero_day", []) if isinstance(_pj, dict) else [])), None)
     hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
     if _hx: used.add(_hx["o"]); uim.add(_hx["im"])
     wl = f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}"
@@ -612,7 +613,7 @@ def wb(t):
     out, prev = [], ""
     for c in t:
         kc_ = k(c)
-        if out and kc_ != prev and prev != "s" and kc_ != "s" and not (prev == "c" and kc_ == "h") and not c.isdigit(): out.append("<wbr>")  # 12/18 手本：「御堂筋イルミネーション/2026」と年だけ次の行 → 数字の前では折らない
+        if out and kc_ != prev and prev != "s" and kc_ != "s" and (prev == "h" or kc_ == "a" or prev == "a") and not c.isdigit(): out.append("<wbr>")  # 12/18 17:40 手本③：「横浜赤／レンガ倉庫」→ 漢字とカタカナの間では折らない（ひらがなの後・英字の前後・空白だけ＝文節に近い）  # 12/18 手本：「御堂筋イルミネーション/2026」と年だけ次の行 → 数字の前では折らない
         out.append(html.escape(c))
         if kc_ == "s": out.append("<wbr>")
         prev = kc_
@@ -768,8 +769,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         return f"{WDJ[e.weekday()]}曜まで" if (e - today).days <= 6 else md(e) + "まで"
     def eth(x):
         e = D(x["e"])
-        return (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" width="56" height="56" loading="lazy" decoding="async">' if phok(x)
-                else f'<span class="dtg"><b>{e.day}</b><small>{"きょう" if e == today else WDJ[e.weekday()]}</small></span>')
+        return (f'<span class="dtg"><b>{e.day}</b><small>{"きょう" if e == today else WDJ[e.weekday()]}</small></span>')
     s_end = (f'<section class="sec">{sh("もうすぐ終わる", "/odekake?c=end", f"{len(endl)}件")}<div class="ls">'
              + "".join(f'<a class="lr" href="/o/{x["o"]}" data-e="{x["e"]}">{eth(x)}<span class="t"><b>{E(x["t"])}</b><small>{E(basho(x))}</small></span><span class="pl">{E(endtag(x))}</span></a>' for x in er)
              + "</div></section>") if er else ""

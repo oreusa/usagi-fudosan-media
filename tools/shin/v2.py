@@ -303,6 +303,12 @@ def convert(path, L, rel, kind):
     rest = re.sub(r' style="[^"]*"', "", rest)
     _hi = re.search(r'<img src="/assets/ph/(?:m/)?([^"]+)"', ph.group(0)) if ph else None
     rest = relcards(rest, L, _hi.group(1) if _hi else "")
+    _seen_h2 = set()
+    def _dd(m):  # 12/18 17:40 手本⑥：「この街の数字」が2回出ていた → 同じ見出しの段は1回だけ
+        h = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if h in _seen_h2: return ""
+        _seen_h2.add(h); return m.group(0)
+    rest = re.sub(r'<section class="dsec"><h2>(.*?)</h2>.*?</section>', _dd, rest, flags=re.S)
 
     sd = f' data-s="{s.isoformat()}" data-e="{(e or s).isoformat()}" data-k="{kind}"' if s else ""
     hero = (f'<div class="hero">{re.sub(r"プレスリリース・ニュースリリース配信シェアNo\.1｜PR ?T[A-Z]*", "PR TIMES", ph.group(0)).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')  # 12/18 写真の出どころの名前が「プレスリリース・ニュースリリース配信シェアNo.1｜PR T」と切れていた
