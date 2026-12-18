@@ -4,11 +4,13 @@
 import sys, json, math, subprocess as sp, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 r, k, mode = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-C = json.load(open('/tmp/h19/fw/cfg.json'))[f'{r}-{k:02d}']
-base = f'/tmp/h19/{r}/p/s{k:02d}.mp4'; out = f'/tmp/h19/{r}/p/f{k:02d}.mp4'
+import os
+WD = os.environ.get('H', '/tmp/h19'); DP = os.environ.get('DP', 'h19')
+C = json.load(open(f'{WD}/fw/cfg.json'))[f'{r}-{k:02d}']
+base = f'{WD}/{r}/p/s{k:02d}.mp4'; out = f'{WD}/{r}/p/f{k:02d}.mp4'
 N = int(round(float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', base])) * FPS))
 HZ = C['hz']; WB = C.get('wb', HZ + 420)
-dep = cv2.imread(f"/home/user/usagi-fudosan-media/shots/pb3/depth/h19-{C['depth']}.png", cv2.IMREAD_UNCHANGED).astype(np.float32)
+dep = cv2.imread(f"/home/user/usagi-fudosan-media/shots/pb3/depth/{DP}-{C['depth']}.png", cv2.IMREAD_UNCHANGED).astype(np.float32)
 dep = cv2.resize(dep / max(dep.max(), 1), (W, H))
 sky_d = np.percentile(dep[:max(HZ - 100, 50)], 30)
 # 空に出せる所（手前の塔・人・柵の後ろには出さない）
@@ -25,11 +27,12 @@ PAL = {'gold': [(255, 196, 92), (255, 140, 40)], 'red': [(255, 70, 70), (255, 14
        'purple': [(190, 110, 255), (255, 150, 220)], 'silver': [(235, 240, 255), (180, 200, 255)]}
 G = 120.0  # px/s^2 (遠くの花火なので弱め)
 class Shell:
-    def __init__(s, t0, x, apex, R, typ, col, col2=None):
+    def __init__(s, t0, x, apex, R, typ, col, col2=None, lx=None, ly=None):
         s.t0, s.x, s.apex, s.R, s.typ = t0, x, apex, R, typ
+        s.lx = x if lx is None else lx; s.ly = HZ if ly is None else ly
         s.c1 = np.array(PAL[col][0], np.float32); s.c2 = np.array(PAL[col2 or col][1], np.float32)
-        s.tr = 1.0 + 0.25 * rng.random()  # 上がる時間
-        n = {'peony': 360, 'chrys': 320, 'willow': 240, 'ring': 150, 'double': 420, 'crackle': 280}[typ]
+        s.tr = (0.55 + 0.15 * rng.random()) if typ == 'mine' else (1.0 + 0.25 * rng.random())  # 上がる時間
+        n = {'peony': 360, 'chrys': 320, 'willow': 240, 'ring': 150, 'double': 420, 'crackle': 280, 'mine': 110}[typ]
         if typ == 'ring':
             a = np.linspace(0, 2 * math.pi, n, endpoint=False); tilt = rng.uniform(0.3, 0.9); rot = rng.uniform(0, math.pi)
             d = np.stack([np.cos(a), np.sin(a) * tilt], 1); cr, sr = math.cos(rot), math.sin(rot); d = d @ np.array([[cr, -sr], [sr, cr]])
@@ -40,8 +43,8 @@ class Shell:
         s.d = d.astype(np.float32); s.sp = sp_.astype(np.float32)
         s.inner = np.zeros(n, bool)
         if typ == 'double': s.inner[: n // 3] = True; s.sp[s.inner] *= 0.5
-        s.drag = {'willow': 0.6, 'chrys': 1.25, 'peony': 1.4, 'ring': 1.4, 'double': 1.4, 'crackle': 1.3}[typ]
-        s.life = {'willow': 3.6, 'chrys': 2.3, 'peony': 1.9, 'ring': 1.9, 'double': 2.1, 'crackle': 2.4}[typ] * (1 + 0.15 * rng.random(n)).astype(np.float32)
+        s.drag = {'mine': 1.6, 'willow': 0.6, 'chrys': 1.25, 'peony': 1.4, 'ring': 1.4, 'double': 1.4, 'crackle': 1.3}[typ]
+        s.life = {'mine': 1.3, 'willow': 3.6, 'chrys': 2.3, 'peony': 1.9, 'ring': 1.9, 'double': 2.1, 'crackle': 2.4}[typ] * (1 + 0.15 * rng.random(n)).astype(np.float32)
         # v0 so that radius at drag-limit ~= R
         s.v0 = R * 1.35 * s.drag
         s.ph = rng.random(n).astype(np.float32) * 6.28
@@ -54,20 +57,23 @@ class Shell:
         tt = t - s.t0
         if tt < 0: return
         if tt < s.tr:  # 打ち上げ：減速しながら上がる光の筋と火の粉
-            f = tt / s.tr; y = HZ - (HZ - s.apex) * (1 - (1 - f) ** 2); yp = HZ - (HZ - s.apex) * (1 - (1 - max(f - 0.06, 0)) ** 2)
+            def P(f):
+                g = 1 - (1 - f) ** 2
+                return s.lx + (s.x - s.lx) * g, s.ly - (s.ly - s.apex) * g
+            f = tt / s.tr; xh, y = P(f); xp, yp = P(max(f - 0.12, 0))
             wob = 2.0 * math.sin(tt * 23 + s.x)
-            cv2.line(L, (int(s.x + wob), int(y)), (int(s.x), int(yp + 30)), (150, 200, 255), 2, cv2.LINE_AA)
-            cv2.circle(L, (int(s.x + wob), int(y)), 3, (210, 235, 255), -1, cv2.LINE_AA)
+            cv2.line(L, (int(xh + wob), int(y)), (int(xp), int(yp)), (150, 200, 255), 2, cv2.LINE_AA)
+            cv2.circle(L, (int(xh + wob), int(y)), 3, (210, 235, 255), -1, cv2.LINE_AA)
             for j in range(6):
-                yy = y + 8 + j * 9 + rng.random() * 6
-                cv2.circle(L, (int(s.x + rng.normal(0, 2)), int(yy)), 1, (60, 120, 200), -1, cv2.LINE_AA)
+                q = P(max(f - 0.03 * (j + 1), 0))
+                cv2.circle(L, (int(q[0] + rng.normal(0, 2)), int(q[1] + rng.random() * 6)), 1, (60, 120, 200), -1, cv2.LINE_AA)
             return
         tau = tt - s.tr
         if tau < 0.12: flash.append((s.x, s.apex, (1 - tau / 0.12), s.c1, s.R))
         a = np.clip(1 - tau / s.life, 0, 1)
         if a.max() <= 0: return
         x, y = s.pos(tau)
-        trail = {'chrys': 0.32, 'willow': 0.7, 'peony': 0.12, 'ring': 0.1, 'double': 0.14, 'crackle': 0.16}[s.typ]
+        trail = {'mine': 0.18, 'chrys': 0.32, 'willow': 0.7, 'peony': 0.12, 'ring': 0.1, 'double': 0.14, 'crackle': 0.16}[s.typ]
         xb, yb = s.pos(max(tau - trail, 0))
         mix = np.clip(tau / 0.9, 0, 1)[None] if True else 0
         col = s.c1[None] * (1 - mix.T) + s.c2[None] * mix.T if False else None
@@ -135,7 +141,11 @@ class Drones:
             cv2.circle(Lg, (int(x[j] / 4), int(y[j] / 4)), 1, tuple(v * 0.5 for v in col), -1)
 shells = []
 for sh in C.get('shells', []):
-    shells.append(Shell(sh[0], sh[1], sh[2], sh[3], sh[4], sh[5], sh[6] if len(sh) > 6 else None))
+    sh = list(sh) + [None] * (9 - len(sh))
+    shells.append(Shell(*sh[:9]))
+# 音のための出来事（打ち上げ・破裂の時刻と大きさ）→ f0k.json（snd.py が読む）
+pre = C.get('pre', 0)
+json.dump([{'t_up': s.t0 - pre, 't_burst': s.t0 + s.tr - pre, 'R': s.R, 'typ': s.typ, 'x': s.x} for s in shells], open(out.replace('.mp4', '.json'), 'w'))
 dr = Drones() if mode == 'drone' else None
 dec = sp.Popen(['ffmpeg', '-v', 'error', '-i', base, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=sp.PIPE)
 enc = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
