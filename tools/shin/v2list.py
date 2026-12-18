@@ -560,7 +560,7 @@ def cover(path, L, ver, region, opath, kpath):
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
-           + ('<script>(function(){var q=location.search,d=document.documentElement;if(/[?&]ab=v6/.test(q))return;d.classList.add("v7");if(!/[?&]ab=v7/.test(q))d.classList.add("v8")})()</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
+           + ('<script>(function(){var q=location.search,d=document.documentElement;if(/[?&]ab=v6/.test(q))return;d.classList.add("v7");if(!/[?&]ab=v7/.test(q))d.classList.add("v9")})()</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">' if H6 else "")
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*","/odekake","/kaiten"]},"eagerness":"moderate"}]}</script>'
@@ -882,69 +882,86 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
           "var c0=null;try{var mm=JSON.parse(localStorage.getItem('tn_mine')||'null');if(mm&&mm[0])G.forEach(function(x){if(String(mm[0]).indexOf(x.c)>=0)c0=x.c});c0=localStorage.getItem('tn_ncity')||c0}catch(e){}"
           "if(c0&&G.some(function(x){return x.c===c0})){s.value=c0;s.dataset.u=1}draw(s.value);s.onchange=function(){s.dataset.u=1;try{localStorage.setItem('tn_ncity',s.value)}catch(e){}draw(s.value)}})()</script>")
     secs = hero + s_we + s_nen + s_end + s_mise + s_kr + s_fr + js
-    # ===== 12/18 21:00 ホーム v8（owner「まじで分かりにくいし、白いだけ」→ 手本 kanri/kaizou/mihon-1217/home8/README-v8.md・伏せ採点 31.0 で1位）=====
-    # 頭は大きい昼の写真に白い字 → 検索 → 「今週末、どこへ行く？」写真タイル2×2 → 地の色で分けた段（今週末＝淡い緑・今夜無料の光＝紺）。ゴシックだけ。?ab=v7 で前の形（template から差し替え）
-    if os.environ.get("TN_HOME8", "1") != "0":
-        TG8 = {"light": "イルミ", "xmas": "クリスマス", "art": "展示", "fes": "催し", "play": "遊ぶ", "quest": "体験", "food": "食べる", "koyo": "紅葉", "flower": "花", "animal": "動物", "spot": "おでかけ"}
-        def c8(x, free=False):
+    # ===== 12/18 21:20 ホーム v9（owner「俺の好きな透明感のあるオシャレに・ちゃんとジャンル分けないと意味わかんない」→ 手本 home8/README-v9.md・伏せ b44 で3回1位）=====
+    # 明るい昼の写真に白いカード → 検索 → 「ジャンルから探す」入口 2列×4 → ジャンルごとの段（白に近い淡い地・白い札・白い浮いたカード）→ 新しい店 → くらし。紺・黒い膜・明朝なし。?ab=v7 で前の形
+    if os.environ.get("TN_HOME9", "1") != "0":
+        G8 = dict(_G8)
+        GC = {"art": ("#4c6ef5", "#f4f6fc", "アート・展示", "ART"), "light": ("#c08a12", "#fbf8f1", "光・イルミ", "LIGHTS"), "xmas": ("#c0392b", "#fbf3f2", "クリスマス", "XMAS"),
+              "spot": ("#2f8f7a", "#f1f8f6", "名所・おでかけ", "SPOTS"), "play": ("#2f9e6b", "#f2f8f4", "遊ぶ・動物", "PLAY"), "quest": ("#d9603b", "#fbf5f2", "体験・祭り", "EXPERIENCE")}
+        GK = {"art": ("art",), "light": ("light",), "xmas": ("xmas",), "spot": ("spot", "flower", "koyo"), "play": ("play", "animal"), "quest": ("quest", "fes")}
+        GH = {"art": "いま見られるアート・展示", "light": "冬の光・イルミネーション", "xmas": "クリスマスの催し", "spot": "季節の名所・おでかけ", "play": "家族で遊べる所", "quest": "謎解き・体験・催し"}
+        gn = lambda g: sum(G8.get(k, 0) for k in GK[g])
+        def gof(x):
+            k = x.get("k") or "spot"
+            return next((g for g, ks in GK.items() if k in ks), "spot")
+        u9, o9 = set(), set()  # v9 は v7 の段とは別に数える（v7 の段は template の中で見えない）
+        def ok9(x):
+            im = x.get("im")
+            return im and (phok(x) or im in FORCE) and im not in BIGNG and im not in LN and im not in u9
+        hx9 = hxd or next((x for x in now if dayok and dayok(x) and x.get("im") not in BIGNG), None) or hx
+        def c9(x):
             u = "/o/" + x["o"]
-            tg = "無料" if free else TG8.get(x.get("k") or "", "おでかけ")
-            return (f'<a class="c8" href="{u}"><div class="im">{ph(x, 200, 140)}<span class="tg">{tg}</span>{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                    f'<b>{wb(tcase(ctitle(x["t"])))}</b><small>{E("・".join(v for v in (dl(x), short(x)) if v))}</small></a>')
-        hx8 = hxd or next((x for x in now if dayok and dayok(x) and x.get("im") not in BIGNG and x["o"] not in used), None) or hx  # 大きい1件は明るい昼の写真を先（無い時だけ光）
-        h8 = ""
-        if hx8:
-            n = (D(hx8["e"]) - today).days
-            k8 = "今週のいちおし" + ("・きょうまで" if n == 0 else f"・あと{n}日" if 0 < n <= 7 else "")
-            h8 = (f'<div class="hr8"><a class="hi" href="/o/{hx8["o"]}"><img src="/assets/ph/m/{E(hx8["im"])}" alt="" width="390" height="290" fetchpriority="high" decoding="async"></a>'
-                  f'<div class="t8"><a class="lg" href="/">TOWN NOTE</a><a class="ar" href="{oth}">{region} ▾</a></div>'
-                  f'<a class="ht" href="/o/{hx8["o"]}"><span class="k">{E(k8)}</span><b>{wb(tcase(hx8["t"]))}</b><small>{E("・".join(v for v in (dl(hx8), short(hx8, True)) if v))}</small></a></div>')
-        else:
-            h8 = f'<div class="hr8 no"><div class="t8"><a class="lg" href="/">TOWN NOTE</a><a class="ar" href="{oth}">{region} ▾</a></div></div>'
-        q8 = '<a class="q8" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
-        u8 = set(uim) | ({hx8["im"]} if hx8 and hx8.get("im") else set())
-        def pick8(xs, key=lambda x: x.get("im")):
+            return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
+                    f'<div class="t"><b>{wb(tcase(ctitle(x["t"])))}</b><small>{E(" · ".join(v for v in (short(x), dl(x)) if v))}</small></div></a>')
+        top9 = f'<div class="hd9"><a class="lg" href="/">TOWN <b>NOTE</b></a><a class="ar" href="{oth}">{region} ▾</a></div>'
+        h9 = ""
+        if hx9:
+            u9.add(hx9.get("im")); used.add(hx9["o"]); o9.add(hx9["o"])
+            c, _, nm, _ = GC[gof(hx9)]
+            h9 = (f'<a class="hr9" href="/o/{hx9["o"]}"><img src="/assets/ph/m/{E(hx9["im"])}" alt="" width="350" height="230" fetchpriority="high" decoding="async">'
+                  f'<div class="hc"><span class="pl" style="--c:{c}">{nm} · 今週のいちおし</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
+        q9 = '<a class="q9" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
+        # ジャンルごとの物（いま開いている物・光は light）
+        pool = {g: [] for g in GK}
+        for x in list(now) + [y for y in light if y not in now]:
+            pool[gof(x)].append(x)
+        # 入口の写真（段のカードと同じでもよいが、入口どうし・大きい1件とは重ねない）
+        ent_used = {hx9.get("im")} if hx9 else set()
+        def eimg(xs):
             for x in xs:
-                im = key(x)
-                if im and im not in u8 and im not in BIGNG and not any(b and b in im for b in BIGNG):
-                    u8.add(im); return im
+                im = x.get("im")
+                if im and im not in BIGNG and im not in LN and im not in ent_used and (phok(x) or im in FORCE or os.path.exists(os.path.join(L, "assets", "ph", "m", im))):
+                    ent_used.add(im); return "/assets/ph/m/" + im
             return ""
-        t_ev = pick8([x for x in now if x.get("k") not in ("light", "xmas") and (dayok(x) if dayok else phok(x))])
-        t_li = pick8([x for x in light if x.get("im") in LP] + [x for x in light if phok(x) and x.get("im") not in LN])
-        wfree = [x for x in wkend if x.get("f")]
-        t_fr = pick8([x for x in wfree if phok(x) and x.get("k") not in ("light", "xmas")] + [x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")])
-        t_mi = pick8([x for x in up if x is not m1] + ([m1] if m1 else []), key=lambda x: kc(x)["img"])
-        n_wk = sum(1 for x in up if (kiso(x) - today).days <= 7)
-        # 12/18 21:05 手本：写真の無いタイルは「ちゃちい」→ 重なりを許して写真を探す（光は light_pref・一覧の光の写真）。新しい店が0件なら「今週末に開く」に差し替え
-        ch8 = {hx8.get("im") if hx8 else None, t_ev, t_li, t_fr, t_mi} - {""}
-        def any8(xs, key=lambda x: x.get("im")):
+        def ent(href, img, col, en, nm, n):
+            return (f'<a class="e9" href="{href}" style="--c:{col}"><i>' + (f'<img src="{E(img)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()">' if img else "") + "</i>"
+                    f'<span><em>{en}' + (f' · {n}' if n else "") + f'</em>{nm}</span></a>')
+        try: _kc = [c for c in (_data(os.path.join(L, "shin", "_old", "kau.html")).get("cats") or []) if c.get("o")]
+        except Exception: _kc = []
+        try: _tp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_photos.json"), encoding="utf-8"))
+        except Exception: _tp = {}
+        lp = [x for x in light if x.get("im") in LP] + pool["light"]
+        es = [ent("/odekake?g=art", eimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
+              ent("/odekake?g=light", eimg(lp), GC["light"][0], "LIGHTS", "光・イルミ", gn("light"))]
+        if gn("xmas") >= 10: es.append(ent("/christmas", eimg(pool["xmas"]), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas")))
+        else: es.append(ent("/okaimono", (_kc[0]["o"][0].get("img") if _kc and _kc[0]["o"][0].get("img") else ""), "#9a6b0c", "PRICES", "日用品の値段", len(_kc) or ""))
+        es += [ent("/odekake?g=spot", eimg(pool["spot"]) or eimg([x for x in now if x.get("k") in ("spot", "flower", "koyo", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")]), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
+               ent("/odekake?g=play", eimg(pool["play"]), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
+               ent("/odekake?g=quest", eimg(pool["quest"]), GC["quest"][0], "EXPERIENCE", "体験・祭り", gn("quest")),
+               ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "NEW SHOPS", "新しい店", len(up) or ""),
+               ent("/fudosan-list", (next(("/assets/ph/m/" + v["im"] + ".webp" for v in _tp.values() if isinstance(v, dict) and v.get("im") and os.path.exists(os.path.join(L, "assets", "ph", "m", v["im"] + ".webp"))), "") or eimg([x for x in now if x.get("k") in ("spot", None, "")])), "#2b4c7e", "HOME", "家と土地", _ntowns(L) or "")]
+        g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
+        # ジャンルごとの段（大きい1件のジャンルは後ろ・件数の多い順）
+        hg = gof(hx9) if hx9 else ""
+        order = sorted([g for g in GK if g != "xmas" or gn("xmas") >= 10], key=lambda g: (g == hg, -gn(g)))
+        bands = ""
+        for g in order:
+            xs = pool[g]
+            if g == "light": xs = sorted(xs, key=lambda x: (LP.index(x["im"]) if x.get("im") in LP else 99, -float(_YB.get(x.get("im") or "", 0) or 0)))
+            if g not in ("light", "xmas") and dayok: xs = sorted(xs, key=lambda x: 0 if dayok(x) else 1)
+            cs = []
             for x in xs:
-                im = key(x)
-                if im and im not in ch8 and im not in BIGNG:
-                    ch8.add(im); return im
-            return ""
-        if not t_li: t_li = any8([x for x in light if x.get("im") in LP] + [x for x in light if phok(x) and x.get("im") not in LN])
-        if not t_ev: t_ev = any8([x for x in now if phok(x) and x.get("k") not in ("light", "xmas")])
-        if not t_fr: t_fr = any8([x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")])
-        if not up: t_mi = any8([x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")] + [x for x in now if phok(x) and x.get("k") not in ("light", "xmas")])
-        if up and not t_mi: t_mi = any8(up, key=lambda x: kc(x)["img"])
-        if not t_mi: t_mi = any8([x for x in list(wkend) + list(now) + list(light) if x.get("im")])  # 最後の手：写真の無いタイルは出さない
-        def tile(href, im, t, sub, col):
-            src = im if im.startswith(("http", "/")) else ("/assets/ph/m/" + im if im else "")
-            return (f'<a class="tl8" href="{href}" style="--c:{col}">' + (f'<img src="{E(src)}" alt="" width="180" height="104" loading="lazy" decoding="async" onerror="this.remove()">' if src else "")
-                    + f'<span>{t}<small>{sub}</small></span></a>')
-        en8 = ('<h2 class="a8">今週末、どこへ行く？</h2><div class="en8">'
-               + tile("/odekake?c=today", t_ev, "展示・イベント", f"いま開いている {len(now)}件", "#7fd1a8")
-               + tile("/odekake?g=light", t_li, "イルミ", f"{len(light)}か所", "#ffd98a")
-               + tile("/odekake?c=we,free", t_fr, "今週末・無料", f"{len(wfree)}件", "#7fd1a8")
-               + (tile("/kaiten", t_mi, "新しい店", (f"今週 {n_wk}件" if n_wk else f"2週間で {len(up)}件"), "#f2a37c") if up else tile("/odekake?c=we", t_mi, "今週末に開く", f"{len(wkend)}件", "#7fd1a8")) + "</div>")
-        b_we = (f'<section class="bd8 be"><h2>今週末のおすすめ<a href="/odekake?c=we">{len(wkend)}件 ›</a></h2><p class="s">{wk[0].month}/{wk[0].day}（{WDJ[wk[0].weekday()]}）・{wk[1].day}（{WDJ[wk[1].weekday()]}）に開いている所</p>'
-                f'<div class="sc8">{"".join(c8(x) for x in we)}</div></section>') if we else ""
-        b_fr = (f'<section class="bd8 nv"><h2>無料で見られる光<a href="/odekake?g=light&amp;c=free">{len(fl)}件 ›</a></h2><p class="s">入場無料の光・イルミだけ</p>'
-                f'<div class="sc8">{"".join(c8(x, True) for x in fr)}</div></section>') if len(fr) >= 2 else ""
-        v8 = h8 + q8 + en8 + b_we + b_fr + s_end + s_mise + s_kr
-        sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v8"))return;var h=document.getElementById("h8"),t=document.getElementById("v7t");'
+                if ok9(x) and x["o"] not in o9:
+                    cs.append(x); u9.add(x["im"]); o9.add(x["o"])
+                if len(cs) >= 6: break
+            if len(cs) < 2: continue
+            c, b, nm, _ = GC[g]
+            href = "/christmas" if g == "xmas" else f"/odekake?g={GK[g][0]}"
+            bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><span class="pl">● {nm}</span><h2>{GH[g]}</h2></div><a href="{href}">{gn(g)}件 ›</a></div>'
+                      f'<div class="sc9">{"".join(c9(x) for x in cs)}</div></section>')
+        v9 = top9 + h9 + q9 + g9 + bands + s_mise + s_kr
+        sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v9"))return;var h=document.getElementById("h9"),t=document.getElementById("v7t");'
               'if(h&&t){var f=t.content.cloneNode(true);h.parentNode.replaceChild(f,h)}})()</script>')
-        secs = f'<div id="h8">{v8}</div><template id="v7t">{top}{secs}</template>{sw}'
+        secs = f'<div id="h9">{v9}</div><template id="v7t">{top}{secs}</template>{sw}'
         top = ""
     return top, secs, {"uim": set(uim), "n_up": len(up), "n_we": len(wkend), "wefree": [x for x in wkend if x.get("f")]}
