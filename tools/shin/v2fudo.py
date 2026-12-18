@@ -576,3 +576,29 @@ def bars2(a, b):
                 f'<text x="{x + 28}" y="214" text-anchor="middle" font-size="14" fill="#7a7a7a">{lab}</text>')
     return ('<svg class="mpv" viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#f2f6f3"/>'
             + bar(52, a, "#bcd8c6", "2025年", 500) + bar(132, b, "#17703d", "2026年", 600) + "</svg>")
+
+
+def nf_split(s):
+    """12/18 17:00 手本 README-v7-zentai ①：写真の無いカード（地図の仮の絵・店アイコンの箱）を写真の並びに入れない。
+    横並び（.row）の中の写真の無いカードは、その並びの下の「文字の行」（.tl7・題・日付・場所・細い線）へ移す。
+    格子（.xg）の中は class nf を付け、CSS で写真の後ろ・1行に（絞り込みの JS はそのまま効く）"""
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="(row|xg)(?: [^"]*)?"(?: id="[^"]*")?>', s):
+        if m.start() < pos: continue
+        j = m.end(); ph, nf = [], []
+        while re.match(r'<a class="c[" ]', s[j:j + 14]):
+            k = s.find("</a>", j) + 4
+            c = s[j:k]
+            if "<img" in c: ph.append(c)
+            else: nf.append(re.sub(r'^<a class="c(?=[" ])', '<a class="c nf', c))
+            j = k
+        if not s.startswith("</div>", j) or not nf:
+            continue
+        out.append(s[pos:m.end()])
+        if m.group(1) == "xg" or not ph:
+            out.append("".join(ph + nf) + "</div>")
+        else:
+            out.append("".join(ph) + '</div><div class="tl7">' + "".join(nf) + "</div>")
+        pos = j + 6
+    out.append(s[pos:])
+    return "".join(out)

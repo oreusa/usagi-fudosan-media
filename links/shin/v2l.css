@@ -481,3 +481,64 @@ body.v2l:not(.v2h) .ph .bd{font-size:11px!important}
 html.v7 .v2h .cc img{aspect-ratio:4/3!important}
 html.v7 .v2h .cc b.e1,html.v7 .v2h #we .cc b.e1{display:block!important;-webkit-line-clamp:unset!important;font-size:14px;letter-spacing:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 html.v7 .v2h .cc b.e1 wbr{display:none}
+/* ===== 12/18 17:00 手本 README-v7-zentai：下の画面まで v7（写真の無い物は文字の行・色の札と灰色の箱なし・こよみは黒1色） ===== */
+.v2l .tl7{margin:4px 22px 0;border-bottom:1px solid #eee}
+.v2l .tl7 .c,.v2l .xg .c.nf{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;width:auto!important;max-width:none!important;flex:none!important;padding:13px 0!important;margin:0!important;border-top:1px solid #eee;background:none!important;box-shadow:none!important;border-radius:0!important;color:#1c1c1c}
+.v2l .xg .c.nf{order:1;grid-column:1/-1}
+.v2l .tl7 .c[hidden],.v2l .xg .c.nf[hidden]{display:none!important}
+.v2l .tl7 .c .ph,.v2l .xg .c.nf .ph{display:none!important}
+.v2l .tl7 .c h3,.v2l .xg .c.nf h3{order:0;flex:0 0 100%;margin:0 0 3px!important;font-size:15px!important;font-weight:500!important;line-height:1.45;height:auto!important;-webkit-line-clamp:unset!important;display:block!important}
+.v2l .tl7 .c .m,.v2l .xg .c.nf .m{order:2;margin:0!important;font-size:12.5px!important;color:#6f6f6f!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v2l .tl7 .c .m.k,.v2l .xg .c.nf .m.k{order:1}
+.v2l .tl7 .c .m.k:not(:empty)+h3+.m:not(:empty)::before,.v2l .tl7 .c .m.k:not(:empty)~.m:not(.k):not(:empty)::before{content:"· "}
+.v2l .nav{border-top:0!important;box-shadow:none!important}
+html.v7 .v2h .pl{background:none!important;color:#6f6f6f!important;font-weight:400!important;padding:0!important;border-radius:0!important;font-size:12.5px!important}
+html.v7 .v2h .dtg{background:none!important;border-radius:0!important;width:40px;padding:0!important}
+html.v7 .v2h .dtg b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:18px;font-weight:600}
+html.v7 .v2h .dtg small{font-size:10.5px;color:#9a9a9a}
+html.v7 .v2h .ls{margin:0 22px;border-top:1px solid #eee}
+html.v7 .v2h .lr{border-bottom:1px solid #eee}
+html.v7 .v2h .lr img{border-radius:2px;width:52px;height:52px}
+html.v7 .v2h .nn{background:none!important;border-radius:0!important;padding:0!important;margin:0 22px;border-top:1px solid #eee}
+html.v7 .v2h .nr{border-bottom:1px solid #eee!important;min-height:60px}
+html.v7 .v2h .nr .ic{display:none}
+html.v7 .v2h .nr .t b{font-weight:500}
+html.v7 .v2h .ans{margin:0 22px;border-top:1px solid #eee}
+html.v7 .v2h .ans a{border-bottom:1px solid #eee;font-weight:500}
+html.v7 .v2h .ans b{color:#9a9a9a;font-weight:500}
+html.v7 .v2h .city{background:none;color:#1c1c1c;font-weight:500;padding:0;border-radius:0;font-size:13px}
+html.v7 .v2h .tl{box-shadow:none;border-radius:0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin:14px 22px 0;padding:14px 0}
+html.v7 .v2h .dh b,html.v7 .v2h .dh small,html.v7 .v2h .dh.g b,html.v7 .v2h .dh.g small,html.v7 .v2h .dh.sa b,html.v7 .v2h .dh.sa small{color:#1c1c1c}
+html.v7 .v2h .dh small{color:#9a9a9a}
+html.v7 .v2h .dh b{font-weight:500}
+html.v7 .v2h .tl .lb{color:#6f6f6f;font-weight:500}
+html.v7 .v2h .tl .dot,html.v7 .v2h .tl .dot.o{background:#2f6b45;border:0}
+html.v7 .v2h .tl .dot.o{background:#fff;border:2px solid #2f6b45}
+html.v7 .v2h .tl .off{background:#f0f0f0}
+html.v7 .v2h .gc .pw,html.v7 .v2h .gc img{border-radius:2px}
+html.v7 .v2h .gc b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;font-size:14.5px}
+/* 12/18 17:00 手本 README-v7-zentai ④：季節ページ（クリスマス・初売り）も v7＝写真の下に字・角6px・影なし・字のタブ・日付は箱なし */
+.v2l.xmas .hero.xh{margin:0!important;border-radius:0!important}
+.v2l.xmas .hero.xh img{border-radius:0!important;aspect-ratio:3/2;height:auto!important}
+.v2l.xmas .sheet{margin:0!important;border-radius:0!important;box-shadow:none!important;padding:22px 22px 6px!important;background:#fff}
+.v2l.xmas .sheet .eyebrow{font:500 10.5px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.24em;color:#9a9a9a;text-transform:uppercase}
+.v2l.xmas .sheet h1{font-family:"Shippori Mincho","Noto Serif JP",serif;font-size:24px!important;font-weight:600!important;letter-spacing:.04em;margin-top:10px!important}
+.v2l.xmas .sheet .cd{margin-top:14px;padding-top:14px;border-top:1px solid #eee}
+.v2l.xmas .sheet .cd b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;color:#1c1c1c}
+.v2l.xmas .sheet .cd span{color:#6f6f6f!important}
+.v2l.xmas .ph,.v2l.xmas .ph img{border-radius:6px!important;box-shadow:none!important}
+.v2l.xmas .ds button{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#9a9a9a}
+.v2l.xmas .ds button b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;color:#1c1c1c}
+.v2l.xmas .ds button span,.v2l.xmas .ds button em{color:#9a9a9a!important}
+.v2l.xmas .ds button.on{box-shadow:inset 0 -2px 0 #1c1c1c!important;background:none!important;color:#1c1c1c}
+.v2l.xmas .ds button.on b,.v2l.xmas .ds button.on span,.v2l.xmas .ds button.on em{color:#1c1c1c!important}
+.v2l.xmas .xk{background:none!important;border:0!important;box-shadow:none!important;color:#8a8a8a!important;font-weight:500!important;border-radius:0!important;padding-left:8px!important;padding-right:8px!important}
+.v2l.xmas .xk.on{color:#1c1c1c!important;font-weight:600!important;box-shadow:inset 0 -2px 0 #1c1c1c!important}
+.v2l.xmas .sh h2{font-family:"Shippori Mincho","Noto Serif JP",serif}
+.v2l.xmas .nav{box-shadow:none!important}
+.v2l .xg .c.nf{padding:8px 0!important}
+.v2l.xmas .hero.xh{aspect-ratio:3/2!important;box-shadow:none!important;background:none!important}
+.v2l.xmas .hero.xh img{width:100%;height:100%!important;object-fit:cover}
+.v2l.xmas .hs button{height:auto;padding:0 2px 10px;margin-right:14px;border:0!important;border-radius:0!important;background:none!important;color:#9a9a9a!important;font-weight:500}
+.v2l.xmas .hs button.on{color:#1c1c1c!important;font-weight:600;box-shadow:inset 0 -2px 0 #1c1c1c}
+.v2l.hatsu .none{display:none!important}
