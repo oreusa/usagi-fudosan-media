@@ -1,8 +1,12 @@
-# 2026-12-18 21:10 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/tomari https://kansai.townnote.app/odekake-osaka https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/tomari
-？ 目（関西）https://kansai.townnote.app/ y0｜六甲山のキノコ展｜現在時刻（20:55）を過ぎているのに「きょう17時まで」と表示されている｜「終了」と表示するか、一覧から非表示にする
-？ 目（関西）https://kansai.townnote.app/tomari y0｜最下部左の項目｜サムネイル画像が表示されておらず、画像アイコン（空の枠）になっている｜画像を正しく設定・表示する
-？ 目（関西）https://kansai.townnote.app/tomari y1500｜アドベンチャーワールド LIGHT PARKS｜「きょうの点灯は終了」の枠と「3/31（水）まで」の日付が同じ行で重なって途中で改行されている｜ラベルと日付を別の行に分ける
-？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/tomari y0｜さがみ湖イルミリオン｜写真が表示されず空のプレースホルダー枠になっている｜さがみ湖イルミリオンの写真を設定・表示する
-？ 目（関東）https://kanto.townnote.app/tomari：Gemini が答えない
-？ 目：Gemini のエラー 4回（503 TimeoutError）・14分
+# 2026-12-19 02:24 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/ranking https://kansai.townnote.app/odekake-hyogo https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/ranking
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜見出し「これから 開く」｜見出しの文字列が「これから」と「開く」の間で不自然に改行され、左端のバーが2行目にずれている｜「これから開く」を改行せず1行で表示する
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-hyogo：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-hyogo：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目：Gemini のエラー 29回（429 TimeoutError）・22分

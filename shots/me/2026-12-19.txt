@@ -1,0 +1,12 @@
+# 2026-12-19 02:24 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/ranking https://kansai.townnote.app/odekake-hyogo https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/ranking
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜見出し「これから 開く」｜見出しの文字列が「これから」と「開く」の間で不自然に改行され、左端のバーが2行目にずれている｜「これから開く」を改行せず1行で表示する
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ranking：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-hyogo：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-hyogo：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目：Gemini のエラー 29回（429 TimeoutError）・22分
