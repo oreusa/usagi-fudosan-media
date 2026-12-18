@@ -554,7 +554,7 @@ def cover(path, L, ver, region, opath, kpath):
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
-           + ('<script>if(!/[?&]ab=v6/.test(location.search))document.documentElement.classList.add("v7")</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
+           + ('<script>(function(){var q=location.search,d=document.documentElement;if(/[?&]ab=v6/.test(q))return;d.classList.add("v7");if(!/[?&]ab=v7/.test(q))d.classList.add("v8")})()</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">' if H6 else "")
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*","/odekake","/kaiten"]},"eagerness":"moderate"}]}</script>'
@@ -876,4 +876,55 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
           "var c0=null;try{var mm=JSON.parse(localStorage.getItem('tn_mine')||'null');if(mm&&mm[0])G.forEach(function(x){if(String(mm[0]).indexOf(x.c)>=0)c0=x.c});c0=localStorage.getItem('tn_ncity')||c0}catch(e){}"
           "if(c0&&G.some(function(x){return x.c===c0})){s.value=c0;s.dataset.u=1}draw(s.value);s.onchange=function(){s.dataset.u=1;try{localStorage.setItem('tn_ncity',s.value)}catch(e){}draw(s.value)}})()</script>")
     secs = hero + s_we + s_nen + s_end + s_mise + s_kr + s_fr + js
+    # ===== 12/18 21:00 ホーム v8（owner「まじで分かりにくいし、白いだけ」→ 手本 kanri/kaizou/mihon-1217/home8/README-v8.md・伏せ採点 31.0 で1位）=====
+    # 頭は大きい昼の写真に白い字 → 検索 → 「今週末、どこへ行く？」写真タイル2×2 → 地の色で分けた段（今週末＝淡い緑・今夜無料の光＝紺）。ゴシックだけ。?ab=v7 で前の形（template から差し替え）
+    if os.environ.get("TN_HOME8", "1") != "0":
+        TG8 = {"light": "イルミ", "xmas": "クリスマス", "art": "展示", "fes": "催し", "play": "遊ぶ", "quest": "体験", "food": "食べる", "koyo": "紅葉", "flower": "花", "animal": "動物", "spot": "おでかけ"}
+        def c8(x, free=False):
+            u = "/o/" + x["o"]
+            tg = "無料" if free else TG8.get(x.get("k") or "", "おでかけ")
+            return (f'<a class="c8" href="{u}"><div class="im">{ph(x, 200, 140)}<span class="tg">{tg}</span>{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
+                    f'<b>{wb(tcase(ctitle(x["t"])))}</b><small>{E("・".join(v for v in (dl(x), short(x)) if v))}</small></a>')
+        hx8 = hxd or next((x for x in now if dayok and dayok(x) and x.get("im") not in BIGNG and x["o"] not in used), None) or hx  # 大きい1件は明るい昼の写真を先（無い時だけ光）
+        h8 = ""
+        if hx8:
+            n = (D(hx8["e"]) - today).days
+            k8 = "今週のいちおし" + ("・きょうまで" if n == 0 else f"・あと{n}日" if 0 < n <= 7 else "")
+            h8 = (f'<div class="hr8"><a class="hi" href="/o/{hx8["o"]}"><img src="/assets/ph/m/{E(hx8["im"])}" alt="" width="390" height="290" fetchpriority="high" decoding="async"></a>'
+                  f'<div class="t8"><a class="lg" href="/">TOWN NOTE</a><a class="ar" href="{oth}">{region} ▾</a></div>'
+                  f'<a class="ht" href="/o/{hx8["o"]}"><span class="k">{E(k8)}</span><b>{wb(tcase(hx8["t"]))}</b><small>{E("・".join(v for v in (dl(hx8), short(hx8, True)) if v))}</small></a></div>')
+        else:
+            h8 = f'<div class="hr8 no"><div class="t8"><a class="lg" href="/">TOWN NOTE</a><a class="ar" href="{oth}">{region} ▾</a></div></div>'
+        q8 = '<a class="q8" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
+        u8 = set(uim) | ({hx8["im"]} if hx8 and hx8.get("im") else set())
+        def pick8(xs, key=lambda x: x.get("im")):
+            for x in xs:
+                im = key(x)
+                if im and im not in u8 and im not in BIGNG and not any(b and b in im for b in BIGNG):
+                    u8.add(im); return im
+            return ""
+        t_ev = pick8([x for x in now if x.get("k") not in ("light", "xmas") and (dayok(x) if dayok else phok(x))])
+        t_li = pick8([x for x in light if x.get("im") in LP] + [x for x in light if phok(x) and x.get("im") not in LN])
+        wfree = [x for x in wkend if x.get("f")]
+        t_fr = pick8([x for x in wfree if phok(x) and x.get("k") not in ("light", "xmas")] + [x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")])
+        t_mi = pick8([x for x in up if x is not m1] + ([m1] if m1 else []), key=lambda x: kc(x)["img"])
+        n_wk = sum(1 for x in up if (kiso(x) - today).days <= 7)
+        def tile(href, im, t, sub, col):
+            src = im if im.startswith(("http", "/")) else ("/assets/ph/m/" + im if im else "")
+            return (f'<a class="tl8" href="{href}" style="--c:{col}">' + (f'<img src="{E(src)}" alt="" width="180" height="104" loading="lazy" decoding="async" onerror="this.remove()">' if src else "")
+                    + f'<span>{t}<small>{sub}</small></span></a>')
+        en8 = ('<h2 class="a8">今週末、どこへ行く？</h2><div class="en8">'
+               + tile("/odekake?c=today", t_ev, "展示・イベント", f"いま開いている {len(now)}件", "#7fd1a8")
+               + tile("/odekake?g=light", t_li, "イルミ", f"{len(light)}か所", "#ffd98a")
+               + tile("/odekake?c=we,free", t_fr, "今週末・無料", f"{len(wfree)}件", "#7fd1a8")
+               + tile("/kaiten", t_mi, "新しい店", (f"今週 {n_wk}件" if n_wk else f"2週間で {len(up)}件"), "#f2a37c") + "</div>")
+        b_we = (f'<section class="bd8 be"><h2>今週末のおすすめ<a href="/odekake?c=we">{len(wkend)}件 ›</a></h2><p class="s">{wk[0].month}/{wk[0].day}（{WDJ[wk[0].weekday()]}）・{wk[1].day}（{WDJ[wk[1].weekday()]}）に開いている所</p>'
+                f'<div class="sc8">{"".join(c8(x) for x in we)}</div></section>') if we else ""
+        b_fr = (f'<section class="bd8 nv"><h2>無料で見られる光<a href="/odekake?g=light&amp;c=free">{len(fl)}件 ›</a></h2><p class="s">入場無料の光・イルミだけ</p>'
+                f'<div class="sc8">{"".join(c8(x, True) for x in fr)}</div></section>') if len(fr) >= 2 else ""
+        v8 = h8 + q8 + en8 + b_we + b_fr + s_end + s_mise + s_kr
+        sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v8"))return;var h=document.getElementById("h8"),t=document.getElementById("v7t");'
+              'if(h&&t){var f=t.content.cloneNode(true);h.parentNode.replaceChild(f,h)}})()</script>')
+        secs = f'<div id="h8">{v8}</div><template id="v7t">{top}{secs}</template>{sw}'
+        top = ""
     return top, secs, {"uim": set(uim), "n_up": len(up), "n_we": len(wkend), "wefree": [x for x in wkend if x.get("f")]}
