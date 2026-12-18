@@ -1,9 +1,4 @@
 {
- "osaka-19": {
-  "im": "8bcec6cb",
-  "cr": "KishujiRapid・CC BY-SA 4.0",
-  "src": "JR Osaka Station 20151226.JPG"
- },
  "osaka-20": {
   "im": "13a3db02",
   "cr": "Inoue-hiro・CC BY-SA 3.0",
@@ -39,11 +34,6 @@
   "cr": "Asturio Cantabrio・CC BY-SA 4.0",
   "src": "Lake Biwa Canal Cruise in 2019-04 ac.jpg"
  },
- "kyoto-20": {
-  "im": "222f278b",
-  "cr": "Ignis・CC BY-SA 3.0",
-  "src": "Nagarebashi-02.jpg"
- },
  "kyoto-30": {
   "im": "7c1d889b",
   "cr": "663highland・CC BY 2.5",
@@ -63,21 +53,6 @@
   "im": "f39dcddc",
   "cr": "663highland・CC BY 2.5",
   "src": "Archaic Hall Amagasaki Hyogo02s3s2550.jpg"
- },
- "hyogo-12": {
-  "im": "89508dd4",
-  "cr": "NORITO,S・CC BY-SA 3.0",
-  "src": "KOBE-Fyukei2.JPG"
- },
- "hyogo-19": {
-  "im": "61315144",
-  "cr": "663highland・CC BY 2.5",
-  "src": "Kakogawa Kakurinji12n4592.jpg"
- },
- "hyogo-22": {
-  "im": "619c0744",
-  "cr": "663highland・CC BY 2.5",
-  "src": "131123 Hyogo Prefectural Museum of Archaeology Japan01b"
  },
  "hyogo-25": {
   "im": "df9418e3",
@@ -104,11 +79,6 @@
   "cr": "Snake Head 1995・CC BY-SA 3.0",
   "src": "Ichijima fukan Tamba Hyogo P9019204.jpg"
  },
- "hyogo-45": {
-  "im": "b25f6244",
-  "cr": "663highland・CC BY 2.5",
-  "src": "Sumoto city view from Sumoto Castle Awaji Island Japan0"
- },
  "hyogo-47": {
   "im": "754e66af",
   "cr": "Saigen Jiro・CC0",
@@ -118,11 +88,6 @@
   "im": "fa8ccfb0",
   "cr": "Tokumeigakarinoaoshima・CC BY-SA 4.0",
   "src": "Kintetsu Yamato-Takada Station.jpg"
- },
- "shiga-01": {
-  "im": "2aecb339",
-  "cr": "Gpwitteveen・CC BY-SA 4.0",
-  "src": "Otsu at the south end of Lake Biwa in Shiga prefecture."
  },
  "shiga-09": {
   "im": "1b1425fb",
