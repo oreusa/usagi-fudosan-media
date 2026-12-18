@@ -327,6 +327,10 @@ def hatsu(path, L, ver, region="関西"):
                  + (f'<button type="button" class="mo" data-l="もっと見る（{len(L_) - 12}件）">もっと見る（{len(L_) - 12}件）</button>' if len(L_) > 12 else "")
                  + f'<p class="src">この日に開く時刻が公式に書かれた {len(L_)}店・休みは {n_closed}店</p></div>')
     first = tline(1)
+    try:  # 12/18 ホーム v6 の年末年始「元日はN店・早いのは〇〇 7:30」（v2list.home6 が読む）
+        json.dump({"n1": len(first), "f1": first[0][0]["t"] if first else "", "t1": first[0][1] if first else "", "day": today.isoformat()},
+                  open(os.path.join(L, "shin", "nenshi.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception: pass
     fk = [(x, fuku_deadline(x, today)) for x, o in rows]
     fk = sorted([(x, f) for x, f in fk if f], key=lambda r: (r[1][0], r[0]["t"]))[:12]
     if len(fk) < 3: fk = []  # 少ない時は段を出さない（一部の品だけの締め切りを全体の締め切りに見せない）
