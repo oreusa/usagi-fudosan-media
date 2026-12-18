@@ -409,3 +409,10 @@ html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 /* 12/18 14:45 手本：カードの題は全部600でそろえる・イルミの写真は被写体を大きく少し明るく */
 .v2h .cc b,.v2h .gc b,.v2h .cc b.en{font-weight:600}
 .mtl.li img{object-position:50% 60%;transform:scale(1.32) translateY(-10%);transform-origin:50% 50%;filter:brightness(1.12) saturate(.88)}
+/* 12/18 15:25 手本（一覧）：札は全部「点＋字」の同じ形・段の見出しを大きく／件数は #666 13px／題は600・♡は白い丸32px */
+.v2l:not(.v2h) .c .bd{display:inline-flex;align-items:center;gap:5px;border-radius:14px;padding:4px 10px;font-weight:700;color:#1a1a1a}
+.v2l:not(.v2h) .c .bd i{display:none}.v2l:not(.v2h) .c .bd::before{content:"";width:7px;height:7px;border-radius:50%;background:#17703d;flex:none}
+.v2l:not(.v2h) .sh h2{font-size:22px;font-weight:700}.v2l:not(.v2h) .sh a{font-size:13px;color:#666;font-weight:500}.v2l:not(.v2h) .c h3{font-weight:600}
+.v2l:not(.v2h) .c .hr{width:32px;height:32px;right:8px;top:8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+.v2l:not(.v2h) .c .hr svg{width:18px;height:18px}.v2l:not(.v2h) .c .hr:not(.on) path{fill:none;stroke:#1a1a1a;stroke-width:2}.v2l:not(.v2h) .c .hr.on path{fill:#17703d;stroke:#17703d}
+.v2l:not(.v2h) .c[data-k=light] .ov{filter:brightness(1.18) saturate(.92)}
