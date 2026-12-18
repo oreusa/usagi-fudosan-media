@@ -295,7 +295,7 @@ def convert(path, L, rel, kind):
     tail = tail[tail.find("</div>") + 6:] if tail.lstrip().startswith("</div>") or "</div>" in tail[:40] else tail
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page[page.find("</article>"):], re.S))
     scripts = "".join(re.findall(r'<script id="(?:cfg|d)" type="application/json">.*?</script>', page, re.S))
-    bar = (f'<div class="bar"><div class="bl"><b>{html.escape(pname or h1[:20])}</b>'
+    bar = (f'<div class="bar"><div class="bl">' + ("" if sub else f'<b>{html.escape(pname or h1[:20])}</b>')  # 12/18 16:30 手本④：場所が小見出しと下の帯で2回 → 小見出しがある時は帯に名前を出さない
            + (f'<a href="{mp.group(1)}" target="_blank" rel="noopener" data-k="v2｜地図">地図で行き方を見る</a>' if mp else "")
            + "</div>" + (f'<a class="go" href="{off.group(1)}" target="_blank" rel="noopener" data-k="v2｜公式">公式で見る</a>' if off else "") + "</div>")
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'

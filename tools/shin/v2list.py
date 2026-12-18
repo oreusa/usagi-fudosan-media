@@ -329,7 +329,7 @@ def odekake(path, L, ver, region="関西"):
     head = re.sub(r'<link rel="stylesheet" href="/shin/shin\.css[^"]*">|<link rel="preload" href="/shin/sora\.js[^"]*" as="script">|<script>try\{if\(localStorage\.getItem\("usagi_theme"\).*?</script>|<script type="speculationrules">.*?</script>|<script>try\{if\(localStorage\.getItem\("tn_ty2"\).*?</script>|<link rel="stylesheet" href="/shin/look\.css[^"]*"[^>]*>|<script src="/shin/look\.js[^"]*" defer></script>', "", head, flags=re.S)
     def key(x):
         s, e = D(x.get("s")), D(x["e"])
-        return (0 if x.get("im") and (x.get("k") != "light" or yoru_ok(x["im"])) else 1, 0 if s and s <= today else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
+        return (0 if x.get("im") and (x.get("k") != "light" or yoru_ok(x["im"])) else 1, 0 if s and s <= today else 1, -(_YB.get(x.get("im") or "", 0) if x.get("k") == "light" else 0), -(x.get("ok") or 0), -(x.get("vb") or 0))  # 12/18 16:30 手本⑤：光の段の頭が暗い夜景 → 夜の写真の中で明るい物を先に
     wk = weekend(today)
     cnt = {"all": len(items),
            "we": sum(1 for x in items if D(x["s"]) and D(x["s"]) <= wk[1] and D(x["e"]) >= wk[0]),
@@ -686,7 +686,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("〜" + md(D(x["e"])).split("（")[0] if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b>{wb(ctitle(x["t"]))}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
+                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b{" class=\"e1\"" if enc(ctitle(x["t"])) else ""}>{wb(ctitle(x["t"]))}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
     EN7 = {"今週末": "THIS WEEKEND", "もうすぐ終わる": "LAST CHANCE", "新しい店": "NEW OPENINGS", "くらしとお金": "DAILY LIFE", "無料で行ける光・イルミ": "FREE LIGHTS"}
     def sh(title, href="", more="", extra=""):
         en = next((v for k, v in EN7.items() if title.startswith(k)), "")
@@ -712,7 +712,9 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         u = "/o/" + x["o"]; l1 = " · ".join(v for v in (dl(x), short(x)) if v)  # 12/18 11:46 手本：場所は日付と同じ1行で題の上（「〜2/14 · 東京タワー」）・題は2行まで
         return (f'<a class="hb6{cls}" href="{u}"><div class="pw"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="390" height="195" fetchpriority="high" decoding="async">{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                 f'<p class="d">{E(l1)}</p><b{enc(x["t"], "ht")}>{wb(x["t"])}</b></a>')
-    if hx and hxd and hxd["o"] != hx["o"]:  # 昼（日本時間6〜16時）は明るい昼の1件・それ以外は光の1件（開いた時の時刻で、描く前に切り替える）
+    if hxd:  # 12/18 16:30 手本の伏せ採点：16時からの夜景の大きい1件は「暗く重い」透明感3（43.7）→ 大きい1件は一日中、明るい昼の写真。光の催しは下の段に「今夜」の札で
+        hero = hb(hxd, "")
+    elif hx and hxd and hxd["o"] != hx["o"]:  # 昼（日本時間6〜16時）は明るい昼の1件・それ以外は光の1件（開いた時の時刻で、描く前に切り替える）
         hero = ('<script>(function(){var h=(new Date().getUTCHours()+9)%24;if(h>=6&&h<16)document.documentElement.classList.add("dt")})()</script>'
                 + hb(hxd, " h6d") + hb(hx, " h6n"))
     elif hx or hxd:

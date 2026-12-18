@@ -95,3 +95,7 @@ body.v2d h2,body.v2d h2.s{font-family:"Shippori Mincho",serif!important;font-wei
 body.v2d .sheet{box-shadow:none!important}
 body.v2d .st b{font-size:15.5px;letter-spacing:-.01em}
 body.v2d .st span{white-space:normal;line-height:1.35}
+/* 12/18 16:30 手本④：角を 6px にそろえる（白い板・カレンダー・公式） */
+body.v2d .sheet{border-radius:6px 6px 0 0!important}
+body.v2d .cal,body.v2d .bar .go{border-radius:6px!important}
+body.v2d .bar .bl a{font-size:14px}
