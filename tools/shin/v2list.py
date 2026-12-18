@@ -909,6 +909,20 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         t_fr = pick8([x for x in wfree if phok(x) and x.get("k") not in ("light", "xmas")] + [x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")])
         t_mi = pick8([x for x in up if x is not m1] + ([m1] if m1 else []), key=lambda x: kc(x)["img"])
         n_wk = sum(1 for x in up if (kiso(x) - today).days <= 7)
+        # 12/18 21:05 手本：写真の無いタイルは「ちゃちい」→ 重なりを許して写真を探す（光は light_pref・一覧の光の写真）。新しい店が0件なら「今週末に開く」に差し替え
+        ch8 = {hx8.get("im") if hx8 else None, t_ev, t_li, t_fr, t_mi} - {""}
+        def any8(xs, key=lambda x: x.get("im")):
+            for x in xs:
+                im = key(x)
+                if im and im not in ch8 and im not in BIGNG:
+                    ch8.add(im); return im
+            return ""
+        if not t_li: t_li = any8([x for x in light if x.get("im") in LP] + [x for x in light if phok(x) and x.get("im") not in LN])
+        if not t_ev: t_ev = any8([x for x in now if phok(x) and x.get("k") not in ("light", "xmas")])
+        if not t_fr: t_fr = any8([x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")])
+        if not up: t_mi = any8([x for x in wkend if phok(x) and x.get("k") not in ("light", "xmas")] + [x for x in now if phok(x) and x.get("k") not in ("light", "xmas")])
+        if up and not t_mi: t_mi = any8(up, key=lambda x: kc(x)["img"])
+        if not t_mi: t_mi = any8([x for x in list(wkend) + list(now) + list(light) if x.get("im")])  # 最後の手：写真の無いタイルは出さない
         def tile(href, im, t, sub, col):
             src = im if im.startswith(("http", "/")) else ("/assets/ph/m/" + im if im else "")
             return (f'<a class="tl8" href="{href}" style="--c:{col}">' + (f'<img src="{E(src)}" alt="" width="180" height="104" loading="lazy" decoding="async" onerror="this.remove()">' if src else "")
@@ -917,7 +931,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                + tile("/odekake?c=today", t_ev, "展示・イベント", f"いま開いている {len(now)}件", "#7fd1a8")
                + tile("/odekake?g=light", t_li, "イルミ", f"{len(light)}か所", "#ffd98a")
                + tile("/odekake?c=we,free", t_fr, "今週末・無料", f"{len(wfree)}件", "#7fd1a8")
-               + tile("/kaiten", t_mi, "新しい店", (f"今週 {n_wk}件" if n_wk else f"2週間で {len(up)}件"), "#f2a37c") + "</div>")
+               + (tile("/kaiten", t_mi, "新しい店", (f"今週 {n_wk}件" if n_wk else f"2週間で {len(up)}件"), "#f2a37c") if up else tile("/odekake?c=we", t_mi, "今週末に開く", f"{len(wkend)}件", "#7fd1a8")) + "</div>")
         b_we = (f'<section class="bd8 be"><h2>今週末のおすすめ<a href="/odekake?c=we">{len(wkend)}件 ›</a></h2><p class="s">{wk[0].month}/{wk[0].day}（{WDJ[wk[0].weekday()]}）・{wk[1].day}（{WDJ[wk[1].weekday()]}）に開いている所</p>'
                 f'<div class="sc8">{"".join(c8(x) for x in we)}</div></section>') if we else ""
         b_fr = (f'<section class="bd8 nv"><h2>無料で見られる光<a href="/odekake?g=light&amp;c=free">{len(fl)}件 ›</a></h2><p class="s">入場無料の光・イルミだけ</p>'
