@@ -558,7 +558,9 @@ def gomi_rows(L, region):
             if m: pr = [(int(m.group(1)), int(m.group(2)))]
         last = sorted({a for a, b in pr}); st = sorted({b for a, b in pr})
         if pr:
-            ga = (f"12/{last[0]}が最後・1/{st[0]}から" if len(last) == 1 and len(st) == 1 else f"地区で12/{last[0]}〜12/{last[-1]}が最後・1/{st[0]}から")
+            wd = lambda m, d: "月火水木金土日"[datetime.date(2026 if m == 12 else 2027, m, d).weekday()]
+            ga = ((f"12/{last[0]}（{wd(12, last[0])}）が最後" if len(last) == 1 else f"地区で12/{last[0]}〜{last[-1]}が最後")
+                  + (f"・1/{st[0]}から" if len(st) == 1 else f"・1/{st[0]}〜{st[-1]}から"))
             if "地区" in g and len(last) == 1: ga = "地区で違う・" + ga
         else:
             t = re.split(r"[。（(]", g)[0].strip()
@@ -640,7 +642,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         except Exception: NS = {}
         Y = today.year + 1 if today.month == 12 else today.year
         left = (datetime.date(Y, 1, 1) - today).days
-        hs = (f'元日は{NS["n1"]}店・早いのは{NS["f1"]} {NS["t1"]}' if NS.get("n1") and NS.get("f1") else "元日に開く店と時間")
+        f1 = re.sub(r"(地下街|駅ビル.*|[BＢ]\d[FＦ].*|店)$", "", (NS.get("f1") or "").split()[-1]) if NS.get("f1") else ""
+        hs = (f'元日{NS["n1"]}店・早いのは{f1} {NS["t1"]}' if NS.get("n1") and f1 else "元日に開く店と時間")
         base = "大阪市" if region == "関西" else "横浜市"
         if G and not any(r["c"] == base for r in G): base = G[0]["c"]
         days = [datetime.date(Y - 1, 12, 29) + datetime.timedelta(days=i) for i in range(7)]
@@ -660,7 +663,9 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     er = take(endl, 4)
     def endtag(x):
         e = D(x["e"]); t = tm(x)
-        if e == today: return f"きょう{t.replace('まで', '')}まで" if t and not t.startswith("深夜") else "きょうまで"
+        if e == today:
+            m = re.match(r"(\d{1,2}):(\d\d)", t)
+            return (f"きょう{int(m.group(1))}時{'' if m.group(2) == '00' else m.group(2) + '分'}まで" if m else "きょうまで")
         if (e - today).days == 1: return "あすまで"
         return f"{WDJ[e.weekday()]}曜まで" if (e - today).days <= 6 else md(e) + "まで"
     def eth(x):
@@ -672,7 +677,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
              + "</div></section>") if er else ""
     # 8 これから開く店（まだ開いていない店・物を売る店を先に）
     up = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 1 <= (kiso(x) - today).days <= 14 and x.get("bg") != "閉店"]
-    up = sorted(up, key=lambda x: (kiso(x), krank(x)))
+    up = sorted(up, key=lambda x: (krank(x), kiso(x)))  # 物を売る・食べる店が先・宿やスキー場は後ろ
     def kl(x):
         d = kiso(x); c = kc(x); g = x.get("k") or ""
         tag = "あす" if (d - today).days == 1 else WDJ[d.weekday()]
@@ -694,7 +699,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     s_fr = (f'<section class="sec" id="free">{sh("無料で行ける光・イルミ", "/odekake?g=light&c=free", f"{len(fl)}件")}<div class="g2">{"".join(card(x, "gc", 180, 135) for x in fr)}</div></section>') if len(fr) >= 2 else ""
     js = ("<script>(function(){var j=document.getElementById('ngj');if(!j)return;var G=JSON.parse(j.textContent),s=document.getElementById('ncs'),tl=document.getElementById('ntl'),t1=tl.dataset.t1;"
           "function el(c,h){var d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d}"
-          "function draw(c){var r=G.filter(function(x){return x.c===c})[0]||G[0];if(!r)return;document.getElementById('nc').textContent=r.c;document.getElementById('nga').textContent=r.c+' '+r.ga;document.getElementById('nya').textContent=r.ya;"
+          "function draw(c){var r=G.filter(function(x){return x.c===c})[0]||G[0];if(!r)return;document.getElementById('nc').textContent=r.c;document.getElementById('nga').textContent=r.ga;document.getElementById('nya').textContent=r.ya;"
           "var ex=document.getElementById('nex');ex.textContent=s.dataset.u?'':r.c+'の例・';"
           "[].slice.call(tl.querySelectorAll('.ln2,.c')).forEach(function(n){n.remove()});"
           "var D=[29,30,31,1,2,3,4];function row(n,f){if(!f)return;tl.appendChild(el('ln ln2',n));D.forEach(function(d,i){tl.appendChild(el('c',f(d,i)||''))})}"
