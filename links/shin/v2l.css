@@ -795,3 +795,18 @@ html.v9 .v2h .sh9 .pl{padding:0!important;background:none!important;font-size:10
 html.v9 .v2h .c9 b{height:2.8em}
 html.v9 .v2h .gr9{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}html.v9 .v2h .e9{min-width:0}html.v9 .v2h .e9 em{font-size:9.5px!important;letter-spacing:.08em!important}
 html.v9 .v2h .e9{gap:8px!important;padding-right:6px!important}html.v9 .v2h .e9>i{width:48px!important;height:48px!important;flex:0 0 48px!important}html.v9 .v2h .e9 span{font-size:13.5px!important;white-space:nowrap}
+/* 12/18 23:20 伏せ採点 b47/b48 の直し：見出しは明朝600 21px・英字ラベルと色の点なし（件数は名前の下・灰12px）・入口は写真64px角12を地に直接・英字だけの題は和文を先に・1画面目は入口の下に24px */
+html.v9 .v2h .lb9,html.v9 .v2h .sh9 h2,html.v9 .v2h #h9>.sec .sh h2{font-family:"Shippori Mincho",serif!important;font-weight:600!important;font-size:21px!important;letter-spacing:.02em!important}
+html.v9 .v2h .sh9 h2{margin:0!important}
+html.v9 .v2h .e9{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;min-height:64px;gap:12px!important}
+html.v9 .v2h .e9>i{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:12px!important}
+html.v9 .v2h .e9 span{font-size:14.5px!important;font-weight:600}
+html.v9 .v2h .e9 span small{display:block;font-size:12px;color:#8e8e93;font-weight:500;margin-top:3px}
+html.v9 .v2h .gr9{gap:14px 12px!important}
+html.v9 .v2h .hr9 img{height:200px!important}
+html.v9 .v2h .q9{margin-top:14px!important}
+html.v9 .v2h .lb9{margin:20px 20px 14px!important}
+html.v9 .v2h .gr9{margin-bottom:24px!important}
+html.v9 .v2h .c9 .en9{display:block;font-size:12px;font-weight:500;color:#6e6e73;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 .v2h #h9 h2.lb9,html.v9 .v2h #h9 .sh9 h2,html.v9 .v2h #h9>.sec .sh h2{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;font-weight:600!important;font-size:21px!important;letter-spacing:.02em!important}
+html.v9 .v2h .hr9 img{height:172px!important}html.v9 .v2h .hr9 .hc b{font-size:19px!important;margin:6px 0 2px!important}html.v9 .v2h .hr9 .hc{margin-top:-40px!important;padding:12px 16px 13px!important}html.v9 .v2h .q9{margin-top:12px!important;height:44px!important}html.v9 .v2h #h9 h2.lb9{margin:16px 20px 12px!important}html.v9 .v2h .gr9{gap:10px 12px!important}

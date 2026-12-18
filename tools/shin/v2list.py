@@ -908,6 +908,10 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             return t
         def c9(x):
             u = "/o/" + x["o"]
+            vj = (x.get("v") or "").strip()
+            if re.fullmatch(r"[\x00-\x7f’‘–—]+", x.get("t") or "") and vj and re.search(r"[ぁ-んァ-ン一-龥]", vj) and len(vj) <= 16:  # 12/18 23:20 ④：英字だけの題は和文（会場名）を先に・英字は下の行
+                return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
+                        f'<div class="t"><b>{E(vj)}<span class="en9">{E(tcase(ctitle(x["t"])))}</span></b><small>{E(dl(x))}</small></div></a>')
             return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                     f'<div class="t"><b>{wb(tcase(t9(x["t"])))}</b><small>{E(" · ".join(v for v in (short(x), dl(x)) if v))}</small></div></a>')
         top9 = f'<div class="hd9"><a class="lg" href="/">TOWN <b>NOTE</b></a><a class="ar" href="{oth}">{region} ▾</a></div>'
@@ -916,7 +920,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             u9.add(hx9.get("im")); used.add(hx9["o"]); o9.add(hx9["o"])
             c, _, nm, _ = GC[gof(hx9)]
             h9 = (f'<a class="hr9" href="/o/{hx9["o"]}"><img src="/assets/ph/m/{E(hx9["im"])}" alt="" width="350" height="230" fetchpriority="high" decoding="async">'
-                  f'<div class="hc"><span class="pl" style="--c:{c}"><i></i>{nm} · 今週のいちおし</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
+                  f'<div class="hc"><span class="pl" style="--c:{c}">{nm} · 今週のいちおし</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
         q9 = '<a class="q9" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
         # ジャンルごとの物（いま開いている物・光は light）
         pool = {g: [] for g in GK}
@@ -934,7 +938,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             return any(x.get("im") and x["im"] not in BIGNG and x["im"] not in LN and x["im"] not in ent_used and (phok(x) or x["im"] in FORCE or os.path.exists(os.path.join(L, "assets", "ph", "m", x["im"]))) for x in xs)
         def ent(href, img, col, en, nm, n):
             return (f'<a class="e9" href="{href}" style="--c:{col}"><i>' + (f'<img src="{E(img)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()">' if img else "") + "</i>"
-                    f'<span><em><i></i>{en}' + (f' · {n}' if n else "") + f'</em>{nm}</span></a>')
+                    f'<span>{nm}' + (f'<small>{n}件</small>' if n else "") + '</span></a>')  # 12/18 23:20 伏せ b47/b48 ②：英字ラベル・色の点をやめ、件数を名前の下に
         try: _kc = [c for c in (_data(os.path.join(L, "shin", "_old", "kau.html")).get("cats") or []) if c.get("o")]
         except Exception: _kc = []
         try: _tp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_photos.json"), encoding="utf-8"))
@@ -978,7 +982,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             if len(cs) < 2: continue
             c, b, nm, _ = GC[g]
             href = "/christmas" if g == "xmas" else "/odekake?g=" + ",".join(GK[g])
-            bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><span class="pl"><i></i>{GC[g][3]}</span><h2>{GH[g]}</h2></div><a href="{href}">{gn(g)}件 ›</a></div>'
+            bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><h2>{GH[g]}</h2></div><a href="{href}">{gn(g)}件 ›</a></div>'
                       f'<div class="sc9">{"".join(c9(x) for x in cs)}</div></section>')
         v9 = top9 + h9 + q9 + g9 + bands + s_mise + s_kr
         sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v9"))return;var h=document.getElementById("h9"),t=document.getElementById("v7t");'
