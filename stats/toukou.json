@@ -9387,7 +9387,7 @@
    "head": "京都・亀岡の竹林に、光の龍。「京都丹波 KAMEOKA 夢ナリエ」は12月26日（土）まで",
    "kata": "そのほか",
    "pic": true,
-   "views": 23,
+   "views": 26,
    "likes": 1
   },
   {
@@ -10630,7 +10630,7 @@
   }
  },
  "machine": {
-  "at": "2026-12-19T01:48:35+09:00",
+  "at": "2026-12-19T06:48:10+09:00",
   "by": "tools/book/metrics.py",
   "metric_types": [
    "clicks",
