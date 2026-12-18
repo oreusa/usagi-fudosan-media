@@ -1045,3 +1045,10 @@ html body.v2l a.kf.k1 .k1p{position:absolute;left:12px;right:12px;bottom:12px;pa
 html body.v2l a.kf.k1 .k1p .bd{position:static !important;display:inline-block;margin:0 0 4px !important;background:#9a6b0c !important;color:#fff !important;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px}
 html body.v2l a.kf.k1 .k1p .l{margin:0 !important;padding:0 !important;display:flex;justify-content:space-between;align-items:baseline}
 html body.v2l .sec .sh .sw7{margin-left:auto;margin-right:10px;font-size:12px;color:#8e8e93}
+/* 12/19 手本：メニューの下の3タイルが浮いた下メニューに隠れない（シートの下に カプセル＋安全域＋16px・行を少し詰めて1画面に収める） */
+html .sheetx.mnu{padding-bottom:calc(62px + 18px + env(safe-area-inset-bottom) + 16px) !important}
+html .mn.m12{padding-bottom:0 !important}
+html .mn.m12 .r12{height:72px !important}
+html .mn.m12 .hd12{padding-bottom:10px !important}
+html .mn.m12 .sm12{margin-top:14px !important}
+html .mn.m12 .sm12 a{height:64px !important}
