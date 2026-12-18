@@ -14,14 +14,14 @@ function match(c){if(c.dataset.gone)return false;if(PFX&&c.dataset.p!==PFX)retur
  if(cur!=="all"){if(cur.indexOf("p:")===0){if(c.dataset.p!==cur.slice(2))return false}else if(cur.indexOf("g:")===0){if(c.dataset.gn!==cur.slice(2))return false}else if(!cur.split(",").every(function(k){return(" "+c.dataset.f+" ").indexOf(" "+k+" ")>=0}))return false}
  if(G&&c.dataset.k!==G)return false;
  return words.every(function(w){return c.dataset.q.indexOf(w)>=0||c.dataset.p===w})}
-function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(".c",s).forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});s.hidden=!k||(G&&s.dataset.g!==G);var nn=$(".n",s);if(nn)nn.textContent=k;if(!s.hidden)n+=k});
+function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(".c",s).forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});s.hidden=!k||(G&&(","+G+",").indexOf(","+s.dataset.g+",")<0);var nn=$(".n",s);if(nn)nn.textContent=k;if(!s.hidden)n+=k});
  $("#qn").textContent=n;$(".none").hidden=n>0;
  chips.forEach(function(b){var on=b.dataset.c===cur||cur.split(",").indexOf(b.dataset.c)>=0||(PFX&&b.dataset.c==="p:"+PFX);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  D.body.classList.toggle("grid",!!G||words.length>0)}
 chips.forEach(function(b){b.onclick=function(){if(PFX&&b.dataset.c==="p:"+PFX){PFX=null;draw();return}cur=(cur===b.dataset.c&&cur!=="all")?"all":b.dataset.c;draw()}});
 /* 分野の「N件 >」：その分野だけを並べて見る */
 $$(".more").forEach(function(a){a.onclick=function(e){e.preventDefault();G=G===a.dataset.g?null:a.dataset.g;draw();scrollTo({top:0});history.replaceState(null,"",G?"?g="+G:location.pathname)}});
-var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=((?:we|free|end|soon|first|close|done|today|tom)(?:,(?:we|free|end|today|tom))*)\b/.exec(location.search);if(qc)cur=qc[1];
+var qg=/[?&]g=([\w,]+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=((?:we|free|end|soon|first|close|done|today|tom)(?:,(?:we|free|end|today|tom))*)\b/.exec(location.search);if(qc)cur=qc[1];
 /* 12/18 1店ページの「東京のこれから開くお店をぜんぶ見る」＝?w=soon&p=東京：これからのチップを選び、府県でも絞る */
 var qw=/[?&]w=(soon|done|close)\b/.exec(location.search);if(qw){if(qp)PFX=decodeURIComponent(qp[1]);cur=qw[1]}
 /* 言葉で探す */
@@ -70,11 +70,11 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  /* 12/18 21:20 owner「ちゃんとジャンル分けないと意味わかんない」→ 段を「ジャンル」「お店・買い物」「家と土地」に分け、ジャンルは色の点と件数（menu.json "g"＝/odekake の段と同じ数） */
  var G=J.g||{},GN=function(k){return G[k]?G[k]+"件":""},D=function(c){return'<i class="gd" style="background:'+c+'"></i>'};
  var RG=function(h,c,t,s){return'<a href="'+h+'">'+D(c)+"<b>"+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</a>"};
- var S=[];S.push(RG("/odekake?g=art","#6b5ca5","アート・展示",GN("art")));if(Y(1101,228))S.push(RG("/odekake?g=light","#c99a2e","光・イルミ",GN("light")||(J.light?J.light+"か所":"")));
- if(Y(1101,1225))S.push(RG("/christmas","#8c2f39","クリスマス","12/25まで"));if(Y(1001,1210))S.push(RG("/koyo","#b4532a","紅葉",""));
- S.push(RG("/odekake?g=spot","#2f6b4f","名所・おでかけ",GN("spot")));S.push(RG("/odekake?g=play","#2b7a9e","遊ぶ",GN("play")));if((G.animal||0)>=3)S.push(RG("/odekake?g=animal","#6f8f3a","動物",GN("animal")));
- if((G.quest||0)>=3)S.push(RG("/odekake?g=quest","#a0527a","謎解き・体験",GN("quest")));if((G.fes||0)>=3)S.push(RG("/odekake?g=fes","#d0703c","祭り・催し",GN("fes")));
- S.push(RG("/odekake?c=we,free","#7fa98a","今週末・無料",J.we_free?J.we_free+"件":""));
+ var GS=function(){var n=0;for(var i=0;i<arguments.length;i++)n+=G[arguments[i]]||0;return n?n+"件":""};
+ var S=[];S.push(RG("/odekake?g=art","#4c6ef5","アート・展示",GS("art")));if(Y(1101,228))S.push(RG("/odekake?g=light","#c08a12","光・イルミ",GS("light")||(J.light?J.light+"か所":"")));
+ if(Y(1101,1225))S.push(RG("/christmas","#c0392b","クリスマス","12/25まで"));
+ S.push(RG("/odekake?g=spot,flower,koyo","#2f8f7a","名所・おでかけ",GS("spot","flower","koyo")));S.push(RG("/odekake?g=play,animal","#2f9e6b","遊ぶ・動物",GS("play","animal")));
+ S.push(RG("/odekake?g=quest,fes","#d9603b","体験・祭り",GS("quest","fes")));S.push(RG("/odekake?c=we,free","#7fa98a","今週末・無料",J.we_free?J.we_free+"件":""));
  var M=[];M.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":""));if(ME)M.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
  if(Y(1201,110))M.push(R("/hatsuuri","初売り・福袋","1/1から"));M.push(R("/okaimono","日用品の値段",J.okaimono?J.okaimono+"品":""));
  h+='<div class="sc7"><p class="ey">ジャンル</p><div class="li g7">'+S.join("")+"</div></div>"
