@@ -582,3 +582,65 @@ html.v7 .v2h details.nd .ans,html.v7 .v2h details.nd .tl,html.v7 .v2h details.nd
 html.v7 .v2h .hb6 .pw,html.v7 .v2h .hb6 img,html.v7 .v2h .ew .pw,html.v7 .v2h .ew img,html.v7 .v2h .cc .pw,html.v7 .v2h .cc img,html.v7 .v2h .gc .pw,html.v7 .v2h .gc img{border-radius:6px!important}
 html.v7 .v2h .cc b,html.v7 .v2h #we .cc b{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;overflow:hidden;min-height:2.9em;line-height:1.45!important;font-size:14px!important}
 html.v7 .v2h .cc .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== 12/18 19:35 手本 menu-v7c（伏せ3体で勝ち）：写真はおでかけ1枚・線のピル・明朝19pxの行＋右の答え・字の切替タブ ===== */
+.sheetx .mn.m7{color:#1c1c1c}
+.sheetx .mn.m7 a{color:inherit;text-decoration:none}
+.mn.m7 .hd7{display:flex;align-items:center;justify-content:space-between;height:48px;margin:0 0 2px}
+.mn.m7 .rg{display:flex;gap:14px;font-size:14px}
+.sheetx .mn.m7 .rg a{color:#a0a0a0;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:400}
+.sheetx .mn.m7 .rg a.on{color:#1c1c1c;font-weight:600;box-shadow:inset 0 -1.5px 0 #1c1c1c}
+.mn.m7 .mx{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;background:none!important;border:0;border-radius:0}
+.sheetx .mn.m7 .mq{display:flex;gap:10px;align-items:center;height:46px;border-radius:23px;background:#f5f5f3;box-shadow:none;padding:0 18px;font-size:14px;color:#8a8a8a;margin:10px 0 0}
+.sheetx .mn.m7 .ft{display:block;margin:22px 0 0}
+.mn.m7 .ft img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;display:block;filter:saturate(.8) contrast(.92) brightness(1.06) sepia(.06)}
+.mn.m7 .ft .l{display:flex;align-items:center;margin-top:12px}
+.mn.m7 .ft .l::after{content:"";width:7px;height:7px;border-right:1.5px solid #b5b5b0;border-top:1.5px solid #b5b5b0;transform:rotate(45deg);margin:0 3px 0 10px}
+.mn.m7 .ft b{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;font-size:22px;letter-spacing:0;font-feature-settings:"palt";flex:1}
+.mn.m7 .ft small{color:#8a8a8a;font-size:13px}
+.mn.m7 .dy{display:flex;gap:8px;margin:14px 0 0;font-size:13.5px;color:#666;overflow-x:auto;scrollbar-width:none}
+.sheetx .mn.m7 .dy a{height:40px;padding:0 15px;border:1px solid #dcdcd8;border-radius:20px;display:flex;align-items:center;white-space:nowrap;gap:4px;flex:none;color:#666}
+.mn.m7 .dy a b{font-weight:500;color:#1c1c1c}
+.mn.m7 .sc7{margin:30px 0 0}
+.mn.m7 .ey{margin:0 0 2px;font-size:12px;letter-spacing:.1em;color:#6b6b6b}
+.sheetx .mn.m7 .li a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid #efefed;gap:10px}
+.sheetx .mn.m7 .li a:last-child{border-bottom:0}
+.mn.m7 .li a::after{content:"";width:7px;height:7px;border-right:1.5px solid #b5b5b0;border-top:1.5px solid #b5b5b0;transform:rotate(45deg);margin-right:3px;flex:none}
+.mn.m7 .li b{flex:1;font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;font-size:19px;letter-spacing:0;font-feature-settings:"palt"}
+.mn.m7 .li small{color:#6b6b6b;font-size:13px;white-space:nowrap}
+.mn.m7 .fo{display:flex;flex-wrap:wrap;gap:0 22px;margin:22px 0 100px;font-size:13.5px;color:#555}
+.sheetx .mn.m7 .fo a{min-height:44px;display:flex;align-items:center;color:#555}
+
+/* ===== 12/18 19:35 手本 okaimono v7（伏せ3体とも勝ち）：生成りの台に商品・明朝の頭・いちばん下がった1品を3:2 ===== */
+body.ok7 .sh h2{font-family:"Shippori Mincho","Noto Serif JP",serif!important;font-weight:600!important;font-size:22px!important;letter-spacing:.02em}
+body.ok7 .sh .more{color:#8a8a8a!important;font-weight:400!important;font-size:12.5px!important}
+body.ok7 .chip{background:none!important;border:0!important;box-shadow:none!important;color:#8a8a8a!important;font-weight:500!important}
+body.ok7 .chip.on{color:#1c1c1c!important;font-weight:600!important;box-shadow:inset 0 -2px 0 #1c1c1c!important;border-radius:0!important}
+body.ok7 .top .sp{box-shadow:none!important;background:#f6f6f4!important;border:0!important}
+/* product tile: neutral bed, product sits inside, white bg melts */
+body.ok7 .ph.pd{background:#f4f3f0!important;border:0!important;box-shadow:none!important;border-radius:6px!important;overflow:hidden}
+body.ok7 .ph.pd img{mix-blend-mode:multiply;object-fit:contain!important;padding:14%!important;box-sizing:border-box;filter:saturate(.78) contrast(.96)!important;border-radius:0!important}
+body.ok7 .ph .bd{background:rgba(255,255,255,.92)!important;color:#1c1c1c!important;font-size:11px!important;font-weight:600!important;box-shadow:none!important;border-radius:3px!important}
+body.ok7 .hr{width:44px!important;height:44px!important;top:0!important;right:0!important;background:none!important;display:grid;place-items:center}
+body.ok7 .hr svg{width:20px;height:20px;padding:6px;background:#fff;border-radius:50%;box-sizing:content-box;fill:none;stroke:#1c1c1c;stroke-width:1.6}
+body.ok7 .c h3{font-weight:500!important;font-size:13.5px!important;color:#1c1c1c!important;margin-top:10px!important}
+body.ok7 .c .pr{font-weight:600!important;font-size:19px!important;letter-spacing:.01em;color:#1c1c1c!important}
+body.ok7 .c .pr small{font-weight:400!important;color:#8a8a8a!important;font-size:11.5px!important;margin-left:4px}
+body.ok7 .c .m{color:#8a8a8a!important;font-size:11.5px!important}
+body.ok7 .pr0{color:#a0a0a0!important;font-size:11px!important}
+body.ok7 .sec{margin-top:28px!important}
+body.ok7 .kh{padding:22px 20px 6px}
+body.ok7 .kh h1{font-family:"Shippori Mincho","Noto Serif JP",serif;font-weight:600;font-size:25px;line-height:1.4;letter-spacing:0;word-break:keep-all;margin:0;color:#1c1c1c}
+body.ok7 .kh p{margin:8px 0 0;color:#8a8a8a;font-size:12.5px;line-height:1.6}
+body.ok7 .kf{display:block;margin:18px 20px 0;color:inherit;text-decoration:none}
+body.ok7 .kf .ph.pd{width:100%!important;height:auto!important;aspect-ratio:3/2}
+body.ok7 .kf .ph.pd img{width:100%!important;height:100%!important;padding:9%!important}
+body.ok7 .kf .l{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+body.ok7 .kf h3{font-size:15px!important;font-weight:600!important;margin:0!important}
+body.ok7 .kf .pr{font-size:24px!important;margin:0!important}
+body.ok7 .kf .m{margin-top:4px!important;white-space:normal!important}
+body.ok7 .kf .ey{font-size:10.5px;letter-spacing:.24em;color:#9a9a9a;margin:0 0 6px}
+body.ok7 .sec{margin-top:20px!important}
+body.ok7 .c .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ok7 .kh .ey{font-size:10.5px;letter-spacing:.24em;color:#9a9a9a;margin:0 0 8px}
+body.ok7 .pr0{margin:28px 20px 0}
+body.ok7 .src{margin-top:8px}

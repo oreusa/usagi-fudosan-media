@@ -394,10 +394,19 @@ def oka(path, L, ver, region="関西", name="kau"):
                 f'<div class="ph pd"><img src="{E(o.get("img", ""))}" alt="" loading="lazy" decoding="async" width="164" height="164" referrerpolicy="no-referrer">{bd}'
                 f'<button type="button" class="hr" aria-label="保存する" data-u="{E("/okaimono#" + c["k"])}" data-t="{E(c["nm"])}" data-kk="kau">{HEART}</button></div>'
                 f'<h3 class="h1l">{E(c["nm"])}</h3><p class="pr">{u}<small>{E(c.get("unit", ""))}あたり</small></p>'
-                f'<p class="m">{E(o.get("a", ""))}で{o["p"]:,}円 · {E(cmp_shop(c, o))}</p></a>')
+                f'<p class="m" title="{E(o.get("a", ""))}で{o["p"]:,}円 · {E(cmp_shop(c, o))}">{E(short_shop(c, o))}</p></a>')  # 12/18 19:35 手本 okaimono v7：補足は切れない短い1語
     best = [(c, c["o"][0]) for c in cats if c.get("o")]
     down = sorted([x for x in best if drop(x[1]) >= 10], key=lambda x: -drop(x[1]))
-    body = sec("いま値下がり中", [pcard(c, o) for c, o in down], "30日でいちばん下がった順") if down else ""
+    # 12/18 19:35 手本 okaimono v7（伏せ3体とも勝ち）：頭に英字＋明朝の1文、「いま値下がり中」の段をやめていちばん下がった1品を幅いっぱい3:2のタイル
+    body = ('<div class="kh"><p class="ey">DAILY PRICES</p><h1>日用品の、<wbr>いちばん安い所。</h1>'
+            f'<p>{len(best)}品を、送料込み・1あたりの値段で毎日くらべています。</p></div>')
+    if down:
+        c0, o0 = down[0]; dp0 = drop(o0)
+        u0 = (f'{o0["u"]:.1f}円' if o0["u"] < 10 else f'{round(o0["u"]):,}円') if o0.get("u") is not None else f'{o0["p"]:,}円'
+        body += (f'<a class="kf" href="{E(o0["url"])}" target="_blank" rel="sponsored noopener"><p class="ey">いちばん下がった物 · 30日</p>'
+                 f'<div class="ph pd"><img src="{E(o0.get("img", ""))}" alt="" loading="lazy" decoding="async" width="390" height="260" referrerpolicy="no-referrer"><span class="bd">値下がり −{dp0}%</span></div>'
+                 f'<div class="l"><h3>{E(c0["nm"])}</h3><p class="pr">{u0}<small>{E(c0.get("unit", ""))}あたり</small></p></div>'
+                 f'<p class="m">{E(o0.get("a", ""))}で{o0["p"]:,}円 · {E(short_shop(c0, o0))}</p></a>')
     order = [g for g, _ in d.get("groups") or []]
     for g in order + ["その他"]:
         cs = [pcard(c, o) for c, o in best if gk.get(c["k"], "その他") == g]
@@ -407,8 +416,22 @@ def oka(path, L, ver, region="関西", name="kau"):
     body += f'<p class="src">{note}</p>'
     at = d.get("at", "")[:16]
     chips = [("all", "すべて", len(best))] + ([("down", "値下がり", len(down))] if down else []) + [("p:" + g, g, sum(gk.get(c["k"], "その他") == g for c, _ in best)) for g in order if any(gk.get(c["k"]) == g for c, _ in best)]
-    sub = f"{len(best)}品 · 楽天とYahoo!の送料込み" + (f" · {int(at[5:7])}/{int(at[8:10])} 調べ" if len(at) >= 16 else "")
-    return render(path, L, ver, name, page, "日用品の値段くらべ", sub, chips, '<p class="pr0">広告（PR）を含みます</p>' + body, ph="例：トイレットペーパー 洗剤")
+    sub = f"{len(best)}品" + (f" · {int(at[5:7])}/{int(at[8:10])} 調べ" if len(at) >= 16 else "")  # 手本：頭の字が切れない長さに
+    ok = render(path, L, ver, name, page, "日用品の値段くらべ", sub, chips, body + '<p class="pr0">広告（PR）を含みます</p>', ph="例：トイレットペーパー 洗剤",
+                extra_head='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">')
+    if ok:
+        t = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei ok7"', 1)
+        open(path, "w", encoding="utf-8").write(t)
+    return ok
+
+
+def short_shop(c, o):
+    """12/18 19:35 手本：カードの補足が「…」で切れる → 「最安：楽天」のような短い1語（cmp_shop が本当に安いと言える時だけ「最安」）"""
+    t = cmp_shop(c, o); w = o.get("w") or ""
+    if not w: return ""
+    if "が安い" in t: return f"最安：{w}"
+    if "同じ値段" in t: return t
+    return f"{w}の値段"
 
 
 def _kinki(L):

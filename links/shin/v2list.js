@@ -60,21 +60,20 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  /* 12/18 owner「スッキリしてない・デザインなくない？」→ 写真の大きい入口3つ＋1本の一覧（灰色の箱・チップの段・小見出し6つをやめた） */
  var md=function(d){return(d.getMonth()+1)+"/"+d.getDate()},J=MJ||{},P=J.ph||{},oth=KAN?"https://kansai.townnote.app":"https://kanto.townnote.app",pth=/^\/[a-z-]*\/?$/.test(location.pathname)?location.pathname:"/";
  var A='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
- var TL=function(h,im,t,s,c,pl){return'<a class="mtl'+(c||"")+'" href="'+h+'">'+(im?'<img src="'+im+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+(pl?'<i class="mpl">'+pl+'</i>':"")+'<span><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</span></a>"};
- var R=function(h,t,s){return'<a href="'+h+'"><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"<small></small>")+A+"</a>"};
- var h='<div class="mn"><div class="mt"><h2>メニュー</h2><div class="msw"><a'+(KAN?' href="'+oth+pth+'"':' class="on" href="/"')+'>関西</a><a'+(KAN?' class="on" href="/"':' href="'+oth+pth+'"')+'>関東</a></div><button type="button" class="mx" aria-label="閉じる">✕</button></div>'
- +'<a class="mq" href="/odekake#q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
- +'<div class="mtg">'+TL("/odekake",P.od,"おでかけ",J.now?"いま開いている "+J.now+"件":"いま開いている所"," big")
- +(Y(1101,228)?TL("/odekake?g=light",P.li,"イルミ",J.light?J.light+"か所":""," li"):TL("/odekake?c=we",P.li,"今週末",""))
- +TL("/odekake?c=we,free",P.fr,"今週末・無料",J.we_free?J.we_free+"件":"","","無料")+"</div>"
- +'<div class="mwh"><a href="/odekake?c=today">今日</a><a href="/odekake?c=tom">明日</a><a href="/odekake?c=we">今週末 '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end">終了間近</a></div>';
- var S=[];if(Y(1101,1225))S.push(R("/christmas","クリスマス","12/25まで"));if(Y(1201,110))S.push(R("/hatsuuri","初売り・福袋","1/1から"));
- if(Y(1201,1231))S.push(R("/toshikoshi","除夜の鐘・年越し","12/31"));if(Y(1201,115))S.push(R("/hatsumode","初詣","1/1から"));if(Y(1001,1210))S.push(R("/koyo","紅葉",""));
- S.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":"開店・閉店"));if(ME)S.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
- S.push(R("/okaimono","日用品の値段",""));S.push(R("/furusato","ふるさと納税",Y(901,1231)?"12/31まで":""));
- h+='<h3>'+(m>=11||m<=2?"この冬":"いま")+'</h3><div class="mls">'+S.join("")+"</div>"
- +'<h3>家と土地</h3><div class="mls">'+R("/ikura","家・実家の値段","")+R("/fudosan-list","土地の値段",J.towns?J.towns+"の街":"")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","")+"</div>"
- +'<div class="mft"><a href="/tomari">泊まり</a><a href="/about">このサイトについて</a></div></div>';
+ /* 12/18 19:35 手本 menu-v7c（伏せ採点で勝ち）：写真は「おでかけ」1枚（2:1）・線のピル・明朝19pxの行と右に答え・段は「この冬・お店」「家と土地」・除夜の鐘/初詣/ごみは出さない・灰色の箱をやめた */
+ var R=function(h,t,s){return'<a href="'+h+'"><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</a>"};
+ var X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ var h='<div class="mn m7"><div class="hd7"><div class="rg"><a'+(KAN?' href="'+oth+pth+'"':' class="on" href="/"')+'>関西</a><a'+(KAN?' class="on" href="/"':' href="'+oth+pth+'"')+'>関東</a></div><button type="button" class="mx" aria-label="閉じる">'+X+'</button></div>'
+ +'<a class="mq" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>行きたい所・お店・街の名前</a>'
+ +'<a class="ft" href="/odekake">'+(P.od?'<img src="'+P.od+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+'<span class="l"><b>おでかけ</b><small>'+(J.now?"いま開いている "+J.now+"件":"いま開いている所")+'</small></span></a>'
+ +'<div class="dy"><a href="/odekake?c=today"><b>今日</b></a><a href="/odekake?c=tom"><b>明日</b></a><a href="/odekake?c=we"><b>今週末</b> '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end"><b>終了間近</b></a></div>';
+ var S=[];if(Y(1101,228))S.push(R("/odekake?g=light","イルミネーション",J.light?J.light+"か所":""));S.push(R("/odekake?c=we,free","今週末・無料",J.we_free?J.we_free+"件":""));
+ if(Y(1101,1225))S.push(R("/christmas","クリスマス","12/25まで"));if(Y(1201,110))S.push(R("/hatsuuri","初売り・福袋","1/1から"));if(Y(1001,1210))S.push(R("/koyo","紅葉",""));
+ S.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":""));if(ME)S.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
+ S.push(R("/okaimono","日用品の値段",J.okaimono?J.okaimono+"品":""));
+ h+='<div class="sc7"><p class="ey">'+(m>=11||m<=2?"この冬・お店":"いま・お店")+'</p><div class="li">'+S.join("")+"</div></div>"
+ +'<div class="sc7"><p class="ey">家と土地</p><div class="li">'+R("/fudosan-list","家と土地の値段",J.towns?J.towns+"の街":"")+R("/ikura","実家・家を売る","街の相場")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","市ごと")+"</div></div>"
+ +'<div class="fo"><a href="/tomari">泊まり</a><a href="/furusato">ふるさと納税</a><a href="/about">このサイトについて</a></div></div>';
  sheet(h);sh.classList.add("mnu");sh.scrollTop=0;var nv=$$(".nav a"),was=nv.filter(function(x){return x.classList.contains("on")});nv.forEach(function(x){x.classList.toggle("on",x.dataset.n==="menu")});
  var back=function(){nv.forEach(function(x){x.classList.toggle("on",was.indexOf(x)>=0)})};var x=$(".mx",sh);if(x)x.onclick=function(){sh.hidden=true;sh.classList.remove("mnu");back()};
  var ob=new MutationObserver(function(){if(sh.hidden||!sh.classList.contains("mnu")){back();ob.disconnect()}});ob.observe(sh,{attributes:true,attributeFilter:["hidden","class"]})}
