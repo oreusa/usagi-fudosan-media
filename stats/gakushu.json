@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 6579・crawler 6001・OAI-SearchBot 907・bingbot 37・Reflectionbot 30",
+   "num": "HeadlessChrome 6584・crawler 6001・OAI-SearchBot 907・bingbot 37・Reflectionbot 30",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
