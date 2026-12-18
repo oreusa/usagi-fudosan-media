@@ -926,3 +926,33 @@ html.h10 .sk10{background:rgba(238,243,246,.9)}
 .mn.m7 .b4i{width:48px;height:48px;border-radius:14px;overflow:hidden;display:grid;place-items:center}.mn.m7 .b4i img{width:100%;height:100%;object-fit:cover;display:block}
 .mn.m7 .b4 b{font-size:18px;font-weight:700}.mn.m7 .b4 small{font-size:14px;color:#6e6e73}
 html.h10 .sk10{z-index:7!important}
+/* 12/19 5:05 手本 home12：ロゴ／貼り付くガラスの帯（検索＋いつのピル）／輪／もうすぐ終わる1件 4:3／ジャンルの段（232px 4:5 のカード5件） */
+html.h10 #h10{padding:0!important}
+html.h10 .lg12{display:flex;align-items:baseline;gap:12px;padding:16px 20px 2px;font-size:14px;letter-spacing:.3em;font-weight:700}
+html.h10 .lg12 a{color:#1d1d1f;text-decoration:none}html.h10 .lg12 b{color:#2f9e6b;font-weight:700}html.h10 .lg12 span{letter-spacing:.05em;font-weight:500;font-size:12px;color:#6e6e73}
+html.h10 .sk12{position:sticky;top:0;z-index:7;padding:10px 16px;background:rgba(240,245,248,.95);border-bottom:1px solid rgba(255,255,255,.6)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.h10 .sk12{background:rgba(240,245,248,.84);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}}
+html.h10 .dt12s{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}html.h10 .dt12s::-webkit-scrollbar{display:none}
+html.h10 .dt12{flex:0 0 auto;height:38px;line-height:36px;padding:0 16px;border-radius:19px;font-size:13.5px;font-weight:500;color:#1d1d1f;text-decoration:none;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(30,50,70,.08)}
+html.h10 .dt12.on{background:rgba(29,29,31,.85);color:#fff}
+html.h10 .st10{padding:12px 16px 6px!important}
+html.h10 .rn10{width:74px!important;font-size:11.5px!important;color:#333!important}html.h10 .rn10 i{width:66px!important;height:66px!important;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#2f9e6b,#f9ce34)!important}
+html.h10 .rn10 img{border-width:2.5px!important}
+html.h10 .sc12{padding:18px 0 0}
+html.h10 .sc12 h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 20px 12px!important;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-size:19px!important;font-weight:700!important;letter-spacing:.02em;color:#1d1d1f}
+html.h10 .sc12 h2 a{font-size:13px;font-weight:500;color:#2f6b4f;text-decoration:none}
+html.h10 .rw12{display:flex;gap:12px;overflow-x:auto;padding:0 16px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}html.h10 .rw12::-webkit-scrollbar{display:none}
+html.h10 .c12,html.h10 .bg12{position:relative;display:block;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(30,50,70,.15);scroll-snap-align:start;background:#e9eef1}
+html.h10 .c12{flex:0 0 232px}html.h10 .c12 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;height:auto}
+html.h10 .bg12{margin:0 16px}html.h10 .bg12 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;height:auto}
+html.h10 .c12 .hr,html.h10 .bg12 .hr{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18)!important;border:0;padding:0}
+html.h10 .c12 .hr svg,html.h10 .bg12 .hr svg{width:20px;height:20px}html.h10 .c12 .hr path,html.h10 .bg12 .hr path{fill:none!important;stroke:#fff!important;stroke-width:2}html.h10 .c12 .hr.on path,html.h10 .bg12 .hr.on path{fill:#fff!important}
+html.h10 .c12 .cp,html.h10 .bg12 .cp{position:absolute;left:8px;right:8px;bottom:8px;border-radius:16px;padding:10px 14px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(30,50,70,.08)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.h10 .c12 .cp,html.h10 .bg12 .cp{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}}
+html.h10 .c12 .cp b,html.h10 .bg12 .cp b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:600;line-height:1.4;color:#1d1d1f}
+html.h10 .bg12 .cp b{font-size:16px}
+html.h10 .c12 .cp small,html.h10 .bg12 .cp small{display:block;font-size:12.5px;color:#3a3a3c;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.h10 .mo12{display:block;margin:22px 16px 120px;text-align:center;padding:14px;border-radius:20px;font-size:15px;font-weight:600;color:#1d1d1f;text-decoration:none;background:rgba(255,255,255,.55);border:1px solid rgba(29,29,31,.4)}
+html.h10 body.v2h .nav{background:rgba(255,255,255,.8)!important}html.h10 body.v2h .nav a{font-size:11px;color:#3a3a3c}
+html.h10 #h10 .rw12{padding:0 16px 14px!important;scroll-padding-left:16px}
+html.h10 #h10 .c12 .hr svg,html.h10 #h10 .bg12 .hr svg{width:20px!important;height:20px!important;padding:0!important;background:none!important}
