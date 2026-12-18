@@ -15,6 +15,8 @@ dep = cv2.resize(dep / max(dep.max(), 1), (W, H))
 sky_d = np.percentile(dep[:max(HZ - 100, 50)], 30)
 # 空に出せる所（手前の塔・人・柵の後ろには出さない）
 occ = np.clip(1 - (dep - sky_d - 0.06) / 0.08, 0, 1); occ[HZ + 6:] = 0
+if 'dnear' in C:  # 花火が山より手前（間近の打ち上げ）：手前の草・人だけで隠す
+    occ = np.clip(1 - (dep - C['dnear']) / 0.08, 0, 1); occ[C.get('lowcut', HZ + 6):] *= 0
 occ = cv2.GaussianBlur(occ, (0, 0), 2)
 # 水面（映り込み）：水平線より下・手前の物でない所
 wat = np.zeros((H, W), np.float32); wat[HZ + 4:WB] = 1
@@ -79,7 +81,7 @@ class Shell:
         col = s.c1[None] * (1 - mix.T) + s.c2[None] * mix.T if False else None
         k2 = min(tau / 1.0, 1)
         c = s.c1 * (1 - k2) + s.c2 * k2
-        bright = np.where(tau < 0.2, 1.15, 1.0) * np.clip(a / 0.35, 0, 1) ** 1.2 * 1.25
+        bright = np.clip(a / 0.35, 0, 1) ** 1.2 * 1.25 * np.clip(((1 - math.exp(-s.drag * tau)) / s.drag * s.v0 / s.R) / 0.55, 0.06, 1.0) ** 2 * (0.7 if s.typ == 'mine' else 1.0)  # 広がるまで暗く 開いた瞬間は星が重なるので暗く（白い玉＝月に見えるのを防ぐ）
         if s.typ == 'crackle' or s.typ == 'willow':
             tw = 0.5 + 0.5 * np.sin(s.ph + tau * 38)
             bright = bright * np.where(tau > 0.55 * s.life, tw, 1)

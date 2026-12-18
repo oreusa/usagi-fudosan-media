@@ -31,11 +31,11 @@ def pattern(name, t, u, v, fx, fy, sc):
         wave_ = 0.5 + 0.5 * np.cos(d * 9 - t * 4.5); rays = 0.65 + 0.35 * np.cos(a * 14 + t * 0.6)
         g = np.clip(1.25 - d * 0.55, 0.25, 1.25) * (0.55 + 0.45 * wave_) * rays
         return np.stack([g * 0.25, g * 0.72, g * 1.15], -1)
-    if name == 'r70':
+    if name == 'r70':  # 1970：暖かい橙と黄の大きな丸が顔からゆっくり広がる（旗のような放射の筋は使わない）
         d = np.sqrt(((xx - fx) / sc) ** 2 + ((yy - fy) / sc) ** 2)
-        ring = (np.sin(d * 14 - t * 5.0) > 0.2).astype(np.float32); ring = cv2.GaussianBlur(ring, (0, 0), 2.5)
-        red = np.stack([0.12 + 0 * d, 0.10 + 0 * d, 1.15 + 0 * d], -1); wht = np.stack([1.1 + 0 * d, 1.05 + 0 * d, 1.0 + 0 * d], -1)
-        return red * (1 - ring[..., None]) + wht * ring[..., None]
+        w = 0.5 + 0.5 * np.sin(d * 5.5 - t * 3.0)
+        h = 0.02 + 0.10 * w + 0.03 * np.sin(u * 5 + t)
+        return hsv(h, np.full_like(u, 0.85), 0.55 + 0.6 * w)
     if name == 'b25':
         cell = 0.5 + 0.5 * np.sin(u * 22 + np.sin(v * 9 + t * 1.3) * 2) * np.sin(v * 30 - t * 2.4)
         net = np.clip((cell - 0.78) * 5, 0, 1)
@@ -76,7 +76,7 @@ for fi in range(N):
     hs = cv2.cvtColor(fr, cv2.COLOR_BGR2HSV)
     m = ((hs[..., 2] > THR) & (hs[..., 1] < SAT)).astype(np.uint8)
     box = np.zeros_like(m); box[y0:y1, x0:x1] = 1; m &= box
-    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
     if n > 1:
         big = 1 + np.argsort(st[1:, cv2.CC_STAT_AREA])[::-1]
