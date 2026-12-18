@@ -416,3 +416,7 @@ html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 .v2l:not(.v2h) .c .hr{width:32px;height:32px;right:8px;top:8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}
 .v2l:not(.v2h) .c .hr svg{width:18px;height:18px}.v2l:not(.v2h) .c .hr:not(.on) path{fill:none;stroke:#1a1a1a;stroke-width:2}.v2l:not(.v2h) .c .hr.on path{fill:#17703d;stroke:#17703d}
 .v2l:not(.v2h) .c[data-k=light] .ov{filter:brightness(1.18) saturate(.92)}
+/* 12/18 15:25 手本 P2：題が語の途中で折れる（ソラリア西鉄ホテル大／阪本町）→ wb() の区切りだけで折る・解体の締め切りカードは2枚目まで画面に入る幅・値下がりが1品の時は横長1枚 */
+.v2l:not(.v2h) .c h3{word-break:keep-all;overflow-wrap:anywhere}
+.dc{flex:0 0 min(220px,calc((100vw - 52px)/2))}
+.row:has(>.c:only-child)>.c{grid-column:1/-1}.row:has(>.c:only-child)>.c .ph{aspect-ratio:2/1}
