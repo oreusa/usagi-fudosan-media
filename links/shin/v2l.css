@@ -1018,3 +1018,5 @@ html body.v2l .row a.c.bars>h3,html body.v2l .row a.c.bars>.m{padding:0 14px !im
 html body.v2l .row a.c.bars>h3{padding-top:10px !important;font-size:15px !important;font-weight:600 !important}
 html body.v2l .row a.c.bars>.m.k{color:#2b4c7e !important;font-weight:600;font-size:13px !important}
 html body.v2l .row a.c.bars>.m:not(.k){color:#777 !important;font-size:12.5px !important}
+/* 12/19 手本：「おでかけをすべて見る」はガラスのピル・下の空きは下のメニュー＋16px */
+html.h10 body.v2h .mo12{background:rgba(255,255,255,.6) !important;border:1px solid rgba(255,255,255,.75) !important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(30,50,70,.08);border-radius:24px !important;margin-bottom:16px !important}

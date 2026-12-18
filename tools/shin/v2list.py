@@ -1045,7 +1045,8 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                 f10[g] = cs
             sea = None
             if today.month == 12 and today.day <= 25:
-                sx = sorted([x for x in pool.get("xmas", []) + pool.get("light", []) if okp(x)], key=lambda x: 0 if (dayok and dayok(x)) else 1)
+                _xo = {x["o"] for x in pool.get("xmas", [])}  # 12/19 手本：クリスマスの輪はツリー・マーケット（xmas）を先
+                sx = sorted([x for x in pool.get("xmas", []) + pool.get("light", []) if okp(x)], key=lambda x: (0 if x["o"] in _xo else 1, 0 if (dayok and dayok(x)) else 1))
                 sl, so = [], set()
                 for x in sx:
                     if x["o"] in so: continue
@@ -1075,7 +1076,11 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             def sj(x):
                 return {"t": tcase(x["t"])[:60], "d": dl(x), "v": short(x, True), "im": "/assets/ph/m/" + x["im"], "u": "/o/" + x["o"]}
             SD, rings = {}, []
-            if sea: SD["sea"] = [sj(x) for x in sea[2]]; rings.append(("sea", sea[1], sea[2][0]["im"], True))
+            if sea:
+                SD["sea"] = [sj(x) for x in sea[2]]
+                _used = {x["im"] for x in (f10.get("light") or [])[:1]} | ({GIMG["light"]} if GIMG.get("light") else set())
+                _sim = next((x["im"] for x in sea[2] if x["im"] not in _used), sea[2][0]["im"])  # 輪ごとに違う写真
+                rings.append(("sea", sea[1], _sim, True))
             for _k, _n, g, _h in T10:
                 if f10.get(g):
                     SD[g] = [sj(x) for x in f10[g]]
