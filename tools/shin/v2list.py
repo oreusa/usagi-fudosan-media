@@ -931,7 +931,16 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         try: _tp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "town_photos.json"), encoding="utf-8"))
         except Exception: _tp = {}
         lp = [x for x in light if x.get("im") in LP] + pool["light"]
-        es = [ent("/odekake?g=art", eimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
+        try: _vp = json.load(open(os.path.join(L, "..", "data", "venue_photos.json"), encoding="utf-8"))
+        except Exception: _vp = {}
+        def vimg(xs):  # 写真の無い催し（関東のアート）は会場の写真（venue_photos・出どころ付き）を入口の小さい絵にだけ使う
+            for x in xs:
+                v = _vp.get((x.get("v") or "").strip()) if isinstance(_vp, dict) else None
+                im = v.get("img") if isinstance(v, dict) else None
+                if im and im not in ent_used and os.path.exists(os.path.join(L, "assets", "ph", "m", im)):
+                    ent_used.add(im); return "/assets/ph/m/" + im
+            return ""
+        es = [ent("/odekake?g=art", eimg(pool["art"]) or vimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
               ent("/odekake?g=light", eimg(lp), GC["light"][0], "LIGHTS", "光・イルミ", gn("light"))]
         if gn("xmas") >= 10: es.append(ent("/christmas", eimg(pool["xmas"]), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas")))
         else: es.append(ent("/okaimono", (_kc[0]["o"][0].get("img") if _kc and _kc[0]["o"][0].get("img") else ""), "#9a6b0c", "PRICES", "日用品の値段", len(_kc) or ""))
@@ -939,7 +948,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                ent("/odekake?g=play,animal", eimg(pool["play"]), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
                ent("/odekake?g=quest,fes", eimg(pool["quest"]), GC["quest"][0], "EXPERIENCE", "体験・祭り", gn("quest")),
                ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "NEW SHOPS", "新しい店", len(up) or ""),
-               ent("/fudosan-list", (next(("/assets/ph/m/" + v["im"] + ".webp" for v in _tp.values() if isinstance(v, dict) and v.get("im") and os.path.exists(os.path.join(L, "assets", "ph", "m", v["im"] + ".webp"))), "") or eimg([x for x in now if x.get("k") in ("spot", None, "")])), "#2b4c7e", "HOME", "家と土地", _ntowns(L) or "")]
+               ent("/fudosan-list", (next(("/assets/ph/m/" + v["im"] + ".webp" for v in _tp.values() if isinstance(v, dict) and v.get("im") and os.path.exists(os.path.join(L, "assets", "ph", "m", v["im"] + ".webp"))), "") or eimg([x for x in now if x.get("k") in ("spot", None, "")]) or eimg([x for x in now if x.get("k") not in ("light", "xmas")])), "#2b4c7e", "HOME", "家と土地", _ntowns(L) or "")]
         g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
         # ジャンルごとの段（大きい1件のジャンルは後ろ・件数の多い順）
         hg = gof(hx9) if hx9 else ""
