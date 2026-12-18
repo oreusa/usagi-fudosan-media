@@ -946,7 +946,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         def eimg(xs):
             for x in xs:
                 im = x.get("im")
-                if im and im not in BIGNG and im not in LN and im not in ent_used and (phok(x) or im in FORCE or os.path.exists(os.path.join(L, "assets", "ph", "m", im))):
+                if im and im not in BIGNG and im not in LN and im not in GPN and im not in ent_used and (phok(x) or im in FORCE or os.path.exists(os.path.join(L, "assets", "ph", "m", im))):
                     ent_used.add(im); return "/assets/ph/m/" + im
             return ""
         def eimg_peek(xs):
