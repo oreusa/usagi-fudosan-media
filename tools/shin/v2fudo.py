@@ -458,8 +458,8 @@ function draw(){var x=D.filter(function(d){return d.i===cur})[0];if(!x)return;va
    var mx=Math.max(pr,K[ty]);vs='<p class="u"><b>'+f(pr)+'万円</b><span class="bw"><i style="width:'+(pr/mx*100).toFixed(0)+'%"></i></span><span class="nm">'+x.n+'</span></p><p><b>'+f(K[ty])+'万円</b><span class="bw"><i style="width:'+(K[ty]/mx*100).toFixed(0)+'%"></i></span><span class="nm">近畿の平均</span></p>'}
   s3+=x.r8!=null?st(sg(x.r8),"%","地価・1年",x.r8>0):""}
  else{a=x.h&&x.h[0]>=5?x.h:null;lb=x.n+"の実家、売るといくら？";if(a){big=f(a[1]);em="一戸建て・2025年に"+f(a[0])+"件売れた平均"}else{em="一戸建ての売れた数が少なく、平均を出していません"}
-  if(x.a){var d=x.a[1]-x.a[0];s3+=st(f(Math.abs(d)),d<0?"戸減":"戸増","空き家・5年前より");if(x.a[2])s3+=st((x.a[1]/x.a[2]*100).toFixed(1),"%","空き家の割合")}
-  if(x.o)s3+=st(x.o.toFixed(1),"%","65歳以上");
+  if(x.a){var d=x.a[1]-x.a[0];s3+=st(f(Math.abs(d)),d<0?"戸減":"戸増","空き家の数（5年前より）");if(x.a[2])s3+=st((x.a[1]/x.a[2]*100).toFixed(1),"%","家のうち空き家")}
+  if(x.o)s3+=st(x.o.toFixed(1),"%","人のうち65歳以上");
   var jp=document.querySelector(".jpr");if(jp)jp.textContent=a?x.n+"なら平均"+f(a[1])+"万円":"街の売れた値段から"}
  $(".hx").innerHTML=x.ph?'<img src="/assets/ph/m/'+x.ph+'.webp" alt="" width="390" height="292"><span class="cr">写真 '+(x.pc||"")+'</span>':map(x);
  $(".ans2 span").textContent=lb;$(".ans2 b").innerHTML=big+(big!=="—"?"<small>万円</small>":"");$(".ans2 em").textContent=em;
