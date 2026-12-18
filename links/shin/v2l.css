@@ -649,3 +649,8 @@ body.ok7 main>.sec{margin-top:32px!important;padding-top:0!important}
 body.ok7 main>.sec .row{padding-bottom:2px!important;margin-bottom:0!important}
 body.ok7 main>.sec .sh{margin-top:0!important}
 body.ok7 .kf.k1 .ph.pd img{padding:18%!important}
+/* 12/18 20:50 伏せ採点 b40：②題はカタカナ語の途中で折らない ③英字の題も2行まで（高さをそろえる）⑤英字の小さいラベルを濃く */
+html.v7 .v2h .hb6 b,html.v7 .v2h .cc b,html.v7 .v2h .ew b{word-break:keep-all;overflow-wrap:anywhere}
+html.v7 .v2h .cc b.e1,html.v7 .v2h #we .cc b.e1{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;white-space:normal!important;min-height:2.9em}
+html.v7 .v2h .cc b.e1 wbr{display:inline}
+html.v7 .v2h .dt7,html.v7 .v2h .sh .en7{font-size:11px!important;color:#8a8a8a!important}
