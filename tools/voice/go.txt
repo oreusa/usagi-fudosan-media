@@ -1,2 +1,5 @@
-# 12/17 21:20 神戸の声2（数を外した）
-tools/voice/kobe-1219.json
+# 12/18 22時 12/20 分の声（太陽の塔マッピング・榛名湖花火）
+tools/voice/taiyou-1220.json
+tools/voice/taiyou-1220x.json
+tools/voice/haruna-1220.json
+tools/voice/haruna-1220x.json
