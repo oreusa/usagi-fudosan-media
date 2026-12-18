@@ -370,4 +370,17 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .mn .mtl span{right:auto;width:150px;max-width:calc(100% - 20px)}
 .sheetx .mn .mwh a{font-size:12.5px;padding:0 2px}
 .v2h .hb6 img{aspect-ratio:2.5/1}.v2h .cc img,.v2h .cc .np{aspect-ratio:3/2}.v2h #we .sh{margin-bottom:8px}
-.v2h .hb6 img{aspect-ratio:2.8/1}.v2h #we{margin-top:18px}.v2h .ht{font-size:20px}.v2h .cc .d{margin-top:6px}
+.v2h .hb6 img{aspect-ratio:2/1}.v2h #we{margin-top:18px}.v2h .ht{font-size:20px}.v2h .cc .d{margin-top:6px}
+
+/* 12/18 10:30 手本の採点：大きい1件は2:1に戻し、検索1行(52)・タブを詰め・今週末は幅150の4:3で、場所の行まで1画面目に */
+.v2h .q2{height:52px;margin-top:6px;border-radius:26px}
+.v2h .q2 .q small{display:none}
+.v2h .it{margin-top:6px}
+.v2h .it a{padding:3px 0 6px;gap:1px}
+.v2h .hb6{margin-top:14px}
+.v2h .cc{width:150px}
+.v2h .cc img,.v2h .cc .np{aspect-ratio:4/3}
+.v2h .dh.sa b,.v2h .dh.sa small{color:#2f5f9e}
+.v2h .tl .lb{white-space:nowrap}
+.v2h #we{margin-top:12px}.v2h #we .sh{min-height:36px;padding-top:0;padding-bottom:0}.v2h #we .cc b{margin-top:6px}.v2h .hb6{margin-top:10px}.v2h .hb6 .d{margin-top:5px}
+.v2h .it a{padding-bottom:4px}.v2h .hb6{margin-top:8px}.v2h #we .cc b{margin-top:4px}
