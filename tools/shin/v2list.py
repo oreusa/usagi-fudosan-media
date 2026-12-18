@@ -356,7 +356,7 @@ def odekake(path, L, ver, region="関西"):
            f'<div class="chips" role="toolbar" aria-label="絞り込み">{ch}</div></div>')
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
     scripts = "".join(re.findall(r'<script id="(?:cfg|d)" type="application/json">.*?</script>', page, re.S))
-    body = (f'<body class="v2l"><h1 class="vh">{h1}（いま行ける・これから {len(items)}件）</h1>{top}<main id="main">{secs}<p class="none" hidden>当てはまる所がありません。言葉を短くするか、チップを「すべて」にしてください。</p></main>'
+    body = (f'<body class="v2l" data-l="odekake"><h1 class="vh">{h1}（いま行ける・これから {len(items)}件）</h1>{top}<main id="main">{secs}<p class="none" hidden>当てはまる所がありません。言葉を短くするか、チップを「すべて」にしてください。</p></main>'
             f'{ix}{nav("find")}<div class="sheetx" id="hozon" hidden></div>')
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
