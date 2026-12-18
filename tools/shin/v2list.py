@@ -720,12 +720,12 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     ex = "京都" if region == "関西" else "横浜"
     tabs = [("today", "今日", "#top"), ("we", "今週末", "#we"), ("nen", "年末年始", "#nen"), ("mise", "新しい店", "#mise"), ("kurashi", "くらし", "#kurashi")]
     md_ = today.month * 100 + today.day
-    if not (md_ >= 1201 or md_ <= 110): tabs[2] = ("nen", "無料で", "#free")
+    tabs[2] = ("nen", "無料で", "#free")  # 12/18 19:31 owner「年末年始とかいらないしゴミとか、そんな要素欲しくない」→ 年末年始のタブ・段は出さない
     top = ('<div class="top" id="top"><div class="hd"><a class="lg" href="/">TOWN <i>NOTE</i></a>'
            f'<a class="ar" href="{oth}" aria-label="{"関東" if region == "関西" else "関西"}へ切り替える">{region} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>'
            '<button type="button" class="so7" aria-label="言葉で探す" onclick="document.getElementById(\'top\').classList.toggle(\'so\')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>'
            '<a class="sp q2" href="/odekake#q" aria-label="言葉で探す"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
-           f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 {ex}」「ごみ 年末」でも</small></span></a>'
+           f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 {ex}」「クリスマス」でも</small></span></a>'
            '<nav class="it" aria-label="ホームの段">' + "".join(
                f'<a href="{h}"{" class=on" if k == "today" else ""}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{H6_I[k]}</svg><span>{t}</span></a>'
                for k, t, h in tabs) + "</nav></div>")
@@ -758,7 +758,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     s_we = (f'<section class="sec" id="we">{sh(f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}", "/odekake?c=we", f"週末に開く{len(wkend)}件")}<div class="row cr2">{"".join(card(x, wkd=True) for x in we)}</div></section>') if we else ""
     # 6 年末年始
     s_nen = ""
-    if md_ >= 1201 or md_ <= 110:
+    if os.environ.get("TN_NENMATSU") == "1" and (md_ >= 1201 or md_ <= 110):  # 12/18 19:31 owner の決定で止めた（年末年始・ごみ・役所の段）
         G = gomi_rows(L, region)
         try: NS = json.load(open(os.path.join(L, "shin", "nenshi.json"), encoding="utf-8"))
         except Exception: NS = {}
