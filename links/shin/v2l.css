@@ -1020,3 +1020,28 @@ html body.v2l .row a.c.bars>.m.k{color:#2b4c7e !important;font-weight:600;font-s
 html body.v2l .row a.c.bars>.m:not(.k){color:#777 !important;font-size:12.5px !important}
 /* 12/19 手本：「おでかけをすべて見る」はガラスのピル・下の空きは下のメニュー＋16px */
 html.h10 body.v2h .mo12{background:rgba(255,255,255,.6) !important;border:1px solid rgba(255,255,255,.75) !important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 20px rgba(30,50,70,.08);border-radius:24px !important;margin-bottom:16px !important}
+/* 12/19 手本 glass ④：開店の文字の行＝左に日付の札（18／金）・種類の札（開店 赤茶／閉店 灰／期間限定 金）・5行まで＋もっと見る */
+html body.v2l .tl7.kt a.c.nf{display:grid !important;grid-template-columns:46px 1fr;column-gap:12px;row-gap:2px;align-items:center;padding:10px 0 !important;min-height:60px}
+html body.v2l .tl7.kt a.c.nf>.ph{display:none !important}
+html body.v2l .tl7.kt .kd7{grid-row:1/span 3;grid-column:1;width:46px;height:46px;border-radius:12px;background:rgba(180,83,42,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#8a5a44;line-height:1.1}
+html body.v2l .tl7.kt .kd7 b{font-size:18px;font-weight:700;color:#b4532a}
+html body.v2l .tl7.kt .kk7{grid-column:2;justify-self:start;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;line-height:1.5}
+html body.v2l .tl7.kt .kk7.op{background:#b4532a;color:#fff}
+html body.v2l .tl7.kt .kk7.cl{background:#5b5b5f;color:#fff}
+html body.v2l .tl7.kt .kk7.pu{background:#9a6b0c;color:#fff}
+html body.v2l .tl7.kt a.c.nf>h3,html body.v2l .tl7.kt a.c.nf>.m{grid-column:2;margin:0 !important}
+html body.v2l .tl7.kt.lm:not(.op)>a.c.nf:nth-child(n+6){display:none !important}
+html body.v2l .tl7m{display:block;margin:10px 16px 0;width:calc(100% - 32px);min-height:44px;border-radius:22px;font:600 14px/1 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#b4532a;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 20px rgba(30,50,70,.07);cursor:pointer}
+html body.v2l .tl7.kt .kd7{height:54px;font-style:normal}
+html body.v2l .tl7.kt .kd7 i{font-style:normal;font-size:10px;color:#8a5a44}
+html body.v2l .tl7.kt .kd7 b{font-size:17px;line-height:1.05}
+html body.v2l .tl7.kt a.c.nf>h3{height:auto !important;min-height:0 !important;-webkit-line-clamp:2}
+html body.v2l .tl7.kt a.c.nf{align-content:center}
+/* 12/19 手本 glass ⑤：おかいもの いちばん下がった1品＝写真いっぱい＋ガラスの板に値段と −21%・店の名前は段に1回 */
+html body.v2l a.kf.k1 .ph{position:relative !important;height:300px !important;padding:0 !important;border-radius:22px !important;overflow:hidden !important;background:#fff !important}
+html body.v2l.ok7 a.kf.k1 .ph.pd img,html body.v2l a.kf.k1 .ph img{padding:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;max-width:none !important;mix-blend-mode:normal !important}
+html body.v2l a.kf.k1 .k1p{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 8px 24px rgba(30,50,70,.12)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body.v2l a.kf.k1 .k1p{background:rgba(255,255,255,.92)}}
+html body.v2l a.kf.k1 .k1p .bd{position:static !important;display:inline-block;margin:0 0 4px !important;background:#9a6b0c !important;color:#fff !important;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px}
+html body.v2l a.kf.k1 .k1p .l{margin:0 !important;padding:0 !important;display:flex;justify-content:space-between;align-items:baseline}
+html body.v2l .sec .sh .sw7{margin-left:auto;margin-right:10px;font-size:12px;color:#8e8e93}
