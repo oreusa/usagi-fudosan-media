@@ -751,7 +751,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     md_ = today.month * 100 + today.day
     tabs[2] = ("nen", "無料で", "#free")  # 12/18 19:31 owner「年末年始とかいらないしゴミとか、そんな要素欲しくない」→ 年末年始のタブ・段は出さない
     top = ('<div class="top" id="top"><div class="hd"><a class="lg" href="/">TOWN <i>NOTE</i></a>'
-           f'<a class="ar" href="{oth}" aria-label="{"関東" if region == "関西" else "関西"}へ切り替える">{region} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a>'
+           f'<span class="ar">{region}</span>'
            '<button type="button" class="so7" aria-label="言葉で探す" onclick="document.getElementById(\'top\').classList.toggle(\'so\')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>'
            '<a class="sp q2" href="/odekake#q" aria-label="言葉で探す"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
            f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 {ex}」「クリスマス」でも</small></span></a>'
@@ -929,7 +929,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                         f'<div class="t"><b>{E(vj)}</b><small>{E(dl(x))}</small></div></a>')  # 12/19 4:40 owner「文字ばかり」：写真＋題1行＋日付だけ  # 12/19 b50 ⑤：場所と日付
             return (f'<a class="c9" href="{u}"><div class="im">{ph(x, 196, 136)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                     f'<div class="t"><b>{E(tcase(t9(x["t"])))}</b><small>{E(dl(x))}</small></div></a>')
-        top9 = f'<div class="hd9"><a class="lg" href="/">TOWN <b>NOTE</b></a><a class="ar" href="{oth}">{region} ▾</a></div>'
+        top9 = f'<div class="hd9"><a class="lg" href="/">TOWN <b>NOTE</b></a><span class="ar">{region}</span></div>'  # 12/19 owner「関西と関東はつなげない」：相手のサイトへのリンクは出さない
         h9 = ""
         if hx9:
             u9.add(hx9.get("im")); used.add(hx9["o"]); o9.add(hx9["o"])
@@ -1061,7 +1061,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             shim = next((kc(x)["img"] for x in up if kc(x)["img"]), "") if up else ""
             chips = "".join(chip(*t) for t in T10) + (f'<a class="ch10" href="/kaiten"><i><img src="{E(shim)}" alt="" width="44" height="44" decoding="async"></i>新しい店</a>' if shim else "")
             more = "".join(f'<a class="mo10" data-g="{g}" href="/odekake?g={",".join(GK[g])}">{dict((t[2], t[1]) for t in T10 if t[2])[g]}をもっと見る ›</a>' for g in f10 if f10[g])
-            h10 = (f'<div id="h10"><div class="tp10"><a class="lg10" href="/">TOWN <b>NOTE</b></a><a class="ar10" href="{oth}">{region} ▾</a>'
+            h10 = (f'<div id="h10"><div class="tp10"><a class="lg10" href="/">TOWN <b>NOTE</b></a><span class="ar10">{region}</span>'
                    f'<a class="sp10" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>どこへ行く？<small>{region} · いつでも</small></span></a>'
                    f'<div class="ct10">{chips}</div></div><div class="fd10">{"".join(cd10(g, x) for g, x in feed)}{more}<a class="mo10 all" href="/odekake">おでかけをすべて見る ›</a></div>'
                    '<script>(function(){var r=document.getElementById("h10");r.querySelectorAll("button.ch10").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k;r.querySelectorAll("button.ch10").forEach(function(x){x.classList.toggle("on",x===b)});'

@@ -63,7 +63,7 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  /* 12/18 19:35 手本 menu-v7c（伏せ採点で勝ち）：写真は「おでかけ」1枚（2:1）・線のピル・明朝19pxの行と右に答え・段は「この冬・お店」「家と土地」・除夜の鐘/初詣/ごみは出さない・灰色の箱をやめた */
  var R=function(h,t,s){return'<a href="'+h+'"><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</a>"};
  var X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- var h='<div class="mn m7"><div class="hd7"><div class="rg"><a'+(KAN?' href="'+oth+pth+'"':' class="on" href="/"')+'>関西</a><a'+(KAN?' class="on" href="/"':' href="'+oth+pth+'"')+'>関東</a></div><button type="button" class="mx" aria-label="閉じる">'+X+'</button></div>'
+ var h='<div class="mn m7"><div class="hd7"><div class="rg"><b class="on">'+(KAN?'関東':'関西')+'</b></div><button type="button" class="mx" aria-label="閉じる">'+X+'</button></div>'
  +'<a class="mq" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>行きたい所・お店・街の名前</a>'
  +'<a class="ft" href="/odekake">'+(P.od?'<img src="'+P.od+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+'<span class="l"><b>おでかけ</b><small>'+(J.now?"いま開いている "+J.now+"件":"いま開いている所")+'</small></span></a>'
  +'<div class="dy"><a href="/odekake?c=today"><b>今日</b></a><a href="/odekake?c=tom"><b>明日</b></a><a href="/odekake?c=we"><b>今週末</b> '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end"><b>終了間近</b></a></div>';
