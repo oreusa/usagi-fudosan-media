@@ -409,5 +409,18 @@
  "hero_soft": [
   "a04fa6f4.webp",
   "a6494eb3.webp"
+ ],
+ "light_pref": [
+  "45d68cc8.webp",
+  "8ec628a3.webp",
+  "239978b4.webp",
+  "febddfda.webp",
+  "a972a667.webp"
+ ],
+ "light_ng": [
+  "fdd2ebf4.webp",
+  "01bbeb84.webp",
+  "162eb27e.webp",
+  "c0945a51.webp"
  ]
 }
