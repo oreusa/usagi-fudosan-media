@@ -972,3 +972,49 @@ html.h10 #h10 .c12 .hr svg,html.h10 #h10 .bg12 .hr svg{width:20px!important;heig
 .mn.m12 .pl12{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mn.m12 .pl12 a{background:rgba(255,255,255,.8);height:48px;border-radius:24px;display:grid;place-items:center;font-size:14.5px;font-weight:600;color:#1d1d1f;text-decoration:none;border:1px solid rgba(255,255,255,.7)}
 .mn.m12 .sm12{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
 .mn.m12 .sm12 a{height:74px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.7);color:#1d1d1f;text-decoration:none}.mn.m12 .sm12 i{font-style:normal;font-size:20px}
+/* 12/19 5:15 手本 glass：開店・おかいもの・家と土地（ほか一覧）を home12 と同じガラスに（mihon-1217/glass/glass.css） */
+body.v2l{--gc:#2f6b4f;--gt:233,241,235}
+body[data-l=kaiten]{--gc:#b4532a;--gt:248,236,228}
+body[data-l=kau]{--gc:#9a6b0c;--gt:248,241,222}
+body[data-l=ie]{--gc:#2b4c7e;--gt:232,238,246}
+html body.v2l{background:#f2f5f7 radial-gradient(120% 45% at 0% 0%,rgba(var(--gt),1) 0%,transparent 65%),radial-gradient(90% 40% at 100% 35%,#eef3f6 0%,transparent 60%),radial-gradient(100% 50% at 0% 85%,rgba(var(--gt),.9) 0%,transparent 60%) !important;background-attachment:fixed !important}
+html body.v2l .top{background:rgba(var(--gt),.72) !important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.6) !important;box-shadow:none !important}
+html body.v2l .top .sp{background:rgba(255,255,255,.6) !important;border:1px solid rgba(255,255,255,.75) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 18px rgba(30,50,70,.08) !important;border-radius:25px !important}
+html body.v2l:not(.v2h) .chips .chip{color:#1d1d1f !important;box-shadow:none !important;background:rgba(255,255,255,.55) !important;border:1px solid rgba(255,255,255,.75) !important;border-radius:19px !important;height:38px !important;padding:0 14px !important;margin-right:6px}
+html body.v2l:not(.v2h) .chips .chip.on{box-shadow:none !important;border-radius:19px !important;background:rgba(29,29,31,.85) !important;color:#fff !important}
+html body.v2l:not(.v2h) .chips .chip.on em,html body.v2l:not(.v2h) .chips .chip.on *{color:#fff !important}
+html body.v2l .chip::after,html body.v2l .chips::after{display:none !important}
+html body.v2l .sec .sh h2{font-family:"Noto Sans JP",sans-serif !important;font-weight:700 !important;font-size:19px !important;border:0 !important;padding-left:0 !important}
+html body.v2l .sec .sh h2::before{display:none !important}
+html body.v2l .sec .sh .more{color:var(--gc) !important;font-weight:600}
+html body.v2l .row a.c{position:relative;flex:0 0 220px !important;width:220px !important;border-radius:22px !important;overflow:hidden;box-shadow:0 12px 28px rgba(30,50,70,.15) !important;background:#ddd !important;padding:0 !important}
+html body.v2l .row a.c .ph{width:100% !important;aspect-ratio:4/5 !important;height:auto !important;border-radius:0 !important;margin:0 !important}
+html body.v2l .row a.c .ph img{width:100% !important;height:100% !important;object-fit:cover !important}
+html body.v2l .row a.c.pd .ph img,html body.v2l .row a.c .ph.pd img{object-fit:contain !important;padding:14% 14% 40% !important;mix-blend-mode:multiply;background:#fbfaf7}
+html body.v2l .row a.c .ph.pd{background:#fbfaf7 !important}
+html body.v2l .cpx{position:absolute;left:8px;right:8px;bottom:8px;border-radius:16px;padding:9px 13px 10px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+html body.v2l .cpx *{margin:0 !important;color:#2c2c2e !important}
+html body.v2l .cpx h3,html body.v2l .cpx .h1l{font-size:14.5px !important;font-weight:600 !important;color:#1d1d1f !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4 !important}
+html body.v2l .cpx .m{font-size:12.5px !important;line-height:1.5 !important}
+html body.v2l .cpx .m.k{color:var(--gc) !important;font-weight:700 !important}
+html body.v2l .cpx .pr{font-size:18px !important;font-weight:700 !important;color:#1d1d1f !important}
+html body.v2l .row a.c .hr{background:rgba(0,0,0,.18) !important;border:0 !important;width:36px !important;height:36px !important;border-radius:50% !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body.v2l .row a.c .hr svg path{stroke:#fff !important;fill:none !important}
+html body.v2l .tl7{background:rgba(255,255,255,.6) !important;border:1px solid rgba(255,255,255,.75) !important;border-radius:20px !important;margin:6px 16px 0 !important;padding:2px 16px !important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 20px rgba(30,50,70,.07)}
+html body.v2l .tl7 a{border-color:rgba(0,0,0,.06) !important;min-height:56px}
+html body.v2l nav.nav,html body.v2l .nav{left:16px !important;right:16px !important;bottom:18px !important;width:auto !important;border-radius:31px !important;background:rgba(255,255,255,.8) !important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(30,50,70,.12) !important}
+html body.v2l .row a.c .hr{display:grid !important;place-items:center}
+html body.v2l .row a.c .hr svg{width:18px;height:18px}
+html body.v2l .row a.c .hr svg path{stroke-width:2 !important}
+/* ① 下のカプセルが中身を隠さない ② ♡・チップの押せる範囲 44px（♡は黒 .18 の丸に白い線） */
+html body.v2l:not(.v2h) main{padding-bottom:calc(62px + 18px + env(safe-area-inset-bottom) + 16px) !important}
+html body.v2l:not(.v2h) .chips .chip{min-height:44px !important;height:44px !important;border-radius:22px !important}
+html body.v2l .row a.c .hr{width:44px !important;height:44px !important;background:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;right:4px !important;top:4px !important}
+html body.v2l .row a.c .hr svg{width:36px !important;height:36px !important;padding:9px;border-radius:50%;background:rgba(0,0,0,.18);box-sizing:border-box}
+html body.v2l .row a.c .hr.on svg path{fill:#fff !important}
+/* 家と土地：地価の棒のカードは板を棒の下に（白い地・字は内側14px） */
+html body.v2l .row a.c.bars{background:rgba(255,255,255,.82) !important;padding-bottom:12px !important}
+html body.v2l .row a.c.bars>h3,html body.v2l .row a.c.bars>.m{padding:0 14px !important;margin:0 !important;color:#1a1a1a}
+html body.v2l .row a.c.bars>h3{padding-top:10px !important;font-size:15px !important;font-weight:600 !important}
+html body.v2l .row a.c.bars>.m.k{color:#2b4c7e !important;font-weight:600;font-size:13px !important}
+html body.v2l .row a.c.bars>.m:not(.k){color:#777 !important;font-size:12.5px !important}
