@@ -560,7 +560,7 @@ def cover(path, L, ver, region, opath, kpath):
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
-           + ('<script>(function(){var q=location.search,d=document.documentElement;if(/[?&]ab=v6/.test(q))return;d.classList.add("v7");if(!/[?&]ab=v7/.test(q))d.classList.add("v9")})()</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
+           + ('<script>(function(){var q=location.search,d=document.documentElement;if(/[?&]ab=v6/.test(q))return;d.classList.add("v7");if(!/[?&]ab=v7/.test(q)){d.classList.add("v9");if(!/[?&]ab=v9/.test(q))d.classList.add("h10")}})()</script>'  # 12/18 16:30 手本 ホーム v7（明朝の見出し・線と影なし・字だけのタブ）。?ab=v6 で前の形
               '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">' if H6 else "")
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*","/odekake","/kaiten"]},"eagerness":"moderate"}]}</script>'
@@ -1023,6 +1023,52 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             bands += (f'<section class="bd9" style="--c:{c};--b:{b}"><div class="sh9"><div><h2>{hh}</h2></div><a href="{href}">すべて ›</a></div>'
                       f'<div class="sc9{" two" if any(tw(x) for x in cs) else ""}">{"".join(c9(x) for x in cs)}</div></section>')  # 12/19 b49 ⑥：題の2行の高さは2行の題がある段だけ
         v9 = top9 + h9 + q9 + g9 + bands + s_mise + s_kr + '<a class="ab9" href="/about">サイトについて ›</a>'  # 12/19 4:40：下の開け閉め3つは CSS で隠し、1行だけ
+        # 12/19 4:50 手本 home10（owner「文字ばかり・見にくい・早く完成して」）：検索の丸い枠＋丸い写真のジャンルタブ（その場で絞る）＋写真カード1列だけ。?ab=v9 で前の形
+        try:
+            T10 = [("all", "すべて", None), ("art", "アート", "art"), ("light", "光", "light"), ("spot", "名所", "spot"), ("play", "遊ぶ", "play"), ("quest", "体験", "quest")]
+            f10, seen10, im10 = {}, set(hx9 and [hx9["o"]] or []), set(hx9 and [hx9.get("im")] or [])
+            for _k, _n, g in T10[1:]:
+                if g not in GK: continue
+                xs = bsort(pool[g], g, g in ("light", "xmas"))
+                cs = []
+                for x in xs:
+                    im = x.get("im")
+                    if im and (phok(x) or im in FORCE) and im not in BIGNG and im not in LN and im not in GPN and x["o"] not in seen10 and im not in im10:
+                        cs.append(x); seen10.add(x["o"]); im10.add(im)
+                    if len(cs) >= 8: break
+                f10[g] = cs
+            feed = ([(gof(hx9), hx9)] if hx9 else [])
+            for i in range(8):
+                for _k, _n, g in T10[1:]:
+                    if g in f10 and i < len(f10[g]): feed.append((g, f10[g][i]))
+            def bd10(x):
+                e = D(x.get("e")); s0 = D(x.get("s"))
+                if e and not (s0 and s0 > today):
+                    n = (e - today).days
+                    if n == 0: return "今日まで"
+                    if 0 < n <= 7: return f"あと{n}日"
+                return "無料" if x.get("f") else ""
+            def cd10(g, x):
+                u = "/o/" + x["o"]; b = bd10(x)
+                return (f'<a class="cd10" href="{u}" data-g="{g}"><div class="im"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="350" height="350" loading="lazy" decoding="async" onerror="this.closest(\'.cd10\').remove()">'
+                        + (f'<span class="bg">{b}</span>' if b else "") + HEART.format(u=u, t=E(x["t"][:60])) + '</div>'
+                        f'<b>{E(tcase(x["t"]))}</b><small>{E(dl(x))}</small></a>')
+            def chip(k, n, g):
+                if g is None: im = hx9.get("im") if hx9 else ""
+                else: im = (GIMG.get(g) if GIMG.get(g) and os.path.exists(os.path.join(L, "assets", "ph", "m", GIMG[g])) else "") or (f10.get(g) or [{}])[0].get("im") or ""
+                if g is not None and not f10.get(g): return ""
+                return f'<button type="button" class="ch10{" on" if k == "all" else ""}" data-k="{k}"><i>' + (f'<img src="/assets/ph/m/{E(im)}" alt="" width="44" height="44" decoding="async">' if im else "") + f'</i>{n}</button>'
+            shim = next((kc(x)["img"] for x in up if kc(x)["img"]), "") if up else ""
+            chips = "".join(chip(*t) for t in T10) + (f'<a class="ch10" href="/kaiten"><i><img src="{E(shim)}" alt="" width="44" height="44" decoding="async"></i>新しい店</a>' if shim else "")
+            more = "".join(f'<a class="mo10" data-g="{g}" href="/odekake?g={",".join(GK[g])}">{dict((t[2], t[1]) for t in T10 if t[2])[g]}をもっと見る ›</a>' for g in f10 if f10[g])
+            h10 = (f'<div id="h10"><div class="tp10"><a class="lg10" href="/">TOWN <b>NOTE</b></a><a class="ar10" href="{oth}">{region} ▾</a>'
+                   f'<a class="sp10" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>どこへ行く？<small>{region} · いつでも</small></span></a>'
+                   f'<div class="ct10">{chips}</div></div><div class="fd10">{"".join(cd10(g, x) for g, x in feed)}{more}<a class="mo10 all" href="/odekake">おでかけをすべて見る ›</a></div>'
+                   '<script>(function(){var r=document.getElementById("h10");r.querySelectorAll("button.ch10").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.k;r.querySelectorAll("button.ch10").forEach(function(x){x.classList.toggle("on",x===b)});'
+                   'r.querySelectorAll(".cd10").forEach(function(c){c.style.display=(k=="all"||c.dataset.g==k)?"":"none"});r.querySelectorAll(".mo10").forEach(function(m){m.style.display=(k=="all"?m.classList.contains("all"):m.dataset.g==k)?"":"none"});window.scrollTo({top:0})})})})()</script></div>')
+        except Exception as _e10:
+            print("home10 失敗", _e10); h10 = ""
+        v9 = h10 + '<div id="v9b">' + v9 + '</div>'
         sw = ('<script>(function(){var d=document.documentElement;if(d.classList.contains("v9"))return;var h=document.getElementById("h9"),t=document.getElementById("v7t");'
               'if(h&&t){var f=t.content.cloneNode(true);h.parentNode.replaceChild(f,h)}})()</script>')
         secs = f'<div id="h9">{v9}</div><template id="v7t">{top}{secs}</template>{sw}'
