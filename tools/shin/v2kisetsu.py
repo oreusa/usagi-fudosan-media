@@ -145,6 +145,18 @@ def xmas(path, L, ver, region="関西"):
     except Exception:
         OI = {}
     items = [dict(x, im=OI[x["t"]]["im"], crb=OI[x["t"]]["cr"]) if not x.get("im") and x["t"] in OI else x for x in items]
+    # 12/18 手本：2枚目から地図の箱ばかり → 光・イルミ以外（マーケット・コンサート等）は、会場の写真（目で選んだ・出どころ付き venue_photos）を借りる。光の催しに昼の建物は使わない（夜の写真だけの決まり）
+    VP = {}
+    for vp in (("..", "tools", "new", "venue_photos.json"), ("..", "data", "venue_photos.json")):
+        try: VP = json.load(open(os.path.join(L, *vp), encoding="utf-8")); break
+        except Exception: pass
+    VK = sorted((k for k in VP if len(k) >= 4 and VP[k].get("img") and VP[k].get("cr") and os.path.exists(os.path.join(L, "assets", "ph", "m", VP[k]["img"])) and VP[k]["img"] not in ("7fd0e104.webp",)), key=len, reverse=True)
+    def _vp(x):
+        if x.get("im") or re.search(r"イルミ|光|ライト|ルミナ|ナリエ|点灯|ルーチェ|ファンタジー|Fantasy|ILLUMI", x["t"]): return x
+        w = " ".join(str(x.get(k) or "") for k in ("v", "a", "t"))
+        k = next((k for k in VK if k in w), None)
+        return dict(x, im=VP[k]["img"], crb=VP[k]["cr"] + "・会場の写真") if k else x
+    items = [_vp(x) for x in items]
     NOIMG = {"162eb27e.webp"}  # 文字の入った画像（スマホの日付・看板の字）はカードに使わない
     items = [dict(x, im="") if x.get("im") in NOIMG else x for x in items]
     days = [today + datetime.timedelta(n) for n in range((xd - today).days + 1)]
