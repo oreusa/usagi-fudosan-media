@@ -827,3 +827,7 @@ html.v9 .v2h .c9 b,html.v9 .v2h .sc9.two .c9 b{display:block!important;-webkit-l
 html.v9 .v2h .sc9{align-items:stretch}
 html.v9 .v2h .c9{display:flex;flex-direction:column}
 html.v9 .v2h .bd9,html.v9 .v2h #h9>.sec{margin-top:32px!important}
+/* 12/19 2:55 伏せ b51：カードは上でそろえ中身の高さ（同じ高さにすると題の下に白い空き）／大きい1件の札は地なし・灰12px の字だけ */
+html.v9 .v2h .sc9{align-items:flex-start!important}
+html.v9 .v2h .c9{display:block!important}
+html.v9 .v2h .hr9 .pl{background:none!important;padding:0!important;font-size:12px!important;font-weight:500!important;color:#8e8e93!important;letter-spacing:.02em!important}
