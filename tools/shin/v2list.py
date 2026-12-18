@@ -166,7 +166,7 @@ def card(x, today):
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
     return (f'<a class="c" href="/o/{E(x["o"])}" data-f="{fl}" data-p="{E(x.get("p", ""))}" data-k="{E(x.get("k", ""))}" data-q="{E(txt[:240])}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}">'
             f'<div class="ph">{im}{bd}<button type="button" class="hr" aria-label="保存する" data-u="/o/{E(x["o"])}" data-t="{E(x["t"][:60])}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
-            f'<p class="m k">{E(l1)}</p><h3>{E(x["t"])}</h3><p class="m">{E(basho(x))}</p></a>')
+            f'<p class="m k">{E(l1)}</p><h3>{wb(x["t"])}</h3><p class="m">{E(basho(x))}</p></a>')
 
 
 def ldate(x, today):
@@ -190,7 +190,7 @@ def gcard(c):
         im += f'<img class="ov" src="{E(c["img"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">'
     return (f'<a class="c" href="{E(c["href"])}" data-f="{E(c.get("f", ""))}" data-p="{E(c.get("p", ""))}" data-k="{E(c.get("k", ""))}" data-gn="{E(c.get("gn", ""))}" data-q="{E(c.get("q", "")[:240])}" data-s="{c.get("s", "")}" data-e="{c.get("e", "")}">'
             f'<div class="ph">{im}{c.get("bd", "")}<button type="button" class="hr" aria-label="保存する" data-u="{E(c["href"])}" data-t="{E(c["t"][:60])}" data-kk="{c.get("kk", "o")}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>'
-            f'<p class="m k">{E(c.get("l1", ""))}</p><h3>{E(c["t"])}</h3><p class="m">{E(c.get("l2", ""))}</p></a>')  # 12/18 伏せ採点：日付を題の上に（題が1行の時に行がずれない）
+            f'<p class="m k">{E(c.get("l1", ""))}</p><h3>{wb(c["t"])}</h3><p class="m">{E(c.get("l2", ""))}</p></a>')  # 12/18 伏せ採点：日付を題の上に（題が1行の時に行がずれない）
 
 
 def render(path, L, ver, page, name, h1, sub, n, chips, secs, pre=""):
