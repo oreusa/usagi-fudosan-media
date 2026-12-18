@@ -89,8 +89,14 @@ def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head=""
     return True
 
 
+KPREF = ["東京", "神奈川", "埼玉", "千葉", "茨城", "栃木", "群馬"]
+KPH = {"東京": "52d422d3", "神奈川": "1b7f2fc3", "埼玉": "87c183f0", "千葉": "f59a621b", "茨城": "2eefabb3", "栃木": "764a028e", "群馬": "016d6e50"}
+KPHC = {"東京": "丸の内・Basile Morin（CC BY-SA 4.0）", "神奈川": "みなとみらい・Matthide127（CC0）", "埼玉": "川越氷川神社・Ocdp（CC BY-SA 3.0）", "千葉": "千葉ポートタワー・くろふね（CC BY-SA 4.0）",
+        "茨城": "偕楽園・Σ64（CC BY 4.0）", "栃木": "日光東照宮・lumoplank（CC0）", "群馬": "草津温泉・くろふね（CC BY-SA 4.0）"}
+
+
 def ie(path, L, ver, region="関西"):
-    """家と土地（/fudosan-list ← shin/ie.html）"""
+    """家と土地（/fudosan-list ← shin/ie.html・関東は site/fudosan-list.html。12/19 関東も v2：都県・写真・地図の投影は関東の物）"""
     if not os.path.exists(path): return False
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
@@ -98,13 +104,18 @@ def ie(path, L, ver, region="関西"):
     try: MAP = json.load(open(os.path.join(L, "shin", "map.json"), encoding="utf-8"))
     except Exception: MAP = {}
     if len(T) < 50 or not MAP.get("land"): return False
+    KN = region == "関東"
+    PREF_, PH_, PHC_ = (KPREF, KPH, KPHC) if KN else (PREF, PH, PHC)
+    PJ = MAP.get("pj") if KN else None
+    def X(g): return ((g["lo"] - PJ[0]) * PJ[1] + PJ[2], (PJ[3] - g["la"]) * PJ[4] + PJ[5]) if PJ else xy(g)
+    FK = "都県" if KN else "府県"
     T = [t for t in T if t.get("xy") or True]
     tw = json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8"))
     LL = {t["id"]: t for t in tw if t.get("la")}
     def href(t): return f"/machi/{t['id']}"
     def mp(t):
         g = LL.get(t["id"]); W = 26 if t["n"].endswith("区") else 60  # 見本の決まり：区は幅26・市町は60
-        return (*xy(g), W) if g else (125.6, 128.9, 60)
+        return (*X(g), W) if g else (125.6, 128.9, 60)
     def q(t): return " ".join([t["n"], t.get("s", ""), t.get("k", ""), t["p"]])
     def l2(t):
         if t.get("m"): return "マンション " + man(t["m"][1])
@@ -112,28 +123,28 @@ def ie(path, L, ver, region="関西"):
         return f"{t['p']}で{t.get('rk')}位" if t.get("rk") else ""
     secs = ""
     # 12/17 第2版：205の街の地価の動きを色で塗った地図（towns.json r8）
-    pts = [(xy(LL[t["id"]]), t) for t in T if t["id"] in LL and t.get("r8") is not None]
+    pts = [(X(LL[t["id"]]), t) for t in T if t["id"] in LL and t.get("r8") is not None]
     if pts:
         xs = [p[0][0] for p in pts]; ys = [p[0][1] for p in pts]
         x0, x1, y0, y1 = min(xs) - 4, max(xs) + 4, min(ys) - 4, max(ys) + 4
         def col(v): return "#0f5a30" if v >= 5 else ("#3f9a5e" if v >= 2 else ("#a6d3b3" if v >= 0 else "#c4c4c4"))
         dots = "".join(f'<a href="/machi/{t["id"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="{col(t["r8"])}" stroke="#fff" stroke-width=".35"><title>{E(t["n"])} {pct(t["r8"])}</title></circle></a>' for (x, y), t in sorted(pts, key=lambda p: p[1]["r8"]))
-        top2 = sorted(pts, key=lambda p: -p[1]["r8"])[:1] + [p for p in sorted(pts, key=lambda p: -p[1]["r8"]) if p[1]["p"] != "大阪"][:1]
+        top2 = sorted(pts, key=lambda p: -p[1]["r8"])[:1] + [p for p in sorted(pts, key=lambda p: -p[1]["r8"]) if p[1]["p"] != PREF_[0]][:1]
         lab = "".join(f'<span class="mlab" style="left:{(x - x0) / (x1 - x0) * 100:.1f}%;top:{(y - y0) / (y1 - y0) * 100:.1f}%"><b>{pct(t["r8"])}</b>{E(t.get("s") or t["n"])}</span>' for (x, y), t in top2)
         secs += (f'<section class="blk"><div class="cmap" style="aspect-ratio:{(x1 - x0) / (y1 - y0):.3f}"><svg viewBox="{x0:.1f} {y0:.1f} {x1 - x0:.1f} {y1 - y0:.1f}" role="img" aria-label="{len(pts)}の街の地価の動き">'
                  f'<rect x="{x0 - 50:.0f}" y="{y0 - 50:.0f}" width="{x1 - x0 + 100:.0f}" height="{y1 - y0 + 100:.0f}" fill="#dfe9f0"/><use href="#ld" fill="#f3f4f1"/><use href="#mbp" fill="none" stroke="#d6d8d2" stroke-width=".25"/>{dots}</svg>'
                  f'<span class="mt">{len(pts)}の街の地価　2026年・1年</span>{lab}</div>'
                  '<p class="lg"><i style="background:#0f5a30"></i>+5%〜<i style="background:#3f9a5e"></i>+2〜5%<i style="background:#a6d3b3"></i>0〜2%<i style="background:#c4c4c4"></i>下がった</p>'
-                 '<p class="src">ⓘ 令和8年地価公示（国土交通省・各府県）住宅地の街ごとの変動率</p></section>')
+                 f'<p class="src">ⓘ 令和8年地価公示（国土交通省・各{FK}）住宅地の街ごとの変動率</p></section>')
     # 1 府県ごと（写真）
     pc = []
-    for p in PREF:
+    for p in PREF_:
         v = [t["r8"] for t in T if t["p"] == p and t.get("r8") is not None]
         if not v: continue
         av = sum(v) / len(v)
-        pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH[p]}.webp", p=p, q=p))
-    secs += sec("府県ごとの地価", pc, f"{len(pc)}府県")
-    secs += '<details class="src cr1"><summary>ⓘ 写真の出どころ</summary>' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</details>'
+        pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH_[p]}.webp", p=p, q=p))
+    secs += sec(f"{FK}ごとの地価", pc, f"{len(pc)}{FK}")
+    secs += '<details class="src cr1"><summary>ⓘ 写真の出どころ</summary>' + "／".join(PHC_[p] for p in PREF_ if p in PHC_) + '・Wikimedia Commons</details>'
     # 2 上がった街
     up = sorted([t for t in T if t.get("r8") is not None], key=lambda t: -t["r8"])[:12]
     def upc(i, t):  # 12/17 第7版：2025年と2026年の棒2本＋「205の街で◯位」（ハート・札は外す）
@@ -153,14 +164,14 @@ def ie(path, L, ver, region="関西"):
     secs += sec("地価が下がった街", [card(href(t), t["n"], "住宅地の地価・1年", l2(t), pct(t["r8"]), mp=mp(t), p=t["p"], q=q(t)) for t in dn])
     # 5 府県ごとに全部の街（地価の上がり順）
     secs += '<div id="all"></div>'
-    for p in PREF:
+    for p in PREF_:
         tp = sorted([t for t in T if t["p"] == p], key=lambda t: -(t.get("r8") if t.get("r8") is not None else -99))
         secs += sec(f"{p}の街", [card(href(t), t["n"], "住宅地の地価・1年" if t.get("r8") is not None else "", l2(t), pct(t["r8"]) if t.get("r8") is not None else "", mp=mp(t), p=p, q=q(t)) for t in tp], f"{len(tp)}の街", key=p)
     foot = re.search(r'"foot":\s*"((?:[^"\\]|\\.)*)"', page)
     note = json.loads('"' + foot.group(1) + '"') if foot else ""
     secs += f'<p class="src">{note}</p>' if note else ""
-    chips = [("all", region, len(T))] + [("p:" + p, p, sum(t["p"] == p for t in T)) for p in PREF if any(t["p"] == p for t in T)]
-    return render(path, L, ver, "ie", page, f"{region}の家と土地", f"{len(T)}の街 · 2026年の地価と売れた値段", chips, defs(MAP) + secs)
+    chips = [("all", region, len(T))] + [("p:" + p, p, sum(t["p"] == p for t in T)) for p in PREF_ if any(t["p"] == p for t in T)]
+    return render(path, L, ver, "ie", page, f"{region}の家と土地", f"{len(T)}の街 · 2026年の地価" + ("の動き" if KN else "と売れた値段"), chips, defs(MAP) + secs)
 
 
 IE = {}
@@ -183,11 +194,12 @@ def run(L, ver):
 
 
 def run_kanto(L, ver):
-    """関東（akari site/・平たい置き場）：おかいものだけ"""
-    try:
-        return {"okaimono": oka(os.path.join(L, "okaimono.html"), L, ver, "関東", "okaimono")}
-    except Exception as e:
-        return {"okaimono": "×" + repr(e)[:120]}
+    """関東（akari site/・平たい置き場）：おかいもの・家と土地（12/19）"""
+    out = {}
+    for nm, fn in (("okaimono", lambda: oka(os.path.join(L, "okaimono.html"), L, ver, "関東", "okaimono")), ("fudosan-list", lambda: ie(os.path.join(L, "fudosan-list.html"), L, ver, "関東"))):
+        try: out[nm] = fn()
+        except Exception as e: out[nm] = "×" + repr(e)[:120]
+    return out
 
 
 def _lab(L):
