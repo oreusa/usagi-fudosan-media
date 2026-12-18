@@ -500,7 +500,7 @@ def cover(path, L, ver, region, opath, kpath):
     _dayok = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _DAYNG and (top_b(x["im"]) or 0) >= 110
     _soft = _pj.get("hero_soft", []) if isinstance(_pj, dict) else []  # 12/18 17:40 手本：大きい1件は光が柔らかく色の少ない写真（月が目で選んだ順）
     _bng = set(_pj.get("big_ng", [])) if isinstance(_pj, dict) else set()  # 12/18 19:05 手本②：大きい1件は中身の写る写真だけ（建物の正面は big_ng で外す）
-    _hxd = next((x for im in _soft for x in now if x.get("im") == im and phok(x)), None) or next((x for x in now if x.get("im") in _HERO and x.get("im") not in _bng and _dayok(x)), None) or next((x for x in now if _dayok(x) and x.get("im") not in _bng and x.get("im") in set(_pj.get("hero_day", []) if isinstance(_pj, dict) else [])), None)
+    _hxd = next((x for im in _soft for x in now if x.get("im") == im and _dayok(x)), None) or next((x for x in now if x.get("im") in _HERO and x.get("im") not in _bng and _dayok(x)), None) or next((x for x in now if _dayok(x) and x.get("im") not in _bng and x.get("im") in set(_pj.get("hero_day", []) if isinstance(_pj, dict) else [])), None)
     hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
     if _hx: used.add(_hx["o"]); uim.add(_hx["im"])
     wl = f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}"
@@ -699,7 +699,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     def dl(x):  # 日付の形「〜2/14」・近い物は「12/25（金）まで」
         e = D(x["e"]); s = D(x.get("s"))
         if s and s > today: return md(s) + "から"
-        return (md(e) + "まで") if (e - today).days <= 14 else f"〜{e.month}/{e.day}"
+        return (md(e) + "まで") if (e - today).days <= 14 else f"{e.month}/{e.day}まで"  # 12/18 20:50 伏せ採点④：「〜1/11」と「12/20（日）まで」が混ざる → 全部「〜まで」
     def tm(x):
         m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
         return (hm(m.group(1)) + "まで") if m else ""
@@ -725,7 +725,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         if m: a = (m.group(2) if m.group(2) and len(m.group(1) + m.group(2)) > 7 else m.group(1) + (m.group(2) or ""))  # 12/18 18:20 手本④：「中区」でなく「横浜市中区」と市から（7字まで）
         return a if a and len(a) <= (10 if full else 7) else (re.sub(r"[・の\s]+$", "", v[:6]) if v else basho(x))
     def card(x, cls="cc", w=170, h=213, wkd=False):
-        u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("〜" + md(D(x["e"])).split("（")[0] if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
+        u = "/o/" + x["o"]; l2 = " · ".join(v for v in ((md(D(x["e"])).split("（")[0] + "まで" if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
                 + f'<b{" class=\"e1\"" if enc(ctitle(x["t"])) else ""}>{wb(tcase(ctitle(x["t"])))}</b><p class="p">{E(l2 if wkd else " · ".join(v for v in (dl(x), basho(x)) if v))}</p></a>')  # 12/18 18:20 手本⑤：どのカードも「題→日付・場所」  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
