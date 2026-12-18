@@ -834,7 +834,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         tag = "あす" if (d - today).days == 1 else WDJ[d.weekday()]
         sub = " · ".join(v for v in ((x.get("bg") if x.get("bg") not in ("開店", None, "") else ""), ("開業" if g in KAIGYO else ""), g if g not in ("その他", "") else "", c["l2"]) if v)
         return f'<a class="lr" href="{E(c["href"])}"><span class="dtg"><b>{d.day}</b><small>{tag}</small></span><span class="t"><b>{E(tcase(x["t"]))}</b><small>{E(sub)}</small></span></a>'
-    m1 = next((x for x in up if kc(x)["img"] and (x.get("im") or "") not in BIGNG and kc(x)["img"].split("/")[-1] not in BIGNG), None)  # 12/18 19:05 手本③：新しい店の1件目も写真カード（3:2）
+    m1 = next((x for x in up if kc(x)["img"] and (x.get("im") or "") not in BIGNG and not any(b and b in kc(x)["img"] for b in BIGNG)), None)  # 12/18 20:50 よその写真（PR TIMES）も名前の一部で外す（字の大きいチラシ）  # 12/18 19:05 手本③：新しい店の1件目も写真カード（3:2）
     def mw(x):
         d = kiso(x); c = kc(x)
         tag = ("あす" if (d - today).days == 1 else f"{d.month}/{d.day}（{WDJ[d.weekday()]}）") + "開店"
