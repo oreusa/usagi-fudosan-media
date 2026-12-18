@@ -290,3 +290,11 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .ks .kt b{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ks .kt small{display:block;font-size:13px;color:#555;margin-top:2px}
 .ks .kr img{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover}
+/* 12/18 手本3体テスト P1〜P2：行の段（年末年始・くらし・家）・♡を1つの形に・段の間を詰める */
+.ks .lr .li{flex:none;width:40px;height:40px;border-radius:12px;background:#eef4f0;display:grid;place-items:center}
+.ks .lr>svg{flex:none}
+.ks.nen .kl{background:#fbf8f2}
+.c .hr:not(.on) path,.big1 .hr:not(.on) path{fill:rgba(17,17,17,.45);stroke:#fff;stroke-width:1.8}
+.v2c .sec{padding-top:24px}
+.v2c .sec .row{padding-bottom:4px}
+.v2c .c h3+.m{margin-bottom:0}
