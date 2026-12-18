@@ -351,3 +351,7 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .v2h .nr .t{flex:1;min-width:0}.v2h .nr .t b{display:block;font-size:15.5px;font-weight:600}.v2h .nr .t small{display:block;font-size:13px;color:#555}
 .v2h .ix:first-of-type{margin-top:40px}
 .v2h .lg i{display:inline}.v2h .lg{white-space:nowrap}
+/* 12/18 手本のメニュー採点：写真の札を3枚とも同じ大きさ・位置／日付の段は1行 */
+.mn .mtl span{left:10px;right:10px;bottom:10px;max-width:none;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.sheetx .mn .mwh a{flex-direction:row;white-space:nowrap;font-size:13px;letter-spacing:-.01em}
+.v2h .cc img{aspect-ratio:5/4}.v2h .cc .np{aspect-ratio:5/4}

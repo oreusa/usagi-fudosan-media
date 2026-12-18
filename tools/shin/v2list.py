@@ -493,10 +493,12 @@ def cover(path, L, ver, region, opath, kpath):
              + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), pick(soon), "we"))
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
         _u = set(); _ph = {}; _NOFR = {"4b4fc435.webp"}  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
-        for _k, _L in (("od", ([_hx] if _hx else []) + now), ("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("fr", [x for x in free if phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR])):
+        # 12/18 手本のメニュー採点：夜の写真は3枚のうち1枚（イルミ）だけ・おでかけと今週末無料は明るい昼の写真（上1/3の明るさ110以上）
+        _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and (top_b(x["im"]) or 0) >= 110
+        for _k, _L in (("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("od", [x for x in now if _day(x)]), ("fr", [x for x in free if _day(x)])):
             _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free), "now": len(now) + (1 if _hx else 0), "ph": _ph}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
