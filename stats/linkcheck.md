@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-18 09:39 JST・2746件・HPの全ページ）
+# リンクの確かめ（2026-12-18 09:40 JST・2746件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1050／11・ほか 728／28
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1050／12・ほか 728／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -15,6 +15,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/7f9a9651.html）503 https://www.kobe-port-tower.com/info/moomin/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
