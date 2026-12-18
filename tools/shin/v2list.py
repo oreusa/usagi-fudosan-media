@@ -502,6 +502,9 @@ def cover(path, L, ver, region, opath, kpath):
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
         f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{TAB_I[k]}</svg>{t}</a>' for k, t, h in tabs) + "</div>"
+    # ===== 12/18 9:30 ホーム完成形 v6（手本スレッド kanri/kaizou/mihon-1217/home/README-v6.md・伏せ採点 47.3 で1位）=====
+    # 1画面目は写真カードだけ（ロゴ・検索・絵のタブ5・大きい1件）→ 今週末 → 年末年始（市の切替＋答え3行＋7日のこよみ）→ もうすぐ終わる → これから開く店 → くらしとお金 → 無料の光
+    H6 = home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, _hx, E, CHEV) if os.environ.get("TN_HOME6", "1") != "0" else None
     old = os.path.join(L, "shin", "_old", "cover.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
     head = page[page.find("<head>") + 6: page.find("</head>")]
@@ -512,7 +515,8 @@ def cover(path, L, ver, region, opath, kpath):
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
     h1t = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else f"TOWN NOTE {region}"
-    body = (f'<body class="v2l v2c" data-l="cover"><h1 class="vh">{E(h1t)}</h1>{top}<main id="main">{secs}</main>{ix}{nav("home")}<div class="sheetx" id="hozon" hidden></div>')
+    if H6: top, secs = H6
+    body = (f'<body class="v2l v2c{" v2h" if H6 else ""}" data-l="cover"><h1 class="vh">{E(h1t)}</h1>{top}<main id="main">{secs}</main>{ix}{nav("home")}<div class="sheetx" id="hozon" hidden></div>')
     scripts = "".join(re.findall(r'<script type="application/ld\+json">.*?</script>', page[page.find("</head>"):], re.S))
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old/cover"+location.search)}catch(e){}</script>'
@@ -521,3 +525,181 @@ def cover(path, L, ver, region, opath, kpath):
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
     return True
+
+
+# ===== ホーム v6 =====
+H6_I = {
+    "today": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "we": '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    "nen": '<path d="M12 3v3M6 9h12l-1.5 11h-9z"/><path d="M9 9V7h6v2"/>',
+    "mise": '<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/>',
+    "kurashi": '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+}
+HEART = '<button type="button" class="hr" aria-label="保存する" data-u="{u}" data-t="{t}" data-kk="o"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>'
+
+
+def gomi_rows(L, region):
+    """年末年始の市の表（gomi.tsv）→ 市ごとの答え。日付が文の中に「12/31→1/4」「12/30まで・1/4から」の形ではっきり書かれた時だけこよみに点を置く"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for c in (os.path.join(here, "..", "nenmatsu", "gomi.tsv"), os.path.join(here, "..", "data", "nenmatsu", "gomi.tsv")):
+        if os.path.exists(c): break
+    else: return []
+    out = []
+    for ln in open(c, encoding="utf-8"):
+        if ln.startswith("#") or not ln.strip(): continue
+        f = ln.rstrip("\n").split("\t")
+        if len(f) < 7 or f[0] != region: continue
+        city, g, yk = f[2], f[3], f[6]
+        pr = [(int(a), int(b)) for a, b in re.findall(r"12/(2[4-9]|3[01])\s*(?:→|・|、)\s*1/([4-9]|1[0-2])(?!\d)", g)]
+        if not pr:
+            m = re.search(r"12/(2[4-9]|3[01])まで[・、，]?\s*1/([4-9]|1[0-2])から", g)
+            if m: pr = [(int(m.group(1)), int(m.group(2)))]
+        last = sorted({a for a, b in pr}); st = sorted({b for a, b in pr})
+        if pr:
+            ga = (f"12/{last[0]}が最後・1/{st[0]}から" if len(last) == 1 and len(st) == 1 else f"地区で12/{last[0]}〜12/{last[-1]}が最後・1/{st[0]}から")
+            if "地区" in g and len(last) == 1: ga = "地区で違う・" + ga
+        else:
+            t = re.split(r"[。（(]", g)[0].strip()
+            ga = (t[:30] + "…") if len(t) > 30 else (t or "市の公式で確かめて")
+        m = re.match(r"\s*12/(2\d|3[01])\s*[〜~]\s*1/(\d)", yk)
+        y = [int(m.group(1)), int(m.group(2))] if m else None
+        ya = f"12/{y[0]}〜1/{y[1]}休み・1/{y[1] + 1}から" if y else "休みの日は市の公式で"
+        out.append({"c": city, "g": last, "s": st, "ga": ga, "y": y, "ya": ya})
+    return out
+
+
+def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, hx, E, CHEV):
+    WDJ = "月火水木金土日"
+    used, uim = set(), set()
+    def take(xs, n, need_ph=False):
+        out, vs = [], set()
+        for x in xs:
+            if x["o"] in used or (phok(x) and x["im"] in uim): continue
+            if need_ph and not phok(x): continue
+            v = basho(x)
+            if v and v in vs: continue
+            vs.add(v); out.append(x)
+            if len(out) >= n: break
+        for x in out:
+            used.add(x["o"])
+            if phok(x): uim.add(x["im"])
+        return out
+    def dl(x):  # 日付の形「〜2/14」・近い物は「12/25（金）まで」
+        e = D(x["e"]); s = D(x.get("s"))
+        if s and s > today: return md(s) + "から"
+        return (md(e) + "まで") if (e - today).days <= 14 else f"〜{e.month}/{e.day}"
+    def tm(x):
+        m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
+        return (hm(m.group(1)) + "まで") if m else ""
+    def badge(x):
+        s, e = D(x.get("s")), D(x["e"])
+        if not (s and s <= today <= e): return ""
+        od = odays(x, today)
+        if od == "?" or od == "R" or (od and not od[0]): return obadge(x, today, True, e)
+        if x.get("f") and x.get("k") in ("light", "xmas"): return '<span class="bd"><i></i>今夜 無料</span>'
+        return '<span class="bd"><i></i>開催中</span>'
+    def ph(x, w, h):
+        if not phok(x): return '<span class="np" aria-hidden="true"></span>'
+        return f'<img src="/assets/ph/m/{E(x["im"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async" onerror="this.remove()">'
+    def card(x, cls="cc", w=164, h=164):
+        u = "/o/" + x["o"]; l2 = " · ".join(v for v in (tm(x), basho(x)) if v)
+        return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
+                f'<p class="d">{E(dl(x))}</p><b>{E(x["t"])}</b><p class="p">{E(l2)}</p></a>')
+    def sh(title, href="", more="", extra=""):
+        return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
+    # 1〜3 頭・検索・絵のタブ
+    oth = "https://kanto.townnote.app/" if region == "関西" else "https://kansai.townnote.app/"
+    ex = "京都" if region == "関西" else "横浜"
+    tabs = [("today", "今日", "#top"), ("we", "今週末", "#we"), ("nen", "年末年始", "#nen"), ("mise", "新しい店", "#mise"), ("kurashi", "くらし", "#kurashi")]
+    md_ = today.month * 100 + today.day
+    if not (md_ >= 1201 or md_ <= 110): tabs[2] = ("nen", "無料で", "#free")
+    top = ('<div class="top" id="top"><div class="hd"><a class="lg" href="/">TOWN <i>NOTE</i></a>'
+           f'<a class="ar" href="{oth}" aria-label="{"関東" if region == "関西" else "関西"}へ切り替える">{region} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a></div>'
+           '<a class="sp q2" href="/odekake#q" aria-label="言葉で探す"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+           f'<span class="q"><b>{region}で、どこへ行く？</b><small>「今週末 無料 {ex}」「ごみ 年末」でも</small></span></a>'
+           '<nav class="it" aria-label="ホームの段">' + "".join(
+               f'<a href="{h}"{" class=on" if k == "today" else ""}><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{H6_I[k]}</svg><span>{t}</span></a>'
+               for k, t, h in tabs) + "</nav></div>")
+    # 4 大きい1件
+    hero = ""
+    if hx:
+        used.add(hx["o"]); uim.add(hx["im"])
+        u = "/o/" + hx["o"]; l1 = " · ".join(v for v in (dl(hx), tm(hx)) if v)
+        hero = (f'<a class="hb6" href="{u}"><div class="pw"><img src="/assets/ph/m/{E(hx["im"])}" alt="" width="390" height="195" fetchpriority="high" decoding="async">{badge(hx)}{HEART.format(u=u, t=E(hx["t"][:60]))}</div>'
+                f'<p class="d">{E(l1)}</p><b class="ht">{E(hx["t"])}</b><p class="p">{E(basho(hx))}</p></a>')
+    # 5 今週末
+    we = take(wkend, 10, need_ph=True)
+    s_we = (f'<section class="sec" id="we">{sh(f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}", "/odekake?c=we", f"{len(wkend)}件")}<div class="row cr2">{"".join(card(x) for x in we)}</div></section>') if we else ""
+    # 6 年末年始
+    s_nen = ""
+    if md_ >= 1201 or md_ <= 110:
+        G = gomi_rows(L, region)
+        try: NS = json.load(open(os.path.join(L, "shin", "nenshi.json"), encoding="utf-8"))
+        except Exception: NS = {}
+        Y = today.year + 1 if today.month == 12 else today.year
+        left = (datetime.date(Y, 1, 1) - today).days
+        hs = (f'元日は{NS["n1"]}店・早いのは{NS["f1"]} {NS["t1"]}' if NS.get("n1") and NS.get("f1") else "元日に開く店と時間")
+        base = "大阪市" if region == "関西" else "横浜市"
+        if G and not any(r["c"] == base for r in G): base = G[0]["c"]
+        days = [datetime.date(Y - 1, 12, 29) + datetime.timedelta(days=i) for i in range(7)]
+        dh = "".join(f'<div class="dh{" g" if d.month == 1 and d.day == 1 else ""}"><b>{(str(d.month) + "/" + str(d.day)) if i == 0 or (d.month == 1 and d.day == 1) else d.day}</b><small>{WDJ[d.weekday()]}</small></div>' for i, d in enumerate(days))
+        opts = "".join(f'<option value="{E(r["c"])}"{" selected" if r["c"] == base else ""}>{E(r["c"])}</option>' for r in G)
+        s_nen = (f'<section class="sec" id="nen"><div class="sh"><h2>年末年始' + (f'<small>元日まであと{left}日</small>' if 0 < left <= 40 else "") + '</h2>'
+                 + (f'<label class="city"><span id="nc">{E(base)}</span> ▾<select id="ncs" aria-label="市をえらぶ">{opts}</select></label>' if G else "") + '</div>'
+                 + '<div class="ans">'
+                 + f'<a href="/nenmatsu"><b>ごみ</b><span id="nga">…</span><i>›</i></a>'
+                 + f'<a href="/hatsuuri"><b>初売り</b><span>{E(hs)}</span><i>›</i></a>'
+                 + f'<a href="/nenmatsu"><b>役所</b><span id="nya">…</span><i>›</i></a></div>'
+                 + f'<div class="tl" id="ntl" data-t1="{E(NS.get("t1", ""))}"><div class="ln"></div>{dh}</div>'
+                 + f'<p class="src"><span id="nex"></span>市を変えると、その市の日に変わります・ごみ{len(G)}市区・市と店の公式で{today.month}/{today.day}確認</p>'
+                 + '<script type="application/json" id="ngj">' + json.dumps(G, ensure_ascii=False).replace("</", "<\\/") + '</script></section>')
+    # 7 もうすぐ終わる（7日以内に終わる・開催中）
+    endl = sorted([x for x in now if (D(x["e"]) - today).days <= 7], key=lambda x: (x["e"], 0 if phok(x) else 1))
+    er = take(endl, 4)
+    def endtag(x):
+        e = D(x["e"]); t = tm(x)
+        if e == today: return f"きょう{t.replace('まで', '')}まで" if t and not t.startswith("深夜") else "きょうまで"
+        if (e - today).days == 1: return "あすまで"
+        return f"{WDJ[e.weekday()]}曜まで" if (e - today).days <= 6 else md(e) + "まで"
+    def eth(x):
+        e = D(x["e"])
+        return (f'<img src="/assets/ph/m/{E(x["im"])}" alt="" width="56" height="56" loading="lazy" decoding="async">' if phok(x)
+                else f'<span class="dtg"><b>{e.day}</b><small>{"きょう" if e == today else WDJ[e.weekday()]}</small></span>')
+    s_end = (f'<section class="sec">{sh("もうすぐ終わる", "/odekake?c=end", f"{len(endl)}件")}<div class="ls">'
+             + "".join(f'<a class="lr" href="/o/{x["o"]}" data-e="{x["e"]}">{eth(x)}<span class="t"><b>{E(x["t"])}</b><small>{E(basho(x))}</small></span><span class="pl">{E(endtag(x))}</span></a>' for x in er)
+             + "</div></section>") if er else ""
+    # 8 これから開く店（まだ開いていない店・物を売る店を先に）
+    up = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 1 <= (kiso(x) - today).days <= 14 and x.get("bg") != "閉店"]
+    up = sorted(up, key=lambda x: (kiso(x), krank(x)))
+    def kl(x):
+        d = kiso(x); c = kc(x); g = x.get("k") or ""
+        tag = "あす" if (d - today).days == 1 else WDJ[d.weekday()]
+        sub = " · ".join(v for v in ((x.get("bg") if x.get("bg") not in ("開店", None, "") else ""), ("開業" if g in KAIGYO else ""), g if g not in ("その他", "") else "", c["l2"]) if v)
+        return f'<a class="lr" href="{E(c["href"])}"><span class="dtg"><b>{d.day}</b><small>{tag}</small></span><span class="t"><b>{E(x["t"])}</b><small>{E(sub)}</small></span></a>'
+    s_mise = (f'<section class="sec" id="mise">{sh("これから開く店", "/kaiten", f"{len(up)}件")}<div class="ls">{"".join(kl(x) for x in up[:4])}</div></section>') if up else ""
+    # 9 くらしとお金（ある頁だけ）
+    try: rd = open(os.path.join(L, "_redirects"), encoding="utf-8").read()
+    except Exception: rd = ""
+    def has(n): return bool(re.search(r"(?m)^/" + re.escape(n) + r"/?\s", rd)) or any(os.path.exists(os.path.join(L, *pp)) for pp in ((n + ".html",), (n, "index.html"), ("shin", n + ".html")))
+    KR = [("ikura", "実家、いま売るといくら？", "街と広さで、去年の売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+          ("kaitai", "解体の補助金", "締め切りが近い市から", '<path d="M4 20h16M6 20V9h6v11M12 13h6v7M9 9V5h9"/>'),
+          ("okaimono", "日用品の安い店", "同じ品の値段をくらべる", '<path d="M6 4l6 8 6-8M6 12h12M6 16h12M12 12v8"/>')]
+    kr = "".join(f'<a class="nr" href="/{h}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></span><span class="t"><b>{t}</b><small>{sub}</small></span>{CHEV}</a>' for h, t, sub, ic in KR if has(h))
+    s_kr = (f'<section class="sec" id="kurashi">{sh("くらしとお金")}<div class="nn">{kr}</div></section>') if kr else ""
+    # 10 無料で行ける光・イルミ（夜の写真だけ・2×2）
+    fl = [x for x in light if x.get("f")]
+    fr = take(fl, 4, need_ph=True)
+    s_fr = (f'<section class="sec" id="free">{sh("無料で行ける光・イルミ", "/odekake?g=light&c=free", f"{len(fl)}件")}<div class="g2">{"".join(card(x, "gc", 180, 135) for x in fr)}</div></section>') if len(fr) >= 2 else ""
+    js = ("<script>(function(){var j=document.getElementById('ngj');if(!j)return;var G=JSON.parse(j.textContent),s=document.getElementById('ncs'),tl=document.getElementById('ntl'),t1=tl.dataset.t1;"
+          "function el(c,h){var d=document.createElement('div');d.className=c;if(h)d.innerHTML=h;return d}"
+          "function draw(c){var r=G.filter(function(x){return x.c===c})[0]||G[0];if(!r)return;document.getElementById('nc').textContent=r.c;document.getElementById('nga').textContent=r.c+' '+r.ga;document.getElementById('nya').textContent=r.ya;"
+          "var ex=document.getElementById('nex');ex.textContent=s.dataset.u?'':r.c+'の例・';"
+          "[].slice.call(tl.querySelectorAll('.ln2,.c')).forEach(function(n){n.remove()});"
+          "var D=[29,30,31,1,2,3,4];function row(n,f){if(!f)return;tl.appendChild(el('ln ln2',n));D.forEach(function(d,i){tl.appendChild(el('c',f(d,i)||''))})}"
+          "if(r.g.length)row('ごみ',function(d,i){var mx=r.g[r.g.length-1];if(i<3&&r.g.indexOf(d)>=0)return d===mx?'<em class=dot></em><span class=lb>最後</span>':'<em class=\"dot s\"></em>';if(i===6&&r.s.length)return r.s[0]===4?'<em class=\"dot o\"></em><span class=lb>再開</span>':'<span class=\"lb l\">1/'+r.s[0]+'〜</span>'});"
+          "if(t1)row('初売り',function(d,i){if(i===3)return'<em class=dot></em><span class=lb>'+t1+'〜</span>'});"
+          "if(r.y)row('役所',function(d,i){var on=(i<3&&d>=r.y[0])||(i>=3&&d<=r.y[1]);if(on)return'<i class=off></i>'+(i===0||(d===r.y[0]&&i<3)?'<span class=\"lb l\">休み</span>':'');if(i>=3&&d===r.y[1]+1)return'<em class=\"dot o\"></em><span class=lb>開く</span>'})}"
+          "var c0=null;try{var mm=JSON.parse(localStorage.getItem('tn_mine')||'null');if(mm&&mm[0])G.forEach(function(x){if(String(mm[0]).indexOf(x.c)>=0)c0=x.c});c0=localStorage.getItem('tn_ncity')||c0}catch(e){}"
+          "if(c0&&G.some(function(x){return x.c===c0})){s.value=c0;s.dataset.u=1}draw(s.value);s.onchange=function(){s.dataset.u=1;try{localStorage.setItem('tn_ncity',s.value)}catch(e){}draw(s.value)}})()</script>")
+    secs = hero + s_we + s_nen + s_end + s_mise + s_kr + s_fr + js
+    return top, secs
