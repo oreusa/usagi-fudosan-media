@@ -835,3 +835,16 @@ html.v9 .v2h .hr9 .pl{background:none!important;padding:0!important;font-size:12
 html.v9 body.v2h #h9 .bd9 .sh9 h2,html.v9 body.v2h #h9>.sec .sh h2{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif!important;font-weight:600!important;font-size:21px!important;letter-spacing:.02em!important}
 html.v9 .v2h .bd9,html.v9 .v2h #h9>.sec{margin-top:24px!important}
 html.v9 .v2h .sc9{padding-bottom:0!important}
+/* 12/19 4:40 owner「文字ばかり・見にくい」：字を減らし写真を主役に。入口は96pxの写真＋名前1行（3列）・カードは写真＋題1行＋日付・下の開け閉めは隠して「サイトについて」1行 */
+html.v9 body.v2h #h9 .gr9{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 8px!important}
+html.v9 body.v2h #h9 .gr9 .e9{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+html.v9 body.v2h #h9 .gr9 .e9>i{width:78px!important;height:78px!important;border-radius:16px!important;overflow:hidden;flex:0 0 78px!important}
+html.v9 body.v2h #h9 .gr9 .e9>i img{width:78px!important;height:78px!important;object-fit:cover;display:block}
+html.v9 body.v2h #h9 .gr9 .e9 span{font-size:12px!important;font-weight:600!important;color:#1d1d1f!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
+html.v9 .v2h .e9 span small{display:none!important}
+html.v9 .v2h .c9 .t b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;-webkit-line-clamp:unset!important;height:auto!important;min-height:0!important}
+html.v9 .v2h .sc9.two .c9 .t b{min-height:0!important;height:auto!important}
+html.v9 .v2h .c9 .t small{display:block;margin-top:3px}
+html.v9 .v2h #kurashi .nr small{display:none!important}
+html.v9 .v2h ~ .ix,html.v9 body.v2h .ix{display:none!important}
+html.v9 .v2h .ab9{display:block;margin:28px 0 8px;padding:14px 2px;border-top:1px solid #eee;font-size:14px;color:#6e6e73;text-decoration:none}
