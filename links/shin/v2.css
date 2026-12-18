@@ -79,3 +79,19 @@ p.t{font-size:15px;line-height:1.8;color:#333}
 .v2d h1,.v2d h2,.v2d h3,.dl dd,.rest .big b,.big .w b{overflow-wrap:anywhere}
 /* 12/18 15:25 手本：写真の無い1件は白い帯でなく分野の色の面 */
 .hero.np{height:150px;background:linear-gradient(135deg,#e6f0e9,#f4f1e8)}
+/* 12/18 手本 g-1件：写真の出どころは写真の下・明朝の題・枠の無い札・細い線のボタン */
+body.v2d{background:#fff;color:#1c1c1c}
+body.v2d img{filter:saturate(.85) brightness(1.05) contrast(.94)}
+body.v2d .kph figcaption{background:none!important;color:#9a9a9a!important;position:static!important;font-size:10.5px!important;padding:6px 22px 0!important;text-shadow:none!important}
+body.v2d .kph figcaption a{color:#9a9a9a!important}
+body.v2d h1{font-family:"Shippori Mincho",serif!important;font-weight:600!important;font-size:25px!important;letter-spacing:.04em;line-height:1.4}
+body.v2d .sub{color:#6f6f6f!important;font-size:13px!important}
+body.v2d .st,body.v2d .st>div{background:none!important;border:0!important;box-shadow:none!important}
+body.v2d .st>div+div{border-left:1px solid #eee!important}
+body.v2d .cal{background:#fff!important;color:#1c1c1c!important;border:1px solid #1c1c1c!important;border-radius:2px!important;box-shadow:none!important;font-weight:500!important}
+body.v2d .bar .go{border-radius:2px!important}
+body.v2d hr{border-color:#f0f0f0!important}
+body.v2d h2,body.v2d h2.s{font-family:"Shippori Mincho",serif!important;font-weight:600!important;letter-spacing:.04em}
+body.v2d .sheet{box-shadow:none!important}
+body.v2d .st b{font-size:15.5px;letter-spacing:-.01em}
+body.v2d .st span{white-space:normal;line-height:1.35}

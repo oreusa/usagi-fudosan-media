@@ -216,7 +216,7 @@ def render(path, L, ver, page, name, h1, sub, n, chips, secs, pre=""):
             f'{ix}{nav("find")}<div class="sheetx" id="hozon" hidden></div>')
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
-           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
+           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">' + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">'
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/o/*","/kaiten/*"]},"eagerness":"moderate"}]}</script>'
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
@@ -360,7 +360,7 @@ def odekake(path, L, ver, region="関西"):
             f'{ix}{nav("find")}<div class="sheetx" id="hozon" hidden></div>')
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
            + '<script>try{var q=location.search.match(/[?&]ab=(old|new)/);if(q)localStorage.setItem("tn_ab",q[1]);if(localStorage.getItem("tn_ab")==="old")location.replace("/shin/_old"+location.pathname.replace(/\\.html$/,"")+location.search)}catch(e){}</script>'
-           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">'
+           + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">' + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">'
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/o/*"},"eagerness":"moderate"}]}</script>'
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
@@ -612,7 +612,7 @@ def wb(t):
     out, prev = [], ""
     for c in t:
         kc_ = k(c)
-        if out and kc_ != prev and prev != "s" and kc_ != "s" and not (prev == "c" and kc_ == "h"): out.append("<wbr>")
+        if out and kc_ != prev and prev != "s" and kc_ != "s" and not (prev == "c" and kc_ == "h") and not c.isdigit(): out.append("<wbr>")  # 12/18 手本：「御堂筋イルミネーション/2026」と年だけ次の行 → 数字の前では折らない
         out.append(html.escape(c))
         if kc_ == "s": out.append("<wbr>")
         prev = kc_
