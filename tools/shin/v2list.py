@@ -706,6 +706,11 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         e = D(x["e"]); s = D(x.get("s"))
         if s and s > today: return md(s) + "から"
         return (md(e) + "まで") if (e - today).days <= 14 else f"{e.month}/{e.day}まで"  # 12/18 20:50 伏せ採点④：「〜1/11」と「12/20（日）まで」が混ざる → 全部「〜まで」
+    def _left9(x):  # 12/19 b52 ④：大きい1件は終わりが7日以内なら「あとN日」（急ぐ理由）
+        e = D(x.get("e")); s0 = D(x.get("s"))
+        if not e or (s0 and s0 > today): return ""
+        n = (e - today).days
+        return " · 今日まで" if n == 0 else (f" · あと{n}日" if 0 < n <= 7 else "")
     def tm(x):
         m = re.search(r"[-〜~]\s*(\d{1,2}:\d\d)", x.get("h") or "")
         return (hm(m.group(1)) + "まで") if m else ""
@@ -926,7 +931,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             c, _, nm, _ = GC[gof(hx9)]
             _l2 = sum(0.55 if ord(ch) < 128 else 1 for ch in hx9["t"]) > 17  # 12/19 b49：題が2行の時は写真を少し低くして、1画面目に入口が全部入るように
             h9 = (f'<a class="hr9{" l2" if _l2 else ""}" href="/o/{hx9["o"]}"><img src="/assets/ph/m/{E(hx9["im"])}" alt="" width="350" height="230" fetchpriority="high" decoding="async">'
-                  f'<div class="hc"><span class="pl" style="--c:{c}">{nm} · 今週のいちおし</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
+                  f'<div class="hc"><span class="pl" style="--c:{c}">{nm} · 今週のいちおし{_left9(hx9)}</span><b>{wb(tcase(hx9["t"]))}</b><small>{E(" · ".join(v for v in (short(hx9, True), dl(hx9)) if v))}</small></div></a>')
         q9 = '<a class="q9" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
         # ジャンルごとの物（いま開いている物・光は light）
         pool = {g: [] for g in GK}
@@ -988,7 +993,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
               ent("/odekake?g=spot,flower,koyo", eimg(bsort(pool["spot"], "spot")) or eimg(bsort([x for x in now if x.get("k") not in ("light", "xmas")], "spot")), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
               ent("/odekake?g=play,animal", eimg(bsort(pool["play"], "play")), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
               ent("/odekake?g=quest,fes", eimg(bsort(pool["quest"], "quest")), GC["quest"][0], "EVENTS", "体験・祭り", gn("quest")),
-              ent("/odekake?c=free", eimg(bsort(frd, "free")) or eimg(bsort(free, "free")) or anyimg(free) or anyimg([x for x in now if x.get("k") not in ("light", "xmas")]), "#3a8fb7", "FREE", "今週末・無料", len(free)),
+              ent("/odekake?c=free", gimg("free") or eimg(bsort(frd, "free")) or eimg(bsort(free, "free")) or anyimg(free) or anyimg([x for x in now if x.get("k") not in ("light", "xmas")]), "#3a8fb7", "FREE", "今週末・無料", len(free)),
               ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "SHOPS", "新しい店", len(up) or "")]
         g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
         # ジャンルごとの段（大きい1件のジャンルは後ろ・件数の多い順）
