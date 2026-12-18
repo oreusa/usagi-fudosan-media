@@ -491,15 +491,6 @@ def cover(path, L, ver, region, opath, kpath):
     secs += (sec("今週末に行ける", "/odekake?c=we", len(wkend), pick(wkend), "we")
              + sec("今週末、無料で", "/odekake?c=free", len(free), pick(free), "we")
              + sec("もうすぐ始まる", "/odekake?c=soon", len(soon), pick(soon), "we"))
-    try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
-        _u = set(); _ph = {}; _NOFR = {"4b4fc435.webp"}  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
-        # 12/18 手本のメニュー採点：夜の写真は3枚のうち1枚（イルミ）だけ・おでかけと今週末無料は明るい昼の写真（上1/3の明るさ110以上）
-        _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and (top_b(x["im"]) or 0) >= 110
-        for _k, _L in (("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("od", [x for x in now if _day(x)]), ("fr", [x for x in free if _day(x)])):
-            _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
-            if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
-        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "we_free": len(free), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    except Exception: pass
     tabs = [("today", "今日", "#"), ("we", "今週末", "#"), ("new", "新しい店", "/kaiten"), ("light", "イルミ", "/odekake?g=light"), ("free", "無料で", "/odekake?c=free")]  # 12/18 伏せ採点3体「日用品・家と土地はおでかけの表紙と合わない」→ おでかけの入口に（日用品・家と土地は下のメニュー）
     tb = '<div class="tabs" role="tablist">' + "".join(
         f'<a class="tab{" on" if k == "today" else ""}" href="{h}" data-tab="{k}"{" role=\"tab\" aria-selected=\"" + ("true" if k == "today" else "false") + "\"" if h == "#" else ""}>'
@@ -507,6 +498,15 @@ def cover(path, L, ver, region, opath, kpath):
     # ===== 12/18 9:30 ホーム完成形 v6（手本スレッド kanri/kaizou/mihon-1217/home/README-v6.md・伏せ採点 47.3 で1位）=====
     # 1画面目は写真カードだけ（ロゴ・検索・絵のタブ5・大きい1件）→ 今週末 → 年末年始（市の切替＋答え3行＋7日のこよみ）→ もうすぐ終わる → これから開く店 → くらしとお金 → 無料の光
     H6 = home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, _hx, E, CHEV) if os.environ.get("TN_HOME6", "1") != "0" else None
+    try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
+        _u = set(H6[2]["uim"]) if H6 else set(); _ph = {}; _NOFR = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp"}  # 12/18 10:30 手本：ホームと同じ写真をメニューで使わない・白いビル(50afa050)・ヤシのアウトレット(137d1032)は外す  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
+        # 12/18 手本のメニュー採点：夜の写真は3枚のうち1枚（イルミ）だけ・おでかけと今週末無料は明るい昼の写真（上1/3の明るさ110以上）
+        _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and (top_b(x["im"]) or 0) >= 110
+        for _k, _L in (("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("od", [x for x in now if _day(x)]), ("fr", [x for x in (H6[2]["wefree"] if H6 else free) if _day(x)])):
+            _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
+            if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
+        json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception: pass
     old = os.path.join(L, "shin", "_old", "cover.html"); os.makedirs(os.path.dirname(old), exist_ok=True)
     open(old, "w", encoding="utf-8").write(page.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
     head = page[page.find("<head>") + 6: page.find("</head>")]
@@ -517,7 +517,7 @@ def cover(path, L, ver, region, opath, kpath):
     ix = "".join(re.findall(r'<section class="ix[^"]*".*?</section>', page, re.S))
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
     h1t = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else f"TOWN NOTE {region}"
-    if H6: top, secs = H6
+    if H6: top, secs = H6[0], H6[1]
     body = (f'<body class="v2l v2c{" v2h" if H6 else ""}" data-l="cover"><h1 class="vh">{E(h1t)}</h1>{top}<main id="main">{secs}</main>{ix}{nav("home")}<div class="sheetx" id="hozon" hidden></div>')
     scripts = "".join(re.findall(r'<script type="application/ld\+json">.*?</script>', page[page.find("</head>"):], re.S))
     out = ('<!doctype html>\n<html lang="ja" data-v2="1"><head>'
@@ -587,6 +587,9 @@ def wb(t):
     return "".join(out)
 
 
+NOTSHOP = re.compile(r"モデルハウス|モデル店|モデル棟|住宅展示場|展示場|分譲|マンションギャラリー")
+
+
 def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, hx, E, CHEV):
     WDJ = "月火水木金土日"
     used, uim = set(), set()
@@ -620,10 +623,11 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     def ph(x, w, h):
         if not phok(x): return '<span class="np" aria-hidden="true"></span>'
         return f'<img src="/assets/ph/m/{E(x["im"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async" onerror="this.remove()">'
-    def card(x, cls="cc", w=164, h=164):
-        u = "/o/" + x["o"]; l2 = " · ".join(v for v in (tm(x), basho(x)) if v)
-        return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                f'<p class="d">{E(dl(x))}</p><b>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')
+    def card(x, cls="cc", w=150, h=113, wkd=False):
+        u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("" if wkd else tm(x)), basho(x)) if v)
+        bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
+        return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
+                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
     def sh(title, href="", more="", extra=""):
         return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
     # 1〜3 頭・検索・絵のタブ
@@ -647,8 +651,16 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         hero = (f'<a class="hb6" href="{u}"><div class="pw"><img src="/assets/ph/m/{E(hx["im"])}" alt="" width="390" height="195" fetchpriority="high" decoding="async">{badge(hx)}{HEART.format(u=u, t=E(hx["t"][:60]))}</div>'
                 f'<p class="d">{E(l1)}</p><b class="ht">{E(hx["t"])}</b><p class="p">{E(basho(hx))}</p></a>')
     # 5 今週末
+    def opn(x, d):  # 12/18 10:30 手本④：今週末の段は 土・日 に本当に開く物だけ（金曜の夜だけの物・休みの日の物を外す）
+        s, e = D(x.get("s")), D(x["e"])
+        if not (s and s <= d <= e): return False
+        od = odays(x, d)
+        return not (isinstance(od, tuple) and not od[0])
+    NEAR = ("東京", "神奈川") if region == "関東" else ("大阪", "京都", "兵庫")
+    wkend = [x for x in wkend if opn(x, wk[0]) or opn(x, wk[1])]
+    wkend = sorted(wkend, key=lambda x: 0 if any(n in (x.get("p") or "") for n in NEAR) else 1)  # 手本③：わたしの街が無い時は近い都府県を先に（並びは元のまま）
     we = take(wkend, 10, need_ph=True)
-    s_we = (f'<section class="sec" id="we">{sh(f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}", "/odekake?c=we", f"{len(wkend)}件")}<div class="row cr2">{"".join(card(x) for x in we)}</div></section>') if we else ""
+    s_we = (f'<section class="sec" id="we">{sh(f"今週末 {wk[0].month}/{wk[0].day}・{wk[1].day}", "/odekake?c=we", f"週末に開く{len(wkend)}件")}<div class="row cr2">{"".join(card(x, wkd=True) for x in we)}</div></section>') if we else ""
     # 6 年末年始
     s_nen = ""
     if md_ >= 1201 or md_ <= 110:
@@ -662,7 +674,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         base = "大阪市" if region == "関西" else "横浜市"
         if G and not any(r["c"] == base for r in G): base = G[0]["c"]
         days = [datetime.date(Y - 1, 12, 29) + datetime.timedelta(days=i) for i in range(7)]
-        dh = "".join(f'<div class="dh{" g" if d.month == 1 and d.day == 1 else ""}"><b>{(str(d.month) + "/" + str(d.day)) if i == 0 or (d.month == 1 and d.day == 1) else d.day}</b><small>{WDJ[d.weekday()]}</small></div>' for i, d in enumerate(days))
+        dh = "".join(f'<div class="dh{" g" if (d.month == 1 and d.day == 1) or d.weekday() == 6 else " sa" if d.weekday() == 5 else ""}"><b>{(str(d.month) + "/" + str(d.day)) if i == 0 or (d.month == 1 and d.day == 1) else d.day}</b><small>{WDJ[d.weekday()]}</small></div>' for i, d in enumerate(days))
         opts = "".join(f'<option value="{E(r["c"])}"{" selected" if r["c"] == base else ""}>{E(r["c"])}</option>' for r in G)
         s_nen = (f'<section class="sec" id="nen"><div class="sh"><h2>年末年始' + (f'<small>元日まであと{left}日</small>' if 0 < left <= 40 else "") + '</h2>'
                  + (f'<label class="city"><span id="nc">{E(base)}</span> ▾<select id="ncs" aria-label="市をえらぶ">{opts}</select></label>' if G else "") + '</div>'
@@ -692,20 +704,21 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
              + "</div></section>") if er else ""
     # 8 これから開く店（まだ開いていない店・物を売る店を先に）
     up = [x for x in kd if x.get("sp") and x.get("w") == "soon" and kiso(x) and 1 <= (kiso(x) - today).days <= 14 and x.get("bg") != "閉店"]
+    up = [x for x in up if not NOTSHOP.search((x.get("t") or "") + " " + (x.get("k") or ""))]  # 手本⑤：モデルハウス・展示場は店でない
     up = sorted(up, key=lambda x: (krank(x), kiso(x)))  # 物を売る・食べる店が先・宿やスキー場は後ろ
     def kl(x):
         d = kiso(x); c = kc(x); g = x.get("k") or ""
         tag = "あす" if (d - today).days == 1 else WDJ[d.weekday()]
         sub = " · ".join(v for v in ((x.get("bg") if x.get("bg") not in ("開店", None, "") else ""), ("開業" if g in KAIGYO else ""), g if g not in ("その他", "") else "", c["l2"]) if v)
         return f'<a class="lr" href="{E(c["href"])}"><span class="dtg"><b>{d.day}</b><small>{tag}</small></span><span class="t"><b>{E(x["t"])}</b><small>{E(sub)}</small></span></a>'
-    s_mise = (f'<section class="sec" id="mise">{sh("これから開く店", "/kaiten", f"{len(up)}件")}<div class="ls">{"".join(kl(x) for x in up[:4])}</div></section>') if up else ""
+    s_mise = (f'<section class="sec" id="mise">{sh("新しい店", "/kaiten", f"2週間で{len(up)}件")}<div class="ls">{"".join(kl(x) for x in up[:4])}</div></section>') if up else ""
     # 9 くらしとお金（ある頁だけ）
     try: rd = open(os.path.join(L, "_redirects"), encoding="utf-8").read()
     except Exception: rd = ""
     def has(n): return bool(re.search(r"(?m)^/" + re.escape(n) + r"/?\s", rd)) or any(os.path.exists(os.path.join(L, *pp)) for pp in ((n + ".html",), (n, "index.html"), ("shin", n + ".html")))
     KR = [("ikura", "実家、いま売るといくら？", "街と広さで、去年の売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
-          ("kaitai", "解体の補助金", "締め切りが近い市から", '<path d="M4 20h16M6 20V9h6v11M12 13h6v7M9 9V5h9"/>'),
-          ("okaimono", "日用品の安い店", "同じ品の値段をくらべる", '<path d="M6 4l6 8 6-8M6 12h12M6 16h12M12 12v8"/>')]
+          ("kaitai", "解体の補助", "締め切りが近い市から", '<path d="M4 20h16M6 20V9h6v11M12 13h6v7M9 9V5h9"/>'),
+          ("okaimono", "日用品の値段", "同じ品の値段をくらべる", '<path d="M6 4l6 8 6-8M6 12h12M6 16h12M12 12v8"/>')]
     kr = "".join(f'<a class="nr" href="/{h}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></span><span class="t"><b>{t}</b><small>{sub}</small></span>{CHEV}</a>' for h, t, sub, ic in KR if has(h))
     s_kr = (f'<section class="sec" id="kurashi">{sh("くらしとお金")}<div class="nn">{kr}</div></section>') if kr else ""
     # 10 無料で行ける光・イルミ（夜の写真だけ・2×2）
@@ -724,4 +737,4 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
           "var c0=null;try{var mm=JSON.parse(localStorage.getItem('tn_mine')||'null');if(mm&&mm[0])G.forEach(function(x){if(String(mm[0]).indexOf(x.c)>=0)c0=x.c});c0=localStorage.getItem('tn_ncity')||c0}catch(e){}"
           "if(c0&&G.some(function(x){return x.c===c0})){s.value=c0;s.dataset.u=1}draw(s.value);s.onchange=function(){s.dataset.u=1;try{localStorage.setItem('tn_ncity',s.value)}catch(e){}draw(s.value)}})()</script>")
     secs = hero + s_we + s_nen + s_end + s_mise + s_kr + s_fr + js
-    return top, secs
+    return top, secs, {"uim": set(uim), "n_up": len(up), "n_we": len(wkend), "wefree": [x for x in wkend if x.get("f")]}
