@@ -7391,7 +7391,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 220
+"n": 217
 },
 "/chika-kanto": {
 "k": "rows",
@@ -7511,7 +7511,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 618
+"n": 620
 },
 "/kaiten-week": {
 "k": "items",
@@ -7684,7 +7684,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 146
+"n": 142
 },
 "/chika-kansai": {
 "k": "rows",
@@ -7793,11 +7793,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 344
+"n": 345
 },
 "/kaiten-week": {
 "k": "items",
-"n": 33
+"n": 34
 },
 "/kawaru": {
 "k": "items",
