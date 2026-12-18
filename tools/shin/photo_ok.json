@@ -378,5 +378,13 @@
   "2bda43bc.webp",
   "bb99bc31.webp",
   "33b3d4fa.webp"
- ]
+ ],
+ "menu_pref": {
+  "od": [
+   "bb99bc31.webp"
+  ],
+  "fr": [
+   "7a8764e1.webp"
+  ]
+ }
 }

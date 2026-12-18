@@ -479,7 +479,7 @@ def cover(path, L, ver, region, opath, kpath):
                 f'<div class="row">{"".join(gcard(oc(x, live)) for x in xs)}</div></section>')
     _hx = next((x for x in now if x.get("im") in _HERO and phok(x)), None)
     # 12/18 11:20 手本「夜の写真が暗く重く透明感4」→ 昼（日本時間6〜16時）は、きょう開いている昼の催しの明るい写真を大きい1件に（夕方からは光）。どちらを見せるかは開いた時の時刻で（v2list.home6 の dt）
-    _DAYNG = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp"}
+    _DAYNG = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp", "c1f5245d.webp", "6a480a83.webp"}  # c1f5245d 白くかすんだ海・6a480a83 菜の花（12月に春）
     _dayok = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _DAYNG and (top_b(x["im"]) or 0) >= 110
     _hxd = next((x for x in now if x.get("im") in _HERO and _dayok(x)), None) or next((x for x in now if _dayok(x) and x.get("im") in set(_pj.get("hero_day", []) if isinstance(_pj, dict) else [])), None)
     hero = (f'<section class="sec big1" data-tab="today"><div class="row">{gcard(oc(_hx))}</div></section>' if _hx else "")
@@ -503,11 +503,13 @@ def cover(path, L, ver, region, opath, kpath):
     # 1画面目は写真カードだけ（ロゴ・検索・絵のタブ5・大きい1件）→ 今週末 → 年末年始（市の切替＋答え3行＋7日のこよみ）→ もうすぐ終わる → これから開く店 → くらしとお金 → 無料の光
     H6 = home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KAIGYO, phok, oc, _hx, E, CHEV, hxd=_hxd, dayok=_dayok) if os.environ.get("TN_HOME6", "1") != "0" else None
     try:  # 12/18 下のメニュー（v2list.js menu()）の数＝表紙を作った時の本当の数
-        _u = set(H6[2]["uim"]) if H6 else set(); _ph = {}; _NOFR = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp"}  # 12/18 10:30 手本：ホームと同じ写真をメニューで使わない・白いビル(50afa050)・ヤシのアウトレット(137d1032)は外す  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
+        _u = set(H6[2]["uim"]) if H6 else set(); _ph = {}; _NOFR = {"4b4fc435.webp", "50afa050.webp", "137d1032.webp", "c1f5245d.webp", "6a480a83.webp"}  # 12/18 10:30 手本：ホームと同じ写真をメニューで使わない・白いビル(50afa050)・ヤシのアウトレット(137d1032)は外す  # 12/18 手本「今週末・無料は冬の昼の明るい写真」＝光・紅葉は外す。目で見て外す写真はここへ
         # 12/18 手本のメニュー採点：夜の写真は3枚のうち1枚（イルミ）だけ・おでかけと今週末無料は明るい昼の写真（上1/3の明るさ110以上）
-        _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and (top_b(x["im"]) or 0) >= 110
+        _PFALL = {p for v in ((_pj.get("menu_pref", {}) if isinstance(_pj, dict) else {}).values()) for p in v}
+        _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and ((top_b(x["im"]) or 0) >= 110 or x.get("im") in _PFALL)
         for _k, _L in (("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("od", [x for x in now if _day(x)]), ("fr", [x for x in (H6[2]["wefree"] if H6 else free) if _day(x)])):
-            _x = next((x for x in _L if x.get("im") and x["im"] not in _u), None)
+            _pf = (_pj.get("menu_pref", {}) if isinstance(_pj, dict) else {}).get(_k, [])  # 12/18 11:55 手本：季節が合い明るく何が写るか分かる写真を目で選んだ物（photo_ok "menu_pref"）を先に
+            _x = next((x for p in _pf for x in _L if x.get("im") == p and p not in _u), None) or next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
         json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
