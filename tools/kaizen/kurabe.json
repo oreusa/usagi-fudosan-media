@@ -23,7 +23,9 @@
     "品物"
    ],
    "flag": "tn_ab3",
-   "where": "links/shin/kau.js"
+   "where": "links/shin/kau.js",
+   "done": "2026-12-18",
+   "done_why": "判定日：数が足りない（表紙 A 27%・B 0%）。表紙・おかいものは v2（ホーム v7・v2fudo）に置き換わり、前の形は ?ab=old だけ＝のばさず終わり（A のまま）"
   },
   {
    "name": "表紙比べ",
@@ -35,7 +37,9 @@
     "年末年始"
    ],
    "flag": "tn_ab4",
-   "where": "links/shin/cover2.js"
+   "where": "links/shin/cover2.js",
+   "done": "2026-12-18",
+   "done_why": "判定日：数が足りない（表紙 A 27%・B 0%）。表紙・おかいものは v2（ホーム v7・v2fudo）に置き換わり、前の形は ?ab=old だけ＝のばさず終わり（A のまま）"
   }
  ]
 }
