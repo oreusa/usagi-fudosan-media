@@ -744,8 +744,8 @@ html.v9 .v2h .q9{margin:18px 20px 0;height:46px;border-radius:23px;background:#f
 html.v9 .v2h .lb9{font-size:17px!important;font-weight:700!important;margin:24px 20px 12px;letter-spacing:0}
 html.v9 .v2h .gr9{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px}
 html.v9 .v2h .e9{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;border-radius:14px;padding:6px 10px 6px 6px;box-shadow:0 2px 10px rgba(30,40,60,.06);border:1px solid #f0f2f4;color:#1d1d1f;text-decoration:none;min-height:64px}
-html.v9 .v2h .e9 i{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:0 0 52px;background:#f3f5f7}
-html.v9 .v2h .e9 i img{width:100%;height:100%;object-fit:cover;display:block}
+html.v9 .v2h .e9>i{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:0 0 52px;background:#f3f5f7}
+html.v9 .v2h .e9>i img{width:100%;height:100%;object-fit:cover;display:block}
 html.v9 .v2h .e9 span{flex:1;min-width:0;line-height:1.3}
 html.v9 .v2h .e9 em{display:block;font-style:normal;font-size:10px;letter-spacing:.16em;color:var(--c);font-weight:600;margin-bottom:1px}
 html.v9 .v2h .e9 small{font-size:12px;color:#8e8e93;font-weight:500}
@@ -786,3 +786,12 @@ html.v9 body.v2h #h9 .e9 span{white-space:nowrap}
 .mn.m7 .ft .l{position:relative;display:flex;align-items:center;justify-content:space-between;margin:-40px 14px 0;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 16px rgba(30,40,60,.07)}
 .mn.m7 .ft .l b{font-size:18px!important;font-weight:700!important}
 .mn.m7 .ft .l small{font-size:13px;color:#6e6e73}
+/* 12/18 22時 手本 b45/b46：英字ラベルは灰色・色はラベルの前の7pxの点だけ／段の札も同じ／段の地をより白く／カードの題は2行で切らない */
+html.v9 .v2h .e9 em{color:#9a9a9f!important;display:flex!important;align-items:center;gap:5px}
+html.v9 .v2h .e9 em i,html.v9 .v2h .pl i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:0 0 7px}
+html.v9 .v2h .sh9 .pl,html.v9 .v2h .hr9 .pl{color:#8a8a8f!important;letter-spacing:.12em!important;font-weight:600!important}
+html.v9 .v2h .hr9 .pl{letter-spacing:0!important;background:#f5f5f7!important;color:#6e6e73!important}
+html.v9 .v2h .sh9 .pl{padding:0!important;background:none!important;font-size:10.5px!important}
+html.v9 .v2h .c9 b{-webkit-line-clamp:unset!important;display:block!important;height:2.8em;overflow:hidden}
+html.v9 .v2h .gr9{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}html.v9 .v2h .e9{min-width:0}html.v9 .v2h .e9 em{font-size:9.5px!important;letter-spacing:.08em!important}
+html.v9 .v2h .e9{gap:8px!important;padding-right:6px!important}html.v9 .v2h .e9>i{width:48px!important;height:48px!important;flex:0 0 48px!important}html.v9 .v2h .e9 span{font-size:13.5px!important;white-space:nowrap}
