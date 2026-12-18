@@ -389,3 +389,6 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 .v2h .it{margin-top:14px}.v2h .hb6{margin-top:4px}.v2h .it a{padding-bottom:2px}
 .v2h .hb6 .ht{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}.v2h .hb6 .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 12/18 12:00 手本：今週末カードの題は2行の高さにそろえる（日付・場所の行が横にそろう）・年末年始は1画面目の外から */
+.v2h #we .cc b{height:2.7em}
+.v2h #we{padding-bottom:104px}
