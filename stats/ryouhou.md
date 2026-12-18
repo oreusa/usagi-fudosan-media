@@ -1,8 +1,7 @@
-# 関西と関東の並べ（2026-12-19 16:29UTC）
+# 関西と関東の並べ（2026-12-19 23:41UTC）
 
 
-**違い 7 件**
-- × 「fudosan-*」のページ：字の量 関西 12418／関東 2131・内リンク 関西 723／関東 357・写真 関西 6／関東 0・h1 関西 True／関東 False・数える 関西 True／関東 False・作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js ie.js ip.js look.css look.js shin.css shin.js sora.js style0
+**違い 6 件**
 - × 「ima」のページ：字の量 関西 8817／関東 19357
 - × 「jikka」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
 - × 「uru」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
@@ -23,7 +22,7 @@
 - gyosha：関西 1・関東 0（関西だけの業者の窓口（11/23 決め））
 - gyosha-*：関西 5・関東 0（関西だけの業者の窓口（11/23 決め））
 - hatsumode：関西 1・関東 1
-- hatsumode/：関西 13・関東 4
+- hatsumode/：関西 12・関東 4
 - hatsuuri：関西 1・関東 1
 - hatsuuri/：関西 5・関東 3
 - ikura：関西 1・関東 1
@@ -69,7 +68,7 @@
 - chika-*：同じ
 - christmas：同じ
 - christmas/：同じ
-- × fudosan-*：字の量 関西 12418／関東 2131・内リンク 関西 723／関東 357・写真 関西 6／関東 0・h1 関西 True／関東 False・数える 関西 True／関東 False・作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js ie.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/fudosan-list ／ https://kanto.townnote.app/fudosan-list）
+- fudosan-*：同じ
 - furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
@@ -130,7 +129,7 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-19：まだ（関西 なし・関東 あり）
+- 2026-12-19：関西 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 9}／関東 {'本数': 16, 'HPへのリンク': 16, '1件ページへ': 12}
 - 2026-12-20：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
