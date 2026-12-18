@@ -75,3 +75,5 @@ p.t{font-size:15px;line-height:1.8;color:#333}
 .rest summary::after{content:"";width:8px;height:8px;border-right:2px solid #1a1a1a;border-bottom:2px solid #1a1a1a;transform:rotate(45deg);flex:none;margin-right:4px}
 .rest details[open] summary::after{transform:rotate(-135deg)}
 .rest details>:not(summary){padding:0 0 14px;color:#333;line-height:1.8}
+/* 12/18 見回り：長いカタカナの建物名（品川シーサイドフォレストオーバルガーデン）が auto-phrase で折れず横にはみ出す → 入らない時だけ字の途中でも折る */
+.v2d h1,.v2d h2,.v2d h3,.dl dd,.rest .big b,.big .w b{overflow-wrap:anywhere}
