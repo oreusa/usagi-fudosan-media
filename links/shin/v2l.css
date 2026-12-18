@@ -355,3 +355,6 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 .mn .mtl span{left:10px;right:10px;bottom:10px;max-width:none;min-height:52px;display:flex;flex-direction:column;justify-content:center}
 .sheetx .mn .mwh a{flex-direction:row;white-space:nowrap;font-size:13px;letter-spacing:-.01em}
 .v2h .cc img{aspect-ratio:5/4}.v2h .cc .np{aspect-ratio:5/4}
+.v2h .ans span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2h .lr .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.v2h .lr .t b{word-break:keep-all;overflow-wrap:anywhere}
