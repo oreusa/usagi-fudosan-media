@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-18",
+  "slot": "s2",
+  "time": "10:00",
+  "type": "dekiru",
+  "threads_text": "大阪市北区角田町8-7に、「SLEEPY TOFU」が1月1日（金）にオープンします。\n\"豆腐\"なのに、 かため。\n時間は午前10時〜午後8時です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "SLEEPY TOFU（大阪市北区角田町8-7）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270101-a8cef1?f=th-dekiru-1218s2"
+  ],
+  "x_text": "北区・角田町に「SLEEPY TOFU」が1/1（金）オープン\n\"豆腐\"なのに、 かため\n午前10時〜午後8時\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "SLEEPY TOFUのお知らせです（12/18時点）\nhttps://prtimes.com/main/html/rd/p/000000020.000136121.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270101-a8cef1?f=x-sokuhou-1218s2"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1218-2.jpg",
+  "image_alt": "大阪市北区角田町8-7に、「SLEEPY TOFU」が1月1日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-18",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
