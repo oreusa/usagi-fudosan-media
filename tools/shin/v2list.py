@@ -951,7 +951,20 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
             return ""
         def eimg_peek(xs):
             return any(x.get("im") and x["im"] not in BIGNG and x["im"] not in LN and x["im"] not in ent_used and (phok(x) or x["im"] in FORCE or os.path.exists(os.path.join(L, "assets", "ph", "m", x["im"]))) for x in xs)
+        GIMG = (_pj6.get("genre_img") or {}) if isinstance(_pj6, dict) else {}
+        def gimg(g):  # 12/19 b51 ③：おでかけの段に合う写真が無い時、月が目で選んだそのジャンルの写真（会場の写真）を直に使う
+            im = GIMG.get(g)
+            if im and im not in ent_used and os.path.exists(os.path.join(L, "assets", "ph", "m", im)):
+                ent_used.add(im); return "/assets/ph/m/" + im
+            return ""
+        def anyimg(xs):  # 最後の手：genre_ng 以外で、ファイルのある写真なら何でも
+            for x in xs:
+                im = x.get("im")
+                if im and im not in GPN and im not in ent_used and im not in BIGNG and os.path.exists(os.path.join(L, "assets", "ph", "m", im)):
+                    ent_used.add(im); return "/assets/ph/m/" + im
+            return ""
         def ent(href, img, col, en, nm, n):
+            if not img: return ""  # 12/19 b51 ①：写真の無い入口（灰色の空箱）は出さない
             return (f'<a class="e9" href="{href}" style="--c:{col}"><i>' + (f'<img src="{E(img)}" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="this.remove()">' if img else "") + "</i>"
                     f'<span>{nm}' + (f'<small>{n}件</small>' if isinstance(n, int) and n else (f'<small>{n}</small>' if n else "")) + '</span></a>')  # 12/18 23:20 伏せ b47/b48 ②：英字ラベル・色の点をやめ、件数を名前の下に
         try: _kc = [c for c in (_data(os.path.join(L, "shin", "_old", "kau.html")).get("cats") or []) if c.get("o")]
@@ -969,13 +982,13 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
                     ent_used.add(im); return "/assets/ph/m/" + im
             return ""
         frd = [x for x in free if x.get("k") not in ("light", "xmas", "koyo") and float(_YB.get(x.get("im") or "", 120) or 0) >= 105]  # 今週末・無料の入口は昼の明るい写真
-        es = [ent("/odekake?g=art", eimg(bsort(pool["art"], "art")) or vimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
+        es = [ent("/odekake?g=art", gimg("art") or eimg(bsort(pool["art"], "art")) or vimg(pool["art"]) or anyimg(pool["art"]), GC["art"][0], "ART", "アート・展示", gn("art")),
               ent("/odekake?g=light", eimg(bsort(lp, "light", True)), GC["light"][0], "LIGHTS", "光・イルミ", gn("light")),
-              ent("/christmas", eimg(bsort(pool["xmas"], "xmas", True)), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas") if gn("xmas") >= 10 else "12/25まで"),  # 12/19 b50 ②：10件未満は件数の代わりに期間  # 12/19 b49 ③：入口はおでかけの6つ＋新しい店＋今週末・無料（家と土地は下の「くらし」）
+              ent("/christmas", gimg("xmas") or eimg(bsort(pool["xmas"], "xmas", True)), GC["xmas"][0], "XMAS", "クリスマス", gn("xmas") if gn("xmas") >= 10 else "12/25まで"),  # 12/19 b50 ②：10件未満は件数の代わりに期間  # 12/19 b49 ③：入口はおでかけの6つ＋新しい店＋今週末・無料（家と土地は下の「くらし」）
               ent("/odekake?g=spot,flower,koyo", eimg(bsort(pool["spot"], "spot")) or eimg(bsort([x for x in now if x.get("k") not in ("light", "xmas")], "spot")), GC["spot"][0], "SPOTS", "名所・おでかけ", gn("spot")),
               ent("/odekake?g=play,animal", eimg(bsort(pool["play"], "play")), GC["play"][0], "PLAY", "遊ぶ・動物", gn("play")),
               ent("/odekake?g=quest,fes", eimg(bsort(pool["quest"], "quest")), GC["quest"][0], "EVENTS", "体験・祭り", gn("quest")),
-              ent("/odekake?c=free", eimg(bsort(frd, "free")), "#3a8fb7", "FREE", "今週末・無料", len(free)),
+              ent("/odekake?c=free", eimg(bsort(frd, "free")) or eimg(bsort(free, "free")) or anyimg(free) or anyimg([x for x in now if x.get("k") not in ("light", "xmas")]), "#3a8fb7", "FREE", "今週末・無料", len(free)),
               ent("/kaiten", (kc(m1)["img"] if m1 else next((kc(x)["img"] for x in up if kc(x)["img"]), "")), "#b4532a", "SHOPS", "新しい店", len(up) or "")]
         g9 = '<h2 class="lb9">ジャンルから探す</h2><div class="gr9">' + "".join(es) + "</div>"
         # ジャンルごとの段（大きい1件のジャンルは後ろ・件数の多い順）
