@@ -657,9 +657,9 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     hero = ""
     def hb(x, cls):
         used.add(x["o"]); uim.add(x["im"])
-        u = "/o/" + x["o"]; l1 = " · ".join(v for v in (dl(x), tm(x)) if v)
+        u = "/o/" + x["o"]; l1 = " · ".join(v for v in (dl(x), short(x)) if v)  # 12/18 11:46 手本：場所は日付と同じ1行で題の上（「〜2/14 · 東京タワー」）・題は2行まで
         return (f'<a class="hb6{cls}" href="{u}"><div class="pw"><img src="/assets/ph/m/{E(x["im"])}" alt="" width="390" height="195" fetchpriority="high" decoding="async">{badge(x)}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                f'<p class="d">{E(l1)}</p><b class="ht">{E(x["t"])}</b><p class="p">{E(basho(x))}</p></a>')
+                f'<p class="d">{E(l1)}</p><b class="ht">{wb(x["t"])}</b></a>')
     if hx and hxd and hxd["o"] != hx["o"]:  # 昼（日本時間6〜16時）は明るい昼の1件・それ以外は光の1件（開いた時の時刻で、描く前に切り替える）
         hero = ('<script>(function(){var h=(new Date().getUTCHours()+9)%24;if(h>=6&&h<16)document.documentElement.classList.add("dt")})()</script>'
                 + hb(hxd, " h6d") + hb(hx, " h6n"))

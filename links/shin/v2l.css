@@ -388,3 +388,4 @@ details.src.cr1{display:block}.cr1[open]{color:#8a8a8a}
 /* 12/18 11:20 手本：昼は明るい1件・夜は光の1件（v2list.home6 の html.dt）・検索とタブの間8px */
 html.dt .v2h .h6n,html:not(.dt) .v2h .h6d{display:none}
 .v2h .it{margin-top:14px}.v2h .hb6{margin-top:4px}.v2h .it a{padding-bottom:2px}
+.v2h .hb6 .ht{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}.v2h .hb6 .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
