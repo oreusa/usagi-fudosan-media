@@ -511,7 +511,11 @@ def cover(path, L, ver, region, opath, kpath):
         _day = lambda x: phok(x) and x.get("k") not in ("light", "xmas", "koyo") and x.get("im") not in _NOFR and ((top_b(x["im"]) or 0) >= 110 or x.get("im") in _PFALL)
         for _k, _L in (("li", [x for x in light if phok(x) and x.get("im") in _HERO] + [x for x in light if phok(x)]), ("od", [x for x in now if _day(x)]), ("fr", [x for x in (H6[2]["wefree"] if H6 else free) if _day(x)])):
             _pf = (_pj.get("menu_pref", {}) if isinstance(_pj, dict) else {}).get(_k, [])  # 12/18 11:55 手本：季節が合い明るく何が写るか分かる写真を目で選んだ物（photo_ok "menu_pref"）を先に
-            _x = next((x for p in _pf for x in _L if x.get("im") == p and p not in _u), None) or next((x for x in _L if x.get("im") and x["im"] not in _u), None)
+            _x = next((x for p in _pf for x in _L if x.get("im") == p and p not in _u), None)
+            if not _x and _k == "li":  # 12/18 14:45 手本：イルミの写真は明るく被写体の大きい物＝目で選んだ写真（いま開いている光の物）が一覧の項目に無くても使う
+                _p = next((p for p in _pf if p not in _u and os.path.exists(os.path.join(L, "assets", "ph", "m", p))), None)
+                if _p: _u.add(_p); _ph[_k] = "/assets/ph/m/" + _p; continue
+            _x = _x or next((x for x in _L if x.get("im") and x["im"] not in _u), None)
             if _x: _u.add(_x["im"]); _ph[_k] = "/assets/ph/m/" + _x["im"]
         json.dump({"day": today.isoformat(), "light": len(light), "kaiten_week": len(kn), "kaiten_2w": (H6[2]["n_up"] if H6 else None), "we": (H6[2]["n_we"] if H6 else len(wkend)), "we_free": (len(H6[2]["wefree"]) if H6 else len(free)), "now": len(now) + (1 if _hx else 0), "ph": _ph, "gomi": len(gomi_rows(L, region))}, open(os.path.join(L, "shin", "menu.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception: pass
@@ -597,6 +601,12 @@ def wb(t):
     return "<wbr>".join(seg)
 
 
+def ctitle(t):
+    """12/18 14:45 手本：小さいカードで「ALL OF EVANGELION（」と括弧の前で折れ、副題が2行目に回る → 最後の括弧の副題はカードでは外す（前が6字以上の時だけ・1件ページと大きい1件は全部の題）"""
+    m = re.match(r"^(.{6,}?)\s*[（(][^（）()]{1,30}[）)]\s*$", t)
+    return m.group(1) if m else t
+
+
 def enc(t, c=""):
     """12/18 14:00 手本：英字の大文字だけの題（ALL OF EVANGELION）は見出しより重く見える → 字の半分以上が英字なら class en（字を1段軽く）"""
     ch = [x for x in t if not x.isspace()]
@@ -653,7 +663,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
         u = "/o/" + x["o"]; l2 = " · ".join(v for v in (("〜" + md(D(x["e"])).split("（")[0] if wkd else tm(x)), (short(x) if wkd else basho(x))) if v)  # 12/18 10:50 手本：今週末のカードにも終わりの日（場所の行の頭に1行で）
         bd = "" if wkd else badge(x)  # 手本④：今週末の段に「今夜」の札を出さない
         return (f'<a class="{cls}" href="{u}" data-s="{x.get("s", "")}" data-e="{x.get("e", "")}"><div class="pw">{ph(x, w, h)}{bd}{HEART.format(u=u, t=E(x["t"][:60]))}</div>'
-                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b{enc(x["t"])}>{wb(x["t"])}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
+                + ('' if wkd else f'<p class="d">{E(dl(x))}</p>') + f'<b>{wb(ctitle(x["t"]))}</b><p class="p">{E(l2)}</p></a>')  # 手本①：今週末の段は全部が土日に開く物なので日付の行を省き、場所の行まで1画面目に
     def sh(title, href="", more="", extra=""):
         return (f'<div class="sh"><h2>{title}</h2>{extra}' + (f'<a href="{href}">{more} {CHEV}</a>' if href else "") + "</div>")
     # 1〜3 頭・検索・絵のタブ
