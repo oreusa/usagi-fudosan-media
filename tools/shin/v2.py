@@ -180,6 +180,19 @@ def status(kind, s, e, today, rows, h1=""):
     return ""
 
 
+_CRS = {}
+def _cr(L, im):
+    """写真の出どころ（関東 data/venue_photos.json・関西 tools/new/photos.json）。出どころが分からない写真は出さない"""
+    if not _CRS:
+        for f in (os.path.join(L, "..", "data", "venue_photos.json"), os.path.join(L, "..", "tools", "new", "photos.json")):
+            try:
+                for v in json.load(open(f, encoding="utf-8")).values():
+                    if isinstance(v, dict) and v.get("img") and v.get("cr") and v.get("page"): _CRS.setdefault(v["img"], (v["cr"], v["page"]))
+            except Exception: pass
+        _CRS.setdefault("", None)
+    return _CRS.get(im)
+
+
 def convert(path, L, rel, kind):
     page = open(path, encoding="utf-8").read()
     if MARK in page or "<article class=\"pre\">" not in page: return False
@@ -203,6 +216,11 @@ def convert(path, L, rel, kind):
     s, e = dates_of(page, osp)
     # 写真
     ph = re.search(r'<figure class="(?:kph|sp-ph)">\s*<img src="([^"]+)"[^>]*>(?:<figcaption>(.*?)</figcaption>)?</figure>', osp, re.S)
+    if not ph:  # 12/18 15:25 手本：関東の /o/ に写真の箱が無く文字だけ（SHIBUYA SKY）→ og:image がうちの写真なら、出どころ（venue_photos・photos.json）付きで頭に出す
+        og = re.search(r'<meta property="og:image" content="https://[^"/]+/assets/ph/([0-9a-f]{8}\.webp)"', page)
+        cr = _cr(L, og.group(1)) if og else None
+        if cr:
+            ph = re.search(r'.+', f'<figure class="kph"><img src="/assets/ph/{og.group(1)}" alt="" fetchpriority="high" decoding="async"><figcaption> 写真：<a href="{html.escape(cr[1])}" target="_blank" rel="noopener">{html.escape(cr[0])}</a></figcaption></figure>', re.S)
     lead = re.search(r'<p class="dtx olead[^"]*">(.*?)</p>', osp, re.S)
     off = re.search(r'<a class="dbtn" href="([^"]+)"', osp)
     mp = re.search(r'<a class="dbtn2"[^>]*href="(https://www\.google\.com/maps/[^"]+)"', osp) or re.search(r'href="(https://www\.google\.com/maps/search/[^"]+)"', osp)
@@ -211,13 +229,14 @@ def convert(path, L, rel, kind):
     note = "".join(re.findall(r'<p class="dnote(?! dnbx)[^"]*">.*?</p>', osp, re.S))
     kfix = "".join(re.findall(r'<p class="dnote dnbx">.*?</p>', osp, re.S))
     _, plv = pick(rows, [r"^場所", r"会場", r"住所"])
-    pl = tx(plv)
+    pl = re.sub(r"^((?:東京|大阪|京都)[都府]|北海道|.{2,3}?県)の(?=\S)", r"\1・", tx(plv))  # 12/18 15:25 手本：小見出し「東京都のSHIBUYA SKY」→「東京都・SHIBUYA SKY」
     # 12/18 手本スレッド：「東京・中野区中野4-9-26 アトレ中野4F（JR中野駅の新改札直結）」が「東京・中野区中」に切れていた → 「・」で分けた区切りごとに、番地の無い駅からの道の区切りだけ外す
     pl2 = "・".join(x for x in pl.split("・") if not (re.search(r"(駅|線)", x) and re.search(r"(徒歩|約|分|直結)", x) and not re.search(r"\d+(-|丁目|番)", x))).strip("・ ")
     sub = re.split(r"[。（(]", pl2)[0][:40] if pl2 else ""
     pname = re.sub(r"^(大阪|京都|兵庫|奈良|滋賀|和歌山)・", "", sub)
     pname = re.sub(r"^.{2,3}?[都道府県](?!立)", "", pname)
     pname = re.sub(r"^[^\s・\d]{1,6}?[市町村](?!立)(?:[^\s・\d]{1,4}?区)?の?", "", pname) or pname
+    pname = re.sub(r"^[の・](?=\S)", "", pname)  # 12/18 15:25 手本：「東京都のSHIBUYA SKY」→「のSHIBUYA SKY」と頭が欠けた
     mm = re.match(r"^[^\s]{0,12}\d[\d\-－‐丁目番地号]*\s*(\D.+)$", pname)
     if mm: pname = mm.group(1)
     pname = re.split(r"\s*(?:地下)?\d+階|\s*B?\d+F\b", pname)[0].strip()

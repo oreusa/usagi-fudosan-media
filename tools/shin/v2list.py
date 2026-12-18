@@ -124,8 +124,24 @@ def basho(x):
     """12/18 手本：カードの場所の行に説明文（「梅田からなんばまで約4kmの光の道。17時ごろ〜」）が入っていた → 短い場所の名前だけ"""
     for v in (x.get("v"), x.get("a"), x.get("hk")):
         v = (v or "").strip()
-        if v and len(v) <= 22 and not re.search(r"[。！？]|ごろ|から|まで|約\d", v): return v
+        if v and len(v) <= 22 and not re.search(r"[。！？]|ごろ|から|まで|約\d", v):
+            if len(v) > 11:  # 12/18 15:25 手本：一覧のカードで「アサヒグループ大山崎…」と切れる → 長い会場名は市区町村（大山崎町）
+                a = re.sub(r"^(東京都|北海道|京都府|大阪府|[^\s]{2,3}県)", "", (x.get("a") or "").strip())
+                a = re.sub(r"^[^\s市区]{1,4}郡", "", a)
+                m = re.match(r"(.{1,5}?[市区町村])(.{1,4}?区)?", a)
+                if m: return m.group(1) + (m.group(2) or "") if len(m.group(1) + (m.group(2) or "")) <= 8 else m.group(1)
+            return v
     return x.get("p", "")
+
+
+try: _YB = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_yoru.json"), encoding="utf-8"))
+except Exception: _YB = {}
+
+
+def yoru_ok(im):
+    """12/18 15:25 手本：一覧の「光・イルミ」の段に昼の紅葉・駅のロータリー・ビルの写真が出る／夜の写真が暗すぎる → 光の催しの写真は夜（上1/3の明るさ75未満）で暗すぎない（15以上・一覧では少し明るく見せる）物だけ"""
+    b = _YB.get(im)
+    return b is not None and 15 <= b < 75
 
 
 def card(x, today):
@@ -143,7 +159,8 @@ def card(x, today):
     bd = obadge(x, today, on, e)  # 12/17 開催中の札は全部の開催中にそろえる／12/18 開く日だけの催しは休みの日に「きょうは休み」
     if bd: pass
     elif s and s > today and (s - today).days <= 7: bd = '<span class="bd">まもなく開始</span>'
-    im = npanel(x.get("k", "")) + (f'<img class="ov" src="/assets/ph/m/{E(x["im"])}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">' if x.get("im") else "")
+    _im = x.get("im") if (x.get("k") != "light" or yoru_ok(x.get("im"))) else ""
+    im = npanel(x.get("k", "")) + (f'<img class="ov" src="/assets/ph/m/{E(_im)}" alt="" loading="lazy" decoding="async" width="164" height="164" onerror="this.remove()">' if _im else "")
     wk = weekend(today)
     fl = " ".join(f for f, ok in (("we", s and e and s <= wk[1] and e >= wk[0]), ("end", on and e and (e - today).days <= 7), ("free", x.get("f")), ("soon", s and s > today)) if ok)
     txt = " ".join(str(x.get(k) or "") for k in ("t", "v", "a", "hk", "ds", "p"))
@@ -312,7 +329,7 @@ def odekake(path, L, ver, region="関西"):
     head = re.sub(r'<link rel="stylesheet" href="/shin/shin\.css[^"]*">|<link rel="preload" href="/shin/sora\.js[^"]*" as="script">|<script>try\{if\(localStorage\.getItem\("usagi_theme"\).*?</script>|<script type="speculationrules">.*?</script>|<script>try\{if\(localStorage\.getItem\("tn_ty2"\).*?</script>|<link rel="stylesheet" href="/shin/look\.css[^"]*"[^>]*>|<script src="/shin/look\.js[^"]*" defer></script>', "", head, flags=re.S)
     def key(x):
         s, e = D(x.get("s")), D(x["e"])
-        return (0 if x.get("im") else 1, 0 if s and s <= today else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
+        return (0 if x.get("im") and (x.get("k") != "light" or yoru_ok(x["im"])) else 1, 0 if s and s <= today else 1, -(x.get("ok") or 0), -(x.get("vb") or 0))
     wk = weekend(today)
     cnt = {"all": len(items),
            "we": sum(1 for x in items if D(x["s"]) and D(x["s"]) <= wk[1] and D(x["e"]) >= wk[0]),
