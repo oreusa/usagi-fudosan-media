@@ -113,6 +113,9 @@ html.nt .skc{--kf:#B79BF2}
 .skc html.sow:not(:has(.soh)) header.top{margin-bottom:40px}
 html:not(.nt) .skc #logo,html:not(.nt) .skc img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}
 html.nt .skc #logo,html.nt .skc img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35))}
+.skc html.mr #nav{background:#0b1426b8!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid #ffffff22!important}
+.skc html.mr #nav .k5ind{position:absolute;bottom:5px;left:0;height:3px;width:22px;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#b89cff);box-shadow:0 0 12px #7fb2ff;transition:transform .45s var(--k5s)}
+.skc html.mr #nav a.cur svg{filter:drop-shadow(0 0 6px #9cc2ff)}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
