@@ -75,7 +75,7 @@ ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n
     {'t': '開催中', 'ic': 'now', 'href': '/odekake'}, {'t': '今週末', 'ic': 'we', 'href': '/odekake?w=we'},
     {'t': 'いまから', 'ic': 'map', 'href': '/ima'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}]]
 ALSO = [['関西のおでかけ・イベント', '/odekake'], ['関西のイルミネーション', '/illumination'], ['関西の紅葉', '/koyo'],
-        ['いまから行けるおでかけ', '/ima'], ['泊まりで行くおでかけ', '/tomari'], ['関西の初詣', '/hatsumode'], ['初売り・福袋2027', '/hatsuuri']]
+        ['いまから行けるおでかけ', '/ima'], ['泊まりで行くおでかけ', '/tomari'], ['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['初売り・福袋2027', '/hatsuuri']]
 
 
 
@@ -181,15 +181,15 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             print('年末年始の1件ページは作らない', repr(_e)); _dt = []
         if nm_ == 'hatsuuri':
             c = copy.deepcopy(cfg); c['desc'] = de_
-            c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri', 'cur': 1}]  # 12/18 19:31 owner：年末年始・ごみの入口は外す
+            c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri', 'cur': 1}, {'t': '年末年始', 'ic': 'we', 'href': '/nenmatsu'}]
             c['menu'] = {'k': 'Shopping', 'items': [['初売り・福袋', '/hatsuuri', 1]]}
-            pg_.setdefault('also', [['関西の初詣', '/hatsumode'], ['日用品の値段くらべ', '/okaimono'], ['お得な物', '/otoku']])
+            pg_.setdefault('also', [['年末年始のごみ・役所', '/nenmatsu'], ['関西の初詣', '/hatsumode'], ['日用品の値段くらべ', '/okaimono'], ['お得な物', '/otoku']])
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
         else:
-            pg_.setdefault('also', {'christmas': [['クリスマスケーキ予約の締切', '/cake'], ['関西のイルミネーション', '/illumination'], ['関西のおでかけ・イベント', '/odekake']],
-                                    'toshikoshi': [['関西の初詣', '/hatsumode'], ['クリスマスの催し', '/christmas']],
-                                    'kawaru': [['関西の初詣', '/hatsumode'], ['関西のおでかけ・イベント', '/odekake']],
+            pg_.setdefault('also', {'christmas': [['クリスマスケーキ予約の締切', '/cake'], ['関西のイルミネーション', '/illumination'], ['除夜の鐘・年越し', '/toshikoshi'], ['関西のおでかけ・イベント', '/odekake']],
+                                    'toshikoshi': [['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['クリスマスの催し', '/christmas']],
+                                    'kawaru': [['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['関西のおでかけ・イベント', '/odekake']],
                                     'cake': [['クリスマスの催し', '/christmas'], ['クリスマスプレゼント', '/present'], ['関西のイルミネーション', '/illumination']]}.get(nm_,
                                    [['初売り・福袋2027', '/hatsuuri'], ['関西の初詣', '/hatsumode'], ['関西のおでかけ・イベント', '/odekake']]))
             ode(nm_, url_, ti_, de_, pg_, its_, url_)
@@ -318,7 +318,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         # 12/4 owner「写真少なすぎ・紹介する気ある？一つ一つ」：公式の発表の絵と紹介文（tools/kaiten/ogp.py が集める）。場所の写真より店そのものの絵を先に
         og = OGP.get(x['u']) or {}
         if og.get('img'):
-            it.update({'im': og['img'], 'cr': og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
+            it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
         if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
         kt.append(it)

@@ -74,7 +74,7 @@ function pimg(o,c){return o&&o.img?'<img src="'+esc(o.img)+'" alt="" loading="la
 function nxCard(c){var b=c.best,sh=c.sh,ot=["楽天","Yahoo!"].filter(function(w){return w!==b.w&&sh[w]})[0],d=drop(b);
   return '<button class="kc nxk" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(b,c)+(c.dr?'<span class="nxdr">値下がり</span>':"")+'</span>'+
    '<span class="nxkb"><b class="knm'+(c.nm.length>=8?' nxkL':'')+'">'+esc(c.nm)+'</b><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span><u>円</u></strong><small class="nxtt">'+esc(b.a)+'で'+Math.round(b.p).toLocaleString("ja-JP")+'円</small>'+
-   /* 12/14 夜の UI/UX 調べ：くらべる2店目が無いのに「楽天が安い」と言っていた → 1店だけの時は勝ちを出さない *//* 12/17 PC の目視：乾電池が両方31円なのに「楽天が安い」→ 同じ値段の時は「同じ値段」 */(ot&&yu(sh[ot].u)===yu(b.u)?'<span class="nxwn"><i style="background:#8a8f98"></i>楽天とYahoo!で同じ値段</span>':'<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+(ot?'が安い':'の値段だけ')+'</span>')+(ot?'<span class="nxot">'+ot+'は'+yu(sh[ot].u)+'</span>':'')+'</span></button>'}
+   /* 12/14 夜の UI/UX 調べ：くらべる2店目が無いのに「楽天が安い」と言っていた → 1店だけの時は勝ちを出さない *//* 12/17 PC の目視：乾電池が両方31円なのに「楽天が安い」→ 同じ値段の時は「同じ値段」 */(ot&&yu(sh[ot].u)===yu(b.u)?'<span class="nxwn"><i style="background:#8a8f98"></i>楽天とYahoo!で同じ値段</span>':'<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+(ot?'が安い':'の値段だけ')+'</span>')+(ot?'<span class="nxot">'+ot+'は'+yu(sh[ot].u)+'</span>':'<span class="nxot">'+["楽天","Yahoo!"].filter(function(w){return w!==b.w})[0]+'には同じ物なし</span>')+'</span></button>'}
 function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var m=null,md=0;c.o.forEach(function(o){var d=drop(o);if(d>md){md=d;m=o}});if(m)L.push([c,m,md])});L.sort(function(a,b){return b[2]-a[2]});
   x.innerHTML=L.length?'<section class="nxp nxdp'+(L.length<4?' nxdpS':'')+'"><div class="nxh"><h2>いま値下がり中</h2><small>30日で最安・'+L.length+'種類</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
     return '<button class="kc nxdc" data-k="'+c.k+'" data-o="'+c.o.indexOf(o)+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yu(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
@@ -84,7 +84,7 @@ function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh
    '<span class="ks">'+["楽天","Yahoo!"].map(function(w){var o=sh[w];return o?'<span class="'+(w===b.w?"win":"")+'"><em>'+w+'</em><i><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><b>'+Math.round(o.u).toLocaleString("ja-JP")+'円</b></span>':'<span class="no"><em>'+w+'</em><i></i><b>なし</b></span>'}).join("")+'</span></button>'}
 var cur="";
 /* 12/4 種類を足したら、ページを作り直す前でも新しい分け方・絵で出す（okai-shin.json の groups・ic） */
-function segs(){var G=[["","すべて"]].concat(D.groups.map(function(g){return [g[0],g[0]]}));if(cur&&!D.groups.some(function(g){return g[0]===cur}))cur="";var o=$("#seg"),nb=o.cloneNode(false);o.parentNode.replaceChild(nb,o);S_.seg(nb,G,cur,function(v){cur=v;ALL3=0;grid(true)})}
+function segs(){var G=[["","すべて"]].concat(D.groups.map(function(g){return [g[0],g[0]]}));if(cur&&!D.groups.some(function(g){return g[0]===cur}))cur="";var o=$("#seg"),nb=o.cloneNode(false);o.parentNode.replaceChild(nb,o);S_.seg(nb,G,cur,function(v){cur=v;grid(true)})}
 segs();
 var AB3=0,ALL3=0;try{var _a3=localStorage.getItem("tn_ab3");if(_a3===null){_a3=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab3",_a3)}AB3=_a3==="1"?1:0;var _q3=/[?&]km=([01])/.exec(location.search);if(_q3)AB3=+_q3[1]}catch(e){}
 function ab3c(t){if(navigator.webdriver)return;try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：買い物比べ"+(AB3?"B":"A")+"｜"+t)}catch(e){}}
@@ -92,7 +92,7 @@ setTimeout(function(){ab3c("表示")},1500);document.addEventListener("click",fu
 function grid(anim){var ks=cur?D.groups.filter(function(g){return g[0]===cur})[0][1]:D.cats.map(function(c){return c.k});
   var L=ks.map(function(k){return BY[k]}).filter(Boolean);$("#ch").innerHTML=esc(cur||"すべて")+" <b>"+L.length+"</b>種類";
   /* 12/11 スマホで高さ14,000px（82種類ぜんぶ）＝長すぎ → 半分の人だけ「すべて」は16種類＋もっと見る（買い物比べA/B・7日で判定） */
-  /* 12/19 手本「84品が全部2列で約14,800px」→ 全員・どの段も6品＋もっと見る */var cutN=!ALL3&&L.length>8?6:0;
+  var cutN=AB3&&!cur&&!ALL3&&L.length>20?16:0;
   $("#kg").innerHTML=(cutN?L.slice(0,cutN):L).map(card).join("")+(cutN?'<button type="button" class="more" id="kmore" style="grid-column:1/-1">もっと見る（'+cutN+'／'+L.length+'種類）</button>':"");S_.counts($("#kg"));S_.bars($("#kg"));
   if(cutN)$("#kmore").onclick=function(){ALL3=1;ab3c("もっと見る");grid(false)};
   if(anim&&!RM)$$("#kg .kc").forEach(function(x,i){x.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:360,delay:i*30,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
