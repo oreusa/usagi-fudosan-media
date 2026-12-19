@@ -4835,6 +4835,19 @@
    "added": "2026-12-19",
    "src": "prtimes",
    "auto": 1
+  },
+  {
+   "d": "2026-12-19",
+   "k": "open",
+   "p": "兵庫",
+   "n": "松屋 板宿南店",
+   "pt": "新しく開くお店（会社の公式の発表より）。",
+   "pl": "県・神戸市",
+   "tm": "通常24時間",
+   "u": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000002619",
+   "added": "2026-12-20",
+   "src": "yoru",
+   "auto": 1
   }
  ]
 }
