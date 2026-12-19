@@ -256,6 +256,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s6",
+  "time": "17:00",
+  "type": "dekiru",
+  "threads_text": "豊中市利倉1丁目2番20号に、「ベルコのペットセレモニー ありがとうの杜」が12月21日（月）にオープンします。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ベルコのペットセレモニー ありがとうの杜（大阪府豊中市利倉1丁目2番20号）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261221-3f1a70?f=th-dekiru-1219s6"
+  ],
+  "x_text": "豊中・利倉に「ベルコのペットセレモニー ありがとうの杜」が12/21（月）オープン\n開いたら、行ってみたいですか？\n#豊中",
+  "x_thread": [
+   "ベルコのペットセレモニー ありがとうの杜のお知らせです（12/19時点）\nhttps://prtimes.com/main/html/rd/p/000000374.000084326.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261221-3f1a70?f=x-sokuhou-1219s6"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-6.jpg",
+  "image_alt": "豊中市利倉1丁目2番20号に、「ベルコのペットセレモニー ありがとうの杜」が12月21日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
