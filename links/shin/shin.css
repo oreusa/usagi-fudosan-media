@@ -1548,3 +1548,9 @@ html.mr.mrio .k3cal .k3d b{transform-origin:50% 0;transform:perspective(200px) r
 html.mr.mrio .k3cal.mrv .k3d b{transform:none;opacity:1}
 html.mr .k3cal a:nth-child(2) .k3d b{transition-delay:.06s}html.mr .k3cal a:nth-child(3) .k3d b{transition-delay:.12s}html.mr .k3cal a:nth-child(4) .k3d b{transition-delay:.18s}html.mr .k3cal a:nth-child(5) .k3d b{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){html.mr .mrb,html.mr .sal.mrsw .sac,html.mr .k3bar i,html.mr .k3cal .k3d b{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+/* 12/19 owner「起動時の動作確認した？」：遅い回線で JS が上（空・検索・きょうの一覧）を組む前に、下の段（section.ix）が先に出て2秒後に跳ぶのを止める。
+   shin.js が section.ix を #app の中へ移すまで隠し、空の #app には高さを取った動かない淡い骨組み（検索1本＋カード4枚）を置く */
+body>section.ix{visibility:hidden}
+#app:empty{display:block;position:relative;z-index:1;min-height:calc(100vh + 160px);padding:186px 16px 0;box-sizing:border-box}
+#app:empty::before{content:"";display:block;height:46px;border-radius:23px;background:rgba(222,230,238,.6)}
+#app:empty::after{content:"";display:block;height:450px;margin-top:68px;border-radius:18px;background:repeating-linear-gradient(rgba(222,230,238,.5) 0 106px,transparent 106px 114px)}
