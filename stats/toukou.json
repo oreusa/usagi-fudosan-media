@@ -10967,7 +10967,7 @@
   }
  },
  "machine": {
-  "at": "2026-12-20T00:55:55+09:00",
+  "at": "2026-12-20T06:48:02+09:00",
   "by": "tools/book/metrics.py",
   "metric_types": [
    "clicks",
