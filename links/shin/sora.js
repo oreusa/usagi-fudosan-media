@@ -445,7 +445,7 @@ function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima
   var NI=0;/* 12/19 owner「起動時の動作確認した？」：最初の3枚は先に読む */
   function card(x,we){var dd=we?E(A.sat)+" "+E(x.dd||"土・日"):(x.e===A.d?"きょうまで":md(x.e)+" まで");
     var sub=[x.h,x.f?"無料":"",x.v||x.p].filter(Boolean).map(E).join("・");
-    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im)+'" alt="" '+(NI++<3?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
+    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<3?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
   function list(k){var L=A[k]||[];return L.map(function(x){return card(x,k==="we")}).join("")+'<a class="sam" href="'+(k==="we"?"/odekake?w=we":"/ima")+'">'+(k==="we"?"今週末に行ける "+(A.nw||"")+"件すべて":"きょう行ける "+(A.nt||"")+"件すべて")+' →</a>'}
   setTimeout(function(){var R=D.getElementById("san");if(!R)return;R.addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;
     [].forEach.call(R.querySelectorAll("button[data-t]"),function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
@@ -643,5 +643,6 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5=localStorage.ge
   /* 6. カード・板を押すと指の所から光の輪 */
   D.addEventListener("pointerdown",function(e){var c=e.target.closest&&e.target.closest(".sac,.sod,.k3pc,.sam");if(!c)return;var r=c.getBoundingClientRect(),s=D.createElement("span");s.className="k5rip";s.style.left=(e.clientX-r.left)+"px";s.style.top=(e.clientY-r.top)+"px";
     if(getComputedStyle(c).position==="static")c.style.position="relative";c.appendChild(s);setTimeout(function(){s.remove()},650)},{passive:true});
-  if(!init()){var mo=new MutationObserver(function(){if(init())mo.disconnect()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000)}
+  /* cover2.js が sora.js より後に動くと #main が組み直されて .sodr が新しくなる → 15秒は見張り、新しい .sodr にも付け直す */
+  init();var mo=new MutationObserver(function(){init()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000);
 })();

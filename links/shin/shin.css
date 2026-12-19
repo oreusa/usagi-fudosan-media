@@ -1615,10 +1615,12 @@ html.mr.nt #san .sal>.sam{background:#ffffff14;border-color:#ffffff30;color:#9cc
    shin.js が section.ix を #app の中へ移すまで隠し、空の #app で高さを取る。
    19時 手本の撮り直し：関西の遅い回線で shin.js の後〜sora.js の前（8〜11秒）に真っ白→古い c3 の表紙が出た（2.2秒の保険で伏せが外れ、cover2 の c3 が見えた）
    → 動かない淡い骨組み（検索1本＋カード4枚）は body::before に置き（伏せ sowt の外なので消えない）、ホームでは sora.js が組む（html.sotop）まで #main の中身を隠す。
-   sora.js が読めない時だけ15秒で c3 を出す（html.sofb・shin.js）。夜は骨組みを暗い色に */
+   sora.js が読めない時（読み込みの失敗か30秒）だけ c3 を出す（html.sofb・shin.js）。隠れている間の c3 は display:none（lazy の写真を読まない）。夜は骨組みを暗い色に */
 body>section.ix{visibility:hidden}
 #app:empty{display:block;position:relative;z-index:1;min-height:calc(100vh + 160px)}
-html.nx-cover:not(.sotop):not(.sofb) #main>*{visibility:hidden}
+html.nx-cover:not(.sotop):not(.sofb) #main>*{display:none}
+html.nx-cover:not(.sotop):not(.sofb) #main{min-height:calc(100vh + 160px)}
+html.nx-cover:not(.sotop):not(.sofb) #app .ix{visibility:hidden}
 body:has(>#app:empty)::before,html.nx-cover:not(.sotop):not(.sofb) body::before{content:"";position:absolute;z-index:1;left:16px;right:16px;top:186px;height:564px;border-radius:18px;pointer-events:none;
   background:linear-gradient(rgba(222,230,238,.6),rgba(222,230,238,.6)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(222,230,238,.5) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
 html.nt body:has(>#app:empty)::before,html.nt.nx-cover:not(.sotop):not(.sofb) body::before{background:linear-gradient(rgba(150,170,210,.14),rgba(150,170,210,.14)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(150,170,210,.12) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
