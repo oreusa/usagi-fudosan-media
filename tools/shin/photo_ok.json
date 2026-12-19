@@ -405,5 +405,72 @@
   "503a4d09.webp",
   "ab1fa43e.webp",
   "d33da94d.webp"
- ]
+ ],
+ "hero_soft": [
+  "a04fa6f4.webp",
+  "a6494eb3.webp"
+ ],
+ "light_pref": [
+  "45d68cc8.webp",
+  "8ec628a3.webp",
+  "239978b4.webp",
+  "febddfda.webp",
+  "a972a667.webp"
+ ],
+ "light_ng": [
+  "fdd2ebf4.webp",
+  "01bbeb84.webp",
+  "162eb27e.webp",
+  "c0945a51.webp"
+ ],
+ "big_ng": [
+  "d33da94d.webp",
+  "2c22e4a7.webp",
+  "c841e330.webp",
+  "d8c05936.webp",
+  "503a4d09.webp",
+  "7a8764e1.webp",
+  "ab1fa43e.webp",
+  "23328436.webp",
+  "7fd0e104.webp",
+  "328bf464.webp",
+  "05236289.webp"
+ ],
+ "big_ng_note": "12/18 19:05 手本②：大きい枠（大きい1件・写真カード）は中身（作品・人・光）が写る写真だけ。月が目で見て外した真昼の建物の正面・街の遠景",
+ "genre_pref": {
+  "xmas": [
+   "232138c8.webp",
+   "b52ba8a6.webp"
+  ],
+  "spot": [
+   "b3670135.webp",
+   "a943cdfb.webp"
+  ],
+  "quest": [
+   "2bda43bc.webp",
+   "db72b09a.webp"
+  ],
+  "play": [
+   "b11be06a.webp",
+   "8051bba2.webp"
+  ],
+  "art": [
+   "2c22e4a7.webp"
+  ]
+ },
+ "genre_ng": [
+  "0f170cab.webp",
+  "3db431ab.webp",
+  "3f053e76.webp",
+  "53a30b0c.webp",
+  "605c2e01.webp",
+  "70bb9cbe.webp",
+  "7b22ec6d.webp",
+  "fb9fc0d9.webp",
+  "974ec818.webp"
+ ],
+ "note_genre": "12/19 0:30 月：伏せ b49 ②「入口の写真が中身と合わない（ただのビル・暗い樽・暗いスキー場）」→ ジャンルが写る明るい写真を目で選んで先（genre_pref）、合わない・暗い・季節外れは後ろ（genre_ng）",
+ "genre_img": {
+  "art": "2c22e4a7.webp"
+ }
 }

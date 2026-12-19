@@ -14,14 +14,14 @@ function match(c){if(c.dataset.gone)return false;if(PFX&&c.dataset.p!==PFX)retur
  if(cur!=="all"){if(cur.indexOf("p:")===0){if(c.dataset.p!==cur.slice(2))return false}else if(cur.indexOf("g:")===0){if(c.dataset.gn!==cur.slice(2))return false}else if(!cur.split(",").every(function(k){return(" "+c.dataset.f+" ").indexOf(" "+k+" ")>=0}))return false}
  if(G&&c.dataset.k!==G)return false;
  return words.every(function(w){return c.dataset.q.indexOf(w)>=0||c.dataset.p===w})}
-function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(".c",s).forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});s.hidden=!k||(G&&s.dataset.g!==G);var nn=$(".n",s);if(nn)nn.textContent=k;if(!s.hidden)n+=k});
+function draw(){if(!$("#qn"))return;var n=0;secs.forEach(function(s){var k=0;$$(".c",s).forEach(function(c){var ok=match(c);c.hidden=!ok;if(ok)k++});s.hidden=!k||(G&&(","+G+",").indexOf(","+s.dataset.g+",")<0);var nn=$(".n",s);if(nn)nn.textContent=k;if(!s.hidden)n+=k});
  $("#qn").textContent=n;$(".none").hidden=n>0;
  chips.forEach(function(b){var on=b.dataset.c===cur||cur.split(",").indexOf(b.dataset.c)>=0||(PFX&&b.dataset.c==="p:"+PFX);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  D.body.classList.toggle("grid",!!G||words.length>0)}
 chips.forEach(function(b){b.onclick=function(){if(PFX&&b.dataset.c==="p:"+PFX){PFX=null;draw();return}cur=(cur===b.dataset.c&&cur!=="all")?"all":b.dataset.c;draw()}});
 /* 分野の「N件 >」：その分野だけを並べて見る */
 $$(".more").forEach(function(a){a.onclick=function(e){e.preventDefault();G=G===a.dataset.g?null:a.dataset.g;draw();scrollTo({top:0});history.replaceState(null,"",G?"?g="+G:location.pathname)}});
-var qg=/[?&]g=(\w+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=((?:we|free|end|soon|first|close|done|today|tom)(?:,(?:we|free|end|today|tom))*)\b/.exec(location.search);if(qc)cur=qc[1];
+var qg=/[?&]g=([\w,]+)/.exec(location.search);if(qg)G=qg[1];var qp=/[?&]p=([^&]+)/.exec(location.search);if(qp)cur="p:"+decodeURIComponent(qp[1]);var qc=/[?&]c=((?:we|free|end|soon|first|close|done|today|tom)(?:,(?:we|free|end|today|tom))*)\b/.exec(location.search);if(qc)cur=qc[1];
 /* 12/18 1店ページの「東京のこれから開くお店をぜんぶ見る」＝?w=soon&p=東京：これからのチップを選び、府県でも絞る */
 var qw=/[?&]w=(soon|done|close)\b/.exec(location.search);if(qw){if(qp)PFX=decodeURIComponent(qp[1]);cur=qw[1]}
 /* 言葉で探す */
@@ -60,23 +60,21 @@ function menu(){var ME=null;try{var mm=JSON.parse(localStorage.getItem("tn_mine"
  /* 12/18 owner「スッキリしてない・デザインなくない？」→ 写真の大きい入口3つ＋1本の一覧（灰色の箱・チップの段・小見出し6つをやめた） */
  var md=function(d){return(d.getMonth()+1)+"/"+d.getDate()},J=MJ||{},P=J.ph||{},oth=KAN?"https://kansai.townnote.app":"https://kanto.townnote.app",pth=/^\/[a-z-]*\/?$/.test(location.pathname)?location.pathname:"/";
  var A='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
- var TL=function(h,im,t,s,c,pl){return'<a class="mtl'+(c||"")+'" href="'+h+'">'+(im?'<img src="'+im+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':"")+(pl?'<i class="mpl">'+pl+'</i>':"")+'<span><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</span></a>"};
- var R=function(h,t,s){return'<a href="'+h+'"><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"<small></small>")+A+"</a>"};
- var h='<div class="mn"><div class="mt"><h2>メニュー</h2><div class="msw"><a'+(KAN?' href="'+oth+pth+'"':' class="on" href="/"')+'>関西</a><a'+(KAN?' class="on" href="/"':' href="'+oth+pth+'"')+'>関東</a></div><button type="button" class="mx" aria-label="閉じる">✕</button></div>'
- +'<a class="mq" href="/odekake#q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>行きたい所・お店・街の名前</a>'
- +'<div class="mtg">'+TL("/odekake",P.od,"おでかけ",J.now?"いま開いている "+J.now+"件":"いま開いている所"," big")
- +(Y(1101,228)?TL("/odekake?g=light",P.li,"イルミ",J.light?J.light+"か所":""," li"):TL("/odekake?c=we",P.li,"今週末",""))
- +TL("/odekake?c=we,free",P.fr,"今週末・無料",J.we_free?J.we_free+"件":"","","無料")+"</div>"
- +'<div class="mwh"><a href="/odekake?c=today">今日</a><a href="/odekake?c=tom">明日</a><a href="/odekake?c=we">今週末 '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end">終了間近</a></div>';
- var S=[];if(Y(1101,1225))S.push(R("/christmas","クリスマス","12/25まで"));if(Y(1201,110))S.push(R("/hatsuuri","初売り・福袋","1/1から"));
- if(Y(1201,1231))S.push(R("/toshikoshi","除夜の鐘・年越し","12/31"));if(Y(1201,115))S.push(R("/hatsumode","初詣","1/1から"));if(Y(1001,1210))S.push(R("/koyo","紅葉",""));
- S.push(R("/kaiten","新しい店",J.kaiten_2w!=null?"2週間で "+J.kaiten_2w+"件":J.kaiten_week!=null?"今週 "+J.kaiten_week+"件":"開店・閉店"));if(ME)S.push(R("/kaiten?q="+encodeURIComponent(ME),ME+"の店",""));
- S.push(R("/okaimono","日用品の値段",""));if(Y(1201,110))S.push(R("/nenmatsu","年末のごみ",J.gomi?J.gomi+"市区":""));S.push(R("/furusato","ふるさと納税",Y(901,1231)?"12/31まで":""));
- h+='<h3>'+(m>=11||m<=2?"この冬":"いま")+'</h3><div class="mls">'+S.join("")+"</div>"
- +'<h3>家と土地</h3><div class="mls">'+R("/ikura","家・実家の値段","")+R("/fudosan-list","土地の値段",J.towns?J.towns+"の街":"")+R("/jikka/","空き家・相続","")+R("/kaitai","解体の補助","")+"</div>"
- +'<div class="mft"><a href="/tomari">泊まり</a><a href="/about">このサイトについて</a></div></div>';
+ /* 12/18 19:35 手本 menu-v7c（伏せ採点で勝ち）：写真は「おでかけ」1枚（2:1）・線のピル・明朝19pxの行と右に答え・段は「この冬・お店」「家と土地」・除夜の鐘/初詣/ごみは出さない・灰色の箱をやめた */
+ var R=function(h,t,s){return'<a href="'+h+'"><b>'+t+"</b>"+(s?"<small>"+s+"</small>":"")+"</a>"};
+ var X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ /* 12/19 5:10 手本 menu12（伏せ採点で本番65→90）：4分野の大きなガラスの行＋おでかけの「いつ」の板＋下に保存・わたしの街・サイトについて。ジャンルの一覧は外した（ホームの輪とおでかけのページで選ぶ） */
+ var C4=function(h,c,bg,d,t,s){return'<a class="r12" href="'+h+'" style="box-shadow:inset 4px 0 0 '+c+',0 6px 20px rgba(30,50,70,.08)"><span class="ic12" style="background:'+bg+'"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg></span><span class="t12"><b style="color:'+c+'">'+t+'</b><small>'+s+'</small></span><span class="ar12" aria-hidden="true">›</span></a>'};
+ var h='<div class="mn m12"><div class="hd12"><b>メニュー</b><button type="button" class="mx" aria-label="閉じる">'+X+'</button></div>'
+ +'<a class="sp12" href="/odekake#q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>行きたい所・お店・街の名前</a>'
+ +'<div class="b12">'+C4("/odekake","#2f6b4f","#e9f1eb",'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',"おでかけ","催し・名所・イルミ")
+ +'<div class="pn12"><p>おでかけを いつで探す</p><div class="pl12"><a href="/odekake?c=today">今日</a><a href="/odekake?c=tom">明日</a><a href="/odekake?c=we">今週末 '+sat.getDate()+"・"+sun.getDate()+'</a><a href="/odekake?c=end">終わる間近</a></div></div>'
+ +C4("/kaiten","#b4532a","#f8ece4",'<path d="M4 10h16l-1.5-5h-13z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',"開店・閉店","新しいお店と閉まるお店")
+ +C4("/okaimono","#9a6b0c","#f8f1de",'<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',"おかいもの","日用品のいちばん安い所")
+ +C4("/fudosan-list","#2b4c7e","#e8eef6",'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',"家と土地","地価・売る・解体の補助")+'</div>'
+ +'<div class="sm12"><a href="#hozon" data-go="save"><i aria-hidden="true">♡</i>保存</a><a href="/#mine"><i aria-hidden="true">◎</i>わたしの街</a><a href="/about"><i aria-hidden="true">ⓘ</i>サイトについて</a></div></div>';
  sheet(h);sh.classList.add("mnu");sh.scrollTop=0;var nv=$$(".nav a"),was=nv.filter(function(x){return x.classList.contains("on")});nv.forEach(function(x){x.classList.toggle("on",x.dataset.n==="menu")});
- var back=function(){nv.forEach(function(x){x.classList.toggle("on",was.indexOf(x)>=0)})};var x=$(".mx",sh);if(x)x.onclick=function(){sh.hidden=true;sh.classList.remove("mnu");back()};
+ var back=function(){nv.forEach(function(x){x.classList.toggle("on",was.indexOf(x)>=0)})};var x=$(".mx",sh);if(x)x.onclick=function(){sh.hidden=true;sh.classList.remove("mnu");back()};var sv=$("[data-go=save]",sh);if(sv)sv.onclick=function(e){e.preventDefault();sh.hidden=true;sh.classList.remove("mnu");back();var n=$(".nav a[data-n=save]");if(n)n.click()};
  var ob=new MutationObserver(function(){if(sh.hidden||!sh.classList.contains("mnu")){back();ob.disconnect()}});ob.observe(sh,{attributes:true,attributeFilter:["hidden","class"]})}
 try{fetch("/shin/menu.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){MJ=j}).catch(function(){})}catch(e){}
 /* 表紙のタブ（今日・今週末は中で切り替え） */
@@ -86,3 +84,6 @@ $$(".tab[data-tab]").forEach(function(t){if(t.getAttribute("href")!=="#")return;
 if(location.hash==="#q"&&sp)setTimeout(openQ,50);
 draw();
 })();
+
+/* 12/19 数える：v2 のページ（ホーム・一覧・1件）は shin.js を読まず、12/17〜「来た元」「表示」が送られていなかった（関西の来た人 63→13）。shin.js と同じ数え方を count.js で */
+try{if(!window.SHIN_COUNT&&!document.querySelector("script[src*=\"/shin/count.js\"]")){var _cs=document.createElement("script");_cs.src="/shin/count.js?v=1";_cs.defer=true;document.head.appendChild(_cs)}}catch(e){}

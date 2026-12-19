@@ -228,7 +228,7 @@ def xmas(path, L, ver, region="関西"):
           'var q=/[?&]d=(\\d{4}-\\d\\d-\\d\\d)/.exec(location.search);if(q&&B.some(function(b){return b.dataset.d===q[1]}))day=q[1];go()})();</script>')
     out = F.render(path, L, ver, "christmas", page, f"{region}のクリスマス", "", [], body + js, hero=hero)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei nohead xmas"', 1)
-    open(path, "w", encoding="utf-8").write(s)
+    open(path, "w", encoding="utf-8").write(__import__("v2fudo").nf_split(s))
     return out
 
 
@@ -375,7 +375,7 @@ def hatsu(path, L, ver, region="関西"):
           'T.forEach(function(t){var m=t.querySelector(".mo");if(m)m.onclick=function(){open[k]=open[k]?0:1;go();if(!open[k])t.scrollIntoView({block:"start"})}});go()})();</script>')
     out = F.render(path, L, ver, "hatsuuri", page, f"{region}の初売り・福袋", "", [], body + js, hero=hero)
     s = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei nohead xmas hatsu"', 1)
-    open(path, "w", encoding="utf-8").write(s)
+    open(path, "w", encoding="utf-8").write(__import__("v2fudo").nf_split(s))
     return out
 
 

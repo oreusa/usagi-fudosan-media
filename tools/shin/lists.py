@@ -318,7 +318,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         # 12/4 owner「写真少なすぎ・紹介する気ある？一つ一つ」：公式の発表の絵と紹介文（tools/kaiten/ogp.py が集める）。場所の写真より店そのものの絵を先に
         og = OGP.get(x['u']) or {}
         if og.get('img'):
-            it.update({'im': og['img'], 'cr': og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
+            it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
         if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
         kt.append(it)

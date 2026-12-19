@@ -7,7 +7,7 @@
 },
 "https://art.parco.jp/otherspace/detail/?id=2041": {
 "err": "HTTP Error 503: Service Temporarily Unavailable",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://bandainamco-am.co.jp/others/capsule-toy-store/store/nambaparks/": {
 "desc": "ガシャポンのデパートなんばパークス店の店舗情報、取り扱いアイテム、住所、営業時間、電話番号をご紹介します。また、取り扱いアイテムの最新在庫状況もご確認頂けるので、お求めのアイテムがあれば事前にご確認頂けます。",
@@ -286,7 +286,7 @@
 "desc": "",
 "img": "",
 "site": "nikke-parktown.com",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://noescape.co.jp/osaka/sp/": {
 "desc": "大阪の大規模リアル体験脱出ゲーム店です。予約不要で2人からの完全貸切で脱出ゲームをお楽しみ頂けます。大阪観光はもちろん、デートや謎解き好きにもおすすめ。安心の低価格で本格的な謎解き・非現実体験を楽しめます。",
@@ -304,13 +304,19 @@
 "desc": "",
 "img": "",
 "site": "onthepage.jp",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://orylab.com/information/2026/11/25/orysnack-kyoto-opening/": {
 "desc": "オリィ研究所。株式会社オリィ研究所はOriHime-分身ロボットを開発・提供しています。",
 "img": "https://orylab.com/wp-content/uploads/TOP-1-2-1800x1200.jpg",
 "site": "OryLab（オリィ研究所）テクノロジーの力で「不可能を可能",
 "tried": "2026-12-04"
+},
+"https://osakaou.net/shop/": {
+"desc": "「餃子」という一皿は、シンプルながらも素材や技術、そして心が加わることで、人々の心を温める力を持っています。当社では、厳選した素材と熟練の技術を駆使し、手作りにこだわった餃子をお届けしております。",
+"img": "https://osakaou.net/wp-content/themes/osakaou/img/about/mv.png",
+"site": "餃子専門店 大阪王 公式サイト",
+"tried": "2026-12-18"
 },
 "https://page.line.me/970xtkcv": {
 "desc": "LINE公式アカウント「Flower shop Anthuréa」のプロフィールページです。友だち追加して最新情報を受け取ろう。",
@@ -348,6 +354,12 @@
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
 },
+"https://prtimes.com/main/html/rd/p/000000034.000144523.html": {
+"desc": "株式会社Global Accessのプレスリリース（2026年12月18日 17時00分）韓国本場ナッコプセ専門店「사위식당（サウィ食堂）」、12月24日（木）に和泉店オープン！",
+"img": "https://prcdn.freetls.fastly.net/release_image/144523/34/144523-34-cc319a43134e7daca0416c140433499c-1074x1524.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-18"
+},
 "https://prtimes.com/main/html/rd/p/000000059.000052932.html": {
 "desc": "株式会社リリーフのプレスリリース（2026年12月18日 10時00分）開店5か月で約32.5tのごみ減量！┃大掃除の「まだ使える」は捨てずに西宮浜へ┃「ジモティースポット西宮浜店」が年末の持込み受付を強化",
 "img": "https://prcdn.freetls.fastly.net/release_image/52932/59/52932-59-4acfb1103de1c34612f211a0cebae882-1595x513.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -360,17 +372,41 @@
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
 },
+"https://prtimes.com/main/html/rd/p/000000279.000081646.html": {
+"desc": "UNCHI株式会社のプレスリリース（2026年12月18日 21時30分）「坂本龍馬が愛したラーメン食堂」2号店が大阪・森ノ宮に12月17日グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/81646/279/81646-279-16892efd1c4abc5e23e3c497dd8db27e-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-18"
+},
+"https://prtimes.com/main/html/rd/p/000000374.000084326.html": {
+"desc": "株式会社ベルコのプレスリリース（2026年12月19日 12時00分）ベルコ初のペット葬儀事業「ベルコのペットセレモニー ありがとうの杜」が2026年12月21日（月）にオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/84326/374/84326-374-ba1a76ffeb5ef97ff5f8a427cff0f0d8-1162x736.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-19"
+},
+"https://prtimes.com/main/html/rd/p/000000518.000066095.html": {
+"desc": "株式会社しまむらのプレスリリース（2026年12月19日 09時10分）「しまむらKYOTO」が12/25（金）、京都・四条通に期間限定オープン！～2029年グランドオープン予定地に出店～",
+"img": "https://prcdn.freetls.fastly.net/release_image/66095/518/66095-518-b236b9c1965694df150ab2e4f24c10af-750x388.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-19"
+},
 "https://prtimes.com/main/html/rd/p/000000543.000080252.html": {
 "desc": "株式会社いーふらんのプレスリリース（2026年12月18日 09時10分）【新店舗】いーふらん、大阪府東大阪市に「高価買取おたからや河内小阪駅前店」を出店！｜2026年12月14日（月）オープン！｜金・腕時計・ブランドバッグなどの査定・買取は「高価買取おたからや」へ！",
 "img": "https://prcdn.freetls.fastly.net/release_image/80252/543/80252-543-fdd30452157b1335c3055c033698f2eb-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
 },
+"https://prtimes.com/main/html/rd/p/000001028.000028066.html": {
+"desc": "株式会社カワサキモータースジャパンのプレスリリース（2026年12月19日 10時00分）世界文化遺産「姫路城」のお膝元に「カワサキ プラザ姫路」が、2026年12月19日(土)にGRAND OPEN！",
+"img": "https://prcdn.freetls.fastly.net/release_image/28066/1028/28066-1028-6c8871a4c92fac838e21b25ce24ab159-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-19"
+},
 "https://prtimes.jp/a/?c=43078&f=d43078-258-a216ee9b7420c433e2c48931f5bb9dc8.pdf&r=258": {
 "desc": "",
 "img": "",
 "site": "PR TIMES",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://prtimes.jp/a/?c=66920&f=d66920-98-b34a690e83192d522aca992ef5756e0c.pdf&r=98": {
 "desc": "",
@@ -1580,7 +1616,7 @@
 },
 "https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355": {
 "err": "HTTP Error 405: Not Allowed",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
 "err": "<urlopen error timed out>",
@@ -1600,15 +1636,15 @@
 },
 "https://www.2ndstreet.jp/shop/details?shopsId=32257": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.aeontown.co.jp/tomiominami/information/detail/?id=004785": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.anytimefitness.co.jp/izumi26go/": {
 "desc": "いつでもどこでも利用できる 24時間年中無休フィットネスジム。自分のペースで気軽にトレーニング。見学受付中！",
@@ -1626,7 +1662,7 @@
 "desc": "",
 "img": "",
 "site": "ビッグウッド｜オフプライス家具・リテールアウトレット | 日",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.books-ogaki.co.jp/post/70520": {
 "desc": "株式会社大垣書店は、2026年12月4日、京都市中京区のウィングス京都1階に、新業態「BOOKHOME（ブック",
@@ -1650,7 +1686,7 @@
 "desc": "",
 "img": "",
 "site": "d-kintetsu.co.jp",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.daimaru.co.jp/umedamise/261117foodrenewal/": {
 "desc": "思わず誰かに贈って、話がしたくなる、新しい大阪・梅田みやげが集まりました。さらに〈ヤマダストアー大阪 梅田店〉がB2にオープン。",
@@ -1690,7 +1726,7 @@
 "desc": "",
 "img": "",
 "site": "h2o-retailing.co.jp",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
@@ -1712,11 +1748,11 @@
 },
 "https://www.instagram.com/canvas_coffee_ashiya/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.instagram.com/craneparkbb/": {
 "err": "HTTP Error 429: Too Many Requests",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.jr-plus.co.jp/news/2026/12/000955/": {
 "desc": "【PLUSTA新大阪幹線中央改札内が増床リニューアル！当社限定・当社先行発売の商品が登場】のページです。",
@@ -1738,7 +1774,7 @@
 },
 "https://www.kuzuha-mall.com/event/detail/?id=002841": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.le-sserafim.jp/news/281a764b180f": {
 "desc": "キムチェウォン, サクラ, ホユンジン, カズハ, ホンウンチェ, LE SSERAFIM, ルセラフィムオフィシャルサイトです。LE SSERAFIMの情報やアルバム、スケジュールはこちらでチェック",
@@ -1792,7 +1828,7 @@
 "desc": "",
 "img": "",
 "site": "okuwa.net",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.otakaraya-shop.jp/ikedahonmachi/": {
 "desc": "金・プラチナ・貴金属、ダイヤ・宝石、高級時計やブランド品の高価買取なら、「おたからや 池田本町店」にお任せください！【お電話】【メール】での査定予約も承っています。",
@@ -1838,7 +1874,7 @@
 },
 "https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
-"tried": "2026-12-16"
+"tried": "2026-12-19"
 },
 "https://www.watts-jp.com/store-news/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",

@@ -5,10 +5,6 @@
 "use strict";
 var S_=window.SHIN,$=S_.$,$$=S_.$$,esc=S_.esc,RM=S_.RM,D=S_.data;
 S_.main.innerHTML='<div class="wrap dc">'+(D.nohero?'':'<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1>'+(D.sub?'<p class="h1p">'+D.sub+'</p>':'')+'</section>')+D.html+'</div>';
-/* 12/17 手本（Airbnb）：おでかけ1件は写真を一番上へ・その下に白い面（shin.css の .top1/.ph1）。初めの描画の前に動かすので跳ばない */
-(function(){if(!/^\/(o|kaiten)\//.test(location.pathname))return;var f=S_.main.querySelector('.dc .dsec.osp>figure.kph,.dc .dsec.osp>figure.mph-k'),dc=S_.main.querySelector('.dc');if(!f||!dc)return;dc.parentNode.insertBefore(f,dc);f.classList.add('top1');dc.classList.add('ph1')})();
-/* 12/17 表の中身が長い行（20字以上）は名前を上・中身を下に */
-[].forEach.call(S_.main.querySelectorAll('.dc .big>div'),function(r){var b=r.querySelector('b');if(b&&b.textContent.trim().length>=20)r.classList.add('lg')});
 /* 開く・閉じる（高さをなめらかに） */
 $$(".dc details").forEach(function(d){var s=d.querySelector("summary");s.addEventListener("click",function(e){if(RM)return;e.preventDefault();var b=d.querySelector(".ddd");
   if(!b){d.open=!d.open;return}

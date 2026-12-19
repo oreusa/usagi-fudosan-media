@@ -1,7 +1,6 @@
 /* 新しいHP：関西おでかけ。役目＝行きたい所がすぐ見つかる。こだわり＝ストーリー・写真・扇のカード。 */
 (function(){
 "use strict";
-document.documentElement.classList.add("pgod");/* 12/17 一覧の手本（東京アートビート）の CSS は shin.css の html.pgod */
 var S_=window.SHIN,$=S_.$,$$=S_.$$,el=S_.el,esc=S_.esc,TD=S_.TD,diff=S_.diff,md=S_.md,dd=S_.dd,RM=S_.RM,D=S_.data;
 var dow=dd(TD).getUTCDay(),SAT=new Date(dd(TD).getTime()+((6-dow+7)%7)*864e5).toISOString().slice(0,10),SUN=new Date(dd(SAT).getTime()+864e5).toISOString().slice(0,10);
 if(dow===0){SAT=TD;SUN=TD}
@@ -124,7 +123,6 @@ function card(x){if(cache[x.i])return cache[x.i];
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[x.i]=a}
 var grid=$("#grid"),first=true;
-grid.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gxa");if(!b)return;S.g=b.dataset.g;S.n=24;sync();go(true);var y=grid.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:RM?"auto":"smooth"})});
 function hvTap(e){var h=e.target.closest&&e.target.closest(".hv");if(!h)return;e.preventDefault();e.stopPropagation();
   var c=h.closest(".cd"),x=IT.filter(function(y){return String(y.i)===c.dataset.i})[0];if(!x)return;var k=hvKey(x);
   if(HV[k])delete HV[k];else{HV[k]=1;try{navigator.sendBeacon("/c",JSON.stringify({k:"♡："+x.t.slice(0,60)}))}catch(er){}}
@@ -138,13 +136,9 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   else{$("#ch").innerHTML=esc(pr)+"・"+(S.g==="_hv"?"♡で残した":wl)+" <b data-n='"+L.length+"'>"+L.length+"</b>件";$("#cs").textContent=S.g==="_hv"?"この端末にだけ残っています":S.g&&G[S.g]?G[S.g][3]:(S.w==="we"?md(SAT)+"・"+md(SUN):"")}
   if(anim&&!first)S_.countUp($("#ch b"));
   var old={};if(anim&&!RM)$$(".cd",grid).forEach(function(c){old[c.dataset.i]=c.getBoundingClientRect()});
-  /* 12/17 owner「使いにくいからジャンルづつに分けろ」：種類を選んでいない時は、種類ごとの段（横に流す・多い順・3件未満は「ほかの おでかけ」）。「すべて」でその種類の一覧へ */
-  var GX=!S.g&&L.length>8;grid.classList.toggle("gx",GX);
-  if(GX){var by={},oth=[];L.forEach(function(x){(by[x.k]=by[x.k]||[]).push(x)});Object.keys(by).forEach(function(k){if(by[k].length<3){oth=oth.concat(by[k]);delete by[k]}});var ord=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});if(oth.length){by._o=oth;ord.push("_o")}
-    var frag=document.createDocumentFragment();ord.forEach(function(k){var sec=el('<section class="gxs"><h3><span>'+(k==="_o"?"ほかの おでかけ":esc(G[k]?G[k][3]:k))+'<em>'+by[k].length+'件</em></span>'+(k==="_o"?'':'<button type="button" class="gxa" data-g="'+k+'">すべて</button>')+'</h3><div class="gxr"></div></section>');var r=$(".gxr",sec);by[k].slice(0,k==="_o"?20:12).forEach(function(x){r.appendChild(card(x))});frag.appendChild(sec)});grid.replaceChildren(frag)}
-  else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
+  var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
   if(!L.length)grid.innerHTML='<div class="none" style="grid-column:1/-1">この条件のおでかけは、いまはありません</div>';
-  $("#mr").innerHTML=!GX&&L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+'件を表示中）</button>':"";
+  $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+'件を表示中）</button>':"";
   if(anim&&!RM)$$(".cd",grid).forEach(function(c,k){var o=old[c.dataset.i],n=c.getBoundingClientRect();
     if(o){var dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)c.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.9,.25,1)"})}
     else if(n.top<innerHeight+40)c.animate([{opacity:0,transform:"translateY(14px) scale(.98)"},{opacity:1,transform:"none"}],{duration:420,delay:Math.min(k,8)*35,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});

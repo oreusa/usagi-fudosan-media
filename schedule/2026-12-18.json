@@ -233,6 +233,24 @@
  },
  {
   "date": "2026-12-18",
+  "slot": "s3",
+  "time": "18:25",
+  "type": "dekiru",
+  "threads_text": "和泉市・JR阪和線北信太駅から徒歩15分に、「사위식당（サウィ食堂）」が12月24日（木）にオープンします。\n時間は11:00〜22:30(予定)です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "사위식당（サウィ食堂）（和泉市・JR阪和線北信太駅から徒歩15分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-629447?f=th-dekiru-1218s3"
+  ],
+  "x_text": "和泉に「사위식당（サウィ食堂）」が12/24（木）オープン\n11:00〜22:30(予定)\n開いたら、何を頼んでみたいですか？\n#和泉",
+  "x_thread": [
+   "사위식당（サウィ食堂）のお知らせです（12/18時点）\nhttps://prtimes.com/main/html/rd/p/000000034.000144523.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-629447?f=x-sokuhou-1218s3"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1218-3.jpg",
+  "image_alt": "和泉市・JR阪和線北信太駅から徒歩15分に、「사위식당（サウィ食堂）」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-18",
   "slot": "n9",
   "time": "20:00",
   "type": "iedo",

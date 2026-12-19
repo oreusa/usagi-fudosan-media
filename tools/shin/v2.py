@@ -199,6 +199,36 @@ def _cr(L, im):
     return _CRS.get(im)
 
 
+_OIMS = {}
+def _oim(L):
+    """/o/ の id → (写真, 題, 日付の短い字)。おでかけ一覧のデータ（shin/_old/odekake.html）から"""
+    if L in _OIMS: return _OIMS[L]
+    r = {}
+    try:
+        t = open(os.path.join(L, "shin", "_old", "odekake.html"), encoding="utf-8").read()
+        m = re.search(r'<script id="d" type="application/json">(.*?)</script>', t, re.S)
+        for x in (json.loads(m.group(1)).get("items") or []) if m else []:
+            if x.get("o") and x.get("im"): r[x["o"]] = x["im"]
+    except Exception: pass
+    _OIMS[L] = r
+    return r
+
+
+def relcards(rest, L, hero=""):
+    """12/18 17:00 手本 README-v7-zentai ⑤：1件の下の「ほかのおでかけ」「同じ時期に開かれる」の文字の羅列 → 写真カードの横並び4件＋すべて見る（写真の無い物は出さない）"""
+    OI = _oim(L)
+    def one(m):
+        body = m.group(1)
+        A = re.findall(r'<a href="/o/([0-9a-f]{6,10})"[^>]*>(.*?)<small>(.*?)</small></a>', body, re.S)
+        P, seen = [], {hero}
+        for o, t, d in A:  # 同じ写真（会場の写真・頭の写真）は2回使わない
+            if o in OI and OI[o] not in seen: P.append((o, t, d)); seen.add(OI[o])
+        if len(P) < 2: return m.group(0)
+        cards = "".join(f'<a class="rc" href="/o/{o}" data-k="1件｜ほかのおでかけ（写真）"><img src="/assets/ph/m/{OI[o]}" alt="" width="180" height="135" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><b>{t.strip()}</b><small>{d}</small></a>' for o, t, d in P[:4])
+        return f'<div class="drow">{cards}</div><a class="dall" href="/odekake" data-k="1件｜すべて見る">すべて見る</a>'
+    return re.sub(r'<div class="drel">((?:(?!</div>).)*?/o/(?:(?!</div>).)*?)</div>', one, rest, flags=re.S)
+
+
 def convert(path, L, rel, kind):
     page = open(path, encoding="utf-8").read()
     if MARK in page or "<article class=\"pre\">" not in page: return False
@@ -271,6 +301,14 @@ def convert(path, L, rel, kind):
     # 下の段（近くの宿・近くの店など）はそのまま中身を使い、見た目だけ v2.css で
     rest = re.sub(r'<div class="tmap(?! smap)[^"]*">.*?</div>', "", rest, flags=re.S)
     rest = re.sub(r' style="[^"]*"', "", rest)
+    _hi = re.search(r'<img src="/assets/ph/(?:m/)?([^"]+)"', ph.group(0)) if ph else None
+    rest = relcards(rest, L, _hi.group(1) if _hi else "")
+    _seen_h2 = set()
+    def _dd(m):  # 12/18 17:40 手本⑥：「この街の数字」が2回出ていた → 同じ見出しの段は1回だけ
+        h = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if h in _seen_h2: return ""
+        _seen_h2.add(h); return m.group(0)
+    rest = re.sub(r'<section class="dsec"><h2>(.*?)</h2>.*?</section>', _dd, rest, flags=re.S)
 
     sd = f' data-s="{s.isoformat()}" data-e="{(e or s).isoformat()}" data-k="{kind}"' if s else ""
     hero = (f'<div class="hero">{re.sub(r"プレスリリース・ニュースリリース配信シェアNo\.1｜PR ?T[A-Z]*", "PR TIMES", ph.group(0)).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')  # 12/18 写真の出どころの名前が「プレスリリース・ニュースリリース配信シェアNo.1｜PR T」と切れていた
@@ -310,8 +348,9 @@ def convert(path, L, rel, kind):
 
 if __name__ == "__main__":
     L = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "links"
-    if os.environ.get("TN_V2") == "0":
-        print("v2：止めている（TN_V2=0）"); sys.exit(0)
+    # 12/19 10:13 owner「昔の（季節の空の）形が良かった・全ページ」→ v2 は既定で止める。出す時だけ TN_V2=1
+    if os.environ.get("TN_V2", "0") != "1":
+        print("v2：止めている（既定・出す時は TN_V2=1）"); sys.exit(0)
     n = {}
     flat = "--flat" in sys.argv  # 関東（akari site/）は 1件が site/o・site/kaiten にある
     for d, kind in DIRS.items():

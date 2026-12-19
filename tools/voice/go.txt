@@ -1,3 +1,2 @@
-# 12/18 23時 12/20 分の声の読み直し（灯り・中央口・御沼おかみ神社）
-tools/voice/taiyou-1220.json
-tools/voice/haruna-1220.json
+# 12/17 21:20 神戸の声2（数を外した）
+tools/voice/kobe-1219.json

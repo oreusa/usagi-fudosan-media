@@ -1,14 +1,7 @@
-# 関西と関東の並べ（2026-12-18 02:41UTC）
+# 関西と関東の並べ（2026-12-19 06:01UTC）
 
 
-**違い 7 件**
-- × 「christmas」のページ：写真 関西 13／関東 3
-- × 「fudosan-*」のページ：字の量 関西 12428／関東 2141・内リンク 関西 724／関東 358・写真 関西 6／関東 0・h1 関西 True／関東 False・数える 関西 True／関東 False・作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js ie.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「jikka」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「uru」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「固定 /jikka」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「固定 /uru」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 2026-12-18 の動画：関西 なし・関東 なし
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -37,14 +30,14 @@
 - kaitai-*：関西 43・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 58・関東 449
+- kaiten/：関西 59・関東 449
 - kawaru：関西 1・関東 1
 - kawaru/：関西 1・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 4・関東 9
 - nesage：関西 1・関東 1
-- o/：関西 94・関東 237
+- o/：関西 94・関東 251
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -60,26 +53,26 @@
 - toshikoshi：関西 1・関東 1
 - toshikoshi/：関西 11・関東 1
 - uru：関西 1・関東 1
-- uru-*：関西 25・関東 0（）
+- uru-*：関西 28・関東 0（）
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
 
 - akiya-*：同じ
 - cake：同じ
 - chika-*：同じ
-- × christmas：写真 関西 13／関東 3（例 https://kansai.townnote.app/christmas ／ https://kanto.townnote.app/christmas）
+- christmas：同じ
 - christmas/：同じ
-- × fudosan-*：字の量 関西 12428／関東 2141・内リンク 関西 724／関東 358・写真 関西 6／関東 0・h1 関西 True／関東 False・数える 関西 True／関東 False・作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js ie.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/fudosan-list ／ https://kanto.townnote.app/fudosan-list）
+- fudosan-*：同じ
 - furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
-- hatsuuri：同じ（量だけ違う：字の量 関西 36248／関東 9780（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 1786／関東 524（集めた店の数が違う（店1件に1リンク）））
+- hatsuuri：同じ（量だけ違う：字の量 関西 18810／関東 4911（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 931／関東 270（集めた店の数が違う（店1件に1リンク）））
 - hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
-- ima：同じ
-- × jikka：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/jikka/ ／ https://kanto.townnote.app/jikka/）
+- ima：同じ（量だけ違う：字の量 関西 9270／関東 19484（いま行ける催しの数が違う（12/19 関西 /o/ 134件・関東 243件）。カードの作りは同じ））
+- jikka：同じ
 - kaimawari：同じ
 - kaitai：同じ
 - kaitai-*：同じ
@@ -102,19 +95,19 @@
 - tomari：同じ
 - toshikoshi：同じ
 - toshikoshi/：同じ
-- × uru：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/uru ／ https://kanto.townnote.app/uru）
+- uru：同じ
 - 固定 /：同じ
 - 固定 /odekake：同じ
 - 固定 /kaiten：同じ
 - 固定 /koyo：同じ（量だけ違う：1件へのリンク 関西 3／関東 12（12/14 紅葉は見ごろの残る所だけ出る（関西3・関東12）＝季節の終わりの差。メニューからも外した（#2093）））
 - 固定 /illumination：同じ
-- × 固定 /jikka：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/jikka ／ https://kanto.townnote.app/jikka）
+- 固定 /jikka：同じ
 - 固定 /kaitai：同じ
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
-- × 固定 /uru：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/uru ／ https://kanto.townnote.app/uru）
+- 固定 /uru：同じ
 - 固定 /tomari：同じ
-- 固定 /ima：同じ
+- 固定 /ima：同じ（量だけ違う：字の量 関西 9270／関東 19484（いま行ける催しの数が違う（12/19 関西 /o/ 134件・関東 243件）。カードの作りは同じ））
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
 - 固定 /chika-kansai|/chika-kanto：同じ
@@ -130,10 +123,10 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-18：関西 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 12}／関東 {'本数': 18, 'HPへのリンク': 18, '1件ページへ': 13}
-- 2026-12-19：まだ（関西 なし・関東 なし）
+- 2026-12-19：関西 {'本数': 19, 'HPへのリンク': 19, '1件ページへ': 13}／関東 {'本数': 18, 'HPへのリンク': 18, '1件ページへ': 14}
+- 2026-12-20：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
 
-- × 2026-12-18：関西 なし・関東 なし
-- 2026-12-19：関西 なし・関東 なし
+- 2026-12-19：関西 あり・関東 あり
+- 2026-12-20：関西 なし・関東 なし

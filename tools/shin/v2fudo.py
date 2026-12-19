@@ -85,12 +85,18 @@ def render(path, L, ver, name, page, h1, sub, chips, body, bar="", extra_head=""
            + head + f'<link rel="stylesheet" href="/shin/v2l.css?v={ver("v2l.css")}">' + extra_head
            + '<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/machi/*","/jikka/*","/kaitai-*","/uru*","/ikura"]},"eagerness":"moderate"}]}</script>'
            + "</head>" + body + scripts + f'<script src="/shin/v2list.js?v={ver("v2list.js")}" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
-    open(path, "w", encoding="utf-8").write(out)
+    open(path, "w", encoding="utf-8").write(glass_wrap(out))
     return True
 
 
+KPREF = ["東京", "神奈川", "埼玉", "千葉", "茨城", "栃木", "群馬"]
+KPH = {"東京": "52d422d3", "神奈川": "1b7f2fc3", "埼玉": "87c183f0", "千葉": "f59a621b", "茨城": "2eefabb3", "栃木": "764a028e", "群馬": "016d6e50"}
+KPHC = {"東京": "丸の内・Basile Morin（CC BY-SA 4.0）", "神奈川": "みなとみらい・Matthide127（CC0）", "埼玉": "川越氷川神社・Ocdp（CC BY-SA 3.0）", "千葉": "千葉ポートタワー・くろふね（CC BY-SA 4.0）",
+        "茨城": "偕楽園・Σ64（CC BY 4.0）", "栃木": "日光東照宮・lumoplank（CC0）", "群馬": "草津温泉・くろふね（CC BY-SA 4.0）"}
+
+
 def ie(path, L, ver, region="関西"):
-    """家と土地（/fudosan-list ← shin/ie.html）"""
+    """家と土地（/fudosan-list ← shin/ie.html・関東は site/fudosan-list.html。12/19 関東も v2：都県・写真・地図の投影は関東の物）"""
     if not os.path.exists(path): return False
     page = open(path, encoding="utf-8").read()
     if 'data-v2="1"' in page: return False
@@ -98,13 +104,18 @@ def ie(path, L, ver, region="関西"):
     try: MAP = json.load(open(os.path.join(L, "shin", "map.json"), encoding="utf-8"))
     except Exception: MAP = {}
     if len(T) < 50 or not MAP.get("land"): return False
+    KN = region == "関東"
+    PREF_, PH_, PHC_ = (KPREF, KPH, KPHC) if KN else (PREF, PH, PHC)
+    PJ = MAP.get("pj") if KN else None
+    def X(g): return ((g["lo"] - PJ[0]) * PJ[1] + PJ[2], (PJ[3] - g["la"]) * PJ[4] + PJ[5]) if PJ else xy(g)
+    FK = "都県" if KN else "府県"
     T = [t for t in T if t.get("xy") or True]
     tw = json.load(open(os.path.join(L, "assets", "towns.json"), encoding="utf-8"))
     LL = {t["id"]: t for t in tw if t.get("la")}
     def href(t): return f"/machi/{t['id']}"
     def mp(t):
         g = LL.get(t["id"]); W = 26 if t["n"].endswith("区") else 60  # 見本の決まり：区は幅26・市町は60
-        return (*xy(g), W) if g else (125.6, 128.9, 60)
+        return (*X(g), W) if g else (125.6, 128.9, 60)
     def q(t): return " ".join([t["n"], t.get("s", ""), t.get("k", ""), t["p"]])
     def l2(t):
         if t.get("m"): return "マンション " + man(t["m"][1])
@@ -112,28 +123,28 @@ def ie(path, L, ver, region="関西"):
         return f"{t['p']}で{t.get('rk')}位" if t.get("rk") else ""
     secs = ""
     # 12/17 第2版：205の街の地価の動きを色で塗った地図（towns.json r8）
-    pts = [(xy(LL[t["id"]]), t) for t in T if t["id"] in LL and t.get("r8") is not None]
+    pts = [(X(LL[t["id"]]), t) for t in T if t["id"] in LL and t.get("r8") is not None]
     if pts:
         xs = [p[0][0] for p in pts]; ys = [p[0][1] for p in pts]
         x0, x1, y0, y1 = min(xs) - 4, max(xs) + 4, min(ys) - 4, max(ys) + 4
         def col(v): return "#0f5a30" if v >= 5 else ("#3f9a5e" if v >= 2 else ("#a6d3b3" if v >= 0 else "#c4c4c4"))
         dots = "".join(f'<a href="/machi/{t["id"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="1.6" fill="{col(t["r8"])}" stroke="#fff" stroke-width=".35"><title>{E(t["n"])} {pct(t["r8"])}</title></circle></a>' for (x, y), t in sorted(pts, key=lambda p: p[1]["r8"]))
-        top2 = sorted(pts, key=lambda p: -p[1]["r8"])[:1] + [p for p in sorted(pts, key=lambda p: -p[1]["r8"]) if p[1]["p"] != "大阪"][:1]
+        top2 = sorted(pts, key=lambda p: -p[1]["r8"])[:1] + [p for p in sorted(pts, key=lambda p: -p[1]["r8"]) if p[1]["p"] != PREF_[0]][:1]
         lab = "".join(f'<span class="mlab" style="left:{(x - x0) / (x1 - x0) * 100:.1f}%;top:{(y - y0) / (y1 - y0) * 100:.1f}%"><b>{pct(t["r8"])}</b>{E(t.get("s") or t["n"])}</span>' for (x, y), t in top2)
         secs += (f'<section class="blk"><div class="cmap" style="aspect-ratio:{(x1 - x0) / (y1 - y0):.3f}"><svg viewBox="{x0:.1f} {y0:.1f} {x1 - x0:.1f} {y1 - y0:.1f}" role="img" aria-label="{len(pts)}の街の地価の動き">'
                  f'<rect x="{x0 - 50:.0f}" y="{y0 - 50:.0f}" width="{x1 - x0 + 100:.0f}" height="{y1 - y0 + 100:.0f}" fill="#dfe9f0"/><use href="#ld" fill="#f3f4f1"/><use href="#mbp" fill="none" stroke="#d6d8d2" stroke-width=".25"/>{dots}</svg>'
                  f'<span class="mt">{len(pts)}の街の地価　2026年・1年</span>{lab}</div>'
                  '<p class="lg"><i style="background:#0f5a30"></i>+5%〜<i style="background:#3f9a5e"></i>+2〜5%<i style="background:#a6d3b3"></i>0〜2%<i style="background:#c4c4c4"></i>下がった</p>'
-                 '<p class="src">ⓘ 令和8年地価公示（国土交通省・各府県）住宅地の街ごとの変動率</p></section>')
+                 f'<p class="src">ⓘ 令和8年地価公示（国土交通省・各{FK}）住宅地の街ごとの変動率</p></section>')
     # 1 府県ごと（写真）
     pc = []
-    for p in PREF:
+    for p in PREF_:
         v = [t["r8"] for t in T if t["p"] == p and t.get("r8") is not None]
         if not v: continue
         av = sum(v) / len(v)
-        pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH[p]}.webp", p=p, q=p))
-    secs += sec("府県ごとの地価", pc, f"{len(pc)}府県")
-    secs += '<details class="src cr1"><summary>ⓘ 写真の出どころ</summary>' + "／".join(PHC[p] for p in PREF if p in PHC) + '・Wikimedia Commons</details>'
+        pc.append(card(f"?p={p}", p, "住宅地の地価・街の平均", f"{len(v)}の街・上がった{sum(a > 0 for a in v)}", pct(av), img=f"/assets/ph/m/{PH_[p]}.webp", p=p, q=p))
+    secs += sec(f"{FK}ごとの地価", pc, f"{len(pc)}{FK}")
+    secs += '<details class="src cr1"><summary>ⓘ 写真の出どころ</summary>' + "／".join(PHC_[p] for p in PREF_ if p in PHC_) + '・Wikimedia Commons</details>'
     # 2 上がった街
     up = sorted([t for t in T if t.get("r8") is not None], key=lambda t: -t["r8"])[:12]
     def upc(i, t):  # 12/17 第7版：2025年と2026年の棒2本＋「205の街で◯位」（ハート・札は外す）
@@ -153,14 +164,14 @@ def ie(path, L, ver, region="関西"):
     secs += sec("地価が下がった街", [card(href(t), t["n"], "住宅地の地価・1年", l2(t), pct(t["r8"]), mp=mp(t), p=t["p"], q=q(t)) for t in dn])
     # 5 府県ごとに全部の街（地価の上がり順）
     secs += '<div id="all"></div>'
-    for p in PREF:
+    for p in PREF_:
         tp = sorted([t for t in T if t["p"] == p], key=lambda t: -(t.get("r8") if t.get("r8") is not None else -99))
         secs += sec(f"{p}の街", [card(href(t), t["n"], "住宅地の地価・1年" if t.get("r8") is not None else "", l2(t), pct(t["r8"]) if t.get("r8") is not None else "", mp=mp(t), p=p, q=q(t)) for t in tp], f"{len(tp)}の街", key=p)
     foot = re.search(r'"foot":\s*"((?:[^"\\]|\\.)*)"', page)
     note = json.loads('"' + foot.group(1) + '"') if foot else ""
     secs += f'<p class="src">{note}</p>' if note else ""
-    chips = [("all", region, len(T))] + [("p:" + p, p, sum(t["p"] == p for t in T)) for p in PREF if any(t["p"] == p for t in T)]
-    return render(path, L, ver, "ie", page, f"{region}の家と土地", f"{len(T)}の街 · 2026年の地価と売れた値段", chips, defs(MAP) + secs)
+    chips = [("all", region, len(T))] + [("p:" + p, p, sum(t["p"] == p for t in T)) for p in PREF_ if any(t["p"] == p for t in T)]
+    return render(path, L, ver, "ie", page, f"{region}の家と土地", f"{len(T)}の街 · 2026年の地価" + ("の動き" if KN else "と売れた値段"), chips, defs(MAP) + secs)
 
 
 IE = {}
@@ -183,11 +194,12 @@ def run(L, ver):
 
 
 def run_kanto(L, ver):
-    """関東（akari site/・平たい置き場）：おかいものだけ"""
-    try:
-        return {"okaimono": oka(os.path.join(L, "okaimono.html"), L, ver, "関東", "okaimono")}
-    except Exception as e:
-        return {"okaimono": "×" + repr(e)[:120]}
+    """関東（akari site/・平たい置き場）：おかいもの・家と土地（12/19）"""
+    out = {}
+    for nm, fn in (("okaimono", lambda: oka(os.path.join(L, "okaimono.html"), L, ver, "関東", "okaimono")), ("fudosan-list", lambda: ie(os.path.join(L, "fudosan-list.html"), L, ver, "関東"))):
+        try: out[nm] = fn()
+        except Exception as e: out[nm] = "×" + repr(e)[:120]
+    return out
 
 
 def _lab(L):
@@ -394,10 +406,19 @@ def oka(path, L, ver, region="関西", name="kau"):
                 f'<div class="ph pd"><img src="{E(o.get("img", ""))}" alt="" loading="lazy" decoding="async" width="164" height="164" referrerpolicy="no-referrer">{bd}'
                 f'<button type="button" class="hr" aria-label="保存する" data-u="{E("/okaimono#" + c["k"])}" data-t="{E(c["nm"])}" data-kk="kau">{HEART}</button></div>'
                 f'<h3 class="h1l">{E(c["nm"])}</h3><p class="pr">{u}<small>{E(c.get("unit", ""))}あたり</small></p>'
-                f'<p class="m">{E(o.get("a", ""))}で{o["p"]:,}円 · {E(cmp_shop(c, o))}</p></a>')
+                f'<p class="m" title="{E(o.get("a", ""))}で{o["p"]:,}円 · {E(cmp_shop(c, o))}">{E(short_shop(c, o))}</p></a>')  # 12/18 19:35 手本 okaimono v7：補足は切れない短い1語
     best = [(c, c["o"][0]) for c in cats if c.get("o")]
     down = sorted([x for x in best if drop(x[1]) >= 10], key=lambda x: -drop(x[1]))
-    body = sec("いま値下がり中", [pcard(c, o) for c, o in down], "30日でいちばん下がった順") if down else ""
+    # 12/18 19:35 手本 okaimono v7（伏せ3体とも勝ち）：頭に英字＋明朝の1文、「いま値下がり中」の段をやめていちばん下がった1品を幅いっぱい3:2のタイル
+    body = ('<div class="kh"><p class="ey">DAILY PRICES</p><h1>日用品の、<wbr>いちばん安い所。</h1>'
+            f'<p>{len(best)}品を、送料込み・1あたりの値段で毎日くらべています。</p></div>')
+    if down:
+        c0, o0 = down[0]; dp0 = drop(o0)
+        u0 = (f'{o0["u"]:.1f}円' if o0["u"] < 10 else f'{round(o0["u"]):,}円') if o0.get("u") is not None else f'{o0["p"]:,}円'
+        body += (f'<a class="kf{" k1" if len(down) == 1 else ""}" href="{E(o0["url"])}" target="_blank" rel="sponsored noopener"><p class="ey">いちばん下がった物 · 30日</p>'
+                 f'<div class="ph pd"><img src="{E(o0.get("img", ""))}" alt="" loading="lazy" decoding="async" width="390" height="260" referrerpolicy="no-referrer"><span class="bd">値下がり −{dp0}%</span></div>'
+                 f'<div class="l"><h3>{E(c0["nm"])}</h3><p class="pr">{u0}<small>{E(c0.get("unit", ""))}あたり</small></p></div>'
+                 f'<p class="m">{E(o0.get("a", ""))}で{o0["p"]:,}円 · {E(short_shop(c0, o0))}</p></a>')
     order = [g for g, _ in d.get("groups") or []]
     for g in order + ["その他"]:
         cs = [pcard(c, o) for c, o in best if gk.get(c["k"], "その他") == g]
@@ -407,8 +428,22 @@ def oka(path, L, ver, region="関西", name="kau"):
     body += f'<p class="src">{note}</p>'
     at = d.get("at", "")[:16]
     chips = [("all", "すべて", len(best))] + ([("down", "値下がり", len(down))] if down else []) + [("p:" + g, g, sum(gk.get(c["k"], "その他") == g for c, _ in best)) for g in order if any(gk.get(c["k"]) == g for c, _ in best)]
-    sub = f"{len(best)}品 · 楽天とYahoo!の送料込み" + (f" · {int(at[5:7])}/{int(at[8:10])} 調べ" if len(at) >= 16 else "")
-    return render(path, L, ver, name, page, "日用品の値段くらべ", sub, chips, '<p class="pr0">広告（PR）を含みます</p>' + body, ph="例：トイレットペーパー 洗剤")
+    sub = f"{len(best)}品" + (f" · {int(at[5:7])}/{int(at[8:10])} 調べ" if len(at) >= 16 else "")  # 手本：頭の字が切れない長さに
+    ok = render(path, L, ver, name, page, "日用品の値段くらべ", sub, chips, body + '<p class="pr0">広告（PR）を含みます</p>', ph="例：トイレットペーパー 洗剤",
+                extra_head='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">')
+    if ok:
+        t = open(path, encoding="utf-8").read().replace('<body class="v2l v2f tomei"', '<body class="v2l v2f tomei ok7"', 1)
+        open(path, "w", encoding="utf-8").write(t)
+    return ok
+
+
+def short_shop(c, o):
+    """12/18 19:35 手本：カードの補足が「…」で切れる → 「最安：楽天」のような短い1語（cmp_shop が本当に安いと言える時だけ「最安」）"""
+    t = cmp_shop(c, o); w = o.get("w") or ""
+    if not w: return ""
+    if "が安い" in t: return f"最安：{w}"
+    if "同じ値段" in t: return t
+    return f"{w}の値段"
 
 
 def _kinki(L):
@@ -576,3 +611,78 @@ def bars2(a, b):
                 f'<text x="{x + 28}" y="214" text-anchor="middle" font-size="14" fill="#7a7a7a">{lab}</text>')
     return ('<svg class="mpv" viewBox="0 0 240 240" aria-hidden="true"><rect width="240" height="240" fill="#f2f6f3"/>'
             + bar(52, a, "#bcd8c6", "2025年", 500) + bar(132, b, "#17703d", "2026年", 600) + "</svg>")
+
+
+def nf_split(s):
+    """12/18 17:00 手本 README-v7-zentai ①：写真の無いカード（地図の仮の絵・店アイコンの箱）を写真の並びに入れない。
+    横並び（.row）の中の写真の無いカードは、その並びの下の「文字の行」（.tl7・題・日付・場所・細い線）へ移す。
+    格子（.xg）の中は class nf を付け、CSS で写真の後ろ・1行に（絞り込みの JS はそのまま効く）"""
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="(row|xg)(?: [^"]*)?"(?: id="[^"]*")?>', s):
+        if m.start() < pos: continue
+        j = m.end(); ph, nf = [], []
+        while re.match(r'<a class="c[" ]', s[j:j + 14]):
+            k = s.find("</a>", j) + 4
+            c = s[j:k]
+            if "<img" in c: ph.append(c)
+            else: nf.append(re.sub(r'^<a class="c(?=[" ])', '<a class="c nf', c))
+            j = k
+        if not s.startswith("</div>", j) or not nf:
+            continue
+        out.append(s[pos:m.end()])
+        if m.group(1) == "xg" or not ph:
+            out.append("".join(ph + nf) + "</div>")
+        else:
+            if 'data-l="kaiten"' in s[:6000]:  # 12/19 手本 glass ④：開店の文字の行は日付の札＋開店/閉店の札・5行まで＋もっと見る
+                nf = [_kt_row(c) for c in nf]
+                more = (f'<button type="button" class="tl7m" onclick="this.previousElementSibling.classList.add(\'op\');this.remove()">もっと見る（あと{len(nf) - 5}件）</button>' if len(nf) > 5 else "")
+                out.append("".join(ph) + f'</div><div class="tl7 kt{" lm" if more else ""}">' + "".join(nf) + "</div>" + more)
+            else:
+                out.append("".join(ph) + '</div><div class="tl7">' + "".join(nf) + "</div>")
+        pos = j + 6
+    out.append(s[pos:])
+    return glass_wrap("".join(out))
+
+
+_KTR = re.compile(r'<p class="m k">(\d+)/(\d+)（(.)）(開店|閉店|期間限定)</p>')
+def _kt_row(c):
+    """開店の文字の行：「12/18（金）開店」→ 左に日付の札（18／金）・題の前に種類の札"""
+    m = _KTR.search(c)
+    if not m: return c
+    mo, d, w, k = m.groups()
+    cls = {"開店": "op", "閉店": "cl", "期間限定": "pu"}[k]
+    c = c.replace(m.group(0), "", 1)
+    c = re.sub(r'<h3>', f'<span class="kd7" aria-label="{mo}月{d}日"><i>{mo}月</i><b>{d}</b>{w}</span><span class="kk7 {cls}">{k}</span><h3>', c, 1)
+    return c
+
+
+_GW = re.compile(r'(<a class="c(?: [^"]*)?"[^>]*>)(<div class="ph([^"]*)">)((?:(?!<div|</div>).)*)</div>((?:(?!<a[ >]|</a>).)*)</a>', re.S)
+def glass_wrap(s):
+    """12/19 5:15 手本 glass（開店・おかいもの・家と土地ほか一覧）：横並びのカードの字を写真の上のガラスの板（div.cpx）にまとめる。表紙（v2h）は触らない"""
+    if 'class="v2l' not in s or re.search(r'<body[^>]*class="[^"]*v2h', s): return s
+    def f(m):
+        a, ph, pc, inner, rest = m.groups()
+        if not rest.strip() or re.search(r'class="c[^"]*\b(nf|bars)\b', a): return m.group(0)
+        if " pd" in f" {pc}": a = a.replace('class="c', 'class="c pd', 1) if ' pd' not in a else a
+        return f'{a}{ph}{inner}<div class="cpx">{rest}</div></div></a>'
+    s = _GW.sub(f, s)
+    if re.search(r'<body[^>]*data-l="(kau|okaimono)"', s):
+        s = _kau_glass(s)
+    return s
+
+
+_K1 = re.compile(r'(<a class="kf k1"[^>]*>(?:<p class="ey">[^<]*</p>)?<div class="ph[^"]*">)(<img [^>]*>)(<span class="bd">[^<]*</span>)?</div>(<div class="l">.*?</div>)<p class="m">[^<]*</p></a>', re.S)
+def _kau_glass(s):
+    """12/19 手本 glass ⑤：おかいもの。いちばん下がった1品は写真いっぱい・値段と −21% は写真の上のガラスの板（量と合計は行き先の店のページで見られるので外す）。
+    段の中のカードの「楽天の値段」は、同じ店ばかりの時は段の見出しの横に1回だけ"""
+    s = _K1.sub(lambda m: f'{m.group(1)}{m.group(2)}<div class="cpx k1p">{m.group(3) or ""}{m.group(4)}</div></div></a>', s, 1)
+    def sec(m):
+        b = m.group(0)
+        ws = re.findall(r'<p class="m"( title="[^"]*")?>(楽天|Yahoo!)の値段</p>', b)
+        if len(ws) < 2: return b
+        cn = {}
+        for _, x in ws: cn[x] = cn.get(x, 0) + 1
+        w = max(cn, key=cn.get)  # いちばん多い店を見出しの横に1回・ほかの店のカードは札を残す
+        b = re.sub(r'<p class="m"( title="[^"]*")?>' + re.escape(w) + r'の値段</p>', lambda x: f'<p class="m vh"{x.group(1) or ""}>{w}の値段</p>', b)
+        return re.sub(r'(<span class="more">)', f'<span class="sw7">{w}の値段</span>\\1', b, 1)
+    return re.sub(r'<section class="sec" data-g="[^"]*">.*?</section>', sec, s, flags=re.S)
