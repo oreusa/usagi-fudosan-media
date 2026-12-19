@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/18）",
    "num": 13,
-   "line": "1日43人（7日で 268）",
+   "line": "1日43人（7日で 269）",
    "note": ""
   },
   {
@@ -62,7 +62,7 @@
   {
    "id": "post",
    "name": "投稿の型",
-   "num": "dekiru 58人（前 71）・sokuhou 35人（前 31）・odekake 15人（前 35）・rank 10人（前 36）・jikka 9人（前 8）・iedo 1人（前 2）・test 0人（前 3）・nesage 0人（前 0）",
+   "num": "dekiru 58人（前 71）・sokuhou 36人（前 31）・odekake 15人（前 35）・rank 10人（前 36）・jikka 9人（前 8）・iedo 1人（前 2）・test 0人（前 3）・nesage 0人（前 0）",
    "line": "1つの型で週30人（11/13 オーナー「まだそんな多くないのに」→ 10人台は当たりと言わない）",
    "ans": "当たり",
    "why": "投稿の2本目からHPに来た人",
@@ -71,7 +71,7 @@
   {
    "id": "pic",
    "name": "画像つき投稿",
-   "num": "画像つき 0本で 0人（1本 0.0）・文字だけ 82本で 128人（1本 1.6）",
+   "num": "画像つき 0本で 0人（1本 0.0）・文字だけ 83本で 129人（1本 1.6）",
    "line": "画像つきが文字だけの1.3倍",
    "ans": "計測中",
    "why": "media/post/index.json の画像を付けた投稿は、印の最後に p",
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "ほか（www.facebook.com） 76・直接・アプリ 59・ほか（m.facebook.com） 42・X 35・Yahoo 21・Threads 19・Bing 13・ほか（lm.facebook.com） 1",
+   "num": "ほか（www.facebook.com） 76・直接・アプリ 60・ほか（m.facebook.com） 42・X 35・Yahoo 21・Threads 19・Bing 13・ほか（lm.facebook.com） 1",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "当たり",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 6054・crawler 6001・OAI-SearchBot 400・bingbot 40・Reflectionbot 26",
+   "num": "HeadlessChrome 6060・crawler 6001・OAI-SearchBot 401・bingbot 40・Reflectionbot 26",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -4578,6 +4578,10 @@
    [
     "2026-12-19",
     268
+   ],
+   [
+    "2026-12-19",
+    269
    ]
   ],
   "idx": [
@@ -5615,6 +5619,10 @@
    ],
    [
     "2026-12-18",
+    156
+   ],
+   [
+    "2026-12-19",
     156
    ],
    [
