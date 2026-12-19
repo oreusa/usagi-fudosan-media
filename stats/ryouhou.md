@@ -1,13 +1,9 @@
-# 関西と関東の並べ（2026-12-19 23:41UTC）
+# 関西と関東の並べ（2026-12-19 02:36UTC）
 
 
-**違い 6 件**
-- × 「ima」のページ：字の量 関西 8817／関東 19357
-- × 「jikka」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「uru」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「固定 /jikka」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「固定 /uru」のページ：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0
-- × 「固定 /ima」のページ：字の量 関西 8817／関東 19357
+**違い 2 件**
+- × 「ima」のページ：字の量 関西 9244／関東 19357
+- × 「固定 /ima」のページ：字の量 関西 9244／関東 19357
 
 ## 1. ページの種類（sitemap-all）
 
@@ -22,7 +18,7 @@
 - gyosha：関西 1・関東 0（関西だけの業者の窓口（11/23 決め））
 - gyosha-*：関西 5・関東 0（関西だけの業者の窓口（11/23 決め））
 - hatsumode：関西 1・関東 1
-- hatsumode/：関西 12・関東 4
+- hatsumode/：関西 13・関東 4
 - hatsuuri：関西 1・関東 1
 - hatsuuri/：関西 5・関東 3
 - ikura：関西 1・関東 1
@@ -59,7 +55,7 @@
 - toshikoshi：関西 1・関東 1
 - toshikoshi/：関西 11・関東 1
 - uru：関西 1・関東 1
-- uru-*：関西 25・関東 0（）
+- uru-*：関西 28・関東 0（）
 
 ## 2. 同じ種類のページの中身（それぞれ新しい方から3枚の平均）
 
@@ -72,13 +68,13 @@
 - furusato：同じ
 - hatsumode：同じ
 - hatsumode/：同じ
-- hatsuuri：同じ（量だけ違う：字の量 関西 36222／関東 9754（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 1784／関東 522（集めた店の数が違う（店1件に1リンク）））
+- hatsuuri：同じ（量だけ違う：字の量 関西 18784／関東 4885（集めた店の数が違う（12/11 関西 235・関東 102。関東は150へ夜が集めている）。作りは同じ）・内リンク 関西 929／関東 268（集めた店の数が違う（店1件に1リンク）））
 - hatsuuri/：同じ
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
-- × ima：字の量 関西 8817／関東 19357（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
-- × jikka：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/jikka/ ／ https://kanto.townnote.app/jikka/）
+- × ima：字の量 関西 9244／関東 19357（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
+- jikka：同じ
 - kaimawari：同じ
 - kaitai：同じ
 - kaitai-*：同じ
@@ -101,19 +97,19 @@
 - tomari：同じ
 - toshikoshi：同じ
 - toshikoshi/：同じ
-- × uru：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/uru ／ https://kanto.townnote.app/uru）
+- uru：同じ
 - 固定 /：同じ
 - 固定 /odekake：同じ
 - 固定 /kaiten：同じ
 - 固定 /koyo：同じ（量だけ違う：1件へのリンク 関西 3／関東 12（12/14 紅葉は見ごろの残る所だけ出る（関西3・関東12）＝季節の終わりの差。メニューからも外した（#2093）））
 - 固定 /illumination：同じ
-- × 固定 /jikka：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/jikka ／ https://kanto.townnote.app/jikka）
+- 固定 /jikka：同じ
 - 固定 /kaitai：同じ
 - 固定 /moushikomi：同じ
 - 固定 /sagasu：同じ
-- × 固定 /uru：作り 関西 ip.js v2l.css v2list.js style0／関東 bx.js doc.js ip.js look.css look.js shin.css shin.js sora.js style0（例 https://kansai.townnote.app/uru ／ https://kanto.townnote.app/uru）
+- 固定 /uru：同じ
 - 固定 /tomari：同じ
-- × 固定 /ima：字の量 関西 8817／関東 19357（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
+- × 固定 /ima：字の量 関西 9244／関東 19357（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
 - 固定 /chika-kansai|/chika-kanto：同じ
@@ -129,7 +125,7 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-19：関西 {'本数': 15, 'HPへのリンク': 15, '1件ページへ': 9}／関東 {'本数': 16, 'HPへのリンク': 16, '1件ページへ': 12}
+- 2026-12-19：関西 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 11}／関東 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 13}
 - 2026-12-20：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
