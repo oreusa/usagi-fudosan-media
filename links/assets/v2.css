@@ -55,3 +55,6 @@ html body .paper .it .yk a+a{margin-left:14px!important}
 html:not(.whd) .paper:has(>#wkd){opacity:0;animation:tnIn 0s 1.5s forwards}
 html.whd .paper:has(>#wkd){animation:tnFade .18s ease-out}
 @keyframes tnIn{to{opacity:1}}@keyframes tnFade{from{opacity:0}to{opacity:1}}
+
+/* 12/19 owner 16:31「ロゴの枠いらない・もう少し明るく・ホームだけで中途半端」→ 全ページのロゴを枠なしで明るく（昼だけ・shin.css と同じ） */
+html:not(.nt) #logo,html:not(.nt) img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}

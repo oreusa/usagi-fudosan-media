@@ -1515,3 +1515,5 @@ body:has(#app~.ix)::after,body:has(#app~* .ix)::after{content:"";display:block;h
 html.nt .k3h h2,html.nt .k3rh b,html.nt .k3pl em,html.nt .k3cal a,html.nt .k3bars a,html.nt .k3pr a,html.nt .k3pr b,html.nt .k3gh{color:#f5f5f7}
 html.nt .k3g{background:rgba(20,20,32,.72);border-color:rgba(255,255,255,.12)}html.nt .k3pl{background:rgba(20,20,32,.7);border-color:rgba(255,255,255,.12)}html.nt .k3pl s{color:#c3cad8}html.nt .k3chips a{background:rgba(255,255,255,.08);color:#e8ecf4;border-color:rgba(255,255,255,.16)}
 .k3gh i.k3ico{display:grid;place-items:center;background:linear-gradient(135deg,#6f8fd6,#34518f)}.k3gh i.k3ico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 12/19 owner 16:31「ロゴの枠いらない・白い丸でなくても明るくできる・ホームだけで中途半端」→ 全ページのロゴを枠なしで明るく（昼だけ・夜はそのまま） */
+html:not(.nt) #logo,html:not(.nt) img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}

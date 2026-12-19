@@ -43,11 +43,7 @@ css.textContent=[
 "html.sora{--glow:var(--sora)}",
 "html.sora header.top .brand b,html.sora .lt,html.sora h1{text-shadow:0 0 18px var(--sora-halo)}",
 "html.sora{--sora-halo:rgba(255,255,255,.75)}html.sora.nt{--sora-halo:rgba(0,0,10,.6)}",
-/* 12/19 第3案の1・6（owner「ロゴ暗い」「スッキリ」→「月に任せる」）：表紙のロゴは白い丸＋すりガラスのカプセル。空が終わった下も白にせず空色を薄くつなぐ（ガラスが透けて見えるため） */
-"html.sotop header.top .brand{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:4px 16px 4px 4px;box-shadow:0 4px 18px rgba(40,80,140,.12)}",
-"@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.sotop header.top .brand{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}}",
-"html.sotop header.top .brand img{box-sizing:border-box;width:36px;height:36px;padding:2px;border-radius:50%;background:#fff}html.sotop header.top .brand b{color:#1d2b45;text-shadow:none;font-size:12px}",
-"html.sotop.nt header.top .brand{background:rgba(20,20,32,.6);border-color:rgba(255,255,255,.14)}html.sotop.nt header.top .brand b{color:#f5f5f7}",
+/* 12/19 第3案の6：空が終わった下も白にせず空色を薄くつなぐ（ガラスが透けて見えるため）。ロゴの枠と白い丸は owner 16:31「枠いらない・中途半端」で外した（明るさは shin.css で全ページ） */
 "html.sotop:not(.nt){background:radial-gradient(40% 12% at 15% 45%,rgba(147,190,255,.5),transparent 70%),radial-gradient(35% 10% at 90% 62%,rgba(255,196,214,.4),transparent 70%),radial-gradient(45% 12% at 70% 80%,rgba(186,226,255,.5),transparent 70%),linear-gradient(180deg,#cddff6 0,#dde8f7 35%,#e8eff9 70%,#eef2fa 100%)!important}html.sotop:not(.nt) body{background:transparent}",
 ".soh{display:flex;align-items:center;gap:8px;margin:6px 0 0;position:relative;z-index:2}",
 ".soh a,.soh span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:500;text-decoration:none}",
