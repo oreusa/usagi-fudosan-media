@@ -2,7 +2,7 @@
 題の1行しか見えず、1件ページ（/o/）・街のページ（/machi/）・開店閉店のページへのリンクも無かった。
 各ページの下に「一覧」（たたんだ details）を HTML のまま書く。見えている中身と同じ物だけ（隠しの文字ではない）。
 関西 tools/shin/ix.py と関東 akari scripts/shin/ix.py は同じ物（片方を直したら両方）。"""
-import os, html, re, glob
+import os, html, re, glob, json
 
 _AO = {}
 
@@ -238,18 +238,135 @@ def week(items, kt, tw, cats, td, area):
     return {"h": f"今週の{area}のまとめ（{md(t0)} 更新）", "g": g} if g else None
 
 
+def _wb(t):
+    """12/19 第3案：題は字の種類（漢字・ひらがな・カタカナ・英数）の変わり目だけで折る（\u200b を入れ、CSS は keep-all）"""
+    def k(c):
+        if re.match(r"[\u4e00-\u9fff々]", c): return 1
+        if re.match(r"[\u3040-\u309f]", c): return 2
+        if re.match(r"[\u30a0-\u30ffー]", c): return 3
+        if re.match(r"[A-Za-z0-9]", c): return 4
+        return 0
+    o, p = "", -1
+    for c in str(t or ""):
+        q = k(c)
+        if p > 0 and q > 0 and q != p and not re.match(r"[ーッっャュョゃゅょァィゥェォ]", c): o += "\u200b"
+        o += c; p = q
+    return o
+
+
+def _warm(root, src):
+    """赤橙の画素の割合（紅葉・夕焼け）。PIL が無い組み立て（kaiten-collect）は前に測った値（links/shin/photo_warm.json）を使う"""
+    pj = os.path.join(root, "shin", "photo_warm.json")
+    global _WARM
+    if "_WARM" not in globals():
+        try: _WARM = json.load(open(pj, encoding="utf-8"))
+        except Exception: _WARM = {}
+    if src in _WARM: return _WARM[src]
+    try:
+        from PIL import Image
+        im = Image.open(os.path.join(root, src.lstrip("/"))).convert("RGB").resize((40, 40))
+        n = sum(1 for r, g, b in im.getdata() if r > 110 and r > g * 1.3 and r > b * 1.6)
+        _WARM[src] = round(n / 1600, 3)
+        try: json.dump(_WARM, open(pj, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        except Exception: pass
+        return _WARM[src]
+    except Exception:
+        return None
+
+
+def _o_photo(root, href):
+    """/o/ の1件ページの最初の写真（組み立て時に入れる・見る人の端末で取りに行かない）"""
+    if not href.startswith("/o/"): return "", ""
+    try: s = open(os.path.join(root, href.strip("/") + ".html"), encoding="utf-8").read()
+    except Exception: return "", ""
+    m = re.search(r'<img src="/assets/ph/([^"/]+)"', s)
+    if not m: return "", ""
+    big = "/assets/ph/" + m.group(1)
+    sm = "/assets/ph/m/" + m.group(1)
+    return big, (sm if os.path.exists(os.path.join(root, sm.lstrip("/"))) else big)
+
+
 def _wk_html(wk, root):
+    """12/19 owner「月に任せる」→ 第3案（手本 kanri/kaizou/mihon-1217/kaizen-1219/README-k3.md の 7）：
+    今週末＝大きい写真1枚＋横の写真カード（字はすりガラスの板）・開店＝日めくり5行・地価＝棒5行・日用品＝値段5行。
+    今までの文字の一覧は消さず「文字で全部みる」に畳む（Google 向けのリンクを減らさない）"""
     if not isinstance(wk, dict) or not wk.get("g"): return ""
     has = lambda p: bool(p) and (p == "/okaimono" or os.path.exists(os.path.join(root, p.strip("/") + ".html")) or os.path.exists(os.path.join(root, "shin", p.strip("/") + ".html")))
     out = []
     for lab, lead, rows in wk["g"]:
         out.append(f"<h3>{E(lab)}</h3><p>{E(lead)}</p><ul>" + "".join(_li(h if has(h) else "", html.unescape(str(t)), html.unescape(str(sub))) for t, h, sub in rows) + "</ul>")
-    return f'<section class="ix wk" aria-label="{E(wk["h"])}"><details><summary>{E(wk["h"])}</summary>{"".join(out)}</details></section>'
+    m = re.match(r"今週の(.+?)のまとめ（(.+?) 更新）", wk.get("h", ""))
+    area, upd = (m.group(1), m.group(2)) if m else ("", "")
+    try:
+        import datetime as _d
+        mon = (_d.datetime.utcnow() + _d.timedelta(hours=9)).month
+    except Exception: mon = 12
+    try: _ng = set((json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8")) or {}).get("kisetsu_ng", []))
+    except Exception: _ng = set()
+    U = lambda t: E(html.unescape(str(t)))
+    sec = []
+    for lab, lead, rows in wk["g"]:
+        if lab.startswith("今週末"):
+            ev = []
+            for t, h, sub in rows[:12]:
+                if not has(h): continue
+                big, sm = _o_photo(root, h)
+                if not big: continue
+                sub = html.unescape(str(sub)); seg = sub.split("・")
+                d = re.search(r"〜(\d+/\d+)", sub)
+                ev.append({"t": html.unescape(str(t)), "h": h, "big": big, "sm": sm, "m": seg[0] + (f" · {d.group(1)} まで" if d else ""),
+                           "w": _warm(root, big), "ng": os.path.basename(big).split(".")[0] in _ng})
+            if not ev: continue
+            win = mon in (12, 1, 2)
+            okh = [x for x in ev if not x["ng"] and (not win or (x["w"] is not None and x["w"] < 0.18))]
+            ev = (okh[:1] + [x for x in ev if x is not (okh[:1] or [None])[0]])[:9]
+            card = lambda x, c, im: (f'<a class="{c}" href="{E(x["h"])}"><img src="{E(im)}" alt="" loading="lazy" decoding="async">'
+                                     f'<span class="k3pl"><em>{U(_wb(x["t"]))}</em><s>{U(x["m"])}</s></span></a>')
+            sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake">すべて</a></div>'
+                       + card(ev[0], "k3hero", ev[0]["big"]) + '<div class="k3sc">' + "".join(card(x, "k3pc", x["sm"]) for x in ev[1:]) + '</div></div>')
+        elif lab.startswith("もうすぐ開く"):
+            ks = []
+            for t, h, sub in rows:
+                sub = html.unescape(str(sub)); seg = sub.split("・")
+                d = re.match(r"(\d+)/(\d+)（(.)）", sub)
+                if not d: continue
+                a = re.sub(r"^(東京都|北海道|大阪府|京都府|.{2,3}県)", "", seg[2] if len(seg) > 2 else "")
+                c = re.match(r"^(.+?市.+?区|.+?[市区町村])", a)
+                ks.append((int(d.group(1)) * 100 + int(d.group(2)) + (10000 if int(d.group(1)) < 6 and mon > 6 else 0), d, t, h, c.group(1) if c else (seg[1] if len(seg) > 1 else "")))
+            ks.sort(key=lambda x: x[0])
+            if not ks: continue
+            sec.append('<div class="k3s"><div class="k3rh"><b>もうすぐ開くお店</b><a href="/kaiten">すべて</a></div><div class="k3g k3cal">'
+                       + "".join(f'<a href="{E(h) if has(h) or h.startswith("/kaiten") else "/kaiten"}"><span class="k3d"><b>{d.group(2)}</b><small>{d.group(1)}月 {E(d.group(3))}</small></span>'
+                                 f'<span class="k3tx"><em>{U(_wb(t))}</em><s>{E(c)}</s></span></a>' for _, d, t, h, c in ks[:5]) + '</div></div>')
+        elif "地価" in lab:
+            bs = []
+            for t, h, sub in rows[:5]:
+                v = re.search(r"([+-]?[\d.]+)%", html.unescape(str(sub)))
+                if v: bs.append((re.sub(r"^\d+位 ", "", html.unescape(str(t))), h, float(v.group(1))))
+            if not bs: continue
+            mx = max(abs(x[2]) for x in bs) or 1
+            sec.append(f'<div class="k3s"><div class="k3rh"><b>地価が上がった街</b><a href="{"/chika-kansai" if has("/chika-kansai") else "/fudosan-list"}">すべて</a></div><div class="k3g k3bars">'
+                       + "".join(f'<a href="{E(h) if has(h) else "/fudosan-list"}"><span class="k3nm">{E(n)}</span><span class="k3bar"><i style="width:{max(4, round(abs(v) / mx * 100))}%"></i></span><b>{v:+g}%</b></a>' for n, h, v in bs)
+                       + '</div><p class="k3note">住宅地の平均・1年の変わり方（令和8年地価公示）</p></div>')
+        elif lab.startswith("日用品"):
+            ps = []
+            for t, h, sub in rows[:5]:
+                sub = html.unescape(str(sub))
+                y = re.search(r"([\d,]+)円", sub); u = re.search(r"[^・]*あたり[^・]*", sub)
+                if y: ps.append((html.unescape(str(t)), y.group(1), u.group(0) if u else ""))
+            if not ps: continue
+            sec.append('<div class="k3s"><div class="k3rh"><b>日用品のいちばん安い値段</b><a href="/okaimono">すべて</a></div><div class="k3g k3pr">'
+                       + "".join(f'<a href="/okaimono"><span class="k3tx"><em>{E(t)}</em><s>{E(u)}</s></span><b>{y}<small>円</small></b></a>' for t, y, u in ps)
+                       + '</div><p class="k3note">楽天・Yahoo!・Amazon を毎日くらべて・送料込み</p></div>')
+    head = f'<div class="k3h"><span class="k3eb">THIS WEEK</span><h2>今週の{E(area)}</h2><small>{E(upd)} 更新</small></div>' if area else ""
+    return (f'<section class="ix wk k3wk" aria-label="{E(wk["h"])}">{head}{"".join(sec)}'
+            f'<details class="k3txt"><summary>文字で全部みる</summary>{"".join(out)}</details></section>')
 
 
 def ix_html(name, data, root):
     wk = _wk_html(data.get("wk"), root) if isinstance(data, dict) else ""
-    return wk + _ix_body(name, data, root)
+    # 12/19 第3案の 5：表紙の section.ix.ixh（下の INDEX と中身が同じ・見えない）は出さない
+    return wk + ("" if name.startswith("cover") else _ix_body(name, data, root))
 
 def pre_html(data):
     """読み物のページ（data に html がある物）は、#app の中に同じ文を HTML のまま置く（JS が描くと入れ替わる）"""
