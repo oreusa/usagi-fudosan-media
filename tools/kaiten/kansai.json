@@ -1774,7 +1774,8 @@
    "tm": "24時間、スタッフ10:00〜19:00",
    "pt": "パワーラック4台など予定、12/18から見学受付",
    "u": "https://www.anytimefitness.co.jp/izumi26go/",
-   "added": "2026-11-27"
+   "added": "2026-11-27",
+   "shinki": "新規"
   },
   {
    "k": "open",
@@ -2161,7 +2162,8 @@
    "tm": "11:00〜23:00、LO22:30",
    "pt": "美原区木材通にラーメン店新規出店",
    "u": "https://kamukura.co.jp/shop/osaka/",
-   "added": "2026-11-27"
+   "added": "2026-11-27",
+   "shinki": "新規"
   },
   {
    "k": "open",
@@ -4790,7 +4792,8 @@
    "u": "https://osakaou.net/shop/",
    "added": "2026-12-19",
    "src": "yoru",
-   "auto": 1
+   "auto": 1,
+   "slug": "20261215-9983b2"
   }
  ]
 }
