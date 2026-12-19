@@ -581,3 +581,25 @@ var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth!==W0)paint()},250)});
 if(RM)css.textContent+="\n#sora canvas.cl{animation:none}";
 })();
+/* 12/19 未来的な動きの控えめ版（owner 16:29「もっと未来的・動作も分かりやすく面白い」→ 手本 README-mirai-hikaeme.md）。
+   半分の人だけ（tn_ab5・?mr=1/0）。B は html.mr：ガラスの縁の光（動かない）・タブの玉がすべる＋一覧がふわっと・件数と値段が1回だけ数え上がる・地価の棒が1回だけ伸びる・開店の日付がめくれる。
+   12/26 に「1件ページへ進んだ押し÷表示」で比べる（kurabe.json「動き比べ」）。動かない設定の人は B でも動かさない */
+(function(){var D=document,H=D.documentElement;var a5;try{a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q)a5=q[1]}catch(e){a5="0"}
+  var RMm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(!navigator.webdriver&&!window.__ab5){window.__ab5=1;var c5=function(t){try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：動き比べ"+(a5==="1"?"B":"A")+"｜"+t)}catch(e){}};setTimeout(function(){c5("表示")},1500);
+    D.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var l=t.closest("a[href]");if(!l)return;var h=l.getAttribute("href")||"";if(/^\/(o|kaiten)\/./.test(h)||l.closest(".sac,.k3pc,.k3hero"))c5("1件");else if(l.closest("#main"))c5("ほか")},true)}
+  if(a5!=="1"||RMm)return;H.classList.add("mr");
+  var cu=0;try{cu=sessionStorage.getItem("tn_cu")==="1"}catch(e){}
+  function count(b){if(b.dataset.cu)return;b.dataset.cu=1;var n=b.firstChild;if(!n||n.nodeType!==3)return;var m=/^([^\d]*)([\d,]+)(.*)$/.exec(n.nodeValue);if(!m)return;var to=+m[2].replace(/,/g,"");if(!to||to>9999999)return;
+    var cm=m[2].indexOf(",")>=0,t0=0,f=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/800),e=1-Math.pow(1-p,3),v=Math.round(to*e);n.nodeValue=m[1]+(cm?v.toLocaleString("ja-JP"):v)+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;io.unobserve(el);
+    if(el.matches(".k3bars,.k3cal"))el.classList.add("mrv");else if(!cu)count(el)})},{threshold:.35}):null;
+  if(io)H.classList.add("mrio");
+  var seen=new WeakSet();
+  function tabs(){var T=D.querySelector("#san .satb");if(!T||T.querySelector(".mrb"))return;var b=D.createElement("i");b.className="mrb";b.setAttribute("aria-hidden","true");T.insertBefore(b,T.firstChild);
+    var put=function(){var o=T.querySelector("button.on")||T.querySelector("button");if(!o)return;b.style.width=o.offsetWidth+"px";b.style.translate=(o.offsetLeft-4)+"px 0"};put();setTimeout(put,300);addEventListener("resize",put);
+    T.addEventListener("click",function(e){if(e.target.closest("button[data-t]"))setTimeout(put,0)});
+    var L=D.querySelector("#san .sal");if(L)new MutationObserver(function(){L.classList.remove("mrsw");void L.offsetWidth;L.classList.add("mrsw")}).observe(L,{childList:true})}
+  function scan(){tabs();if(!io)return;[].forEach.call(D.querySelectorAll(".sod .sol b,.k3pr b,.k3bars,.k3cal"),function(el){if(seen.has(el))return;seen.add(el);io.observe(el)})}
+  scan();var mo=new MutationObserver(function(){scan()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();try{sessionStorage.setItem("tn_cu","1")}catch(e){}},9000);
+})();
