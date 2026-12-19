@@ -457,7 +457,11 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    wd=["SUN","MON","TUE","WED","THU","FRI","SAT"],t=new Date(),dt=wd[t.getDay()]+" "+(t.getMonth()+1)+"."+t.getDate()+" — "+(rn==="関西"?"KANSAI":"KANTO");
   function door(k,en,ttl,line,live,href,bg){return '<a class="sod" href="'+href+'" style="--a:'+COL[k][0]+'">'+bg+'<i class="sog"></i><span class="son"><i></i>'+en+'</span><h3>'+ttl+'</h3><p>'+line+'</p><span class="sol"><span>'+live+'</span><span class="sga">'+AR+'</span></span></a>'}
   var SQ={fuyu:["冬の"+rn+"、","今週はどこへ。"],haru:["春の"+rn+"、","今週はどこへ。"],natsu:["夏の"+rn+"、","今週はどこへ。"],aki:["秋の"+rn+"、","今週はどこへ。"]}[SEASON];
-  var h='<section class="sodr"><p class="soe">'+dt+'</p><p class="sotg">'+rn+'のおでかけ・新しいお店・家の値段が、毎日わかる。</p>'+''+'<h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div></div>'+ans(d.ans)+'<div class="smn" id="smn"></div><div class="sods">'+
+  /* 12/19 未来的な形 第2版（動き比べの B＝html.mr だけ）：日付の行と1文の代わりに、大きな細い日付と「きょう〇件」の計器。検索の後ろにぼかしの膜と候補5つ */
+  var MR=(AB5(),H.classList.contains("mr")),ntd=(d.ans&&d.ans.nt)||0,
+   hud=MR?'<div class="k5hud"><div class="k5d"><b>'+(t.getMonth()+1)+'<i>.</i>'+("0"+t.getDate()).slice(-2)+'</b><span><em>'+wd[t.getDay()]+'</em>'+(rn==="関西"?"KANSAI":"KANTO")+'</span></div>'+(ntd?'<div class="k5live"><i></i>きょう <b data-to="'+ntd+'">0</b> 件</div>':'')+'</div><div class="k5veil" aria-hidden="true"></div>':'<p class="soe">'+dt+'</p><p class="sotg">'+rn+'のおでかけ・新しいお店・家の値段が、毎日わかる。</p>',
+   sug=MR?'<div class="k5sug">'+[["きょう無料","無料"],["イルミネーション","イルミネーション"],["クリスマス","クリスマス"],["雨でもOK","屋内"],["新しいお店","","/kaiten"]].map(function(x){return '<a href="'+(x[2]||"#")+'"'+(x[1]?' data-q="'+x[1]+'"':'')+'>'+x[0]+'</a>'}).join("")+'</div>':'';
+  var h='<section class="sodr">'+hud+''+'<h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div>'+sug+'</div>'+ans(d.ans)+'<div class="smn" id="smn"></div><div class="sods">'+
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
    door("ka","SHOPPING","おかいもの","水・お米・洗剤を、いちばん安い店で買う","<b>"+d.kau.n+"</b>種類 ・ 楽天 Yahoo! Amazon","/okaimono",'<canvas data-s="ka"></canvas>'+((d.kau.ks||[]).filter(function(q){return q.img}).length?'<span class="sokp">'+(d.kau.ks||[]).filter(function(q){return q.img}).slice(0,3).map(function(q){return '<img src="'+q.img+'" alt="" loading="lazy" decoding="async">'}).join("")+'</span>':''))+
@@ -582,25 +586,62 @@ var pq=0;function stk(){[].forEach.call(D.querySelectorAll(".bar.m2b"),function(
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(innerWidth!==W0)paint()},250)});
 if(RM)css.textContent+="\n#sora canvas.cl{animation:none}";
 })();
-/* 12/19 未来的な動きの控えめ版（owner 16:29「もっと未来的・動作も分かりやすく面白い」→ 手本 README-mirai-hikaeme.md）。
-   半分の人だけ（tn_ab5・?mr=1/0）。B は html.mr：ガラスの縁の光（動かない）・タブの玉がすべる＋一覧がふわっと・件数と値段が1回だけ数え上がる・地価の棒が1回だけ伸びる・開店の日付がめくれる。
+/* 12/19 動き比べ（tn_ab5・?mr=1/0）。B は html.mr。19時に B の中身を控えめ版から「未来的な形 第2版」へ替えた（owner 18:51「工夫できて無さすぎ・変わんないじゃん」→ 手本 README-mirai2.md）：
+   計器の日付ときょうの件数（doors が組む）・押すと周りがぼける検索と候補・液体のタブ・指で回す3Dの帯・2×2の光る分野の板・触った所から光・下の段は1回だけ奥から浮かぶ・下メニューの光る線。
    12/26 に「1件ページへ進んだ押し÷表示」で比べる（kurabe.json「動き比べ」）。動かない設定の人は B でも動かさない */
-(function(){var D=document,H=D.documentElement;var a5;try{a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q)a5=q[1]}catch(e){a5="0"}
+/* 組は doors（1画面目を組む）からも先に聞くので関数にする（1回だけ決める） */
+function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q)a5=q[1]}catch(e){a5="0"}
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(a5==="1"&&!rm)document.documentElement.classList.add("mr");return window.__a5v=a5}
+(function(){var D=document,H=D.documentElement;var a5=AB5();
   var RMm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!navigator.webdriver&&!window.__ab5){window.__ab5=1;var c5=function(t){try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：動き比べ"+(a5==="1"?"B":"A")+"｜"+t)}catch(e){}};setTimeout(function(){c5("表示")},1500);
     D.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var l=t.closest("a[href]");if(!l)return;var h=l.getAttribute("href")||"";if(/^\/(o|kaiten)\/./.test(h)||l.closest(".sac,.k3pc,.k3hero"))c5("1件");else if(l.closest("#main"))c5("ほか")},true)}
   if(a5!=="1"||RMm)return;H.classList.add("mr");
-  var cu=0;try{cu=sessionStorage.getItem("tn_cu")==="1"}catch(e){}
-  function count(b){if(b.dataset.cu)return;b.dataset.cu=1;var n=b.firstChild;if(!n||n.nodeType!==3)return;var m=/^([^\d]*)([\d,]+)(.*)$/.exec(n.nodeValue);if(!m)return;var to=+m[2].replace(/,/g,"");if(!to||to>9999999)return;
-    var cm=m[2].indexOf(",")>=0,t0=0,f=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/800),e=1-Math.pow(1-p,3),v=Math.round(to*e);n.nodeValue=m[1]+(cm?v.toLocaleString("ja-JP"):v)+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;io.unobserve(el);
-    if(el.matches(".k3bars,.k3cal"))el.classList.add("mrv");else if(!cu)count(el)})},{threshold:.35}):null;
-  if(io)H.classList.add("mrio");
-  var seen=new WeakSet();
-  function tabs(){var T=D.querySelector("#san .satb");if(!T||T.querySelector(".mrb"))return;var b=D.createElement("i");b.className="mrb";b.setAttribute("aria-hidden","true");T.insertBefore(b,T.firstChild);
-    var put=function(){var o=T.querySelector("button.on")||T.querySelector("button");if(!o)return;b.style.width=o.offsetWidth+"px";b.style.translate=(o.offsetLeft-4)+"px 0"};put();setTimeout(put,300);addEventListener("resize",put);
-    T.addEventListener("click",function(e){if(e.target.closest("button[data-t]"))setTimeout(put,0)});
-    var L=D.querySelector("#san .sal");if(L)new MutationObserver(function(){L.classList.remove("mrsw");void L.offsetWidth;L.classList.add("mrsw")}).observe(L,{childList:true})}
-  function scan(){tabs();if(!io)return;[].forEach.call(D.querySelectorAll(".sod .sol b,.k3pr b,.k3bars,.k3cal"),function(el){if(seen.has(el))return;seen.add(el);io.observe(el)})}
-  scan();var mo=new MutationObserver(function(){scan()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();try{sessionStorage.setItem("tn_cu","1")}catch(e){}},9000);
+  var $=function(q,r){return (r||D).querySelector(q)},$$=function(q,r){return [].slice.call((r||D).querySelectorAll(q))};
+  function count(el,to,ms){var t0=0,f=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString("ja-JP");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  function init(){var R0=$(".sodr");if(!R0||R0.dataset.k5)return !!R0;R0.dataset.k5=1;
+    /* 1. 計器：きょうの件数を開いた時に1回だけ数え上げ */
+    var lb=$(".k5live b");if(lb)setTimeout(function(){count(lb,+lb.dataset.to||0,1100)},350);
+    /* 2. 検索：押すと後ろの膜がぼけて候補が浮かぶ・膜を押すと閉じる・字を打つまで結果箱は出さない */
+    var sq=$("#sq"),vl=$(".k5veil");if(sq&&vl){var inp=$("input",sq);
+      inp.addEventListener("focus",function(){H.classList.add("k5s")});inp.addEventListener("input",function(){H.classList.toggle("k5typ",!!inp.value)});
+      vl.addEventListener("click",function(){H.classList.remove("k5s");inp.blur();var r=$(".sqr",sq);if(r)r.hidden=true});
+      sq.addEventListener("click",function(e){var a=e.target.closest(".k5sug a[data-q]");if(!a)return;e.preventDefault();inp.value=a.dataset.q;H.classList.add("k5typ");inp.dispatchEvent(new Event("input",{bubbles:true}))})}
+    /* 3. タブ：液体の玉が押した所へすべる（位置は offsetLeft で測る） */
+    var tb=$("#san .satb");if(tb){var bl=D.createElement("i");bl.className="k5blob";bl.setAttribute("aria-hidden","true");tb.insertBefore(bl,tb.firstChild);
+      var mv=function(an){var o=$("button.on",tb)||$("button",tb);if(!o)return;bl.style.width=o.offsetWidth+"px";bl.style.transform="translateX("+o.offsetLeft+"px)";if(an){bl.classList.remove("k5mv");void bl.offsetWidth;bl.classList.add("k5mv")}};
+      mv();setTimeout(mv,300);addEventListener("resize",function(){mv()});tb.addEventListener("click",function(e){if(e.target.closest("button[data-t]"))setTimeout(function(){mv(1)},0)})}
+    /* 4. きょうの催し＝指で回す3Dの帯（真ん中は正面・両側は奥へ傾いて暗く・写真は少し逆に動く） */
+    var sal=$("#san .sal"),dots=null,raf=0;
+    function fx(){raf=0;if(!sal)return;var cx=sal.scrollLeft+sal.clientWidth/2,cs=$$(".sac,.sam",sal).filter(function(e){return e.parentNode===sal}),best=0,bd=9;
+      cs.forEach(function(c,i){var d=Math.max(-2,Math.min(2,(c.offsetLeft+c.offsetWidth/2-cx)/c.offsetWidth)),a=Math.abs(d);if(a<bd){bd=a;best=i}
+        c.style.transform="rotateY("+(-d*34).toFixed(2)+"deg) translateZ("+(-a*90).toFixed(1)+"px) scale("+(1-Math.min(.5,a)*.1).toFixed(3)+")";c.style.setProperty("--dim",(Math.min(1,a)*.32).toFixed(3));c.style.zIndex=10-Math.round(a*3);
+        var im=$(".sai",c);if(im)im.style.transform="translateX("+(-d*14).toFixed(2)+"%) scale(1.22)";var sb=$(".sab",c);if(sb)sb.style.opacity=(1-Math.min(1,a)*.85).toFixed(2)});
+      if(dots)$$("i",dots).forEach(function(e,i){e.classList.toggle("on",i===best)})}
+    function prep(){var c0=$(".sac",sal);if(c0){var pd=Math.max(0,(sal.clientWidth-c0.offsetWidth)/2)+"px";sal.style.setProperty("padding-left",pd,"important");sal.style.setProperty("padding-right",pd,"important")}
+      $$(".sac",sal).forEach(function(c){var k=$(".sakd",c);if(k&&k.parentNode!==c)c.insertBefore(k,c.firstChild)});
+      if(!dots){dots=D.createElement("div");dots.className="k5dots";dots.setAttribute("aria-hidden","true");sal.parentNode.insertBefore(dots,sal.nextSibling)}
+      dots.innerHTML=new Array($$(".sac,.sam",sal).length+1).join("<i></i>");fx()}
+    if(sal){sal.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(fx)},{passive:true});prep();addEventListener("resize",prep);
+      new MutationObserver(function(){sal.scrollLeft=0;prep();sal.classList.remove("k5in");void sal.offsetWidth;sal.classList.add("k5in");
+        $$(".sac",sal).forEach(function(c,i){c.style.animationDelay=(i*.06)+"s"});setTimeout(function(){sal.classList.remove("k5in");fx()},900)}).observe(sal,{childList:true})}
+    /* 5. 分野の件数を見えた時に1回だけ数え上げ */
+    var io="IntersectionObserver" in window;
+    $$(".sods .sod .sol b").forEach(function(b){var v=+b.textContent.replace(/,/g,"");if(!v||!io)return;b.textContent="0";var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){count(b,v,1000);o.disconnect()}},{threshold:.6});o.observe(b)});
+    /* 7. 2画面目より下の段は初めて見えた時に1回だけ奥から浮かぶ */
+    if(io){var ro=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("k5on");ro.unobserve(x.target)}})},{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+      $$(".sods>.sod,.nxmg,.c3 section,.k3wk,.k3nv").forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add("k5r");ro.observe(e)}})}
+    /* 8. 下のメニュー：今いるページの下に光る短い線 */
+    var nv=$("#nav"),cu=nv&&$("a.cur",nv);if(cu&&!$(".k5ind",nv)){var ind=D.createElement("i");ind.className="k5ind";ind.setAttribute("aria-hidden","true");nv.appendChild(ind);ind.style.transform="translateX("+(cu.offsetLeft+cu.offsetWidth/2-11)+"px)"}
+    /* 9.（19:20 改善）おかいものの板は「83種類」だけ・「いま見頃」「もうすぐ開く」の写真の列は横に回すと先の物が少し奥へ傾く・わたしの街の帯はタブで開く */
+    function late(){var ka=$(".sods .nxka .sol>span")||$('.sods a[href="/okaimono"] .sol>span');if(ka&&!ka.dataset.k5){var kb=$("b",ka);if(kb){ka.dataset.k5=1;ka.textContent="";ka.appendChild(kb);ka.appendChild(D.createTextNode("種類"))}}
+      $$(".nxmgg").forEach(function(row){if(row.dataset.k5)return;row.dataset.k5=1;var rq=0,f=function(){rq=0;var L=row.scrollLeft,Wd=row.clientWidth||1;[].forEach.call(row.children,function(c){var x=(c.offsetLeft-row.offsetLeft-L)/Wd,a=Math.max(0,Math.min(1,x-.35));c.style.transform="rotateY("+(-a*22).toFixed(1)+"deg) scale("+(1-a*.06).toFixed(3)+")";c.style.opacity=(1-a*.25).toFixed(2)})};
+        row.addEventListener("scroll",function(){if(!rq)rq=requestAnimationFrame(f)},{passive:true});f()})}
+    late();setTimeout(late,1500);setTimeout(late,4000);
+    if(tb)tb.addEventListener("click",function(e){var bt=e.target.closest("button[data-t]");if(bt&&bt.dataset.t==="me")H.classList.add("k5me")},true);
+    return true}
+  /* 6. カード・板を押すと指の所から光の輪 */
+  D.addEventListener("pointerdown",function(e){var c=e.target.closest&&e.target.closest(".sac,.sod,.k3pc,.sam");if(!c)return;var r=c.getBoundingClientRect(),s=D.createElement("span");s.className="k5rip";s.style.left=(e.clientX-r.left)+"px";s.style.top=(e.clientY-r.top)+"px";
+    if(getComputedStyle(c).position==="static")c.style.position="relative";c.appendChild(s);setTimeout(function(){s.remove()},650)},{passive:true});
+  if(!init()){var mo=new MutationObserver(function(){if(init())mo.disconnect()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000)}
 })();
