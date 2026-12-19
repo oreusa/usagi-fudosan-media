@@ -238,6 +238,9 @@ def week(items, kt, tw, cats, td, area):
     return {"h": f"今週の{area}のまとめ（{md(t0)} 更新）", "g": g} if g else None
 
 
+K3_OK = []
+
+
 def _wb(t):
     """12/19 第3案：題は字の種類（漢字・ひらがな・カタカナ・英数）の変わり目だけで折る（\u200b を入れ、CSS は keep-all）"""
     def k(c):
@@ -329,7 +332,11 @@ def _wk_html(wk, root):
             if not ev: continue
             win = mon in (12, 1, 2)
             okh = [x for x in ev if not x["ng"] and (not win or (x["w"] is not None and x["w"][0] < 0.18 and x["w"][1] < 0.22))]
-            ev = (okh[:1] + [x for x in ev if x is not (okh[:1] or [None])[0]])[:9]
+            # 12/19 手本：横の列も冬の判定を通った写真を先に、当たる写真（紅葉・新緑）は列の最後へ
+            ev = okh + [x for x in ev if x not in okh]
+            _u = set(); ev = [x for x in ev if not (x["big"] in _u or _u.add(x["big"]))]  # 同じ写真は1回
+            global K3_OK
+            K3_OK = [x["sm"] for x in okh[1:]]  # ページ一覧の「おでかけ」の札（大きい1枚の次の冬の写真）
             card = lambda x, c, im: (f'<a class="{c}" href="{E(x["h"])}"><img src="{E(im)}" alt="" loading="lazy" decoding="async">'
                                      f'<span class="k3pl"><em>{U(_wb(x["t"]))}</em><s>{U(x["m"])}</s></span></a>')
             sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake">すべて</a></div>'
