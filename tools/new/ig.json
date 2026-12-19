@@ -1375,5 +1375,17 @@
    "hosotsujiiheemuseum"
   ],
   "auto": 1
+ },
+ "企画展「あっちもこっちもスズキさん」": {
+  "acc": [
+   "kyoto_aquarium"
+  ],
+  "auto": 1
+ },
+ "好古園 紅葉会": {
+  "acc": [
+   "himeji_kanko"
+  ],
+  "auto": 1
  }
 }
