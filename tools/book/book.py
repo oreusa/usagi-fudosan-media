@@ -98,9 +98,16 @@ def book_day(d, now):
     # 二重の予約をしない：その日に Buffer にもう入っている（人の予約係が入れた）時刻と媒体は飛ばす
     s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
     z = lambda t: t.isoformat().replace("+00:00", "Z")
-    have = {(r["channelService"], r["dueAt"][:16]) for r in
-            (x["node"] for x in gql(POSTS, {"o": CFG["organizationId"], "ch": list(CFG["channels"].values()),
-                                            "s": z(s0), "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])}
+    # 12/19 Buffer の30日の回数（3000）が1日約260ずつ減っていた（30分ごと×2日×毎回の問い合わせ）→ 予約する枠がある時だけ聞く
+    class _Have:
+        v = None
+        def __contains__(self, k):
+            if self.v is None:
+                self.v = {(r["channelService"], r["dueAt"][:16]) for r in
+                          (x["node"] for x in gql(POSTS, {"o": CFG["organizationId"], "ch": list(CFG["channels"].values()),
+                                                          "s": z(s0), "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])}
+            return k in self.v
+    have = _Have()
     rows = {r.get("slot"): r for r in load(os.path.join(ROOT, "schedule", d + ".json"), []) if r.get("date") == d}
     bp = os.path.join(ROOT, "state", "booked", d + ".json")
     booked = load(bp, {})
@@ -242,6 +249,9 @@ def book_reel_sns(d, now):
 def after(now):
     """きのう〜あすの予約が出たか・失敗したかを書く（失敗は見回りが朝いちばん上に出す）"""
     if not os.environ.get("BUFFER_API_KEY"):
+        return
+    # 12/19 回数の節約：出たかの確かめは3時間に1回（0・3・6…時の前半の回）
+    if now.hour % 3 or now.minute >= 30:
         return
     s = (now - timedelta(days=1)).replace(hour=0, minute=0).astimezone(timezone.utc)
     e = (now + timedelta(days=1)).replace(hour=23, minute=59).astimezone(timezone.utc)
