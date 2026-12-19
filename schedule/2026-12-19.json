@@ -136,6 +136,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s3",
+  "time": "11:25",
+  "type": "dekiru",
+  "threads_text": "堺市美原区木材通1-7-32に、「どうとんぼり神座 美原木材通店」が12月24日（木）にオープンします。\n美原区木材通にラーメン店新規出店。\n時間は11:00〜23:00、LO22:30です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "どうとんぼり神座 美原木材通店（大阪府堺市美原区木材通1-7-32）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-6e366c?f=th-dekiru-1219s3"
+  ],
+  "x_text": "美原区・木材通に「どうとんぼり神座 美原木材通店」が12/24（木）オープン\n美原区木材通にラーメン店新規出店\n11:00〜23:00、LO22:30\n開いたら、何を頼んでみたいですか？\n#大阪",
+  "x_thread": [
+   "どうとんぼり神座 美原木材通店のお知らせです（12/19時点）\nhttps://kamukura.co.jp/shop/osaka/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-6e366c?f=x-sokuhou-1219s3"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-3.jpg",
+  "image_alt": "堺市美原区木材通1-7-32に、「どうとんぼり神座 美原木材通店」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
