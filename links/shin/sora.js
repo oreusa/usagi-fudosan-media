@@ -235,7 +235,7 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?
   var sky=lowc(w*NBD,h*NBD),sx=sky.getContext("2d");sx.scale(NBD,NBD);var g=sx.createLinearGradient(0,0,0,h);(nt?Z.n:Z.d).forEach(function(s){g.addColorStop(s[0],s[1])});sx.fillStyle=g;sx.fillRect(0,0,w,h);
   var hx0=w*.78,hy0=h*.08;
   if(nt){for(i=0;i<w*h/900;i++){var m=Math.pow(r(),3);sx.fillStyle="rgba(225,235,255,"+((.25+m*.7)*(1-.7*r()))+")";sx.beginPath();sx.arc(r()*w,Math.pow(r(),1.4)*h*.6,.25+m*.9,0,6.283);sx.fill()}
-    var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,60);mg.addColorStop(0,"rgba(230,236,255,.25)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);if(!S3){sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}else{
+    /* 12/19 owner「月2つある」：月のまわりの光（半径60）が大きなぼやけた月に見えた→月と同じ中心に小さく */var mg=sx.createRadialGradient(w*.87,h*.2,0,w*.87,h*.2,22);mg.addColorStop(0,"rgba(230,236,255,.3)");mg.addColorStop(1,"rgba(230,236,255,0)");sx.fillStyle=mg;sx.fillRect(0,0,w,h*.5);if(!S3){sx.fillStyle="#F2F0E6";sx.beginPath();sx.arc(w*.87,h*.2,8,0,6.283);sx.fill()}else{
       /* オーロラの帯：細い縦の光を、ゆるい波の上に重ねる（緑→上は紫）・冬だけ */
       if(SEASON==="fuyu"){sx.save();sx.globalCompositeOperation="lighter";for(var ax=0;ax<w;ax+=1.5){var u=ax/w,cy=h*(.26+.05*Math.sin(u*5.2+1)+.025*Math.sin(u*13)),st=Math.pow(NZ(u*6,2,3),1.4)*(.45+.55*Math.sin(u*3.1416)),ln=h*(.07+.08*NZ(u*9,7,2));if(st<.05)continue;
         var ag=sx.createLinearGradient(0,cy-ln,0,cy+ln*.35);ag.addColorStop(0,"rgba(150,110,255,0)");ag.addColorStop(.35,"rgba(140,120,255,"+(.16*st)+")");ag.addColorStop(.78,"rgba(90,235,190,"+(.5*st)+")");ag.addColorStop(1,"rgba(90,235,190,0)");sx.fillStyle=ag;sx.fillRect(ax,cy-ln,1.6,ln*1.35)}sx.restore()}
@@ -280,7 +280,7 @@ function build(w,h,nt,C,ck){box.innerHTML="";
   if(!C&&!Y.sea)setTimeout(function(){cPut(ck,Y)},1200);
   if(!raf)raf=requestAnimationFrame(tick)}
 /* 空の4枚をスマホに覚えさせる（Cache Storage・その日・季節・昼夜・ページの種類・画面の幅ごと。日が変わったら古い物は消す） */
-var PT=0,CN="sora-v2",LAYS=["sky","ci","far","near"];
+var PT=0,CN="sora-v3",LAYS=["sky","ci","far","near"];
 function SCK(w,h,nt){var d=new Date();return "/__sora/"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+"/"+SEASON+(S3?"3":"")+(nt?"n":"d")+"-"+K+"-"+w+"x"+h+"@"+NBD}
 function cGet(ck,cb){var done=0,fin=function(C){if(!done){done=1;cb(C)}};if(!window.caches||!window.createImageBitmap)return fin(null);setTimeout(function(){fin(null)},700);
   try{caches.open(CN).then(function(c){return Promise.all(LAYS.map(function(n){return c.match(ck+"/"+n)}))}).then(function(R){if(R.some(function(x){return !x}))return null;

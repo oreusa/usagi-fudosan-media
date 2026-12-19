@@ -202,7 +202,7 @@ var shootT;function shoot(){clearTimeout(shootT);if(!H.classList.contains("nt")|
     s.className="shoot"+(big?" big":"");s.style.cssText="left:"+(innerWidth*(.3+Math.random()*.75)).toFixed(0)+"px;top:"+(scrollY+20+Math.random()*innerHeight*.45).toFixed(0)+"px;--a:"+ang.toFixed(1)+"deg;--l:"+len.toFixed(0)+"px;--d:"+(len*1.6).toFixed(0)+"px;animation-duration:"+dur.toFixed(2)+"s";
     $("#sky").appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},dur*1000+200);shoot()},(6+Math.random()*16)*1e3)}
 function apply(n){H.classList.toggle("nt",n);try{localStorage.setItem("usagi_theme",n?"night":"day")}catch(e){}
-  var src=n?REG.logon:REG.logo;$$("img[data-logo],#logo").forEach(function(i){i.src=src});
+  var src=REG.logo;/* 12/19 owner「丸い台いらない」：夜も台の無いロゴ（明るさは shin.css で控えめに） */$$("img[data-logo],#logo").forEach(function(i){i.src=src});
   $("#tg").setAttribute("aria-checked",n?"true":"false");var m=$('meta[name="theme-color"]');if(m)m.content=n?"#0A0E18":"#FFFFFF";
   if(n){stars();shoot()}}
 $("#tg").addEventListener("click",function(e){var n=!H.classList.contains("nt");
