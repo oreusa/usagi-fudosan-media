@@ -118,7 +118,8 @@ def _nv_k3(data):
     kau = [q.get('img') for q in ((d.get('kau') or {}).get('ks') or []) if q.get('img')]
     kai = (d.get('kai') or {})
     kq = [q for q in ([kai.get('x')] + list(kai.get('l') or [])) if isinstance(q, dict) and q.get('im')]
-    ph = {'Odekake': _im(od[0].get('im') if od else ''), 'Home & Land': '/assets/ph/m/d2913a56.webp',
+    import ix as _ixm
+    ph = {'Odekake': (_ixm.K3_OK or [''])[0] or _im(od[0].get('im') if od else ''), 'Home & Land': '/assets/ph/m/d2913a56.webp',
           'Shopping': kau[0] if kau else '', 'New Shops': _im(kq[0]['im']) if kq else ''}
     nm = {'Odekake': 'おでかけ', 'Home & Land': '家と土地', 'Shopping': 'おかいもの', 'New Shops': '開店・閉店'}
     out = []
@@ -158,8 +159,9 @@ def write(name, title, cfg, data, js=None):
     # 全部の一覧への a を HTML のまま置く（一覧と同じ たたんだ形）。
     _nv = '<section class="ix nv" aria-label="ページの一覧"><details><summary>TOWN NOTE のページ一覧</summary><ul>' + ''.join(
         f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in [['トップ', '/']] + [x[:2] for k in MENUS for x in MENUS[k]]) + '</ul></details></section>'
+    _ix = IX(name, data, L)
     if name == 'cover': _nv = _nv_k3(data)
-    page = page.replace('<div id="app"></div>', '<div id="app">' + PRE(data) + '</div>' + IX(name, data, L) + _nv, 1)
+    page = page.replace('<div id="app"></div>', '<div id="app">' + PRE(data) + '</div>' + _ix + _nv, 1)
     open(os.path.join(L, 'shin', name + '.html'), 'w', encoding='utf-8').write(page)
     print(name, len(page) // 1024, 'KB')
 
