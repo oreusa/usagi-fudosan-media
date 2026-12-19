@@ -216,7 +216,7 @@ def week(items, kt, tw, cats, td, area):
         seen.add(x["t"])
         when = (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
         sub = "・".join(v for v in (x.get("p", ""), _kr(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
-        rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub])
+        rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub, x.get("im") or ""])  # 4つ目＝写真（12/19 第3案の今週末の写真カード）
         if len(rows) >= 24: break
     if rows: g.append([f"今週末（{md(sat)}・{md(sun)}）に行ける{area}のおでかけ", f"{len(ev)}件のうち、人気の順に{len(rows)}件。日と時間は公式の発表から。", rows])
     rows = []
@@ -255,18 +255,24 @@ def _wb(t):
 
 
 def _warm(root, src):
-    """赤橙の画素の割合（紅葉・夕焼け）。PIL が無い組み立て（kaiten-collect）は前に測った値（links/shin/photo_warm.json）を使う"""
+    """[赤橙の画素の割合（紅葉・夕焼け）, 緑の画素の割合（夏の緑・花畑）]。PIL が無い組み立て（kaiten-collect）は前に測った値（links/shin/photo_warm.json）を使う"""
     pj = os.path.join(root, "shin", "photo_warm.json")
     global _WARM
     if "_WARM" not in globals():
         try: _WARM = json.load(open(pj, encoding="utf-8"))
         except Exception: _WARM = {}
-    if src in _WARM: return _WARM[src]
+    if isinstance(_WARM.get(src), list): return _WARM[src]
     try:
         from PIL import Image
         im = Image.open(os.path.join(root, src.lstrip("/"))).convert("RGB").resize((40, 40))
-        n = sum(1 for r, g, b in im.getdata() if r > 110 and r > g * 1.3 and r > b * 1.6)
-        _WARM[src] = round(n / 1600, 3)
+        px = list(im.getdata())
+        n = sum(1 for r, g, b in px if r > 110 and r > g * 1.3 and r > b * 1.6)
+        import colorsys
+        def _gr(r, g, b):
+            h, sa, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            return 65 <= h * 360 <= 170 and sa > .25 and v > .25
+        gn = sum(1 for r, g, b in px if _gr(r, g, b))  # 夏の緑・花畑の葉（冬の大きい枠に出さない。手本の見本の Festa LuCe 0.21 は通し、新緑のモネ展 0.24・チューリップ 0.50 は外す）
+        _WARM[src] = [round(n / 1600, 3), round(gn / 1600, 3)]
         try: json.dump(_WARM, open(pj, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
         except Exception: pass
         return _WARM[src]
@@ -294,23 +300,27 @@ def _wk_html(wk, root):
     has = lambda p: bool(p) and (p == "/okaimono" or os.path.exists(os.path.join(root, p.strip("/") + ".html")) or os.path.exists(os.path.join(root, "shin", p.strip("/") + ".html")))
     out = []
     for lab, lead, rows in wk["g"]:
-        out.append(f"<h3>{E(lab)}</h3><p>{E(lead)}</p><ul>" + "".join(_li(h if has(h) else "", html.unescape(str(t)), html.unescape(str(sub))) for t, h, sub in rows) + "</ul>")
+        out.append(f"<h3>{E(lab)}</h3><p>{E(lead)}</p><ul>" + "".join(_li(h if has(h) else "", html.unescape(str(t)), html.unescape(str(sub))) for t, h, sub, *_ in rows) + "</ul>")
     m = re.match(r"今週の(.+?)のまとめ（(.+?) 更新）", wk.get("h", ""))
     area, upd = (m.group(1), m.group(2)) if m else ("", "")
     try:
         import datetime as _d
         mon = (_d.datetime.utcnow() + _d.timedelta(hours=9)).month
     except Exception: mon = 12
-    try: _ng = set((json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8")) or {}).get("kisetsu_ng", []))
-    except Exception: _ng = set()
+    _ng = set()
+    for _d0 in (os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
+        try: _ng = set((json.load(open(os.path.join(_d0, "photo_ok.json"), encoding="utf-8")) or {}).get("kisetsu_ng", [])); break
+        except Exception: pass
     U = lambda t: E(html.unescape(str(t)))
     sec = []
     for lab, lead, rows in wk["g"]:
         if lab.startswith("今週末"):
             ev = []
-            for t, h, sub in rows[:12]:
+            for t, h, sub, *im in rows[:12]:
                 if not has(h): continue
-                big, sm = _o_photo(root, h)
+                im = (im or [""])[0]
+                big, sm = (("/assets/ph/" + im, ("/assets/ph/m/" + im) if os.path.exists(os.path.join(root, "assets/ph/m", im)) else "/assets/ph/" + im)
+                           if im and "/" not in im and os.path.exists(os.path.join(root, "assets/ph", im)) else _o_photo(root, h))
                 if not big: continue
                 sub = html.unescape(str(sub)); seg = sub.split("・")
                 d = re.search(r"〜(\d+/\d+)", sub)
@@ -318,7 +328,7 @@ def _wk_html(wk, root):
                            "w": _warm(root, big), "ng": os.path.basename(big).split(".")[0] in _ng})
             if not ev: continue
             win = mon in (12, 1, 2)
-            okh = [x for x in ev if not x["ng"] and (not win or (x["w"] is not None and x["w"] < 0.18))]
+            okh = [x for x in ev if not x["ng"] and (not win or (x["w"] is not None and x["w"][0] < 0.18 and x["w"][1] < 0.22))]
             ev = (okh[:1] + [x for x in ev if x is not (okh[:1] or [None])[0]])[:9]
             card = lambda x, c, im: (f'<a class="{c}" href="{E(x["h"])}"><img src="{E(im)}" alt="" loading="lazy" decoding="async">'
                                      f'<span class="k3pl"><em>{U(_wb(x["t"]))}</em><s>{U(x["m"])}</s></span></a>')
@@ -326,7 +336,7 @@ def _wk_html(wk, root):
                        + card(ev[0], "k3hero", ev[0]["big"]) + '<div class="k3sc">' + "".join(card(x, "k3pc", x["sm"]) for x in ev[1:]) + '</div></div>')
         elif lab.startswith("もうすぐ開く"):
             ks = []
-            for t, h, sub in rows:
+            for t, h, sub, *_ in rows:
                 sub = html.unescape(str(sub)); seg = sub.split("・")
                 d = re.match(r"(\d+)/(\d+)（(.)）", sub)
                 if not d: continue
@@ -340,7 +350,7 @@ def _wk_html(wk, root):
                                  f'<span class="k3tx"><em>{U(_wb(t))}</em><s>{E(c)}</s></span></a>' for _, d, t, h, c in ks[:5]) + '</div></div>')
         elif "地価" in lab:
             bs = []
-            for t, h, sub in rows[:5]:
+            for t, h, sub, *_ in rows[:5]:
                 v = re.search(r"([+-]?[\d.]+)%", html.unescape(str(sub)))
                 if v: bs.append((re.sub(r"^\d+位 ", "", html.unescape(str(t))), h, float(v.group(1))))
             if not bs: continue
@@ -350,7 +360,7 @@ def _wk_html(wk, root):
                        + '</div><p class="k3note">住宅地の平均・1年の変わり方（令和8年地価公示）</p></div>')
         elif lab.startswith("日用品"):
             ps = []
-            for t, h, sub in rows[:5]:
+            for t, h, sub, *_ in rows[:5]:
                 sub = html.unescape(str(sub))
                 y = re.search(r"([\d,]+)円", sub); u = re.search(r"[^・]*あたり[^・]*", sub)
                 if y: ps.append((html.unescape(str(t)), y.group(1), u.group(0) if u else ""))
