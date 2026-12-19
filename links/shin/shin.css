@@ -247,7 +247,7 @@ html.nt .nav{background:#1A2132;box-shadow:0 14px 34px -12px rgba(0,0,0,.8),inse
 .nav .cur::before{content:"";position:absolute;top:5px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
 .nav .mn{flex:0 0 66px;color:#fff;background:#2A251F}
 html.nt .nav .mn{background:#28324A}
-.nav .mn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra,0deg),transparent 0 62%,var(--glow) 80%,#fff 86%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 3.6s linear infinite}
+.nav .mn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra,0deg),transparent 0 62%,var(--glow) 80%,#fff 86%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 3.6s linear 3}
 .nav .mn em{display:block;width:18px;height:10px;border-top:1.6px solid #fff;border-bottom:1.6px solid #fff;position:relative}
 .nav .mn em::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.6px;margin-top:-.8px;background:#fff}
 .rp{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
@@ -1523,3 +1523,8 @@ html.nt .k3g{background:rgba(20,20,32,.72);border-color:rgba(255,255,255,.12)}ht
 html:not(.nt) #logo,html:not(.nt) img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}
 /* 12/19 owner「丸い台いらない」→ 夜も台の無いロゴ（shin.js・skin.js が夜も logo-s を使う）。明るさは昼より控えめ */
 html.nt #logo,html.nt img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35))}
+/* 12/19 押した時の手応え（手本の動きの点検）：カード・板の行・分野のカード・ページ一覧の丸ボタンを押すと少し縮む。transform は view-transition とぶつかるので scale を使う */
+html .sac,html .k3pc,html .k3hero,html .k3g a,html .k3chips a{transition:scale .18s cubic-bezier(.3,1.4,.5,1)}
+html .sod{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .18s cubic-bezier(.3,1.4,.5,1)}
+html .sac:active,html .k3pc:active,html .k3hero:active,html .k3g a:active,html .k3chips a:active,html .sod:active{scale:.97}
+@media (prefers-reduced-motion:reduce){html .sac,html .k3pc,html .k3hero,html .k3g a,html .k3chips a,html .sod{transition:none}}
