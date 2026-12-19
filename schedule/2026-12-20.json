@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-20",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "大阪市浪速区日本橋4丁目6-18・恵美須町駅徒歩6分に、「NoEscape 大阪店」が12月21日（月）にオープンします。\n関西初、完全貸切の体験型脱出ゲーム。\n時間は10:45〜21:00、最終受付20:00、木曜休。年末年始12/31〜1/3休です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "NoEscape 大阪店（大阪市浪速区日本橋4丁目6-18・恵美須町駅徒歩6分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261221-b78c53?f=th-dekiru-1220s1"
+  ],
+  "x_text": "浪速区・日本橋に「NoEscape 大阪店」が12/21（月）オープン\n関西初、完全貸切の体験型脱出ゲーム\n10:45〜21:00、最終受付20:00、木曜休。年末年始12/31〜1/3休\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "NoEscape 大阪店のお知らせです（12/20時点）\nhttps://noescape.co.jp/osaka/sp/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261221-b78c53?f=x-sokuhou-1220s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1220-1.jpg",
+  "image_alt": "大阪市浪速区日本橋4丁目6-18・恵美須町駅徒歩6分に、「NoEscape 大阪店」が12月21日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-20",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
