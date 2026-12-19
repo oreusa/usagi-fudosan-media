@@ -1528,29 +1528,97 @@ html .sac,html .k3pc,html .k3hero,html .k3g a,html .k3chips a{transition:scale .
 html .sod{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale .18s cubic-bezier(.3,1.4,.5,1)}
 html .sac:active,html .k3pc:active,html .k3hero:active,html .k3g a:active,html .k3chips a:active,html .sod:active{scale:.97}
 @media (prefers-reduced-motion:reduce){html .sac,html .k3pc,html .k3hero,html .k3g a,html .k3chips a,html .sod{transition:none}}
-/* 12/19 未来的な動きの控えめ版（B の人だけ html.mr・sora.js の動き比べ）。動きは translate/opacity/scale だけ・押した時の scale とぶつけない */
-html.mr{--mrim:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.25) 38%,rgba(170,205,255,.55) 70%,rgba(255,255,255,.9))}
-html.mr:not(.nt) .sac,html.mr:not(.nt) .k3g,html.mr:not(.nt) #san .satb{border:1px solid transparent!important;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)) padding-box,var(--mrim) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 30px rgba(40,80,140,.12)!important}
-html.mr:not(.nt) .k3pl{border:1px solid transparent!important;background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.66)) padding-box,var(--mrim) border-box!important;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(20,40,80,.18)!important}
-html.mr.nt .sac,html.mr.nt .k3g,html.mr.nt .k3pl,html.mr.nt #san .satb{border:1px solid transparent!important;background:linear-gradient(rgba(22,22,34,.72),rgba(22,22,34,.72)) padding-box,linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 40%,rgba(140,180,255,.35) 72%,rgba(255,255,255,.3)) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.25)!important}
-html.mr #san .satb{position:relative;display:flex!important;gap:0!important;padding:4px!important;border-radius:999px!important}
-html.mr #san .satb button{flex:1;position:relative;z-index:2;background:transparent!important;border:0!important;box-shadow:none!important;color:#3b4a66!important;transition:color .3s}
-html.mr.nt #san .satb button{color:#c9d3e6!important}
+/* 12/19 19時 未来的な形 第2版（owner 18:51「未来的ってやつ工夫できて無さすぎ・変わんないじゃん」→ 手本 README-mirai2.md）。
+   動き比べの B（html.mr・sora.js）だけ。1画面目を作り替える：大きな細い日付と「きょう〇件」の計器・押すと周りがぼける検索・液体のタブ・指で回す3Dの帯・2×2の光る分野の板・触った所から光・下の段は1回だけ奥から浮かぶ・下メニューの光る線。
+   軽くする決まり：帯のカードの板にぼかしを使わない・暗くするのは膜の opacity・光の玉に mix-blend-mode を使わない・写真に will-change を付けない */
+html.mr{--k5e:cubic-bezier(.2,.9,.25,1);--k5s:cubic-bezier(.34,1.4,.5,1)}
+/* 1. 上の計器 */
+html.mr .k5hud{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 2px 14px;position:relative}
+html.mr .k5d{display:flex;align-items:flex-end;gap:8px;line-height:.86}
+html.mr .k5d b{font:200 54px/.86 "Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#0b1c3a;font-variant-numeric:tabular-nums}
+html.mr .k5d b i{font-style:normal;color:#3d7bff;opacity:.9}
+html.mr .k5d span{display:flex;flex-direction:column;gap:3px;padding-bottom:4px;font:600 10.5px/1 system-ui;letter-spacing:.22em;color:#5d6d88}
+html.mr .k5d span em{font-style:normal;color:#0b1c3a;letter-spacing:.12em}
+html.mr .k5live{display:flex;align-items:center;gap:7px;padding:8px 12px 8px 10px;border-radius:99px;font:600 12.5px/1 system-ui;color:#0b1c3a;background:linear-gradient(#ffffffd0,#ffffff90) padding-box,linear-gradient(135deg,#fff,#ffffff00 45%,#7fb2ff) border-box;border:1px solid transparent;box-shadow:0 6px 20px #2a5bd71f}
+html.mr .k5live i{width:7px;height:7px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 0 #19c37d88;animation:k5pulse 2.4s ease-out 3}
+html.mr .k5live b{font:300 19px/1 "Helvetica Neue",Inter,system-ui;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@keyframes k5pulse{to{box-shadow:0 0 0 9px #19c37d00}}
+/* 2. 検索：光の縁のガラス・押すと周りがぼけて候補が浮かぶ */
+html.mr .sq .sqb{position:relative;border-radius:22px!important;border:1px solid transparent!important;background:linear-gradient(#ffffffc4,#ffffff88) padding-box,conic-gradient(from 210deg,#fff,#9cc2ff,#fff 40%,#c9b6ff 70%,#fff) border-box!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:0 10px 30px #2a5bd726,inset 0 1px 0 #fff!important;transition:transform .45s var(--k5s),box-shadow .45s}
+html.mr.k5s .sq{position:relative;z-index:60}
+html.mr.k5s .sq .sqb{transform:scale(1.03);box-shadow:0 18px 50px #2a5bd744,inset 0 1px 0 #fff!important}
+html.mr.k5s:not(.k5typ) #sq .sqr{display:none!important}
+html.mr .k5veil{position:fixed;inset:0;z-index:55;background:#eaf1ff55;opacity:0;pointer-events:none;transition:opacity .35s,backdrop-filter .35s,-webkit-backdrop-filter .35s}
+html.mr.k5s .k5veil{opacity:1;pointer-events:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.mr .k5sug{display:flex;flex-wrap:wrap;gap:8px;margin:12px 2px 0;height:0;overflow:visible}
+html.mr .k5sug a{padding:9px 14px;border-radius:99px;font:600 13px/1 system-ui;color:#0b1c3a;text-decoration:none;background:#ffffffd9;box-shadow:0 6px 18px #2a5bd722;opacity:0;transform:translateY(10px) scale(.9);transition:opacity .3s,transform .45s var(--k5s);pointer-events:none}
+html.mr.k5s .k5sug a{opacity:1;transform:none;pointer-events:auto}
+html.mr.k5s .k5sug a:nth-child(2){transition-delay:.04s}html.mr.k5s .k5sug a:nth-child(3){transition-delay:.08s}html.mr.k5s .k5sug a:nth-child(4){transition-delay:.12s}html.mr.k5s .k5sug a:nth-child(5){transition-delay:.16s}
+/* 3. タブ：液体の玉（すべる途中で形が伸びる） */
+html.mr #san .satb{position:relative;border-radius:99px!important;overflow:hidden;background:#ffffff70!important;border:1px solid #ffffffb0!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #fff,0 8px 24px #2a5bd71a!important}
+html.mr #san .satb button{position:relative;z-index:1;background:none!important;box-shadow:none!important;border:0!important;outline:0;transition:color .3s}
 html.mr #san .satb button.on{color:#fff!important}
-html.mr .mrb{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;z-index:1;background:linear-gradient(135deg,#5b9bff,#2f6bd8);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(47,107,216,.35);transition:translate .38s cubic-bezier(.3,1.25,.5,1),width .38s cubic-bezier(.3,1.25,.5,1)}
-html.mr .sal.mrsw .sac{animation:mrIn .3s cubic-bezier(.2,.9,.3,1) both}
-html.mr .sal.mrsw .sac:nth-child(2){animation-delay:.03s}html.mr .sal.mrsw .sac:nth-child(3){animation-delay:.06s}html.mr .sal.mrsw .sac:nth-child(4){animation-delay:.09s}html.mr .sal.mrsw .sac:nth-child(5){animation-delay:.12s}
-@keyframes mrIn{from{opacity:0;translate:0 6px;filter:blur(2px)}to{opacity:1;translate:0 0;filter:none}}
-html.mr.mrio .k3bar i{transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.9,.25,1)}
-html.mr.mrio .k3bars.mrv .k3bar i{transform:scaleX(1)}
-html.mr .k3bars a:nth-child(2) .k3bar i{transition-delay:.06s}html.mr .k3bars a:nth-child(3) .k3bar i{transition-delay:.12s}html.mr .k3bars a:nth-child(4) .k3bar i{transition-delay:.18s}html.mr .k3bars a:nth-child(5) .k3bar i{transition-delay:.24s}
-html.mr.mrio .k3cal .k3d b{transform-origin:50% 0;transform:perspective(200px) rotateX(-90deg);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
-html.mr.mrio .k3cal.mrv .k3d b{transform:none;opacity:1}
-html.mr .k3cal a:nth-child(2) .k3d b{transition-delay:.06s}html.mr .k3cal a:nth-child(3) .k3d b{transition-delay:.12s}html.mr .k3cal a:nth-child(4) .k3d b{transition-delay:.18s}html.mr .k3cal a:nth-child(5) .k3d b{transition-delay:.24s}
-@media (prefers-reduced-motion:reduce){html.mr .mrb,html.mr .sal.mrsw .sac,html.mr .k3bar i,html.mr .k3cal .k3d b{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+html.mr .k5blob{position:absolute;top:4px;bottom:4px;left:0;border-radius:99px;z-index:0;background:linear-gradient(135deg,#5b9bff,#2f62f0 60%,#6c4cf5);box-shadow:0 6px 18px #2f62f066,inset 0 1px 0 #ffffff80;transition:transform .5s var(--k5s),width .5s var(--k5s)}
+html.mr .k5blob.k5mv{animation:k5goo .5s var(--k5e)}
+@keyframes k5goo{40%{border-radius:40% 60% 60% 40%/50%;filter:saturate(1.3)}}
+/* 4. きょうの催し：指で回す3Dの帯 */
+html.mr #san .sal{position:relative!important;display:flex!important;flex-direction:row!important;gap:0!important;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:14px 14% 8px!important;margin:6px -16px 0!important;scrollbar-width:none;perspective:1100px}
+html.mr #san .sal::-webkit-scrollbar{display:none}
+html.mr #san .sal>.sac{flex:0 0 60vw!important;max-width:250px;display:block!important;position:relative;height:368px;margin:0 -2px!important;padding:0!important;border-radius:28px!important;overflow:hidden;scroll-snap-align:center;background:#1b2740!important;border:0!important;box-shadow:0 24px 50px -18px #0b1c3a88,0 0 0 1px #ffffff50 inset!important;transform-origin:50% 60%;will-change:transform;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.mr #san .sal>.sac .sai{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;border-radius:0!important;object-fit:cover;transform:scale(1.22)}
+html.mr #san .sal>.sac::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#06102466 75%,#061024cc);pointer-events:none}
+html.mr #san .sal>.sac::before{content:"";position:absolute;inset:0;z-index:3;background:#0b1c3a;opacity:var(--dim,0);pointer-events:none}
+html.mr #san .sal>.sac .sab{position:absolute!important;left:10px;right:10px;bottom:10px;z-index:2;display:block!important;padding:14px 14px 13px!important;border-radius:20px;color:#fff!important;border:1px solid transparent;background:linear-gradient(#0c1a3480,#0c1a34b0) padding-box,linear-gradient(160deg,#ffffffaa,#ffffff10 50%,#ffffff40) border-box!important}
+html.mr #san .sal>.sac .sab b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff!important;font:700 17.5px/1.35 system-ui!important;margin:6px 0 4px;text-shadow:0 1px 8px #0006}
+html.mr #san .sal>.sac .sab small{color:#ffffffd0!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html.mr #san .sal>.sac>.sakd{position:absolute;z-index:2;top:14px;left:14px;padding:6px 10px;border-radius:99px;font:700 11.5px/1 system-ui!important;font-style:normal;color:#fff!important;background:#0b1c3a8c;border:1px solid #ffffff55}
+html.mr #san .sal>.sam{flex:0 0 52vw!important;height:368px;display:flex!important;align-items:center;justify-content:center;text-align:center;scroll-snap-align:center;margin:0 4px!important;border-radius:28px;font:600 15px/1.6 system-ui!important;color:#2f62f0!important;background:#ffffff80;border:1px solid #fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:20px!important}
+html.mr .k5dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+html.mr .k5dots i{height:5px;width:5px;border-radius:9px;background:#0b1c3a2e;transition:width .35s var(--k5e),background .35s}
+html.mr .k5dots i.on{width:22px;background:linear-gradient(90deg,#5b9bff,#6c4cf5)}
+html.mr .k5in>.sac{animation:k5flip .6s var(--k5e) both}
+@keyframes k5flip{from{opacity:0;transform:rotateY(-55deg) translateX(60px) scale(.9)}}
+/* 5. 4つの分野：2×2 の光る板 */
+html.mr .sods{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+html.mr .sods>.sod{display:flex!important;flex-direction:column;min-height:0!important;height:176px;margin:0!important;border-radius:24px!important;padding:14px!important;box-shadow:0 18px 40px -20px var(--a),0 0 0 1px #ffffff40 inset!important;isolation:isolate;overflow:hidden}
+html.mr .sods>.sod>p,html.mr .sods>.sod .nxsh,html.mr .sods>.sod .sokp,html.mr .sods>.sod .sga{display:none!important}
+html.mr .sods>.sod h3{font-size:19px!important;margin:auto 0 4px!important;position:relative;z-index:2}
+html.mr .sods>.sod .son{font-size:9.5px!important;letter-spacing:.2em!important;position:relative;z-index:2}
+html.mr .sods>.sod .sol{position:relative;z-index:2;margin-top:0!important;padding-top:8px!important;border-top:1px solid #ffffff30!important;font-size:11.5px!important}
+html.mr .sods>.sod .sol b{font:200 26px/1 "Helvetica Neue",Inter,system-ui!important;letter-spacing:-.03em;margin-right:2px}
+html.mr .sods>.sod::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--a) 0,#0000 68%);opacity:.55}
+/* 6. 触った所から光 */
+html.mr .k5rip{position:absolute;z-index:5;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffffffcc,#ffffff00 70%);animation:k5rip .6s var(--k5e) forwards}
+@keyframes k5rip{to{transform:scale(28);opacity:0}}
+/* 7. 下の段は初めて見えた時に1回だけ奥から浮かぶ */
+html.mr .k5r{opacity:0;transform:translateY(28px) scale(.96);filter:blur(6px);transition:opacity .55s var(--k5e),transform .7s var(--k5e),filter .55s}
+html.mr .k5r.k5on{opacity:1;transform:none;filter:none}
+/* 8. 下のメニュー：濃いガラス＋今いるページの下に光る線 */
+html.mr #nav{background:#0b1426b8!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid #ffffff22!important}
+html.mr #nav .k5ind{position:absolute;bottom:5px;left:0;height:3px;width:22px;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#b89cff);box-shadow:0 0 12px #7fb2ff;transition:transform .45s var(--k5s)}
+html.mr #nav a.cur svg{filter:drop-shadow(0 0 6px #9cc2ff)}
+/* 19:20 改善：わたしの街の帯はタブで開く・写真の列は角20で先の物が少し奥へ傾く */
+html.mr:not(.k5me) #smn{display:none!important}
+html.mr .nxmgg{perspective:900px;scroll-snap-type:x mandatory}
+html.mr .nxmgg>.nxmgc{position:relative;scroll-snap-align:start;transform-origin:0 50%}
+html.mr .nxmgg>.nxmgc .nxmgi{border-radius:20px!important;overflow:hidden;box-shadow:0 14px 30px -14px #0b1c3a66,0 0 0 1px #ffffff60 inset}
+/* 夜 */
+html.mr.nt .k5d b,html.mr.nt .k5d span em{color:#eaf1ff}html.mr.nt .k5d span{color:#8fa3c4}
+html.mr.nt .k5live{color:#eaf1ff;background:linear-gradient(#ffffff1c,#ffffff0a) padding-box,linear-gradient(135deg,#ffffff80,#ffffff00 45%,#7fb2ff) border-box}
+html.mr.nt .sq .sqb{background:linear-gradient(#141d33e0,#111a2ed0) padding-box,conic-gradient(from 210deg,#ffffff90,#6f9fff,#ffffff20 40%,#a98cff 70%,#ffffff90) border-box!important}
+html.mr.nt #san .satb{background:#ffffff14!important;border-color:#ffffff26!important}
+html.mr.nt .k5dots i{background:#ffffff30}
+html.mr.nt .k5veil{background:#05091455}
+html.mr.nt .k5sug a{background:#1a2440e6;color:#eaf1ff}
+html.mr.nt #san .sal>.sam{background:#ffffff14;border-color:#ffffff30;color:#9cc2ff!important}
 /* 12/19 owner「起動時の動作確認した？」：遅い回線で JS が上（空・検索・きょうの一覧）を組む前に、下の段（section.ix）が先に出て2秒後に跳ぶのを止める。
-   shin.js が section.ix を #app の中へ移すまで隠し、空の #app には高さを取った動かない淡い骨組み（検索1本＋カード4枚）を置く */
+   shin.js が section.ix を #app の中へ移すまで隠し、空の #app で高さを取る。
+   19時 手本の撮り直し：関西の遅い回線で shin.js の後〜sora.js の前（8〜11秒）に真っ白→古い c3 の表紙が出た（2.2秒の保険で伏せが外れ、cover2 の c3 が見えた）
+   → 動かない淡い骨組み（検索1本＋カード4枚）は body::before に置き（伏せ sowt の外なので消えない）、ホームでは sora.js が組む（html.sotop）まで #main の中身を隠す。
+   sora.js が読めない時だけ15秒で c3 を出す（html.sofb・shin.js）。夜は骨組みを暗い色に */
 body>section.ix{visibility:hidden}
-#app:empty{display:block;position:relative;z-index:1;min-height:calc(100vh + 160px);padding:186px 16px 0;box-sizing:border-box}
-#app:empty::before{content:"";display:block;height:46px;border-radius:23px;background:rgba(222,230,238,.6)}
-#app:empty::after{content:"";display:block;height:450px;margin-top:68px;border-radius:18px;background:repeating-linear-gradient(rgba(222,230,238,.5) 0 106px,transparent 106px 114px)}
+#app:empty{display:block;position:relative;z-index:1;min-height:calc(100vh + 160px)}
+html.nx-cover:not(.sotop):not(.sofb) #main>*{visibility:hidden}
+body:has(>#app:empty)::before,html.nx-cover:not(.sotop):not(.sofb) body::before{content:"";position:absolute;z-index:1;left:16px;right:16px;top:186px;height:564px;border-radius:18px;pointer-events:none;
+  background:linear-gradient(rgba(222,230,238,.6),rgba(222,230,238,.6)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(222,230,238,.5) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
+html.nt body:has(>#app:empty)::before,html.nt.nx-cover:not(.sotop):not(.sofb) body::before{background:linear-gradient(rgba(150,170,210,.14),rgba(150,170,210,.14)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(150,170,210,.12) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
