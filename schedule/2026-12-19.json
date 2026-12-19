@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s2",
+  "time": "09:50",
+  "type": "dekiru",
+  "threads_text": "和泉市富秋町2-10-14 1階・JR北信太駅徒歩13分に、「エニタイムフィットネス 和泉26号店」が12月25日（金）にオープンします。\nパワーラック4台など予定、12/18から見学受付。\n時間は24時間、スタッフ10:00〜19:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "エニタイムフィットネス 和泉26号店（大阪府和泉市富秋町2-10-14 1階・JR北信太駅徒歩13分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261225-77d1b6?f=th-dekiru-1219s2"
+  ],
+  "x_text": "和泉・富秋町に「エニタイムフィットネス 和泉26号店」が12/25（金）オープン\nパワーラック4台など予定、12/18から見学受付\n24時間、スタッフ10:00〜19:00\n開いたら、行ってみたいですか？\n#和泉",
+  "x_thread": [
+   "エニタイムフィットネス 和泉26号店のお知らせです（12/19時点）\nhttps://www.anytimefitness.co.jp/izumi26go/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261225-77d1b6?f=x-sokuhou-1219s2"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-2.jpg",
+  "image_alt": "和泉市富秋町2-10-14 1階・JR北信太駅徒歩13分に、「エニタイムフィットネス 和泉26号店」が12月25日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
