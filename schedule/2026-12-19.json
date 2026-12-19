@@ -203,6 +203,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s4",
+  "time": "13:20",
+  "type": "dekiru",
+  "threads_text": "高砂市松陽1-10-43 コープ高砂内に、「西松屋 コープ高砂店」が12月24日（木）にオープンします。\nコープ高砂内にベビー・子供用品店が新規出店。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "西松屋 コープ高砂店（兵庫県高砂市松陽1-10-43 コープ高砂内）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-9007c1?f=th-dekiru-1219s4"
+  ],
+  "x_text": "高砂に「西松屋 コープ高砂店」が12/24（木）オープン\nコープ高砂内にベビー・子供用品店が新規出店\n開いたら、行ってみたいですか？\n#高砂",
+  "x_thread": [
+   "西松屋 コープ高砂店のお知らせです（12/19時点）\nhttps://www.24028.jp/tenpo/new.php\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-9007c1?f=x-sokuhou-1219s4"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-4.jpg",
+  "image_alt": "高砂市松陽1-10-43 コープ高砂内に、「西松屋 コープ高砂店」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n5",
   "time": "15:00",
   "type": "odekake",
