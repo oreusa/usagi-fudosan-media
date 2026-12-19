@@ -305,6 +305,7 @@ for sp in spots:
         _kd = next((v for k, v in _kd.items() if re.sub(r"\s+", "", k) == re.sub(r"\s+", "", nm)), {})
         if _kd.get("dow") and not _kd.get("days") and _kd["dow"] not in when: when = f"{when}の{_kd['dow']}だけ（平日は休み）" if _kd["dow"] == "土日祝" else f"{when}の{_kd['dow']}だけ"
     except Exception: pass
+    if when.count("（") > when.count("）"): when += "）" * (when.count("（") - when.count("）"))   # 12/19 変さがし：集めた日付の文「1月7日（木）（2027/1/7 13:00～15:00（申込不要…対象）」で閉じかっこが1つ足りない → 数をそろえる
     big = f'<div class="w"><span>日程</span><b>{e(when)}</b></div>'
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'

@@ -139,7 +139,10 @@ def _short(t, n=26):
     if not t or "公式で確認" in t or "未確認" in t or "不明" in t: return ""
     t = re.split(r"[、。]", t)[0]
     t = re.sub(r"（[^）]*$", "", t)
-    return t if len(t) <= n else t[:n - 1] + "…"
+    if len(t) <= n: return t
+    c = t[:n - 1]
+    c = re.sub(r"（[^）]*$", "", c).rstrip()   # 12/19 変さがし：「NEW YEAR SALE（時間は…」＝切った所でかっこが片割れ（関西1074か所）→ 閉じない「（」から後ろを落とす
+    return c + "…"
 
 
 def _gan(t):
