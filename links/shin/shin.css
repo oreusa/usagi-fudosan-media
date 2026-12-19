@@ -40,12 +40,16 @@ html.nt #stars{opacity:1;animation:drift 150s linear infinite alternate}
 #sky .fade{position:absolute;left:0;right:0;top:420px;height:360px;background:linear-gradient(rgba(255,255,255,0),var(--bg))}
 #sky .fade2{position:absolute;left:0;right:0;top:780px;bottom:0;background:var(--bg)}
 html.nt #sky .au,html.nt #sky .gr,html.nt #sky .fade,html.nt #sky .fade2{opacity:0}
-/* 11/19 流れ星：一瞬・頭が光り尾は細く・向きと長さは毎回ちがう（--a 角度・--l 尾の長さ・--d 進む長さ） */
-.shoot{position:absolute;width:var(--l);height:1.2px;transform-origin:100% 50%;transform:rotate(calc(180deg - var(--a)));opacity:0;animation:shoot .7s cubic-bezier(.3,0,.6,1) forwards;pointer-events:none}
-.shoot::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(210,225,255,.35) 60%,#fff)}
-.shoot::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(220,232,255,.9)}
-.shoot.big{height:2px}.shoot.big::after{width:6px;height:6px;margin-top:-3px;box-shadow:0 0 12px 4px rgba(255,236,200,.9)}
-@keyframes shoot{0%{opacity:0;translate:0 0}12%{opacity:1}70%{opacity:1}100%{opacity:0;translate:calc(cos(var(--a)) * var(--d) * -1) calc(sin(var(--a)) * var(--d))}}
+/* 12/19 流れ星を作り直し（3px の点・細い尾・JS の --dx/--dy） */
+.nbs{position:fixed;z-index:0;pointer-events:none;width:var(--l);height:2px;transform-origin:100% 50%;rotate:var(--r);animation:nbsM var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs i{position:absolute;inset:0;border-radius:2px;transform-origin:100% 50%;background:linear-gradient(90deg,rgba(160,190,255,0) 0%,rgba(190,210,255,.25) 45%,rgba(235,242,255,.85) 88%,#fff 100%);-webkit-mask:linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask:linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);animation:nbsT var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs b{position:absolute;right:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(225,235,255,.85),0 0 10px 3px rgba(170,200,255,.35);animation:nbsH var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs.big{height:2.5px}.nbs.big b{box-shadow:0 0 5px 2px rgba(255,240,215,.9),0 0 14px 4px rgba(255,220,180,.35)}
+@keyframes nbsM{0%{translate:0 0;opacity:0}8%{opacity:1}75%{opacity:1}100%{translate:var(--dx) var(--dy);opacity:0}}
+@keyframes nbsT{0%{transform:scaleX(0)}45%{transform:scaleX(1)}100%{transform:scaleX(.15);opacity:.2}}
+@keyframes nbsH{0%{opacity:0;scale:.4}10%{opacity:1;scale:1}80%{opacity:.9}100%{opacity:0;scale:.6}}
+@media (max-resolution:1.5dppx){.nbs{height:1.5px}.nbs i{-webkit-mask:none;mask:none;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.nbs{display:none}}
 /* 明るい星だけ静かにまたたく */
 i.tw{position:absolute;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin:calc(var(--s) * -1.5) 0 0 calc(var(--s) * -1.5);border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 18%,transparent 62%);opacity:0;animation:twk 4s ease-in-out infinite;pointer-events:none}
 html:not(.nt) i.tw{display:none}

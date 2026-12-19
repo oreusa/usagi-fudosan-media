@@ -189,9 +189,15 @@ function stars(){var cv=$("#stars");if(!cv)return;var w=innerWidth,h=screen.heig
   $$("#sky .tw").forEach(function(e){e.parentNode.removeChild(e)});var sky=$("#sky");r=seed+7;
   for(i=0;i<Math.round(w*h/9000);i++){var e=document.createElement("i");e.className="tw";var big=rnd()>.8;
     e.style.cssText="left:"+(rnd()*w).toFixed(1)+"px;top:"+(rnd()*h).toFixed(1)+"px;--s:"+(big?2.4:1.5)+"px;--c:rgb("+SC[(rnd()*SC.length)|0]+");animation-duration:"+(2.5+rnd()*4).toFixed(2)+"s;animation-delay:-"+(rnd()*6).toFixed(2)+"s";sky.appendChild(e)}}
-var shootT;function shoot(){clearTimeout(shootT);if(!H.classList.contains("nt")||RM)return;
-  shootT=setTimeout(function(){var s=document.createElement("i"),big=Math.random()<.15,ang=18+Math.random()*34,len=big?220:110+Math.random()*90,dur=big?1.1:.5+Math.random()*.4;
-    s.className="shoot"+(big?" big":"");s.style.cssText="left:"+(innerWidth*(.3+Math.random()*.75)).toFixed(0)+"px;top:"+(20+Math.random()*innerHeight*.45).toFixed(0)+"px;--a:"+ang.toFixed(1)+"deg;--l:"+len.toFixed(0)+"px;--d:"+(len*1.6).toFixed(0)+"px;animation-duration:"+dur.toFixed(2)+"s";
-    $("#sky").appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},dur*1000+200);shoot()},(6+Math.random()*16)*1e3)}
+var shootT;function shoot(w){clearTimeout(shootT);if(!H.classList.contains("nt")||RM)return;
+  /* 12/19 owner「流れ星へたすぎない？？」→ 3px の点＋細い尾（0から伸びて縮む・最初が速く最後がゆっくり）。動きは JS で --dx/--dy を出す（CSS の三角関数は端末で動かない事がある）。画面に固定・空の上（始まりは上の5〜22%）・中身の後ろ（#app より下・空より上）・15〜40秒に1回・大きいのは5% */
+  shootT=setTimeout(function(){if(document.hidden||!H.classList.contains("nt"))return shoot();
+    var big=Math.random()<.05,a=(15+Math.random()*22)*Math.PI/180,dir=Math.random()<.5?-1:1,len=big?200:90+Math.random()*70,dist=len*(1.3+Math.random()*.4),dur=big?1.0:.8+Math.random()*.2,
+      W=innerWidth,Hh=innerHeight,x=W*(.15+Math.random()*.7),y=Hh*(.05+Math.random()*.17),dx=Math.cos(a)*dist*dir,x=dx<0?Math.max(x,Math.min(W-12,16-dx)):Math.min(x,Math.max(12,W-16-dx)),dy=Math.sin(a)*dist,ang=Math.atan2(dy,dx)*180/Math.PI,
+      s=document.createElement("div");
+    s.className="nbs"+(big?" big":"");s.setAttribute("aria-hidden","true");
+    s.style.cssText="left:"+(x-len).toFixed(0)+"px;top:"+y.toFixed(0)+"px;--l:"+len.toFixed(0)+"px;--r:"+ang.toFixed(1)+"deg;--dx:"+dx.toFixed(0)+"px;--dy:"+dy.toFixed(0)+"px;--t:"+dur.toFixed(2)+"s";
+    s.innerHTML="<i></i><b></b>";document.body.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},dur*1000+150);shoot()},w!=null?w:(15+Math.random()*25)*1e3)}
+window.nbsTest=function(){shoot(10)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
