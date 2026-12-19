@@ -238,6 +238,24 @@
  },
  {
   "date": "2026-12-19",
+  "slot": "s5",
+  "time": "15:20",
+  "type": "dekiru",
+  "threads_text": "姫路市延末1丁目107番​に、「カワサキ プラザ姫路」がきょう12月19日（土）にオープンします。\n時間は10:00〜18:30です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "カワサキ プラザ姫路（姫路市延末1丁目107番​）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261219-edb65a?f=th-dekiru-1219s5"
+  ],
+  "x_text": "姫路・延末に「カワサキ プラザ姫路」がきょう12/19（土）オープン\n10:00〜18:30\n開いたら、行ってみたいですか？\n#姫路",
+  "x_thread": [
+   "カワサキ プラザ姫路のお知らせです（12/19時点）\nhttps://prtimes.com/main/html/rd/p/000001028.000028066.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261219-edb65a?f=x-sokuhou-1219s5"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1219-5.jpg",
+  "image_alt": "姫路市延末1丁目107番​に、「カワサキ プラザ姫路」がきょう12月19日（土）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-19",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
