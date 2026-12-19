@@ -116,6 +116,8 @@ html.nt .skc .mu li.mg{color:#9AA3B5}
 .skc{--kf:#7B4FD0;--kfs:color-mix(in srgb,var(--kf) 11%,var(--card))}
 html.nt .skc{--kf:#B79BF2}
 .skc html.sow:not(:has(.soh)) header.top{margin-bottom:40px}
+html:not(.nt) .skc #logo,html:not(.nt) .skc img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}
+html.nt .skc #logo,html.nt .skc img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35))}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
@@ -244,3 +246,5 @@ html.sk.nt[data-k] .cmpt-l b u,html.sk.nt[data-k] .cmpt-few{color:#F6C66B;border
 
 /* 12/19 owner 16:31「ロゴの枠いらない・もう少し明るく・ホームだけで中途半端」→ 全ページのロゴを枠なしで明るく（昼だけ・shin.css と同じ） */
 html:not(.nt) #logo,html:not(.nt) img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}
+/* 12/19 owner「丸い台いらない」→ 夜も台の無いロゴ（shin.js・skin.js が夜も logo-s を使う）。明るさは昼より控えめ */
+html.nt #logo,html.nt img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35))}
