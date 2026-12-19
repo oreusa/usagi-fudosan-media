@@ -1,10 +1,11 @@
-# リンクの確かめ（2026-12-19 16:57 JST・2760件・HPの全ページ）
+# リンクの確かめ（2026-12-19 18:16 JST・2760件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1052／3・ほか 740／28
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1052／4・ほか 740／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
