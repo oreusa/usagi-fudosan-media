@@ -84,3 +84,6 @@ $$(".tab[data-tab]").forEach(function(t){if(t.getAttribute("href")!=="#")return;
 if(location.hash==="#q"&&sp)setTimeout(openQ,50);
 draw();
 })();
+
+/* 12/19 数える：v2 のページ（ホーム・一覧・1件）は shin.js を読まず、12/17〜「来た元」「表示」が送られていなかった（関西の来た人 63→13）。shin.js と同じ数え方を count.js で */
+try{if(!window.SHIN_COUNT&&!document.querySelector("script[src*=\"/shin/count.js\"]")){var _cs=document.createElement("script");_cs.src="/shin/count.js?v=1";_cs.defer=true;document.head.appendChild(_cs)}}catch(e){}
