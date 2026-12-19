@@ -10,7 +10,7 @@ _ogs = _ogu.spec_from_file_location("og_sec", _ogo.path.join(_ogo.path.dirname(_
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import kyukan as KYU
-import json, os, re, html, hashlib, csv, sys
+import json, os, re, html, hashlib, csv, sys, datetime
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 L = os.path.join(R, 'links')
 TPL = open(os.path.join(R, 'tools/shin/page.tpl.html'), encoding='utf-8').read()
@@ -40,6 +40,22 @@ def NIGHT(px):
             round(sum(1 for r, g, b in px[:64*12] if b > r + 15 and b > 110)/len(top), 2)]
 def IS_NIGHT(m):
     return (m[4] >= .5 or (m[5] >= .35 and m[6] < .2)) if len(m) > 6 else m[0] < 75
+# 12/19 手本「季節外れの写真」（owner「変なとこある・隅々まで」）→ 12〜2月は紅葉・新緑・花畑・夏空の写真をカードに使わない。光の催しの昼の写真は残す（関西の光の写真で夜は55枚中1枚だけ＝外すと段が字だけになる）。
+# 写真を外した催しは、一覧では並びに入れず段の最後の字の行（odekake.js）に回る。
+try: _KSNG = set(json.load(open(os.path.join(R, 'tools/shin/photo_ok.json'), encoding='utf-8')).get('kisetsu_ng', []))
+except Exception: _KSNG = set()
+def KS_NG(f, k=''):
+    if not f or '/' in f: return False
+    if f in _KSNG: return True
+    if (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).month not in (12, 1, 2): return False
+    m = PHM(f)
+    if not m or len(m) < 7: return False
+    nt = IS_NIGHT(m)
+    if k in ('koyo', 'flower'): return True
+    if k != 'xmas' and m[1] >= .35 and not nt: return True
+    if m[2] >= .25: return True
+    if m[6] >= .5 and m[2] >= .12: return True
+    return False
 def PHM(f):
     if f in _PM and len(_PM[f]) > 6: return _PM[f]
     try:
@@ -197,6 +213,7 @@ def odekake():
         if _cl: it['cl'] = ','.join(_cl)
         for k in ('hk', 'ds', 'h', 'cr', 'cu', 'im'):
             if v.get(k): it[k] = v[k]
+        if it.get('im') and KS_NG(it['im'], it.get('k', '')): it.pop('im'); it.pop('cr', None); it.pop('cu', None)
         if v.get('im') and v['im'] in phh: it['th'] = phh[v['im']]
         if v.get('im') in PHOK: it['ok'] = 1
         if v.get('im'): it['vb'] = PHB(v['im'])
@@ -222,6 +239,7 @@ def odekake():
         v = byn.get(norm(name)) or byu.get(it['u']) or {}
         for k in ('hk', 'ds', 'cr', 'cu', 'im'):
             if v.get(k) and k not in it: it[k] = v[k]
+        if it.get('im') and KS_NG(it['im'], it.get('k', '')): it.pop('im'); it.pop('cr', None); it.pop('cu', None)
         if v.get('h') and 'h' not in it: it['h'] = v['h']
         if it.get('im') and it['im'] in phh: it['th'] = phh[it['im']]
         if it.get('im') in PHOK: it['ok'] = 1

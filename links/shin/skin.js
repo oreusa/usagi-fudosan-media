@@ -34,10 +34,10 @@ var IC={now:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M1
  buy:'<svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'};
 /* ページの分野ごとの下のバーと MENU（11/19 owner「MENU はそのページの分野だけ」） */
 var FUD={nav:[["街をさがす","find","/fudosan-list"],["地価ランキング","rank","/chika-kansai"],["売りたい","sell","/uru"],["いくら？","yen","/ikura"]],
-  k:"Home & Land",menu:[["家と土地の相場","/fudosan-list"],["地価ランキング","/chika-kansai"],["家を売る前に","/uru"],["いくらで売れる？","/ikura"],["実家・空き家","/jikka/"],["解体の費用と補助金","/kaitai"],["年末年始のごみ・役所","/nenmatsu"]],
+  k:"Home & Land",menu:[["家と土地の相場","/fudosan-list"],["地価ランキング","/chika-kansai"],["家を売る前に","/uru"],["いくらで売れる？","/ikura"],["実家・空き家","/jikka/"],["解体の費用と補助金","/kaitai"]],
   rel:[["おでかけ","/odekake"],["おかいもの","/okaimono"],["開店・閉店","/kaiten"],["トップへ","/"]]};
 var ODE={nav:[["開催中","now","/odekake"],["今週末","we","/odekake?w=we"],["いまから","map","/ima"],["イルミ","now","/illumination"]],
-  k:"Odekake",menu:[["関西おでかけ","/odekake"],["イルミネーション","/illumination"],["いまから行ける","/ima"],["初詣","/hatsumode"],["クリスマス","/christmas"],["除夜の鐘・年越し","/toshikoshi"]],
+  k:"Odekake",menu:[["関西おでかけ","/odekake"],["イルミネーション","/illumination"],["いまから行ける","/ima"],["初詣","/hatsumode"],["クリスマス","/christmas"]],
   rel:[["家と土地","/fudosan-list"],["おかいもの","/okaimono"],["開店・閉店","/kaiten"],["トップへ","/"]]};
 var KAI={nav:[["これから","now","/kaiten?w=soon"],["開いた","we","/kaiten?w=done"],["閉まる","down","/kaiten?w=close"],["おでかけ","map","/odekake"]],
   k:"New Shops",menu:[["関西の開店・閉店","/kaiten"]],rel:[["おでかけ","/odekake"],["家と土地","/fudosan-list"],["おかいもの","/okaimono"],["トップへ","/"]]};

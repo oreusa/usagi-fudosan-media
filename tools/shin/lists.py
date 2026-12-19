@@ -187,7 +187,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
         else:
-            pg_.setdefault('also', {'christmas': [['クリスマスケーキ予約の締切', '/cake'], ['関西のイルミネーション', '/illumination'], ['除夜の鐘・年越し', '/toshikoshi'], ['関西のおでかけ・イベント', '/odekake']],
+            pg_.setdefault('also', {'christmas': [['クリスマスケーキ予約の締切', '/cake'], ['関西のイルミネーション', '/illumination'], ['関西のおでかけ・イベント', '/odekake']],
                                     'toshikoshi': [['関西の初詣', '/hatsumode'], ['クリスマスの催し', '/christmas']],
                                     'kawaru': [['関西の初詣', '/hatsumode'], ['関西のおでかけ・イベント', '/odekake']],
                                     'cake': [['クリスマスの催し', '/christmas'], ['クリスマスプレゼント', '/present'], ['関西のイルミネーション', '/illumination']]}.get(nm_,
