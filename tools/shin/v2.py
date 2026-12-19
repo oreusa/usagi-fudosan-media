@@ -348,8 +348,9 @@ def convert(path, L, rel, kind):
 
 if __name__ == "__main__":
     L = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "links"
-    if os.environ.get("TN_V2") == "0":
-        print("v2：止めている（TN_V2=0）"); sys.exit(0)
+    # 12/19 10:13 owner「昔の（季節の空の）形が良かった・全ページ」→ v2 は既定で止める。出す時だけ TN_V2=1
+    if os.environ.get("TN_V2", "0") != "1":
+        print("v2：止めている（既定・出す時は TN_V2=1）"); sys.exit(0)
     n = {}
     flat = "--flat" in sys.argv  # 関東（akari site/）は 1件が site/o・site/kaiten にある
     for d, kind in DIRS.items():
