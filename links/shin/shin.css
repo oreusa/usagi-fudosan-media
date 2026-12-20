@@ -1621,3 +1621,59 @@ html.nx-cover:not(.sotop):not(.sofb) #app .ix{visibility:hidden}
 body:has(>#app:empty)::before,html.nx-cover:not(.sotop):not(.sofb) body::before{content:"";position:absolute;z-index:1;left:16px;right:16px;top:186px;height:564px;border-radius:18px;pointer-events:none;
   background:linear-gradient(rgba(222,230,238,.6),rgba(222,230,238,.6)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(222,230,238,.5) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
 html.nt body:has(>#app:empty)::before,html.nt.nx-cover:not(.sotop):not(.sofb) body::before{background:linear-gradient(rgba(150,170,210,.14),rgba(150,170,210,.14)) 0 0/100% 46px no-repeat,repeating-linear-gradient(rgba(150,170,210,.12) 0 106px,transparent 106px 114px) 0 114px/100% 450px no-repeat}
+/* ===== 12/20 owner「お出かけ・不動産・お買い物・その他も統一できる所はする」「お買い物だけ表紙ないけど、なんかお洒落なのないの？」
+   → 動き比べの B（tn_ab5=1・shin.js が html.k6 を付ける）だけ、全ページの頭・検索・切り替え・カードをホームの未来的な形にそろえる。
+   決まり kanri/kaizou/mihon-1217/kaizen-1219/README-k6.md。動きは数字の数え上げ1回と玉のすべりだけ（下へ進むと浮かぶ動きは無し） ===== */
+html.k6{--k6s:cubic-bezier(.34,1.4,.5,1)}
+html.k6od{--pc:#E0613A;--pc2:#F29A5B}html.k6ie{--pc:#2F66D9;--pc2:#6C8CFF}html.k6ka{--pc:#14936F;--pc2:#3CC79A}html.k6kt{--pc:#8656D9;--pc2:#B48CFF}
+/* 1. ページの頭：英字の札（look.js の data-en）＋題＋細い大きな数字の計器。説明の行と日付の行は外す */
+html.k6 .hero{position:relative;padding-top:6px!important}
+html.k6 .hero::before{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0,#0000 70%);opacity:.22;pointer-events:none;z-index:-1}
+html.k6 .hero .h1t{font:800 23px/1.3 system-ui!important;word-break:normal!important;overflow-wrap:anywhere;white-space:normal!important;letter-spacing:.01em!important;color:#0b1c3a!important;margin:2px 0 0!important;max-width:100%!important;overflow:visible!important}
+html.k6 .hero .h1t::before{content:attr(data-en);display:flex;align-items:center;gap:7px;font:700 10px/1 system-ui;letter-spacing:.22em;color:var(--pc);margin-bottom:9px}
+html.k6 .hero .h1p,html.k6 .hero p.dl{display:none!important}
+.k6hud{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:12px 0 14px}
+.k6num{display:flex;align-items:flex-end;gap:6px;color:#0b1c3a}
+.k6num b{font:200 50px/.86 "Helvetica Neue",Inter,system-ui,sans-serif!important;font-size:50px!important;font-weight:200!important;line-height:.86!important;color:inherit!important;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.k6num span{padding-bottom:5px;font:600 12.5px/1.25 system-ui!important;color:#45536d!important}
+.k6chip{display:flex;align-items:center;gap:7px;flex:none;padding:8px 12px 8px 10px;border-radius:99px;font:600 12px/1 system-ui;color:#0b1c3a;background:linear-gradient(#ffffffc8,#ffffff80) padding-box,linear-gradient(135deg,#fff,#fff0 45%,var(--pc2)) border-box;border:1px solid transparent;box-shadow:0 6px 18px #0b1c3a14}
+.k6chip i{width:7px;height:7px;border-radius:50%;background:var(--pc)}
+html.nt .k6num{color:#eaf1ff}html.nt .k6num span{color:#9fb0cc!important}html.nt.k6 .hero .h1t{color:#eaf1ff!important}
+html.nt .k6chip{color:#eaf1ff;background:linear-gradient(#ffffff1c,#ffffff0a) padding-box,linear-gradient(135deg,#ffffff80,#fff0 45%,var(--pc2)) border-box}
+/* 2. 検索はどのページも光の縁のガラス（外枠に付ける・中の input は透明） */
+html.k6 .fin,html.k6 #kss{border-radius:22px!important;border:1px solid transparent!important;background:linear-gradient(#ffffffc4,#ffffff8c) padding-box,conic-gradient(from 210deg,#fff,var(--pc2,#8fb4ff),#fff 40%,#c9b6ff 70%,#fff) border-box!important;box-shadow:0 10px 28px #2a5bd71f,inset 0 1px 0 #fff!important}
+html.k6 .fin input,html.k6 #kssi{background:transparent!important;border:0!important;box-shadow:none!important;font-size:15.5px!important}
+html.k6 #kss{padding:2px 4px!important}
+html.nt.k6 .fin,html.nt.k6 #kss{background:linear-gradient(#141d33e0,#111a2ed0) padding-box,conic-gradient(from 210deg,#ffffff90,var(--pc2,#8fb4ff),#ffffff20 40%,#a98cff 70%,#ffffff90) border-box!important}
+html.nt.k6 .fin input,html.nt.k6 #kssi{color:#eaf1ff!important}
+/* 3. 切り替え（府県・種類・並べ方・絞り込み・街の順位）はどこも同じ液体の玉 */
+html.k6 .seg,html.k6 .nxmt,html.k6 #kmr .r{background:#ffffff70!important;border:1px solid #ffffffb8!important;border-radius:99px!important;padding:4px!important;box-shadow:inset 0 1px 0 #fff,0 8px 22px #2a5bd714!important;gap:2px!important}
+html.k6 .seg button,html.k6 .nxmt button,html.k6 #kmr button{border:0!important;background:none!important;border-radius:99px!important;color:#33415c!important;font-weight:600!important;padding:9px 14px!important;box-shadow:none!important;min-height:44px}
+html.k6 .seg .pill{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;border-radius:99px!important;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 45%,transparent),inset 0 1px 0 #ffffff80!important;transition:transform .5s var(--k6s),width .5s var(--k6s)!important}
+html.k6 .seg button.on{color:#fff!important}
+html.k6 .nxmt button.on{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 45%,transparent)!important}
+html.k6 #kmr .r{margin-top:4px}
+html.k6 #chips .chip{border:1px solid #ffffffb8!important;background:#ffffff80!important;border-radius:99px!important;color:#33415c!important;box-shadow:0 6px 16px #0b1c3a10!important}
+html.k6 #chips .chip.on{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 45%,transparent)!important}
+html.nt.k6 .seg,html.nt.k6 .nxmt,html.nt.k6 #kmr .r{background:#ffffff12!important;border-color:#ffffff22!important}
+html.nt.k6 .seg button,html.nt.k6 .nxmt button,html.nt.k6 #kmr button{color:#c9d4e8!important}
+html.nt.k6 #chips .chip{background:#ffffff14!important;border-color:#ffffff26!important;color:#c9d4e8!important}
+/* 4. 数字はホームと同じ細い字・カードの角20と浮いた影 */
+html.k6 .nxk strong,html.k6 .nxk strong>span{font-family:"Helvetica Neue",Inter,system-ui!important;font-weight:200!important;letter-spacing:-.03em}
+html.k6 .nxk strong>span{font-size:30px!important}
+html.k6 .pbr b,html.k6 .nxie b.up{font-family:"Helvetica Neue",Inter,system-ui!important;font-weight:300!important;font-size:17px!important;letter-spacing:-.02em}
+html.k6 .nxk,html.k6 .nxdc,html.k6 .pbr,html.k6 .cd,html.k6 .lc,html.k6 #sellc,html.k6 #kmr a.wk{border-radius:20px!important;box-shadow:0 14px 30px -16px #0b1c3a40,0 0 0 1px #ffffffa0 inset!important;border:0!important}
+html.k6 .nxph{border-radius:16px!important;overflow:hidden}
+html.k6 #kmr a.wk{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important;padding:14px 16px!important}
+/* 5. おかいものの表紙＝日用品の静物の絵（/shin/kau-art.svg・値札は一番下がった品の率・無い日は値札なし）
+   罠：絵は JS が style の background-image で入れる → ここでは background のまとめ書きを使わない（使うと絵が消える） */
+.k6still{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background-color:#e3f6ee;background-size:cover;background-repeat:no-repeat;background-position:center}
+.k6kahead{position:relative;aspect-ratio:3/2;margin:6px 0 14px;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -22px #14936F,0 0 0 1px #ffffffb0 inset}
+html.k6 .sods>.sod.nxka{background:#e9f7f1!important;box-shadow:0 18px 40px -20px #14936F,0 0 0 1px #ffffffb0 inset!important}
+html.k6 .sods>.sod.nxka>.sog,html.k6 .sods>.sod.nxka::before{display:none!important}
+html.k6 .sods>.sod.nxka .k6still{z-index:0;bottom:auto;height:60%;background-size:auto 100%;background-position:center 0;border-radius:24px 24px 0 0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 70%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 70%,#0000);mask-composite:intersect}
+html.k6 .sods>.sod.nxka::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#e3f6ee00,#e3f6ee 38%);z-index:1;pointer-events:none}
+html.k6 .sods>.sod.nxka h3,html.k6 .sods>.sod.nxka .son,html.k6 .sods>.sod.nxka .sol{color:#0d4a36!important;text-shadow:none!important;position:relative;z-index:2}
+html.k6 .sods>.sod.nxka h3{margin-top:auto!important}
+html.k6 .sods>.sod.nxka .son i{background:#14936F!important}
+html.k6 .sods>.sod.nxka .sol{border-top-color:#0d4a3622!important}
