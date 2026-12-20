@@ -288,29 +288,31 @@ function cGet(ck,cb){var done=0,fin=function(C){if(!done){done=1;cb(C)}};if(!win
 function cPut(ck,Y){if(!window.caches||!Y.sky.toBlob)return;try{caches.open(CN).then(function(c){
   c.keys().then(function(ks){var day=ck.split("/")[2];ks.forEach(function(q){if(/\/__sora\/\d{4}-/.test(q.url)&&q.url.indexOf("/__sora/"+day+"/")<0)c.delete(q)})});
   LAYS.forEach(function(n){Y[n].toBlob(function(b){if(b)c.put(ck+"/"+n,new Response(b,{headers:{"Content-Type":"image/png"}}))},"image/png")})}).catch(function(){})}catch(e){}}
-function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
-  /* 空が見えない間は止める（スクロールで戻ったら再開） */
-  if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） *//* 12/6 22:02 owner「動かした時に止まるからラグい」：スクロール中に雪を止めるのをやめ、止まらず軽く降らせる（粒は下で減らした） */var sc=SCR&&Date.now()-SCR<180;if(!KS.lt||s-KS.lt>=(sc?.1:.033)||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
-function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.1,s-Y.t):0;Y.t=s;
-  var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
-  function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
-  function tr(el,d){var p=L(d);el.style.transform="translate3d("+p[0].toFixed(2)+"px,"+p[1].toFixed(2)+"px,0)"}tr(KS.ci,.15);tr(KS.far,.3);tr(KS.near,.55);
-  BX.setTransform(NBD,0,0,NBD,0,0);BX.clearRect(0,0,w,h);if(Y.sea){var so=L(.55);BX.save();BX.translate(so[0],so[1]-h*.05);scGlint(BX,Y.sea,w,h,s,nt,Y.G);BX.restore()}var wind=Math.sin(s*.13)*8+Math.sin(s*.31+1)*5;
-  for(var i=0;i<Y.P.length;i++){var p=Y.P[i],k=p.kind;
-    if(k==="ho"){p.x+=Math.sin(s*.4+p.ph)*8*dt+Math.cos(s*.23+p.bl)*5*dt;p.y+=Math.cos(s*.35+p.ph)*5*dt}
-    else{p.y+=p.v*dt;p.x+=(wind*(.4+p.z)*(k==="p"||k==="m"?1.6:1)+Math.sin(s*.7+p.ph)*6*(.3+p.z))*dt}
-    p.sp+=p.ss*dt;if(p.y>h+30){p.y=-30;p.x=Math.random()*w}if(p.y<-30){p.y=h+20;p.x=Math.random()*w}if(p.x>w+30)p.x=-30;if(p.x<-30)p.x=w+30;
-    var d=(k==="f"||k==="f2")?.6+p.z*.3:1+p.z*.6,o=L(d),X=p.x+o[0],Yy=p.y+o[1]*.6;
-    if(k==="sn"){var nr2=p.z>.93,S3=nr2?p.s*3.2:p.s;BX.globalAlpha=nr2?(nt?.12:.28):(nt?.45+p.z*.4:.6+p.z*.4);BX.drawImage(nr2?SP.sb:SP.sd,X-S3,Yy-S3,S3*2,S3*2);continue}
-    if(k==="f"||k==="f2"){BX.globalAlpha=k==="f2"?(nt?.15+p.z*.25:.35+p.z*.35):(nt?.35+p.z*.5:.55+p.z*.45);var r=p.s*(k==="f2"?.7:1)*1.6;BX.drawImage(SP.sd,X-r,Yy-r,r*2,r*2)}
-    else if(k==="ho"){var b=Math.pow(Math.max(0,Math.sin(s*1.3+p.bl)),3);if(b<.02)continue;BX.globalAlpha=b;BX.drawImage(SP.ho,X-p.s*2,Yy-p.s*2,p.s*4,p.s*4)}
-    else if(k==="mote"){BX.globalAlpha=.35+.35*Math.sin(s*1.1+p.bl);BX.drawImage(SP.mote,X-p.s,Yy-p.s,p.s*2,p.s*2)}
+function tick(){raf=0;if(!KS||KS.done)return;KS.done=1;frame()}
+/* 12/20 23:50 owner「HP重い・タッチと動作がラグい」：CPU4倍で測ると、空の粒を JS で1秒30回描き直すのと景色の3枚へ毎コマ同じ transform を書くので
+   メインの処理の約9割が埋まり、指で押してから反応まで100ms超え（動きを止めると idle 97%・反応半分）。
+   → 粒は最初に1回だけ奥・手前の2枚の絵に描き（上下につなげた2段）、落ちる・揺れる・瞬くはブラウザの合成（CSS の transform/opacity）に任せる。JS は毎コマ何もしない */
+function frame(){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,SP=Y.SP,BX=KS.X;
+  BX.setTransform(NBD,0,0,NBD,0,0);BX.clearRect(0,0,w,h);if(Y.sea){BX.save();BX.translate(0,-h*.05);scGlint(BX,Y.sea,w,h,1.7,nt,Y.G);BX.restore()}
+  if(!D.getElementById("sofxcss")){var st=D.createElement("style");st.id="sofxcss";st.textContent="#sora .sofx{position:absolute;left:0;top:0;width:100%;will-change:transform}#sora .sofx>canvas{height:100%}@keyframes sofall{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}@keyframes sorise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}@keyframes sosw{from{transform:translate3d(-5px,0,0)}to{transform:translate3d(5px,0,0)}}@keyframes soho{from{opacity:.25}to{opacity:1}}@media (prefers-reduced-motion:reduce){#sora .sofx{animation:none!important}}";D.head.appendChild(st)}
+  var G={};Y.P.forEach(function(p){var g=p.kind==="ho"?"ho":p.v<0?"up":p.z<.5?"far":"near";(G[g]=G[g]||[]).push(p)});
+  Object.keys(G).forEach(function(g){var two=g!=="ho",cv=lowc(w*NBD,h*NBD*(two?2:1)),x=cv.getContext("2d"),vs=0;
+    G[g].forEach(function(p){vs+=Math.abs(p.v);[0,-h,h].forEach(function(dy){var yy=p.y+dy;if(yy<-30||yy>h+30)return;pdraw(x,p,p.x,yy,nt,SP);if(two)pdraw(x,p,p.x,yy+h,nt,SP)})});
+    var sw=D.createElement("div");sw.className="sofx";sw.style.height=(two?h*2:h)+"px";var fa=D.createElement("div");fa.className="sofx";fa.style.height="100%";fa.appendChild(cv);sw.appendChild(fa);
+    var v=Math.max(3,vs/G[g].length);
+    if(g==="ho")fa.style.animation="soho 3.6s ease-in-out infinite alternate";
+    else{fa.style.animation=(g==="up"?"sorise ":"sofall ")+(h/v).toFixed(1)+"s linear infinite";sw.style.animation="sosw "+(g==="far"?9:6.5)+"s ease-in-out infinite alternate"}
+    KS.X.canvas.parentNode.insertBefore(sw,KS.X.canvas)})}
+function pdraw(BX,p,X,Yy,nt,SP){var k=p.kind;BX.setTransform(NBD,0,0,NBD,0,0);
+    if(k==="sn"){var nr2=p.z>.93,S3=nr2?p.s*3.2:p.s;BX.globalAlpha=nr2?(nt?.12:.28):(nt?.45+p.z*.4:.6+p.z*.4);BX.drawImage(nr2?SP.sb:SP.sd,X-S3,Yy-S3,S3*2,S3*2)}
+    else if(k==="f"||k==="f2"){BX.globalAlpha=k==="f2"?(nt?.15+p.z*.25:.35+p.z*.35):(nt?.35+p.z*.5:.55+p.z*.45);var r=p.s*(k==="f2"?.7:1)*1.6;BX.drawImage(SP.sd,X-r,Yy-r,r*2,r*2)}
+    else if(k==="ho"){BX.globalAlpha=.4+.6*Math.abs(Math.sin(p.bl));BX.drawImage(SP.ho,X-p.s*2,Yy-p.s*2,p.s*4,p.s*4)}
+    else if(k==="mote"){BX.globalAlpha=.35+.35*Math.sin(p.bl);BX.drawImage(SP.mote,X-p.s,Yy-p.s,p.s*2,p.s*2)}
     else{var tilt=Math.cos(p.sp*.8),sy=.3+.7*Math.abs(tilt),rot=p.sp*(k==="c"?.3:.6),cs=Math.cos(rot),sn=Math.sin(rot),nr=p.z>.88;
       var img=nr?(k==="c"?SP.cb[p.ci]:k==="p"?SP.pb[p.ci%3]:SP.mb[p.ci]):k==="c"?(nt?SP.c[p.ci]:SP.cd[p.ci]):k==="p"?(nt?SP.pn:SP.p)[p.ci%3]:(nt?SP.mn:SP.m)[p.ci];
       BX.globalAlpha=nr?(nt?.35:.55):(nt?(k==="c"?.7:.8):.92)*(.6+.4*p.z)+(k==="c"&&!nt?Math.pow(Math.abs(tilt),12)*.4:0);
-      var S2=nr?p.s*1.9:p.s;BX.setTransform(NBD*cs,NBD*sn,-NBD*sn*sy,NBD*cs*sy,NBD*X,NBD*Yy);BX.drawImage(img,-S2,-S2,S2*2,S2*2);BX.setTransform(NBD,0,0,NBD,0,0)}}
-  BX.globalAlpha=1}
+      var S2=nr?p.s*1.9:p.s;BX.setTransform(NBD*cs,NBD*sn,-NBD*sn*sy,NBD*cs*sy,NBD*X,NBD*Yy);BX.drawImage(img,-S2,-S2,S2*2,S2*2)}
+  BX.setTransform(NBD,0,0,NBD,0,0);BX.globalAlpha=1}
 
 /* ---- 表紙：4冊のノートの扉（見本 v3 と同じ形）。中身は毎朝の本物（開催中の数と写真・街の数・品物の数・これから開く店の数） ---- */
 var DOOR={
