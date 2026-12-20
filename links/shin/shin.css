@@ -1762,3 +1762,4 @@ html.k6 .krw .k9dt b{font:300 24px/1 "Helvetica Neue",Inter,system-ui;letter-spa
 html.k6 .krw .k9dt small{font:700 11px/1 system-ui;color:#fff;opacity:.92}
 html.k6 .krw .kin{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
 html.k6 .krw .ktx>b,html.k6 .nxmgc>b{word-break:keep-all;overflow-wrap:anywhere}
+/* 12/20 17時 手本：開店の行の題（ベルコのペットセレモニー …）が2行で切れていた → B は題を全部出す（ホームの「もうすぐ開くお店」も） */html.k6 .ktx b,html.k6 .nxmgc b,html.k6 .kch summary .ktx>b{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important;text-overflow:clip!important}
