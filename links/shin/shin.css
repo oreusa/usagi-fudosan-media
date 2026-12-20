@@ -1750,3 +1750,6 @@ html.k6 .cd>.dt{white-space:normal!important;line-height:1.45!important}
 html.k6 .cd>.dt span,html.k6 .cd>.dt b{display:block}
 html.k6 #rk button{padding-left:14px!important;padding-right:14px!important}
 html.k6 .sab small{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35!important}
+/* 12/20 14:24 手本：関東 /odekake の題が3行で「…」・「2026」が「202／6」で割れた → B の題は行数で切らない・数字のかたまりは折らない */
+html.k6 .cd>h4{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
+.nw{white-space:nowrap}
