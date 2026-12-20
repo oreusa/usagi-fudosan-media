@@ -497,7 +497,8 @@ MIMAWARI = [
     ("検索の帳面（汐）", _mx(r.get("day", "") for r in _ks), 2, "Drive「検索の帳面」と「燈への報告」の【汐】の行を読む。ログアウトなら、オーナーに Search Console へのログインを1行で頼む"),
     ("楽天ROOMの数字", _mx(r.get("day", "") for r in rm), 1, "tools/room/kazu.py と stats/room-fail.txt を見る"),
     ("担当の出来の写し", _mx(r.get("day", "") for r in tantou.get("rows", [])), 2, "朝の回が stats/tantou.json に1行足す"),
-    ("やった手の帳面", _mx(y.get("day", "") for y in load(S("yatta.json"), {}).get("rows", [])), 2, "月が2日、指令の手を1つもやっていない。きょうの1つをやって1行足す"),
+    # 12/20 日曜の会議でやめた（12/08 から誰も書かず警報だけ。やった手は kanri/teiki/kaizen-loop.md に一本化）
+    # ("やった手の帳面", _mx(y.get("day", "") for y in load(S("yatta.json"), {}).get("rows", [])), 2, "月が2日、指令の手を1つもやっていない。きょうの1つをやって1行足す"),
     ("きょうのリールの台本", _mx(f[:10] for f in os.listdir(os.path.join(ROOT, "ig", "reels")) if re.match(r"\d{4}-\d\d-\d\d\.json$", f)), 0, "ig/reels/きょう.json が無い＝きょうのリールが出ない。朝の回 A2 のとおり、いま絵本の型で1本書いて main に入れる（前の日の朝の回が書くはずだった）"),
     ("関東のきょうの予定表（燈）", (today.isoformat() if _akari("schedule/" + today.isoformat() + ".json") is not None else (today - timedelta(days=1)).isoformat()) if _ag is not None else None, 0, "akari schedule/きょう.json が無い＝関東の投稿が出ない。燈の夜の回（22:11）が書けていない。連絡帳に1行書き、docs/nightly-prompt.md のとおり月が書く"),
     # 11/16 オーナー「ふたつともお出かけがない」「他にもそんなのがないか」→ 見回りに入っていなかった毎日の仕事を足した
