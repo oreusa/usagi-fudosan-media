@@ -34,6 +34,24 @@
  },
  {
   "date": "2026-12-21",
+  "slot": "s1",
+  "time": "07:35",
+  "type": "dekiru",
+  "threads_text": "大阪市・【針中野駅から徒歩1分に、「ホットマシンピラティス」が1月4日（月）にリニューアルオープンします。\nの好立地。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "ホットマシンピラティス（大阪市・【針中野駅から徒歩1分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270104-d8d8b5?f=th-dekiru-1221s1"
+  ],
+  "x_text": "大阪に「ホットマシンピラティス」が1/4（月）リニューアルオープン\nの好立地\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "ホットマシンピラティスのお知らせです（12/21時点）\nhttps://prtimes.jp/main/html/rd/p/000000226.000036736.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270104-d8d8b5?f=x-sokuhou-1221s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1221-1.jpg",
+  "image_alt": "大阪市・【針中野駅から徒歩1分に、「ホットマシンピラティス」が1月4日（月）にリニューアルオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-21",
   "slot": "S1",
   "time": "08:00",
   "type": "odekake",
