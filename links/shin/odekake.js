@@ -22,6 +22,7 @@ function nx(x){if(!/^\d{4}-\d\d-\d\d(,\d{4}-\d\d-\d\d)*$/.test(x.dy||""))return 
 function wdj(d){return "日月火水木金土".charAt(new Date(d+"T00:00:00Z").getUTCDay())}
 function lt(x){if(x.sh==="休みの日"&&nx(x)){var n0=diff(TD,nx(x));return '<span class="lt">'+(n0<=1?"次はあした":"次は"+md(nx(x)))+'</span>'}if(x.sh)return '<span class="lt sh">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あしたから":n+"日後から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';return '<span class="lt now">開催中</span>'}
+/* 12/20 owner「やって」（カードに市と時間）：市は府県のあとの市区町村まで・時間は最初の「10:00〜17:00」の形だけ短く */function city(x){if(!x.a||x.a===x.v)return "";var a=x.a.replace(/\s/g,"");if(x.p&&a.indexOf(x.p)===0&&/^[都道府県]/.test(a.slice(x.p.length)))a=a.slice(x.p.length+1);var m=/^(.{1,6}?郡)?(.{1,5}?市|.{1,5}?[区町村])/.exec(a);return m?m[2]:""}function hm(x){var m=/(\d{1,2}:\d{2})\s*[-〜~～]\s*(\d{1,2}:\d{2})/.exec(x.h||"");return m?m[1]+"〜"+m[2]:""}
 function when(x){if(x.dy&&/^\d{4}-/.test(x.dy)){var A=x.dy.split(","),L=A.filter(function(d){return d>=TD});if(L.length&&L.length<=6&&A[A.length-1]===x.e)return L.map(md).join("・")+"のみ"}return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
 var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",w:Q.get("w")||"now",g:Q.get("g")||"",n:24};
 if(REM&&!Q.get("p")){try{var _rp=localStorage.getItem(PK);if(_rp&&PREF.indexOf(_rp)>=0)S.p=_rp}catch(e){}}
@@ -70,7 +71,7 @@ function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+(s.z
   var fr=$(".fr",sv);fr.style.background=x.th?avg(x.th):"#111";fr.innerHTML=x.im?'<img class="bg" src="'+img(x)+'" alt="" aria-hidden="true"><img class="fg" src="'+img(x)+'" alt="" decoding="async">':tile(x);
   var fg=$(".fg",fr);if(fg){if(fg.complete)fg.classList.add("ok");else fg.onload=function(){fg.classList.add("ok")}}
   for(var k=1;k<=2;k++){var nq=s.l[svI+k];if(nq&&nq.im){var pi=new Image();pi.src=img(nq)}}
-  $(".tx",sv).innerHTML='<span class="tag" style="--gc:'+x.g[1]+'">'+x.g[3]+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.hk||x.v||x.a)+'　'+when(x)+'</p><button data-i="'+x.i+'">くわしく見る</button>';
+  $(".tx",sv).innerHTML='<span class="tag" style="--gc:'+x.g[1]+'">'+x.g[3]+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.hk||x.v||x.a)+(city(x)&&(x.hk||x.v||x.a||"").indexOf(city(x))<0?'・'+esc(city(x)):'')+'<br>'+when(x)+(hm(x)?'　'+hm(x):'')+'</p><button data-i="'+x.i+'">くわしく見る</button>';
   try{var se=JSON.parse(localStorage.getItem("hx_seen")||"{}");se[x.t]=TD;localStorage.setItem("hx_seen",JSON.stringify(se))}catch(e){}
   if(svA)svA.cancel();var b=$$(".bars b",sv)[svI];svA=b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:5200,fill:"forwards"});svA.onfinish=function(){svGo(1)}}
 function svGo(d){var n=svI+d;if(n<0){if(svS>0){svGrp(-1);return}n=0}if(n>=ST[svS].l.length){if(svS<ST.length-1){svGrp(1);return}svClose();return}svI=n;svShow()}
@@ -82,7 +83,8 @@ function svOpen(i){if(sv.parentNode!==document.body)document.body.appendChild(sv
 function svClose(){if(svA)svA.cancel();sv.classList.remove("op");document.body.style.overflow=""}
 $("#st").addEventListener("click",function(e){var b=e.target.closest("button");if(b)svOpen(+b.dataset.s)});
 $(".tp.l",sv).onclick=function(){svGo(-1)};$(".tp.r",sv).onclick=function(){svGo(1)};$(".hd button",sv).onclick=svClose;addEventListener("keydown",function(e){if(!sv.classList.contains("op"))return;if(e.key==="Escape")svClose();else if(e.key==="ArrowRight")svGo(1);else if(e.key==="ArrowLeft")svGo(-1)});
-$(".tx",sv).addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){svClose();openItem(BYI[b.dataset.i])}});
+/* 12/20 owner「やって」（戻った時の位置）：ストーリーから「くわしく見る」を開いて閉じたら、同じ輪の同じ1枚に戻る */var svBk=null;$(".tx",sv).addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){svBk={s:svS,i:svI};svClose();openItem(BYI[b.dataset.i])}});
+(function(){var shE=document.getElementById("sh");if(!shE||!window.MutationObserver)return;new MutationObserver(function(){if(!svBk||shE.classList.contains("op"))return;var k=svBk;svBk=null;if(sv.parentNode!==document.body)document.body.appendChild(sv);svS=k.s;svI=Math.min(k.i,ST[k.s].l.length-1);sv.classList.add("op");document.body.style.overflow="hidden";svShow()}).observe(shE,{attributes:true,attributeFilter:["class"]})})();
 var sy0=null,sx0=null,svT=0;sv.addEventListener("touchstart",function(e){sy0=e.touches[0].clientY;sx0=e.touches[0].clientX;svT=Date.now();if(svA)svA.pause()},{passive:true});
 sv.addEventListener("touchend",function(e){var t=e.changedTouches[0],dy=t.clientY-(sy0||0),dx=t.clientX-(sx0||0);if(dy>90&&Math.abs(dy)>Math.abs(dx))svClose();else if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))svGrp(dx<0?1:-1);else if(svA)svA.play()},{passive:true});
 
@@ -122,7 +124,7 @@ function tenko(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(
  if(t>=a&&t<b||t+1440<b)return '<b class="lit on">いま点灯中・'+bh+'まで</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
 function card(x){if(cache[x.i])return cache[x.i];
   var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+'</div>'+
-   '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'</span>'+lt(x)+'</div><h4>'+esc(x.t)+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+tenko(x)+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
+   '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+(city(x)?'・'+esc(city(x)):'')+'</span>'+lt(x)+'</div><h4>'+esc(x.t)+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+tenko(x)+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+(hm(x)&&!tenko(x)?'<span class="tm">'+hm(x)+'</span>':'')+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[x.i]=a}
 var grid=$("#grid"),first=true;
@@ -149,6 +151,8 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   first=false}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=24;go(false)}});
 sync();go(false);
+/* 12/20 owner「やって」（戻った時の位置）：1件のページへ行って戻ると「もっと見る」の分が消えて一番上に戻っていた → 件数とスクロールを覚えて戻す（同じ絞り込みの時だけ） */(function(){var BK="tn_odk_bk:"+location.pathname;try{var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],b=JSON.parse(sessionStorage.getItem(BK)||"null");if(b&&b.q===location.search&&(!nv||nv.type==="back_forward")){if(b.n>S.n){S.n=b.n;go(false)}if("scrollRestoration" in history)history.scrollRestoration="manual";requestAnimationFrame(function(){scrollTo(0,b.y)})}}catch(e){}
+  addEventListener("pagehide",function(){try{sessionStorage.setItem(BK,JSON.stringify({q:location.search,n:S.n,y:scrollY}))}catch(e){}})})();
 /* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 function lit(e){var c=e.target.closest&&e.target.closest(".cd");if(!c)return;var r=$(".im",c).getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)+"px");c.style.setProperty("--y",(e.clientY-r.top)+"px");c.classList.add("lit");clearTimeout(c._t);c._t=setTimeout(function(){c.classList.remove("lit")},700)}
 grid.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")lit(e)});
