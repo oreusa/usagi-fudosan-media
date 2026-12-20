@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-21",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "JR北陸本線の滋賀県内9駅、1位の長浜は1日3,893人が乗車。2位の田村の約3.7倍でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "7a09f324392d2427",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "なんば・戎橋筋に、動物とふれあえる「アニタッチ OSAKA なんば」がきょう12/21（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "252e1a4a121d88cb",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "京都駅ビルの駅前広場のクリスマスツリーは、12月25日（金）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "01e37ae6939e90ea",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "姫路駅前から姫路城まで、約51万球の「あたら夜」は1月11日（月・祝）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "f0b41325e7fad4e4",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "京都・木屋町に「冷麺 to カルビ」がきょう12/21（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "02882dc0fd267f6c",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "姫路・大手前通りの「あたら夜」、約51万球の光が姫路駅前から姫路城まで",
+   "bad": [],
+   "warn": [],
+   "digest": "52f6f8ca4b9995ce",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "なんばに、動物とふれあえる「アニタッチ OSAKA なんば」が、きょう12月21日（月）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "f9d15da6df15222b",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "梅田・ルクア イーレ2階に「ESTHER BUNNY×My Melody POPUP STORE」が12/25（金）から",
+   "bad": [],
+   "warn": [],
+   "digest": "dfd7d1bcf036ed86",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "京都・木屋町に、ソウルの冷麺とカルビの店「冷麺 to カルビ」が、きょう12月21日（月）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "c5fe048e6b700579",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "大阪・中之島の「OSAKA光のルネサンス」、中央公会堂のプロジェクションマッピングと光のマルシェは12月25日（金）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "9015c86980c09104",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "梅田のルクア イーレ2階に、「ESTHER BUNNY×My Melody POPUP STORE」が12月25日（金）",
+   "bad": [],
+   "warn": [],
+   "digest": "9fa1fac070f857d8",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "梅田・ルクア サウス13階に、スクウェア・エニックスの公式グッズ店「SQUARE ENIX NEXUS」が12/23（水",
+   "bad": [],
+   "warn": [],
+   "digest": "a57eb6527c28a873",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "長浜市南呉服町の商業地、1㎡12万円。1年前と同じ値段でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "cdc8b6e2db3f3edf",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "東梅田・堂山町に「横浜家系ラーメン 一新家」がきょう12/21（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "dbf931570422b6f5",
+   "x": true,
+   "th": false
+  }
+ }
+}
