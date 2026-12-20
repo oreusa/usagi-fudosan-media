@@ -1756,3 +1756,9 @@ html.k6 .cd>h4{-webkit-line-clamp:unset!important;line-clamp:none!important;disp
 /* 12/20 16:33 手本：計器の数と下の一覧の数が違う時は「載せている〇」を小さく添える */
 html.k6 .k6num small.k9ln{display:block;font:500 11px/1.35 system-ui;color:#5d6b84;margin-top:3px;white-space:nowrap}html.nt.k6 .k6num small.k9ln{color:#aebbd4}
 .k8cov .sub+.sub{margin-top:2px}
+/* 12/20 手本③④：写真の無い店は日付の札・説明は短い1文を2行まで出す（B） */
+html.k6 .krw .k9dt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(135deg,var(--pc2,#a77bf0),var(--pc,#8656D9))!important;color:#fff;border-radius:16px!important}
+html.k6 .krw .k9dt b{font:300 24px/1 "Helvetica Neue",Inter,system-ui;letter-spacing:-.03em;color:#fff}
+html.k6 .krw .k9dt small{font:700 11px/1 system-ui;color:#fff;opacity:.92}
+html.k6 .krw .kin{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
+html.k6 .krw .ktx>b,html.k6 .nxmgc>b{word-break:keep-all;overflow-wrap:anywhere}
