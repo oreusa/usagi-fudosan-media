@@ -1677,3 +1677,60 @@ html.k6 .sods>.sod.nxka h3,html.k6 .sods>.sod.nxka .son,html.k6 .sods>.sod.nxka 
 html.k6 .sods>.sod.nxka h3{margin-top:auto!important}
 html.k6 .sods>.sod.nxka .son i{background:#14936F!important}
 html.k6 .sods>.sod.nxka .sol{border-top-color:#0d4a3622!important}
+/* ===== 12/20 11:33 owner「改善点は？」「早く・動作も」→ 改善6つ＋押した時だけの動き（決まり kaizen-1219/README-k7.md・動き比べ B の html.k6 だけ）。下へ進むと浮かぶ動きは入れない ===== */
+/* 動作1：ページを移る時（@view-transition は shin.js が B の時だけ入れる）。上の帯と下のメニューは動かさない */
+::view-transition-old(root){animation:k7out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:k7in .32s cubic-bezier(.2,.9,.25,1) both}
+@keyframes k7out{to{opacity:0;transform:translateX(-18px) scale(.985)}}
+@keyframes k7in{from{opacity:0;transform:translateX(22px) scale(.985)}}
+html.k6 #nav,html.k6 header.top{view-transition-name:k7bar}
+::view-transition-group(k7bar){animation:none}
+/* 動作2：押した時はどのカードも少し沈む＋指の所から光 */
+html.k6 .cd,html.k6 .krw,html.k6 .nxk,html.k6 .nxdc,html.k6 .pbr,html.k6 #rk button,html.k6 .kd,html.k6 .fc,html.k6 .nxmgc,html.k6 #sellc{transition:transform .18s cubic-bezier(.2,.9,.25,1)}
+html.k6 .cd:active,html.k6 .krw:active,html.k6 .nxk:active,html.k6 .nxdc:active,html.k6 .pbr:active,html.k6 #rk button:active,html.k6 .kd:active,html.k6 .fc:active,html.k6 .nxmgc:active,html.k6 #sellc:active{transform:scale(.97)}
+.k7rip{position:absolute;z-index:5;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffffffd0,#fff0 70%);animation:k7rip .55s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes k7rip{to{transform:scale(26);opacity:0}}
+/* 動作3：絞り込みを替えた時だけ一覧がすっと入れ替わる */
+.k7sw{animation:k7sw .28s cubic-bezier(.2,.9,.25,1)}
+@keyframes k7sw{from{opacity:.25;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.k7sw,.k7rip{animation:none}}
+/* 改善1・6：絵の表紙（家と土地・おかいもの）。絵は shin.js が --ie/--ien/--ka/--kan に入れる（夜は暗い版） */
+.k7cover{position:relative;aspect-ratio:3/2;margin:6px 0 14px;border-radius:24px;overflow:hidden;background-color:#e8efff;background-position:center;background-size:cover;background-repeat:no-repeat;background-image:var(--ie);box-shadow:0 18px 40px -22px var(--pc),0 0 0 1px #ffffffb0 inset}
+html.nt .k7cover{background-image:var(--ien);background-color:#141d33}
+.k6still{background-image:var(--ka)}html.nt .k6still{background-image:var(--kan);background-color:#132b25}
+/* 改善2：おでかけの頭をすっきり（府県の列と「写真で見る」「一覧を絞る」を外す・地域は絞り込みの列で選ぶ） */
+html.k6od #bar>.seg,html.k6od .knlb,html.k6od .knlb2{display:none!important}
+/* 改善3：頭より下もホームと同じ形 */
+html.k6 .cd{overflow:hidden;background:#ffffffd9!important}
+html.k6 .cd .im{border-radius:16px!important;overflow:hidden;margin:6px 6px 0!important}
+html.k6 .cd h4{font-weight:700!important;font-size:15px!important;line-height:1.35!important}
+html.k6 .cd .hk{display:none!important}
+html.k6 .cd .dt{font:600 12.5px/1.3 system-ui!important;color:var(--pc)!important}
+html.k6 .krw{border-radius:20px!important;background:#ffffffd9!important;box-shadow:0 14px 30px -16px #0b1c3a40,0 0 0 1px #ffffffa0 inset!important;margin:0 0 10px!important;padding:10px!important;border:0!important}
+html.k6 .krw .kth{border-radius:16px!important;overflow:hidden;width:76px!important;height:76px!important;flex:none}
+html.k6 .krw .kin{display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html.k6 #rk button{border-radius:18px!important;background:#ffffffd9!important;box-shadow:0 10px 24px -16px #0b1c3a40,0 0 0 1px #ffffffa0 inset!important;margin:0 0 8px!important;border:0!important}
+html.k6 #rk em{font:200 26px/1 "Helvetica Neue",Inter,system-ui!important;color:var(--pc)!important;font-style:normal;min-width:28px}
+html.k6 #rk strong{font:300 20px/1 "Helvetica Neue",Inter,system-ui!important;letter-spacing:-.02em}
+html.nt.k6 .cd,html.nt.k6 .krw,html.nt.k6 #rk button{background:#ffffff12!important;box-shadow:0 0 0 1px #ffffff1c inset!important}
+/* 改善4：開店の頭（日付は細い大きな数字・選んだ日は紫の玉・今週オープンは白い板に紫の字） */
+html.k6kt .kcal .kd{border-radius:18px!important;border:0!important;background:#ffffffb8!important;box-shadow:0 0 0 1px #ffffffd0 inset!important}
+html.k6kt .kcal .kd b{font:200 26px/1.05 "Helvetica Neue",Inter,system-ui!important;letter-spacing:-.03em}
+html.k6kt .kcal .kd[aria-pressed=true]{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important}
+html.k6kt .kcal .kd[aria-pressed=true] *{color:#fff!important}
+html.k6 #kmr a.wk{background:#ffffffb0!important;color:var(--pc)!important;font-size:14px!important;padding:11px 16px!important;box-shadow:0 0 0 1px #ffffffd0 inset!important}
+html.nt.k6kt .kcal .kd{background:#ffffff14!important}html.nt.k6 #kmr a.wk{background:#ffffff14!important}
+/* 改善5：ホームの「開店閉店」の板はお店の正面の絵（字の多い看板写真をやめる） */
+html.k6 .sods>.sod.nxkd>img,html.k6 .sods>.sod.nxkd>.nxov,html.k6 .sods>.sod.nxkd>.sog,html.k6 .sods>.sod.nxkd::before{display:none!important}
+html.k6 .sods>.sod.nxkd{background:#efe8ff!important;box-shadow:0 18px 40px -20px #8656D9,0 0 0 1px #ffffffb0 inset!important}
+html.k6 .sods>.sod.nxkd .k7kt{position:absolute;left:0;right:0;top:22%;height:44%;background-image:var(--kt);background-position:center 0;background-size:auto 100%;background-repeat:no-repeat;z-index:0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
+html.nt.k6 .sods>.sod.nxkd .k7kt{background-image:var(--ktn)}
+html.k6 .sods>.sod.nxkd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#efe8ff00,#efe8ff 38%);z-index:1;pointer-events:none}
+html.k6 .sods>.sod.nxkd h3,html.k6 .sods>.sod.nxkd .son,html.k6 .sods>.sod.nxkd .sol{color:#2a1a4a!important;text-shadow:none!important;position:relative;z-index:2}
+html.k6 .sods>.sod.nxkd h3{margin-top:auto!important}
+html.k6 .sods>.sod.nxkd .sol{border-top-color:#2a1a4a22!important}
+html.nt.k6 .sods>.sod.nxkd{background:#1d1536!important}html.nt.k6 .sods>.sod.nxkd::after{background:linear-gradient(#1d153600,#1d1536 38%)}
+html.nt.k6 .sods>.sod.nxkd h3,html.nt.k6 .sods>.sod.nxkd .son,html.nt.k6 .sods>.sod.nxkd .sol{color:#efe8ff!important}
+/* 改善6：夜のおかいものの板 */
+html.nt.k6 .sods>.sod.nxka{background:#132b25!important}html.nt.k6 .sods>.sod.nxka::after{background:linear-gradient(#132b2500,#132b25 38%)!important}
+html.nt.k6 .sods>.sod.nxka h3,html.nt.k6 .sods>.sod.nxka .son,html.nt.k6 .sods>.sod.nxka .sol{color:#dff7ec!important}
