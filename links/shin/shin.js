@@ -414,3 +414,12 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
   /* 絞り込みを替えた時だけ、一覧がすっと入れ替わる */
   D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".seg button,.chip,.nxmt button,.kd,#kmr button");if(!b)return;setTimeout(function(){$$("#grid,#list,.kgp,.kg,#rk,.nxg").forEach(function(l){l.classList.remove("k7sw");void l.offsetWidth;l.classList.add("k7sw")})},30)});
 }catch(e){}})();
+
+/* 12/20 16:35 手本⑤（owner「完全に直して本番にだせ」）：「アマガサキダウンタウ／ン」「ローソン S久里浜医療センター／店」とカナや1字が次の行に落ちた → B の開店の行・ホームの写真の列の題を字の種類の境だけで折る（wb）＋最後の1〜2字だけ落ちる時は字を少し詰めて1行に */
+(function(){var D=document,H=D.documentElement;if(!H.classList.contains("k6"))return;
+  function kd(c){var o=c.charCodeAt(0);return o>=0x3040&&o<=0x309f?"h":(o>=0x30a0&&o<=0x30ff)||c==="ー"?"k":o>=0x4e00&&o<=0x9fff?"c":/[\s　・]/.test(c)?"s":/[（(]/.test(c)?"o":"a"}
+  function wb(e){var t=e.textContent;if(e.childElementCount||!t||t.length<6)return;var out=[],pv="";for(var i=0;i<t.length;i++){var c=t[i],k=kd(c);if(out.length&&pv!=="s"&&k!=="s"&&k!==pv&&(k==="o"||(pv==="h"&&k!=="h")||((k==="a")!==(pv==="a")&&!/\d/.test(c))))out.push("\u200b");out.push(c);if(k==="s")out.push("\u200b");pv=k}var j=out.join(""),z=j.lastIndexOf("\u200b");if(z>0&&j.slice(z+1).replace(/[\s　]/g,"").length<=2)j=j.slice(0,z)+j.slice(z+1);e.textContent=j}
+  function lastDrop(e){var n=e.firstChild;if(!n||n.nodeType!==3)return false;var t=n.data.replace(/\u200b+$/,""),L=t.length;if(L<4)return false;var r=D.createRange();r.setStart(n,L-1);r.setEnd(n,L);var a=r.getBoundingClientRect();var b=0;for(var i=L-1;i>=0;i--){r.setStart(n,i);r.setEnd(n,i+1);var q=r.getBoundingClientRect();if(q.height&&q.top<a.top-2){b=L-1-i;break}}return b>0&&b<=2}
+  function fit(e){if(e.dataset.k9)return;e.dataset.k9=1;wb(e);var st=[[-.02,1],[-.04,.96],[-.05,.92]];for(var i=0;i<st.length&&lastDrop(e);i++){e.style.letterSpacing=st[i][0]+"em";e.style.fontSize=st[i][1]===1?"":(st[i][1]*100)+"%"}if(lastDrop(e)){e.style.letterSpacing="";e.style.fontSize=""}}
+  var Q=".krw .ktx>b,.nxmgc>b,.kch summary .ktx>b",tm=0;function run(){tm=0;[].forEach.call(D.querySelectorAll(Q),function(e){if(e.offsetParent)fit(e)})}
+  function later(){if(!tm)tm=setTimeout(run,120)}new MutationObserver(later).observe(D.documentElement,{childList:true,subtree:true});addEventListener("load",later);later()})();
