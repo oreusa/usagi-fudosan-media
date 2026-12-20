@@ -377,7 +377,7 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 (function(){try{if(location.pathname.split("/").filter(Boolean).length<2)return;var r=new URL(document.referrer);if(r.origin!==location.origin||!r.search)return;var rp=r.pathname.replace(/^\/shin\//,"/").replace(/\.html$/,"");var f=function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.indexOf("?")<0&&h.replace(/\.html$/,"")===rp)a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();addEventListener("load",f);setTimeout(f,1500)}catch(e){}})();
 
 /* 12/20 owner「お出かけ・不動産・お買い物・その他も統一できる所はする」「お買い物だけ表紙ないけど、なんかお洒落なのないの？」（README-k6）
-   ＋11:33「改善点は？」「早く・動作も」（README-k7：家と土地と開店の絵・夜は暗い版・押した時だけの動き・ページを移る動き）
+   ＋11:33「改善点は？」「早く・動作も」（README-k7：押した時だけの動き・ページを移る動き）＋13:42「イラスト手抜き」「字が切れてる」（README-k8：絵をやめ本物の写真と何の数か分かる字）
    → 動き比べの B（tn_ab5=1・sora.js の AB5 と同じ決め方）だけ html.k6。?mr=1/0 はこの回（タブ）のあいだ覚えて、サブページへ移っても組が変わらない。動きは押した時と数え上げ1回だけ */
 (function(){try{var D=document,H=D.documentElement,a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q){a5=q[1];try{sessionStorage.setItem("tn_mr",a5)}catch(_){}}else{var sm=null;try{sm=sessionStorage.getItem("tn_mr")}catch(_){}if(sm==="0"||sm==="1")a5=sm}
   if(a5!=="1"||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
@@ -386,16 +386,15 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
   /* ページを移る時の動き（B だけ・対応しない端末は今のまま） */var vt=D.createElement("style");vt.textContent="@view-transition{navigation:auto}";D.head.appendChild(vt);
   var $=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
   function count(el,to){var s=performance.now();(function f(k){var p=Math.min(1,(k-s)/1000),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString("ja-JP");if(p<1)requestAnimationFrame(f)})(s)}
-  /* 絵：/shin/<名前>.svg の値札 {{RATE}} に率を入れる（無い日は値札 g#k6tag ごと外す）→ CSS の変数（--ka 等）へ */
-  function art(name,v,r){fetch("/shin/"+name+".svg?v=2").then(function(x){return x.text()}).then(function(t){t=r?t.replace("{{RATE}}",r):t.replace(/<g id="k6tag"[\s\S]*?<\/g>/,"");H.style.setProperty(v,'url("data:image/svg+xml,'+encodeURIComponent(t)+'")')}).catch(function(){})}
-  /* おかいものの値札：okai-shin.json で 30日でいちばん安い・前より3%以上下がった品の最大（kau.js の drop と同じ） */
-  var kaDone=0;function kaArt(){if(kaDone)return;kaDone=1;var S=window.SHIN||{},dd=S.data||{},url=dd.live||(/^kanto\./.test(location.host)?"/okai-shin.json":"https://kanto.townnote.app/okai-shin.json");
-    function rate(cats){var md=0;(cats||[]).forEach(function(c){(c.o||[]).forEach(function(o){var h=o.h;if(!h||h.length<5)return;var mx=Math.max.apply(null,h),mn=Math.min.apply(null,h);if(o.p<=mn&&mx>=o.p*1.03)md=Math.max(md,Math.round((1-o.p/mx)*100))})});return md}
-    function go(r){var t=r>0?"\u2212"+r+"%":"";art("kau-art","--ka",t);art("kau-art-n","--kan",t)}
-    if(dd.cats)go(rate(dd.cats));else fetch(url).then(function(x){return x.json()}).then(function(j){go(rate(j.cats))}).catch(function(){go(0)})}
-  function still(){var d=D.createElement("div");d.className="k6still";d.setAttribute("aria-hidden","true");kaArt();return d}
-  /* 家と土地の値札：順位の1位の街の率（#rk の1番目） */
-  var ieDone=0;function ieArt(){if(ieDone)return true;var s=$("#rk button strong")||$("#rk strong");if(!s)return false;ieDone=1;var t=(s.textContent||"").replace(/\s/g,"");t=/^[+\-−]?\d+(\.\d+)?%$/.test(t)?t.replace("-","\u2212"):"";art("ie-art","--ie",t);art("ie-art-n","--ien",t);return true}
+  var src=function(i){return i?(i.currentSrc||i.getAttribute("src")||""):""},tx=function(e){return e?(e.textContent||"").replace(/[\u200b]/g,"").trim():""},esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  /* 12/20 13:42 owner「イラスト手抜き」「意味わからない」→ 絵をやめ、本物の写真＋何の数か分かる字（README-k8） */
+  /* おかいもの：いま一番値下がりした品（いま値下がり中の1枚目）の写真と値段 */
+  function kaCov(h){var c=$(".nxdc");if(!c)return false;var pr=tx($("small strong",c)),per=tx($("small",c)).replace(pr,"").trim(),dr=tx($(".nxdr",c)).replace(/[\u2212-]/,""),nm=tx($("b",c));if(!nm||!pr)return false;
+    var a=D.createElement("a");a.className="k8cov ka";a.href="#dpx";a.innerHTML='<span class="ph"><img alt="" src="'+esc(src($("img",c)))+'"></span><span class="tx"><span class="lb">いま一番値下がりした品</span><span class="nm">'+esc(nm)+'</span><span class="big"><b>'+esc(pr.replace(/円/,""))+'</b><span>円<br>'+esc(per)+'</span></span>'+(dr?'<span class="dn">↓ '+esc(dr)+' 安い</span>':"")+'<span class="sub">30日でいちばん安い値段・送料込み</span></span>';h.after(a);return true}
+  /* 家と土地：地価がいちばん上がった街（順位の1位）と、その府県の街の写真 */
+  function ieCov(h){var b=$("#rk li button");if(!b||!$(".tn b",b))return false;var nm=tx($(".tn b",b)),sub=tx($(".tn small",b)),up=tx($("strong",b)),pf=sub.split("・")[0];
+    var pi=$('.pbr[data-p="'+pf+'"] img')||$(".pbr img");var cap="",ps=$$("p,small,div,span").filter(function(e){var t=e.textContent;return /^\s*写真：/.test(t)&&/Wikimedia/.test(t)&&t.length<600});if(ps.length){var m=tx(ps[ps.length-1]).match(/写真：\s*([^（(]+)[（(]/);if(m)cap="写真："+m[1].trim()}
+    var a=D.createElement("a");a.className="k8cov ie";a.href="#rk";a.innerHTML='<span class="ph"><img alt="" src="'+esc(src(pi))+'"></span><span class="tx"><span class="lb">地価がいちばん上がった街</span><span class="row"><span class="nm">'+esc(nm)+'</span><span class="big"><b>'+esc(up)+'</b><span>前の年より<br>地価が上がった</span></span></span><span class="sub">'+esc(sub)+'</span></span>'+(cap?'<span class="cap">'+esc(cap)+'</span>':"");h.after(a);return true}
   var tries=0;(function hud(){var hero=$(".hero"),t=hero&&$(".h1t",hero);
     if(kind&&t&&!$(".k6hud",hero)){var n=0,u="",b;
       if(kind==="od"){b=$("p.dl b",hero);n=b?+(b.dataset.n||b.textContent):0;u="件<br>開催中"}
@@ -405,12 +404,9 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
       if(n>0||tries>30){t.style.removeProperty("font-size");setTimeout(function(){t.style.removeProperty("font-size")},400);
         var d=new Date(Date.now()+324e5),h=D.createElement("div");h.className="k6hud";
         h.innerHTML='<div class="k6num"><b>'+(n>0?"0":"")+'</b><span>'+(n>0?u:"")+'</span></div><div class="k6chip"><i></i>'+(d.getUTCMonth()+1)+"/"+d.getUTCDate()+' 更新</div>';t.after(h);if(n>0)count($("b",h),n);
-        if(kind==="ka"){var kh=D.createElement("div");kh.className="k6kahead";kh.appendChild(still());h.after(kh)}
-        if(kind==="ie"){var cv=D.createElement("div");cv.className="k7cover";cv.setAttribute("aria-hidden","true");h.after(cv)}}}
-    var ka=$(".sods .sod.nxka");if(ka&&!$(".k6still",ka))ka.prepend(still());
-    var kd=$(".sods .sod.nxkd");if(kd&&!$(".k7kt",kd)){var ki=D.createElement("i");ki.className="k7kt";ki.setAttribute("aria-hidden","true");kd.prepend(ki);art("kt-art","--kt","");art("kt-art-n","--ktn","")}
-    var ieOk=kind!=="ie"||ieArt();
-    var done=(!kind||$(".k6hud"))&&(kind||(ka&&kd))&&ieOk;if(!done&&++tries<100)setTimeout(hud,100)})();
+}}
+    var hd=$(".k6hud"),cv=!(kind==="ka"||kind==="ie")||!!$(".k8cov");if(hd&&!cv)cv=kind==="ka"?kaCov(hd):ieCov(hd);
+    var done=kind&&hd&&cv;if(!done&&++tries<100)setTimeout(hud,100)})();
   /* 押した時：指の所から光の輪（0.55秒）。沈むのは CSS の :active */
   D.addEventListener("pointerdown",function(e){var c=e.target.closest&&e.target.closest(".cd,.krw,.nxk,.nxdc,.pbr,#rk button,.kd,.fc,#sellc");if(!c)return;var r=c.getBoundingClientRect(),s=D.createElement("span");s.className="k7rip";s.style.left=(e.clientX-r.left)+"px";s.style.top=(e.clientY-r.top)+"px";var cs=getComputedStyle(c);if(cs.position==="static")c.style.position="relative";if(cs.overflow!=="hidden")c.style.overflow="hidden";c.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},600)},{passive:true});
   /* 絞り込みを替えた時だけ、一覧がすっと入れ替わる */
