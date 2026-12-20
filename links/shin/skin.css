@@ -31,7 +31,7 @@ html.nt .skc .nav{background:#1A2132;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)
 .skc .nav .cur::before{content:"";position:absolute;top:5px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
 .skc .nav .mn{flex:0 0 66px;color:#fff;background:#2A251F}
 html.nt .skc .nav .mn{background:#28324A}
-.skc .nav .mn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra,0deg),transparent 0 62%,var(--glow) 80%,#fff 86%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 3.6s linear 3}
+/* 12/20 owner「タッチと動作がラグい」：輪の光を --ra（色の角度）で回すと毎コマ描き直しになり、開いて約11秒は遅いスマホで処理の約7割を使っていた → 光の板を transform で回す（合成だけ・見た目は同じ） */.skc .nav .mn{overflow:hidden;isolation:isolate}.skc .nav .mn::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;background:conic-gradient(transparent 0 62%,var(--glow) 80%,#fff 86%,transparent 94%);animation:mnspin 3.6s linear 3;z-index:0}.skc .nav .mn::after{content:"";position:absolute;inset:1.5px;border-radius:inherit;background:inherit;z-index:0}.skc .nav .mn>*{position:relative;z-index:1}@keyframes mnspin{to{transform:rotate(360deg)}}
 .skc .nav .mn em{display:block;width:18px;height:10px;border-top:1.6px solid #fff;border-bottom:1.6px solid #fff;position:relative}
 .skc .nav .mn em::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.6px;margin-top:-.8px;background:#fff}
 .skc .nav .tap svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
