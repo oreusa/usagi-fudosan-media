@@ -118,9 +118,9 @@ html.nt .skc #logo,html.nt .skc img[src*="logo-s"]{filter:brightness(1.12) drop-
 .skc html.mr #nav a.cur svg{filter:drop-shadow(0 0 6px #9cc2ff)}
 ::view-transition-old(root){animation:k7out .22s cubic-bezier(.4,0,1,1) both}
 ::view-transition-new(root){animation:k7in .32s cubic-bezier(.2,.9,.25,1) both}
-.skc html.k6 #nav,.skc html.k6 header.top{view-transition-name:k7bar}
-::view-transition-group(k7bar){animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+.skc .sh .pn,.skc .mu .pn{max-width:min(760px,100vw)}
+.skc .sh .bk,.skc .mu .bk{max-width:100vw}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes k7in{from{opacity:0;transform:translateX(22px) scale(.985)}}
 @keyframes k7out{to{opacity:0;transform:translateX(-18px) scale(.985)}}
