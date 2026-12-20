@@ -260,7 +260,7 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?
     KC.sp={cb:bl(cr),pb:bl(pe),mb:bl(mo),c:cr,cd:crd,p:pe,pn:dk(pe),m:mo,mn:dk(mo),ho:glowDot(40,"#CFF27A"),mote:glowDot(20,"#FFF6D8"),sd:softDot(32),sb:fl(softDot(64),"blur(3px)")}}
   var P=[],SZ={sn:[1.1,3.4],c:[3.2,5.5],p:[3,4],m:[4,5],ho:[3.5,4],mote:[1.5,2.5]},VV={f:6,f2:4,sn:14,c:11,p:10,m:12,ho:0,mote:-2.5};
   Z.parts.forEach(function(q){var kd=q[0],per=q[1]*(kd==="f"||kd==="f2"?.8:.55);if(kd==="ho"&&!nt)return;if(kd==="mote"&&nt)return;
-    var n=Math.round(w*h/per*.6);for(var i=0;i<n;i++){var z=r(),s2=SZ[kd];P.push({x:r()*w,y:kd==="ho"?h*(.5+r()*.35):r()*h,z:z,kind:kd,s:s2?s2[0]+z*s2[1]:.4+z*.9,v:VV[kd]*(.6+z),sp:r()*6.28,ss:(r()-.5)*1.6,ph:r()*6.28,ci:r()*5|0,bl:r()*6.28})}});
+    var n=Math.round(w*h/per*.28);/* 12/20 手本N：粒を半分以下に */for(var i=0;i<n;i++){var z=r(),s2=SZ[kd];P.push({x:r()*w,y:kd==="ho"?h*(.5+r()*.35):r()*h,z:z,kind:kd,s:s2?s2[0]+z*s2[1]:.4+z*.9,v:VV[kd]*(.6+z),sp:r()*6.28,ss:(r()-.5)*1.6,ph:r()*6.28,ci:r()*5|0,bl:r()*6.28})}});
   return KC[key]={sky:sky,ci:ci,far:far,near:near,SP:KC.sp,P:P,t:0,sea:SC.sea,G:SC.sea?scGlints(nt?90:160):null}}
 /* 傾き・マウスで景色が少しずれる（奥ほど動かない） */
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
@@ -291,7 +291,7 @@ function cPut(ck,Y){if(!window.caches||!Y.sky.toBlob)return;try{caches.open(CN).
 function tick(ms){raf=0;if(!KS)return;var s=ms/1000;
   /* 空が見えない間は止める（スクロールで戻ったら再開） */
   if(D.hidden||scrollY>KS.h*1.2){KS.Y.t=0;setTimeout(function(){if(!raf)raf=requestAnimationFrame(tick)},400);return}
-  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） *//* 12/6 22:02 owner「動かした時に止まるからラグい」：スクロール中に雪を止めるのをやめ、止まらず軽く降らせる（粒は下で減らした） */var sc=SCR&&Date.now()-SCR<180;if(!KS.lt||s-KS.lt>=(sc?.075:.03)||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
+  /* 12/2 本番の見直し：動きは1秒30回で十分（電池と重さを半分に） *//* 12/6 22:02 owner「動かした時に止まるからラグい」：スクロール中に雪を止めるのをやめ、止まらず軽く降らせる（粒は下で減らした） */var sc=SCR&&Date.now()-SCR<180;if(!KS.lt||s-KS.lt>=(sc?.1:.033)||RM){KS.lt=s;frame(s)}if(!RM)raf=requestAnimationFrame(tick)}
 function frame(s){var w=KS.w,h=KS.h,nt=KS.nt,Y=KS.Y,BX=KS.X,SP=Y.SP,dt=Y.t?Math.min(.1,s-Y.t):0;Y.t=s;
   var ke=dt?1-Math.pow(.94,dt*60):.06;YK.cx+=(YK.tx-YK.cx)*ke;YK.cy+=(YK.ty-YK.cy)*ke;
   function L(d){return [YK.cx*d*w*.04,YK.cy*d*h*.02]}
@@ -448,8 +448,9 @@ function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima
   var WB=function(t){var o="",p=-1;String(t||"").split("").forEach(function(c){var k=/[\u4e00-\u9fff\u3005]/.test(c)?1:/[\u3040-\u309f]/.test(c)?2:/[\u30a0-\u30ff\u30fc]/.test(c)?3:/[A-Za-z0-9]/.test(c)?4:0;if(p>0&&k>0&&k!==p&&!/[\u30fc\u30c3\u3063\u30e3\u30e5\u30e7\u3083\u3085\u3087\u30a1\u30a3\u30a5\u30a7\u30a9]/.test(c))o+="\u200b";o+=c;p=k});return o};
   var NI=0;/* 12/19 owner「起動時の動作確認した？」：最初の3枚は先に読む */
   function card(x,we){var dd=we?E(A.sat)+" "+E(x.dd||"土・日"):(x.e===A.d?"きょうまで":md(x.e)+" まで");
-    var sub=[x.h,x.f?"無料":"",x.v||x.p].filter(Boolean).map(E).join("・");
-    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<2?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
+    /* 12/20 手本O③：札の横にきょうの時間（「〜17:00」）・O①：料金の札は写真の左上 */var hm=/(\d{1,2}:\d\d)\s*[-〜~～]\s*(\d{1,2}:\d\d)/.exec(x.h||"");if(!we&&hm)dd+='<span class="sahm">〜'+hm[2]+'</span>';var yn=x.yen||(x.f?"無料":"");
+    var sub=[hm&&!we?"":x.h,x.v||x.p].filter(Boolean).map(E).join("・");
+    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<2?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+(yn?'<i class="yen'+(yn==="無料"?" fr":"")+'">'+E(yn)+'</i>':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
   function list(k){var L=A[k]||[];return L.map(function(x){return card(x,k==="we")}).join("")+'<a class="sam" href="'+(k==="we"?"/odekake?w=we":"/ima")+'">'+(k==="we"?"今週末に行ける "+(A.nw||"")+"件すべて":"きょう行ける "+(A.ntd||A.nt||"")+"件すべて")+' →</a>'}
   setTimeout(function(){var R=D.getElementById("san");if(!R)return;R.addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;
     [].forEach.call(R.querySelectorAll("button[data-t]"),function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});

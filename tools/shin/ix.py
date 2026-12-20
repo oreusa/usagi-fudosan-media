@@ -391,6 +391,17 @@ def pre_html(data):
     return f'<article class="pre"><h1>{E(data.get("h1", ""))}</h1>{data["html"]}</article>'
 
 
+def _yen(x):
+    """odekake.js の yen() と同じ読み方：無料／入場料などがはっきり読める時だけ「1,200円」"""
+    import re as _re
+    if x.get("f") == 1: return "無料"
+    t = "。".join(str(x.get(k)) for k in ("fe", "v", "a") if x.get(k))
+    m = _re.search(r"(?:^|[。、\s・（(]|一般|大人|入場料|入館料|観覧料|参加費|料金|中学生以上|高校生以上)[:：\s]*([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{2,4})円", t)
+    if m and not _re.search(r"割引|ポイント|送料|駐車", t[max(0, m.start() - 6):m.end()]): return m.group(1) + "円"
+    if _re.search(r"(入場|入館|観覧|参加|見学|拝観)無料|^無料", t): return "無料"
+    return ""
+
+
 def answers(items, td, ok=None, n=5):
     """12/17 owner「HPリニューアル」見本：表紙の1画面目に「今日・今週末」の答え（日・時間・場所・料金）をカードで。
     items＝おでかけ（s・e・t・p・v・h・f・o・vb）、ok(x, 日)＝その日に開いているか（tobi・開催日の表。False だけ外す）"""
@@ -409,6 +420,8 @@ def answers(items, td, ok=None, n=5):
         v = x.get("v") or x.get("a")
         if v: r["v"] = _kr(v, 18)
         if x.get("f") == 1: r["f"] = 1
+        y = _yen(x)
+        if y: r["yen"] = y  # 12/20 手本O①：料金の札（読めない時は出さない）
         if days: r["dd"] = days
         return r
     def rank(L):
