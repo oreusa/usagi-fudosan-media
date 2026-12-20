@@ -116,7 +116,14 @@ html.nt .skc #logo,html.nt .skc img[src*="logo-s"]{filter:brightness(1.12) drop-
 .skc html.mr #nav{background:#0b1426b8!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid #ffffff22!important}
 .skc html.mr #nav .k5ind{position:absolute;bottom:5px;left:0;height:3px;width:22px;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#b89cff);box-shadow:0 0 12px #7fb2ff;transition:transform .45s var(--k5s)}
 .skc html.mr #nav a.cur svg{filter:drop-shadow(0 0 6px #9cc2ff)}
+::view-transition-old(root){animation:k7out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:k7in .32s cubic-bezier(.2,.9,.25,1) both}
+.skc html.k6 #nav,.skc html.k6 header.top{view-transition-name:k7bar}
+::view-transition-group(k7bar){animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
+@keyframes k7in{from{opacity:0;transform:translateX(22px) scale(.985)}}
+@keyframes k7out{to{opacity:0;transform:translateX(-18px) scale(.985)}}
 @keyframes pop{40%{transform:scale(.82)}100%{transform:scale(1)}}
 @keyframes ring{to{--ra:360deg}}
 @keyframes twk{0%,100%{opacity:.25}35%{opacity:.95}50%{opacity:.5}70%{opacity:.85}}
