@@ -375,3 +375,32 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
 
 /* 12/16 夜の調べ⑥・12/17 683：詳しいページから一覧へ戻ると、選んでいた条件（日付・種類・地域）が消えた → 一覧（?つき）から来た時は、同じ一覧へのリンクを条件つきに（開店・おでかけ・初詣など全部） */
 (function(){try{if(location.pathname.split("/").filter(Boolean).length<2)return;var r=new URL(document.referrer);if(r.origin!==location.origin||!r.search)return;var rp=r.pathname.replace(/^\/shin\//,"/").replace(/\.html$/,"");var f=function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&h.indexOf("?")<0&&h.replace(/\.html$/,"")===rp)a.href=r.pathname+r.search})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",f):f();addEventListener("load",f);setTimeout(f,1500)}catch(e){}})();
+
+/* 12/20 owner「お出かけ・不動産・お買い物・その他も統一できる所はする」「お買い物だけ表紙ないけど、なんかお洒落なのないの？」
+   → 動き比べの B（tn_ab5=1・sora.js の AB5 と同じ決め方・?mr=1/0）だけ html.k6。ページの頭に細い大きな数字の計器と更新の札、
+   おかいものの頭とホームの板に日用品の静物の絵（/shin/kau-art.svg・値札は一番下がった品の率・無い日は値札を外す）。動きは数え上げ1回だけ。決まり README-k6.md（手本スレッド） */
+(function(){try{var D=document,H=D.documentElement,a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q)a5=q[1];
+  if(a5!=="1"||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+  var P=location.pathname,kind=/^\/odekake/.test(P)?"od":/^\/fudosan/.test(P)?"ie":/^\/okaimono/.test(P)?"ka":/^\/kaiten/.test(P)?"kt":"";
+  H.classList.add("k6");if(kind)H.classList.add("k6"+kind);
+  var $=function(s,r){return (r||D).querySelector(s)};
+  function count(el,to){var s=performance.now();(function f(k){var p=Math.min(1,(k-s)/1000),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString("ja-JP");if(p<1)requestAnimationFrame(f)})(s)}
+  /* 絵：値札の率は おかいものの値段（okai-shin.json）で 30日でいちばん安い・前より3%以上下がった品の最大（kau.js の drop と同じ） */
+  var art=null;function getArt(cb){if(art)return cb(art);var S=window.SHIN||{},dd=S.data||{},url=dd.live||(/^kanto\./.test(location.host)?"/okai-shin.json":"https://kanto.townnote.app/okai-shin.json");
+    function rate(cats){var md=0;(cats||[]).forEach(function(c){(c.o||[]).forEach(function(o){var h=o.h;if(!h||h.length<5)return;var mx=Math.max.apply(null,h),mn=Math.min.apply(null,h);if(o.p<=mn&&mx>=o.p*1.03)md=Math.max(md,Math.round((1-o.p/mx)*100))})});return md}
+    function svg(r){fetch("/shin/kau-art.svg?v=1").then(function(x){return x.text()}).then(function(t){t=r>0?t.replace("{{RATE}}","\u2212"+r+"%"):t.replace(/<g id="k6tag"[\s\S]*?<\/g>/,"");art='url("data:image/svg+xml,'+encodeURIComponent(t)+'")';cb(art)}).catch(function(){})}
+    if(dd.cats)svg(rate(dd.cats));else fetch(url).then(function(x){return x.json()}).then(function(j){svg(rate(j.cats))}).catch(function(){svg(0)})}
+  function still(){var d=D.createElement("div");d.className="k6still";d.setAttribute("aria-hidden","true");getArt(function(a){d.style.backgroundImage=a});return d}
+  var tries=0;(function hud(){var hero=$(".hero"),t=hero&&$(".h1t",hero);
+    if(kind&&t&&!$(".k6hud",hero)){var n=0,u="",b;
+      if(kind==="od"){b=$("p.dl b",hero);n=b?+(b.dataset.n||b.textContent):0;u="件<br>開催中"}
+      if(kind==="kt"){b=$("p.dl b",hero);n=b?+b.textContent:0;u="件<br>開店・閉店"}
+      if(kind==="ie"){var ht=((($(".h1p",hero)||{}).textContent)||"").replace(/[\u200b]/g,"");n=+((ht.match(/(\d+)/)||[0,0])[1]);u=/売れた|値段/.test(ht)?"の街の<br>値段と地価":"の街の<br>地価"}
+      if(kind==="ka"){b=$("#ch b");n=b?+b.textContent:0;u="種類<br>いちばん安い値段"}
+      if(n>0||tries>30){t.style.removeProperty("font-size");setTimeout(function(){t.style.removeProperty("font-size")},400);
+        var d=new Date(Date.now()+324e5),h=D.createElement("div");h.className="k6hud";
+        h.innerHTML='<div class="k6num"><b>'+(n>0?"0":"")+'</b><span>'+(n>0?u:"")+'</span></div><div class="k6chip"><i></i>'+(d.getUTCMonth()+1)+"/"+d.getUTCDate()+' 更新</div>';t.after(h);if(n>0)count($("b",h),n);
+        if(kind==="ka"){var kh=D.createElement("div");kh.className="k6kahead";kh.appendChild(still());h.after(kh)}}}
+    var ka=$(".sods .sod.nxka");if(ka&&!$(".k6still",ka))ka.prepend(still());
+    var done=(!kind||$(".k6hud"))&&(kind||ka);if(!done&&++tries<100)setTimeout(hud,100)})();
+}catch(e){}})();
