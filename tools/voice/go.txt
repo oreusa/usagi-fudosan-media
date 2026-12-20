@@ -1,2 +1,3 @@
-# 12/17 21:20 神戸の声2（数を外した）
-tools/voice/kobe-1219.json
+# 12/23 布引ハーブ園と箱根ガラスの森の声（新しい型 kata-1223）
+tools/voice/nunobiki-1223.json
+tools/voice/garasu-1223.json
