@@ -83,6 +83,7 @@ for r in rows:
     if not k.startswith("来訪：SNS｜"): continue
     f = k.split("｜", 1)[1]; parts = f.split("-")
     if len(parts) < 3: continue
+    if day <= d14: continue  # 12/20 14日より前の印だけの型（今は投稿の無い nesage・test）を「0人」と出さない
     t = typ.setdefault(parts[1], [0, 0])
     if day > d7: t[0] += n
     elif day > d14: t[1] += n
