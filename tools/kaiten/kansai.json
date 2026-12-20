@@ -4848,6 +4848,32 @@
    "added": "2026-12-20",
    "src": "yoru",
    "auto": 1
+  },
+  {
+   "d": "2027-01-24",
+   "k": "close",
+   "p": "兵庫",
+   "n": "カメラのキタムラ",
+   "pt": "ららぽーと甲子園のお店。この日で営業を終えます。",
+   "pl": "西宮市甲子園八番町1-100（ららぽーと甲子園）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3725167.html",
+   "added": "2026-12-20",
+   "src": "lalaport",
+   "auto": 1
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "兵庫",
+   "n": "ベストライフ",
+   "pt": "ららぽーと甲子園のお店。この日で営業を終えます。",
+   "pl": "西宮市甲子園八番町1-100（ららぽーと甲子園）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3724757.html",
+   "added": "2026-12-20",
+   "src": "lalaport",
+   "auto": 1
   }
  ]
 }
