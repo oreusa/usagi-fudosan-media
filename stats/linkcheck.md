@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-20 23:59 JST・2775件・HPの全ページ）
+# リンクの確かめ（2026-12-21 00:38 JST・2772件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／10・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1053／13・ほか 754／28
+種類ごと（見た数／開けない数）：不動産 844／7・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1055／13・ほか 751／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -10,12 +10,12 @@
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
 - ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
 - ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
 - ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
 - ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
@@ -31,6 +31,7 @@
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/2ed8b5.html）404 https://itami.aeonmall.jp/event/94a631b8-869b-4baf-926f-32b1c02fd4a5
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
@@ -54,11 +55,8 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 土地→（links/machi/shiga-13.html）500 https://realestate.yahoo.co.jp/land/search/06/25/25214/
-- ✗ [不動産] 中古マンション→（links/machi/shiga-14.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/25/25383/
-- ✗ [不動産] 中古マンション→（links/machi/shiga-15.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/25/25384/
-- ✗ [不動産] 土地→（links/machi/shiga-15.html）500 https://realestate.yahoo.co.jp/land/search/06/25/25384/
-- ✗ [不動産] 中古マンション→（links/machi/wakayama-17.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/30/30391/
+- ✗ [不動産] 中古マンション→（links/machi/osaka-01.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/27/27102/
+- ✗ [不動産] 土地→（links/machi/osaka-01.html）500 https://realestate.yahoo.co.jp/land/search/06/27/27102/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
