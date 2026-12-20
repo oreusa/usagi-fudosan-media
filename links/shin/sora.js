@@ -403,8 +403,12 @@ function qbox(){var W=D.getElementById("sq");if(!W)return;var I=W.querySelector(
  function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function nz(x){x=String(x||"");try{x=x.normalize("NFKC")}catch(e){}return x.toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/[\s・　]/g,"")}
  function load(f){if(Q)return f();if(ld)return;ld=1;R.hidden=false;R.innerHTML='<p class="sqm">読み込み中…</p>';fetch("/shin/q.json").then(function(r){return r.json()}).then(function(j){Q=j.q.map(function(x){return x.concat([nz(x[1]+" "+x[2]+" "+x[4])])});f()}).catch(function(){ld=0;R.innerHTML='<p class="sqm">いま読み込めませんでした。</p>'})}
+ /* 12/20 19時 手本C：言いかえ（USJ で0件・関東「ディズニー」で0件）→ 別名も同じに探す・0件の時は近い候補を出す */
+ var AL0={"usj":["ユニバーサル","ユニバ"],"ユニバ":["ユニバーサル","ユニバ"],"ユニバーサルスタジオ":["ユニバーサル"],"ディズニー":["ディズニー","舞浜","浦安"],"ディズニーランド":["ディズニー","舞浜"],"ディズニーシー":["ディズニー","舞浜"],"tdl":["ディズニー","舞浜"],"tds":["ディズニー","舞浜"],"tdr":["ディズニー","舞浜","浦安"],"みなとみらい":["みなとみらい","mm"],"mm":["みなとみらい","mm21"],"mm21":["みなとみらい","mm21"],"ひらパー":["ひらかたパーク","ひらパー"],"海遊館":["海遊館","天保山"],"スカイツリー":["スカイツリー","押上"],"お台場":["お台場","台場"],"梅田":["梅田","大阪駅"],"なんば":["なんば","難波"],"難波":["なんば","難波"]},AL={};for(var ak in AL0)AL[nz(ak)]=AL0[ak].map(nz);
+ function hit(x,t){if(x[5].indexOf(t)>=0)return true;var a=AL[t];return !!(a&&a.some(function(y){return x[5].indexOf(y)>=0}))}
  function run(){var w=nz(I.value);if(!w){R.hidden=true;R.innerHTML="";return}var ws=I.value.trim().split(/[\s　]+/).map(nz).filter(Boolean),G={k:[],o:[],m:[],g:[]};
-  Q.forEach(function(x){if(ws.every(function(t){return x[5].indexOf(t)>=0})){var L=G[x[0]];if(L&&L.length<30)L.push(x)}});
+  Q.forEach(function(x){if(ws.every(function(t){return hit(x,t)})){var L=G[x[0]];if(L&&L.length<30)L.push(x)}});
+  var nn=0;for(var gk in G)nn+=G[gk].length;if(!nn&&w.length>=2){var bg=[];for(var bi=0;bi<w.length-1;bi++)bg.push(w.substr(bi,2));var sc=[];Q.forEach(function(x){var c=0;bg.forEach(function(g){if(x[5].indexOf(g)>=0)c++});if(c>=Math.max(1,Math.ceil(bg.length*.5)))sc.push([c,x])});sc.sort(function(a,b){return b[0]-a[0]});if(sc.length){var nh='<p class="sqm">「'+E(I.value)+'」はありませんでした。近い候補：</p>'+sc.slice(0,6).map(function(z){var x=z[1];return '<a class="sqi" href="'+E(x[3])+'"><b>'+E(x[1])+'</b><small>'+E(x[0]==="k"?ktFix(x[2]):x[2])+'</small></a>'}).join("");R.hidden=false;R.innerHTML=nh;return}}
   var n=0,h="";["m","k","o","g"].forEach(function(k){var L=G[k];if(!L.length)return;L.sort(function(a,b){return(nz(a[1]).indexOf(ws[0])===0?0:1)-(nz(b[1]).indexOf(ws[0])===0?0:1)});n+=L.length;
    h+='<p class="sqt" style="--a:'+KN[k][1]+'"><i></i>'+KN[k][0]+'<small>'+L.length+(L.length>=30?'+':'')+'</small></p>'+L.slice(0,k==="m"?4:8).map(function(x){return '<a class="sqi" href="'+E(x[3])+'"><b>'+E(x[1])+'</b><small>'+E(x[0]==="k"?ktFix(x[2]):x[2])+'</small></a>'}).join("")});
   R.hidden=false;R.innerHTML=n?h:'<p class="sqm">「'+E(I.value)+'」は見つかりませんでした。店の名前・街の名前（例：梅田、吹田市）・イベントの名前で探してください。</p>'+'<p class="sqm">ほかの探し方：<a href="/odekake">おでかけの一覧</a>・<a href="/kaiten">開店・閉店</a>・<a href="/fudosan-list">街の家と土地</a></p>'}
@@ -446,7 +450,7 @@ function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima
   function card(x,we){var dd=we?E(A.sat)+" "+E(x.dd||"土・日"):(x.e===A.d?"きょうまで":md(x.e)+" まで");
     var sub=[x.h,x.f?"無料":"",x.v||x.p].filter(Boolean).map(E).join("・");
     return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<3?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
-  function list(k){var L=A[k]||[];return L.map(function(x){return card(x,k==="we")}).join("")+'<a class="sam" href="'+(k==="we"?"/odekake?w=we":"/ima")+'">'+(k==="we"?"今週末に行ける "+(A.nw||"")+"件すべて":"きょう行ける "+(A.nt||"")+"件すべて")+' →</a>'}
+  function list(k){var L=A[k]||[];return L.map(function(x){return card(x,k==="we")}).join("")+'<a class="sam" href="'+(k==="we"?"/odekake?w=we":"/ima")+'">'+(k==="we"?"今週末に行ける "+(A.nw||"")+"件すべて":"きょう行ける "+(A.ntd||A.nt||"")+"件すべて")+' →</a>'}
   setTimeout(function(){var R=D.getElementById("san");if(!R)return;R.addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;
     [].forEach.call(R.querySelectorAll("button[data-t]"),function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
     if(b.dataset.t==="me"){var m=D.getElementById("smn")||D.querySelector(".smn");if(m)m.scrollIntoView({block:"start",behavior:"smooth"});return}
@@ -461,6 +465,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
   var MR=(AB5(),H.classList.contains("mr")),ntd=(d.od&&d.od.n)||(d.ans&&d.ans.nt)||0,/* 12/20 手本：「きょう145」と板の「142 開催中」が食い違った → 板と同じ開催中の数 */
    hud=MR?'<div class="k5hud"><div class="k5d"><b>'+(t.getMonth()+1)+'<i>.</i>'+("0"+t.getDate()).slice(-2)+'</b><span><em>'+wd[t.getDay()]+'</em>'+(rn==="関西"?"KANSAI":"KANTO")+'</span></div>'+(ntd?'<div class="k5live"><i></i>開催中 <b data-to="'+ntd+'">0</b> 件</div>':'')+'</div><div class="k5veil" aria-hidden="true"></div>':'<p class="soe">'+dt+'</p><p class="sotg">'+rn+'のおでかけ・新しいお店・家の値段が、毎日わかる。</p>',
    sug=MR?'<div class="k5sug">'+[["きょう無料","無料"],["イルミネーション","イルミネーション"],["クリスマス","クリスマス"],["雨でもOK","屋内"],["新しいお店","","/kaiten"]].map(function(x){return '<a href="'+(x[2]||"#")+'"'+(x[1]?' data-q="'+x[1]+'"':'')+'>'+x[0]+'</a>'}).join("")+'</div>':'';
+  /* 12/20 19時 手本E：帯の最後「きょう行ける145件」と計器の「開催中142」をそろえる */if(d.ans&&ntd)d.ans.ntd=ntd;
   var h='<section class="sodr">'+hud+''+'<h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div>'+sug+'</div>'+ans(d.ans)+'<div class="smn" id="smn"></div><div class="sods">'+
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
@@ -532,7 +537,7 @@ css.textContent+="\n"+[
 ".sqr{margin-top:8px;padding:6px 16px 12px;border-radius:22px;background:rgba(255,255,255,.96);border:1px solid rgba(29,29,31,.08);box-shadow:0 22px 44px -26px rgba(20,20,60,.6);color:#1d1d1f;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}",
 "html.nt .sqr{background:rgba(18,18,28,.96);border-color:rgba(255,255,255,.12);color:#f5f5f7}",
 ".sqt{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:12px;font-weight:600}.sqt i{width:8px;height:8px;border-radius:9px;background:var(--a)}.sqt small{margin-left:auto;opacity:.55;font-weight:500}",
-".sqi{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:6px 0;color:inherit!important;text-decoration:none;border-top:1px solid rgba(127,127,140,.14)}.sqi b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sqi small{font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+".sqi{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:6px 0;color:inherit!important;text-decoration:none;border-top:1px solid rgba(127,127,140,.14)}.sqi b{font-size:15px;font-weight:600;line-height:1.35;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}.sqi small{font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 ".sqm{margin:10px 0 4px;font-size:14px;line-height:1.7;opacity:.8}",
 "@media (min-width:1000px){.sq{max-width:none}}",
 ".smn{margin:0 0 4px;padding:18px 18px 16px;border-radius:26px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(29,29,31,.08);box-shadow:0 18px 40px -26px rgba(20,20,60,.5);color:#1d1d1f}",
@@ -605,7 +610,14 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
     /* 2. 検索：押すと後ろの膜がぼけて候補が浮かぶ・膜を押すと閉じる・字を打つまで結果箱は出さない */
     var sq=$("#sq"),vl=$(".k5veil");if(sq&&vl){var inp=$("input",sq);
       inp.addEventListener("focus",function(){H.classList.add("k5s")});inp.addEventListener("input",function(){H.classList.toggle("k5typ",!!inp.value)});
-      vl.addEventListener("click",function(){H.classList.remove("k5s");inp.blur();var r=$(".sqr",sq);if(r)r.hidden=true});
+      /* 12/20 19時 手本C：外（ぼけた所）を押しても閉じず、ぼけが残った → 外を押す・下へ引く・戻る・Esc で必ず閉じる */
+      var k5c=function(){if(!H.classList.contains("k5s"))return;H.classList.remove("k5s","k5typ");inp.blur();var r=$(".sqr",sq);if(r)r.hidden=true;if(history.state&&history.state.k5)history.back()};
+      inp.addEventListener("focus",function(){if(!(history.state&&history.state.k5))try{history.pushState({k5:1},"")}catch(_){}});
+      addEventListener("popstate",function(){if(H.classList.contains("k5s")){H.classList.remove("k5s","k5typ");inp.blur();var r=$(".sqr",sq);if(r)r.hidden=true}});
+      D.addEventListener("pointerdown",function(e){if(H.classList.contains("k5s")&&!sq.contains(e.target))k5c()},true);
+      var k5y=null;D.addEventListener("touchstart",function(e){k5y=H.classList.contains("k5s")&&!sq.contains(e.target)?e.touches[0].clientY:null},{passive:true});D.addEventListener("touchmove",function(e){if(k5y!=null&&e.touches[0].clientY-k5y>40){k5y=null;k5c()}},{passive:true});
+      inp.addEventListener("keydown",function(e){if(e.key==="Escape")k5c()});
+      vl.addEventListener("click",k5c);
       sq.addEventListener("click",function(e){var a=e.target.closest(".k5sug a[data-q]");if(!a)return;e.preventDefault();inp.value=a.dataset.q;H.classList.add("k5typ");inp.dispatchEvent(new Event("input",{bubbles:true}))})}
     /* 3. タブ：液体の玉が押した所へすべる（位置は offsetLeft で測る） */
     var tb=$("#san .satb");if(tb){var bl=D.createElement("i");bl.className="k5blob";bl.setAttribute("aria-hidden","true");tb.insertBefore(bl,tb.firstChild);
@@ -618,7 +630,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
         c.style.transform="rotateY("+(-d*34).toFixed(2)+"deg) translateZ("+(-a*90).toFixed(1)+"px) scale("+(1-Math.min(.5,a)*.1).toFixed(3)+")";c.style.setProperty("--dim",(Math.min(1,a)*.32).toFixed(3));c.style.zIndex=10-Math.round(a*3);
         var im=$(".sai",c);if(im)im.style.transform="translateX("+(-d*14).toFixed(2)+"%) scale(1.22)";var sb=$(".sab",c);if(sb)sb.style.opacity=(1-Math.min(1,a)*.85).toFixed(2)});
       if(dots)$$("i",dots).forEach(function(e,i){e.classList.toggle("on",i===best)})}
-    function prep(){var c0=$(".sac",sal);if(c0){var pd=Math.max(0,(sal.clientWidth-c0.offsetWidth)/2)+"px";sal.style.setProperty("padding-left",pd,"important");sal.style.setProperty("padding-right",pd,"important")}
+    function prep(){/* 12/20 手本G：PC は5枚を横に並べる（真ん中寄せの余白を付けない） */if(matchMedia("(min-width:900px)").matches){sal.style.removeProperty("padding-left");sal.style.removeProperty("padding-right");return}var c0=$(".sac",sal);if(c0){var pd=Math.max(0,(sal.clientWidth-c0.offsetWidth)/2)+"px";sal.style.setProperty("padding-left",pd,"important");sal.style.setProperty("padding-right",pd,"important")}
       $$(".sac",sal).forEach(function(c){var k=$(".sakd",c);if(k&&k.parentNode!==c)c.insertBefore(k,c.firstChild)});
       if(!dots){dots=D.createElement("div");dots.className="k5dots";dots.setAttribute("aria-hidden","true");sal.parentNode.insertBefore(dots,sal.nextSibling)}
       dots.innerHTML=new Array($$(".sac,.sam",sal).length+1).join("<i></i>");fx()}
