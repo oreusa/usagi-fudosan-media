@@ -373,7 +373,7 @@ def _wk_html(wk, root):
                 if y: ps.append((html.unescape(str(t)), y.group(1), u.group(0) if u else ""))
             if not ps: continue
             sec.append('<div class="k3s"><div class="k3rh"><b>日用品のいちばん安い値段</b><a href="/okaimono">すべて</a></div><div class="k3g k3pr">'
-                       + "".join(f'<a href="/okaimono"><span class="k3tx"><em>{E(t)}</em><s>{E(u)}</s></span><b>{y}<small>円</small></b></a>' for t, y, u in ps)
+                       + "".join(_k3pr(t, y, u) for t, y, u in ps)
                        + '</div><p class="k3note">楽天・Yahoo!・Amazon を毎日くらべて・送料込み</p></div>')
     head = f'<div class="k3h"><span class="k3eb">THIS WEEK</span><h2>今週の{E(area)}</h2><small>{E(upd)} 更新</small></div>' if area else ""
     return (f'<section class="ix wk k3wk" aria-label="{E(wk["h"])}">{head}{"".join(sec)}'
@@ -429,3 +429,13 @@ def answers(items, td, ok=None, n=5):
     n_td = sum(1 for x in (items or []) if x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False)
     n_we = sum(1 for x in (items or []) if x.get("s", "9") <= U and x.get("e", "") >= S)
     return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td}
+
+
+def _k3pr(t, y, u):
+    """12/20 16:33 owner「改善点ないか？」→手本：大きな数字が箱の値段（水 1,080円）で、おかいもののページは1Lあたり（60円）＝そろえる。大きな数字は「1Lあたり」の値段（ページと同じ丸め：10円未満は小数1けた・それ以上は整数）、箱の値段は小さく"""
+    m = re.match(r"\s*(\d+(?:[.,]\d+)?\s*\S*?)あたり\s*([\d,]+(?:\.\d+)?)円", u or "")
+    if not m:
+        return f'<a href="/okaimono"><span class="k3tx"><em>{E(t)}</em><s>{E(u)}</s></span><b>{y}<small>円</small></b></a>'
+    v = float(m.group(2).replace(",", ""))
+    vs = f"{v:.1f}".rstrip("0").rstrip(".") if v < 10 else f"{round(v):,}"
+    return f'<a href="/okaimono"><span class="k3tx"><em>{E(t)}</em><s>{E(m.group(1))}あたり・1つ{y}円</s></span><b>{vs}<small>円</small></b></a>'

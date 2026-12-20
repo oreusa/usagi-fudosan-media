@@ -1753,3 +1753,6 @@ html.k6 .sab small{white-space:normal!important;text-overflow:clip!important;ove
 /* 12/20 14:24 手本：関東 /odekake の題が3行で「…」・「2026」が「202／6」で割れた → B の題は行数で切らない・数字のかたまりは折らない */
 html.k6 .cd>h4{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
 .nw{white-space:nowrap}
+/* 12/20 16:33 手本：計器の数と下の一覧の数が違う時は「載せている〇」を小さく添える */
+html.k6 .k6num small.k9ln{display:block;font:500 11px/1.35 system-ui;color:#5d6b84;margin-top:3px;white-space:nowrap}html.nt.k6 .k6num small.k9ln{color:#aebbd4}
+.k8cov .sub+.sub{margin-top:2px}
