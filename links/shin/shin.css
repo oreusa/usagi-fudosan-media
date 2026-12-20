@@ -136,9 +136,9 @@ html.nt .tiles button{background:#121826;border-color:#1F2636}
 .seg::-webkit-scrollbar{display:none}
 .seg button{position:relative;z-index:1;flex:1 0 auto;height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--sub);white-space:nowrap;transition:color .25s}
 .seg button.on{color:var(--ont)}
-.seg .pill{position:absolute;z-index:0;top:calc(50% - 17px);height:34px;border-radius:999px;background:var(--on);transition:transform .3s cubic-bezier(.3,1.3,.5,1),width .3s cubic-bezier(.3,1.3,.5,1)}
+.seg .pill{position:absolute;z-index:0;top:calc(50% - 17px);height:34px;border-radius:999px;background:var(--on);overflow:hidden;transition:transform .3s cubic-bezier(.3,1.3,.5,1),width .3s cubic-bezier(.3,1.3,.5,1)}
 /* 選んだ所の周りを光が回る（オーナーが気に入った技） */
-.seg .pill::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra,0deg),transparent 0 70%,var(--glow) 82%,#fff 86%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 3.2s linear 3}
+/* 12/20 owner「ラグい」：--ra（色の角度）を回すと毎コマ描き直しで、開店・おかいもの・家と土地は開いて10秒ほど遅いスマホの処理がほぼ全部埋まっていた → 光の板を transform で回し、中を札の色でふさいで縁だけ見せる（合成だけ） */.seg .pill::before{content:"";position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;background:conic-gradient(transparent 0 70%,var(--glow) 82%,#fff 86%,transparent 92%);animation:pillspin 3.2s linear 3}.seg .pill::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:inherit}@keyframes pillspin{to{transform:rotate(360deg)}}
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ring{to{--ra:360deg}}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
