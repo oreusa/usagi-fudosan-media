@@ -238,9 +238,9 @@ html.nt .cd .dt{color:#8FE0B5}
 .sv .tp.l{left:0}.sv .tp.r{right:0;width:65%}
 
 /* ===== 下のバー（暗い色・選んだ所が光る・MENU の周りを光が回る） ===== */
-.nav{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe));z-index:50;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:2px;height:62px;padding:6px;border-radius:24px;background:#16130F;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.nav{position:fixed;left:12px;right:12px;bottom:max(12px,calc(4px + var(--safe)));z-index:50;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:2px;height:62px;padding:6px;border-radius:24px;background:#16130F;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
 html.nt .nav{background:#1A2132;box-shadow:0 14px 34px -12px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06)}
-.nav.hide{transform:translateY(calc(100% + 24px))}
+.nav.hide{transform:none}/* 12/20 owner：メニューは沈めない */
 .nav a,.nav button{position:relative;flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;color:rgba(255,255,255,.8);font-size:10px;font-weight:500;letter-spacing:.04em;overflow:hidden;transition:color .2s}
 .nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nav .cur{color:#fff;background:rgba(255,255,255,.09)}
@@ -1742,11 +1742,11 @@ html.k6 .sods>.sod.nxka .nxsi b{display:none!important}
 html.k6 .sods>.sod.nxka .nxsi small{display:block!important;font:700 11px/1 system-ui!important;color:#fff!important;opacity:1!important}
 /* 字の切れ：おでかけのカードの字に左右12px・札は折り返す・日付と時間は2行・場所と題を「…」で切らない・順位の行に左右14px */
 html.k6 .cd>.lb,html.k6 .cd>h4,html.k6 .cd>.dt,html.k6 .cd>.vn,html.k6 .cd>.hk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;max-width:100%}
-html.k6 .cd>.lb{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;row-gap:4px;margin-top:10px!important}
+/* 12/20 19:52 手本J：「あと7日」「きょうまで」が折り返して題の上に1行だけ取り右に浮いた → 分野・場所の行の右端に入れる（場所は中で折り返す） */html.k6 .cd>.lb{flex-wrap:nowrap!important;align-items:flex-start;overflow:visible!important;white-space:normal!important;margin-top:10px!important}html.k6 .cd>.lb>span{min-width:0}html.k6 .cd>.lb>.g,html.k6 .cd>.lb>.lt{flex:none;white-space:nowrap}
 html.k6 .cd>.vn{padding-bottom:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}
 html.k6 .cd>h4{-webkit-line-clamp:3!important;line-clamp:3!important}
 html.k6 .cd>.dt{white-space:normal!important;line-height:1.45!important}
-html.k6 .cd>.dt span,html.k6 .cd>.dt b{display:block}
+html.k6 .cd>.dt span,html.k6 .cd>.dt b{display:block}/* 手本J：時間の頭の6pxの空き・点灯の札が「で」だけ2行目に落ちた → 左をそろえ、札は1行 */html.k6 .cd>.dt .tm{margin-left:0!important}html.k6 .cd>.dt .lit{display:table!important;white-space:nowrap;max-width:100%;margin-bottom:3px}
 html.k6 #rk button{padding-left:14px!important;padding-right:14px!important}
 html.k6 .sab small{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35!important}
 /* 12/20 14:24 手本：関東 /odekake の題が3行で「…」・「2026」が「202／6」で割れた → B の題は行数で切らない・数字のかたまりは折らない */
