@@ -200,4 +200,6 @@ async function render(specs){fs.mkdirSync(OUT,{recursive:true});
    j.items[`card-${x.name}`]={url:CFG.base+`card-${x.name}.jpg?v=`+Date.now().toString(36),made:jst().toISOString().slice(0,10)};fs.writeFileSync(f,JSON.stringify(j,null,1))}}
  await b.close();console.log(`作った ${n} 枚`)}
 module.exports={render,HTML,SKHTML};
-if(require.main===module||process.env.SORA_RUN==='1')render([].concat(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))));
+// 12/20〜 spec に nw（map・dots・data・photo・mosaic）がある行は news.js（TOWN NOTE NEWS の形）で描く
+if(require.main===module||process.env.SORA_RUN==='1'){const A=[].concat(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));const nw=A.filter(x=>x.nw),rest=A.filter(x=>!x.nw);
+ (async()=>{if(rest.length)await render(rest);if(nw.length)await require('./news.js').render(nw)})()}
