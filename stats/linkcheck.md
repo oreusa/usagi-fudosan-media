@@ -1,18 +1,16 @@
-# リンクの確かめ（2026-12-21 04:47 JST・2774件・HPの全ページ）
+# リンクの確かめ（2026-12-21 05:17 JST・2774件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／9・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1056／5・ほか 752／31
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1056／4・ほか 752／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/070f6601.html）503 https://kyourinbo.jimdofree.com/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/2154b5e0.html）TimeoutError https://www.kunigikankounouen.com/fruit
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://osakaou.net/shop/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-open/?page=1
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
@@ -27,7 +25,6 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/9a91b1.html）500 https://sisam.jp/information/info/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/bc6c2d.html）404 https://mint-kobe.jp/wp3/wp-content/uploads/2026/11/345f4f80546ca3b58567bc2253330dec.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
@@ -49,10 +46,6 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 中古マンション→（links/machi/kyoto-10.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/26/26111/
-- ✗ [不動産] 中古の一戸建て→（links/machi/kyoto-10.html）500 https://realestate.yahoo.co.jp/used/house/search/06/26/26111/
-- ✗ [不動産] 土地→（links/machi/kyoto-10.html）500 https://realestate.yahoo.co.jp/land/search/06/26/26111/
-- ✗ [不動産] 中古マンション→（links/machi/kyoto-11.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/26/26109/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
