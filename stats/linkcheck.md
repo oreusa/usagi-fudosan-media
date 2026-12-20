@@ -1,30 +1,30 @@
-# リンクの確かめ（2026-12-20 14:06 JST・2768件・HPの全ページ）
+# リンクの確かめ（2026-12-20 14:16 JST・2768件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1053／20・ほか 747／29
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 9／1・イルミ 85／6・初もうで 30／1・おでかけ 1053／21・ほか 747／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
+- ✗ [おでかけ] 奈良ゲストハウス3F0.5km・★5.0・5,800円〜（links/o/032b8cd0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=147890
+- ✗ [おでかけ] 江戸三0.6km・★4.71・28,600円〜（links/o/032b8cd0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=191446
+- ✗ [おでかけ] フェアフィールド・バイ・マリオット・奈良天理山の辺の道0.1km・★4.5・5,（links/o/03956360.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=183743
+- ✗ [おでかけ] EBISU INN0.3km・★5.0・3,300円〜（links/o/04b23208.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=198720
+- ✗ [おでかけ] 奈良ホテル0.3km・★4.72・14,400円〜（links/o/04b23208.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=1148
+- ✗ [おでかけ] パティーナ大阪0.4km・★4.74・36,896円〜（links/o/06287fb4.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=193055
+- ✗ [おでかけ] ホテルニューオータニ大阪1.0km・★4.62・9,690円〜（links/o/06287fb4.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=91
+- ✗ [おでかけ] コンラッド大阪0.3km・★4.69・29,174円〜（links/o/0658b39b.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=162668
+- ✗ [おでかけ] Zentis Osaka(ゼンティス大阪)0.5km・★4.69・11,165円（links/o/0658b39b.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=180526
+- ✗ [おでかけ] GLAMPING RESORT KOBE ROKUKIKU +one2.3km・（links/o/080c01f2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=191899
+- ✗ [おでかけ] 八日市ロイヤルホテル2.2km・★4.05・3,900円〜（links/o/082075ea.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=1479
+- ✗ [おでかけ] ゲストハウス堺東ニコニコ0.4km・★4.8・3,500円〜（links/o/08ad884d.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=164601
+- ✗ [おでかけ] エースホテル京都0.2km・★4.67・19,576円〜（links/o/09b308bf.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=183710
+- ✗ [おでかけ] リヴェルト京都鴨川2.1km・★4.88・13,100円〜（links/o/0a40b674.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=177841
+- ✗ [おでかけ] ザ・プリンス 京都宝ヶ池、オートグラフコレクション1.6km・★4.49・7,8（links/o/0a40b674.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=1471
+- ✗ [おでかけ] KOKO HOTEL 神戸新長田2.6km・★4.33・2,790円〜（links/o/0b08c4ee.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=168741
+- ✗ [おでかけ] THE ORIENT(旧:ORIENTAL HOTEL(オリエンタルホテル))0（links/o/0bb7cde0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=104691
+- ✗ [おでかけ] ホテルオークラ神戸0.6km・★4.56・6,290円〜（links/o/0bb7cde0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=1648
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
-- ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
-- ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
-- ✗ [おでかけ] Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）（links/o/e34b4221.html）429 https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/e67e3cf6.html）429 https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg
-- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
