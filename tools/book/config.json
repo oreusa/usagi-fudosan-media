@@ -224,9 +224,11 @@
      "time": "08:00",
      "type": [
       "jikka",
-      "kaitai"
+      "kaitai",
+      "odekake"
      ],
-     "x": false
+     "x": false,
+     "note": "12/21〜 指令 kata（実家の中央値5）で、会議が日付つきの催しに替えた日だけ odekake。既定は jikka のまま（型は減らさない）"
     },
     "n2": {
      "time": "09:00",
