@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-20",
+  "slot": "s2",
+  "time": "10:00",
+  "type": "dekiru",
+  "threads_text": "尼崎市神田北通2-20-5・阪神尼崎駅から徒歩約3分に、「アマガサキダウンタウン」が12月21日（月）にオープンします。\n時間は12/18・19 はプレオープン 17:30〜22:00（LO21:00・予約可）／12/21 から通常の時間です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "アマガサキダウンタウン（尼崎市神田北通2-20-5・阪神尼崎駅から徒歩約3分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261221-40ff90?f=th-dekiru-1220s2"
+  ],
+  "x_text": "尼崎・神田北通に「アマガサキダウンタウン」が12/21（月）オープン\n12/18・19 はプレオープン 17:30〜22:00（LO21:00・予約可）／12/21 から通常の時間\n開いたら、行ってみたいですか？\n#尼崎",
+  "x_thread": [
+   "アマガサキダウンタウンのお知らせです（12/20時点）\nhttps://prtimes.jp/main/html/rd/p/000000011.000143294.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261221-40ff90?f=x-sokuhou-1220s2"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1220-2.jpg",
+  "image_alt": "尼崎市神田北通2-20-5・阪神尼崎駅から徒歩約3分に、「アマガサキダウンタウン」が12月21日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-20",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
