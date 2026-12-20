@@ -590,7 +590,7 @@ if(RM)css.textContent+="\n#sora canvas.cl{animation:none}";
    計器の日付ときょうの件数（doors が組む）・押すと周りがぼける検索と候補・液体のタブ・指で回す3Dの帯・2×2の光る分野の板・触った所から光・下の段は1回だけ奥から浮かぶ・下メニューの光る線。
    12/26 に「1件ページへ進んだ押し÷表示」で比べる（kurabe.json「動き比べ」）。動かない設定の人は B でも動かさない */
 /* 組は doors（1画面目を組む）からも先に聞くので関数にする（1回だけ決める） */
-function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5=localStorage.getItem("tn_ab5");if(a5!=="0"&&a5!=="1"){a5=Math.random()<.5?"1":"0";localStorage.setItem("tn_ab5",a5)}var q=/[?&]mr=([01])/.exec(location.search);if(q){a5=q[1];try{sessionStorage.setItem("tn_mr",a5)}catch(_){}}else{var sm=sessionStorage.getItem("tn_mr");if(sm==="0"||sm==="1")a5=sm}}catch(e){a5="0"}
+function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18:57 owner「全員に出しなよ・ただの運・比べになってない」→ 動き比べをやめ、新しい形（B）を全員に。前の形は ?mr=0 だけ */var q=/[?&]mr=([01])/.exec(location.search);if(q){a5=q[1];try{sessionStorage.setItem("tn_mr",a5)}catch(_){}}else{var sm=sessionStorage.getItem("tn_mr");if(sm==="0"||sm==="1")a5=sm}}catch(e){a5="1"}
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(a5==="1"&&!rm)document.documentElement.classList.add("mr");return window.__a5v=a5}
 (function(){var D=document,H=D.documentElement;var a5=AB5();
   var RMm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
