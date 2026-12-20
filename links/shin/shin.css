@@ -1491,7 +1491,7 @@ body:has(#app~.ix)::after,body:has(#app~* .ix)::after{content:"";display:block;h
 .k3rh a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;padding:0 4px;font-size:13px;font-weight:600;color:#2f6bd8;text-decoration:none}.k3rh a:after{content:"\00a0›"}
 .k3g{margin:0 16px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(40,80,140,.09)}
 .k3pl{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.7)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.k3g{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}.k3pl{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}}
+/* 12/20 20:35 owner「動作重たい」：ホームのぼかし（backdrop-filter）が25個あり iPhone で重かった → カードの板・段はぼかさず半透明の色だけ（ぼかすのは上の帯・検索・下のメニューだけ） */.k3g{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.8))}.k3pl{background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.84))}
 .k3note{margin:8px 22px 0;font-size:12px;color:#8a96ab}
 .k3hero,.k3pc{position:relative;display:block;overflow:hidden;border-radius:22px;text-decoration:none;background:#cfdbee;box-shadow:0 12px 30px rgba(30,60,110,.16)}
 .k3hero{margin:0 16px 12px;aspect-ratio:16/10}
@@ -1562,17 +1562,17 @@ html.mr .k5blob{position:absolute;top:4px;bottom:4px;left:0;border-radius:99px;z
 html.mr .k5blob.k5mv{animation:k5goo .5s var(--k5e)}
 @keyframes k5goo{40%{border-radius:40% 60% 60% 40%/50%;filter:saturate(1.3)}}
 /* 4. きょうの催し：指で回す3Dの帯 */
-html.mr #san .sal{position:relative!important;display:flex!important;flex-direction:row!important;gap:0!important;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:14px 14% 8px!important;margin:6px -16px 0!important;scrollbar-width:none;perspective:1100px}
+html.mr #san .sal{position:relative!important;display:flex!important;flex-direction:row!important;gap:0!important;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:14px 14% 8px!important;margin:6px -16px 0!important;scrollbar-width:none}
 html.mr #san .sal::-webkit-scrollbar{display:none}
-html.mr #san .sal>.sac{flex:0 0 60vw!important;max-width:250px;display:block!important;position:relative;height:368px;margin:0 -2px!important;padding:0!important;border-radius:28px!important;overflow:hidden;scroll-snap-align:center;background:#1b2740!important;border:0!important;box-shadow:0 24px 50px -18px #0b1c3a88,0 0 0 1px #ffffff50 inset!important;transform-origin:50% 60%;will-change:transform;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.mr #san .sal>.sac .sai{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;border-radius:0!important;object-fit:cover;transform:scale(1.22)}
+/* 12/20 20:35 owner「画像横に大きく」「重たい」「スムーズにスライド感ない」→ 84vw・4:5・3D の回転をやめて普通の横スライド（1枚ずつ止まる） */html.mr #san .sal>.sac{flex:0 0 84vw!important;max-width:420px;display:block!important;position:relative;height:auto;aspect-ratio:4/5;margin:0 5px!important;scroll-snap-stop:always;padding:0!important;border-radius:28px!important;overflow:hidden;scroll-snap-align:center;background:#1b2740!important;border:0!important;box-shadow:0 24px 50px -18px #0b1c3a88,0 0 0 1px #ffffff50 inset!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.mr #san .sal>.sac .sai{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;border-radius:0!important;object-fit:cover}
 html.mr #san .sal>.sac::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#06102466 75%,#061024cc);pointer-events:none}
 html.mr #san .sal>.sac::before{content:"";position:absolute;inset:0;z-index:3;background:#0b1c3a;opacity:var(--dim,0);pointer-events:none}
 html.mr #san .sal>.sac .sab{position:absolute!important;left:10px;right:10px;bottom:10px;z-index:2;display:block!important;padding:14px 14px 13px!important;border-radius:20px;color:#fff!important;border:1px solid transparent;background:linear-gradient(#0c1a3480,#0c1a34b0) padding-box,linear-gradient(160deg,#ffffffaa,#ffffff10 50%,#ffffff40) border-box!important}
 /* 12/20 手本：題を「…」で切らない・札の字（きょうまで）が青い板の上で青く読めなかった */html.mr #san .sal>.sac .sab .sakd{color:#d6e4ff!important;font-style:normal;font-weight:700}html.mr #san .sal>.sac .sab b{display:block;overflow:visible;color:#fff!important;font:700 17.5px/1.35 system-ui!important;margin:6px 0 4px;text-shadow:0 1px 8px #0006}
 html.mr #san .sal>.sac .sab small{color:#ffffffd0!important;font-size:12px!important;white-space:normal;overflow:visible;display:block}
 html.mr #san .sal>.sac>.sakd{position:absolute;z-index:2;top:14px;left:14px;padding:6px 10px;border-radius:99px;font:700 11.5px/1 system-ui!important;font-style:normal;color:#fff!important;background:#0b1c3a8c;border:1px solid #ffffff55}
-html.mr #san .sal>.sam{flex:0 0 52vw!important;height:368px;display:flex!important;align-items:center;justify-content:center;text-align:center;scroll-snap-align:center;margin:0 4px!important;border-radius:28px;font:600 15px/1.6 system-ui!important;color:#2f62f0!important;background:#ffffff80;border:1px solid #fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:20px!important}
+html.mr #san .sal>.sam{flex:0 0 60vw!important;height:auto;align-self:stretch;display:flex!important;align-items:center;justify-content:center;text-align:center;scroll-snap-align:center;margin:0 4px!important;border-radius:28px;font:600 15px/1.6 system-ui!important;color:#2f62f0!important;background:#ffffff80;border:1px solid #fff;padding:20px!important}
 html.mr .k5dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
 html.mr .k5dots i{height:5px;width:5px;border-radius:9px;background:#0b1c3a2e;transition:width .35s var(--k5e),background .35s}
 html.mr .k5dots i.on{width:22px;background:linear-gradient(90deg,#5b9bff,#6c4cf5)}
@@ -1596,7 +1596,7 @@ html.mr #nav .k5ind{position:absolute;bottom:5px;left:0;height:3px;width:22px;bo
 html.mr #nav a.cur svg{filter:drop-shadow(0 0 6px #9cc2ff)}
 /* 19:20 改善：わたしの街の帯はタブで開く・写真の列は角20で先の物が少し奥へ傾く */
 html.mr:not(.k5me) #smn{display:none!important}
-html.mr .nxmgg{perspective:900px;scroll-snap-type:x mandatory}
+html.mr .nxmgg{scroll-snap-type:x mandatory}
 html.mr .nxmgg>.nxmgc{position:relative;scroll-snap-align:start;transform-origin:0 50%}
 html.mr .nxmgg>.nxmgc .nxmgi{border-radius:20px!important;overflow:hidden;box-shadow:0 14px 30px -14px #0b1c3a66,0 0 0 1px #ffffff60 inset}
 /* 夜 */
@@ -1742,7 +1742,7 @@ html.k6 .sods>.sod.nxka .nxsi b{display:none!important}
 html.k6 .sods>.sod.nxka .nxsi small{display:block!important;font:700 11px/1 system-ui!important;color:#fff!important;opacity:1!important}
 /* 字の切れ：おでかけのカードの字に左右12px・札は折り返す・日付と時間は2行・場所と題を「…」で切らない・順位の行に左右14px */
 html.k6 .cd>.lb,html.k6 .cd>h4,html.k6 .cd>.dt,html.k6 .cd>.vn,html.k6 .cd>.hk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;max-width:100%}
-/* 12/20 19:52 手本J：「あと7日」「きょうまで」が折り返して題の上に1行だけ取り右に浮いた → 分野・場所の行の右端に入れる（場所は中で折り返す） */html.k6 .cd>.lb{flex-wrap:nowrap!important;align-items:flex-start;overflow:visible!important;white-space:normal!important;margin-top:10px!important}html.k6 .cd>.lb>span{min-width:0}html.k6 .cd>.lb>.g,html.k6 .cd>.lb>.lt{flex:none;white-space:nowrap}
+/* 12/20 19:52 手本J：「あと7日」「きょうまで」が折り返して題の上に1行だけ取り右に浮いた → 分野・場所の行の右端に入れる（場所は中で折り返す） */html.k6 .cd>.lb{flex-wrap:nowrap!important;align-items:flex-start;overflow:visible!important;white-space:normal!important;margin-top:10px!important}html.k6 .cd>.lb{flex-wrap:wrap!important;row-gap:2px}html.k6 .cd>.lb>span{flex:1 1 auto;word-break:keep-all;overflow-wrap:anywhere}html.k6 .cd>.lb>.g{flex:none;white-space:nowrap}/* 12/20 手本M：J の札で場所が縦1列に割れた → 札は写真の左下に重ねる */html.k6 .cd .im>.lt{position:absolute;left:8px;bottom:8px;z-index:2;margin:0!important;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92)!important;color:#A92E1F!important;font-size:11px;font-weight:600;line-height:1.35;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}html.k6 .cd .im>.lt.now{color:#1E7A4C!important}html.k6 .cd .im>.lt.sh{color:#555!important}
 html.k6 .cd>.vn{padding-bottom:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}
 html.k6 .cd>h4{-webkit-line-clamp:3!important;line-clamp:3!important}
 html.k6 .cd>.dt{white-space:normal!important;line-height:1.45!important}

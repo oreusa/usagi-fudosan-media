@@ -266,8 +266,8 @@ function kPrep(w,h,nt,C){var Z=SZN[SEASON]||SZN.fuyu,key=SEASON+(S3?"3":"")+(nt?
 var YK={cx:0,cy:0,tx:0,ty:0,init:0};
 /* 12/4 owner「背景さわったら雪が動く・重い・ウザイ」：指・傾き・マウスで空と雪を動かすのをやめた（景色は止まったまま、雪だけ静かに降る） */
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});
-function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=Math.min(devicePixelRatio||1,1.25);
+/* 12/2 owner「HPの動作をスムーズに」：指でスクロールしている間は空の粒を止めて、スクロールに力を回す */var box,W0=0,KS=null,raf=0,SCR=0;addEventListener("scroll",function(){SCR=Date.now()},{passive:true});addEventListener("touchmove",function(){SCR=Date.now()},{passive:true});
+function paint(){var w=innerWidth,h=Math.min(Math.max(innerHeight*.82,560),760),nt=H.classList.contains("nt");NBD=1;
   if(!box){box=D.createElement("div");box.id="sora";box.setAttribute("aria-hidden","true");D.body.insertBefore(box,D.body.firstChild)}
   box.style.height=h+"px";W0=w;var tok=++PT,ck=SCK(w,h,nt);
   cGet(ck,function(C){if(tok!==PT)return;build(w,h,nt,C,ck)})}
@@ -449,7 +449,7 @@ function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima
   var NI=0;/* 12/19 owner「起動時の動作確認した？」：最初の3枚は先に読む */
   function card(x,we){var dd=we?E(A.sat)+" "+E(x.dd||"土・日"):(x.e===A.d?"きょうまで":md(x.e)+" まで");
     var sub=[x.h,x.f?"無料":"",x.v||x.p].filter(Boolean).map(E).join("・");
-    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<3?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
+    return '<a class="sac" href="'+(x.o?"/o/"+E(x.o):"/odekake")+'">'+(x.im?'<img class="sai" src="'+E(x.im.indexOf("/")>=0?x.im:"/assets/ph/m/"+x.im)+'"'+(x.im.indexOf("/")>=0?'':' onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')"')+' alt="" '+(NI++<2?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async">':'')+'<span class="sab"><i class="sakd">'+dd+'</i><b>'+E(WB(x.t))+'</b><small>'+sub+'</small></span></a>'}
   function list(k){var L=A[k]||[];return L.map(function(x){return card(x,k==="we")}).join("")+'<a class="sam" href="'+(k==="we"?"/odekake?w=we":"/ima")+'">'+(k==="we"?"今週末に行ける "+(A.nw||"")+"件すべて":"きょう行ける "+(A.ntd||A.nt||"")+"件すべて")+' →</a>'}
   setTimeout(function(){var R=D.getElementById("san");if(!R)return;R.addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;
     [].forEach.call(R.querySelectorAll("button[data-t]"),function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
@@ -626,9 +626,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
     /* 4. きょうの催し＝指で回す3Dの帯（真ん中は正面・両側は奥へ傾いて暗く・写真は少し逆に動く） */
     var sal=$("#san .sal"),dots=null,raf=0;
     function fx(){raf=0;if(!sal)return;var cx=sal.scrollLeft+sal.clientWidth/2,cs=$$(".sac,.sam",sal).filter(function(e){return e.parentNode===sal}),best=0,bd=9;
-      cs.forEach(function(c,i){var d=Math.max(-2,Math.min(2,(c.offsetLeft+c.offsetWidth/2-cx)/c.offsetWidth)),a=Math.abs(d);if(a<bd){bd=a;best=i}
-        c.style.transform="rotateY("+(-d*34).toFixed(2)+"deg) translateZ("+(-a*90).toFixed(1)+"px) scale("+(1-Math.min(.5,a)*.1).toFixed(3)+")";c.style.setProperty("--dim",(Math.min(1,a)*.32).toFixed(3));c.style.zIndex=10-Math.round(a*3);
-        var im=$(".sai",c);if(im)im.style.transform="translateX("+(-d*14).toFixed(2)+"%) scale(1.22)";var sb=$(".sab",c);if(sb)sb.style.opacity=(1-Math.min(1,a)*.85).toFixed(2)});
+      /* 12/20 20:35 owner「重たい・スムーズにスライド感ない」：動かすたびに全カードへ 3D を書いていた → 書かない（今のカードの点だけ） */cs.forEach(function(c,i){var a=Math.abs((c.offsetLeft+c.offsetWidth/2-cx)/c.offsetWidth);if(a<bd){bd=a;best=i}});
       if(dots)$$("i",dots).forEach(function(e,i){e.classList.toggle("on",i===best)})}
     function prep(){/* 12/20 手本G：PC は5枚を横に並べる（真ん中寄せの余白を付けない） */if(matchMedia("(min-width:900px)").matches){sal.style.removeProperty("padding-left");sal.style.removeProperty("padding-right");return}var c0=$(".sac",sal);if(c0){var pd=Math.max(0,(sal.clientWidth-c0.offsetWidth)/2)+"px";sal.style.setProperty("padding-left",pd,"important");sal.style.setProperty("padding-right",pd,"important")}
       $$(".sac",sal).forEach(function(c){var k=$(".sakd",c);if(k&&k.parentNode!==c)c.insertBefore(k,c.firstChild)});
@@ -645,7 +643,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
     var nv=$("#nav"),cu=nv&&$("a.cur",nv);if(cu&&!$(".k5ind",nv)){var ind=D.createElement("i");ind.className="k5ind";ind.setAttribute("aria-hidden","true");nv.appendChild(ind);ind.style.transform="translateX("+(cu.offsetLeft+cu.offsetWidth/2-11)+"px)"}
     /* 9.（19:20 改善）おかいものの板は「83種類」だけ・「いま見頃」「もうすぐ開く」の写真の列は横に回すと先の物が少し奥へ傾く・わたしの街の帯はタブで開く */
     function late(){var ka=$(".sods .nxka .sol>span")||$('.sods a[href="/okaimono"] .sol>span');if(ka&&!ka.dataset.k5){var kb=$("b",ka);if(kb){ka.dataset.k5=1;ka.textContent="";ka.appendChild(kb);ka.appendChild(D.createTextNode("種類"))}}
-      $$(".nxmgg").forEach(function(row){if(row.dataset.k5)return;row.dataset.k5=1;var rq=0,f=function(){rq=0;var L=row.scrollLeft,Wd=row.clientWidth||1;[].forEach.call(row.children,function(c){var x=(c.offsetLeft-row.offsetLeft-L)/Wd,a=Math.max(0,Math.min(1,x-.35));c.style.transform="rotateY("+(-a*22).toFixed(1)+"deg) scale("+(1-a*.06).toFixed(3)+")";c.style.opacity=(1-a*.25).toFixed(2)})};
+      $$(".nxmgg").forEach(function(row){if(row.dataset.k5)return;row.dataset.k5=1;var rq=0,f=function(){rq=0;var L=row.scrollLeft,Wd=row.clientWidth||1;[].forEach.call(row.children,function(c){var x=(c.offsetLeft-row.offsetLeft-L)/Wd,a=Math.max(0,Math.min(1,x-.35));/* 12/20 owner「重たい」：下の列の回転もやめた */void a})};
         row.addEventListener("scroll",function(){if(!rq)rq=requestAnimationFrame(f)},{passive:true});f()})}
     late();setTimeout(late,1500);setTimeout(late,4000);
     if(tb)tb.addEventListener("click",function(e){var bt=e.target.closest("button[data-t]");if(bt&&bt.dataset.t==="me")H.classList.add("k5me")},true);
