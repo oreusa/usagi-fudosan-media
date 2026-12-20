@@ -8456,7 +8456,7 @@
 "hatsuuri": 3,
 "kaiten": 451,
 "nenmatsu": 10,
-"o": 245,
+"o": 247,
 "toshikoshi": 1
 },
 "pages": {
@@ -8466,7 +8466,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 135
+"n": 134
 },
 "/chika-kanto": {
 "k": "rows",
@@ -8497,48 +8497,48 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 243
+"n": 252
 },
 "/ikura": {},
 "/illumination": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-chiba": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-gunma": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-ibaraki": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-kanagawa": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-muryo": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-saitama": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-tochigi": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/illumination-tokyo": {
 "k": "items",
-"n": 99
+"n": 100
 },
 "/ima": {
 "k": "items",
-"n": 245
+"n": 243
 },
 "/jikka": {
 "k": "tw",
@@ -8592,7 +8592,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 631
+"n": 635
 },
 "/kaiten-week": {
 "k": "items",
@@ -8617,35 +8617,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 223
+"n": 224
 },
 "/okaimono": {
 "at": "2026-12-20",
@@ -8746,13 +8746,13 @@
 },
 "/uru": {}
 },
-"sitemap": 893
+"sitemap": 895
 },
 "関西": {
 "dirs": {
 "christmas": 10,
 "hatsumode": 13,
-"hatsuuri": 5,
+"hatsuuri": 6,
 "jikka": 1,
 "kaiten": 59,
 "kawaru": 1,
@@ -8767,7 +8767,7 @@
 },
 "/cake": {
 "k": "items",
-"n": 62
+"n": 61
 },
 "/chika-kansai": {
 "k": "rows",
@@ -8802,7 +8802,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 903
+"n": 921
 },
 "/ikura": {},
 "/illumination": {
@@ -8909,7 +8909,7 @@
 "/nesage": {
 "at": "2026-12-20",
 "k": "rows",
-"n": 243
+"n": 244
 },
 "/odekake": {
 "k": "items",
@@ -8998,7 +8998,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 321
+"sitemap": 322
 }
 }
 }
