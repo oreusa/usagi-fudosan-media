@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: townnote-book
+  group: townnote-book-2  # 12/21 06:5x 前の group で dispatch が30分「queued」のまま動かなかったので名前を替えた（投稿スレッド）
   cancel-in-progress: false
 jobs:
   book:
