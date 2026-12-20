@@ -33,7 +33,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    ?sky=2 ごく少ない星（星を数十だけ・またたかない・流れ星だけ残す）。?sky=0 で今の形。星は画面に貼り付き、流しても動かない */
 (function(){var H=document.documentElement;var v="0";try{var m=location.search.match(/[?&]sky=([0-2])/);if(m)localStorage.setItem("tn_sky",m[1]);v=localStorage.getItem("tn_sky")||"1"}catch(e){}
 if(v==="0")return;H.classList.add("lk-s"+v);
-var cv,tw=[];function draw(){if(!cv){cv=document.createElement("canvas");cv.className="lk-sky";cv.setAttribute("aria-hidden","true");var host=document.getElementById("sky")||document.body;host.appendChild(cv)}
+var cv,tw=[];function draw(){/* 12/20 手本N：新しい形（k6）では星の板は見えない（幅0）→ 作らない */if(document.documentElement.classList.contains("k6")&&!/[?&]mr=0/.test(location.search))return;if(!cv){cv=document.createElement("canvas");cv.className="lk-sky";cv.setAttribute("aria-hidden","true");var host=document.getElementById("sky")||document.body;host.appendChild(cv)}
  var w=innerWidth,h=innerHeight,dp=Math.min(2,devicePixelRatio||1);cv.width=w*dp;cv.height=h*dp;var c=cv.getContext("2d");c.scale(dp,dp);
  var r=20251121;function rnd(){r=(r*16807)%2147483647;return r/2147483647}
  var n=v==="1"?Math.round(w*h/1800):18;
