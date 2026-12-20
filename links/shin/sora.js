@@ -628,9 +628,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5=localStorage.ge
     /* 5. 分野の件数を見えた時に1回だけ数え上げ */
     var io="IntersectionObserver" in window;
     $$(".sods .sod .sol b").forEach(function(b){var v=+b.textContent.replace(/,/g,"");if(!v||!io)return;b.textContent="0";var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){count(b,v,1000);o.disconnect()}},{threshold:.6});o.observe(b)});
-    /* 7. 2画面目より下の段は初めて見えた時に1回だけ奥から浮かぶ */
-    if(io){var ro=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("k5on");ro.unobserve(x.target)}})},{threshold:.08,rootMargin:"0px 0px -6% 0px"});
-      $$(".sods>.sod,.nxmg,.c3 section,.k3wk,.k3nv").forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add("k5r");ro.observe(e)}})}
+    /* 7.（12/20 owner「下にスクロールすると浮かび上がる演出はいらない」＝11/21 と同じ決まり → 外した。段は最初から完成の形） */
     /* 8. 下のメニュー：今いるページの下に光る短い線 */
     var nv=$("#nav"),cu=nv&&$("a.cur",nv);if(cu&&!$(".k5ind",nv)){var ind=D.createElement("i");ind.className="k5ind";ind.setAttribute("aria-hidden","true");nv.appendChild(ind);ind.style.transform="translateX("+(cu.offsetLeft+cu.offsetWidth/2-11)+"px)"}
     /* 9.（19:20 改善）おかいものの板は「83種類」だけ・「いま見頃」「もうすぐ開く」の写真の列は横に回すと先の物が少し奥へ傾く・わたしの街の帯はタブで開く */

@@ -1590,9 +1590,6 @@ html.mr .sods>.sod::before{content:"";position:absolute;right:-30px;top:-30px;wi
 /* 6. 触った所から光 */
 html.mr .k5rip{position:absolute;z-index:5;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffffffcc,#ffffff00 70%);animation:k5rip .6s var(--k5e) forwards}
 @keyframes k5rip{to{transform:scale(28);opacity:0}}
-/* 7. 下の段は初めて見えた時に1回だけ奥から浮かぶ */
-html.mr .k5r{opacity:0;transform:translateY(28px) scale(.96);filter:blur(6px);transition:opacity .55s var(--k5e),transform .7s var(--k5e),filter .55s}
-html.mr .k5r.k5on{opacity:1;transform:none;filter:none}
 /* 8. 下のメニュー：濃いガラス＋今いるページの下に光る線 */
 html.mr #nav{background:#0b1426b8!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid #ffffff22!important}
 html.mr #nav .k5ind{position:absolute;bottom:5px;left:0;height:3px;width:22px;border-radius:3px;background:linear-gradient(90deg,#7fb2ff,#b89cff);box-shadow:0 0 12px #7fb2ff;transition:transform .45s var(--k5s)}
