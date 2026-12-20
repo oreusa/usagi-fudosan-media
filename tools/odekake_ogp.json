@@ -137,6 +137,12 @@
 "site": "hakuryuen.com",
 "tried": "2026-12-05"
 },
+"https://hamadera.osaka-park.or.jp/": {
+"desc": "大阪で最も古い広域公園のひとつです。",
+"img": "",
+"site": "浜寺公園 | 大阪府堺市",
+"tried": "2026-12-20"
+},
 "https://hamadera.osaka-park.or.jp/event-information/%e3%83%8a%e3%82%be%e3%83%88%e3%82%ad%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88%e3%80%8c%e3%81%90%e3%82%8f%e5%85%b5%e8%a1%9b%e3%81%a8%e3%82%a2%e3%82%bd%e3%83%93%e5%b8%9d%e5%9b%bd%e3%80%8d/": {
 "desc": "浜寺公園にて、謎解きイベント「ぐわ兵衛とアソビ帝国」を開催します。 ナゾを解いて、ぐわ兵衛と一緒におもちゃの怪物を倒そう[…]",
 "img": "https://hamadera.osaka-park.or.jp/wp-content/uploads/2026/08/チラシ-後期_page-0001.jpg",
@@ -915,6 +921,12 @@
 "img": "",
 "site": "city.hashimoto.lg.jp",
 "tried": "2026-12-13"
+},
+"https://www.city.higashiomi.shiga.jp/": {
+"desc": "東近江市ホームページ",
+"img": "",
+"site": "東近江市ホームページ",
+"tried": "2026-12-20"
 },
 "https://www.city.higashiomi.shiga.jp/1011745/1012583/1012873/1012921.html": {
 "desc": "東近江市ホームページ",
