@@ -1,0 +1,18 @@
+# 2026-12-21 01:49 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-nagaya https://kansai.townnote.app/hatsuuri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-nagaya
+？ 目（関西）https://kansai.townnote.app/ y0｜画面左上（日付表示）｜今日が12月21日なのに「12.20 SUN」と昨日の日付が表示されている｜「12.21 MON」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店（タイル）｜背景画像内の文字（冷麺 to カルビ）と手前の文字（「開店閉店」「これから 53店」）が重なって読みにくい｜文字が入っていない背景画像に変更するか、文字の重なりを避けるレイアウトにする
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake y0｜関西のおでかけ・イベント｜上部には「載せている催し 327」とあるのに、一覧の見出しには「関西 131件」と表示されており総件数が食い違っている｜どちらかの正しい件数に表示を統一する
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-nagaya：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-nagaya：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目：Gemini のエラー 39回（429 TimeoutError）・23分

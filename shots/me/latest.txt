@@ -1,16 +1,18 @@
-# 2026-12-20 21:18 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-kouken https://kansai.townnote.app/cake https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-kouken
-？ 目（関西）https://kansai.townnote.app/ y0｜躍動する明代の書 台北何創時コレクション｜開館時間（17:00まで）を過ぎているのに「きょうまで」と表示されている｜「終了」と表示を改めるか掲載を終了する
+# 2026-12-21 01:49 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-nagaya https://kansai.townnote.app/hatsuuri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-nagaya
+？ 目（関西）https://kansai.townnote.app/ y0｜画面左上（日付表示）｜今日が12月21日なのに「12.20 SUN」と昨日の日付が表示されている｜「12.21 MON」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店（タイル）｜背景画像内の文字（冷麺 to カルビ）と手前の文字（「開店閉店」「これから 53店」）が重なって読みにくい｜文字が入っていない背景画像に変更するか、文字の重なりを避けるレイアウトにする
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/odekake y0｜今週末の天気（大阪）｜「今週末」とあるのに、今日（日 12/20）と来週末の「土 12/26」という異なる週の日付が並んでいる｜土曜日を今週末の12/19（土）にするか、12/20（日）のみの表示にする（または来週末として12/26・12/27を表示する）
-？ 目（関西）https://kansai.townnote.app/odekake y1500｜没後25年 上村松篁展｜終了時刻（17:00）を過ぎているのに「きょうまで」と表示されている｜「終了」に変更するか表示を消す
-？ 目（関西）https://kansai.townnote.app/uru-kouken y0｜親が認知症で、実家を売る時は（リード文）｜文字色が薄く、背景の水色に溶け込んで読みにくい｜文字色を濃い黒にするか、文字の背景を不透明な白にする
-？ 目（関西）https://kansai.townnote.app/uru-kouken y0｜まず知っておくこと（見出し）｜背景の木のイラストと文字が重なって読みにくい｜イラストを文字と重ならない位置に下げるか、見出しの背景を白く塗りつぶす
-？ 目（関西）https://kansai.townnote.app/cake y0｜リーガロイヤルホテル京都 カザ｜電話の受付時間（18:00まで）を過ぎている（現在20:56）のに「きょう締切」と表示されている｜「受付終了」と表示するか、「きょう締切」の表示を外す
+？ 目（関西）https://kansai.townnote.app/odekake y0｜関西のおでかけ・イベント｜上部には「載せている催し 327」とあるのに、一覧の見出しには「関西 131件」と表示されており総件数が食い違っている｜どちらかの正しい件数に表示を統一する
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-nagaya：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-nagaya：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/ y1500｜もうすぐ開くお店｜日付の下の表記が「12月 日」「12月 月」と曜日に括弧がなく不自然｜「12月（日）」「12月（月）」のように括弧を付ける
-？ 目（関東）https://kanto.townnote.app/kaiten y0｜ハクジュプラザ 八幡山店｜左側の紫色の画像枠の上部がはみ出して切れている｜枠全体が正しい位置に収まるよう表示位置を直す
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目：Gemini のエラー 16回（429 503 TimeoutError）・22分
+？ 目：Gemini のエラー 39回（429 TimeoutError）・23分
