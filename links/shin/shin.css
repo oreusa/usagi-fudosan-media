@@ -1665,18 +1665,6 @@ html.k6 .pbr b,html.k6 .nxie b.up{font-family:"Helvetica Neue",Inter,system-ui!i
 html.k6 .nxk,html.k6 .nxdc,html.k6 .pbr,html.k6 .cd,html.k6 .lc,html.k6 #sellc,html.k6 #kmr a.wk{border-radius:20px!important;box-shadow:0 14px 30px -16px #0b1c3a40,0 0 0 1px #ffffffa0 inset!important;border:0!important}
 html.k6 .nxph{border-radius:16px!important;overflow:hidden}
 html.k6 #kmr a.wk{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important;padding:14px 16px!important}
-/* 5. おかいものの表紙＝日用品の静物の絵（/shin/kau-art.svg・値札は一番下がった品の率・無い日は値札なし）
-   罠：絵は JS が style の background-image で入れる → ここでは background のまとめ書きを使わない（使うと絵が消える） */
-.k6still{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background-color:#e3f6ee;background-size:cover;background-repeat:no-repeat;background-position:center}
-.k6kahead{position:relative;aspect-ratio:3/2;margin:6px 0 14px;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -22px #14936F,0 0 0 1px #ffffffb0 inset}
-html.k6 .sods>.sod.nxka{background:#e9f7f1!important;box-shadow:0 18px 40px -20px #14936F,0 0 0 1px #ffffffb0 inset!important}
-html.k6 .sods>.sod.nxka>.sog,html.k6 .sods>.sod.nxka::before{display:none!important}
-html.k6 .sods>.sod.nxka .k6still{z-index:0;bottom:auto;height:60%;background-size:auto 100%;background-position:center 0;border-radius:24px 24px 0 0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 70%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 70%,#0000);mask-composite:intersect}
-html.k6 .sods>.sod.nxka::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#e3f6ee00,#e3f6ee 38%);z-index:1;pointer-events:none}
-html.k6 .sods>.sod.nxka h3,html.k6 .sods>.sod.nxka .son,html.k6 .sods>.sod.nxka .sol{color:#0d4a36!important;text-shadow:none!important;position:relative;z-index:2}
-html.k6 .sods>.sod.nxka h3{margin-top:auto!important}
-html.k6 .sods>.sod.nxka .son i{background:#14936F!important}
-html.k6 .sods>.sod.nxka .sol{border-top-color:#0d4a3622!important}
 /* ===== 12/20 11:33 owner「改善点は？」「早く・動作も」→ 改善6つ＋押した時だけの動き（決まり kaizen-1219/README-k7.md・動き比べ B の html.k6 だけ）。下へ進むと浮かぶ動きは入れない ===== */
 /* 動作1：ページを移る時（@view-transition は shin.js が B の時だけ入れる）。上の帯と下のメニューは動かさない */
 ::view-transition-old(root){animation:k7out .22s cubic-bezier(.4,0,1,1) both}
@@ -1694,10 +1682,6 @@ html.k6 .cd:active,html.k6 .krw:active,html.k6 .nxk:active,html.k6 .nxdc:active,
 .k7sw{animation:k7sw .28s cubic-bezier(.2,.9,.25,1)}
 @keyframes k7sw{from{opacity:.25;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.k7sw,.k7rip{animation:none}}
-/* 改善1・6：絵の表紙（家と土地・おかいもの）。絵は shin.js が --ie/--ien/--ka/--kan に入れる（夜は暗い版） */
-.k7cover{position:relative;aspect-ratio:3/2;margin:6px 0 14px;border-radius:24px;overflow:hidden;background-color:#e8efff;background-position:center;background-size:cover;background-repeat:no-repeat;background-image:var(--ie);box-shadow:0 18px 40px -22px var(--pc),0 0 0 1px #ffffffb0 inset}
-html.nt .k7cover{background-image:var(--ien);background-color:#141d33}
-.k6still{background-image:var(--ka)}html.nt .k6still{background-image:var(--kan);background-color:#132b25}
 /* 改善2：おでかけの頭をすっきり（府県の列と「写真で見る」「一覧を絞る」を外す・地域は絞り込みの列で選ぶ） */
 html.k6od #bar>.seg,html.k6od .knlb,html.k6od .knlb2{display:none!important}
 /* 改善3：頭より下もホームと同じ形 */
@@ -1720,17 +1704,49 @@ html.k6kt .kcal .kd[aria-pressed=true]{background:linear-gradient(135deg,var(--p
 html.k6kt .kcal .kd[aria-pressed=true] *{color:#fff!important}
 html.k6 #kmr a.wk{background:#ffffffb0!important;color:var(--pc)!important;font-size:14px!important;padding:11px 16px!important;box-shadow:0 0 0 1px #ffffffd0 inset!important}
 html.nt.k6kt .kcal .kd{background:#ffffff14!important}html.nt.k6 #kmr a.wk{background:#ffffff14!important}
-/* 改善5：ホームの「開店閉店」の板はお店の正面の絵（字の多い看板写真をやめる） */
-html.k6 .sods>.sod.nxkd>img,html.k6 .sods>.sod.nxkd>.nxov,html.k6 .sods>.sod.nxkd>.sog,html.k6 .sods>.sod.nxkd::before{display:none!important}
-html.k6 .sods>.sod.nxkd{background:#efe8ff!important;box-shadow:0 18px 40px -20px #8656D9,0 0 0 1px #ffffffb0 inset!important}
-html.k6 .sods>.sod.nxkd .k7kt{position:absolute;left:0;right:0;top:22%;height:44%;background-image:var(--kt);background-position:center 0;background-size:auto 100%;background-repeat:no-repeat;z-index:0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
-html.nt.k6 .sods>.sod.nxkd .k7kt{background-image:var(--ktn)}
-html.k6 .sods>.sod.nxkd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#efe8ff00,#efe8ff 38%);z-index:1;pointer-events:none}
-html.k6 .sods>.sod.nxkd h3,html.k6 .sods>.sod.nxkd .son,html.k6 .sods>.sod.nxkd .sol{color:#2a1a4a!important;text-shadow:none!important;position:relative;z-index:2}
-html.k6 .sods>.sod.nxkd h3{margin-top:auto!important}
-html.k6 .sods>.sod.nxkd .sol{border-top-color:#2a1a4a22!important}
-html.nt.k6 .sods>.sod.nxkd{background:#1d1536!important}html.nt.k6 .sods>.sod.nxkd::after{background:linear-gradient(#1d153600,#1d1536 38%)}
-html.nt.k6 .sods>.sod.nxkd h3,html.nt.k6 .sods>.sod.nxkd .son,html.nt.k6 .sods>.sod.nxkd .sol{color:#efe8ff!important}
-/* 改善6：夜のおかいものの板 */
-html.nt.k6 .sods>.sod.nxka{background:#132b25!important}html.nt.k6 .sods>.sod.nxka::after{background:linear-gradient(#132b2500,#132b25 38%)!important}
-html.nt.k6 .sods>.sod.nxka h3,html.nt.k6 .sods>.sod.nxka .son,html.nt.k6 .sods>.sod.nxka .sol{color:#dff7ec!important}
+/* ===== 12/20 13:42 owner「字が切れてる」「イラスト？？手抜きすぎ」「意味わからない」→ 絵をやめ、本物の写真と「何の数か」が分かる字に（決まり kaizen-1219/README-k8.md・見本 kz8.css）。B（html.k6）だけ ===== */
+/* おかいもの・家と土地のページの頭（.k8cov は shin.js がそのページの「いま値下がり中」の1枚目・順位の1位から作る） */
+.k8cov{position:relative;display:flex;margin:6px 0 14px;border-radius:24px;overflow:hidden;min-height:168px;text-decoration:none;color:#0b1c3a;background:#fff;box-shadow:0 18px 40px -22px var(--pc),0 0 0 1px #ffffffb0 inset}
+.k8cov .ph{flex:0 0 44%;position:relative;background:#f2f5f9}
+.k8cov .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.k8cov .tx{flex:1;padding:14px 14px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.k8cov .lb{font:700 11px/1.3 system-ui;letter-spacing:.06em;color:var(--pc)}
+.k8cov .nm{font:800 19px/1.3 system-ui;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.k8cov .big,.k8cov .row{border:0!important}
+.k8cov .big{display:flex;align-items:baseline;gap:4px;margin-top:4px}
+html .k8cov .big b{font:200 40px/1 "Helvetica Neue",Inter,system-ui!important;letter-spacing:-.04em;border:0!important;padding:0!important}
+.k8cov .big span{font:600 13px/1.2 system-ui;color:#45536d}
+.k8cov .dn{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-top:8px;padding:6px 10px;border-radius:99px;font:700 12.5px/1 system-ui;color:#fff;background:linear-gradient(135deg,var(--pc2),var(--pc))}
+.k8cov .sub{font:500 12px/1.4 system-ui;color:#5d6b84;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
+.k8cov .cap{position:absolute;top:8px;right:10px;z-index:3;font:500 9.5px/1 system-ui;color:#fffd;text-shadow:0 1px 3px #0009;letter-spacing:.02em}
+.k8cov.ie{min-height:0;aspect-ratio:4/3;display:block}
+.k8cov.ie .ph{position:absolute;inset:0}
+.k8cov.ie::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0b1c3a99)}
+.k8cov.ie .tx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:10px 14px 12px;border-radius:18px;color:#fff;background:linear-gradient(#0c1a3466,#0c1a3499) padding-box,linear-gradient(160deg,#ffffffaa,#fff1 50%,#ffffff40) border-box;border:1px solid transparent}
+.k8cov.ie .lb{color:#cfe0ff}.k8cov.ie .big span,.k8cov.ie .sub{color:#e3ebff}
+.k8cov.ie .row{display:block}.k8cov.ie .nm{overflow-wrap:normal;white-space:nowrap}.k8cov.ie .big{margin-top:0}.k8cov.ie .big b{white-space:nowrap}
+html.nt .k8cov{background:#141d33;color:#eaf1ff}html.nt .k8cov .big span,html.nt .k8cov .sub{color:#aebbd4}html.nt .k8cov .ph{background:#1c2742}
+/* ホームの板：開店閉店は元の写真に暗い紺紫の膜・おかいものは深い緑に安い3品の本物の写真の札 */
+html.k6 .sods>.sod.nxkd>img.sop:not(.sokt),html.k6 .sods>.sod.nxkd>.nxov{display:block!important}
+html.k6 .sods>.sod.nxkd>img.sop:not(.sokt){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+html.k6 .sods>.sod.nxkd>.nxov{z-index:1;background:linear-gradient(#14082899,#14082833 30%,#140828b0 62%,#140828ee)!important}
+html.k6 .sods>.sod.nxkd{background:#2a1a4a!important}
+html.k6 .sods>.sod.nxka{background:linear-gradient(160deg,#16694f,#0d4537)!important}
+html.k6 .sods>.sod.nxkd h3,html.k6 .sods>.sod.nxkd .son,html.k6 .sods>.sod.nxkd .sol,html.k6 .sods>.sod.nxka h3,html.k6 .sods>.sod.nxka .son,html.k6 .sods>.sod.nxka .sol{color:#fff!important;text-shadow:0 1px 10px #0007!important;position:relative;z-index:2}
+html.k6 .sods>.sod.nxkd .sol,html.k6 .sods>.sod.nxka .sol{border-top-color:#ffffff38!important}
+html.k6 .sods>.sod.nxka h3{margin-top:auto!important}
+html.k6 .sods>.sod.nxka>.nxsh{display:flex!important;position:absolute;left:10px;right:10px;top:30px;gap:4px;z-index:2;justify-content:space-between;opacity:1!important;transform:none!important}
+html.k6 .sods>.sod.nxka .nxsi{flex:1;min-width:0;display:flex!important;flex-direction:column;align-items:center;gap:3px;background:none!important}
+html.k6 .sods>.sod.nxka .nxpt{display:block!important;width:44px;aspect-ratio:1;border-radius:12px;background:#fff!important;overflow:hidden;box-shadow:0 6px 14px -6px #0006}
+html.k6 .sods>.sod.nxka .nxpt img{width:100%!important;height:100%!important;object-fit:contain!important;padding:4px;box-sizing:border-box;filter:none!important;opacity:1!important}
+html.k6 .sods>.sod.nxka .nxsi b{display:none!important}
+html.k6 .sods>.sod.nxka .nxsi small{display:block!important;font:700 11px/1 system-ui!important;color:#fff!important;opacity:1!important}
+/* 字の切れ：おでかけのカードの字に左右12px・札は折り返す・日付と時間は2行・場所と題を「…」で切らない・順位の行に左右14px */
+html.k6 .cd>.lb,html.k6 .cd>h4,html.k6 .cd>.dt,html.k6 .cd>.vn,html.k6 .cd>.hk{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box;max-width:100%}
+html.k6 .cd>.lb{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;row-gap:4px;margin-top:10px!important}
+html.k6 .cd>.vn{padding-bottom:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important}
+html.k6 .cd>h4{-webkit-line-clamp:3!important;line-clamp:3!important}
+html.k6 .cd>.dt{white-space:normal!important;line-height:1.45!important}
+html.k6 .cd>.dt span,html.k6 .cd>.dt b{display:block}
+html.k6 #rk button{padding-left:14px!important;padding-right:14px!important}
+html.k6 .sab small{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35!important}
