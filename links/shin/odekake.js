@@ -36,7 +36,7 @@ function vnOf(x){var v=x.v||x.a||"";if(x.hk&&v.slice(0,5)===x.hk.slice(0,5))retu
 function hvSave(){try{localStorage.setItem(HK,JSON.stringify(HV))}catch(e){}}
 var HVI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
 function inW(x,w){if(w==="now")return x.st==="now";if(w==="end")return x.st==="now"&&x.left<=7;if(w==="td")return x.st==="now"&&x.left===0;if(w==="new")return x.st==="up"&&diff(TD,x.s)<=7;if(w==="we")return x.s<=SUN&&x.e>=SAT;return x.st==="up"}
-function base(x){if(PG.free&&!x.f)return false;if(S.g==="_hv")return !!HV[hvKey(x)]&&(!S.p||x.p===S.p);if(S.p&&x.p!==S.p)return false;if(S.g&&x.k!==S.g)return false;return true}
+function base(x){if((PG.free||Q.get("c")==="free")&&!x.f)return false;/* 12/21 夜の UI/UX：?c=free を開いても有料のイルミが出ていた → URL の「無料」も効かせる */if(S.g==="_hv")return !!HV[hvKey(x)]&&(!S.p||x.p===S.p);if(S.p&&x.p!==S.p)return false;if(S.g&&x.k!==S.g)return false;return true}
 function wCounts(){var c={now:0,we:0,end:0,up:0,td:0,new:0};IT.forEach(function(x){if(!base(x))return;for(var w in c)if(inW(x,w))c[w]++});return c}
 function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(function(a,b){
   if(!!a.sh!==!!b.sh)return a.sh?1:-1;/* 11/24 きょう休館の所は下へ */
