@@ -52,13 +52,18 @@ for vi, pair in G:
         cuts.append(dict(n=n, s0=s0, d=round(b - a, 3), j=cap))
     t = end
 # カットを作る（等速・24→30 は framerate で混ぜる・色を少し上げる）
-segs = []
+segs = []; JOB = []
+# 24→30 は 0.8 倍速で1コマずつ（setpts 1.25）。framerate の混ぜ・minterpolate だと5コマおきに跳ねが出た（dif の周期）
+VF = 'settb=1/30,setpts=N,fps=30,scale=1080:1920:flags=lanczos,eq=gamma=1.05:saturation=1.08,unsharp=5:5:0.5'
 for i, c in enumerate(cuts):
-    src = f'{H}/m/{c["n"]}.mp4'; L = 5.0; s0 = min(c['s0'], max(0, L - c['d'] - 0.05)); p = f'{W}/p/c{i+1:02d}.mp4'
+    src = f'{H}/m/{c["n"]}.mp4'; L = 5.0; s0 = min(c['s0'], max(0, L - c['d'] * 0.8 - 0.05)); p = f'{W}/p/c{i+1:02d}.mp4'
     if not os.path.exists(p) or os.environ.get('RE'):
-        sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-i', src, '-t', f'{c["d"]+0.1:.3f}', '-an', '-vf',
-                'scale=1080:1920:flags=lanczos,framerate=fps=30,eq=gamma=1.05:saturation=1.08,unsharp=5:5:0.5',
-                '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', p], check=True)
+        JOB.append(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-i', src, '-t', f'{c["d"]*0.8+0.1:.3f}', '-an', '-vf', VF,
+                    '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', p])
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(int(os.environ.get('NJ', '4'))) as ex: list(ex.map(lambda a: sp.run(a, check=True), JOB))
+for i, c in enumerate(cuts):
+    p = f'{W}/p/c{i+1:02d}.mp4'
     seg = {'f': p, 'd': c['d'], 'cut': i > 0}
     if c['j']:
         j = c['j']; fs = 84
