@@ -104,7 +104,7 @@ html.lk-c .m2h h1,html.lk-c .h1t{font-size:36px;letter-spacing:-.03em}
 html.lk-c .sec h2,html.lk-c .dq{font-size:22px;letter-spacing:-.015em}
 html.lk-c .mc b{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 html.lk-c .mc::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#3A86C8,#2BB3A3,transparent);opacity:.7}
-html.lk-c .fin::after,html.lk-c .go::after,html.lk-c .mc:first-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--lka),transparent 0deg,#2BB3A3 50deg,#3A86C8 100deg,transparent 150deg,transparent 210deg,#F6C66B 260deg,transparent 310deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lkspin 7s linear infinite;pointer-events:none;z-index:1}
+html.lk-c .fin::after,html.lk-c .go::after,html.lk-c .mc:first-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--lka),transparent 0deg,#2BB3A3 50deg,#3A86C8 100deg,transparent 150deg,transparent 210deg,#F6C66B 260deg,transparent 310deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lkspin 7s linear 2;pointer-events:none;z-index:1}
 html.lk-c .go{position:relative;isolation:isolate;border-radius:16px;box-shadow:0 14px 30px -16px rgba(58,134,200,.55)!important}
 html.lk-c.nt .go{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 40px -6px rgba(58,134,200,.45)!important}
 html.lk-c .fin{border-color:transparent!important}
