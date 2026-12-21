@@ -32,6 +32,16 @@
    "x": false,
    "th": true
   },
+  "s1": {
+   "ok": true,
+   "time": "08:20",
+   "head": "大阪市都島区片町2-8-1ハウジングギャラリー大阪城北詰1F/2F・JR大阪城北詰駅徒歩2分に、「chocoZAP 大阪",
+   "bad": [],
+   "warn": [],
+   "digest": "be43beeb86e2547c",
+   "x": true,
+   "th": true
+  },
   "n2": {
    "ok": true,
    "time": "09:00",
