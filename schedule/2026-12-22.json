@@ -51,6 +51,24 @@
  },
  {
   "date": "2026-12-22",
+  "slot": "s1",
+  "time": "08:20",
+  "type": "dekiru",
+  "threads_text": "大阪市都島区片町2-8-1ハウジングギャラリー大阪城北詰1F/2F・JR大阪城北詰駅徒歩2分に、「chocoZAP 大阪城北詰店」が12月24日（木）にオープンします。\nコンビニジム・新店予定。\n時間は初日12時開店予定、24時間です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "chocoZAP 大阪城北詰店（大阪市都島区片町2-8-1ハウジングギャラリー大阪城北詰1F/2F・JR大阪城北詰駅徒歩2分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261224-c57681?f=th-dekiru-1222s1"
+  ],
+  "x_text": "都島区・片町に「chocoZAP 大阪城北詰店」が12/24（木）オープン\nコンビニジム・新店予定\n初日12時開店予定、24時間\n開いたら、行ってみたいですか？\n#大阪",
+  "x_thread": [
+   "chocoZAP 大阪城北詰店のお知らせです（12/22時点）\nhttps://chocozap.jp/studios/16076\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261224-c57681?f=x-sokuhou-1222s1"
+  ],
+  "threads_topic": "大阪",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1222-1.jpg",
+  "image_alt": "大阪市都島区片町2-8-1ハウジングギャラリー大阪城北詰1F/2F・JR大阪城北詰駅徒歩2分に、「chocoZAP 大阪城北詰店」が12月24日（木）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-22",
   "slot": "n2",
   "time": "09:00",
   "type": "odekake",
