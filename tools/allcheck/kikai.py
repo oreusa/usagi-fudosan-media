@@ -140,7 +140,9 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
         # 12/4 夜：関西は _config.yml（Jekyll の exclude）で Pages に出すのを media/ と links/townnotes/ だけにした → その分だけ数える
         _cfg = subprocess.run(["git", "-C", _path, "show", "origin/main:_config.yml"], capture_output=True, text=True).stdout
         _only = ("media/", "links/townnotes/") if "exclude:" in _cfg else None
-        out = subprocess.run(["git", "-C", _path, "ls-tree", "-r", "-l", "origin/main"] + (["--", "media", "links/townnotes"] if _only else []), capture_output=True, text=True, timeout=180).stdout
+        # 12/19 夜：関東（akari）は GitHub Pages を使っていない（page.yml が site/ だけを Cloudflare Pages へ）。リポ全部（shots/ai-art 413MB 等）を数えて 907MB の × が出ていた → site/ だけ数える
+        if "akari" in _dir and not _only: _only = ("site/",)
+        out = subprocess.run(["git", "-C", _path, "ls-tree", "-r", "-l", "origin/main"] + (["--"] + [q.rstrip("/") for q in _only] if _only else []), capture_output=True, text=True, timeout=180).stdout
         tot, big = 0, {}
         for ln in out.splitlines():
             f = ln.split()
@@ -150,7 +152,7 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
                 top = "/".join(ln.split("\t", 1)[1].split("/")[:2])
                 big[top] = big.get(top, 0) + n
         top3 = "・".join(f"{k} {v/1e6:.0f}MB" for k, v in sorted(big.items(), key=lambda x: -x[1])[:3])
-        line = f"サイトの大きさ（{_dir}・GitHub Pages の上限1GB）：{tot/1e6:.0f}MB（大きい所 {top3}）"
+        line = f"サイトの大きさ（{_dir}・{'Cloudflare Pages に出す site/' if 'akari' in _dir else 'GitHub Pages の上限1GB'}）：{tot/1e6:.0f}MB（大きい所 {top3}）"
         if tot > 900e6:
             bad.append("× " + line + " → 消してよいのは、全部の投稿先（Instagram・Threads・X・YouTube・TikTok）の投稿の記録で済んだ mp4 だけ。予約中・未投稿・その日以降の日付の物は消さない（11/27 石山寺の未投稿を消して18時の投稿が失敗した）")
         else:

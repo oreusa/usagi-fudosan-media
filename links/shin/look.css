@@ -5,8 +5,6 @@
    どれも：流すとカードがふわっと出る（look.js）。字・ボタンの色は今のまま（濃い色のボタンは作らない） */
 
 /* ---- 共通：ふわっと出る ---- */
-html.lk .rv{opacity:0;transform:translateY(14px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-html.lk .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html.lk .rv{opacity:1;transform:none;transition:none}}
 
 /* ---- A オーロラとガラス（19:28 owner「やるならオーロラとガラス」「ちゃっちい」→ 作り直し v2）
@@ -106,7 +104,7 @@ html.lk-c .m2h h1,html.lk-c .h1t{font-size:36px;letter-spacing:-.03em}
 html.lk-c .sec h2,html.lk-c .dq{font-size:22px;letter-spacing:-.015em}
 html.lk-c .mc b{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 html.lk-c .mc::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#3A86C8,#2BB3A3,transparent);opacity:.7}
-html.lk-c .fin::after,html.lk-c .go::after,html.lk-c .mc:first-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--lka),transparent 0deg,#2BB3A3 50deg,#3A86C8 100deg,transparent 150deg,transparent 210deg,#F6C66B 260deg,transparent 310deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lkspin 7s linear infinite;pointer-events:none;z-index:1}
+html.lk-c .fin::after,html.lk-c .go::after,html.lk-c .mc:first-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--lka),transparent 0deg,#2BB3A3 50deg,#3A86C8 100deg,transparent 150deg,transparent 210deg,#F6C66B 260deg,transparent 310deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lkspin 7s linear 2;pointer-events:none;z-index:1}
 html.lk-c .go{position:relative;isolation:isolate;border-radius:16px;box-shadow:0 14px 30px -16px rgba(58,134,200,.55)!important}
 html.lk-c.nt .go{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 40px -6px rgba(58,134,200,.45)!important}
 html.lk-c .fin{border-color:transparent!important}
@@ -289,8 +287,6 @@ html.lk.lk-a.lk-d.lk-e.lk-f.nt .c3u:first-child .s{color:rgba(245,245,247,.8)!im
 /* ==== 21:19 owner「下に行くと出てくる、動きすぎ・抑えめに」「枠にすると夜も昼も背景が見えない」「透明感」
    ①流すと出てくる動きは小さく短く（6px・.45秒・最初から少し見えている） ②大きな枠は「すりガラス」に：
    中を塗らず、後ろの光と星がうっすら見える薄さ。ぼかしも弱く（夜の星が消えないように） */
-html.lk .rv{opacity:.25;transform:translateY(6px);transition:opacity .45s ease-out,transform .45s ease-out}
-html.lk .rv.in{opacity:1;transform:none}
 html.lk.lk-a .c3u{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.16))!important;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 34px -24px rgba(40,40,60,.3)}
 html.lk.lk-a .c3u.g{background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important}
 html.lk.lk-a:not(.nt) .c3u.k{--ink:#1D1D1F;--sub:#6E6E73;--line:rgba(0,0,0,.1);color:#1D1D1F;background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.16))!important;border-color:rgba(255,255,255,.6)}
@@ -449,7 +445,7 @@ html.lk-t1 .c3sc b{font-weight:600!important}
 /* 11/21 owner「大阪の周りクルクルしてるのもっとお洒落に」→ 見本 ?ty=1：白い光の点が回る形をやめ、オーロラの色の細い輪がゆっくり回る＋下に淡い光のにじみ */
 @property --au{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes auspin{to{--au:360deg}}
-html.lk-t1 .seg .pill::before{inset:-1.5px;padding:1.5px;background:conic-gradient(from var(--au),#7CE0C3,#8FD3FF,#B7A4F2,#F6A6C8,#FFC59A,#7CE0C3);animation:auspin 7s linear infinite;opacity:.95}
+html.lk-t1 .seg .pill::before{background:conic-gradient(#7CE0C3,#8FD3FF,#B7A4F2,#F6A6C8,#FFC59A,#7CE0C3);animation:pillspin 7s linear 2;opacity:.95}html.lk-t1 .seg .pill::after{inset:1.5px}
 html.lk-t1 .seg .pill{box-shadow:0 6px 16px -4px rgba(183,164,242,.55),0 3px 10px -4px rgba(124,224,195,.5)}
 html.lk-t1.nt .seg .pill{box-shadow:0 6px 18px -4px rgba(183,164,242,.6),0 3px 12px -4px rgba(124,224,195,.55)}
 @media (prefers-reduced-motion:reduce){html.lk-t1 .seg .pill::before{animation:none}}
@@ -679,3 +675,4 @@ html.lk .rkc .v small{font-size:14px;margin-left:1px;color:inherit;grid-column:a
 html.lk .rkc em{grid-column:1/3;font-style:normal;font-size:14px;color:#333}
 html.lk .rkc i{grid-column:1/3;font-style:normal;font-size:11px;color:#888;margin-top:4px}
 html.lk.nt .rkc{background:#0E1424;border-color:rgba(255,255,255,.12)}html.lk.nt .rkc em{color:#ddd}
+.cd .dt .tm{margin-left:6px;white-space:nowrap}/* 12/20 カードの時間 */

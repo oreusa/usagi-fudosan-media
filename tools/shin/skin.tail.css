@@ -118,3 +118,18 @@ html.sk.nt[data-k] .cmpt-go{background:#F5F5F7;color:#0A0E18}
 html.sk.nt[data-k] .cmpt-go small{color:rgba(10,14,24,.7)}
 html.sk.nt[data-k] .cmpt-l b u,html.sk.nt[data-k] .cmpt-few{color:#F6C66B;border-color:#F6C66B}
 @media (max-width:359px){html.sk .skc .nav a,html.sk .skc .nav button{font-size:9.5px;letter-spacing:-.03em;white-space:nowrap}}
+
+/* 12/19 owner 16:31「ロゴの枠いらない・もう少し明るく・ホームだけで中途半端」→ 全ページのロゴを枠なしで明るく（昼だけ・shin.css と同じ） */
+html:not(.nt) #logo,html:not(.nt) img[src*="logo-s"]{filter:brightness(1.35) saturate(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,255,255,.85))}
+/* 12/19 owner「丸い台いらない」→ 夜も台の無いロゴ（shin.js・skin.js が夜も logo-s を使う）。明るさは昼より控えめ */
+html.nt #logo,html.nt img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0 3px rgba(255,255,255,.35))}
+/* 12/19 流れ星（skin.js の shoot が body に置く・画面に固定） */
+.nbs{position:fixed;z-index:0;pointer-events:none;width:var(--l);height:2px;transform-origin:100% 50%;rotate:var(--r);animation:nbsM var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs i{position:absolute;inset:0;border-radius:2px;transform-origin:100% 50%;background:linear-gradient(90deg,rgba(160,190,255,0) 0%,rgba(190,210,255,.25) 45%,rgba(235,242,255,.85) 88%,#fff 100%);-webkit-mask:linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask:linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);animation:nbsT var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs b{position:absolute;right:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px rgba(225,235,255,.85),0 0 10px 3px rgba(170,200,255,.35);animation:nbsH var(--t) cubic-bezier(.15,.6,.35,1) forwards}
+.nbs.big{height:2.5px}.nbs.big b{box-shadow:0 0 5px 2px rgba(255,240,215,.9),0 0 14px 4px rgba(255,220,180,.35)}
+@keyframes nbsM{0%{translate:0 0;opacity:0}8%{opacity:1}75%{opacity:1}100%{translate:var(--dx) var(--dy);opacity:0}}
+@keyframes nbsT{0%{transform:scaleX(0)}45%{transform:scaleX(1)}100%{transform:scaleX(.15);opacity:.2}}
+@keyframes nbsH{0%{opacity:0;scale:.4}10%{opacity:1;scale:1}80%{opacity:.9}100%{opacity:0;scale:.6}}
+@media (max-resolution:1.5dppx){.nbs{height:1.5px}.nbs i{-webkit-mask:none;mask:none;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.nbs{display:none}}

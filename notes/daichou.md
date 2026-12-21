@@ -65,3 +65,4 @@
 - 一括査定は関東だけ。関西は相談メールだけ（11/9）。
 - 関東LIFEはアフィリエイトだけ。相談・申し込みの言葉は使わない（11/9）。
 - LIFEのアドレス：11/9 から https://kanto.townnote.app/（前の usagi-life-notes.pages.dev は全部301で転送。Cloudflareの使っていない life-note・lifenote の2つは空のまま）。
+- 12/20 日曜の会議：外から7日 関西364・関東604、反響0、Google 表示0・登録0/110。やめる＝投稿の型 nesage・やった手の帳面の見回り。今週の重点＝新しい手を足さず 12/26 に Google と動き比べの答え（記録 kanri/shuukan-kiroku/2026-12-20.md）。

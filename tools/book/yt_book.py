@@ -82,6 +82,9 @@ def main():
                "kanto": None if (lng and lng.get("video_url")) else load_akari(d)}
         s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
         z = lambda t: t.isoformat().replace("+00:00", "Z")
+        # 12/19 回数の節約：まだ予約していない動画がある日だけ Buffer に聞く
+        if not any(r and r.get("video_url") and not (a in st and "error" not in st[a]) for a, r in src.items()):
+            continue
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
                                                          "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
         # 12/15 月：関東 19:30 の枠が 12/14・12/15 とも Buffer「1日の投稿の上限」でエラー（朝の関西は公開）＝今は1日1本。

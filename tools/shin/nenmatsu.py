@@ -90,6 +90,13 @@ def hatsuuri(path, region):
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
         # 12/17 PC の目視：そごう千葉「初売り 12/31は全館10:00〜19:00」＝大晦日の時間を初売りとして出していた → 12/2x・12/3x で始まる欄は初売りに出さない
         if re.match(r"\s*12/[23]\d", clean(hatsu)): hatsu = "未確認"; it["rows"][1][1] = "公式で確認"  # 12/17 夜 C-3：一覧の欄にも大晦日の時間が残っていた
+        # 12/19 夜の使いにくい（17:30）：伊勢丹浦和「福袋の対象商品は1/2正午から受け取り」・滋賀竜王「ACEは12/5〜24予約」を初売りの日として出していた
+        #   → 初売りの欄が予約・受け取り・引き換え・一部の店の話なら、館の初売りの日ではない：初売りは「公式で確認」、その文は福袋の欄へ（時間順にも入れない）
+        if not re.match(r"\s*\d{1,2}/\d", clean(hatsu)) and (re.search(r"予約|受け?取|引き?換", clean(hatsu)) or re.match(r"\s*[A-Za-z]{2,}\s*は", clean(hatsu))):  # 日付で始まる欄（大阪高島屋「1/3 10:00〜」）は館の初売りなので触らない
+            _hx = re.sub(r"^\s*(全館)?初売り?未確認[。、]?\s*", "", clean(hatsu))
+            hatsu = "未確認"; it["rows"][1][1] = "公式で確認"
+            if _hx and _hx not in it["rows"][2][1]:
+                it["rows"][2][1] = (it["rows"][2][1] + "。" if it["rows"][2][1] not in ("", "公式で確認") else "") + _hx
         _yasumi = re.search(r"1/1・2\s*休|1/1(?:〜\d)?\s*休", clean(hatsu))
         hs, gj, fk = _short(clean(hatsu)), _gan(clean(ganjitsu) + ("　" + clean(hatsu) if _yasumi else "")), _short(clean(fuku), 22)
         if re.search(r"別案内|^\s*年始(初)?営業", clean(fuku)): fk = ""  # 12/17 夜 C-3：柏モディ「年始営業のみ、個店例外・福袋は別案内」が「福袋 のみ」と出ていた
@@ -132,7 +139,10 @@ def _short(t, n=26):
     if not t or "公式で確認" in t or "未確認" in t or "不明" in t: return ""
     t = re.split(r"[、。]", t)[0]
     t = re.sub(r"（[^）]*$", "", t)
-    return t if len(t) <= n else t[:n - 1] + "…"
+    if len(t) <= n: return t
+    c = t[:n - 1]
+    c = re.sub(r"（[^）]*$", "", c).rstrip()   # 12/19 変さがし：「NEW YEAR SALE（時間は…」＝切った所でかっこが片割れ（関西1074か所）→ 閉じない「（」から後ろを落とす
+    return c + "…"
 
 
 def _gan(t):

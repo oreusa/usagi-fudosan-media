@@ -4,7 +4,7 @@
 毎朝 link-stats.yml で odekake_pref.py のあとに作り直す（終わった物のページは消す）。
 python3 tools/odekake_spot.py [YYYY-MM-DD]"""
 import re, json, html, sys, datetime, hashlib, os, glob, urllib.parse
-SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1", "c1bfe04f": "f0cb2f7e"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺・北野天満宮もみじ苑）
+SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1", "c1bfe04f": "f0cb2f7e", "2823c65e": "8edd667a"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺・北野天満宮もみじ苑・12/21 ハーベストの丘 Wonder Night Hill＝夜が同じ会期・公式と確かめた）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spot_map
 import kyukan as KY
@@ -305,6 +305,7 @@ for sp in spots:
         _kd = next((v for k, v in _kd.items() if re.sub(r"\s+", "", k) == re.sub(r"\s+", "", nm)), {})
         if _kd.get("dow") and not _kd.get("days") and _kd["dow"] not in when: when = f"{when}の{_kd['dow']}だけ（平日は休み）" if _kd["dow"] == "土日祝" else f"{when}の{_kd['dow']}だけ"
     except Exception: pass
+    if when.count("（") > when.count("）"): when += "）" * (when.count("（") - when.count("）"))   # 12/19 変さがし：集めた日付の文「1月7日（木）（2027/1/7 13:00～15:00（申込不要…対象）」で閉じかっこが1つ足りない → 数をそろえる
     big = f'<div class="w"><span>日程</span><b>{e(when)}</b></div>'
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'

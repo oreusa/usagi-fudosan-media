@@ -176,6 +176,18 @@
 "site": "ららぽーと門真",
 "tried": "2026-12-15"
 },
+"https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3724757.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3724757/image1.jpg",
+"site": "ららぽーと甲子園",
+"tried": "2026-12-20"
+},
+"https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3725167.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3725167/image1.jpg",
+"site": "ららぽーと甲子園",
+"tried": "2026-12-20"
+},
 "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667145.html": {
 "desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
 "img": "",
@@ -341,6 +353,12 @@
 "img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
 "site": "ピラティス・トトヤセ",
 "tried": "2026-12-12"
+},
+"https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000002619": {
+"desc": "牛めし（牛丼）、カレー、定食、その他丼物でおなじみの松屋をはじめ、とんかつ業態、鮨業態、ラーメン業態、カフェ業態を運営する松屋フーズの松屋 板宿南店 ※12月19日10時オープンの店舗情報ページです。全国の店舗を住所や現在地などの条件から検索できます。各店舗の営業時間や、アクセスを地図で確認することができます。",
+"img": "",
+"site": "pkg.navitime.co.jp",
+"tried": "2026-12-19"
 },
 "https://prtimes.com/main/html/rd/p/000000008.000183798.html": {
 "desc": "株式会社タレントのプレスリリース（2026年12月17日 20時30分）堺市西区・浜寺公園駅にパーソナルジム「EARTH」とマシンピラティス「EARTH」が1月9日同時オープン",
@@ -1104,6 +1122,12 @@
 "site": "PR TIMES",
 "tried": "2026-12-04"
 },
+"https://prtimes.jp/main/html/rd/p/000000279.000081646.html": {
+"desc": "UNCHI株式会社のプレスリリース（2026年12月18日 21時30分）「坂本龍馬が愛したラーメン食堂」2号店が大阪・森ノ宮に12月17日グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/81646/279/81646-279-16892efd1c4abc5e23e3c497dd8db27e-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-20"
+},
 "https://prtimes.jp/main/html/rd/p/000000288.000040849.html": {
 "desc": "ユーアールエー株式会社のプレスリリース（2026年11月17日 13時00分）看板メニューがお店の名前に。淡路島東海岸・waSTEP AWAJISHIMAの生パスタ専門店「釜玉カルボ」が、2026年11月20日(金)リニューアルオープン。",
 "img": "https://prcdn.freetls.fastly.net/release_image/40849/288/40849-288-3626658313ac8d9d4a73d1b363045f66-1500x1000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -1619,8 +1643,10 @@
 "tried": "2026-12-19"
 },
 "https://wan-time.jp/news/grandopen-osakaibaraki/": {
-"err": "<urlopen error timed out>",
-"tried": "2026-12-17"
+"desc": "",
+"img": "",
+"site": "wan-time.jp",
+"tried": "2026-12-20"
 },
 "https://wanna-manna.com/archives/1741": {
 "desc": "いつもwanna mannaをご愛顧いただき、ありがとうございます。 2026年12月2日（水）、旗艦店となる「wanna manna 大阪梅田店」がグランドオープンいたします。 ■ ブ",

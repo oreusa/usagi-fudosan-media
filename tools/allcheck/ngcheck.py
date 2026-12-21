@@ -111,7 +111,7 @@ if _aspf:
                 bad.append(key)
 # 11/9 おでかけ「高照らすみやこ」が名前違いで2枚あった（リンク点検では見つかっていたのに残った）
 # → 1つのページで、同じURLのカードが2枚以上ある物は赤にする（合同の催しは OK_SAME に足す）。
-OK_SAME = {"https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka1300.or.jp/news130.html"}
+OK_SAME = {"https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka1300.or.jp/news130.html", "https://www.city.higashiomi.shiga.jp/"}  # 12/20 東近江市の冬休み体験2つ（鏡の鋳造・勾玉）は別の催しで、市の表紙だけを出典にしていた（12/20 まで）
 for f in [os.path.join(root, "index.html")] + sorted(glob.glob(os.path.join(root, "illumination*.html"))) + sorted(glob.glob(os.path.join(root, "koyo*.html"))):
     if not os.path.exists(f):
         continue
@@ -147,5 +147,14 @@ except Exception as _ex:
     print("geocheck skipped", _ex)
 for b in bad[:80]:
     print("×", b)
+# 12/20 AdSense「有用性の低いコンテンツ」：審査される入口 townnote.app がボタン2つ（字が少ない）に戻っていた → 入口の見える字が1500字未満なら ×
+try:
+    import urllib.request as _ur
+    _a = _ur.urlopen(_ur.Request("https://townnote.app/", headers={"User-Agent": "Mozilla/5.0 (ngcheck)"}), timeout=30).read().decode("utf-8", "ignore")
+    _n = len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", _a, flags=re.S))))
+    if _n < 1500:
+        bad.append(f"入口 townnote.app の字が {_n} 字（1500字未満）＝AdSense の審査で中身が少なく見える（akari gate/index.js の weekly()）")
+except Exception as _e:
+    print("入口を開けなかった", _e)
 print(f"ngcheck: {len(bad)} 件" if bad else "ngcheck: なし")
 sys.exit(1 if bad else 0)

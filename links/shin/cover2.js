@@ -73,6 +73,7 @@ if(KN&&KS){document.documentElement.classList.add("lk-ks");
    '<a class="knc" href="/kaiten" data-k="入口かんたん｜開店閉店"><small>NEW SHOPS</small><b>開店・閉店<br>ニュース</b><em>'+(kai.n?kai.n+'件・':'')+esc(kx.big||"毎日更新")+'</em></a></div>'+
   '<details class="knall"><summary>すべてのページ</summary><nav class="c3f" aria-label="すべてのページ">'+D.ft.map(function(g,i){return '<div class="c3g c3g'+i+'"><h3>'+esc(g[0])+'</h3>'+g[1].map(function(a){return '<a href="'+a[1]+'">'+esc(a[0])+'</a>'}).join("")+'</div>'}).join("")+
   '</nav></details><nav class="c3f knft" aria-label="SNS"><div class="c3g c3gs"><h3>'+esc((S_.reg&&S_.reg.brand)||"TOWN NOTE")+'</h3>'+D.sns.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join("")+'</div></nav></section>'}
+/* 12/19 手本の撮り直し：ホームは sora.js が組むまで c3 を隠すので、その間 c3 の写真が回線を使わないよう全部 lazy に（隠れている間は読まれない） */if(window.__sorl)h=h.replace(/fetchpriority="high"/g,'loading="lazy"');
 S_.main.innerHTML='<div class="c3">'+h+'</div>';
 
 /* 11/20 owner「ここスライドでも良かった・お洒落に」：写真は指で横にめくる。5秒ごとに次へ（触っている間・動きを減らす設定の人は止める） */

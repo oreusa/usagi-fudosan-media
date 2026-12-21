@@ -22,6 +22,7 @@ function nx(x){if(!/^\d{4}-\d\d-\d\d(,\d{4}-\d\d-\d\d)*$/.test(x.dy||""))return 
 function wdj(d){return "日月火水木金土".charAt(new Date(d+"T00:00:00Z").getUTCDay())}
 function lt(x){if(x.sh==="休みの日"&&nx(x)){var n0=diff(TD,nx(x));return '<span class="lt">'+(n0<=1?"次はあした":"次は"+md(nx(x)))+'</span>'}if(x.sh)return '<span class="lt sh">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あしたから":n+"日後から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';return '<span class="lt now">開催中</span>'}
+/* 12/20 owner「やって」（カードに市と時間）：市は府県のあとの市区町村まで・時間は最初の「10:00〜17:00」の形だけ短く */function city(x){if(!x.a||x.a===x.v)return "";var a=x.a.replace(/\s/g,"");if(x.p&&a.indexOf(x.p)===0&&/^[都道府県]/.test(a.slice(x.p.length)))a=a.slice(x.p.length+1);var m=/^(.{1,6}?郡)?(.{1,5}?市|.{1,5}?[区町村])/.exec(a);return m?m[2]:""}function hm(x){var m=/(\d{1,2}:\d{2})\s*[-〜~～]\s*(\d{1,2}:\d{2})/.exec(x.h||"");return m?m[1]+"〜"+m[2]:""}
 function when(x){if(x.dy&&/^\d{4}-/.test(x.dy)){var A=x.dy.split(","),L=A.filter(function(d){return d>=TD});if(L.length&&L.length<=6&&A[A.length-1]===x.e)return L.map(md).join("・")+"のみ"}return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
 var Q=new URLSearchParams(location.search),S={p:Q.get("p")||PG.p||"",w:Q.get("w")||"now",g:Q.get("g")||"",n:24};
 if(REM&&!Q.get("p")){try{var _rp=localStorage.getItem(PK);if(_rp&&PREF.indexOf(_rp)>=0)S.p=_rp}catch(e){}}
@@ -35,18 +36,18 @@ function vnOf(x){var v=x.v||x.a||"";if(x.hk&&v.slice(0,5)===x.hk.slice(0,5))retu
 function hvSave(){try{localStorage.setItem(HK,JSON.stringify(HV))}catch(e){}}
 var HVI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
 function inW(x,w){if(w==="now")return x.st==="now";if(w==="end")return x.st==="now"&&x.left<=7;if(w==="td")return x.st==="now"&&x.left===0;if(w==="new")return x.st==="up"&&diff(TD,x.s)<=7;if(w==="we")return x.s<=SUN&&x.e>=SAT;return x.st==="up"}
-function base(x){if(PG.free&&!x.f)return false;if(S.g==="_hv")return !!HV[hvKey(x)]&&(!S.p||x.p===S.p);if(S.p&&x.p!==S.p)return false;if(S.g&&x.k!==S.g)return false;return true}
+function base(x){if((PG.free||Q.get("c")==="free")&&!x.f)return false;/* 12/21 夜の UI/UX：?c=free を開いても有料のイルミが出ていた → URL の「無料」も効かせる */if(S.g==="_hv")return !!HV[hvKey(x)]&&(!S.p||x.p===S.p);if(S.p&&x.p!==S.p)return false;if(S.g&&x.k!==S.g)return false;return true}
 function wCounts(){var c={now:0,we:0,end:0,up:0,td:0,new:0};IT.forEach(function(x){if(!base(x))return;for(var w in c)if(inW(x,w))c[w]++});return c}
 function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(function(a,b){
   if(!!a.sh!==!!b.sh)return a.sh?1:-1;/* 11/24 きょう休館の所は下へ */
   if(S.w==="up"||S.w==="new")return a.s<b.s?-1:a.s>b.s?1:0;if(S.w==="end"||S.w==="td")return a.e<b.e?-1:a.e>b.e?1:0;
   var pa=(a.im?0:3)-(a.ok||0),pb=(b.im?0:3)-(b.ok||0);if(pa!==pb)return pa-pb;if((b.pp||0)!==(a.pp||0))return (b.pp||0)-(a.pp||0);return a.e<b.e?-1:a.e>b.e?1:0})}
-var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は「いま開催中」の数に入れない */
+var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は数に入れない（12/21 名前を「きょう開いている」に：タブ・ホームの「開催中」は休館も入れた数で、同じ名前で126と131が並んでいた） */
 var nEnd=IT.filter(function(x){return x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return x.st==="now"&&x.left===0}).length,
  nWe=IT.filter(function(x){return x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
 var T1=nTd?["きょうまで",nTd,"td"]:["7日以内に始まる",nNew,"new"];
 S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc(PG.h1||RG.n+"のおでかけ・イベント")+'</h1><p class="h1p">'+esc(PG.sub||RG.pfs)+'</p>'+
- '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>いま開催中 <b data-n="'+nNow+'">0</b>件</span></p>'+
+ '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>きょう開いている <b data-n="'+nNow+'">0</b>件</span></p>'+
  '</section>'+
  (PG.top?'<section class="ptop" style="margin:16px 0 6px;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:8px"><h2 style="font-size:16px;font-weight:700;margin:0 0 8px;letter-spacing:.02em">'+esc(PG.top.h)+'</h2>'+(PG.top.r||[]).map(function(r){return '<p style="display:flex;gap:10px;margin:4px 0;font-size:14px;line-height:1.6"><span style="flex:none;width:5.5em;font-size:12px;opacity:.7;padding-top:1px">'+esc(r[0])+'</span><b style="font-weight:700">'+esc(r[1])+'</b></p>'}).join('')+(PG.top.n?'<p style="font-size:13px;line-height:1.8;margin:8px 0 0;opacity:.85">'+esc(PG.top.n)+'</p>':'')+(PG.top.u||[]).map(function(u){return '<a href="'+esc(u[1])+'" target="_blank" rel="noopener" style="display:inline-block;margin:8px 14px 0 0;font-size:13px;color:inherit">'+esc(u[0])+'</a>'}).join('')+'</section>':'')+
  ''+(document.documentElement.classList.contains("lk-kn")?'<p class="knlb">写真で見る</p>':'')+'<div class="st" id="st"></div><div class="sec"><h2>今週末のおすすめ</h2><small id="fno"></small></div></div>'+
@@ -60,26 +61,30 @@ if(!M2)$(".tiles").addEventListener("click",function(e){var b=e.target.closest("
 /* ストーリー（虹の輪のまま。見た印は前と同じ hx_seen に残す） */
 /* 11/21 丸の表紙は中身に合う写真（イルミ＝夜の写真・紅葉＝赤や橙の写真）を先に *//* 11/21 中身と写真が合わない（イルミなのに昼の写真・紅葉なのに緑）は今週の顔の後ろへ */function MM(x){return (x.k==="light"&&!x.nt)||(x.k==="koyo"&&!x.wm)?1:0}function TH(t,x){return t==="イルミ"?(x.nt?1:0):t==="紅葉"?(x.wm?1:0):0}
 var ST=(PG.st==="pref"?PREF.map(function(p){return [p,function(x){return x.p===p&&x.st==="now"}]}).concat([["無料",function(x){return x.f}],["これから",function(x){return x.st==="up"}]]):[["週末に行く",function(x){return x.s<=SUN&&x.e>=SAT}],["まもなく終了",function(x){return x.st==="now"&&x.left<=10}],["イルミ",function(x){return x.k==="light"}],["紅葉",function(x){return x.k==="koyo"}],["アート",function(x){return x.k==="art"}],["子どもと",function(x){return x.k==="play"||x.k==="animal"}],["雨の日も",function(x){/* 12/5 屋根の下の所だけ（美術館・博物館・水族館・ホールなど） */return x.k!=="koyo"&&x.k!=="flower"&&x.k!=="light"&&/美術館|博物館|水族館|ミュージアム|科学館|プラネタリウム|館内|ホール|ドーム|屋内|室内|ギャラリー|記念館|資料館|文学館/.test((x.v||"")+" "+(x.t||""))&&!/公園|広場|庭園|屋外|河川敷|ストリート|通り|テラス|ガーデン|牧場|農園|山頂|海岸|ビーチ|港/.test((x.v||"")+" "+(x.t||""))/* 12/14 夜の競合調べ（いこーよ「完全室内」）：屋外の会場が混ざらないように */}],["無料",function(x){return x.f}],["近日開始",function(x){return x.st==="up"&&diff(TD,x.s)<=21}]])
- .map(function(s){var l=IT.filter(s[1]).sort(function(a,b){return (a.im?0:1)-(b.im?0:1)||TH(s[0],b)-TH(s[0],a)||(b.ok||0)-(a.ok||0)||(b.vb||0)-(a.vb||0)}).slice(0,10);return {t:s[0],l:l}}).filter(function(s){return s.l.length>=2});
+ .map(function(s){var l=IT.filter(s[1]).sort(function(a,b){return (a.im?0:1)-(b.im?0:1)||TH(s[0],b)-TH(s[0],a)||(b.ok||0)-(a.ok||0)||(b.vb||0)-(a.vb||0)}).slice(0,10);return {t:s[0],l:l,f:s[1]}}).filter(function(s){return s.l.length>=2});
 /* 11/21 丸の表紙：同じ写真を2つの丸に使わない（観覧車が2回出ていた）・一番きれいな写真を表紙に */(function(){var u={};ST.forEach(function(s){var k=-1;s.l.forEach(function(x,j){if(k<0&&x.im&&!u[x.im])k=j});if(k>0){var c=s.l.splice(k,1)[0];s.l.unshift(c)}if(s.l[0].im)u[s.l[0].im]=1})})();
 $("#st").innerHTML=ST.map(function(s,i){var c=s.l[0];return '<button data-s="'+i+'"><span class="rg">'+(c.im?'<img src="'+ss(c)+'" onerror="if(this.src.indexOf(\'/ph/s/\')>0)this.src=this.src.replace(\'/ph/s/\',\'/ph/m/\');else{this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')}" alt="" '+(i<6?'fetchpriority="high"':'loading="lazy"')+' decoding="async" style="background:linear-gradient(135deg,#F2EEF8,'+(c.g&&c.g[1]||"#E6E0F0")+')">':'<span class="ph" style="display:block;background:radial-gradient(circle at 30% 25%,#fff8,transparent 55%),linear-gradient(135deg,'+((RG.fl&&RG.fl[s.t])||"#F2EEF8")+','+((RG.pc&&RG.pc[s.t])||c.g[1])+')"></span>')+'</span><span>'+esc(s.t)+'</span></button>'}).join("");
 var sv=$("#sv"),svS=null,svI=0,svA=null;
-function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+"　"+(svI+1)+"/"+s.l.length;
+function svShow(){var s=ST[svS],x=s.l[svI];$(".hd span",sv).textContent=s.t+(s.zen||"")+"　"+(svI+1)+"/"+s.l.length;
   $(".bars",sv).innerHTML=s.l.map(function(_,i){return '<i><b style="transform:scaleX('+(i<svI?1:0)+')"></b></i>'}).join("");
   /* 12/2 owner「ストーリー画質悪い・読み込み遅い」：横長の写真を縦の画面いっぱいに引きのばしていた（3倍以上）→ 写真はそのままの形で真ん中、まわりは同じ写真をぼかして敷く。次の2枚は先に読む */
   var fr=$(".fr",sv);fr.style.background=x.th?avg(x.th):"#111";fr.innerHTML=x.im?'<img class="bg" src="'+img(x)+'" alt="" aria-hidden="true"><img class="fg" src="'+img(x)+'" alt="" decoding="async">':tile(x);
   var fg=$(".fg",fr);if(fg){if(fg.complete)fg.classList.add("ok");else fg.onload=function(){fg.classList.add("ok")}}
   for(var k=1;k<=2;k++){var nq=s.l[svI+k];if(nq&&nq.im){var pi=new Image();pi.src=img(nq)}}
-  $(".tx",sv).innerHTML='<span class="tag" style="--gc:'+x.g[1]+'">'+x.g[3]+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.hk||x.v||x.a)+'　'+when(x)+'</p><button data-i="'+x.i+'">くわしく見る</button>';
+  $(".tx",sv).innerHTML='<span class="tag" style="--gc:'+x.g[1]+'">'+x.g[3]+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.hk||x.v||x.a)+(city(x)&&(x.hk||x.v||x.a||"").indexOf(city(x))<0?'・'+esc(city(x)):'')+'<br>'+when(x)+(hm(x)?'　'+hm(x):'')+'</p><button data-i="'+x.i+'">くわしく見る</button>';
   try{var se=JSON.parse(localStorage.getItem("hx_seen")||"{}");se[x.t]=TD;localStorage.setItem("hx_seen",JSON.stringify(se))}catch(e){}
   if(svA)svA.cancel();var b=$$(".bars b",sv)[svI];svA=b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:5200,fill:"forwards"});svA.onfinish=function(){svGo(1)}}
 function svGo(d){var n=svI+d;if(n<0){if(svS>0){svGrp(-1);return}n=0}if(n>=ST[svS].l.length){if(svS<ST.length-1){svGrp(1);return}svClose();return}svI=n;svShow()}
-/* 11/21 ストーリー：最後まで見たら次の輪へ・横にはらうと前後の輪へ（インスタと同じ） */function svGrp(d){var g=svS+d;if(g<0||g>=ST.length){if(d>0)svClose();return}svS=g;svI=0;svShow()}
-/* 12/6 全部押す点検：#app（z-index:1）の中にいたため、下へ動かした後に開くと上の題の帯が「×」にかぶり閉じられなかった→開く時に body の直下へ。PC は Esc で閉じ・←→で前後 */function svOpen(i){if(sv.parentNode!==document.body)document.body.appendChild(sv);svS=i;svI=0;sv.classList.add("op");document.body.style.overflow="hidden";svShow()}
+/* 11/21 ストーリー：最後まで見たら次の輪へ・横にはらうと前後の輪へ（インスタと同じ） */function svGrp(d){var g=svS+d;if(g<0||g>=ST.length){if(d>0)svClose();return}svS=g;svI=0;svPick(g);svShow()}
+/* 12/6 全部押す点検：#app（z-index:1）の中にいたため、下へ動かした後に開くと上の題の帯が「×」にかぶり閉じられなかった→開く時に body の直下へ。PC は Esc で閉じ・←→で前後 *//* 12/19 夜「雨の日も行ける所が県の選択を引き継がない（埼玉→茨城・滋賀→大阪）」：輪を開く時、府県を選んでいればその府県だけにする。0件の時は全域のままで、題に「〇〇は0件・全域」と書く */
+function svPick(i){var s=ST[i];if(!s||!s.f)return;if(!s.l0)s.l0=s.l;s.zen="";
+  if(S.p&&PG.st!=="pref"){var l=IT.filter(function(x){return x.p===S.p&&s.f(x)}).sort(function(a,b){return (a.im?0:1)-(b.im?0:1)||(b.ok||0)-(a.ok||0)}).slice(0,10);s.l=l.length?l:s.l0;s.zen=l.length?"（"+S.p+"）":"（"+S.p+"は0件・"+RG.n+"全域）"}else s.l=s.l0}
+function svOpen(i){if(sv.parentNode!==document.body)document.body.appendChild(sv);svS=i;svI=0;svPick(i);sv.classList.add("op");document.body.style.overflow="hidden";svShow()}
 function svClose(){if(svA)svA.cancel();sv.classList.remove("op");document.body.style.overflow=""}
 $("#st").addEventListener("click",function(e){var b=e.target.closest("button");if(b)svOpen(+b.dataset.s)});
 $(".tp.l",sv).onclick=function(){svGo(-1)};$(".tp.r",sv).onclick=function(){svGo(1)};$(".hd button",sv).onclick=svClose;addEventListener("keydown",function(e){if(!sv.classList.contains("op"))return;if(e.key==="Escape")svClose();else if(e.key==="ArrowRight")svGo(1);else if(e.key==="ArrowLeft")svGo(-1)});
-$(".tx",sv).addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){svClose();openItem(BYI[b.dataset.i])}});
+/* 12/20 owner「やって」（戻った時の位置）：ストーリーから「くわしく見る」を開いて閉じたら、同じ輪の同じ1枚に戻る */var svBk=null;$(".tx",sv).addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){svBk={s:svS,i:svI};svClose();openItem(BYI[b.dataset.i])}});
+(function(){var shE=document.getElementById("sh");if(!shE||!window.MutationObserver)return;new MutationObserver(function(){if(!svBk||shE.classList.contains("op"))return;var k=svBk;svBk=null;if(sv.parentNode!==document.body)document.body.appendChild(sv);svS=k.s;svI=Math.min(k.i,ST[k.s].l.length-1);sv.classList.add("op");document.body.style.overflow="hidden";svShow()}).observe(shE,{attributes:true,attributeFilter:["class"]})})();
 var sy0=null,sx0=null,svT=0;sv.addEventListener("touchstart",function(e){sy0=e.touches[0].clientY;sx0=e.touches[0].clientX;svT=Date.now();if(svA)svA.pause()},{passive:true});
 sv.addEventListener("touchend",function(e){var t=e.changedTouches[0],dy=t.clientY-(sy0||0),dx=t.clientX-(sx0||0);if(dy>90&&Math.abs(dy)>Math.abs(dx))svClose();else if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))svGrp(dx<0?1:-1);else if(svA)svA.play()},{passive:true});
 
@@ -116,10 +121,13 @@ function sync(){drawChips();S_.navCur(S.w);saveQ();if(REM)try{if(S.p)localStorag
 var cache={};
 /* 12/14 夜の競合UI/UX調べ（Japan Explorers・Walker）：点灯の「いま点灯中／何時から／きょうは終了」を一覧で分ける → 時間（h）がある催しのカードに出す */
 function tenko(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(x.h||"");if(!m||!x.s||!x.e||x.sh||(x.k!=="light"&&x.k!=="xmas"))return "";/* 12/14 10:10 夜の UI/UX：謎解き（開館時間）に「いま点灯中」が出ていた → 光・イルミとクリスマスだけ */var n=new Date(Date.now()+324e5),d=n.toISOString().slice(0,10),t=n.getUTCHours()*60+n.getUTCMinutes();if(d<x.s||d>x.e)return "";if(x.nd&&x.nd.indexOf(d)>=0)return '<b class="lit off">きょうは点灯なし</b>';var a=+m[1]*60+(+m[2]),b=+m[3]*60+(+m[4]),bh=(+m[3]>=24?(+m[3]-24):+m[3])+":"+m[4];
- if(t>=a&&t<b||t+1440<b)return '<b class="lit on">いま点灯中・'+bh+'まで</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
+ if(t>=a&&t<b||t+1440<b)return '<b class="lit on">'+(document.documentElement.classList.contains("k6")?"点灯中〜"+bh:"いま点灯中・"+bh+"まで")+'</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
+/* 12/20 手本O①：料金の札。「無料」は緑、入場料などがはっきり読める時だけ「1,200円」（分からない物は出さない） */
+function yen(x){if(x.yen!=null)return x.yen;if(x.f)return "無料";var t=[x.fe,x.v,x.a].filter(Boolean).join("。");var m=/(?:^|[。、\s・（(]|一般|大人|入場料|入館料|観覧料|参加費|料金|中学生以上|高校生以上)[:：\s]*([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{2,4})円/.exec(t);if(m&&!/割引|ポイント|送料|駐車/.test(t.slice(Math.max(0,m.index-6),m.index+m[0].length)))return m[1]+"円";if(/(入場|入館|観覧|参加|見学|拝観)無料|^無料/.test(t))return "無料";return ""}
+function yenTag(x){var y=yen(x);return y?'<i class="yen'+(y==="無料"?" fr":"")+'">'+y+'</i>':""}
 function card(x){if(cache[x.i])return cache[x.i];
-  var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+'</div>'+
-   '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+'</span>'+lt(x)+'</div><h4>'+esc(x.t)+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+tenko(x)+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
+  var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+(document.documentElement.classList.contains("k6")?lt(x)+yenTag(x):"")+'</div>'+
+   '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+(city(x)?'・'+esc(city(x)):'')+'</span>'+(document.documentElement.classList.contains("k6")?"":lt(x))+'</div><h4>'+esc(x.t).replace(/(^|[^\d.,])(\d[\d.,]*\d)/g,'$1<span class="nw">$2</span>')+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+tenko(x)+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+(hm(x)&&!tenko(x)?'<span class="tm">'+hm(x)+'</span>':'')+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
   return cache[x.i]=a}
 var grid=$("#grid"),first=true;
@@ -146,6 +154,8 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   first=false}
 $("#mr").addEventListener("click",function(e){if(e.target.closest(".more")){S.n+=24;go(false)}});
 sync();go(false);
+/* 12/20 owner「やって」（戻った時の位置）：1件のページへ行って戻ると「もっと見る」の分が消えて一番上に戻っていた → 件数とスクロールを覚えて戻す（同じ絞り込みの時だけ） */(function(){var BK="tn_odk_bk:"+location.pathname;try{var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],b=JSON.parse(sessionStorage.getItem(BK)||"null");if(b&&b.q===location.search&&(!nv||nv.type==="back_forward")){if(b.n>S.n){S.n=b.n;go(false)}if("scrollRestoration" in history)history.scrollRestoration="manual";requestAnimationFrame(function(){scrollTo(0,b.y)})}}catch(e){}
+  addEventListener("pagehide",function(){try{sessionStorage.setItem(BK,JSON.stringify({q:location.search,n:S.n,y:scrollY}))}catch(e){}})})();
 /* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 function lit(e){var c=e.target.closest&&e.target.closest(".cd");if(!c)return;var r=$(".im",c).getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)+"px");c.style.setProperty("--y",(e.clientY-r.top)+"px");c.classList.add("lit");clearTimeout(c._t);c._t=setTimeout(function(){c.classList.remove("lit")},700)}
 grid.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")lit(e)});
