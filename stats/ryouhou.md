@@ -1,7 +1,9 @@
-# 関西と関東の並べ（2026-12-21 00:28UTC）
+# 関西と関東の並べ（2026-12-21 02:36UTC）
 
 
-**違い 0 件**
+**違い 2 件**
+- × 「ima」のページ：1件へのリンク 関西 108／関東 217
+- × 「固定 /ima」のページ：1件へのリンク 関西 108／関東 217
 
 ## 1. ページの種類（sitemap-all）
 
@@ -9,7 +11,7 @@
 - cake：関西 1・関東 1
 - chika-*：関西 2・関東 2
 - christmas：関西 1・関東 1
-- christmas/：関西 7・関東 16
+- christmas/：関西 7・関東 14
 - fudosan-*：関西 1・関東 1
 - furusato：関西 1・関東 1
 - furusato-*：関西 0・関東 2（ふるさと納税は関東が作り、関西からはリンク）
@@ -30,14 +32,14 @@
 - kaitai-*：関西 43・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 59・関東 453
+- kaiten/：関西 59・関東 452
 - kawaru：関西 1・関東 1
 - kawaru/：関西 1・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 4・関東 10
 - nesage：関西 1・関東 1
-- o/：関西 166・関東 235
+- o/：関西 194・関東 236
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -71,7 +73,7 @@
 - ikura：同じ
 - illumination：同じ
 - illumination-*：同じ
-- ima：同じ（量だけ違う：字の量 関西 7196／関東 16954（いま行ける催しの数が違う（12/19 関西 /o/ 134件・関東 243件）。カードの作りは同じ））
+- × ima：1件へのリンク 関西 108／関東 217（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
 - jikka：同じ
 - kaimawari：同じ
 - kaitai：同じ
@@ -107,7 +109,7 @@
 - 固定 /sagasu：同じ
 - 固定 /uru：同じ
 - 固定 /tomari：同じ
-- 固定 /ima：同じ（量だけ違う：字の量 関西 7196／関東 16954（いま行ける催しの数が違う（12/19 関西 /o/ 134件・関東 243件）。カードの作りは同じ））
+- × 固定 /ima：1件へのリンク 関西 108／関東 217（例 https://kansai.townnote.app/ima ／ https://kanto.townnote.app/ima）
 - 固定 /hatsumode：同じ
 - 固定 /kaimawari：同じ
 - 固定 /chika-kansai|/chika-kanto：同じ
