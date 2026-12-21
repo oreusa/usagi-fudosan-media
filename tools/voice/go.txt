@@ -1,2 +1,3 @@
-# 12/17 21:20 神戸の声2（数を外した）
-tools/voice/kobe-1219.json
+# 12/21 22:00 読み直し（光旅→ひかりたび・光は→ひかりは）
+tools/voice/namba-1224.json
+tools/voice/skytree-1224.json

@@ -1,15 +1,15 @@
 # 魔法の本リール 組み立て: build2.py spec.json out.mp4
 import subprocess, os, json, sys
-spec=json.load(open(sys.argv[1])); out=sys.argv[2]; F='tools/reel-mv/mincho.ttf'; X=0.8
+spec=json.load(open(sys.argv[1])); out=sys.argv[2]; F=spec.get('font','tools/reel-mv/mincho.ttf'); X=0.8  # 12/21 font・cap_in は mk23 用（既定は前のまま）
 segs=spec['segs']; tmp=out+'.tx'; os.makedirs(tmp,exist_ok=True)
 inp=[]; fc=[]
 for i,s in enumerate(segs):
     inp+=['-i',s['f']]
-    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{s["d"]},setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,settb=1/30[s{i}]")
+    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{s["d"]},setpts=PTS-STARTPTS,fps={spec.get('fps',30)},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,settb=1/{spec.get('fps',30)}[s{i}]")
 cur='s0'; t=segs[0]['d']; starts=[0]
 for i in range(1,len(segs)):
     if segs[i].get('cut'):
-        off=t; fc.append(f'[{cur}][s{i}]concat=n=2:v=1:a=0,settb=1/30[x{i}]')
+        off=t; fc.append(f'[{cur}][s{i}]concat=n=2:v=1:a=0,settb=1/{spec.get('fps',30)}[x{i}]')
     else:
         off=t-X; fc.append(f"[{cur}][s{i}]xfade=transition={segs[i].get('tr','fade')}:duration={X}:offset={off:.3f}[x{i}]")
     starts.append(off); cur=f'x{i}'; t=off+segs[i]['d']
@@ -22,11 +22,11 @@ def _chars(txt,fs,track):
 k=0
 for i,s in enumerate(segs):
     if not s.get('j'): continue
-    a0=starts[i]+(0.15 if i==0 else 0.5); a1=starts[i]+s['d']+s.get('ext',0)-0.6
+    a0=starts[i]+(0.15 if i==0 else spec.get('cap_in',0.5)); a1=starts[i]+s['d']+s.get('ext',0)-0.6
     Y=spec.get('cy',0.115); fs=s.get('fs',36)
     for n,(c,x) in enumerate(_chars(s['j'],fs,fs*0.12)):
-        t0=a0+n*0.045; k+=1; open(f'{tmp}/c{k}.txt','w').write(c)
-        p=f"min(1,max(0,(t-{t0:.3f})/0.5))"; q=f"min(1,max(0,(t-{a1-0.45:.3f})/0.45))"
+        t0=a0+n*spec.get('cap_step',0.045); k+=1; open(f'{tmp}/c{k}.txt','w').write(c)
+        p=f"min(1,max(0,(t-{t0:.3f})/{spec.get('cap_fade',0.5)}))"; q=f"min(1,max(0,(t-{a1-0.45:.3f})/0.45))"
         dt.append(f"drawtext=fontfile={F}:textfile={tmp}/c{k}.txt:y_align=font:fontsize={fs}:fontcolor=white:borderw={spec.get('cap_bw',2)}:bordercolor=black@{spec.get('cap_b',0.28)}:shadowcolor=black@0.75:shadowx=0:shadowy=3:x=w/2+({x:.1f}):y='h*{Y}+22*(1-{p})*(1-{p})-14*{q}':alpha='{p}*(1-{q})':enable='between(t,{t0:.2f},{a1:.2f})'")
     if s.get('e'):
         e=s['e'].upper(); t0=a0+0.35
