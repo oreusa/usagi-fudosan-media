@@ -9566,10 +9566,10 @@
 "christmas": 14,
 "hatsumode": 4,
 "hatsuuri": 3,
-"kaiten": 458,
-"nenmatsu": 10,
-"o": 240,
-"toshikoshi": 1
+"kaiten": 459,
+"nenmatsu": 11,
+"o": 245,
+"toshikoshi": 2
 },
 "pages": {
 "/akiya-ranking": {
@@ -9650,7 +9650,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 230
+"n": 234
 },
 "/jikka": {
 "k": "tw",
@@ -9729,35 +9729,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 223
+"n": 216
 },
 "/okaimono": {
 "at": "2026-12-22",
@@ -9849,7 +9849,7 @@
 "/tanka": {},
 "/tomari": {
 "k": "items",
-"n": 127
+"n": 124
 },
 "/toshikoshi": {
 "k": "items",
@@ -9857,18 +9857,18 @@
 },
 "/uru": {}
 },
-"sitemap": 892
+"sitemap": 900
 },
 "関西": {
 "dirs": {
-"christmas": 7,
-"hatsumode": 12,
+"christmas": 10,
+"hatsumode": 13,
 "hatsuuri": 6,
 "jikka": 1,
 "kaiten": 59,
 "kawaru": 1,
-"nenmatsu": 4,
-"o": 196,
+"nenmatsu": 6,
+"o": 183,
 "toshikoshi": 11
 },
 "pages": {
@@ -9946,7 +9946,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 110
+"n": 109
 },
 "/jikka": {
 "k": "tw",
@@ -10011,7 +10011,7 @@
 },
 "/koyo": {
 "k": "items",
-"n": 2
+"n": 1
 },
 "/nenmatsu": {
 "k": "items",
@@ -10024,31 +10024,31 @@
 },
 "/odekake": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-nara": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 275
+"n": 267
 },
 "/okaimono": {
 "at": "2026-12-22",
@@ -10062,7 +10062,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 83
+"n": 84
 },
 "/sagasu": {
 "k": "rows",
@@ -10070,7 +10070,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 102
+"n": 100
 },
 "/toshikoshi": {
 "k": "items",
@@ -10115,7 +10115,7 @@
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 426
+"sitemap": 419
 }
 }
 }
