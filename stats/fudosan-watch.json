@@ -129,6 +129,7 @@
 "https://www.moj.go.jp/hisho/kouhou/hisho06_01531.html",
 "https://www.moj.go.jp/hisho/kouhou/hisho06_01533.html",
 "https://www.moj.go.jp/hisho/kouhou/hisho06_01535.html",
+"https://www.moj.go.jp/hisho/kouhou/hisho06_01537.html",
 "https://www.moj.go.jp/hisho/kouhou/hisho08_00336.html",
 "https://www.moj.go.jp/hisho/kouhou/hisho08_01189.html",
 "https://www.moj.go.jp/hisho/kouhou/hisho08_01190.html",
@@ -294,6 +295,7 @@
 "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/kaisei/kaisei_a.htm",
 "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261211/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kihon/tabako/kaisei/20260924/index.htm",
+"https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/kaisei/2610xx/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/r08/2608_01/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/r08/2612_01/index.htm",
@@ -3884,6 +3886,13 @@
 "cat": "seido",
 "t": "宅地建物取引業免許に関する手続の電子申請",
 "url": "https://web.pref.hyogo.lg.jp/ks29/wd22_000000015.html"
+},
+{
+"date": "2026-12-21",
+"src": "国税庁",
+"cat": "seido",
+"t": "貸付用不動産の評価について（法令解釈通達）",
+"url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm"
 }
 ]
 }
