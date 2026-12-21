@@ -3,9 +3,10 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（38件）
+## 候補（39件）
 - 2026-12-21｜兵庫県｜[seido] 宅地建物取引業免許に関する手続の電子申請｜https://web.pref.hyogo.lg.jp/ks29/wd22_000000015.html
 - 2026-12-21｜国税庁｜[seido] 貸付用不動産の評価について（法令解釈通達）｜https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm
+- 2026-12-21｜大阪市｜[seido] 2026年12月21日 令和9年度 不動産活用による保育施設整備マッチング事業について（保育事業者向け）｜https://www.city.osaka.lg.jp/kodomo/page/0000695053.html
 - 2026-12-18｜Osaka Metro ニュース｜[dekiru] 今里筋線開業20周年を記念して、今里筋線車両風ラッピング自販機が今里駅に登場！｜https://subway.osakametro.co.jp/news/news/other/20261218_r8_wrapping_jihanki.php
 - 2026-12-18｜大阪府｜[seido] 【注意（ちゅうい）】閲覧補助機能（えつらんほじょきのう）のふりがな機能（きのう）について｜https://www.pref.osaka.lg.jp/o070050/koho/information/20261218furigana.html
 - 2026-12-18｜大阪府｜[seido] 「鉄道沿線まちづくり共創フォーラム」を開催します｜https://www.pref.osaka.lg.jp/hodo/fumin/o140020/prs_50883.html

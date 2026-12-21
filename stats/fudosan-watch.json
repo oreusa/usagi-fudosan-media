@@ -1832,6 +1832,7 @@
 "https://www.city.osaka.lg.jp/kodomo/page/0000693130.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000693207.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000693923.html",
+"https://www.city.osaka.lg.jp/kodomo/page/0000695053.html",
 "https://www.city.osaka.lg.jp/konohana/page/0000640593.html",
 "https://www.city.osaka.lg.jp/kurashi/category/3001-0-0-0-0-0-0-0-0-0.html",
 "https://www.city.osaka.lg.jp/kurashi/category/3002-8-0-0-0-0-0-0-0-0.html",
@@ -3893,6 +3894,13 @@
 "cat": "seido",
 "t": "貸付用不動産の評価について（法令解釈通達）",
 "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm"
+},
+{
+"date": "2026-12-21",
+"src": "大阪市",
+"cat": "seido",
+"t": "2026年12月21日 令和9年度 不動産活用による保育施設整備マッチング事業について（保育事業者向け）",
+"url": "https://www.city.osaka.lg.jp/kodomo/page/0000695053.html"
 }
 ]
 }
