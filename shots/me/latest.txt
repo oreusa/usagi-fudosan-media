@@ -1,12 +1,17 @@
-# 2026-12-21 21:20 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-nagaya https://kansai.townnote.app/hatsuuri https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-nagaya
+# 2026-12-22 05:54 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-kaitai-shimekiri https://kansai.townnote.app/hatsumode https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-kaitai-shimekiri
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/ y1500｜もうすぐ開くお店｜今日（12月22日）より過去の日付である「12月21日」のお店が表示されている｜これからオープンする日付（22日以降）のお店を表示するか、見出しを「最近オープンしたお店」などに変更する
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten y1500｜BONTEMPS｜説明文の先頭に中身のない二重山括弧「《》」が入っている｜不要な「《》」を削除するか、括弧内に正しい文言を入れる
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜BONTEMPS｜説明文の先頭に中身のない「《》」が表示されている｜不要な「《》」を削除するか、括弧内に適切な文言を入れる
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-nagaya y0｜3つの道（1 そのまま売る）｜背景のイラスト（木や山）と文字が重なって読みにくい｜背景のイラストを消すか、文字の背景に不透明な白を敷いて重ならないようにする
-？ 目（関西）https://kansai.townnote.app/uru-nagaya：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目：Gemini のエラー 17回（429 503 TimeoutError）・23分
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten y0｜日付セレクター（22〜28日）｜数字や件数の文字が背景の木のイラストに重なって読みにくい｜ボタンの背景を不透明な白にするか、背景イラストと重ならないようにする
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
+？ 目：Gemini のエラー 27回（429 503 TimeoutError）・19分
