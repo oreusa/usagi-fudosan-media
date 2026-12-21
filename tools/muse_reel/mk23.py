@@ -11,27 +11,26 @@ FB = f'{R}/links/assets/ZenKakuGothicNew-Bold.ttf'
 VO = {'nb': 'shots/voice/nunobiki-1223', 'gm': 'shots/voice/garasu-1223'}[r]
 M = lambda n: f'{H}/m/{n}b.mp4' if os.path.exists(f'{H}/m/{n}b.mp4') else f'{H}/m/{n}.mp4'  # 差し替え（nb-06b 等）が届いていれば使う
 # 群＝(声の番号, [(動画, 元の何秒から, 字幕), (動画, 秒, 字幕)])。字幕 None＝前の字幕を続ける。群の2カットは別の映像・隣の群とも続けない。
+# 12/21 20:22 owner「なんか不自然」→ 人の後ろを追う（nb-04・gm-05：人が止まって画面だけ横へ流れる）と回り込み（gm-06：ツリーの周りの庭が作り替わる）を外した。
 G = {'nb': [
-    (0, [('nb-05', 0.8, None), ('nb-01', 1.0, None)]),
+    (0, [('nb-05', 0.8, None), ('nb-01', 3.0, None)]),
     (1, [('nb-09', 2.5, '電球 約1,600球'), ('nb-05', 3.4, None)]),
-    (2, [('nb-02', 0.0, '神戸クリスマスマーケット'), ('nb-03', 1.0, None)]),
+    (2, [('nb-02', 0.0, '神戸クリスマスマーケット'), ('nb-03', 0.5, None)]),
     (3, [('nb-08', 0.0, 'ロープウェイから360度の夜景'), ('nb-02', 2.8, None)]),
     (4, [('nb-07', 0.0, '展望プラザ 標高約400m'), ('nb-08', 3.2, None)]),
     (5, [('nb-06', 3.0, 'グリューワイン 900円'), ('nb-07', 3.0, None)]),
-    (6, [('nb-04', 0.5, '12/28まで 毎日21:00まで'), ('nb-03', 3.0, None)]),
+    (6, [('nb-03', 3.0, '12/28まで 毎日21:00まで'), ('nb-10', 3.0, None)]),
     (7, [('nb-09', 0.0, 'ロープウェイ上り最終 20:15'), ('nb-01', 3.3, None)])],
   'gm': [
     (0, [('gm-01', 0.3, None), ('gm-09', 3.0, None)]),
     (1, [('gm-03', 0.2, '約15万粒のクリスタル・ガラス'), ('gm-08', 0.5, None)]),
     (2, [('gm-02', 0.0, '開館30周年'), ('gm-03', 3.0, None)]),
-    (3, [('gm-06', 0.0, '夜の特別営業は きょうから3日'), ('gm-01', 3.0, None)]),
-    (4, [('gm-05', 1.0, '12/25まで 19:00まで'), ('gm-02', 2.8, None)]),
-    (5, [('gm-04', 0.5, '日が暮れた森と水面'), ('gm-06', 2.8, None)]),
-    (6, [('gm-08', 2.8, '最終入館18:30・再入館OK'), ('gm-05', 3.0, None)]),
-    (7, [('gm-04', 3.0, '暖かくして'), ('gm-09', 1.0, None)])]}[r]
+    (3, [('gm-04', 0.5, '夜の特別営業は きょうから3日'), ('gm-01', 3.0, None)]),
+    (4, [('gm-09', 0.5, '12/25まで 19:00まで'), ('gm-08', 2.5, None)]),
+    (5, [('gm-02', 2.8, '日が暮れた森と水面'), ('gm-07', 0.0, None)]),
+    (6, [('gm-10', 0.5, '最終入館18:30・再入館OK'), ('gm-04', 3.0, None)]),
+    (7, [('gm-07', 2.5, '暖かくして'), ('gm-01', 1.8, None)])]}[r]
 if r == 'nb' and os.path.exists(f'{H}/m/nb-10.mp4'): G[3] = (3, [('nb-10', 0.5, 'ロープウェイから360度の夜景'), ('nb-02', 2.8, None)])
-if r == 'gm' and os.path.exists(f'{H}/m/gm-10.mp4'): G[6] = (6, [('gm-10', 0.5, '最終入館18:30・再入館OK'), ('gm-05', 3.0, None)])
-if r == 'gm' and os.path.exists(f'{H}/m/gm-07b.mp4'): G[7] = (7, [('gm-04', 3.0, '暖かくして'), ('gm-07', 2.5, None)])
 HOOK = {'nb': ["神戸の山の上に", "25mの光のツリー", "布引ハーブ園・12/28（月）まで"],
         'gm': ["箱根の森に", "ガラスのツリー", "夜の特別営業は 12/23〜25だけ"]}[r]
 GUIDE = {'nb': ("神戸クリスマスマーケット2026", ["〜12/28（月）毎日 9:30〜21:00", "ロープウェイ上り最終 20:15", "大人 往復3,300円", "小人 往復1,650円", "新神戸駅から歩いて約5分", "変更のことあり・公式で確かめて"]),
@@ -75,12 +74,12 @@ cline(560, HOOK[2], fs, (255, 232, 170, 255), 5)
 im.save(f'{W}/hook.png')
 g0end = gstart[1]
 segs = []; JOB = []
-# 24→30 は 0.8 倍速で1コマずつ（settb=1/30,setpts=N）。framerate の混ぜ・minterpolate は5コマ周期の跳ね、setpts=1.25*PTS は丸めで重複コマ
-VF = 'settb=1/30,setpts=N,fps=30,scale=1080:1920:flags=lanczos,eq=gamma=1.05:saturation=1.08,unsharp=5:5:0.5'
+# 12/21 owner「不自然」→ 0.8倍のゆっくりをやめ、閃の 24fps のまま等速で（仕上がりも 24fps）。30 へ変えると混ぜ・補間は5コマ周期の跳ね、0.8倍はふわふわ
+VF = 'settb=1/24,setpts=N,fps=24,scale=1080:1920:flags=lanczos,eq=gamma=1.05:saturation=1.08,unsharp=5:5:0.5'
 tt = 0.0
 for i, c in enumerate(cuts):
-    src = M(c['n']); s0 = min(c['s0'], max(0, 5.0 - c['d'] * 0.8 - 0.05)); p = f'{W}/p/c{i+1:02d}.mp4'
-    base = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-t', f'{c["d"]*0.8+0.1:.3f}', '-i', src]
+    src = M(c['n']); s0 = min(c['s0'], max(0, 5.0 - c['d'] - 0.05)); p = f'{W}/p/c{i+1:02d}.mp4'
+    base = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{s0:.3f}', '-t', f'{c["d"]+0.1:.3f}', '-i', src]
     if tt < g0end - 0.01:  # 群0のカットにつかみの字を焼く
         en = g0end - tt - 0.2
         fc = f'[0:v]{VF}[b];[1:v]format=rgba,fade=t=out:st={max(0.1, en - 0.25):.2f}:d=0.25:alpha=1[h];[b][h]overlay=0:0:shortest=1'
@@ -102,7 +101,7 @@ for i, c in enumerate(cuts):
 # 案内：最後のカットの映像を動かしたまま少し暗くぼかし、上に字
 last = cuts[-1]; bg = f'{W}/p/ed-bg.mp4'
 sp.run(['ffmpeg', '-v', 'error', '-y', '-i', M(last['n']), '-an', '-vf',
-        'settb=1/30,setpts=N,fps=30,scale=1080:1920,boxblur=10:1,eq=brightness=-0.08:saturation=0.9,tpad=stop_mode=clone:stop_duration=2', '-t', f'{ED+0.2}',
+        'settb=1/24,setpts=N,fps=24,scale=1080:1920,boxblur=10:1,eq=brightness=-0.08:saturation=0.9,tpad=stop_mode=clone:stop_duration=2', '-t', f'{ED+0.2}',
         '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', bg], check=True)
 top, L = GUIDE; im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
 d.rounded_rectangle([(60, 470), (1020, 1400)], 36, fill=(0, 0, 0, 140))
@@ -120,7 +119,7 @@ ed = f'{W}/p/ed.mp4'
 sp.run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-loop', '1', '-t', f'{ED}', '-i', f'{W}/guide.png', '-filter_complex',
         '[1:v]format=rgba,fade=t=in:st=0:d=0.2:alpha=1[g];[0:v][g]overlay=0:0:shortest=1', '-t', f'{ED}', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', ed], check=True)
 segs.append({'f': ed, 'd': ED, 'cut': True})
-json.dump({'segs': segs, 'cy': 0.14, 'cap_b': 0.7, 'cap_bw': 5, 'font': FB, 'cap_in': 0.08, 'cap_step': 0.02, 'cap_fade': 0.2}, open(f'{W}/spec.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'segs': segs, 'cy': 0.14, 'cap_b': 0.7, 'cap_bw': 5, 'font': FB, 'fps': 24, 'cap_in': 0.08, 'cap_step': 0.02, 'cap_fade': 0.2}, open(f'{W}/spec.json', 'w'), ensure_ascii=False, indent=0)
 os.chdir(R); sp.run(['python3', 'tools/muse_reel/build6.py', f'{W}/spec.json', f'{W}/v.mp4'], check=True)
 T = sum(s['d'] for s in segs)
 for f, a, lim in voices:
@@ -129,7 +128,7 @@ for f, a, lim in voices:
 # シュッ（群の頭・案内の頭）：2.5kHz あたりの白い雑音 0.32 秒
 sr = 48000; n = int(0.32 * sr); rng = np.random.default_rng(7); x = rng.standard_normal(n)
 env = np.sin(np.linspace(0, np.pi, n)) ** 2; X = np.fft.rfft(x); fr = np.fft.rfftfreq(n, 1 / sr)
-X *= np.exp(-((np.log(fr + 1) - np.log(2500)) ** 2) / 0.8); x = np.fft.irfft(X, n) * env; x = x / np.abs(x).max() * 0.25
+X *= np.exp(-((np.log(fr + 1) - np.log(2500)) ** 2) / 0.8); x = np.fft.irfft(X, n) * env; x = x / np.abs(x).max() * float(os.environ.get('WH', '0'))  # 12/21 シュッは外した（不自然の元になりうる）
 wf = wave.open(f'{W}/whoosh.wav', 'w'); wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((x * 32767).astype(np.int16).tobytes()); wf.close()
 sfx = [g - 0.12 for g in gstart[1:]] + [T - ED - 0.12]
 IN = []; FC = ''; Ls = ''

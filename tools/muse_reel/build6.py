@@ -5,11 +5,11 @@ segs=spec['segs']; tmp=out+'.tx'; os.makedirs(tmp,exist_ok=True)
 inp=[]; fc=[]
 for i,s in enumerate(segs):
     inp+=['-i',s['f']]
-    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{s["d"]},setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,settb=1/30[s{i}]")
+    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{s["d"]},setpts=PTS-STARTPTS,fps={spec.get('fps',30)},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,settb=1/{spec.get('fps',30)}[s{i}]")
 cur='s0'; t=segs[0]['d']; starts=[0]
 for i in range(1,len(segs)):
     if segs[i].get('cut'):
-        off=t; fc.append(f'[{cur}][s{i}]concat=n=2:v=1:a=0,settb=1/30[x{i}]')
+        off=t; fc.append(f'[{cur}][s{i}]concat=n=2:v=1:a=0,settb=1/{spec.get('fps',30)}[x{i}]')
     else:
         off=t-X; fc.append(f"[{cur}][s{i}]xfade=transition={segs[i].get('tr','fade')}:duration={X}:offset={off:.3f}[x{i}]")
     starts.append(off); cur=f'x{i}'; t=off+segs[i]['d']
