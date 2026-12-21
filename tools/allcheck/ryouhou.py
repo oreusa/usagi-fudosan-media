@@ -171,7 +171,7 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
 
 # ---------- 5. 動画（インスタ・YouTube・TikTok の元） ----------
 out.append("\n## 5. その日の動画のファイル\n")
-DOUGA_NASHI = {"2026-12-10": "12/9 21:52 owner「もう明日はいい」"}
+DOUGA_NASHI = {"2026-12-10": "12/9 21:52 owner「もう明日はいい」", "2026-12-21": "12/19 19:21 owner：再開は 12/23 から（21・22 は出さない）", "2026-12-22": "12/19 19:21 owner：再開は 12/23 から（21・22 は出さない）"}
 for d in (TODAY, TODAY + dt.timedelta(days=1)):
     a, b = raw("usagi-fudosan-media", f"ig/reels/{d}.json"), raw("akari-auto", f"reel/yt/{d}.json")
     if str(d) in DOUGA_NASHI:  # オーナーが「この日は動画なし」と決めた日は × にしない
