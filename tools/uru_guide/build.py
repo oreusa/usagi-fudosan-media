@@ -140,7 +140,7 @@ def kaitai_page(p):
         return f'<li><b>{E(c)}・{E(when)}</b><br>{E(t)}。{E(short)}{lk} <a href="{u}" target="_blank" rel="noopener">市のページ</a></li>'
     open_n = sum(1 for r in rows if not r[0] and (r[5] == "受付中" or r[1].year < 2100))
     tbl = '<ul class="gl">' + "".join(tr(r) for r in rows) + "</ul>"  # 12/12 表はスマホで詰まった→1行ずつ
-    body = sec("DEADLINE", f"締め切りが近い順（いま受付中 {open_n}件）", tbl + '<small class="src">市の公式ページで月が確かめた内容です。予算がなくなると締め切り前でも終わる事があります。申し込む前に、必ず市へ確かめてください。</small>')
+    body = sec("DEADLINE", f"締め切りが近い順（いま受付中 {open_n}件）", tbl + '<small class="src">市の公式ページで確かめた内容です。予算がなくなると締め切り前でも終わる事があります。申し込む前に、必ず市へ確かめてください。</small>')
     body += "".join(sec(s["sn"], s["h2"], s["html"]) for s in p["sections"])
     page(p, toc(body))
     return len(rows), open_n
