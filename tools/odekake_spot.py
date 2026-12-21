@@ -23,6 +23,8 @@ for p in FU:
 _yf = "links/kansai-yado-all.json" if os.path.exists("links/kansai-yado-all.json") else "links/kansai-yado.json"
 yado = json.load(open(_yf, encoding="utf-8")) if os.path.exists(_yf) else {}
 yado = {re.sub(r"\s+", "", k): v for k, v in yado.items()}
+try: KAISAI = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kaisaibi.json"), encoding="utf-8")).items() if isinstance(v, dict)}
+except Exception: KAISAI = {}
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
 _MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
 def _mmc(v):
@@ -270,6 +272,8 @@ for sp in spots:
         pl_memo = "。".join(_s[1:])
     where = (sp["city"] + ("の" + sp["place"] if sp["place"] and sp["place"] != sp["city"] else "")) or fu
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
+    if not _ds: _ds = sorted(next((v.get("days") or [] for k, v in KAISAI.items() if k == sp["key"]), []))   # 12/22 焼き芋の4日を「1/16から2/7まで」と書いていた
+    if len(_ds) > 1 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] and len(_ds) <= 8: when = "・".join(jd(d) for d in _ds)
     lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
