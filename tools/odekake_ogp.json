@@ -385,6 +385,12 @@
 "site": "moriyamabuntai.com",
 "tried": "2026-12-11"
 },
+"https://mucha.sakai-bunshin.com/event/mucha2026ex3/": {
+"desc": "",
+"img": "",
+"site": "mucha.sakai-bunshin.com",
+"tried": "2026-12-21"
+},
 "https://nagahama-bunspo-hall.com/evevt/ながはま寄席「新春": {
 "err": "'ascii' codec can't encode characters in position 11-19: ordinal not in range(12",
 "tried": "2026-12-19"
@@ -600,6 +606,12 @@
 "img": "https://osaka-info.jp/event/assets_c/2026/08/tizu_ex_kv_yoko_2%20%281%29-thumb-500xauto-12736.jpg",
 "site": "OSAKA INFO",
 "tried": "2026-12-05"
+},
+"https://osaka-info.jp/event/japan-mint-event2026/": {
+"desc": "造幣博物館で特別展「陶貨～戦時下に生まれた『幻の貨幣』～」を2026年12月19日～2027年2月28日まで開催！京都で発見された幻の陶貨幣の調査結果を紹介。入館・体験無料、予約不要で鋳造体験や缶バッジ製作、クイズラリーも楽しめます。",
+"img": "https://osaka-info.jp/event/assets_c/2026/12/3fe1b5346e32df22e6083076f16915762642c99b-thumb-500xauto-13364.jpg",
+"site": "OSAKA INFO",
+"tried": "2026-12-21"
 },
 "https://osaka-info.jp/special/events-maple-autumn/": {
 "desc": "大阪観光で訪れたい人気の紅葉名所を特集。万博記念公園、箕面大滝、勝尾寺など、ライトアップが楽しめる寺院や絶景の吊り橋まで、最新の見頃時期や料金情報を網羅。あざやかな秋の彩りを満喫するための完全ガイドです。",
@@ -1902,6 +1914,12 @@
 "img": "https://www.osaka-art-museum.jp/themes/custom/osaka_museum/images/ogp.jpg",
 "site": "大阪市立美術館",
 "tried": "2026-12-05"
+},
+"https://www.pref.kyoto.jp/bungei/shinei.html": {
+"desc": "",
+"img": "",
+"site": "京都府",
+"tried": "2026-12-21"
 },
 "https://www.pref.kyoto.jp/kyotoyamashirokanko/event/r8december.html": {
 "desc": "",
