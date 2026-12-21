@@ -406,7 +406,7 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
     var a=D.createElement("a");a.className="k8cov ie";a.href="#rk";a.innerHTML='<span class="ph"><img alt="" src="'+esc(src(pi))+'"></span><span class="tx"><span class="lb">地価がいちばん上がった街</span><span class="row"><span class="nm">'+esc(nm)+'</span><span class="big"><b>'+esc(up)+'</b><span>前の年より<br>地価が上がった</span></span></span><span class="sub">'+esc(sub)+'</span></span>'+(cap?'<span class="cap">'+esc(cap)+'</span>':"");h.after(a);return true}
   var tries=0;(function hud(){var hero=$(".hero"),t=hero&&$(".h1t",hero);
     if(kind&&t&&!$(".k6hud",hero)){var n=0,u="",b;
-      if(kind==="od"){b=$("p.dl b",hero);n=b?+(b.dataset.n||b.textContent):0;u="件<br>開催中"}
+      if(kind==="od"){b=$("p.dl b",hero);n=b?+(b.dataset.n||b.textContent):0;u="件<br>きょう開いている"}
       if(kind==="kt"){b=$("p.dl b",hero);n=b?+b.textContent:0;u="件<br>開店・閉店"}
       if(kind==="ie"){var ht=((($(".h1p",hero)||{}).textContent)||"").replace(/[\u200b]/g,"");n=+((ht.match(/(\d+)/)||[0,0])[1]);u=/売れた|値段/.test(ht)?"の街の<br>値段と地価":"の街の<br>地価"}
       if(kind==="ka"){b=$("#ch b");n=b?+b.textContent:0;u="種類<br>いちばん安い値段"}

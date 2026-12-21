@@ -42,12 +42,12 @@ function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(f
   if(!!a.sh!==!!b.sh)return a.sh?1:-1;/* 11/24 きょう休館の所は下へ */
   if(S.w==="up"||S.w==="new")return a.s<b.s?-1:a.s>b.s?1:0;if(S.w==="end"||S.w==="td")return a.e<b.e?-1:a.e>b.e?1:0;
   var pa=(a.im?0:3)-(a.ok||0),pb=(b.im?0:3)-(b.ok||0);if(pa!==pb)return pa-pb;if((b.pp||0)!==(a.pp||0))return (b.pp||0)-(a.pp||0);return a.e<b.e?-1:a.e>b.e?1:0})}
-var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は「いま開催中」の数に入れない */
+var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は数に入れない（12/21 名前を「きょう開いている」に：タブ・ホームの「開催中」は休館も入れた数で、同じ名前で126と131が並んでいた） */
 var nEnd=IT.filter(function(x){return x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return x.st==="now"&&x.left===0}).length,
  nWe=IT.filter(function(x){return x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
 var T1=nTd?["きょうまで",nTd,"td"]:["7日以内に始まる",nNew,"new"];
 S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc(PG.h1||RG.n+"のおでかけ・イベント")+'</h1><p class="h1p">'+esc(PG.sub||RG.pfs)+'</p>'+
- '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>いま開催中 <b data-n="'+nNow+'">0</b>件</span></p>'+
+ '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>きょう開いている <b data-n="'+nNow+'">0</b>件</span></p>'+
  '</section>'+
  (PG.top?'<section class="ptop" style="margin:16px 0 6px;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:8px"><h2 style="font-size:16px;font-weight:700;margin:0 0 8px;letter-spacing:.02em">'+esc(PG.top.h)+'</h2>'+(PG.top.r||[]).map(function(r){return '<p style="display:flex;gap:10px;margin:4px 0;font-size:14px;line-height:1.6"><span style="flex:none;width:5.5em;font-size:12px;opacity:.7;padding-top:1px">'+esc(r[0])+'</span><b style="font-weight:700">'+esc(r[1])+'</b></p>'}).join('')+(PG.top.n?'<p style="font-size:13px;line-height:1.8;margin:8px 0 0;opacity:.85">'+esc(PG.top.n)+'</p>':'')+(PG.top.u||[]).map(function(u){return '<a href="'+esc(u[1])+'" target="_blank" rel="noopener" style="display:inline-block;margin:8px 14px 0 0;font-size:13px;color:inherit">'+esc(u[0])+'</a>'}).join('')+'</section>':'')+
  ''+(document.documentElement.classList.contains("lk-kn")?'<p class="knlb">写真で見る</p>':'')+'<div class="st" id="st"></div><div class="sec"><h2>今週末のおすすめ</h2><small id="fno"></small></div></div>'+
