@@ -638,7 +638,7 @@ def afi_links(x):
     ra = RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{q}/", safe="")
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
     return (f'<section class="sp-sec sp-buy"><h2>{E(q0.replace(" グッズ", ""))}の品を通販で見る</h2>'
-            f'<p class="sp-chk">お店に行けない日も、同じ品を家から見られます（広告のリンクです。紹介料をいただくことがあります）。</p>'
+            f'<p class="sp-chk">お店に行けない日も、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             '<div class="sp-btn">'
             f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
             f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
