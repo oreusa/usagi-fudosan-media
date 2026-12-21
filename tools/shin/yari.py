@@ -378,6 +378,12 @@ def shop(path, rel=None):
     # 12/11 月：公式の写真（og:image・題の下＝sp-when より前に入る）が、ここで本文を sp-when の後ろから切るため本番で消えていた（関西 305店のうち127店）→ 拾って日付のすぐ下へ
     _pre = re.search(r'<figure class="sp-ph">.*?</figure>', b[:b.index('<div class="sp-when"')], re.S)
     if _pre and 'class="sp-ph"' not in body: body = _pre.group(0) + body
+    # 12/21 UIUX C-2：現地で要る いつ・場所・時間・地図の前に大きな写真があり遠かった → 写真は いつ・場所 の表のすぐ後へ（表が無い時はそのまま）
+    _ph = re.search(r'<figure class="sp-ph">.*?</figure>', body, re.S)
+    if _ph and '<dl class="sp-dl">' in body and _ph.start() < body.index('<dl class="sp-dl">'):
+        body = body[:_ph.start()] + body[_ph.end():]
+        _k = body.index('</dl>', body.index('<dl class="sp-dl">')) + 5
+        body = body[:_k] + _ph.group(0) + body[_k:]
     body = re.sub(r'<figure class="sp-ph">(<img[^>]*>)(?:<i>.*?</i>)?(<figcaption>.*?</figcaption>)</figure>', r'<figure class="kph">\1\2</figure>', body, flags=re.S)
     # 12/11 月：12/10 に足した「近くで新しく開くお店」（sp-nx）と「カレンダーに入れる」（sp-cal）は、この作り替えを通らず本番で素の箇条書き・出ないボタンになっていた → 新しい土台の部品へ
     _seen = set()
