@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-21",
+  "slot": "s2",
+  "time": "09:50",
+  "type": "dekiru",
+  "threads_text": "明石市魚住町清水437-2 1階に、「塗替えニッカ」が1月4日（月）にオープンします。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "塗替えニッカ（明石市魚住町清水437-2 1階）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270104-03f34d?f=th-dekiru-1221s2"
+  ],
+  "x_text": "明石・魚住町に「塗替えニッカ」が1/4（月）オープン\n開いたら、行ってみたいですか？\n#明石",
+  "x_thread": [
+   "塗替えニッカのお知らせです（12/21時点）\nhttps://prtimes.jp/main/html/rd/p/000000001.000196780.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270104-03f34d?f=x-sokuhou-1221s2"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1221-2.jpg",
+  "image_alt": "明石市魚住町清水437-2 1階に、「塗替えニッカ」が1月4日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-21",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
