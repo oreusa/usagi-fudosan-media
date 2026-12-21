@@ -112,7 +112,7 @@ def nice_map(svg, pc, label):
 
 
 def town(c):  # 「兵庫県姫路市」「橋本市ほか」→「姫路市」「橋本市」
-    return re.sub(r"ほか$", "", re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)", "", c)).strip()
+    return re.sub(r"ほか$", "", re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(?!立)", "", c)).strip()
 
 
 def txt(x): return html.unescape(re.sub("<[^>]+>", "", x)).strip()
@@ -137,7 +137,7 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', SRC, re.S):
     mm = re.search(r'class="m">(.*?)</div>', b, re.S); dd = re.search(r'class="d">(.*?)</div>', b, re.S)
     parts = txt(mm.group(1)).split("｜") if mm else [""]
     spots.append(dict(name=name, key=key, pref=a["data-pref"], st=st, en=en, url=a.get("href", ""), free="無料" in a.get("data-tag", ""), part="一部有料" in b,
-                      city=(lambda c, r: r if len(r) > 1 else c)(parts[0].strip(), re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)", "", parts[0].strip())), place=re.split(r"[。、]", parts[-1].strip())[0] if len(parts) > 1 else "", dline=txt(dd.group(1)) if dd else "",
+                      city=(lambda c, r: r if len(r) > 1 else c)(parts[0].strip(), re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(?!立)", "", parts[0].strip())), place=re.split(r"[。、]", parts[-1].strip())[0] if len(parts) > 1 else "", dline=txt(dd.group(1)) if dd else "",
                       map=a.get("data-map", ""), dy=a.get("data-days", ""), cl=a.get("data-cl", ""), id=hashlib.md5(key.encode()).hexdigest()[:8],
                       kv={txt(k): txt(v) for k, v in re.findall(r'class="kv"><span>(.*?)</span>(.*?)</div>', b, re.S)}))
 
@@ -259,11 +259,22 @@ for sp in spots:
                 when += x
     # 11/20 見直し：カードの2つ目が場所ではなく説明文（「江戸の町並みで」「16時半からの列車で」）の時は、場所に使わない
     if re.search(r"(で|から|まで|の道)$|\d+時|\d+/\d+", sp["place"] or ""): sp["place"] = ""
+    # 12/22 場所の欄に「会場。無料」「会場。大人350円、…」と料金が付いた催しが74件あり、「入場 公式で確認」と「会場。無料で、1月9日に開かれます」が出ていた → 会場と料金に分ける
+    pl_price = pl_memo = ""
+    for _k in ("place", "city"):   # 会場だけの札は city の方に全部入っている
+        if "。" not in (sp[_k] or "") or not re.search(r"無料|\d円", sp[_k].split("。", 1)[1]): continue
+        sp[_k], _t = sp[_k].split("。", 1)
+        _s = [x for x in _t.split("。") if x]
+        while len(_s) > 1 and not re.search(r"無料|\d円", _s[0]): _s[:2] = [_s[0] + "・" + _s[1]]
+        pl_price = re.sub(r"^(?:入館|入場|参加|観覧|参加費)無料$", "無料", re.sub(r"^(?:入館料|受講料|参加費)(?!のみ|込)[ :：]?(?=.*\d円)", "", _s[0])).strip()
+        pl_memo = "。".join(_s[1:])
     where = (sp["city"] + ("の" + sp["place"] if sp["place"] and sp["place"] != sp["city"] else "")) or fu
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
     lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
+    if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
+    if pl_memo and pl_memo[:12] not in (mo.get("note") or ""): mo["note"] = pl_memo + "。" + (mo.get("note") or "")
     # 紅葉・イルミのカードの「料金・時間・駐車場・メモ」も1件ページに出す（11/18 カードからは外して1件ページへ回した）
     for lb, kk in (("時間", "time"), ("料金", "price"), ("駐車場", "park")):
         if kv.get(lb) and not mo.get(kk) and "公式" not in kv[lb]: mo[kk] = kv[lb]
@@ -283,7 +294,7 @@ for sp in spots:
     # 11/30 同じ催しのページが2〜3枚あり検索で取り合っていた（談山神社 ライトアップ 2026 が479回出てクリック0）→ 正のページへ canonical
     canon = f"{BASE}/o/{SAME.get(sp['id'], sp['id'])}"
     ev = {"@type": "Event", "name": nm, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
-          "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": fu + sp["city"]}, "url": sp["url"]}
+          "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": sp["city"] if sp["city"].startswith(fu) else fu + sp["city"]}, "url": sp["url"]}
     if sp["st"]: ev["startDate"] = sp["st"]
     if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]): ev["endDate"] = sp["en"]
     if sp["free"]: ev["isAccessibleForFree"] = True
