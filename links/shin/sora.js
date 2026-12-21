@@ -76,7 +76,7 @@ function strip(){var hd=D.querySelector("header.top");if(!hd||D.querySelector(".
                   :'<a class="sb" href="/">'+BK+'ホーム</a><span class="st"><i></i>'+NM[K]+'</span>';
   hd.parentNode.insertBefore(s,hd.nextSibling)}
 /* 下のバー：一番左に「ホーム」 */
-function home(){var nv=D.getElementById("nav");if(!nv||nv.querySelector(".soho"))return;var a=D.createElement("a");a.href="/";a.className="soho"+(K==="top"?" cur":"");
+function home(){var nv=D.getElementById("nav");if(!nv||nv.querySelector(".soho"))return;var a=D.createElement("a");a.href="/";a.className="soho"+(K==="top"?" cur":"");if(K==="top")a.setAttribute("aria-current","page");/* 12/22 UIUX C-1：ホームだけ今いる所（aria-current）が0だった */
   a.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>ホーム</span>';nv.insertBefore(a,nv.firstChild)}
 
 /* 空：12/1 owner「奥行きがあるよう繊細で綺麗・雪とか空」「季節ごとに」「色分けはかるく（細い線だけ）」→ 見本と同じ「季節の空」。
