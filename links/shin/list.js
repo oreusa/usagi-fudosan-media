@@ -106,7 +106,7 @@ S_.counts(S_.main);
 if(NX){(function(){var w=$(".wrap",S_.main),sec=document.createElement("section");sec.className="nxp nxktp";w.classList.add("nxw");var st=$("#sent");st.parentNode.insertBefore(sec,st.nextSibling);["#bar",".cnt","#grid","#mr"].forEach(function(q){var e=$(q,w);if(e)sec.appendChild(e)});var f=$("#kft");if(f)f.classList.add("nxp")})()}
 
 var setSeg=$("#seg")&&S_.seg($("#seg"),[["",RG.n]].concat(PREF.filter(function(p){return IT.some(function(x){return x.p===p})}).map(function(p){return [p,p]})),S.p,function(v){S.p=v;S.n=24;sync();go(true)});
-if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){S.w=v;if(KT)S.d=null;S.n=24;sync();go(true)});
+if(PG.tabs)S_.seg($("#tab"),PG.tabs.map(function(t){return [t[0],t[1]]}),S.w,function(v){/* 12/21 夜 UIUX C-2：きょうを選んでから「閉まる」を押すと日付が外れ、先の閉店まで出ていた → これから⇄閉まるでは日付を残す（0件なら0件と解除ボタン） */if(KT&&!((S.w==="soon"||S.w==="close")&&(v==="soon"||v==="close")))S.d=null;S.w=v;S.n=24;sync();go(true)});
 if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,"すべて"]],String(S.m),function(v){S.m=+v;S.n=24;go(true)});
   var drawOrg=function(){$("#org").textContent=S.o[0];$("#orgs").innerHTML=ORG.map(function(o){return '<button class="chip'+(o[0]===S.o[0]?" on":"")+'" data-o="'+o[0]+'">'+o[0]+'</button>'}).join("");$("#sun").textContent=sunset()};
   var setOrg=function(o){S.o=o;try{localStorage.setItem("ls_org",JSON.stringify(o))}catch(e){}near();drawOrg();go(true)};
