@@ -1,15 +1,11 @@
-# リンクの確かめ（2026-12-21 10:15 JST・2773件・HPの全ページ）
+# リンクの確かめ（2026-12-21 10:52 JST・2773件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1056／7・ほか 751／29
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1056／3・ほか 751／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] グランヴィリオホテル奈良和蔵 -ルートインホテルズ-3.0km・★4.42・4,（links/o/644d4b47.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=168545
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
-- ✗ [おでかけ] クレフィール湖東3.3km・★4.21・6,935円〜（links/o/87d42186.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=106249
-- ✗ [おでかけ] URBAN CAMP HOTEL Marble Beach2.5km・★4.42（links/o/9dedb792.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=180300
-- ✗ [おでかけ] RC HOTEL 京都八坂0.6km・★5.0・8,350円〜（links/o/a004d098.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=165630
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
