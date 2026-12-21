@@ -412,7 +412,7 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
       if(kind==="ka"){b=$("#ch b");n=b?+b.textContent:0;u="種類<br>いちばん安い値段"}
       if(n>0||tries>30){t.style.removeProperty("font-size");setTimeout(function(){t.style.removeProperty("font-size")},400);
         var d=new Date(Date.now()+324e5),h=D.createElement("div");h.className="k6hud";
-        var ln=0;$$("details>summary").forEach(function(sm){var m=(sm.textContent||"").replace(/[\u200b\s]/g,"").match(/^(?!.*ページ一覧).*一覧.*（(\d+)件）$/);if(m&&!ln)ln=+m[1]});var lh="";/* 12/20 19時 手本A：小さい行が「更新」の札の下にもぐり、頭の行が画面より広くなっていた（開いた板まで 414px に）→ 数字の下に全幅の1行で別に置く */if(ln&&ln!==n&&kind!=="ka")lh='<small class="k9ln">'+(kind==="ie"?"載せている街 ":kind==="kt"?"載せているお店 ":"載せている催し ")+ln.toLocaleString("ja-JP")+(kind==="ie"?"（地価がある街 "+n+"）":"")+'</small>';
+        var ln=0;$$("details>summary").forEach(function(sm){var m=(sm.textContent||"").replace(/[\u200b\s]/g,"").match(/^(?!.*ページ一覧).*一覧.*（(\d+)件）$/);if(m&&!ln)ln=+m[1]});var lh="";/* 12/20 19時 手本A：小さい行が「更新」の札の下にもぐり、頭の行が画面より広くなっていた（開いた板まで 414px に）→ 数字の下に全幅の1行で別に置く *//* 12/21 C-2：開店の「載せているお店 368」はお店ではなく一覧のリンクの数（同じチェーンの店・関連ページ込み）で、大きい数 322 と食い違って見えた → 開店では出さない（大きい数がお店の数） */if(ln&&ln!==n&&kind!=="ka"&&kind!=="kt")lh='<small class="k9ln">'+(kind==="ie"?"載せている街 ":kind==="kt"?"載せているお店 ":"載せている催し ")+ln.toLocaleString("ja-JP")+(kind==="ie"?"（地価がある街 "+n+"）":"")+'</small>';
         h.innerHTML='<div class="k6num"><b>'+(n>0?"0":"")+'</b><span>'+(n>0?u:"")+'</span></div><div class="k6chip"><i></i>'+(d.getUTCMonth()+1)+"/"+d.getUTCDate()+' 更新</div>'+(n>0?lh:"");t.after(h);if(n>0)count($("b",h),n);
 }}
     var hd=$(".k6hud"),cv=!(kind==="ka"||kind==="ie")||!!$(".k8cov");if(hd&&!cv)cv=kind==="ka"?kaCov(hd):ieCov(hd);
