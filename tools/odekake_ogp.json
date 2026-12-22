@@ -29,6 +29,10 @@
 "site": "akashi-shizen.com",
 "tried": "2026-12-22"
 },
+"https://aozorafun.com/2026-27-冬-スペシャルイベント-3/": {
+"err": "'ascii' codec can't encode character '\\u51ac' in position 13: ordinal not in ran",
+"tried": "2026-12-22"
+},
 "https://area.jaf.or.jp/drive/stamp-rally/kansai/shiga_stamprally_no1650": {
 "desc": "東近江市といなべ市をドライブで巡りながらスタンプを集めて、地域の特産品が当たる抽選に応募しよう！",
 "img": "https://area.jaf.or.jp/-/media/3/473/474/3801/qXTIU9Z8dbZR.jpg?rev=1de99397d99b46258fd9723b78a9854e&hash=5FE1D94081F8BD4FBF388DA46EF2CAE2",
@@ -73,6 +77,12 @@
 "desc": "【日帰り】スノーフェスティバル ～たっぷり雪あそびコース～2027年2月11日(木・祝)ハチ高原でソリすべり、雪あそびをしよう！バス送迎あり、子どもだけで参加できる日帰りキャンプです。スキー場キャンプ",
 "img": "https://camp.shosapo.jp/camp/wp-content/uploads/2026/10/②スノーフェス雪.jpg",
 "site": "SHOSAPO そとあそび研究所-NPO法人生涯学習サポート",
+"tried": "2026-12-22"
+},
+"https://cl318web.shizenhaku.wakayama-c.ed.jp/event.html": {
+"desc": "和歌山県立自然博物館は主に和歌山県内の自然を調査・研究し、みなさまに自然の素晴らしさをお伝えする施設です。",
+"img": "https://www.shizenhaku.wakayama-c.ed.jp/images/ogp.jpg",
+"site": "cl318web.shizenhaku.wakayama-c.ed.jp",
 "tried": "2026-12-22"
 },
 "https://domyojitenmangu.com/event.html": {
@@ -319,6 +329,12 @@
 "site": "IMMERSIVE JOURNEY",
 "tried": "2026-12-05"
 },
+"https://inori.nara-kankou.or.jp/inori/hihou/gokoin/event/xoufv0wsrz/": {
+"desc": "東大寺の北側にある五劫院では、重源上人が宋から請来したと伝わるご本尊の五劫思椎阿弥陀仏坐像（重文）が特別開帳。「劫」とは非常に長い時間を表し、気の遠くなるほど長時間考え続けたお姿がアフロヘアーのように見える仏様です。 涅槃図・五劫思惟阿弥陀仏坐像。五劫院。奈良市。奈良エリア。秘宝・秘仏 特別開帳。祈りの回廊。『祈りの回廊』は奈良の神社・仏閣で普段は拝観できない秘宝や秘仏の特別開帳の情報を随時ご紹介しています。また、貴重な「特別講話」や奈良に様々な角度から光を当て、その魅力を多彩にご紹介する「祈りの回廊コラム」など、祈りの回廊でしか読むことができない情報をお届けします。",
+"img": "",
+"site": "inori.nara-kankou.or.jp",
+"tried": "2026-12-22"
+},
 "https://itami-im.jp/exhibitions/%E9%85%92%E3%81%AB%E3%81%AE%E3%81%BE%E3%82%8C%E5%B1%95/": {
 "desc": "市立伊丹ミュージアム（I/M アイム）のウェブサイトです。美術・工芸・俳諧・歴史の各分野におよぶ資料の収集保存と活用。様々な展覧会や講座、イベント、旧岡田家住宅・酒蔵と旧石橋家住宅の継承と公開など、多彩な芸術文化を市内外に広く発信します。",
 "img": "https://itami-im.jp/wp/wp-content/uploads/2026/10/6_安達吟光-猫の宴会.jpg",
@@ -355,6 +371,18 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-06"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=15849": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15849-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15861": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15861-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=15862": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/15862-1.jpg",
@@ -366,6 +394,18 @@
 "img": "https://ja.kyoto.travel/resource/event/15950-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15980": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15980-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2595": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2595-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=3967": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -1077,6 +1117,12 @@
 "desc": "阪急バレンタインチョコレート博覧会2027は1月20日（水）～2月14日（日）まで開催！全館を彩る国内外約350ブランドのチョコレートが登場！",
 "img": "https://website.hankyu-dept.co.jp/honten/ogp.png",
 "site": "阪急百貨店",
+"tried": "2026-12-22"
+},
+"https://website.hanshin-dept.jp/hshonten/contents/store/valentine/": {
+"desc": "2027年1月20日（水）→2月14日（日）阪神梅田本店にて「阪神のバレンタイン2027」を開催。今回の阪神もみんな待ってたいちごとチョコのフェスティバル！全館まるごと甘いしあわせに包まれるバレンタインに今からワクワク！",
+"img": "https://website.hanshin-dept.jp/hshonten/contents/store/valentine/img/ogp.png",
+"site": "website.hanshin-dept.jp",
 "tried": "2026-12-22"
 },
 "https://welcome-to-senshu.jp/event/293": {
@@ -2182,6 +2228,10 @@
 "err": "'ascii' codec can't encode characters in position 23-29: ordinal not in range(12",
 "tried": "2026-12-22"
 },
+"https://www.kobe-park.or.jp/shinrin/eventlist/第11回自然観察講座-「植物なぜなぜ入門」冬編-～-3/": {
+"err": "'ascii' codec can't encode character '\\u7b2c' in position 23: ordinal not in ran",
+"tried": "2026-12-22"
+},
 "https://www.kobe-park.or.jp/sougou/information/notice/as-univer2027-0117/": {
 "desc": "",
 "img": "",
@@ -3004,6 +3054,12 @@
 },
 "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/sumisakajinja/event/c9a5bxcxdt/": {
 "desc": "秋祭りには、当社がかつては元上萩原天の森（現在の墨坂）に鎮座していたのを推古天皇が現在のところへ遷座したことから、元の社地から現在の社地までの1ｋｍの間を衣冠束帯、鎧、兜などを身につけた人達によってお渡りをする。 神符焼上祭(とんど)。墨坂神社。宇陀市。山の辺・飛鳥・橿原・宇陀エリア。イベント・体験。奈良県観光公式サイト「あをによし なら旅ネット」(旧大和路アーカイブ)あおによし なら旅ネット。奈良大和路への旅に役立つ観光情報満載！伝統行事をはじめ、神社仏閣の秘宝・秘仏の特別公開などのイベント・体験、観光名所、観光モデルコース、ガイドツアー、宿泊温泉、グルメお土産などのおすすめ情報がご覧いただ",
+"img": "",
+"site": "奈良県観光[公式サイト] あをによし なら旅ネット",
+"tried": "2026-12-22"
+},
+"https://yamatoji.nara-kankou.or.jp/01shaji/02tera/02west_area/kisshosoji/event/4cso9insrb/": {
+"desc": "役小角の生誕地で行われる大トンドは奈良県内最大であり、奈良県指定無形文化財にしていされている。1300年の伝統を誇る。雄、雌一対の大とんどを作り五穀豊穣を願う。20時頃点火する。 茅原のトンド。吉祥草寺。御所市。生駒・信貴・斑鳩・葛城エリア。イベント・体験。奈良県観光公式サイト「あをによし なら旅ネット」(旧大和路アーカイブ)あおによし なら旅ネット。奈良大和路への旅に役立つ観光情報満載！伝統行事をはじめ、神社仏閣の秘宝・秘仏の特別公開などのイベント・体験、観光名所、観光モデルコース、ガイドツアー、宿泊温泉、グルメお土産などのおすすめ情報がご覧いただけます。",
 "img": "",
 "site": "奈良県観光[公式サイト] あをによし なら旅ネット",
 "tried": "2026-12-22"
