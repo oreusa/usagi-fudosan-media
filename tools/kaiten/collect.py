@@ -269,6 +269,7 @@ def from_release(u, t, pub, h):
     if len(_tp) == 1 and _tp[0] != p:
         _mc = re.search(re.escape(_tp[0]) + r"([^\s、。「」『』（）()]{1,6}?[市区町村])", t)
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
+    tm = re.sub(r"^[>＞→\s]+", "", tm)
     tm = re.sub(r"^(?:[\[［]|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
