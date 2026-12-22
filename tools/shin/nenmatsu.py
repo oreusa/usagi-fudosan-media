@@ -112,6 +112,9 @@ def hatsuuri(path, region):
         # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始営業」（企画があると読ませない）
         _eigyo = bool(re.search(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず", clean(fuku))) or bool(re.match(r"\s*(年始営業|年始初営業)", clean(hatsu)))
         if _eigyo: it["rows"][1][0] = "年始の営業"
+        # 12/23 見回り：ハーバーセンター「初売り B1F業務スーパーは1/1〜3休業　元日 営業」＝館の中の1店の休みを初売りとして出していた → 日付で始まらない休みの文は初売りに出さない
+        if re.match(r"\s*[^\d\s].*休", hs) and not re.search(r"\d:\d\d|から", hs): hs = ""
+        if gj == "元日 営業" and not re.search(r"\d:\d\d", hs): gj = _gan_jikan(clean(ganjitsu)) or gj
         it["hk"] = "　".join(x for x in ([(("年始営業 " if _eigyo else "初売り ") + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         # 12/22 「福袋 企画・福袋はこの案内に記載なし」「公式営業案内で確認」（200店あまり）は福袋の情報ではない → 小さな行は出さない（詳しい欄は残す）
         if fk and not re.search(r"\d", fk) and re.search(r"記載なし|で確認|から確認|確認できず|ではない|未確認|不明", clean(fuku)) and not clean(fuku).startswith("あり"): fk = ""
@@ -146,6 +149,17 @@ def _short(t, n=26):
     c = t[:n - 1]
     c = re.sub(r"（[^）]*$", "", c).rstrip()   # 12/19 変さがし：「NEW YEAR SALE（時間は…」＝切った所でかっこが片割れ（関西1074か所）→ 閉じない「（」から後ろを落とす
     return c + "…"
+
+
+def _gan_jikan(t):
+    """元日の営業時間 →「元日 9:00〜21:00」「元日 専門店9:00〜21:00」。1/1 のすぐ後ろに時刻が書いてある時だけ（読めなければ空）"""
+    # 12/23 見回り：公式の時刻を持っているのに一覧と「同じ府県」の行が「元日 営業」だけの店が約240あった
+    m = re.search(r"(?<![\d/])(?:2027/)?(?:1/1|元日)(?:[〜~～・](?:1/)?\d(?![\d:：/]))*\s*[はの]?\s*((?:(?:\d・)?\d{1,2}[F階]|[^\d、。（）()休除閉]){0,14}?)(\d{1,2}:\d\d[〜～–](?:翌|L\.O\.)?\d{1,2}(?::\d\d|時))", t)
+    if not m or "案内所" in m.group(1): return ""  # 総合案内所の時間は店の開く時間ではない
+    b, *_hoka = re.split(r"(?<!\d)[・／/\s]", m.group(1).strip().replace("各", ""))
+    b = re.sub(r"^(?:み|日)(?:は)?$", "", b)  # 「1/1のみ」「元日・1日」の残り
+    if _hoka: b += "ほか"
+    return f"元日 {b if len(b) <= 9 and not re.search('通常|営業|各日|特別', b) else ''}{m.group(2)}"
 
 
 def _gan(t):
