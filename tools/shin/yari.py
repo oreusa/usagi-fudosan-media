@@ -8,6 +8,15 @@ E = html.escape
 
 
 # 12/20 14:24 手本（owner「字が切れてる」）：題の「イルミネーション2026」が「202／6」で割れた → 数字のかたまり（2字以上）は途中で折らない（タグの中は触らない）
+def danraku(t):
+    """長い紹介文を3文ほどの段落に分ける（12/23 中身を書き足した1件ページが300字ひとかたまりで読みにくい）。"""
+    if len(t) < 170 or '<' in t: return t
+    b = ['']
+    for x in re.findall(r'[^。]*。[）」]?|[^。]+$', t):
+        if len(b[-1]) >= 85: b.append('')
+        b[-1] += x
+    if len(b) > 1 and len(b[-1]) < 30: b[-2:] = [b[-2] + b[-1]]
+    return '<br><br>'.join(b)
 def _nw(h):
     return re.sub(r'(?<![\d.,])(\d[\d.,]*\d)(?![^<>]*>)', r'<span class="nw">\1</span>', h)
 
@@ -318,6 +327,7 @@ def spot(path, pn=None):
     body = b[b.index('</div>', b.index('<div class="upd">')) + 6:b.index('<div class="ft">')]
     body = re.sub(r'^\s*</div>', '', body)
     body = re.sub(r'(<div class="big">.*?</div></div>)', lambda m: re.sub(r' style="[^"]*"', '', m.group(1)), body, count=1, flags=re.S)
+    body = re.sub(r'<p class="lead">(.*?)</p>', lambda m: '<p class="lead">' + danraku(m.group(1)) + '</p>', body, count=1, flags=re.S)
     body = body.replace('<p class="lead">', '<p class="dtx olead">').replace('<div class="note">', '<p class="dnote">')
     body = re.sub(r'(<p class="dnote">.*?)</div>', r'\1</p>', body, count=1, flags=re.S)
     body = re.sub(r'<div class="act">(.*?)</div>', lambda m: '<div class="oact">' + re.sub(r'<a class="o"', '<a class="dbtn"', re.sub(r'<a class="g"', '<a class="dbtn2"', m.group(1))) + '</div>', body, count=1, flags=re.S)

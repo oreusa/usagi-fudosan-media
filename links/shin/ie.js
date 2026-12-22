@@ -65,7 +65,7 @@ S_.counts(S_.main);
 /* 探す（ひらがなでも） */
 var q=$("#q"),sug=$("#sug");
 q.addEventListener("input",function(){/* 12/17 夜 C-23：「大阪府池田市」が見つからない → 頭の都道府県は外し、その府県の中だけで探す */var raw=q.value.trim(),pm=raw.match(/^(東京都|北海道|大阪府|京都府|.{2,3}?県)(?=.)/),pf=pm?pm[1].replace(/[都府県]$/,""):"";if(pm)raw=raw.slice(pm[0].length);else{/* 「東京 世田谷区」のように都府県のあとを空けた書き方 */var sp=raw.match(/^(\S{2,3})[\s\u3000]+(?=\S)/);if(sp&&TW.some(function(t){return t.p===sp[1]})){pf=sp[1];raw=raw.slice(sp[0].length)}}raw=raw.replace(/[\s\u3000]+/g,"");var v=kana(raw);if(!v){sug.innerHTML="";sug.classList.remove("op");return}
-  var L=TW.filter(function(t){return (!pf||String(t.p||"").indexOf(pf)>=0)&&(kana(t.n).indexOf(v)>=0||kana(t.k).indexOf(v)>=0)}).slice(0,8);
+  var L=TW.filter(function(t){return (!pf||String(t.p||"").indexOf(pf)>=0)&&(kana(t.n).indexOf(v)>=0||kana(t.k).indexOf(v)>=0)}).slice(0,20);
   sug.innerHTML=L.length?L.map(function(t){return '<button data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+t.p+'</small><span>'+pct(t.r8)+'</span></button>'}).join(""):'<p>見つかりません。市や区の名前で探してください</p>';sug.classList.add("op")});
 [].forEach.call(document.querySelectorAll(".door [data-door]"),function(a){a.addEventListener("click",function(e){e.preventDefault();var top=$("#sent").getBoundingClientRect().top+scrollY-60;scrollTo({top:top,behavior:"smooth"})})});
 if(Q.get("q")){q.value=Q.get("q");q.dispatchEvent(new Event("input"))}
