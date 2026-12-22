@@ -33,7 +33,7 @@ ITEMS = [
  ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯",None,None,True,"https://rurie.jp/","2/8〜2/14（一部有料）"),
  ("滋賀","HIKARIUM 冬のファンタジーガーデン","米原市｜ローザンベリー多和田","2026-10-09","2027-02-14",False,"https://www.illumi.rb-tawada.com/",None),
  ("滋賀","もりやま冬ホタル","守山市｜守山駅前広場ほか","2026-11-27","2027-01-29",True,"https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/",None),  # 11/9 夜#133 公式 17:30〜22:00
- ("滋賀","East Rainbow","東近江市｜八日市駅前ほか",None,None,True,"https://www.higashiomi.net/media/annual_events/eastrainbow","12/20〜2/20"),
+ ("滋賀","East Rainbow","東近江市｜八日市駅前ほか","2026-12-19","2027-01-31",True,"https://www.higashiomi.net/media/event/a812",None),
  ("滋賀","びわ湖大津館2026イルミネーション「光が織りなす世界旅行」","大津市｜びわ湖大津館イングリッシュガーデン（1/9〜は土日祝のみ）","2026-12-05","2027-01-31",False,"https://biwako-otsukan.jp/",None),  # 11/30 夜：大人800円・17:00〜20:30
  ("和歌山","新宮市タウンガーデン イルミネーション","新宮市｜新宮市タウンガーデン","2026-12-06","2027-01-10",True,"https://www.wakayama-kanko.or.jp/events/detail_3027.html",None),
  ("和歌山","御坊駅ライトアップ","御坊市｜JR御坊駅前広場","2026-11-13","2027-01-05",True,"https://www.wakayama-kanko.or.jp/events/detail_3972.html",None),
