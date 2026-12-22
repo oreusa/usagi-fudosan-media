@@ -875,17 +875,19 @@ def quick_next(x, near):
     try:
         _bl, sb, _c, sc = same_time(x, SP)
     except Exception:
-        sb, sc = [], []
+        sb, sc, _c = [], [], ""
     ok = {id(y) for y in SP}
     pick = [y for y in (sb + sc) if id(y) in ok and y["d"] >= TODAY.isoformat()][:3]
-    hd = "近くで新しく開くお店" if pick else f'{x["p"]}で新しく開くお店'
+    # 12/22 夜：同じ市・区というだけで「近く」と呼び、府県の遠い店も足していた → 同じ建物か、市・区の名前で言う。市・区の店がある時は府県の店を混ぜない
+    hd = "同じ建物で新しく開くお店" if pick and all(any(y is z for z in sb) for y in pick) else f'{(_c if pick else "") or x["p"]}で新しく開くお店'
+    if pick: near = []
     for c, y in (near or []):
         if len(pick) >= 3: break
         if isinstance(c, str) and id(y) in ok and y not in pick and y["d"] >= TODAY.isoformat(): pick.append(y)
     pick = [y for y in pick if y["d"] >= TODAY.isoformat()]   # 12/17 夜 C-2：「近くで新しく開く」に、もう開いた 12/1・12/16 が混ざっていた → きょう以降だけ
     if not pick: return ""
     if any(y.get("k") == "close" for y in pick):   # 12/11 夜：閉店の店が並ぶのに見出しが「新しく開くお店」だった
-        hd = "近くのお店の開店・閉店" if hd.startswith("近く") else f'{x["p"]}のお店の開店・閉店'
+        hd = hd.replace("で新しく開くお店", "のお店の開店・閉店")
     li = ""
     for y in pick:
         dy = datetime.date.fromisoformat(y["d"])
@@ -997,7 +999,7 @@ def store_page(x, shell, near):
     bl, sb, cty, sc = same_time(x, SP)
     shown = set()
     if sb or sc:
-        body += '<section class="sp-sec"><h2>同じ建物・近くで同じ時期に開くお店</h2>'
+        body += '<section class="sp-sec"><h2>' + E('同じ建物で同じ時期に開くお店' if sb and not sc else ('同じ建物・' if sb else '') + cty + 'で同じ時期に開くお店') + '</h2>'
         lead = []
         if sb: lead.append(f"{bl or '同じ住所の建物'}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
         if sc: lead.append(f"{cty}では、同じ時期にほかに{len(sc)}店。")
