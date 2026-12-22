@@ -4,6 +4,7 @@
 形は関西の初詣ページ（links/hatsumode.html）の頭と下のバー・MENU・night.js を借りる。夜の色は night.js が作るので、ここでは書かない。
 中身は全部 HTML に書く（Google が読めるように）。「これから／開いた／閉まる」と府県の切り替えは、見る日の日付で JS が分ける。
 使い方: python3 tools/kaiten/build.py 2026-11-17"""
+import unicodedata
 import datetime, html, json, os, re, sys, urllib.parse
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
