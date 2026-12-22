@@ -61,6 +61,24 @@ def desc_of(rec, area):
     return c[:4900]
 
 
+def yoyaku_ji(d, area, rec, done, now):
+    """いま予約してよい動画なら出す時刻を返す（動画なし・予約ずみ・3回失敗・まだ早い・もう遅い は None）"""
+    if not rec or not rec.get("video_url"):
+        return None
+    if done and ("error" not in done or done.get("tries", 1) >= 3):
+        return None
+    dflt = {"kansai": "07:30", "kanto": "19:30", "long": "20:00"}[area]
+    due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or dflt}:00+09:00")
+    if due <= now + timedelta(minutes=10):
+        due = now + timedelta(minutes=30)
+        due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
+        if due.strftime("%Y-%m-%d") != d or due.hour >= 22:
+            return None
+    if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
+        return None
+    return due
+
+
 def main():
     now = datetime.now(JST)
     if not os.environ.get("BUFFER_API_KEY"):
@@ -83,7 +101,8 @@ def main():
         s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
         z = lambda t: t.isoformat().replace("+00:00", "Z")
         # 12/19 回数の節約：まだ予約していない動画がある日だけ Buffer に聞く
-        if not any(r and r.get("video_url") and not (a in st and "error" not in st[a]) for a, r in src.items()):
+        # 12/22：まだ予約できる時刻でない動画（あすの夜の分）を30分ごとに聞き続けていた（1日約45回）→ 時刻も先に見る。失敗は3回まで
+        if not any(yoyaku_ji(d, a, r, st.get(a), now) for a, r in src.items()):
             continue
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
                                                          "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
@@ -97,18 +116,8 @@ def main():
         if cap < 2 and int(d[-2:]) % 2 == 1:
             src = dict(sorted(src.items(), key=lambda kv: {"kanto": 0, "long": 1, "kansai": 2}[kv[0]]))
         for area, rec in src.items():
-            if not rec or not rec.get("video_url"):
-                continue
-            if area in st and "error" not in st[area]:
-                continue
-            dflt = {"kansai": "07:30", "kanto": "19:30", "long": "20:00"}[area]
-            due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or dflt}:00+09:00")
-            if due <= now + timedelta(minutes=10):
-                due = now + timedelta(minutes=30)
-                due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
-                if due.strftime("%Y-%m-%d") != d or due.hour >= 22:
-                    continue
-            if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
+            due = yoyaku_ji(d, area, rec, st.get(area), now)
+            if not due:
                 continue
             # 同じ日に同じ地域がもう入っていないか（記録が消えた時の二重よけ：その日の YouTube が2本あれば止める）
             if len(have) >= cap:
@@ -126,7 +135,7 @@ def main():
                 have.append(res["post"])
                 print(f"YouTube 予約 {d} {area} {due:%H:%M} {title_of(rec)}")
             except Exception as e:
-                st[area] = {"error": str(e)[:300]}
+                st[area] = {"error": str(e)[:300], "tries": (st.get(area) or {}).get("tries", 0) + 1}
                 print(f"!! YouTube 予約できない {d} {area}：{str(e)[:200]}")
         if st:
             os.makedirs(os.path.dirname(sp), exist_ok=True)
