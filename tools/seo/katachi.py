@@ -16,6 +16,8 @@ SEGS = ("hatsumode", "toshikoshi", "christmas", "hatsuuri", "nenmatsu", "kawaru"
 PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
 # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始の営業」
 EIGYO = re.compile(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず")
+NEN = False  # 12/22 夜の指摘：年始の営業時間だけが分かっている店（初売りも福袋も公式に無い）を「初売り・福袋です」「初売り：店名」の暦で出していた → 「年始の営業」と呼ぶ
+def nen(rv): return "年始の営業" in rv or (not re.search(r"\d", rv.get("初売り", "")) and not known(rv.get("福袋", "")))
 LBL = {"hatsumode": "初詣", "toshikoshi": "年越し・除夜の鐘", "christmas": "クリスマスの催し", "hatsuuri": "初売り・福袋", "nenmatsu": "年末年始のごみと役所", "kawaru": "変わる予定"}
 SITE = "TOWN NOTE" if os.path.basename(os.path.abspath(R)) == "links" else "LIFE NOTE"
 HOST = "https://kansai.townnote.app" if SITE == "TOWN NOTE" else "https://kanto.townnote.app"
@@ -117,6 +119,7 @@ def std(seg, rv, ac):
     elif seg == "hatsuuri":
         ryo_l = "福袋"
         h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")
+        if h and "休" in h and not re.search(r"\d{1,2}:\d\d|から|営業(?!時間)|セール|SALE|発売|販売|受取|受付", h): rv["ほかの店"] = h; h = ""  # 12/22 「業務スーパーは1/1〜3休業」が「いつ」に出ていた（ハーバーセンター）
         x = re.match(r"\s*(\d{1,2}/\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(3)) if x else (h, "")
         # 12/18 手本スレッドの確かめ：「1/3・4限定福袋受付」が日付 1/3・時間「・4限定福袋受付」になっていた → 日の並び（・4）は日付の側に、
@@ -168,6 +171,7 @@ def lead(seg, h1, pf, rows):
         c = re.sub(r"（[^）]*$", "", c).strip()
         return c if len(c) <= 32 else ""
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
+    if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
     if i_: s += f"{i_}します。" if i_.endswith("から営業") else f"日にちは{i_}。"
     if j_: s += f"時間は{j_}。"
@@ -196,7 +200,7 @@ def cal(seg, h1, pf, rows, url, path):
         # 12/17 夜 C-23：滋賀竜王の「12/5（予約の始まり）」が 2027/12/5 の暦になっていた → 初売りは1〜2月の日だけ。年が書いてあればその年
         x = [v for v in x if v[1] in (1, 2)]
         if not x: return ""
-        y, m, dd = x[0]; a = f"{y or 2027}{m:02d}{dd:02d}"; _w = "年始の営業" if EIGYO.search(d.get("福袋", "")) else "初売り"; lbl = f"{m}/{dd}の{_w}をカレンダーに入れる"; t = f"{_w}：{h1}"
+        y, m, dd = x[0]; a = f"{y or 2027}{m:02d}{dd:02d}"; _w = "年始の営業" if NEN or EIGYO.search(d.get("福袋", "")) else "初売り"; lbl = f"{m}/{dd}の{_w}をカレンダーに入れる"; t = f"{_w}：{h1}"
     else: return ""
     import datetime as dt
     b = (dt.date(int(a[:4]), int(a[4:6]), int(a[6:])) + dt.timedelta(days=1)).strftime("%Y%m%d")
@@ -208,7 +212,7 @@ def cal(seg, h1, pf, rows, url, path):
 def faq(seg, h1, rows):
     d = dict(rows); qa = []
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
-    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
+    if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if NEN or EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
     if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
     if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))
@@ -236,6 +240,7 @@ def fix(frag, seg, h1, pf, path):
         if not b: return frag, None
         rv = {un(k): un(v) for k, v in ROW.findall(b.group(1))}
     rv = {k: cl(v) for k, v in rv.items()}
+    global NEN; NEN = seg == "hatsuuri" and nen(rv)
     ac, has_faq = access(frag)
     if seg in PLACE:  # 駅・駐車場は上の表に出すので、下のアクセスの節は外す（同じ事を2回出さない）
         frag = re.sub(r'<h2[^>]*>アクセス</h2><div class="big">.*?</div>(?=<h2|<p class="dnote">)', "", frag, flags=re.S)
