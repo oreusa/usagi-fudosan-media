@@ -11,6 +11,12 @@
 "site": "notomatikyo.com",
 "tried": "2026-12-05"
 },
+"https://akashi-shizen.com/event/": {
+"desc": "明石市立少年自然の家",
+"img": "https://akashi-shizen.com/img/ホーム画像.jpg",
+"site": "明石市立少年自然の家",
+"tried": "2026-12-22"
+},
 "https://akashi-shizen.com/img/%E3%81%9F%E3%81%93%E3%81%9F%E3%81%93%E3%81%8F%E3%82%89%E3%81%B6-%E3%81%8A%E3%82%82%E3%81%A1%E3%81%A4%E3%81%8D-1.pdf": {
 "desc": "",
 "img": "",
@@ -92,6 +98,12 @@
 "img": "https://storage.googleapis.com/production-os-assets/assets/514a9425-eeaa-4c72-9fb8-e2f5f59561e9",
 "site": "ENLIGHTENMENT JAPAN",
 "tried": "2026-12-05"
+},
+"https://event.city.kobe.lg.jp/event/8joVTHlpXtFlM9Wd2lA5": {
+"desc": "あいな里山公園で毎年恒例のとんど焼。竹やわらと一緒にお正月飾りや書初めをお焚き上げし、無病息災・五穀豊穣を祈る行事です。兵庫県立神戸鈴蘭台高等学校和太鼓部による演奏や巨大筆を使った書き下ろしなどの力強いパフォーマンスも行われます。飲食の出店やクラフト体験、季節の野菜収穫もあり。",
+"img": "https://image.event-kobe.work/v2/main/public%2Fitems%2F8joVTHlpXtFlM9Wd2lA5%2Fimagemain%2F20260112%E3%81%A8%E3%82%93%E3%81%A9%E7%84%BC%E3%81%8D%20(174).JPG",
+"site": "おでかけKOBE | 神戸市イベントサイト",
+"tried": "2026-12-22"
 },
 "https://event.city.kobe.lg.jp/event/Y9iorrReb9qRS0mfr0R3": {
 "desc": "西神中央公園にて、とんど（左義長）まつりを開催します。とんど（左義長）の他、よさこい匠の演舞や、和太鼓の演奏も行われます。 ※焼却の注連飾り等は、点火時刻（10時）までにご持参ください。",
@@ -958,6 +970,12 @@
 "img": "",
 "site": "web-lib.city.yao.osaka.jp",
 "tried": "2026-12-13"
+},
+"https://website.hankyu-dept.co.jp/honten/h/valentine/": {
+"desc": "阪急バレンタインチョコレート博覧会2027は1月20日（水）～2月14日（日）まで開催！全館を彩る国内外約350ブランドのチョコレートが登場！",
+"img": "https://website.hankyu-dept.co.jp/honten/ogp.png",
+"site": "阪急百貨店",
+"tried": "2026-12-22"
 },
 "https://welcome-to-senshu.jp/event/293": {
 "desc": "和泉市が令和8年９月に、市制施行70周年を迎えたことを記念し、浮世絵、西洋美術と並ぶ美術館の顔の一つである、茶道具の名品による展覧会を開催いたします。「茶の湯の美」展とともに、「華麗なるやまと絵ー物語と旅ー」と題して、土佐光吉筆の重要...",
@@ -2105,6 +2123,10 @@
 "site": "箕面公園【公式サイト】 - 大阪府営箕面公園",
 "tried": "2026-12-05"
 },
+"https://www.mistore.jp/store/kyoto/event_calendar/sdc.html": {
+"err": "The read operation timed out",
+"tried": "2026-12-22"
+},
 "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html": {
 "err": "The read operation timed out",
 "tried": "2026-12-20"
@@ -2403,6 +2425,12 @@
 "desc": "",
 "img": "",
 "site": "shimogamo-jinja.or.jp",
+"tried": "2026-12-22"
+},
+"https://www.shintetsu.co.jp/odekake/event/event-6674/": {
+"desc": "",
+"img": "",
+"site": "神戸電鉄",
 "tried": "2026-12-22"
 },
 "https://www.shitennoji.or.jp/information/": {
@@ -2705,6 +2733,12 @@
 },
 "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/isonokamijingu/event/7chbzc6fa6/": {
 "desc": "前年にお世話になったお札・お守をお焚き上げする祭典 古神符焼納祭。石上神宮。天理市。山の辺・飛鳥・橿原・宇陀エリア。イベント・体験。奈良県観光公式サイト「あをによし なら旅ネット」(旧大和路アーカイブ)あおによし なら旅ネット。奈良大和路への旅に役立つ観光情報満載！伝統行事をはじめ、神社仏閣の秘宝・秘仏の特別公開などのイベント・体験、観光名所、観光モデルコース、ガイドツアー、宿泊温泉、グルメお土産などのおすすめ情報がご覧いただけます。",
+"img": "",
+"site": "奈良県観光[公式サイト] あをによし なら旅ネット",
+"tried": "2026-12-22"
+},
+"https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/sumisakajinja/event/c9a5bxcxdt/": {
+"desc": "秋祭りには、当社がかつては元上萩原天の森（現在の墨坂）に鎮座していたのを推古天皇が現在のところへ遷座したことから、元の社地から現在の社地までの1ｋｍの間を衣冠束帯、鎧、兜などを身につけた人達によってお渡りをする。 神符焼上祭(とんど)。墨坂神社。宇陀市。山の辺・飛鳥・橿原・宇陀エリア。イベント・体験。奈良県観光公式サイト「あをによし なら旅ネット」(旧大和路アーカイブ)あおによし なら旅ネット。奈良大和路への旅に役立つ観光情報満載！伝統行事をはじめ、神社仏閣の秘宝・秘仏の特別公開などのイベント・体験、観光名所、観光モデルコース、ガイドツアー、宿泊温泉、グルメお土産などのおすすめ情報がご覧いただ",
 "img": "",
 "site": "奈良県観光[公式サイト] あをによし なら旅ネット",
 "tried": "2026-12-22"

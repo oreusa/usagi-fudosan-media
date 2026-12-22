@@ -1597,5 +1597,29 @@
    "hankyu_choco"
   ],
   "auto": 1
+ },
+ "梅小路公園 梅まつり": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "てんま天神梅まつり 盆梅と刀剣展": {
+  "acc": [
+   "osakatemmangu.official"
+  ],
+  "auto": 1
+ },
+ "阪神のいちごとチョコフェス": {
+  "acc": [
+   "hanshin_dept"
+  ],
+  "auto": 1
+ },
+ "あべのハルカス近鉄本店 バレンタインショコラコレクション 2027": {
+  "acc": [
+   "kintetsu.abeno"
+  ],
+  "auto": 1
  }
 }
