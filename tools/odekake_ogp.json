@@ -281,6 +281,12 @@
 "err": "<urlopen error timed out>",
 "tried": "2026-12-05"
 },
+"https://hokkejimonzeki.or.jp/event/": {
+"desc": "",
+"img": "",
+"site": "法華寺公式ホームページ - 総国分尼寺 法華寺門跡",
+"tried": "2026-12-22"
+},
 "https://hoshinoresorts.com/nara-prison-museum/ja/": {
 "desc": "奈良監獄ミュージアム by 星野リゾート｜チケット要事前予約｜2026年4月開館。近鉄奈良駅からバスで20分。重要文化財を舞台に、デザインやアートを織り交ぜながら監獄を語り、日常を揺さぶる新たな視点を提供します。",
 "img": "https://hoshinoresorts.com/nara-prison-museum/wp-content/uploads/2026/03/kv_ogimage.jpg?ts=1796457659",
@@ -687,6 +693,18 @@
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
 },
+"https://narashikanko.or.jp/event/detail_10172.html": {
+"desc": "菅原道真公などをまつる日本最古の天満宮「菅原天満宮」では、毎年2月上旬～3月上旬にかけて盆梅展が開催されます。梅の花をこよなく愛したと伝わる道真公を偲んで開催される盆梅展では、約130品種・約300鉢を展示。丹精込めて育てられた古木や巨木、希少品…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0172/10172_3_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-22"
+},
+"https://narashikanko.or.jp/event/detail_10175.html": {
+"desc": "奈良時代の高僧・行基菩薩は、旧暦の2月2日に喜光寺で弟子達に看取られながら82歳で入寂したことから、毎年3月2日には行基菩薩を偲んで「行基會大祭（ぎょうきえたいさい）」が行われます。また、本山・薬師寺の修験咒師（しゅげんしゅし）本部による柴燈（…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0175/10175_4_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-22"
+},
 "https://narashikanko.or.jp/event/detail_10220.html": {
 "desc": "霊山寺では、年の変わり目である節分に、その年の当たり星をまつり、悪年の人は悪事や災難を免れるように、また善年の人はより一層よくなるように、厄除開運の法要が行われます。法要後は福豆の授与がされます。※状況により、内容が変更される場合があります…",
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0220/10220_1_l.jpg",
@@ -704,6 +722,12 @@
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0234/10234_2_l.png",
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
+},
+"https://narashikanko.or.jp/event/detail_10240.html": {
+"desc": "拝殿の前に青竹を立てしめ縄を張った一角を稲田に見立て、五穀豊穣、家内安全、子孫繁栄を祈願して狂言形式で行われます。神職が祝詞を奏上し、翁のお面をつけた田主役の氏子と、牛のお面をつけた子どもが、農耕作業の一連の動きをユーモラスに演じます。※状…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0240/10240_2_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-22"
 },
 "https://narashikanko.or.jp/event/detail_10267.html": {
 "desc": "奈良の冬を彩る灯りイベント「しあわせ回廊なら瑠璃絵」が2月8日～14日で開催されます。「奈良春日野国際フォーラム 甍～I・RA・KA～」で行われるオープニングセレモニーを皮切りに、春日大社・興福寺・東大寺の3つの社寺をはじめとする奈良公園一帯が、瑠璃…",
@@ -1192,6 +1216,12 @@
 "img": "https://www.aws-s.com/lightparks&nightsafari/lightparks/assets/ogp.jpg",
 "site": "アドベンチャーワールド",
 "tried": "2026-12-05"
+},
+"https://www.aws-s.info/pingu": {
+"desc": "",
+"img": "https://static.wixstatic.com/media/1e6e1a_3dc45a9ab4564f0c8dd60992528f1221~mv2.jpg/v1/fill/w_1821,h_1242,al_c/1e6e1a_3dc45a9ab4564f0c8dd60992528f1221~mv2.jpg",
+"site": "アドベンチャーワールド",
+"tried": "2026-12-22"
 },
 "https://www.biwahaku.jp/event/2027/02/2_10.html": {
 "desc": "毎月第3水曜日、小さな子どもと保護者の方を対象に、博物館の森の中でゆっくりと過ご...",
@@ -2104,6 +2134,12 @@
 "site": "jonangu.com",
 "tried": "2026-12-20"
 },
+"https://www.jr-odekake.net/navi/kyoto-150th-30th/assets/pdf/261125_kyoto_zutto_project.pdf": {
+"desc": "",
+"img": "",
+"site": "jr-odekake.net",
+"tried": "2026-12-22"
+},
 "https://www.kaiyukan.com/": {
 "desc": "大阪にある世界最大級の水族館「海遊館」。大きなジンベエザメたちが悠々と泳ぐ巨大な水槽や、自然を体感するエリアなどで、たくさんの感動に出会えます。ダイナミックな太平洋をめぐる旅へ出かけましょう。",
 "img": "",
@@ -2309,6 +2345,12 @@
 "img": "",
 "site": "くろ谷 金戒光明寺 特別夜間拝観",
 "tried": "2026-12-05"
+},
+"https://www.kyohaku.go.jp/jp/assets/press/2027_hina_press.pdf": {
+"desc": "",
+"img": "",
+"site": "kyohaku.go.jp",
+"tried": "2026-12-22"
 },
 "https://www.kyohaku.go.jp/jp/exhibitions/feature/b/2027_hina/": {
 "desc": "京都国立博物館の公式ウェブサイトです。京博の展示・イベント情報やご利用案内、ご自宅で楽しめるコンテンツ等を紹介しています。",
@@ -2871,6 +2913,24 @@
 "img": "",
 "site": "uda-kankou.jp",
 "tried": "2026-12-05"
+},
+"https://www.ueyamakogen-eco.net/events/2471/": {
+"desc": "当地域は豪雪地帯で日常的に雪上を歩くことが多いです。最近では、除雪体制も整い雪体験も少なくなりました。雪国ならではの「雪上探索～ハイキング」を計画しました。「かんじき」「スノーシュー」を履いて、鳴滝をめざし冬季の自然体験をします。",
+"img": "https://www.ueyamakogen-eco.net/wp/wp-content/uploads/2026/01/narutaki-048-thumb-240x240-553-1.jpg",
+"site": "上山高原エコミュージアム",
+"tried": "2026-12-22"
+},
+"https://www.ueyamakogen-eco.net/events/2472/": {
+"desc": "■かまくら体験・お餅、ぜんざいなどの食体験！■そり遊び＆親子競争■雪上で体力勝負！・・・午後１時半頃から・参加費：１種目100円 上位には賞品有り！・親子そり競走、ストラックアウトゲーム■あったか～いぜん...",
+"img": "https://www.ueyamakogen-eco.net/wp/wp-content/uploads/2024/12/IMG_7948.jpg",
+"site": "上山高原エコミュージアム",
+"tried": "2026-12-22"
+},
+"https://www.ueyamakogen-eco.net/events/2476/": {
+"desc": "「かんじき」をはいて自然観察をしませんか。そこは動物たちの楽園でテン、イタチ、ウサギ、イノシシ、タヌキ等々多くの動物たちが自由自在に歩き回っています。また、冬でも活動する虫がいて、何種類かの小さな昆虫を観察することもできます。",
+"img": "https://www.ueyamakogen-eco.net/wp/wp-content/uploads/2026/01/kannjiki1-thumb-240x240-559.jpg",
+"site": "上山高原エコミュージアム",
+"tried": "2026-12-22"
 },
 "https://www.umeda-gospel.com/": {
 "desc": "阪急電鉄が主催する音楽イベント｢梅田ゴスペルフェスティバル｣の公式サイトです。",
