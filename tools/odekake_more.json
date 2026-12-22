@@ -4568,6 +4568,48 @@
    "note": "休み：1/2以降は土日祝のみ、1/1休み。開催日を公式カレンダーで確認。",
    "day": "2026-11-28",
    "src": "https://www.wakayama-kanko.or.jp/events/detail_2990.html"
+  },
+  "宝塚西谷の森公園 初日の出登山": {
+   "time": "6:15に集合",
+   "note": "公園の展望台まで登って、初日の出を見ます。下山後に、温かい缶入りのおしるこかコーンスープをもらえます。予約はいりません。小学生以下は保護者と一緒に。荒れた天気の時は中止で、開くかどうかは12/27に公園の公式ページで発表されます。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "参加無料"
+  },
+  "宝塚西谷の森公園 森で短歌を楽しもう": {
+   "time": "13:30〜15:00",
+   "note": "持ち寄った短歌を発表し、講評と短歌の話を聞きます。定員は10人で、筆記用具を持って行きます。申し込みは公園へ電話かメール、FAXで、先着順です。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "500円"
+  },
+  "宝塚西谷の森公園 凧作りと凧あげ": {
+   "time": "10:00〜12:00",
+   "note": "ビニール袋と丸い棒で凧を作り、その場で空にあげます。定員は10人です。小学生以下は保護者と一緒に申し込みます。申し込みは公園へ電話かメール、FAXで、先着順です。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "300円"
+  },
+  "宝塚西谷の森公園 火起こし体験と焼きマシュマロ": {
+   "time": "10:00〜12:00",
+   "note": "専用の道具で火起こしを体験し、その火でマシュマロを焼いて食べます。定員は30人です。小学生以下は保護者と一緒に申し込みます。申し込みは公園へ電話かメール、FAXで、先着順です。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "300円"
+  },
+  "宝塚西谷の森公園 蜜蝋でろうそく作り": {
+   "time": "10:00〜12:00",
+   "note": "湯せんで溶かした蜜蝋から、自分だけのろうそくを作ります。小学1年生から参加でき、定員は10人です。小学生は保護者と一緒に申し込みます。申し込みは公園へ電話かメール、FAXで、先着順です。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "200円"
+  },
+  "宝塚西谷の森公園 里山アイディア料理": {
+   "time": "10:00〜13:00",
+   "note": "五平餅と豚汁をみんなで作ります。3歳から参加でき、定員は25人です。会場は公園の西の谷にある農舎で、エプロン・三角巾・タオル・マスクを持って行きます。小学生以下は保護者と一緒に申し込みます。申し込みは公園へ電話かメール、FAXで、先着順です。",
+   "src": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf",
+   "day": "2026-12-23",
+   "price": "3歳以上500円"
   }
  }
 }

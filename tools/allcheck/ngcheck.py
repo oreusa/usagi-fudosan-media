@@ -112,6 +112,15 @@ if _aspf:
 # 11/9 おでかけ「高照らすみやこ」が名前違いで2枚あった（リンク点検では見つかっていたのに残った）
 # → 1つのページで、同じURLのカードが2枚以上ある物は赤にする（合同の催しは OK_SAME に足す）。
 OK_SAME = {"https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka1300.or.jp/news130.html", "https://www.city.higashiomi.shiga.jp/"}  # 12/20 東近江市の冬休み体験2つ（鏡の鋳造・勾玉）は別の催しで、市の表紙だけを出典にしていた（12/20 まで）
+
+
+
+def hi_chigai(t, u, n):
+    """1枚の予定表（公園の1月の講座など）に並ぶ1日だけの催しで、日も名前も全部違う時だけ True（別の催し）。期間のある物が1つでも混ざれば今まで通り赤"""
+    c = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(u) + r'".*?<div class="t">([^<]*)', t)
+    return len(c) == n and all(a == b for a, b, _ in c) and len({a for a, _, _ in c}) == n and len({x for _, _, x in c}) == n
+
+
 for f in [os.path.join(root, "index.html")] + sorted(glob.glob(os.path.join(root, "illumination*.html"))) + sorted(glob.glob(os.path.join(root, "koyo*.html"))):
     if not os.path.exists(f):
         continue
@@ -122,7 +131,7 @@ for f in [os.path.join(root, "index.html")] + sorted(glob.glob(os.path.join(root
         if n > 1:
             bad.append(f"{os.path.relpath(f, root)}：同じ名所が{n}枚：{u}")
     for u, n in __import__("collections").Counter(hs).items():
-        if n > 1 and u not in OK_SAME:
+        if n > 1 and u not in OK_SAME and not hi_chigai(_t, u, n):
             bad.append(f"{os.path.relpath(f, root)}：同じ催しが{n}枚：{u}")
 # 11/10 オーナー「ライトのとこおかしい」: /sagasu の .mo（あと◯の街ボタン）が昼/夜ボタンの月(.mo)と同じ名前で、ボタンが二重に見えた
 # → menu.js を読むページで、昼/夜ボタンの中の名前（su/mo/kn/sp）をページ側の <style> で使っていたら赤にする。
