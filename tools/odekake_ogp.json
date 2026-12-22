@@ -121,6 +121,12 @@
 "site": "おでかけKOBE | 神戸市イベントサイト",
 "tried": "2026-12-22"
 },
+"https://event.city.kobe.lg.jp/event/I39Kb9hGkrk1m63HWxAz": {
+"desc": "幼稚園から高校まで幅広い年齢の子供たちによる、夢や願いがいっぱいの絵画や立体作品等を展示します。(特別支援学校は各校HPへ掲載）",
+"img": "https://image.event-kobe.work/v2/main/public%2Fitems%2FI39Kb9hGkrk1m63HWxAz%2Fimagemain%2F%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%A1%E3%82%A4%E3%83%B3.jpg",
+"site": "おでかけKOBE | 神戸市イベントサイト",
+"tried": "2026-12-22"
+},
 "https://event.city.kobe.lg.jp/event/Y9iorrReb9qRS0mfr0R3": {
 "desc": "西神中央公園にて、とんど（左義長）まつりを開催します。とんど（左義長）の他、よさこい匠の演舞や、和太鼓の演奏も行われます。 ※焼却の注連飾り等は、点火時刻（10時）までにご持参ください。",
 "img": "https://image.event-kobe.work/v2/main/public%2Fitems%2FY9iorrReb9qRS0mfr0R3%2Fimagemain%2Ftondo2.JPG",
@@ -383,9 +389,33 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-06"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=15848": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15848-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=15849": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/15849-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15853": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15853-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15856": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15856-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15858": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15858-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-22"
 },
@@ -537,6 +567,12 @@
 "site": "神戸市観光園芸協会 | 味覚狩り、貸農園の情報をお届けします",
 "tried": "2026-12-22"
 },
+"https://kobe-sizennoie.com/event/2027-1-23%E5%9C%9F-%E7%A5%9E%E6%88%B8%E5%B8%82%E7%AB%8B%E8%87%AA%E7%84%B6%E3%81%AE%E5%AE%B6-%E5%86%AC%E3%81%BE%E3%81%A4%E3%82%8A%E9%96%8B%E5%82%AC/": {
+"desc": "⛄️❄️ 神戸市立自然の家 冬まつり開催！！ &#x2 | 神戸市立自然の家では、子どもから大人まで誰しもが持つ無限に広がる『そうぞう』の楽しさを再発見できるワクワクする様々なイベントを用意しております。",
+"img": "https://kobe-sizennoie.com/wp-content/uploads/2026/11/6da0491d703b4f5e2bb96d3f9cde885f-pdf.jpg",
+"site": "神戸市立自然の家『そうぞうのすみか』 | 「そうぞうのすみか",
+"tried": "2026-12-22"
+},
 "https://kobemerikenxmas.com/": {
 "desc": "神戸メリケンクリスマスは異国情緒漂う神戸・メリケンパークを舞台に光と音が織りなす特別なクリスマス体験を届けるイベントです。ドローンショー、フード＆ダイニングエリアを中心にツリーやイルミネーション、ステージコンテンツで皆様をお待ちしております。",
 "img": "https://kobemerikenxmas.com/img/ogp2026.jpg",
@@ -587,6 +623,12 @@
 },
 "https://mikuriyajinja.or.jp/2026/12/18/令和９年%E3%80%80焚き上げ神事・厄除祭のお知らせ/": {
 "err": "'ascii' codec can't encode characters in position 16-19: ordinal not in range(12",
+"tried": "2026-12-22"
+},
+"https://misaki-park.com/img/2026event.pdf": {
+"desc": "",
+"img": "",
+"site": "misaki-park.com",
 "tried": "2026-12-22"
 },
 "https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/": {
@@ -1346,6 +1388,12 @@
 "site": "city.daito.lg.jp",
 "tried": "2026-12-20"
 },
+"https://www.city.daito.lg.jp/soshiki/56/73694.html": {
+"desc": "",
+"img": "",
+"site": "city.daito.lg.jp",
+"tried": "2026-12-22"
+},
 "https://www.city.fukuchiyama.lg.jp/soshiki/30/18343.html": {
 "desc": "福知山市のオフィシャルホームページ",
 "img": "https://www.city.fukuchiyama.lg.jp/img/ogp.jpg",
@@ -1369,6 +1417,12 @@
 "img": "",
 "site": "東近江市ホームページ",
 "tried": "2026-12-13"
+},
+"https://www.city.higashiomi.shiga.jp/machizukuri_kankyou/kankyouhozen/1003853/1003877/1010547.html": {
+"desc": "東近江市ホームページ",
+"img": "",
+"site": "東近江市ホームページ",
+"tried": "2026-12-22"
 },
 "https://www.city.higashiosaka.lg.jp/0000045333.html": {
 "desc": "",
@@ -1654,6 +1708,12 @@
 "site": "京都市情報館",
 "tried": "2026-12-22"
 },
+"https://www.city.nagahama.lg.jp/section/kwbc/topbotom.html": {
+"desc": "",
+"img": "",
+"site": "city.nagahama.lg.jp",
+"tried": "2026-12-22"
+},
 "https://www.city.nara.lg.jp/site/shimindayori/280118.html": {
 "desc": "",
 "img": "https://www.city.nara.lg.jp/img/ogp-nara.png",
@@ -1866,11 +1926,23 @@
 "site": "道明寺天満宮",
 "tried": "2026-12-22"
 },
+"https://www.eco-hyogo.jp/events/r901program/": {
+"desc": "",
+"img": "",
+"site": "eco-hyogo.jp",
+"tried": "2026-12-22"
+},
 "https://www.eco-hyogo.jp/files/9317/9333/6577/R9_123.pdf": {
 "desc": "",
 "img": "",
 "site": "eco-hyogo.jp",
 "tried": "2026-12-20"
+},
+"https://www.eco-hyogo.jp/news/r9123/": {
+"desc": "",
+"img": "",
+"site": "eco-hyogo.jp",
+"tried": "2026-12-22"
 },
 "https://www.eikando.or.jp/lp/2026/index.html": {
 "desc": "浄土宗西山禅林寺派総本山永観堂禅林寺 秋の永観堂 特別寺宝展 11月11日から12月6日 京都 紅葉も見どころ 夜もライトアップで見学できます。",
@@ -2382,6 +2454,12 @@
 "site": "kyoto-artbox.jp",
 "tried": "2026-12-05"
 },
+"https://www.kyoto-gekijo.com/performance/2027-ohisabunshiti/": {
+"desc": "JR京都駅直結の京都駅ビル内に位置する京都劇場。客席数941席の劇場にて演劇・コンサートなどのライブエンターテインメントをお届けします。",
+"img": "https://www.kyoto-station-building.co.jp/app/themes/kyoto-theater/common/images/ogp.jpg",
+"site": "京都劇場",
+"tried": "2026-12-22"
+},
 "https://www.kyoto-kankou.or.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mzg1NzAsInB1ciI6ImJsb2JfaWQifX0=--397e7cc41940b4193b458ec691899f40a63f5cb5/%E7%B4%85%E8%91%89%E3%81%A0%E3%82%88%E3%82%8A.pdf": {
 "err": "HTTP Error 404: Not Found",
 "tried": "2026-12-11"
@@ -2409,6 +2487,12 @@
 "img": "",
 "site": "ニデック京都タワー【公式】",
 "tried": "2026-12-05"
+},
+"https://www.kyotoconcerthall.org/perc_fes2027/": {
+"desc": "YouTube登録者26万人を超える人気打楽器奏者・嶋崎雄斗＆仲間たちを迎え、0歳から楽しめる参加型コンサートを開催します。",
+"img": "https://www.kyotoconcerthall.org/perc_fes2027/assets/img/ogp.jpg",
+"site": "kyotoconcerthall.org",
+"tried": "2026-12-22"
 },
 "https://www.library.pref.nara.jp/event/4960": {
 "desc": "奈良県立図書情報館では、おもに高校時代の教科科目から、今につながるテーマをピックアップして、もう一度学ぶ「図書館学校」を開講します。開校にあたり当館館長、千田稔による開校記念講座を開催します。 ※このページで申込できるのは、【開校記念講座】のみです。 また、令和8年度第3期は、1月13日開催予定の千田館長の開校記念講座に続いて、4名の講師が各科目（3回）の授業を行います。各科目の詳細は下記のリンク先をご覧下さい（各科目ごとの申し込みとなります。） ・国語Ⅰ「『雨月物語』をよむ」",
@@ -2702,6 +2786,24 @@
 "site": "大阪府",
 "tried": "2026-12-05"
 },
+"https://www.pref.osaka.lg.jp/o180010/kyoikusomu/news/296-8.html": {
+"desc": "",
+"img": "",
+"site": "大阪府",
+"tried": "2026-12-22"
+},
+"https://www.pref.shiga.lg.jp/documents/20515/5623599.pdf": {
+"desc": "",
+"img": "",
+"site": "pref.shiga.lg.jp",
+"tried": "2026-12-22"
+},
+"https://www.pref.shiga.lg.jp/documents/20515/5623600.pdf": {
+"desc": "",
+"img": "",
+"site": "pref.shiga.lg.jp",
+"tried": "2026-12-22"
+},
 "https://www.pref.shiga.lg.jp/sc00/press-release/33343.html": {
 "desc": "",
 "img": "",
@@ -2719,6 +2821,12 @@
 "img": "",
 "site": "premiumoutlets.co.jp",
 "tried": "2026-12-20"
+},
+"https://www.rokkosan-katsuyo.com/info/27huyu/": {
+"desc": "2027年1月17日（日）に「2027年まちっ子の森・冬の自然体験会」を開催します。これまで恒例で「冬の六甲山子どもパークレンジャー」として神戸県民センターの補助金を得て継続していましたが、今回は自主開催に切り替えました。参加費は1,000円に増額するなど一部変更しますが、従来通りの運営をしますのでご了承ください。六甲山ビジターセンターで１０：００開始、１４：３０解散です。野外活動は当会が管理している「まちっ子の森」で「二つ池」などを探索します。 ◎ ◎20",
+"img": "https://www.rokkosan-katsuyo.com/wp-content/uploads/2026/12/dee44c3d67790f77368defcf2d6b782d.jpg",
+"site": "六甲山を活用する会",
+"tried": "2026-12-22"
 },
 "https://www.rokkosan.com/": {
 "desc": "神戸・六甲山公式おでかけサイトは、豊かな自然の中で楽しむアウトドア（BBQ、アスレチック）やアート、自然・夜景鑑賞、ツアー、体験などざまざまなイベント・プランをご用意しています。また、六甲山でしか味わえないグルメや限定グッズなどおでかけ・観光の際に欲しい情報を紹介します！",
@@ -2839,6 +2947,12 @@
 "img": "https://www.skybldg.co.jp/event/xmas/asset/img/ogp.png",
 "site": "【公式】梅田スカイビル・空中庭園展望台",
 "tried": "2026-12-05"
+},
+"https://www.spamalot.jp/schedule.html": {
+"desc": "伝説のコメディ・ミュージカル、2027年1月再演決定！",
+"img": "https://www.spamalot.jp/img_common/fbimg2026a.png",
+"site": "spamalot.jp",
+"tried": "2026-12-22"
 },
 "https://www.superblue.com/": {
 "desc": "Explore immersive art by world-renowned artists at Superblue Miami. Discover awe-inspiring art experiences and book your visit.",
@@ -3062,6 +3176,12 @@
 "desc": "&nbsp;２０２１年は完全予約制となります。",
 "img": "",
 "site": "watanabemarihime.com",
+"tried": "2026-12-22"
+},
+"https://www.wbsj-shiga.jp/tanchoukailist/%E4%B8%8B%E7%89%A9%E6%8E%A2%E9%B3%A5%E4%BC%9A-69/": {
+"desc": "",
+"img": "",
+"site": "wbsj-shiga.jp",
 "tried": "2026-12-22"
 },
 "https://www.westjr.co.jp/press/article/2026/09/18/items/260918_00_press_hikarinogensouressya.pdf": {
