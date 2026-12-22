@@ -79,7 +79,7 @@ ITEMS = [
  ("兵庫","明石海峡大橋ライトアップ","神戸市垂水区〜淡路市｜明石海峡大橋","2026-11-02",None,True,"https://www.jb-honshi.co.jp/customer_index/kanko_event/lightup/lightup-akashi.html",None),
  ("兵庫","神戸ガス燈通りのイルミネーション","神戸市中央区｜神戸ハーバーランド","2026-11-02",None,True,"https://harborland.co.jp/",None),
  ("兵庫","神戸旧居留地イルミネーション","神戸市中央区｜旧居留地 明石町筋","2026-10-02","2027-02-28",True,"https://www.city.kobe.lg.jp/a30028/shise/kekaku/jutakutoshikyoku/scene/11_night/38_kyoryuchi.html",None),
- ("兵庫","つかしん ウィンターイルミネーション","尼崎市｜グンゼタウンセンター つかしん カリヨンガーデン",None,None,True,"https://www.tsukashin.com/","11/8〜1/12"),
+ ("兵庫","つかしん ウィンターイルミネーション","尼崎市｜グンゼタウンセンター つかしん カリヨンガーデン","2026-11-28","2027-01-11",True,"https://www.tsukashin.com/event/item_eventnews.jsp?id=620",None),
  ("兵庫","SOL's Christmas","神戸市中央区｜神戸国際会館 そらガーデン","2026-11-19","2026-12-25",True,"https://www.kobe-sol.jp/","11/20〜12/25"),
  ("兵庫","神戸メリケンクリスマス","神戸市中央区｜神戸メリケンパーク","2026-12-19","2026-12-25",True,"https://kobemerikenxmas.com/",None),
  ("奈良","たかのはらイルミネーション","奈良市｜高の原駅前大階段〜ふれあい橋〜すずらん館","2026-12-11","2027-02-14",True,"https://takanohara-nigiwai.jp/event/%E3%81%9F%E3%81%8B%E3%81%AE%E3%81%AF%E3%82%89%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B326-27/","12/5〜2/14"),
