@@ -66,7 +66,7 @@ def area(pl):
     """住所から X の頭の「市・町」を作る（例：豊中市本町1-13 → 豊中・本町）。施設名だけの時は施設名。"""
     s = re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)\s*", "", pl or "")
     m = re.match(r"(.+?市)(.+?区)?(.+?(町|丁目|通|条))?", s)
-    if not m:
+    if not m or re.match(r".+?市役所", s):  # 「京都市役所…」を「京都・役所…」と切っていた（12/22）
         return (s.split()[0] if s.split() else "")[:14]
     city = m.group(1)
     if city in ("大阪市", "京都市", "神戸市", "堺市") and m.group(2):
@@ -154,12 +154,24 @@ def free_time(now, rows):
     return None
 
 
+def totonoe(pl, pt):
+    """場所と一言を投稿の文に使える形に直す。12/21「大阪市・【針中野駅から徒歩1分に…」「の好立地。」が出た"""
+    pl = re.sub(r"[【】\[\]■◆●★☆]", "", pl or "").strip()
+    pl = re.sub(r"^((?:大阪|京都|神戸|堺)市)・(?=\S+駅)", r"\1 ", pl)
+    pt = re.sub(r"[【】■◆●★☆]", "", pt or "").strip()
+    pt = "・".join(w for w in pt.split("・") if not re.search(r"新店予定|出店予定|オープン予定", w))
+    if re.match(r"^(の|を|が|に|は|で|と|へ|も|や|から|まで|して|した|、|，|・|）|\))(?!もの|んぶ)", pt):
+        pt = ""  # 文の途中から切れた一言は使わない
+    return pl, pt
+
+
 def texts(x, n_slot, mmdd):
     md_s, md_l = md(x["d"])
     today_open = x["d"] == datetime.now(JST).strftime("%Y-%m-%d")
     pl = (x.get("pl") or "").strip()
     pt = re.sub(r"\s+", " ", (x.get("pt") or "").strip()).replace("！", "。").replace("!", "。")
     pt = pt.split("。")[0].strip()
+    pl, pt = totonoe(pl, pt)
     if len(pt) > 40 or x["n"] in pt or "「" in pt:
         pt = ""  # 発表の題をそのまま使うと長い・店名の繰り返しになる → 書かない（事実は返信のリンク先にある）
     tm = (x.get("tm") or "").strip()
@@ -168,7 +180,7 @@ def texts(x, n_slot, mmdd):
     q = "開いたら、何を頼んでみたいですか？" if FOOD.search(x["n"] + pt) else "開いたら、行ってみたいですか？"
     a = area(pl)
     city_tag = re.sub(r"[・\s].*$", "", a)
-    if city_tag.endswith("区") or not city_tag:
+    if city_tag.endswith(("区", "市役所")) or not city_tag:
         city_tag = x["p"]
     when = "きょう" + md_s if today_open else md_s
     xl = [f"{a}に「{x['n']}」が{when}{verb}"]
@@ -195,7 +207,7 @@ def card(x, name):
     nm = x["n"]
     a, _, b = nm.partition(" ")
     head = (a + "<br>" + b) if b and len(a) <= 16 else nm
-    spec = [{"name": name, "en": "NEW OPEN", "head": head, "big": md_s.split("（")[0], "unit": "オープン", "cap": (x.get("pl") or "")[:30], "skin": "pop"}]
+    spec = [{"name": name, "en": "NEW OPEN", "head": head, "big": md_s.split("（")[0], "unit": "オープン", "cap": totonoe(x.get("pl"), "")[0][:30], "skin": "pop"}]
     out = tempfile.mkdtemp()
     sp = os.path.join(out, "spec.json")
     with open(sp, "w", encoding="utf-8") as f:
