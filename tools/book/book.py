@@ -18,6 +18,9 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+if __name__ == "__main__":  # 予約の前に main の最新を取り込む（二重の起動の時、前の回の記録を見るため）
+    from saishin import saishin
+    saishin()
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate  # noqa: E402
