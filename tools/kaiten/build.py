@@ -55,8 +55,12 @@ def mclean(v):
         keep = [s for c in _cl for s in re.split(r"[・／]", c) if s.strip() and not _MEMO.search(s)]
         if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
     return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def tmclean(v):
+    # 12/23 営業時間の欄に「内は時間を気にせず…」「や費用」「未発表」（文の切れ端・中身なし）が出ていた → 時刻か「〇〇に準ずる」が無ければ欄ごと出さない
+    if not isinstance(v, str) or re.search(r"\d|[一二三四五六七八九十]時|終日|^[^にのは].*準(?:ずる|じ)", v): return v
+    return ""
 def mclean_all(o):
-    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, dict): return {k: (tmclean(mclean_all(x)) if k == "tm" else mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
     if isinstance(o, list): return [mclean_all(x) for x in o]
     return mclean(o)
 items = mclean_all(json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"])
