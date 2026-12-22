@@ -86,10 +86,10 @@ function calc(){{var k=ci.value,r=$("res");$("al").textContent=LB[ty][0];ar.plac
 var x=D[k],a=parseFloat(ar.value),nm=k.split("|")[1],est,u;if(!(a>0))a=LB[ty][3];
 if(ty==="m"){{est=x.m*a;u=["1㎡あたりの目安 "+x.m+"万円（中古マンション）","住宅地の平均 1㎡ "+x.l+"万円（地価公示）"];$("rh").textContent="目安の幅（駅からの近さ・築年・階で上下します）"}}
 else{{est=x.l*a;u=["住宅地の平均 1㎡ "+x.l+"万円（地価公示）"];$("rh").textContent=ty==="k"?"土地の分の目安（建物の分は築年で変わるので、下のAI査定で確かめられます）":"目安の幅（形・道路・駅からの近さで上下します）"}}
-$("rl").textContent=nm+"の"+LB[ty][2]+"（"+Math.round(a)+"㎡）";
+$("rl").textContent=nm+"の"+LB[ty][2]+"（"+Math.round(a*100)/100+"㎡）";
 $("rb").innerHTML=yen(est*0.8)+"〜"+yen(est*1.2);
 $("ru").innerHTML=u.map(function(s){{return"<li>"+s+"</li>"}}).join("");
-$("hito").href="/moushikomi?lite=1&want="+encodeURIComponent("査定してほしい")+"&machi="+x.id+"&memo="+encodeURIComponent(nm+"・"+LB[ty][2]+"・"+Math.round(a)+"㎡・目安"+man(est*0.8)+"〜"+yen(est*1.2)+"");
+$("hito").href="/moushikomi?lite=1&want="+encodeURIComponent("査定してほしい")+"&machi="+x.id+"&memo="+encodeURIComponent(nm+"・"+LB[ty][2]+"・"+Math.round(a*100)/100+"㎡・目安"+yen(est*0.8)+"〜"+yen(est*1.2)+"");
 var first=r.style.display!=="block";r.style.display="block";if(first&&window.__ikU)setTimeout(function(){{r.scrollIntoView({{behavior:"smooth",block:"center"}})}},60);c("いくら｜出した｜"+ty+"｜"+nm)}}
 $("ty").addEventListener("click",function(e){{var b=e.target.closest("button");if(!b)return;ty=b.dataset.v;[].forEach.call($("ty").children,function(x){{x.setAttribute("aria-pressed",x===b)}});calc()}});
 ci.addEventListener("change",function(){{window.__ikU=1;calc()}});ar.addEventListener("input",calc);
