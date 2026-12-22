@@ -1771,5 +1771,71 @@
    "ocmfa_since1936"
   ],
   "auto": 1
+ },
+ "伊庭内湖ヨシ刈り": {
+  "acc": [
+   "higashiomi_city_official"
+  ],
+  "auto": 1
+ },
+ "湖北野鳥センター 冬の湖上観察会": {
+  "acc": [
+   "kohokuwbc"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 三時知恩寺（旧入江御所）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 鹿王院": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 東向観音寺": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 霊鑑寺（旧谷の御所）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "みんなのパーカッションフェスティバル": {
+  "acc": [
+   "ichi_____cafe"
+  ],
+  "auto": 1
+ },
+ "前進座「お久文七恋元結」京都公演": {
+  "acc": [
+   "kyoto_station_building"
+  ],
+  "auto": 1
+ },
+ "神戸市立自然の家 冬まつり": {
+  "acc": [
+   "sozonosumika"
+  ],
+  "auto": 1
+ },
+ "歴史発掘おおさか2026": {
+  "acc": [
+   "yayoihaku"
+  ],
+  "auto": 1
+ },
+ "ミュージカル「SPAMALOT」大阪公演": {
+  "acc": [
+   "spamalot_jp"
+  ],
+  "auto": 1
  }
 }
