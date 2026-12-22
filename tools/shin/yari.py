@@ -272,8 +272,9 @@ def three(b, js):
     b = re.sub(r'(<form class="mf" id="mf"[^>]*>)', lambda m: m.group(1) + F + D + q3 + B + C + more, b, count=1)
     js = js.replace('if(!d.name){er.textContent="お名前を書いてください";return}', 'if(!d.name)d.name="お名前なし";')
     # 12/17 燈の夜の回：かんたん相談で「必須は3つ（場所・お名前・…）」「お名前 必須・名字だけでOK」と出るのに、お名前は「ほかにも書く（任意）」の中にたたまれていた。
-    # 1画面目3つ（11/23 の決め）のまま、言葉を本当の形（お名前は任意）にそろえる。
-    for _a, _b in (('必須は3つだけ（場所・お名前・メールか電話）。お名前は名字だけで大丈夫です。', '書くのは3つだけ（ご用件・場所・メールか電話）。お名前は任意です。'),
+    # 言葉を本当の形（お名前は任意）にそろえる。12/23 関東の写しに入っておらず「必須は3つ」のままだった＋用件をたたむ形では番号が 2 から始まっていた → 見えている順に振り直す。
+    for _a, _b in (('if(l)l.innerHTML="必須は3つだけ（場所・お名前・メールか電話）。お名前は名字だけで大丈夫です。',
+                    '[].slice.call(f.querySelectorAll(".fl>i")).filter(function(x){return x.offsetParent}).forEach(function(x,k){x.textContent=k+1});if(l)l.innerHTML="書くのは2つだけ（お家の場所・メールか電話）。お名前は任意です。'),
                    ('お名前<em>必須・名字だけでOK</em>', 'お名前<em>任意・名字だけでOK</em>')):
         b = b.replace(_a, _b); js = js.replace(_a, _b)
     m = re.search(r'<p class="s3m">.*?</p>', b, re.S)  # 「1社に決めていない窓口」の説明は、3問の後ろ（送るボタンの上）へ
