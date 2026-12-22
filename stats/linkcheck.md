@@ -1,12 +1,13 @@
-# リンクの確かめ（2026-12-22 10:03 JST・2778件・HPの全ページ）
+# リンクの確かめ（2026-12-22 10:21 JST・2777件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／6・紅葉 8／1・イルミ 83／8・初もうで 30／1・おでかけ 1062／17・ほか 751／32
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 83／8・初もうで 30／1・おでかけ 1062／24・ほか 749／30
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 第16回 大和な雛まつり（links/index.html）URLError https://www.yk-kankou.jp/eventDetail29.html
 - ✗ [おでかけ] 第66回 大和郡山お城まつり（links/index.html）URLError https://www.yk-kankou.jp/event/blog.html
+- ✗ [おでかけ] さくらであい館 でんしゃまつり（links/index.html）503 https://www.yodogawa-park.jp/topic/densyamaturi_20270130-31/
 - ✗ [おでかけ] 六甲山アスレチックパーク GREENIA「Chibidoland」（links/index.html）URLError https://www.rokkosan.com/greenia/pickup/special/6031/
 - ✗ [おでかけ] 六甲山スノーパーク 冬季営業（links/index.html）URLError https://www.rokkosan.com/ski/information/
 - ✗ [おでかけ] ソリごたつ・スノーボウリング（links/index.html）URLError https://www.rokkosan.com/
@@ -14,6 +15,12 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1035e8e6.html）URLError https://hakubutu.wakayama.jp/exhibit/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）URLError https://www.tsurumi-ryokuchi.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/24fad350.html）URLError https://www.kiboupark-shiga.or.jp/
+- ✗ [おでかけ] アーバンホテル三木1.6km・★4.12・7,000円〜（links/o/3af98fde.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=158721
+- ✗ [おでかけ] ホテルルートイン大阪高石-羽衣駅前-0.7km・★4.13・5,250円〜（links/o/3fbd78a5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=166943
+- ✗ [おでかけ] 大阪国際ユースホステル1.4km・★4.0・4,300円〜（links/o/3fbd78a5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=44280
+- ✗ [おでかけ] Hotel 侑楽 京八坂0.2km・★4.67・18,700円〜（links/o/4084e78c.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=184553
+- ✗ [おでかけ] JWマリオット・ホテル奈良2.5km・★4.26・15,328円〜（links/o/40b79edc.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=178614
+- ✗ [おでかけ] Guest House Aoi Nakamoto0.7km・★4.84・2,80（links/o/45b612d2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=162958
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/61a83072.html）URLError https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6b78725c.html）URLError https://rokkomeetsart.jp/hikarinomori/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
@@ -29,19 +36,17 @@
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）URLError https://www.big-wood.co.jp/info/6801/
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
-- ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
-- ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
-- ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/cb3391.html）URLError https://www.spaworld.co.jp/event/spaworld-gokuraku-christmas-2026/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
+- ✗ [ほか] Yahoo!で見る ↗（links/shin/_old/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
+- ✗ [ほか] Yahoo!で見る ↗（links/shin/_old/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] Yahoo!で見る ↗（links/shin/_old/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
+- ✗ [ほか] Yahoo!で見る ↗（links/shin/_old/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] Yahoo!で見る ↗（links/shin/_old/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
+- ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/shin/_old/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/8a3d2f.html）URLError https://honganjifoundation.org/jouen/event/event-allyear/joya/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
