@@ -743,20 +743,32 @@ def _plc(x):
     return pl2, city
 
 
+def _juusho(pl2):
+    """住所を（町名＋番地, 建物の名前）に分ける。12/22 番地の切れ端「-18」「番20号」を建物の名前と読み、別の住所の店を「同じ建物」と出していた"""
+    t = unicodedata.normalize("NFKC", re.sub(r"[\u200b\u2060]", "", pl2 or ""))
+    t = re.sub(r"(?<=\d)\s*[‐‑‒–—―−ー－]\s*(?=\d)", "-", t)
+    m = re.match(r"\D*?\d+(?:丁目|番地の?|番|号|丁|地|の(?=\d)|-(?=\d)|\d)*", t)
+    if not m: return "", ""
+    a = re.sub(r"丁目|番地の?|番(?=\d)|丁|の(?=\d)", "-", m.group(0)); a = re.sub(r"[\s号番地]+$|-+$", "", a)
+    n = re.split(r"[・、,()]", t[m.end():])[0]
+    n = re.sub(r"\s*(?:(?:地下|B)?\d+(?:[・~\-]\d+)?\s*(?:階|F)|\d+号?室?).*$", "", n); n = re.sub(r"\s", "", n)
+    return (a if "-" in a else ""), (n if len(re.findall(r"[ぁ-んァ-ヶ一-龥A-Za-z]", n)) >= 3 and not re.match(r"[ァ-ヶー]?店$|階|F[一-龥]", n) else "")
+
+
 def _bld(pl2):  # 同じ建物かを見る言葉（番地より後ろ・階は外す）
-    m = re.search(r"\d[\d\-－丁目番地号]*\s*([^\d・、（）()\s][^・、（）()]{2,30}?)(?:\s*(?:\d+|地下\d+|B\d+)[階F]|$|・)", pl2 or "")
-    return re.sub(r"\s", "", m.group(1)) if m else ""
+    return _juusho(pl2)[1]
 
 
 def same_time(x, pool):
     """同じ建物・同じ市区町村で、前後30日に開く（開いた）お店。kansai.json から数える"""
-    d = day(x); vk, vl = venue(x); pl2, city = _plc(x); b = _bld(pl2)
+    d = day(x); vk, vl = venue(x); pl2, city = _plc(x); ban, b = _juusho(pl2)
     same_b, same_c = [], []
     for y in pool:
         if y is x or y["k"] == "close" or abs((day(y) - d).days) > 30 or y["n"] == x["n"] or (y["d"] == x["d"] and re.sub(r"\s", "", y["n"])[:3] == re.sub(r"\s", "", x["n"])[:3]):  # 12/5 同じ店の2件目（店名の書き方違い）は出さない
             continue
         yk, _ = venue(y); ypl, yc = _plc(y)
-        if (vk and yk == vk) or (b and _bld(ypl) == b):
+        yban, yb = _juusho(ypl)
+        if (vk and yk == vk) or (b and yb == b and yc == city) or (ban and yban == ban):
             same_b.append(y)
         elif city and yc == city and y["p"] == x["p"]:
             same_c.append(y)
@@ -986,7 +998,7 @@ def store_page(x, shell, near):
     if sb or sc:
         body += '<section class="sp-sec"><h2>同じ建物・近くで同じ時期に開くお店</h2>'
         lead = []
-        if sb: lead.append(f"{bl}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
+        if sb: lead.append(f"{bl or '同じ住所の建物'}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
         if sc: lead.append(f"{cty}では、同じ時期にほかに{len(sc)}店。")
         body += f'<p class="sp-chk">{E("".join(lead))}関西の開店・閉店ニュースの記録（各社の公式の発表）から数えています。</p>'
         # 12/11 ほかの店のカード（1店あたり全文）を最大13枚付けていた＝そのページだけの字が13％（中央241字／全体1,627字）で、どのページも似て見える。

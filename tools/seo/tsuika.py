@@ -4,6 +4,23 @@
 使い方: python3 tsuika.py <links か site> <データ json>
 関西 usagi tools/seo/tsuika.py ＝ 関東 akari scripts/tsuika.py（写し。片方を直したら cp）"""
 import html, json, os, re, sys
+
+
+def kasanari_faq(faq):
+    """12/22 言い方を変えただけの同じ質問は1つに（大阪狭山：「消灯後に出庫できる？」「点灯終了後に車で出られる？」の答えが同じ）。答えの長い方を残す。
+    質問どうしも似ている時だけ（答えだけで見ると「開門の時刻」と「参拝の料金」まで消えた）"""
+    g = lambda a: (lambda t: {t[i:i+2] for i in range(len(t) - 1)})(re.sub(r"[\s、。・「」（）()]", "", str(a)))
+    out = []
+    for f in faq:
+        for i, o in enumerate(out):
+            x, y = g(f[1]), g(o[1])
+            if min(len(x), len(y)) >= 8 and len(x & y) / min(len(x), len(y)) >= .6 and len(g(f[0]) & g(o[0])) / max(1, min(len(g(f[0])), len(g(o[0])))) >= .2 and set(re.findall(r"\d+", str(f[1]))) <= set(re.findall(r"\d+", str(o[1]))) :
+                if len(str(f[1])) > len(str(o[1])): out[i] = f
+                break
+        else: out.append(f)
+    return out
+
+
 R, D = sys.argv[1], sys.argv[2]
 if not os.path.exists(D): sys.exit(0)
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
@@ -44,7 +61,7 @@ def mclean_all(o):
     return mclean(o)
 data = mclean_all(json.load(open(D, encoding="utf-8")))
 for _r in data.get("rows", []):   # メモだけだった答え・欄は消す
-    if isinstance(_r.get("faq"), list): _r["faq"] = [f for f in _r["faq"] if isinstance(f, list) and len(f) > 1 and str(f[1]).strip()]
+    if isinstance(_r.get("faq"), list): _r["faq"] = [f for f in _r["faq"] if isinstance(f, list) and len(f) > 1 and str(f[1]).strip()]; _r["faq"] = kasanari_faq(_r["faq"])
     if isinstance(_r.get("access"), dict): _r["access"] = {k: v for k, v in _r["access"].items() if not isinstance(v, str) or v.strip()}
   # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
 SEGS = ("o", "hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
