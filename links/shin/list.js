@@ -153,6 +153,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
+  /* 12/22 街・府県・種類で絞っても「これから 55」が全体の数のままで、押す前の数と中身が合わなかった → 絞った後の数にする */if(KT&&PG.tabs){var w0=S.w,d0=S.d;S.d=null;[].forEach.call(document.querySelectorAll("#tab button[data-v]"),function(b){S.w=b.dataset.v;var n=pick().length;[].forEach.call(b.childNodes,function(t){if(t.nodeType===3&&/\s\d+$/.test(t.nodeValue)&&+t.nodeValue.match(/\d+$/)[0]!==n)t.nodeValue=t.nodeValue.replace(/\d+$/,n)})});S.w=w0;S.d=d0}
   if(KT){KN=0;kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+(S.w==="close"?" に閉まるお店だけ":" に開くお店だけ")+'<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?(S.w==="close"?"この日に閉まるお店の発表は、まだありません":"この日に開くお店の発表は、まだありません"):esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
   else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
   if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
