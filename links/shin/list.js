@@ -128,9 +128,9 @@ var qk=$(".tiles.qk");if(qk)qk.addEventListener("click",function(e){var b=e.targ
 function sync(){drawChips();saveQ()}
 
 function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1]+'">'+esc(x.bgs[0][0])+'</span>';if(x.bg)return '<span class="lt'+(x.bgc?" "+x.bgc:"")+'">'+esc(x.bg)+'</span>';
-  if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あしたから":n+"日後から")+'</span>'}
+  if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あした":n+"日後")+(x.s===x.e?"":"から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left!=null&&x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';if(x.st==="now")return '<span class="lt now">開催中</span>';return ""}
-function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
+function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+(x.s===x.e?"":"から"):md(x.e)+(x.s===x.e?"":"まで")}
 function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(x.a||x.p):esc(x.a||x.p)}
 var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
 /* 12/14 夜の競合UI/UX（Walker 型）：泊まり・一覧にも点灯の「いま点灯中／何時から／きょうは終了」（odekake.js の tenko と同じ） */

@@ -205,6 +205,12 @@ def odekake():
     T = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
     try: _MORET = {re.sub(r'\s', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'odekake_more.json'), encoding='utf-8'))['rows'].items()}
     except Exception: _MORET = {}
+    def _ven(ven, vn):
+        """カードの場所の名前。vn は写真を探すための言い換え（橿原文化会館→大和八木駅）なので、会場の名前と別の物なら会場の方を出す"""
+        if not vn or not ven: return ven or vn
+        sq = lambda x: re.sub(r'\s', '', x)
+        if sq(vn) in sq(ven) or sq(ven) in sq(vn) or re.search(r'[。円]', ven) or len(ven) > 26: return vn
+        return ven
     items, seen = [], set()
     for attrs, body in re.findall(r'<a class="card"([^>]*)>(.*?)</a>', src, re.S):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
@@ -217,7 +223,7 @@ def odekake():
         v = byn.get(norm(t)) or byu.get(u) or {}
         area, _, ven = m.partition('｜')
         it = {'t': t, 'u': u, 'p': a.get('data-pref', ''), 's': a.get('data-s', ''), 'e': a.get('data-e', ''),
-              'a': area.strip(), 'v': (v.get('vn') or ven).strip(), 'k': kind(t, m)}
+              'a': area.strip(), 'v': _ven(ven.strip(), (v.get('vn') or '').strip()), 'k': kind(t, m)}
         if a.get('data-tag') == '無料': it['f'] = 1
         # 11/24 休館日：曜日（data-days）・休む日（data-cl）・日付の文の「（11/16・11/24は休館）」→ shin.js の SHIN.shut で「きょうは休館」
         if a.get('data-days'): it['dy'] = a['data-days']
