@@ -1793,6 +1793,12 @@
 "site": "library.pref.nara.jp",
 "tried": "2026-12-13"
 },
+"https://www.mbs.jp/skate-rink/": {
+"desc": "開催日程：2026年11月21日（土）～2027年2月23日（火・祝） 会場：グランフロント大阪 うめきた広場",
+"img": "https://www.mbs.jp/skate-rink/images/ogp.png",
+"site": "MBS",
+"tried": "2026-12-22"
+},
 "https://www.miho.jp/en/exhibition/autumn2026/": {
 "desc": "",
 "img": "",
@@ -2063,6 +2069,12 @@
 "site": "六甲山スノーパーク/ 神戸 |",
 "tried": "2026-12-05"
 },
+"https://www.rokkosan.com/top/season_event/view/27152/": {
+"desc": "",
+"img": "https://www.rokkosan.com/top/wp-content/uploads/sites/20/2021/03/ogp.png",
+"site": "神戸・六甲山 公式おでかけサイト |",
+"tried": "2026-12-22"
+},
 "https://www.sakai-tcb.or.jp/spot/detail/125": {
 "desc": "",
 "img": "https://www.sakai-tcb.or.jp/assets/img/ogp.png",
@@ -2228,6 +2240,12 @@
 "img": "",
 "site": "vill.kamikitayama.nara.jp",
 "tried": "2026-12-05"
+},
+"https://www.viva-square.com/winter": {
+"desc": "ビバスクエア京都（VIVA SQUARE KYOTO）は、京都駅からわずか1駅。JR「梅小路公園京都西駅」を降りてすぐ、梅小路公園の中に広がる、一年中ワクワクが止まらないレジャーエリアです。 レジャーエリアのイベント内容は季節に合わせて様変わり！巨大アスレチックやイベントもあり、いつ訪れても新しい発見と楽しさに出会えます！",
+"img": "",
+"site": "VIVA SQUARE KYOTO | 京都市梅小路公園 |",
+"tried": "2026-12-22"
 },
 "https://www.wakayama-kanko.or.jp/events/detail_3027.html": {
 "desc": "新宮市こども家庭センター横の花壇「タウンガーデン」にて花壇を管理するボランティア団体・タウンガーデンとタウンガーデンクリスマスイルミネーション点灯式実行委員会により、イルミネーションが設置されます。約18年前より始まったイルミネーションは、…",

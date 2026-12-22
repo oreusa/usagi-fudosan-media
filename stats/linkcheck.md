@@ -1,24 +1,27 @@
-# リンクの確かめ（2026-12-22 15:00 JST・2788件・HPの全ページ）
+# リンクの確かめ（2026-12-22 15:20 JST・2788件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／7・初もうで 30／1・おでかけ 1068／14・ほか 754／29
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1068／18・ほか 754／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] ダイワロイネットホテル和歌山0.3km・★4.48・4,845円〜（links/o/002e0464.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=31375
-- ✗ [おでかけ] ホテルルートイン神戸三田-新三田駅前-2.8km・★4.41・6,925円〜（links/o/013e2921.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=201927
-- ✗ [おでかけ] さんだサンライズホテル本町2.6km・★4.27・4,940円〜（links/o/013e2921.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=192377
-- ✗ [おでかけ] 神戸 ホテル フルーツ・フラワー0.5km・★4.03・5,350円〜（links/o/019dfe55.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=147438
-- ✗ [おでかけ] 江戸三0.6km・★4.71・28,600円〜（links/o/032b8cd0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=191446
-- ✗ [おでかけ] しあわせの村3.4km・★4.25・4,000円〜（links/o/080c01f2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=109183
-- ✗ [おでかけ] HOTEL SAILS1.3km・★4.85・3,762円〜（links/o/081cb950.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=184907
-- ✗ [おでかけ] ホテルルートイン東近江八日市駅前1.2km・★4.36・7,700円〜（links/o/082075ea.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=160980
-- ✗ [おでかけ] エースホテル京都0.2km・★4.67・19,576円〜（links/o/09b308bf.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=183710
-- ✗ [おでかけ] Hotel Noum OSAKA0.8km・★4.83・2,970円〜（links/o/0a522003.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=176746
-- ✗ [おでかけ] リフテル大阪空港前1.3km・★4.3・4,600円〜（links/o/0cffefa5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=149455
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
+- ✗ [おでかけ] 奈良のバケーションハウス テラス京終1.6km・★4.77・9,000円〜（links/o/aff95bdd.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=182595
+- ✗ [おでかけ] ウェスティンホテル大阪0.3km・★4.63・15,028円〜（links/o/b2ea4dc6.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=15253
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
+- ✗ [おでかけ] YANMAR SUNSET MARINA CLUBHOUSE&amp;HOTEL（links/o/c61301f5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=188301
+- ✗ [おでかけ] おごと温泉 びわこ緑水亭4.0km・★4.64・22,835円〜（links/o/c61301f5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=3165
+- ✗ [おでかけ] おごと温泉 びわ湖花街道4.2km・★4.6・21,780円〜（links/o/c61301f5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=8798
+- ✗ [おでかけ] フレイザーレジデンス南海大阪0.1km・★4.67・13,500円〜（links/o/c888befb.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=108949
+- ✗ [おでかけ] ホテルロイヤルクラシック大阪0.3km・★4.59・14,400円〜（links/o/c888befb.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=178414
+- ✗ [おでかけ] グリッズプレミアムホテル大阪なんば0.2km・★4.47・6,666円〜（links/o/c888befb.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=180698
+- ✗ [おでかけ] ビジネスinn翠月2.5km・★4.57・5,200円〜（links/o/cc8d0a71.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=43736
+- ✗ [おでかけ] ニューコマンダーホテル6.3km・★3.85・4,500円〜（links/o/ce921417.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=8304
+- ✗ [おでかけ] BOND1.9km・★4.5・4,000円〜（links/o/cf0f8d64.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=166967
+- ✗ [おでかけ] Cocolo GARDEN2.5km・★4.4・17,000円〜（links/o/d8ad651e.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=184055
+- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
+- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
+- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
@@ -52,7 +55,6 @@
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
-- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）TimeoutError https://rurie.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
