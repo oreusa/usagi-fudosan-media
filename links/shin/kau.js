@@ -73,14 +73,14 @@ myBox();
 /* 種類のカード：いちばん安い値段と、お店ごとの棒 */
 function pimg(o,c){return o&&o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy" decoding="async" onload="this.classList.add(\x27ld\x27);this.parentNode.classList.add(\x27hasim\x27)" onerror="this.remove()">':""}
 function nxCard(c){var b=c.best,sh=c.sh,ot=["楽天","Yahoo!"].filter(function(w){return w!==b.w&&sh[w]})[0],d=drop(b);
-  return '<button class="kc nxk" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(b,c)+(c.dr?'<span class="nxdr">値下がり</span>':"")+'</span>'+
+  return '<button class="kc nxk" data-k="'+c.k+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(b,c)+(d?'<span class="nxdr">値下がり</span>':"")+'</span>'+
    '<span class="nxkb"><b class="knm'+(c.nm.length>=8?' nxkL':'')+'">'+esc(c.nm)+'</b><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span><u>円</u></strong><small class="nxtt">'+esc(b.a)+'で'+Math.round(b.p).toLocaleString("ja-JP")+'円</small>'+
    /* 12/14 夜の UI/UX 調べ：くらべる2店目が無いのに「楽天が安い」と言っていた → 1店だけの時は勝ちを出さない *//* 12/17 PC の目視：乾電池が両方31円なのに「楽天が安い」→ 同じ値段の時は「同じ値段」 */(ot&&yu(sh[ot].u)===yu(b.u)?'<span class="nxwn"><i style="background:#8a8f98"></i>楽天とYahoo!で同じ値段</span>':'<span class="nxwn"><i style="background:'+SC[b.w]+'"></i>'+b.w+(ot?'が安い':'の値段だけ')+'</span>')+(ot?'<span class="nxot">'+ot+'は'+yu(sh[ot].u)+'</span>':'<span class="nxot">'+["楽天","Yahoo!"].filter(function(w){return w!==b.w})[0]+'には同じ物なし</span>')+'</span></button>'}
 function dpBox(){var x=$("#dpx");if(!x)return;var L=[];D.cats.forEach(function(c){var m=null,md=0;c.o.forEach(function(o){var d=drop(o);if(d>md){md=d;m=o}});if(m)L.push([c,m,md])});L.sort(function(a,b){return b[2]-a[2]});
   x.innerHTML=L.length?'<section class="nxp nxdp'+(L.length<4?' nxdpS':'')+'"><div class="nxh"><h2>いま値下がり中</h2><small>30日で最安・'+L.length+'種類</small></div><div class="nxdps">'+L.slice(0,8).map(function(z){var c=z[0],o=z[1];
     return '<button class="kc nxdc" data-k="'+c.k+'" data-o="'+c.o.indexOf(o)+'"><span class="nxph"><span class="nxic">'+icon(c.k)+'</span>'+pimg(o,c)+'<span class="nxdr">−'+z[2]+'%</span></span><b>'+esc(c.nm)+'</b><small>'+per(c,o)+' <strong>'+yu(o.u)+'</strong></small></button>'}).join("")+'</div></section>':""}
 function card(c){if(NX)return nxCard(c);var b=c.best,sh=c.sh,mx=0;Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});
-  return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(c.dr?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
+  return '<button class="kc" data-k="'+c.k+'"><span class="ki">'+icon(c.k)+'</span>'+(/* 12/22 値段を出している店の品が下がった時だけ（お米は楽天の品が下がったのに Yahoo! の340円に付いていた） */drop(b)?'<span class="dr">値下がり</span>':"")+'<b class="knm">'+esc(c.nm)+'</b>'+
    '<span class="kp"><small>'+per(c,b)+'</small><strong><span data-n="'+Math.round(b.u)+'" data-f="1">0</span>円</strong></span>'+
    '<span class="ks">'+["楽天","Yahoo!"].map(function(w){var o=sh[w];return o?'<span class="'+(w===b.w?"win":"")+'"><em>'+w+'</em><i><i data-w="'+(o.u/mx).toFixed(3)+'"></i></i><b>'+Math.round(o.u).toLocaleString("ja-JP")+'円</b></span>':'<span class="no"><em>'+w+'</em><i></i><b>なし</b></span>'}).join("")+'</span></button>'}
 var cur="";

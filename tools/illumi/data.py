@@ -64,7 +64,7 @@ ITEMS = [
  ("大阪","ディアモール大阪 クリスマス","大阪市北区｜ディアモール大阪",None,None,True,"https://www.diamor.jp/","11/15〜12/25"),
  ("大阪","大阪梅田ツインタワーズ・ノース クリスマスイルミネーション","大阪市北区｜大阪梅田ツインタワーズ・ノース 1階コンコース","2026-11-12","2026-12-25",True,"https://www.hhp.co.jp/","11/21〜12/25"),
  ("大阪","UMEDA MEETS HEART","大阪市北区｜梅田エリア","2026-11-21","2026-12-25",True,"https://umedameetsheart.com/","12/1〜12/25"),
- ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK サザンストリート","2026-12-01","2027-02-28",True,"https://www.tryhardjapanevent.com/sennan-park-light-up","12/20〜2/28"),
+ ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK（泉南りんくう公園）遊具エリア周辺","2026-12-24","2027-02-14",True,"https://www.city.sennan.lg.jp/kakuka/seichousenryaku/promotion/ibenntozyouhou/event_info_2026/12943.html","12/20〜2/28"),
  ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ","2026-11-28","2026-12-25",True,"https://www.city.daito.lg.jp/soshiki/56/65351.html","11/29〜12/25"),
  ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台","2026-11-13","2026-12-25",False,"https://www.skybldg.co.jp/event/xmas/02.html",None),  # 12/3 夜が公式で確認
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン","2026-11-13","2027-01-17",False,"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders",None),  # 12/5 夜の見回り＋公式の発表（company/news/2026/0914_2）：今季は「ユニバーサル・ホリデー・ワンダーズ」11/13〜1/17
@@ -83,7 +83,7 @@ ITEMS = [
  ("兵庫","つかしん ウィンターイルミネーション","尼崎市｜グンゼタウンセンター つかしん カリヨンガーデン",None,None,True,"https://www.tsukashin.com/","11/8〜1/12"),
  ("兵庫","SOL's Christmas","神戸市中央区｜神戸国際会館 そらガーデン","2026-11-19","2026-12-25",True,"https://www.kobe-sol.jp/","11/20〜12/25"),
  ("兵庫","神戸メリケンクリスマス","神戸市中央区｜神戸メリケンパーク","2026-12-19","2026-12-25",True,"https://kobemerikenxmas.com/",None),
- ("奈良","たかのはらイルミネーション","奈良市｜サンタウンプラザすずらん館前広場周辺","2026-12-11","2027-02-14",True,"https://takanohara-nigiwai.jp/event/takanohara-illumination25-26/","12/5〜2/14"),
+ ("奈良","たかのはらイルミネーション","奈良市｜高の原駅前大階段〜ふれあい橋〜すずらん館","2026-12-11","2027-02-14",True,"https://takanohara-nigiwai.jp/event/%E3%81%9F%E3%81%8B%E3%81%AE%E3%81%AF%E3%82%89%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B326-27/","12/5〜2/14"),
  ("滋賀","Lighting Bell in NOTOGAWA","東近江市｜林中央公園","2026-12-12","2026-12-20",True,"http://notomatikyo.com/",None),
  ("滋賀","みんなdeつなご 草津まちイルミ","草津市｜草津駅周辺・草津川跡地公園","2026-11-07","2027-02-28",True,"https://www.city.kusatsu.shiga.jp/kurashi/toshikeikaku/chushinkasseika/event/kusatsumachiillumi13.files/chirashi2026.pdf",None),  # 12/3 夜が市の今季チラシで確認（クリスマス装飾・スタンプラリーは12/25まで）
  # 11/2 夜 抜けゼロ2回目で追加
