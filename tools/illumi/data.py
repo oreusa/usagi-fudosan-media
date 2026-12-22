@@ -65,7 +65,7 @@ ITEMS = [
  ("大阪","大阪梅田ツインタワーズ・ノース クリスマスイルミネーション","大阪市北区｜大阪梅田ツインタワーズ・ノース 1階コンコース","2026-11-12","2026-12-25",True,"https://www.hhp.co.jp/","11/21〜12/25"),
  ("大阪","UMEDA MEETS HEART","大阪市北区｜梅田エリア","2026-11-21","2026-12-25",True,"https://umedameetsheart.com/","12/1〜12/25"),
  ("大阪","Sennan Park Light Up","泉南市｜SENNAN LONG PARK（泉南りんくう公園）遊具エリア周辺","2026-12-24","2027-02-14",True,"https://www.city.sennan.lg.jp/kakuka/seichousenryaku/promotion/ibenntozyouhou/event_info_2026/12943.html","12/20〜2/28"),
- ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ","2026-11-28","2026-12-25",True,"https://www.city.daito.lg.jp/soshiki/56/65351.html","11/29〜12/25"),
+ ("大阪","大東市スマイルミネーション","大東市｜JR住道駅前 2階デッキ","2026-11-28","2026-12-25",True,"https://www.city.daito.lg.jp/soshiki/56/73694.html","11/29〜12/25"),
  ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台","2026-11-13","2026-12-25",False,"https://www.skybldg.co.jp/event/xmas/02.html",None),  # 12/3 夜が公式で確認
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン","2026-11-13","2027-01-17",False,"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders",None),  # 12/5 夜の見回り＋公式の発表（company/news/2026/0914_2）：今季は「ユニバーサル・ホリデー・ワンダーズ」11/13〜1/17
  ("大阪","通天閣ライトアップ","大阪市浪速区｜通天閣","2026-11-02",None,True,"https://www.tsutenkaku.co.jp/",None),
