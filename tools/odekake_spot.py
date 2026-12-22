@@ -306,7 +306,10 @@ for sp in spots:
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
     if not _ds: _ds = sorted(next((v.get("days") or [] for k, v in KAISAI.items() if k == sp["key"]), []))   # 12/22 焼き芋の4日を「1/16から2/7まで」と書いていた
     if len(_ds) > 1 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] and len(_ds) <= 8: when = "・".join(jd(d) for d in _ds)
-    lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
+    # 12/23 カードの終わりが「5月中旬」の催しに、仮の日付で「5/15まで・あと143日」と書いていた → 分からない終わりは分からないと書く（関東と同じ）
+    _mt = re.search(r"〜\s*(\d+月(?:上旬|中旬|下旬|末))", sp["dline"] or "") if sp["st"] else None
+    if _mt: when, stat = jd(sp["st"]) + "〜" + _mt.group(1), re.sub(r"・あと\d+日$", "", stat)
+    lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{_mt.group(1)}まで開かれます。" if _mt else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
     if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
@@ -332,7 +335,7 @@ for sp in spots:
     ev = {"@type": "Event", "name": nm, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
           "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": sp["city"] if sp["city"].startswith(fu) else fu + sp["city"]}, "url": sp["url"]}
     if sp["st"]: ev["startDate"] = sp["st"]
-    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]): ev["endDate"] = sp["en"]
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and not _mt: ev["endDate"] = sp["en"]
     if sp["free"]: ev["isAccessibleForFree"] = True
     bc = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "関西おでかけリスト", "item": BASE + "/odekake"},
@@ -385,7 +388,7 @@ for sp in spots:
         act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>'
     # 11/27 夜の案・owner「新しいこともどんどん」：行く日を忘れない「カレンダーに入れる」（広告ではない・自動で保存はしない）。
     # 3日までの催しは開く日を、長い催しは終わる日を「きょうまで」の予定に。日付が公式で決まっている物だけ。
-    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY:
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY and not _mt:
         _s, _e = datetime.date.fromisoformat(sp["st"]), datetime.date.fromisoformat(sp["en"])
         _short = (_e - _s).days <= 2
         _a, _b = ((max(_s, d0), _e) if _short else (_e, _e))
