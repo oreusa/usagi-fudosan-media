@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-22 21:28 JST・2925件・HPの全ページ）
+# リンクの確かめ（2026-12-22 21:46 JST・2925件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 84／6・初もうで 40／1・おでかけ 1185／9・ほか 763／29
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 84／6・初もうで 40／1・おでかけ 1185／6・ほか 763／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -10,10 +10,6 @@
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] シェラトン都ホテル大阪0.9km・★4.42・10,530円〜（links/shin/_old/o/39d8cb7d.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=1144
-- ✗ [おでかけ] 古民家ハウスーOLUOLUー1.7km・★4.75・8,800円〜（links/shin/_old/o/a5c1bba8.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=172492
-- ✗ [おでかけ] ファミリーロッジ旅籠屋・大阪枚方店2.8km・★4.37・4,235円〜（links/shin/_old/o/fc3b2dcb.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=177068
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
