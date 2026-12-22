@@ -1507,5 +1507,83 @@
    "hirane119_dezome"
   ],
   "auto": 1
+ },
+ "沙沙貴神社 初詣・歳旦祭": {
+  "acc": [
+   "sasakijinja"
+  ],
+  "auto": 1
+ },
+ "金峯山寺 節分会・鬼火の祭典": {
+  "acc": [
+   "holy_yoshinoyama"
+  ],
+  "auto": 1
+ },
+ "大神神社 大とんど": {
+  "acc": [
+   "oomiwajinja.official"
+  ],
+  "auto": 1
+ },
+ "令和9年京都市消防出初式": {
+  "acc": [
+   "kyotoshobo"
+  ],
+  "auto": 1
+ },
+ "下鴨神社 節分祭": {
+  "acc": [
+   "kamomioyajinja"
+  ],
+  "auto": 1
+ },
+ "相楽園 2027冬ぼたん展": {
+  "acc": [
+   "sorakuen_kobe"
+  ],
+  "auto": 1
+ },
+ "開運厄除 大覚寺節分会": {
+  "acc": [
+   "geppouzan_daikakuji"
+  ],
+  "auto": 1
+ },
+ "とんど祭＆もちつき大会": {
+  "acc": [
+   "tabitamba_hyogo"
+  ],
+  "auto": 1
+ },
+ "蜻蛉池公園 水仙春待ち祭り": {
+  "acc": [
+   "tonboike20230401"
+  ],
+  "auto": 1
+ },
+ "第3回 みのお de スノーフェスティバル": {
+  "acc": [
+   "minoh_wanwan_qs"
+  ],
+  "auto": 1
+ },
+ "長居植物園 アイスチューリップフェア": {
+  "acc": [
+   "nagaibo"
+  ],
+  "auto": 1
+ },
+ "大阪府立花の文化園 年始の獅子舞": {
+  "acc": [
+   "hanabun_osaka"
+  ],
+  "auto": 1
+ },
+ "百舌鳥八幡宮 小正月 とんど神事": {
+  "acc": [
+   "mozuhatimangu"
+  ],
+  "auto": 1
  }
 }
