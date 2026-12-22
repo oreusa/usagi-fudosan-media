@@ -15,6 +15,16 @@ NG = r"未確認|不明|確認できず|not checked"
 KAIJO = [x.rstrip("\n").split("\t") for x in open(os.path.join(os.path.dirname(__file__), "kaijo_shi.tsv"), encoding="utf-8") if "\t" in x]
 
 
+def onaji_url(url, a, b, s):
+    """同じ公式URLのカードがもう有るか。1日だけの催しが月の予定表1枚に並ぶ時（公園の講座など）は、日が違えば別の催し"""
+    if url not in s:
+        return False
+    if a != b:
+        return True
+    ima = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(html.escape(url)) + '"', s)
+    return not ima or any(x != y or x == a.isoformat() for x, y in ima)
+
+
 def shi(place):
     """会場の名前から市区町村（表 tools/kaijo_shi.tsv → 「〇〇市立△△」の頭）。分からなければ空"""
     return next((c for k, c in KAIJO if k in place), "") or next(iter(re.findall(r"^([^\s・、]{1,5}?[市町村])立", place)), "")
@@ -59,7 +69,7 @@ for line in src.splitlines():
         multi = ""
     if re.search(r"イルミ|ライトアップ", name):  # イルミ・ライトアップは tools/illumi/data.py の係
         continue
-    if b.isoformat() < TODAY or url in s or f">{html.escape(name)}<" in s:
+    if b.isoformat() < TODAY or onaji_url(url, a, b, s) or f">{html.escape(name)}<" in s:
         continue
     if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue
