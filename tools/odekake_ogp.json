@@ -1778,15 +1778,24 @@
 },
 "https://www.hirakatapark.co.jp/": {
 "desc": "ひらかたパーク（通称：ひらパー）は、各種アトラクションやイベントのほか、夏はプール、秋はイルミネーション、冬はスケートなど、小さなお子さまから大人まで一年中楽しめるテーマパークです。",
-"img": "https://www.hirakatapark.co.jp/wp-content/uploads/2024/12/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "ひらかたパーク",
 "tried": "2026-12-05"
 },
 "https://www.hirakatapark.co.jp/attractions/illumination/": {
 "desc": "ひらかたパーク（通称：ひらパー）は、各種アトラクションやイベントのほか、夏はプール、秋はイルミネーション、冬はスケートなど、小さなお子さまから大人まで一年中楽しめるテーマパークです。",
-"img": "https://www.hirakatapark.co.jp/wp-content/uploads/2024/12/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "ひらかたパーク",
 "tried": "2026-12-05"
+},
+"https://www.hirakatapark.co.jp/topics/ao-eva/": {
+"desc": "ひらかたパーク イベントホール2026.10.18(日)〜2027.1.11(月・祝) ※期間中休業日あり。※",
+"img": "",
+"shared": 1,
+"site": "ひらかたパーク",
+"tried": "2026-12-22"
 },
 "https://www.hitohaku.jp/infomation/event/insect-picking2026.html": {
 "desc": "",
