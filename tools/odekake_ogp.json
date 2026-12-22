@@ -349,6 +349,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=7709": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/7709-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=9217": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/9217-1.jpg",
@@ -665,6 +671,12 @@
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
 },
+"https://narashikanko.or.jp/event/detail_10311.html": {
+"desc": "奈良市の西部にある追分（おいわけ）梅林では、緩やかな谷間の両斜面に約800本の梅が植えられており、白梅や紅梅など、色とりどりに花を咲かせる様子を楽しむことができます。「観梅会」が開催され、期間中は野菜や手作りスイーツなども販売されます。駐車場…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0311/10311_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-22"
+},
 "https://ncmoa.art/archives/10116": {
 "desc": "",
 "img": "",
@@ -758,6 +770,12 @@
 "img": "https://osakastationcity.com/common/img/thumb_fb.png",
 "site": "大阪ステーションシティ",
 "tried": "2026-12-05"
+},
+"https://osakatemmangu.or.jp/saijireki/ume": {
+"desc": "梅まつりページです。大阪天満宮（おおさかてんまんぐう）は、菅原道真公をお祀りした神社であり、市民の皆さまからは「天満の天神さん」と呼ばれ親しまれています。毎年7月24日から25日にかけて行われる天神祭は日本三大祭、大阪三大夏祭りとして有名です。",
+"img": "https://osakatemmangu.or.jp/wp/wp-content/uploads/2020/10/ogp-2.jpg",
+"site": "大阪天満宮",
+"tried": "2026-12-22"
 },
 "https://otsu.or.jp/events/hello_christmas/": {
 "desc": "街がクリスマスなムードになると、なんだか心が躍り出します。 １２月６日。クリスマスまであともう少し！ クリスマスの時期になると、小人の妖精゛トントゥ（tonttu）”がなにやらクリスマスの準備をはじめています。 クリスマスまでのクリスマスを、もう少しだけ楽しんでみられるような場を浜大津で。",
@@ -1556,6 +1574,18 @@
 "site": "和歌山市",
 "tried": "2026-12-22"
 },
+"https://www.city.yamatokoriyama.lg.jp/soshiki/chiikishinkoka/event/2/18148.html": {
+"desc": "風雪に耐え、ようやく咲いた梅の力強い生命力が心をふるわせ、癒しと元気を与え、そして城下町・大和郡山に春を呼ぶ「盆梅展」。大和郡山市内の愛好家が丹精込めて育てた「盆梅」約120鉢を、日本でもめずらしい、「お城の櫓(やぐら)」の中という厳かな雰囲気の中で堪能いただけます。櫓の外のしだれ梅が咲きそろうと、室内外あわせて梅を満喫していただけます。皆様のご来場を心よりお待ちしております。",
+"img": "https://www.city.yamatokoriyama.lg.jp/material/images/group/19/24thbonbaiten.jpg",
+"site": "city.yamatokoriyama.lg.jp",
+"tried": "2026-12-22"
+},
+"https://www.d-kintetsu.co.jp/pages/2027valentine/": {
+"desc": "近鉄百貨店の2027バレンタインショコラコレクション。あべのハルカス近鉄本店をはじめ各店で、ショコラや会場スイーツなどをご紹介します。近鉄百貨店ネットショップでは約260点が大集合！",
+"img": "https://www.d-kintetsu.co.jp/assets/textarea_web_page/2027valentine.jpg",
+"site": "近鉄百貨店 公式サイト",
+"tried": "2026-12-22"
+},
 "https://www.daigoji.or.jp/event/detail7.html": {
 "desc": "世界遺産醍醐寺。真言宗醍醐派總本山。京都市伏見区。国宝五重塔をはじめ数々の国宝・重要文化財を蔵する醍醐寺の境内、行事、略縁起などを紹介。",
 "img": "",
@@ -1573,6 +1603,12 @@
 "img": "",
 "site": "ディアモール大阪",
 "tried": "2026-12-05"
+},
+"https://www.domyojitenmangu.com/event.html": {
+"desc": "1400年の歴史ある道明寺天満宮。結婚式場 天寿殿。四季折々の自然が彩る日本庭園を望む空間での披露宴。",
+"img": "https://www.domyojitenmangu.com/images/ogimg0.jpg",
+"site": "道明寺天満宮",
+"tried": "2026-12-22"
 },
 "https://www.eco-hyogo.jp/files/9317/9333/6577/R9_123.pdf": {
 "desc": "",
@@ -1637,6 +1673,12 @@
 "img": "",
 "site": "阪急百貨店",
 "tried": "2026-12-05"
+},
+"https://www.hanshin-dept.jp/hshonten/event/index.html": {
+"desc": "大阪・梅田の阪神百貨店から、催し・展覧会・イベントの最新情報をお届けします。",
+"img": "",
+"site": "阪神百貨店",
+"tried": "2026-12-22"
 },
 "https://www.hasedera.or.jp/": {
 "desc": "奈良大和路の花の御寺、総本山・長谷寺。真言宗豊山派。由来や寺宝の紹介、行事や四季の花、お祭りの紹介、写真ギャラリー。",
@@ -2481,6 +2523,10 @@
 "site": "ハルカス300 × 名探偵コナン「衝空の晴天台」",
 "tried": "2026-12-05"
 },
+"https://www.takashimaya.co.jp/kyoto/departmentstore/topics/13_1_20261202104133/?category=event-campaign": {
+"err": "The read operation timed out",
+"tried": "2026-12-22"
+},
 "https://www.tanabe-kanko.jp/view/sizen/kanbai/": {
 "desc": "世界農業遺産「みなべ・田辺の梅システム」認定の地 紀州石神田辺梅林は、梅の産地・田辺市を代表する梅林で、「一目30万本」と謳われます。眼下に広がる梅畑が太平洋に向かって山々と共に折り重なる様は当梅林の醍醐味になっています […]",
 "img": "https://www.tanabe-kanko.jp/view/sizen/kanbai/<img width=",
@@ -2538,6 +2584,12 @@
 "img": "",
 "site": "つかしん",
 "tried": "2026-12-05"
+},
+"https://www.tsukashin.com/event/item_eventnews.jsp?id=620": {
+"desc": "グンゼタウンセンターつかしん、ウィンターイルミネーション2026『 Winter Dream 』のページです。尼崎市北部の大型ショッピングセンター。アル・プラザと約150の専門店をはじめ、天然温泉、スポーツクラブなどの施設があります。街の中心を伊丹川が流れ憩いのガーデンスペースを有する一日中楽しめる商業施設です。",
+"img": "https://www.tsukashin.com/photo/12889-640.jpg",
+"site": "つかしん",
+"tried": "2026-12-22"
 },
 "https://www.tsutenkaku.co.jp/": {
 "desc": "女子や子供も楽しく面白い大阪観光地人気ランキングの穴場デートスポット。幸福の神様ビリケンが鎮座する黄金の展望台からは夜景が綺麗。名物通天閣パフェのマザー牧場カフェ･大阪観光お土産店･お菓子や食品のアンテナショップ(森永･グリコ･日清)など話題沸騰中！",
