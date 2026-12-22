@@ -91,3 +91,13 @@ for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
         y = re.sub(r"<url>\s*<loc>https://" + re.escape(HOST) + "/" + re.escape(u) + r"/?</loc>.*?</url>\s*", "", y, flags=re.S)
     if y != x: rm += x.count("<url>") - y.count("<url>"); open(p, "w", encoding="utf-8").write(y)
 print(f"季節の1件ページ：薄い {len(thin)}枚 noindex・サイトマップから {rm}行外した／中身あり {len(keep)}枚")
+
+# 12/22 20:35 の回が保存できずに終わっていた：この回が作った新しい開店ページ（links/kaiten の未登録の物）を保存の対象に入れておらず、
+#   同じ頃に kaiten-collect が同じページを保存すると、取り込みが「上書きされる」と止まって、その回の数字もページも全部消えた → 保存の対象に入れる（同じ名前はいま作った物を残す）
+if os.environ.get("GITHUB_ACTIONS"):
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", os.path.join(R, "kaiten")], capture_output=True, text=True)
+    new = r.stdout.split()
+    if new:
+        subprocess.run(["git", "add", "--"] + new)
+        print(f"新しい開店ページを保存の対象に入れた {len(new)}枚")

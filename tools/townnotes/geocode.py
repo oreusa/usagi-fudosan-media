@@ -33,7 +33,8 @@ for _f in ('links/shin/koyo.html', 'links/shin/illumination.html', 'links/shin/o
         print('新しい土台のカードは読めず', _f, e)
 CHOU = [(34.6863, 135.52), (35.0212, 135.7556), (34.69126, 135.18308), (34.6851, 135.8329), (35.0045, 135.8686), (34.226, 135.1675)]  # 大阪府庁・京都府庁・兵庫県庁・奈良県庁・滋賀県庁・和歌山県庁
 # 12/22 月：国土地理院は知らない施設名を引くと市役所の点を返す（箱根園の「近くの宿 0.4km」が9km先の宿だった）→ 市区町村だけで引いた点と同じ答えは、役所の催しでなければ使わない。会場の名前だけ・「A・B」の最初の1つでも引く
-CENTER = list(json.load(open('tools/townnotes/muni_center.json', encoding='utf-8')).values())
+MUNI = json.load(open('tools/townnotes/muni_center.json', encoding='utf-8'))
+CENTER = list(MUNI.values())
 def yakusho(r, q): return not re.search('役所|役場|庁舎', q) and any(abs(r[0] - a) < 0.0003 and abs(r[1] - b) < 0.0003 for a, b in CENTER)
 def kaijo(spot, city):
     """会場の名前の言い方を、くわしい順に返す（市区町村・階・「ほか」などを外した物）"""
@@ -58,11 +59,12 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', src, re.S):
     pf = {'大阪': '大阪府', '京都': '京都府', '兵庫': '兵庫県', '奈良': '奈良県', '滋賀': '滋賀県', '和歌山': '和歌山県'}.get(pref, '')
     tries = [('place', nomi, place), ('spot', nomi, (spot + ' ' + city).strip()), ('title', nomi, title + ' ' + city),
              ('spot', nomi, (spot + ' ' + pf).strip() if spot else ''), ('spot', nomi, spot)] + [('spot', nomi, x) for x in kaijo(spot, city) + kaijo(place, city) if x != spot] + [('place', nomi, place.split(' ')[0] + ' ' + pf if place else ''),
-             ('spot', gsi, spot), ('city', gsi, city), ('city', nomi, city)]
+             ('spot', gsi, spot), ('city', gsi, pf + city if city else ''), ('city', nomi, pf + city if city else '')]
     got = None
     # 11/6 夜「淡路島のおでかけが三宮から0.9km」→ 府県の中なら何でも受けていたので、神戸の事務所などが取れていた。
     # 市町村の場所を先に取り、そこから25km以上はなれた答えは別の場所とみなして次を試す
-    cen = gsi(city) if city else None
+    # 12/22 「明石市」とだけ引くと淡路市の明石、「河内長野市」が堺の点を返し、よその町の会場を正しいと決めていた → 市区町村の表を先に、無ければ府県の名前を付けて引く
+    cen = (MUNI.get(pf + city) or MUNI.get(city) or gsi(pf + city)) if city else None
     def near(r):
         if not cen: return True
         import math
