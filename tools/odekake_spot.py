@@ -197,6 +197,31 @@ def _succ(t):
     if len(k) < 4: return None
     c = [sp for sp in spots if _norm(sp["name"]).startswith(k) and (sp.get("en") or sp.get("st") or "") >= TODAY]
     return c[0] if c else None
+# 12/22 夜の見回り：一覧から外した催し（延期・申込み終了）のページが作り直されず、「あと14日ではじまります」のまま残っていた（ノルンみなかみ）
+# → 終わりの日がまだ先でも、一覧に無い物は「いまの一覧から外れています」と出し、日数の数え下げと検索用の Event を消す。理由が分かる物は tools/hazure.json に {"id": "文"}。一覧に戻れば作り直されて消える
+try: _HZW = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools/hazure.json"), encoding="utf-8"))
+except Exception: _HZW = {}
+
+
+def _hazure(t, i, en):
+    w = _HZW.get(i) or "日程の変更や申込みの終わりなどで外れることがあります。行く前に、公式ページで日程を確かめてください。"
+    bn = f'<p class="lead" data-hazure="{TODAY}" data-hz-end="{en}"><b>{"このページは前の案内です。" if w[0] == "→" else "このおでかけは、いまの一覧から外れています。"}</b>{w.lstrip("→")}</p>'
+    if 'data-hazure="' in t:
+        t = re.sub(r'<p class="lead" data-hazure="([^"]*)"[^>]*>.*?</p>', lambda m: bn.replace(f'data-hazure="{TODAY}"', f'data-hazure="{m.group(1)}"'), t, count=1, flags=re.S)
+        return _fresh(t)
+    if '<div class="big">' not in t: return t
+    t = t.replace('<div class="big">', bn + '<div class="big">', 1)
+    t = re.sub(r'(<span>)いまは(</span><b[^>]*>)[^<]*(</b>)', r'\1いま\2公式ページで確認\3', t, count=1)
+    t = t.replace("まで開かれます。", "までの予定と案内されていました。").replace("に開かれます。", "の予定と案内されていました。")
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>', '', t, flags=re.S)
+    if 'name="robots"' not in t: t = t.replace('</title>', '</title><meta name="robots" content="noindex,follow">', 1)
+    return _fresh(t)
+def _hz_new(f):
+    t = open(f, encoding="utf-8", errors="ignore").read(); m = re.search(r'"endDate": "([0-9-]{10})"', t)
+    return bool(m and m.group(1) >= TODAY and 'data-ended="' not in t and 'data-hazure="' not in t)
+# 一度に60枚を超えたら、催しの表の読み込みが欠けた回とみて付けない（全部のページに札が付くのを防ぐ）
+_HZ_OK = sum(_hz_new(f) for f in glob.glob("links/o/*.html") if os.path.basename(f)[:-5] not in _live) <= 60
+if not _HZ_OK: print("!! 一覧から外れたページが60枚超 → 札を付けない（催しの表が欠けていないか見る）")
 for f in glob.glob("links/o/*.html"):
     _id = os.path.basename(f)[:-5]
     if _id in _live: os.remove(f); continue
@@ -213,8 +238,13 @@ for f in glob.glob("links/o/*.html"):
         if _t2 != _t0: open(f, "w", encoding="utf-8").write(_t2)
         continue
     # 12/3 夜の見回り：橿原神宮 初詣（12/31〜1/7）が一覧から外れた日に「終わりました」になっていた → 日程の終わりがまだ先なら札を付けない
-    _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t)
-    if _ed and _ed.group(1) >= TODAY: continue
+    _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t) or re.search(r'data-hz-end="(\d{4}-\d\d-\d\d)"', _t)
+    if _ed and _ed.group(1) >= TODAY:
+        if not _HZ_OK: continue
+        _t2 = _hazure(_t, _id, _ed.group(1))
+        if _t2 != _t: open(f, "w", encoding="utf-8").write(_t2)
+        continue
+    _t = re.sub(r'<p class="lead" data-hazure="[^"]*"[^>]*>.*?</p>', "", _t, count=1, flags=re.S)
     _span = re.search(r'<span>日程</span><b>(.*?)</b>', _t)
     _sc = _succ(_t)
     _back = re.search(r'<a [^>]*href="(/odekake-[a-z]+)"[^>]*>([^<]*おでかけリスト)へ?</a>', _t)
