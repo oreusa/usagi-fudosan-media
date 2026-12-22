@@ -50,17 +50,35 @@
 "site": "chocoZAP（チョコザップ）",
 "tried": "2026-12-14"
 },
+"https://chocozap.jp/studios/newest": {
+"desc": "チョコザップで手軽にちょこっと運動！ついでに美容＋リフレッシュも！月額料金2,980円（税込3,278円）、着替え不要だから仕事帰りや外出ついで、家事の合間のスキマ時間にも。1日5分の健康習慣を始めよう！",
+"img": "https://chocozap.jp/images/og_image.png",
+"site": "chocoZAP（チョコザップ）",
+"tried": "2026-12-22"
+},
 "https://corp.ankerjapan.com/news/661": {
 "desc": "",
 "img": "https://corp.ankerjapan.com/og-image/01M88MVJWJP3PA930TXD2M73QQ.jpg",
 "site": "アンカー・ジャパン株式会社",
 "tried": "2026-12-04"
 },
+"https://ecoeat.co.jp/shop/tonarie-yamatotakada/": {
+"desc": "食品ロス削減ショップ ecoeat トナリエ大和高田店（大和高田市）。賞味期限が近い・過ぎた加工食品をお手頃価格で販売しています。営業時間・アクセス・LINE・Instagramをご案内します。",
+"img": "https://3j7b0zwwudsfbduc.public.blob.vercel-storage.com/site/stores/6ab2fe24-9d0d-45dd-a4b3-ee4998d12aea.jpg",
+"site": "ecoeat.co.jp",
+"tried": "2026-12-22"
+},
 "https://event.amnibus.com/kodocha-loft-vol2/": {
 "desc": "",
 "img": "https://img.event.amnibus.com/wp-content/uploads/b75c04e25e16b4bbc7356e9599bd2c6f.jpg",
 "site": "AMNIBUS |",
 "tried": "2026-12-04"
+},
+"https://fitness365.jp/post-4275/": {
+"desc": "GRAN FITNESS 24 新長田店は、2027年1月4日（月）午前11時にグランドオープン予定です。本格サウナ、ゴルフシミュレーター、高濃度酸素ルームまで、すべて月会費内でご利用いただける\"HYBRID FITNE...",
+"img": "https://fitness365.jp/common/wp-content/uploads/gym_senko2.jpg",
+"site": "グランフィットネス24 | 最上級の空間＆最上級のマシンすべ",
+"tried": "2026-12-22"
 },
 "https://gs-tea.jp/event/popup_hankyu_nishinomiya_2026": {
 "desc": "2026年12月2日（水）から8日（火）まで、西宮阪急 1階に George Steuart Tea が初出店…",
@@ -402,6 +420,12 @@
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
 },
+"https://prtimes.com/main/html/rd/p/000000072.000033002.html": {
+"desc": "株式会社コズミックホールディングスのプレスリリース（2026年12月21日 16時00分）東京で話題沸騰の「ノスタルジック中華そば」が天神橋筋商店街に初上陸！「トンちゃんラーメン 天満店」が12月28日（月）グランドオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/33002/72/33002-72-857f598fb2724a1358a4117ee38c98c3-2420x1728.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-22"
+},
 "https://prtimes.com/main/html/rd/p/000000153.000162689.html": {
 "desc": "株式会社リブ・マックスのプレスリリース（2026年12月18日 10時33分）ホテル一体型のコインランドリー「MAXWASH & CAFE姫路駅前店」2026年12月18日（金）新規オープン！",
 "img": "https://prcdn.freetls.fastly.net/release_image/162689/153/162689-153-9bfadfb149d4906733d38fd3aa294f9f-1200x900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -431,6 +455,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/80252/543/80252-543-fdd30452157b1335c3055c033698f2eb-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
+},
+"https://prtimes.com/main/html/rd/p/000000929.000030133.html": {
+"desc": "17LIVE株式会社のプレスリリース（2026年12月22日 16時00分）コミュニティ×エンターテインメントの新たなチャレンジとしてPOKER HOUSE & BAR「m HOLD’EM 神戸三宮」をオープン",
+"img": "https://prcdn.freetls.fastly.net/release_image/30133/929/30133-929-270a183f89b5b7d2360cd5821bc94640-773x497.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-22"
 },
 "https://prtimes.com/main/html/rd/p/000001028.000028066.html": {
 "desc": "株式会社カワサキモータースジャパンのプレスリリース（2026年12月19日 10時00分）世界文化遺産「姫路城」のお膝元に「カワサキ プラザ姫路」が、2026年12月19日(土)にGRAND OPEN！",
@@ -1945,5 +1975,15 @@
 "img": "https://yotteba.co.jp/yotteba/prd/wp/wp-content/themes/wp_imp/assets/images/ogp.jpg",
 "site": "【公式】居酒屋革命 酔っ手羽 - 笑って食べて、笑って飲める",
 "tried": "2026-12-04"
+},
+"https://yudetaro.jp/news/": {
+"desc": "ゆで太郎,日本そば,ゆで太郎システム,フランチャイズ,オーナー,蕎麦",
+"img": "",
+"site": "yudetaro.jp",
+"tried": "2026-12-22"
+},
+"https://yumicorebody.com/news/天王寺スタジオ-2027年2月grand-open-プレオープン実施のお/": {
+"err": "'ascii' codec can't encode characters in position 10-16: ordinal not in range(12",
+"tried": "2026-12-22"
 }
 }
