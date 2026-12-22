@@ -405,6 +405,7 @@ for sp in spots:
     _oi = _og_intro(_o.get("desc", ""), nm)
     if _OGN.get((_o.get("desc") or "")[:60], 0) > 1: _oi = ""
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
+    if re.search(r"未定|見送", mo.get("note") or ""): _oi = ""  # 12/22 西大寺 節分：紹介の定型文が「豆まきが行われます」と言い切るが、同じページに今年は未定とある → 自分の文だけ出す
     ih = (f'<h2>公式ページの紹介</h2><p class="lead">{e(_sn(_o.get("site")))}では「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_sn(_o.get("site")))}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
     ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
     page = f"""<!doctype html>
