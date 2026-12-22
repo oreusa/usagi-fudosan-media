@@ -55,6 +55,14 @@ def md(v):
     return [(int(y) if y else None, int(a), int(b)) for y, a, b in m if 1 <= int(a) <= 12 and 1 <= int(b) <= 31]
 
 
+def toshi_owari(j):
+    """12/22 夜：USJ は 1/1 21:00、丹後王国は 0:30 閉門なのに、どれも「元日の朝まで」と書いていた → 終わりの時刻が1つに読める時はその時刻を書く"""
+    m = re.fullmatch(r"[^〜～]*[〜～]\s*(1/1|元日|翌)?\s*(\d{1,2})[:：](\d\d)[^〜～]*", j or "")
+    if not m or re.search(r"以降|ごろ|頃|順次|なくなり|終夜", j): return "元日（1/1）の朝まで"
+    h = int(m[2]); hh = h - 24 if h >= 24 else h
+    if not m[1] and h < 24 and hh > 6: return "元日（1/1）の朝まで"
+    return f"元日（1/1）の{hh}:{m[3]}まで"
+
 def owari_hi(v):
     """クリスマスの「期間」の終わりの日（12/22 夜：「〜2027/2/14、12/31休園」が 12/31 まで・「〜2027/2/28の開催日、12/5〜31は毎日」が 12/5 までと出ていた）。
     休みの句を外し、いちばん遅い日。shin/nenmatsu.py の _md と同じ読み方"""
@@ -126,7 +134,7 @@ def std(seg, rv, ac):
         nr = rv.get("人数・料金", "")
         ryo = clause(nr, r"円|無料|自由|志納") ; yoyaku = clause(nr, r"予約|整理券|申込|申し込み|先着|抽選")
         if ryo or yoyaku: used.add("人数・料金")
-        owari = "元日（1/1）の朝まで" if re.search(r"1/1|(?<!\d)0:\d\d|翌\s*\d|元日|元旦", jikan) else ("12/31" if jikan else "")
+        owari = toshi_owari(jikan) if re.search(r"1/1|(?<!\d)0:\d\d|翌\s*\d|元日|元旦", jikan) else ("12/31" if jikan else "")
     elif seg == "hatsuuri":
         ryo_l = "福袋"
         h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")

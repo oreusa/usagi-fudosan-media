@@ -17,7 +17,7 @@ if(D.items.some(function(x){return x.bgs}))document.head.insertAdjacentHTML("bef
 var BYI={};IT.forEach(function(x){BYI[x.i]=x});
 /* 12/2 owner「開店閉店まえとかわってない」：開店閉店は「2週間の日にちの帯」「話題の初出店」「日ごとの束」の形。日が過ぎた「これから」は「開いた」へ */
 var KT=PG.id==="kaiten",KT0=Date.parse(TD+"T00:00:00Z"),KWD="日月火水木金土";
-if(KT){IT.forEach(function(x){var s=(x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
+if(KT){IT.forEach(function(x){var s=(x.dd||x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
     /* 板の大きな字は作った日の数で古くなる→開いた日に数え直す */var lb=((x.d||"").match(/(開店|期間限定|閉店)$/)||[])[1]||"",n=x._n;if(!x._fz)x.big=lb==="閉店"?(n>0?"あと"+n+"日で閉店":n===0?"きょう閉店":"閉店しました"):lb==="期間限定"?(n>0?"あと"+n+"日で始まる（期間限定）":n===0?"きょうから（期間限定）":"開催中（期間限定）"):(n>0?"あと"+n+"日で開店":n===0?"きょう開店":(-n)+"日前に開店")});
   if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}
 /* 12/4 owner「開店閉店もお洒落に・なんだこれ」：同じ日・同じ店が2つの発表（公式とプレスリリース）から2回出ていた（関西16件）→ 名前の「店」・空白・全角半角をそろえて1つに（写真がある方を残す） */

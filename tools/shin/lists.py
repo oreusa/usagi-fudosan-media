@@ -16,7 +16,7 @@ def _kw(x):
     w = x.get("w")
     if w != "soon" or "日は未発表" in (x.get("d") or ""):
         return w
-    s8 = str(x.get("id") or "")[:8]
+    s8 = str(x.get("dd") or x.get("id") or "")[:8]  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
     if not s8.isdigit():
         return w
     today = (_d.datetime.utcnow() + _d.timedelta(hours=9)).strftime("%Y%m%d")
@@ -337,6 +337,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
               'rows': [r for r in [['日', f"{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）{lab}" + (f"〜{x['end']}" if x.get('end') else '')], ['場所', x.get('pl') or x['p']], ['時間', x.get('tm') or '']] if r[1]],
               'mq': (x.get('pl') or '') + ' ' + x['n'], 'big': ('あと' + str((d - datetime.date.today()).days) + '日で' + lab if d.isoformat() > TD else ('きょう' + lab if d.isoformat() == TD else ''))}
         if it['id'] in sp: it['sp'] = '/kaiten/' + it['id']
+        if it['id'][:8] != d.strftime('%Y%m%d'): it['dd'] = d.strftime('%Y%m%d')  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
         # 11/23 夜の見回り：日がまだ発表されていない店（fuzzy＝「2027年3月」）が日付の欄で 3/1 になっていた → 「3月予定（日は未発表）」と書く。期間限定の終わりも「〜12/13」の形に
         if x.get("fuzzy"):
             fz = x["fuzzy"]; it["d"] = re.sub(r"^\d{4}年", "", fz) + "予定（日は未発表）・" + lab; it["big"] = ""
@@ -349,6 +350,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         if og.get('img'):
             it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
+        if it.get('dd') and re.search(r'\d月\d+日', intro) and f'{d.month}月{d.day}日' not in intro: intro = ''  # 12/22 変わる前の日付の発表文（みつぼしや 12月23日オープン）は出さない
         if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
         kt.append(it)
     # 12/4 同じ日・同じ店名（公式と PR TIMES の両方から入った物）は1つに。画面（list.js）だけで消していたので、上の件数・タブ・下の一覧の数が合わなかった
@@ -357,7 +359,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         return re.sub(r'店$', '', re.sub(r'[\s・]', '', _u.normalize('NFKC', str(t or '')))).lower()
     _seen, _out = {}, []
     for _x in kt:
-        _k = (str(_x.get('id', ''))[:8], _x['w'], _nm(_x['t']))
+        _k = (str(_x.get('dd') or _x.get('id', ''))[:8], _x['w'], _nm(_x['t']))
         _o = _seen.get(_k)
         if not _o: _seen[_k] = _x; _out.append(_x); continue
         if not _o.get('im') and _x.get('im'): _o.update({k: _x[k] for k in ('im', 'cr', 'cu', 'th') if k in _x})
@@ -380,8 +382,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     # 12/5 今週オープンのお店（きょうから7日・週ごとの1ページ）：「今週 オープン 大阪」で探す人へ。3店より少ない週は作らない
     try:
         _t0 = datetime.date.today(); _t1 = _t0 + datetime.timedelta(days=6)
-        kw = [x for x in kt if x['w'] == 'soon' and re.match(r'\d{8}', str(x.get('id', ''))) and _t0.strftime('%Y%m%d') <= str(x['id'])[:8] <= _t1.strftime('%Y%m%d')]
-        kw.sort(key=lambda x: str(x['id'])[:8])
+        kw = [x for x in kt if x['w'] == 'soon' and re.match(r'\d{8}', str(x.get('id', ''))) and _t0.strftime('%Y%m%d') <= str(x.get('dd') or x['id'])[:8] <= _t1.strftime('%Y%m%d')]
+        kw.sort(key=lambda x: str(x.get('dd') or x['id'])[:8])
         if len(kw) >= 3:
             _r = f"{_t0.month}/{_t0.day}〜{_t1.month}/{_t1.day}"
             c = copy.deepcopy(cfg)
