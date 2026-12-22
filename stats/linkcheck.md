@@ -1,24 +1,24 @@
-# リンクの確かめ（2026-12-22 14:57 JST・2786件・HPの全ページ）
+# リンクの確かめ（2026-12-22 15:00 JST・2788件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／6・初もうで 30／1・おでかけ 1066／15・ほか 754／28
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 84／7・初もうで 30／1・おでかけ 1068／14・ほか 754／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
+- ✗ [おでかけ] ダイワロイネットホテル和歌山0.3km・★4.48・4,845円〜（links/o/002e0464.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=31375
+- ✗ [おでかけ] ホテルルートイン神戸三田-新三田駅前-2.8km・★4.41・6,925円〜（links/o/013e2921.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=201927
+- ✗ [おでかけ] さんだサンライズホテル本町2.6km・★4.27・4,940円〜（links/o/013e2921.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=192377
+- ✗ [おでかけ] 神戸 ホテル フルーツ・フラワー0.5km・★4.03・5,350円〜（links/o/019dfe55.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=147438
+- ✗ [おでかけ] 江戸三0.6km・★4.71・28,600円〜（links/o/032b8cd0.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=191446
+- ✗ [おでかけ] しあわせの村3.4km・★4.25・4,000円〜（links/o/080c01f2.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=109183
+- ✗ [おでかけ] HOTEL SAILS1.3km・★4.85・3,762円〜（links/o/081cb950.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=184907
+- ✗ [おでかけ] ホテルルートイン東近江八日市駅前1.2km・★4.36・7,700円〜（links/o/082075ea.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=160980
+- ✗ [おでかけ] エースホテル京都0.2km・★4.67・19,576円〜（links/o/09b308bf.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=183710
+- ✗ [おでかけ] Hotel Noum OSAKA0.8km・★4.83・2,970円〜（links/o/0a522003.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=176746
+- ✗ [おでかけ] リフテル大阪空港前1.3km・★4.3・4,600円〜（links/o/0cffefa5.html）500 https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=149455
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/e67e3cf6.html）429 https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
@@ -52,6 +52,7 @@
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
+- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）TimeoutError https://rurie.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
