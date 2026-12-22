@@ -391,7 +391,7 @@ function saved(){var M=D.querySelector(".sodr");if(!M)return;var T=new Date(),f=
  var L=svGet().filter(function(x){return !x.e||x.e>=td});if(!L.length)return;L.sort(function(a,b){return(a.s&&a.s>td?a.s:td).localeCompare(b.s&&b.s>td?b.s:td)||(a.e||"").localeCompare(b.e||"")});
  function md(s){return +s.slice(5,7)+"/"+(+s.slice(8,10))}
  function tag(x){if(x.k==="k")return x.s===td?["きょう開店",1]:x.s===tm?["あした開店",1]:x.s>td?[md(x.s)+" 開店",0]:["開店しました",0];
-  if(x.s&&x.s===tm)return["あしたから",1];if(x.e===td)return["きょうまで",1];if(x.e===tm)return["あしたまで",1];if(x.s&&x.s>td)return[md(x.s)+"から",0];return[x.e?md(x.e)+"まで":"開催中",0]}
+  if(x.s&&x.s===x.e&&x.s>=td)return x.s===td?["きょうだけ",1]:x.s===tm?["あしただけ",1]:[md(x.s)+"だけ",0];if(x.s&&x.s===tm)return["あしたから",1];if(x.e===td)return["きょうまで",1];if(x.e===tm)return["あしたまで",1];if(x.s&&x.s>td)return[md(x.s)+"から",0];return[x.e?md(x.e)+"まで":"開催中",0]}
  var E=function(z){return String(z||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  var h='<div class="smh"><span class="son"><i style="--a:#E0457B"></i>SAVED</span><span class="svn">'+L.length+'件</span></div><h2 class="smn1">保存したもの</h2>'+L.slice(0,6).map(function(x){var g=tag(x);return '<a class="smr" href="'+E(x.u)+'"><span><b>'+E(x.t)+'</b><small>'+(x.k==="k"?"お店":"おでかけ")+'</small></span><em class="svt'+(g[1]?" hot":"")+'">'+g[0]+'</em></a>'}).join("")+'<p class="svp">この端末だけに残ります。前の日になると「あしたから」と出ます。</p>';
  var B=D.createElement("div");B.className="smn svd";B.innerHTML=h;var mn=D.getElementById("smn");mn?mn.insertAdjacentElement("afterend",B):M.appendChild(B)}
