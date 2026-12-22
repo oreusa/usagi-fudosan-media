@@ -1429,5 +1429,53 @@
    "omo.rokko"
   ],
   "auto": 1
+ },
+ "ロックベイガーデン いちご狩り": {
+  "acc": [
+   "strawberryfarm.rbg"
+  ],
+  "auto": 1
+ },
+ "いちご園フェリーチェ いちご狩り": {
+  "acc": [
+   "felice_1583"
+  ],
+  "auto": 1
+ },
+ "宮津 ストロベリーパーク いちご狩り": {
+  "acc": [
+   "mercure_kyoto_miyazu"
+  ],
+  "auto": 1
+ },
+ "佐右衛門ファーム いちご狩り": {
+  "acc": [
+   "saemon.farm"
+  ],
+  "auto": 1
+ },
+ "湊川神社 とんど焼き": {
+  "acc": [
+   "minatogawa_jinja_kobe"
+  ],
+  "auto": 1
+ },
+ "西浦農園 いちご狩り": {
+  "acc": [
+   "kobe_satoyamagurasi"
+  ],
+  "auto": 1
+ },
+ "服部天神宮 とんど焼き": {
+  "acc": [
+   "hattoritenjingu.official"
+  ],
+  "auto": 1
+ },
+ "ハーベストの丘 いちご狩り2027": {
+  "acc": [
+   "harvesthill_sakai"
+  ],
+  "auto": 1
  }
 }

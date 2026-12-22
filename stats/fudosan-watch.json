@@ -854,6 +854,7 @@
 "https://www.pref.kyoto.jp/suiji/hondawarasyougatsu.html",
 "https://www.pref.kyoto.jp/tel.html",
 "https://www.pref.kyoto.jp/tikyu/news/ecodrivecontest2026.html",
+"https://www.pref.kyoto.jp/tikyu/news/zebadviser-seminar.html",
 "https://www.pref.kyoto.jp/wedo-kp/index.html",
 "https://www.pref.kyoto.jp/y-no-kikaku/news/marche/porta.html",
 "https://www.pref.kyoto.jp/y-no-kikaku/news/marche/yamashiro_marche.html",
@@ -1700,6 +1701,7 @@
 "https://www.pref.wakayama.lg.jp/prefg/070700/d00217599.html",
 "https://www.pref.wakayama.lg.jp/prefg/070700/d00223364.html",
 "https://www.pref.wakayama.lg.jp/prefg/070700/kenyuurin/Jkurejitto.html",
+"https://www.pref.wakayama.lg.jp/prefg/072000/d00216584.html",
 "https://www.pref.wakayama.lg.jp/prefg/080300/d00203419.html",
 "https://www.pref.wakayama.lg.jp/prefg/080604/d00221327.html",
 "https://www.pref.wakayama.lg.jp/prefg/080800/d00201736.html",
@@ -3346,7 +3348,9 @@
 "https://www.hankyu-hanshin.co.jp/2026/11/f13bba8a94d5bed2d606acd9c03326149254f55c.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/126793a0447c711e8fda70867a8b46c2c5056d2c.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/2ecb15af1f9b68f9b90d87fbba7dd53fafa2d967.pdf",
+"https://www.hankyu-hanshin.co.jp/2026/12/a5ca173b703d8e17d0d501b2d5552322663a3361.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/b43b8e7cb5f8fff9f4cf98a932e6b25c189c5098.pdf",
+"https://www.hankyu-hanshin.co.jp/2026/12/c7c198ac3846b3439cdd7c344737352d50444ea4.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/d02fc7470b795a13b25ef1b911b232eead174434.pdf",
 "https://www.hankyu-hanshin.co.jp/contact/",
 "https://www.hankyu-hanshin.co.jp/corporate/",
@@ -3968,6 +3972,13 @@
 "cat": "dekiru",
 "t": "2026.12.22 その他 【リリース】 尼崎市と阪神電気鉄道がまちづくり協定を更新 ～南部地域の都市再生を目指した取組みを継続･拡充していきます～",
 "url": "https://www.hankyu-hanshin.co.jp/release/2026/12/59d659bc1f012e98608d4a00ef3f985fa72fef96.pdf"
+},
+{
+"date": "2026-12-22",
+"src": "阪急阪神HD ニュース",
+"cat": "dekiru",
+"t": "2026.12.22 不動産 【お知らせ】 阪急阪神ホテルズ 月次営業概況（2026年11月）を更新しました",
+"url": "https://www.hankyu-hanshin.co.jp/2026/12/a5ca173b703d8e17d0d501b2d5552322663a3361.pdf"
 }
 ]
 }
