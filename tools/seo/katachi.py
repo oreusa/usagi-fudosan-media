@@ -134,7 +134,9 @@ def std(seg, rv, ac):
         nr = rv.get("人数・料金", "")
         ryo = clause(nr, r"円|無料|自由|志納") ; yoyaku = clause(nr, r"予約|整理券|申込|申し込み|先着|抽選")
         if ryo or yoyaku: used.add("人数・料金")
-        owari = toshi_owari(jikan) if re.search(r"1/1|(?<!\d)0:\d\d|翌\s*\d|元日|元旦", jikan) else ("12/31" if jikan else "")
+        _k = re.search(r"(2[0-3]):(\d\d)(?:出航|開始|から|〜)?[・、（\s]{0,2}約(\d{2,3})分", jikan or "")  # 12/22 夜：23:30出航・約60分が「12/31」
+        _f = int(_k[1]) * 60 + int(_k[2]) + int(_k[3]) - 1440 if _k else -1
+        owari = f"元日（1/1）の{_f // 60}:{_f % 60:02d}ごろ" if _f >= 0 else toshi_owari(jikan) if re.search(r"1/1|(?<!\d)0:\d\d|翌\s*\d|元日|元旦", jikan) else ("12/31" if jikan else "")
     elif seg == "hatsuuri":
         ryo_l = "福袋"
         h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")

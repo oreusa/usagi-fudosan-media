@@ -103,6 +103,23 @@ def find_date(s, pub):
 
 
 def name_of(title):
+    """12/22 夜：「焼肉ホルモン 龍の巣」の店が「シン新宿三丁目店」、「もつ焼きばん」の店が「大宮店」、「ネクステージ桜井店」が「総合店」と出ていた
+    → 地名だけの店名は前の【】「」のお店の名前とつなぐ。「総合店」のような種類の言葉は名前にしない"""
+    n = _name_of(title)
+    if re.fullmatch(r"(?:総合|路面|旗艦|新|直営|常設)(?:店|店舗)", n):
+        c = [x for x in re.findall(r"[「『]([^「」『』]{3,40}店)[」』]", title) if x != n]
+        return c[0] if c else ""
+    if re.fullmatch(r"(?:シン|新)?[一-龥]{1,6}(?:駅前|[東西南北]口|[一二三四五六七八九十\d]丁目)?店", n):
+        i = title.find(n)
+        c = [x.strip() for x in re.findall(r"[【「『]([^【】「」『』]{2,16})[】」』]", title[:max(i, 0)])
+             if not x.strip().endswith("店") and not re.search(r"月|日|年|！|オープン|OPEN|開店|出店|限定|お知らせ|新店|速報|初", x)]
+        if c: return c[-1] + " " + n
+        pre = re.split(r"[！!？?。、\s】\]）)」』“”]", title[:max(i, 0)].rstrip("「『"))[-1]
+        if 2 <= len(pre) <= 16 and not re.search(r"[のがをにではも]$|県|都内|市に|号", pre): return pre + " " + n
+    return n
+
+
+def _name_of(title):
     t = title.replace("『", "「").replace("』", "」")
     # 「A」「B」が…オープン → A・B（主語のかぎかっこ）
     # 「を」は「…をオープン」の時だけ（11/17「こだわりの「だし」を承継」を店の名前にしていた）
@@ -252,6 +269,7 @@ def from_release(u, t, pub, h):
     if len(_tp) == 1 and _tp[0] != p:
         _mc = re.search(re.escape(_tp[0]) + r"([^\s、。「」『』（）()]{1,6}?[市区町村])", t)
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
+    tm = re.sub(r"^(?:[\[［]|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
