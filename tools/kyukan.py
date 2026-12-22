@@ -80,3 +80,34 @@ def tsugi(r, today, en):
         d += datetime.timedelta(days=1)
         if hyou(r, d): return d
     return ""
+def yasumi_bun(r, today, st, en):
+    """12/23 休みの日を表に持っているのに1件ページに書いていなかった（46枚。テート美術館 ターナー展の年末の休みなど）→「月曜（1/11は開く）、12/28〜1/4」の1行にする。
+    開く日の方が少ない催し・これからの休みが無い催しは ""。"""
+    if not isinstance(r, dict) or r.get("days") or r.get("dow"): return ""
+    a, b = max(_d(today), _d(st) if st else _d(today)), _d(en); one = datetime.timedelta(days=1)
+    zen = [a + one * i for i in range((b - a).days + 1)]
+    iso = set(r.get("yasumi") or []); kk = r.get("yasumi_kikan") or []
+    off = [d for d in zen if d.isoformat() in iso or any(x <= d.isoformat() <= y for x, y in kk)]
+    if not off or len(off) * 2 > len(zen): return ""
+    shu, ake = [], []
+    for w in range(7):
+        al = [d for d in zen if d.weekday() == w]; op = [d for d in al if d not in off]
+        if len(al) - len(op) >= 3 and len(op) <= 4 and len(op) * 3 <= len(al): shu.append(w); ake += op
+    nokori = [d for d in off if d.weekday() not in shu]
+    g = []
+    for d in sorted(nokori):
+        if g and d - g[-1][1] == one: g[-1][1] = d
+        else: g.append([d, d])
+    for x in g:   # 年末年始のような続いた休みは、両はしの曜日の休みも入れて書く（「12/29〜1/3」ではなく「12/28〜1/4」）
+        if x[1] - x[0] >= one * 2:
+            while x[0] - one in off: x[0] -= one
+            while x[1] + one in off: x[1] += one
+    for i in range(len(g) - 1, 0, -1):
+        if g[i][0] <= g[i - 1][1] + one: g[i - 1][1] = max(g[i][1], g[i - 1][1]); del g[i]
+    md = lambda d: f"{d.month}/{d.day}"
+    nado = len(g) > 6; g = g[:4] if nado else g
+    o = []
+    if shu: o.append("・".join("月火水木金土日"[w] for w in shu) + "曜" + (f"（{'・'.join(md(d) for d in sorted(ake))}は開く）" if ake else ""))
+    o += [md(x) if x == y else f"{md(x)}{'・' if y - x == one else '〜'}{md(y)}" for x, y in g]
+    # 表にあるのが近い日だけの長い催しは、それで全部とは書かない
+    return "、".join(o) + ("など（くわしくは公式で）" if nado else "（ほかの休みは公式で）" if not shu and b - off[-1] > one * 60 else "")
