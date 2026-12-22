@@ -1,19 +1,17 @@
-# 2026-12-22 21:17 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-kaitai-shimekiri https://kansai.townnote.app/hatsumode https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-kaitai-shimekiri
+# 2026-12-23 03:49 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-akiya-3000 https://kansai.townnote.app/toshikoshi https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-akiya-3000
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜カレンダー（23日）と「12/23（水）」の見出し｜カレンダーでは「3店」だが、見出しでは「4店」と表示されており件数が食い違っている｜どちらかの表記を正しい件数（3店）に統一する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜BONTEMPS｜説明文の先頭に中身のない「《》」が表示されている｜《》の中に正しい文字列を入れるか、不要な括弧を削除する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜飯・汁・魚 みつぼしや アリオ八尾店｜12/28オープンの店舗が「12/23（水）」の日付見出しの下に並んでいる｜12/28用の日付見出しを設けてその下に移動させる
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsumode y0｜絞り込みボタンの「すべて」｜薄い青色の背景に白い文字が重なっており、コントラストが低く薄くて読みにくい｜背景を濃い色にするか文字色を濃い色にして、はっきり読めるようにする
-？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/toshikoshi：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/toshikoshi y1500｜東山浄苑東本願寺の除夜の鐘｜時間が「12/31 11:00〜14:00」と大晦日の昼で終了するのに、期間が「12/31〜元日」となっていて食い違っている｜期間表示を「12/31」に直す
+？ 目（関西）https://kansai.townnote.app/toshikoshi y1500｜奈良県護国神社 除夜祭・御火焚祭｜本文に「三日まで御火焚祭」とあるのに、期間が「12/31〜元日」となっていて食い違っている｜期間表示を「12/31〜1/3」に直す
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten y0｜日付カレンダー（22日〜28日）｜各日付の下の件数（8店、10店など）が背景の木のイラストと重なって読みにくい｜件数の周りにも白背景を敷くか、文字色を濃くして背景と重ならないようにする
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目：Gemini のエラー 25回（429 503 TimeoutError）・21分
+？ 目：Gemini のエラー 28回（429 503 TimeoutError）・22分
