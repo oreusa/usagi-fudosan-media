@@ -3,7 +3,7 @@
 行の形：【夜 おでかけ追加】府県｜名前｜期間｜時間｜料金｜会場（市区町村）｜休み｜公式URL（休みは無くてもよい）
 ・同じ公式URL・同じ名前のカードがあれば足さない。終わった物（終わり < 今日）は足さない。
 ・同じ府県の最後のカードの後ろに入れる。足した後は odekake_ld.py・odekake_pref.py・odekake_spot.py を回す（帳面 odekake-list-1947.md）。"""
-import re, sys, datetime, html
+import re, sys, datetime, html, json, hashlib
 P = "links/index.html"
 W = "月火水木金土日"
 TODAY = datetime.date.today().isoformat()
@@ -22,6 +22,9 @@ def md(x):
 
 src = open(sys.argv[1], "rb").read().decode("utf-8", "ignore")
 s = open(P, encoding="utf-8").read()
+# 12/22 1枚にまとめた ハーベストの丘 が毎時戻って2枚になった → イルミの表（data.py）に同じ公式ページがある物・hazure.json で外した物は足さない
+ILLUMI = set(re.findall(r'"(https?://[^"]+)"', open("tools/illumi/data.py", encoding="utf-8").read()))
+HAZURE = json.load(open("tools/hazure.json", encoding="utf-8"))
 n = 0
 for line in src.splitlines():
     m = re.match(r"【夜 おでかけ追加】(.*)", line)
@@ -48,6 +51,8 @@ for line in src.splitlines():
     if re.search(r"イルミ|ライトアップ", name):  # イルミ・ライトアップは tools/illumi/data.py の係
         continue
     if b.isoformat() < TODAY or url in s or f">{html.escape(name)}<" in s:
+        continue
+    if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue
     city = re.search(r"（([^（）]*?[市町村区])）", ven)
     place = re.sub(r"（[^（）]*）", "", ven).strip()
