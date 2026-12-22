@@ -1477,5 +1477,35 @@
    "harvesthill_sakai"
   ],
   "auto": 1
+ },
+ "生駒山上遊園地 初日の出と運試しくじ": {
+  "acc": [
+   "ikomasanjou"
+  ],
+  "auto": 1
+ },
+ "福良港 初日の出クルーズ2027": {
+  "acc": [
+   "uzushio_cruise"
+  ],
+  "auto": 1
+ },
+ "令和9年尼崎市消防出初式": {
+  "acc": [
+   "amagasaki.119.fd"
+  ],
+  "auto": 1
+ },
+ "和歌山城 新春初登閣": {
+  "acc": [
+   "wakayamajo_official"
+  ],
+  "auto": 1
+ },
+ "枚方・寝屋川 合同消防出初式2027": {
+  "acc": [
+   "hirane119_dezome"
+  ],
+  "auto": 1
  }
 }

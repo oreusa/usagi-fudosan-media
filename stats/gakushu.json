@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/21）",
    "num": 51,
-   "line": "1日43人（7日で 325）",
+   "line": "1日43人（7日で 326）",
    "note": ""
   },
   {
@@ -26,7 +26,7 @@
   {
    "id": "jikkou",
    "name": "指令をやったか（月）",
-   "num": "月あての指令 6本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
+   "num": "月あての指令 7本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
    "line": "きのうの1つをやった・3日以上 手が無い指令 0本",
    "ans": "外れ",
    "why": "仕組みを作っても、月が指令どおりに動かなければ意味がない（11/12 オーナー）",
@@ -53,11 +53,11 @@
   {
    "id": "spot-more",
    "name": "1件ページの中身（時間・料金・駐車場）",
-   "num": "507件のうち 時間か料金つき 414件・まだ調べていない 44件・最後に足した日 12-22・外から 27人/週",
+   "num": "516件のうち 時間か料金つき 423件・まだ調べていない 44件・最後に足した日 12-22・外から 27人/週",
    "line": "1日5件足す・外から 週10人",
    "ans": "当たり",
    "why": "題は探す人の言葉になっている。足りないのは、探す人が知りたい中身",
-   "val": 414
+   "val": 423
   },
   {
    "id": "post",
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "直接・アプリ 96・ほか（www.facebook.com） 88・X 42・ほか（m.facebook.com） 39・Yahoo 20・Threads 18・Bing 12・ほか（lm.facebook.com） 5",
+   "num": "直接・アプリ 97・ほか（www.facebook.com） 88・X 42・ほか（m.facebook.com） 39・Yahoo 20・Threads 18・Bing 12・ほか（lm.facebook.com） 5",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "当たり",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7922・crawler 1219・OAI-SearchBot 691・bingbot 25・Reflectionbot 12・ExaSearchBot 5",
+   "num": "HeadlessChrome 7931・crawler 1219・OAI-SearchBot 751・bingbot 25・Reflectionbot 12・ExaSearchBot 5",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -269,7 +269,7 @@
   {
    "id": "noindex",
    "name": "載せるなの印（noindex）が付いたページ",
-   "num": "サイトマップ 2319枚のうち 0枚",
+   "num": "サイトマップ 2328枚のうち 0枚",
    "line": "0枚",
    "ans": "当たり",
    "why": "付いていると、Google は絶対に載せない",
@@ -291,6 +291,15 @@
    "to": "月の朝",
    "item": "form",
    "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 0件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
+   "why": "仕組みが目的・決まりからずれている",
+   "kind": "作る",
+   "days": 1,
+   "idle": 1
+  },
+  {
+   "to": "月の朝",
+   "item": "form",
+   "order": "【決まりと違う】お客さんの画面の言葉：6枚（index.html（作りかけの言葉）, o/6dbd74d0.html（作りかけの言葉）, odekake-nara.html（作りかけの言葉））。tools/allcheck/ngcheck.py links で場所を出して直す（決まり：中の名前・使わない言葉をお客さんのページに出さない）",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -2584,7 +2593,7 @@
    ],
    [
     "2026-12-22",
-    414
+    423
    ]
   ],
   "city-tasu": [
@@ -4917,6 +4926,10 @@
    [
     "2026-12-22",
     325
+   ],
+   [
+    "2026-12-22",
+    326
    ]
   ],
   "idx": [
@@ -6274,6 +6287,10 @@
    ],
    [
     "2026-12-21",
+    156
+   ],
+   [
+    "2026-12-22",
     156
    ],
    [
