@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-23 08:52 JST・3052件・HPの全ページ）
+# リンクの確かめ（2026-12-23 08:57 JST・3052件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／7・紅葉 8／1・イルミ 86／9・初もうで 41／1・おでかけ 1303／24・ほか 769／32
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 86／5・初もうで 41／1・おでかけ 1303／7・ほか 769／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -47,6 +47,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/cb3391.html）URLError https://www.spaworld.co.jp/event/spaworld-gokuraku-christmas-2026/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/61a416.html）URLError https://illuminagegroup.com/ja/events/kobe/countdown/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
