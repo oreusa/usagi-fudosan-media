@@ -1,17 +1,19 @@
-# 2026-12-22 05:54 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-kaitai-shimekiri https://kansai.townnote.app/hatsumode https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-kaitai-shimekiri
+# 2026-12-22 21:17 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-kaitai-shimekiri https://kansai.townnote.app/hatsumode https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-kaitai-shimekiri
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/ y1500｜もうすぐ開くお店｜今日（12月22日）より過去の日付である「12月21日」のお店が表示されている｜これからオープンする日付（22日以降）のお店を表示するか、見出しを「最近オープンしたお店」などに変更する
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten y1500｜BONTEMPS｜説明文の先頭に中身のない「《》」が表示されている｜不要な「《》」を削除するか、括弧内に適切な文言を入れる
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode y0｜絞り込みボタンの「すべて」｜薄い青色の背景に白い文字が重なっており、コントラストが低く薄くて読みにくい｜背景を濃い色にするか文字色を濃い色にして、はっきり読めるようにする
 ？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/kaiten y0｜日付セレクター（22〜28日）｜数字や件数の文字が背景の木のイラストに重なって読みにくい｜ボタンの背景を不透明な白にするか、背景イラストと重ならないようにする
+？ 目（関東）https://kanto.townnote.app/kaiten y0｜日付カレンダー（22日〜28日）｜各日付の下の件数（8店、10店など）が背景の木のイラストと重なって読みにくい｜件数の周りにも白背景を敷くか、文字色を濃くして背景と重ならないようにする
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/uru-kaitai-shimekiri：Gemini が答えない
-？ 目：Gemini のエラー 27回（429 503 TimeoutError）・19分
+？ 目：Gemini のエラー 25回（429 503 TimeoutError）・21分
