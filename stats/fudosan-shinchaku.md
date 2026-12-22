@@ -3,7 +3,8 @@
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（39件）
+## 候補（40件）
+- 2026-12-22｜滋賀県｜[seido] 滋賀県国土利用計画・土地利用基本計画改定の答申について｜https://www.pref.shiga.lg.jp/cd00/press-release/35974.html
 - 2026-12-21｜兵庫県｜[seido] 宅地建物取引業免許に関する手続の電子申請｜https://web.pref.hyogo.lg.jp/ks29/wd22_000000015.html
 - 2026-12-21｜国税庁｜[seido] 貸付用不動産の評価について（法令解釈通達）｜https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm
 - 2026-12-21｜大阪市｜[seido] 2026年12月21日 令和9年度 不動産活用による保育施設整備マッチング事業について（保育事業者向け）｜https://www.city.osaka.lg.jp/kodomo/page/0000695053.html
