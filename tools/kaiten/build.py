@@ -961,8 +961,8 @@ def store_page(x, shell, near):
         rows.append(("オープン記念", E(_pk)))
         if _jk:  # 12/17 欄分け：先着・なくなり次第・1人1回などの条件は別の行に（読む人が「もらえるか」をすぐ分かる）
             rows.append(("記念の条件", E(_jk)))
-    if _sh.get("park"):
-        rows.append(("駐車場", E(_sh["park"] if re.search(r"[台し]", _sh["park"]) else _sh["park"] + "台")))
+    if _sh.get("park") and "記載なし" not in _sh["park"]:
+        rows.append(("駐車場", E(_sh["park"] + ("台" if _sh["park"][-1:].isdigit() else ""))))  # 12/22 「あり」が「あり台」と出る所だった → 数字だけの時に台を付ける
     if _sh.get("flyer"):
         rows.append(("チラシ", f'<a href="{E(_sh["flyer"])}" target="_blank" rel="noopener" data-k="1店｜チラシ">オープンのチラシを見る ↗</a>'))
     if _sh.get("job"):  # 12/5 夜が公式の求人ページを確かめた店だけ（【夜 外 見本】・【夜 開店 詳しく】9つ目）
@@ -1047,7 +1047,9 @@ def store_page(x, shell, near):
     if x.get("tm"): qa.append((f"{x['n']}の営業時間は？", x["tm"].lstrip("は") + "です（発表による）。"))
     if x.get("end"): qa.append((f"{x['n']}はいつまでですか？", wdate(datetime.date.fromisoformat(x["end"])) + "までの期間限定です。"))
     # 12/5 行く前の質問（【夜 開店 詳しく】の駐車場・オープン記念。表に出している物だけ）
-    if _sh.get("park"): qa.append((f"{x['n']}に駐車場はありますか？", ("ありません" if re.match(r"なし|無", _sh["park"]) else "あります（" + _sh["park"] + ("" if re.search(r"[台し]", _sh["park"]) else "台") + "）") + "。公式の発表によります。"))
+    if _sh.get("park") and "記載なし" not in _sh["park"]:  # 12/22 「専用なし」の店が「あります（専用なし台）」と出ていた
+        _pk = _sh["park"]; _na = re.match(r"なし|無(?!料)|(?:専用|駐車|駐輪)[^、。（(]*なし", _pk); _yo = re.sub(r"^[^、（(]*[、（(]?|[）)]$", "", _pk) if _na else ""
+        qa.append((f"{x['n']}に駐車場はありますか？", (("お店専用の駐車場はありません" + (f"（{_yo}）" if _yo else "")) if _na else "あります" if re.fullmatch(r"(?:駐車場)?あり", _pk) else "あります（" + _pk + ("台" if _pk[-1:].isdigit() else "") + "）") + "。公式の発表によります。"))
     if _sh.get("perk"): qa.append((f"{x['n']}のオープン記念は？", _sh["perk"].rstrip("。") + "（公式の発表による。数や条件は公式でご確認ください）。"))
     ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
