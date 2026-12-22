@@ -242,7 +242,7 @@ def from_release(u, t, pub, h):
     if len(_tp) == 1 and _tp[0] != p:
         _mc = re.search(re.escape(_tp[0]) + r"([^\s、。「」『』（）()]{1,6}?[市区町村])", t)
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
-    x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": (pl + ("・" + st if st and st not in pl else ""))[:70],
+    x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
         x["end"] = ds[1].isoformat()
