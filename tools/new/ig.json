@@ -1627,5 +1627,11 @@
    "biwako.otsu.kanko"
   ],
   "auto": 1
+ },
+ "PRISON BY NIGHT（奈良監獄ミュージアム）": {
+  "acc": [
+   "nara_prison_museum"
+  ],
+  "auto": 1
  }
 }
