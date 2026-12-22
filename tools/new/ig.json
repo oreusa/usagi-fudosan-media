@@ -1705,5 +1705,17 @@
    "taiseizanfudouji"
   ],
   "auto": 1
+ },
+ "伏見稲荷大社初午大祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "コンチェルト初日の出クルーズ": {
+  "acc": [
+   "thekobecruise"
+  ],
+  "auto": 1
  }
 }
