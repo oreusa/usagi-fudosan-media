@@ -118,6 +118,24 @@
  },
  {
   "date": "2026-12-22",
+  "slot": "s2",
+  "time": "09:50",
+  "type": "dekiru",
+  "threads_text": "京都市役所 西庁舎・北庁舎の寺町通沿い1階「ててまち」に、「26（にーろく）食堂」が1月5日（火）にオープンします。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "26（にーろく）食堂（京都市役所 西庁舎・北庁舎の寺町通沿い1階「ててまち」）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270105-c07b02?f=th-dekiru-1222s2"
+  ],
+  "x_text": "京都・役所 西庁舎・北庁舎の寺町に「26（にーろく）食堂」が1/5（火）オープン\n開いたら、何を頼んでみたいですか？\n#京都",
+  "x_thread": [
+   "26（にーろく）食堂のお知らせです（12/22時点）\nhttps://www.city.kyoto.lg.jp/gyozai/page/0000348789.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270105-c07b02?f=x-sokuhou-1222s2"
+  ],
+  "threads_topic": "京都",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1222-2.jpg",
+  "image_alt": "京都市役所 西庁舎・北庁舎の寺町通沿い1階「ててまち」に、「26（にーろく）食堂」が1月5日（火）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-22",
   "slot": "n3",
   "time": "12:00",
   "type": "dekiru",
