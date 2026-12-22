@@ -42,9 +42,10 @@ function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(f
   if(!!a.sh!==!!b.sh)return a.sh?1:-1;/* 11/24 きょう休館の所は下へ */
   if(S.w==="up"||S.w==="new")return a.s<b.s?-1:a.s>b.s?1:0;if(S.w==="end"||S.w==="td")return a.e<b.e?-1:a.e>b.e?1:0;
   var pa=(a.im?0:3)-(a.ok||0),pb=(b.im?0:3)-(b.ok||0);if(pa!==pb)return pa-pb;if((b.pp||0)!==(a.pp||0))return (b.pp||0)-(a.pp||0);return a.e<b.e?-1:a.e>b.e?1:0})}
-var nNow=IT.filter(function(x){return x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は数に入れない（12/21 名前を「きょう開いている」に：タブ・ホームの「開催中」は休館も入れた数で、同じ名前で126と131が並んでいた） */
-var nEnd=IT.filter(function(x){return x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return x.st==="now"&&x.left===0}).length,
- nWe=IT.filter(function(x){return x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
+/* 12/23 滋賀のページに「146件 きょう開いている」と関西ぜんぶの数が出ていた → 府県のページはその府県だけ数える */function NP(x){return !PG.p||x.p===PG.p}
+var nNow=IT.filter(function(x){return NP(x)&&x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は数に入れない（12/21 名前を「きょう開いている」に：タブ・ホームの「開催中」は休館も入れた数で、同じ名前で126と131が並んでいた） */
+var nEnd=IT.filter(function(x){return NP(x)&&x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return NP(x)&&x.st==="now"&&x.left===0}).length,
+ nWe=IT.filter(function(x){return NP(x)&&x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return NP(x)&&x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
 var T1=nTd?["きょうまで",nTd,"td"]:["7日以内に始まる",nNew,"new"];
 S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc(PG.h1||RG.n+"のおでかけ・イベント")+'</h1><p class="h1p">'+esc(PG.sub||RG.pfs)+'</p>'+
  '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>きょう開いている <b data-n="'+nNow+'">0</b>件</span></p>'+
