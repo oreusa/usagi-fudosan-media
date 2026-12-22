@@ -36,6 +36,7 @@ function size(c,w,h,d){c.width=Math.round(w*d);c.height=Math.round(h*d);var x=c.
 
 var css=D.createElement("style");
 css.textContent=[
+/* 12/23 前の形の皮のページ（おかいものの品物ごと・見つかりませんのページ）は中身に重なりの順が無く、題と説明が空の後ろにかくれて読めなかった → 中身を空の前に */"html.sora body>.v4,html.sora body>.w{position:relative;z-index:1}",
 "#sora{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;overflow:hidden;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 100%)}",
 "#sora canvas{position:absolute;left:0;top:0;width:100%;height:100%}",
 "#sora .sol2{position:absolute;inset:0;will-change:transform}","#sora canvas.cl{animation:sora-drift 160s linear infinite}",
