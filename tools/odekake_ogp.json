@@ -341,6 +341,12 @@
 "site": "inori.nara-kankou.or.jp",
 "tried": "2026-12-22"
 },
+"https://insho-domoto.com/exhibitions/3121/": {
+"desc": "京都府立堂本印象美術館、展覧会詳細ページです。大正から昭和にかけて京都で活躍した日本画家・堂本印象自らが外観から内観まですべてをデザインし設立されました。",
+"img": "https://insho-domoto.com/assets/images/ogpimg.png",
+"site": "京都府立堂本印象美術館",
+"tried": "2026-12-22"
+},
 "https://itami-im.jp/exhibitions/%E9%85%92%E3%81%AB%E3%81%AE%E3%81%BE%E3%82%8C%E5%B1%95/": {
 "desc": "市立伊丹ミュージアム（I/M アイム）のウェブサイトです。美術・工芸・俳諧・歴史の各分野におよぶ資料の収集保存と活用。様々な展覧会や講座、イベント、旧岡田家住宅・酒蔵と旧石橋家住宅の継承と公開など、多彩な芸術文化を市内外に広く発信します。",
 "img": "https://itami-im.jp/wp/wp-content/uploads/2026/10/6_安達吟光-猫の宴会.jpg",
@@ -846,6 +852,12 @@
 "img": "",
 "site": "大阪府民の森",
 "tried": "2026-12-05"
+},
+"https://omnh.jp/tokuten/2027yamatogawa/": {
+"desc": "",
+"img": "",
+"site": "omnh.jp",
+"tried": "2026-12-22"
 },
 "https://oomiwa.or.jp/omatsuri/1gatsu/?sy=2027": {
 "desc": "「大神神社 １月のおまつり｣ 繞道祭(にょうどうさい)／四方拝(しほうはい)／昭和天皇祭遙拝／献燈祭／大とんど／",
@@ -2584,6 +2596,12 @@
 "err": "HTTP Error 403: Forbidden",
 "tried": "2026-12-20"
 },
+"https://www.osaka-art-museum.jp/special_exhibition/10344": {
+"desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
+"img": "https://www.osaka-art-museum.jp/themes/custom/osaka_museum/images/ogp.jpg",
+"site": "大阪市立美術館",
+"tried": "2026-12-22"
+},
 "https://www.osaka-art-museum.jp/special_exhibition/mindai": {
 "desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
 "img": "https://www.osaka-art-museum.jp/themes/custom/osaka_museum/images/ogp.jpg",
@@ -2744,6 +2762,12 @@
 "site": "滋賀県立陶芸の森",
 "tried": "2026-12-05"
 },
+"https://www.sci-museum.jp/event/2027/02/": {
+"desc": "大阪市立科学館は大阪のビジネス中心の中之島エリアにある、日本を代表する科学のミュージアムです。子供から年配の方まで、どの年齢層の方にも支持をいただいており、「宇宙とエネルギー」をテーマに「科学を楽しむ文化」を発信しています。",
+"img": "",
+"site": "sci-museum.jp",
+"tried": "2026-12-22"
+},
 "https://www.sci-museum.jp/event/261107-270117/": {
 "desc": "大阪市立科学館は大阪のビジネス中心の中之島エリアにある、日本を代表する科学のミュージアムです。子供から年配の方まで、どの年齢層の方にも支持をいただいており、「宇宙とエネルギー」をテーマに「科学を楽しむ文化」を発信しています。",
 "img": "",
@@ -2755,6 +2779,12 @@
 "img": "",
 "site": "sci-museum.jp",
 "tried": "2026-12-11"
+},
+"https://www.shigamuseum.jp/exhibitions/12978/": {
+"desc": "",
+"img": "https://www.shigamuseum.jp/wordpress/wp-content/uploads/2026/03/菴仙ｷ晄刄蜿ｸ螻廟20_1104-2400x1594.jpg",
+"site": "滋賀県立美術館",
+"tried": "2026-12-22"
 },
 "https://www.shigaymca.org/season/2026%E3%82%A6%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E2%91%A1/": {
 "desc": "親子で楽しむ 日帰りスノーシューキャンプ 日本では昔、＜かんじき＞と言ってしなやかで丈夫な木を加工して、ふかふかな雪の上でも歩けるよう工夫していました。＜スノーシュー＞というのは西洋版の＜かんじき＞で、大人はストックも使いながら歩きます。冬の生き物たちの足跡を見つけたり、雪遊びをしたりして、親子で森の中に散策に出かけましょう。途中、雪で机と椅子を作ったら、あたたかい飲み物でほっと一息【雪の森カフェ】をしましょう♪活動レベルコース名日程宿泊対象行き先参加費★☆",
