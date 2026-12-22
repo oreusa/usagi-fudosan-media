@@ -277,6 +277,8 @@ for sp in spots:
             # 11/24 夜：開く日だけの催しは、休みの日に「次は◯月◯日」を出す（希望が丘キッチンカーが毎日やっているように読めた）
             _dl = sorted(d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d) and d >= TODAY)
             if _why == "休みの日" and _dl and _dl[0] > TODAY: stat = "きょうはお休み・次は " + ("あした " if (datetime.date.fromisoformat(_dl[0]) - d0).days == 1 else "") + jd(_dl[0])
+            _t = KY.tsugi(KAISAI.get(re.sub(r"\s+", "", nm)), d0, sp["en"])   # 12/22 開催日の表（kaisaibi.json）で、きょう休みなら次に開く日を出す
+            if _t: stat = "きょうはお休み・次は " + ("あした " if (_t - d0).days == 1 else "") + jd(_t.isoformat())
         else: stat = "開催中"
     kv = sp.get("kv", {})
     if not when and kv.get("見頃"): when = "見頃は" + kv["見頃"]

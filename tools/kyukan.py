@@ -54,3 +54,29 @@ def shut(dy, cl, day, extra_cl=()):
             if str(wd(p)) not in days: return "祝日の翌日で休館"
             p -= datetime.timedelta(days=1)
     return ""
+
+
+def hyou(r, day):
+    """開催日の表（kaisaibi.json の1件）で day に開いているか。True/False。表で決まらない時は None"""
+    day = _d(day); t = day.isoformat()
+    if not r: return None
+    if t in (r.get("yasumi") or []): return False
+    if any(a <= t <= b for a, b in (r.get("yasumi_kikan") or [])): return False
+    if r.get("days"): return t in r["days"]
+    if r.get("from") and t < r["from"] or r.get("to") and t > r["to"]: return False
+    if r.get("months"):
+        m = r["months"].get(str(day.month))
+        if m is None: return True if r.get("yasumi") or r.get("yasumi_kikan") else None  # 表に無い月＝休みの日だけが決まっている月（HIKARIUM の12月）
+        return day.day in m
+    if r.get("dow"): return "月火水木金土日"[day.weekday()] in r["dow"] or ("祝" in r["dow"] and t in HOL)
+    return True if r.get("yasumi") or r.get("yasumi_kikan") else None
+
+
+def tsugi(r, today, en):
+    """12/22 開いていない日に1件ページが「開催中・あと◯日」と出していた → きょう休みなら、次に開く日（無ければ ''）。きょう開いている・分からない時は None"""
+    if hyou(r, today) is not False: return None
+    d = _d(today); en = _d(en)
+    while d < en:
+        d += datetime.timedelta(days=1)
+        if hyou(r, d): return d
+    return ""
