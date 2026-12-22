@@ -71,6 +71,16 @@ by_url, by_name = {}, {}
 for r in data.get("rows", []):
     if r.get("url"): by_url.setdefault(norm(r["url"]), r)
     if r.get("name"): by_name.setdefault(nk(r["name"]), r)
+# 12/22 夜：京都市の1つのページを元にした寺10か所全部に、最初の行（鞍馬寺「23時30分から・ケーブルなし」）の答えが出ていた
+# → 名前で先に当てる。URL で当てるのは、その URL の行が1つで、その URL のページも1枚だけの時か、名前がほぼ同じ時だけ
+url_names = {}
+for r in data.get("rows", []):
+    if r.get("url"): url_names.setdefault(norm(r["url"]), set()).add(nk(r.get("name")))
+_core = lambda t: re.sub(r"20\d\d|2027年|除夜の鐘|初売り|福袋|初詣|年末年始|イルミネーション|クリスマス|の$", "", t)
+def onaji(a, b):
+    a, b = _core(nk(a)), _core(nk(b))
+    return len(a) >= 2 and len(b) >= 2 and (a in b or b in a)
+OFF = r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式'
 OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script type="application/ld\+json" data-tsuika="1">.*?</script>)?', re.S)
 # 12/8 ngcheck：夜の行の書き手向けメモ（「断定しない」等）がページに出た → その文だけ外す
 MEMO = re.compile(r"[^。]*(断定し|と書かない|書かないこと|書き手|月へ|夜へ)[^。]*。?")
@@ -107,16 +117,20 @@ def block(r):
 for seg in SEGS:
     for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
         if not os.path.isdir(base): continue
+        page_n = {}
+        for f in os.listdir(base):
+            if f.endswith(".html") and f != "index.html":
+                for u in {norm(html.unescape(u)) for u in re.findall(OFF, open(os.path.join(base, f), encoding="utf-8").read())}: page_n[u] = page_n.get(u, 0) + 1
         for f in os.listdir(base):
             if not f.endswith(".html") or f == "index.html": continue
             p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = OLD.sub("", s0)
             m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
             if not m: continue
-            r = None
-            for u in re.findall(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', s):
-                r = by_url.get(norm(html.unescape(u)))
-                if r: break
-            r = r or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))
+            h1 = re.sub(r"<[^>]+>", "", m.group(1)); r = by_name.get(nk(h1))
+            if not r:
+                for u in dict.fromkeys(norm(html.unescape(u)) for u in re.findall(OFF, s)):
+                    c = by_url.get(u)
+                    if c and ((len(url_names[u]) == 1 and page_n.get(u) == 1) or onaji(h1, c.get("name"))): r = c; break
             b = block(r) if r else ""
             if b:
                 i = s.find("</section>", m.end())

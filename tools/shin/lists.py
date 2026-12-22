@@ -288,6 +288,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             if k in seen or (k2[0] and k2 in seen): continue
             seen.add(k); seen.add(k2)
             it = dict(x); it['ll'] = [round(36 - x['xy'][1] / 100, 4), round(x['xy'][0] / 82.2 + 134, 4)]
+            _tm = (datetime.date.fromisoformat(TD) + datetime.timedelta(days=1)).isoformat()
+            if tobi(x, _tm) is False: it['no'] = [_tm]  # 12/22 21時からは「あした開いている所」になる → あした休みの所を list.js が外す
             c = shimari(x['t'])
             if c and not it.get('h'): it['c'] = c
             im.append(it)
