@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-22 11:21 JST・2779件・HPの全ページ）
+# リンクの確かめ（2026-12-22 11:56 JST・2781件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 83／6・初もうで 30／1・おでかけ 1062／4・ほか 752／29
+種類ごと（見た数／開けない数）：不動産 844／5・紅葉 8／1・イルミ 83／6・初もうで 30／1・おでかけ 1064／4・ほか 752／30
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -36,6 +36,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/5ceaa4.html）404 https://www.ca4la.com/shop/news/pg/1schedule2027/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
+- ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/1fa674.html）404 https://www.city.kameoka.kyoto.jp/soshiki/4/94409.html
 - ✗ [ほか] 町の公式の案内を見る ↗（links/shin/nenmatsu/7d76dd.html）404 https://www.town.kamigori.hyogo.jp/importantnewslist/7924.html
 - ✗ [イルミ] umie ウィンターイルミネーション（links/illumination-hyogo.html）503 https://umie.jp/news
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/

@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/21）",
    "num": 51,
-   "line": "1日43人（7日で 309）",
+   "line": "1日43人（7日で 310）",
    "note": ""
   },
   {
@@ -53,7 +53,7 @@
   {
    "id": "spot-more",
    "name": "1件ページの中身（時間・料金・駐車場）",
-   "num": "479件のうち 時間か料金つき 352件・まだ調べていない 44件・最後に足した日 12-22・外から 17人/週",
+   "num": "479件のうち 時間か料金つき 352件・まだ調べていない 43件・最後に足した日 12-22・外から 17人/週",
    "line": "1日5件足す・外から 週10人",
    "ans": "当たり",
    "why": "題は探す人の言葉になっている。足りないのは、探す人が知りたい中身",
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "直接・アプリ 94・ほか（www.facebook.com） 83・X 41・ほか（m.facebook.com） 33・Yahoo 20・Threads 17・Bing 11・ほか（lm.facebook.com） 5",
+   "num": "直接・アプリ 95・ほか（www.facebook.com） 83・X 41・ほか（m.facebook.com） 33・Yahoo 20・Threads 17・Bing 11・ほか（lm.facebook.com） 5",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "当たり",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7593・crawler 1219・OAI-SearchBot 663・bingbot 23・Reflectionbot 12・ExaSearchBot 5",
+   "num": "HeadlessChrome 7593・crawler 1219・OAI-SearchBot 666・bingbot 24・Reflectionbot 12・ExaSearchBot 5",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -4877,6 +4877,10 @@
    [
     "2026-12-22",
     309
+   ],
+   [
+    "2026-12-22",
+    310
    ]
   ],
   "idx": [
@@ -6234,6 +6238,10 @@
    ],
    [
     "2026-12-21",
+    156
+   ],
+   [
+    "2026-12-22",
     156
    ],
    [
