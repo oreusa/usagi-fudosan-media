@@ -22,7 +22,9 @@ spot:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="
 var LB={hatsu:'HATSUMODE',fes:'MATSURI',koyo:'KOYO',light:'LIGHT',art:'ART',food:'FOOD',flower:'FLOWER',hallo:'HALLOWEEN',xmas:'XMAS',quest:'NAZOTOKI',animal:'ANIMAL',play:'PLAY',shop:'MARKET',spot:'SPOT'};
 var R=[[/ENLIGHTENMENT|Superblue|イマーシブ|ミュージアム|美術館|博物館|^企画展|^標本展|^特別展/i,'art'],[/ハロウィ[ンー]|HALLOWEEN|ゾンビ|仮装/i,'hallo'],[/クリスマス|CHRISTMAS|Xmas|サンタ|ツリー/i,'xmas'],[/紅葉|もみじ|錦秋|イチョウ|銀杏/,'koyo'],
 [/謎|なぞ|脱出|スタンプラリー|リサーチ|探査|めぐり|回遊/,'quest'],
-[/イルミ|ILLUMI|ライト|LIGHT|灯|光|ナイト|NIGHT|夜|ルミナ|NAKED|チームラボ|teamLab|ホタル|ランタ[ー]?ン|プロジェクション|瑠璃絵|Twilight|花火|あかり|ヒカリ|Sparkl|SPARKLE|Neon|ルミ|SNOW|snow|WINTER|Winter|青の洞窟|宝石|Crystal|MIRAGE|雲海|KITTE|LuCe/i,'light'],
+[/展(?:覧会)?(?:[ 　─―—:：〜～「『（(×・]|$)|ミュシャ/,'art'],
+[/スケート|グルメフェス/,'play'],
+[/イルミ|ILLUMI|ライト|LIGHT|灯|(?:^|[^観日])光(?!葉|神社)|ナイト|NIGHT|夜|ルミナ|NAKED|チームラボ|teamLab|ホタル|ランタ[ー]?ン|プロジェクション|瑠璃絵|Twilight|花火|あかり|ヒカリ|Sparkl|SPARKLE|Neon|ルミ|SNOW|snow|WINTER|Winter|青の洞窟|宝石|Crystal|MIRAGE|雲海|KITTE|LuCe/i,'light'],
 [/いきもの|生き物|動物|水族館|ニフレル|アニタッチ|アドベンチャーワールド|ペンギン|PINGU|牧場|ふれあい|シーパラ|水族/i,'animal'],
 [/展|美術|博物|ミュージアム|アート|ギャラリー|芸術|博覧会|北斎|文化財|文化館|映画|ミュシャ|ジュエリー|Superblue|イマーシブ|ENLIGHTENMENT|大河ドラマ館|コレクション|浮世絵|モネ|広重|若冲|能装束|人形|標本|ガウディ|アントワネット|エリック・カール|三島由紀夫|MOMAS|太郎|物語|HEADLINERS|アンソロジー/i,'art'],
 [/グルメ|食|ラーメン|麺|肉|MEAT|やきいも|焼|酒|ビール|BEER|カレー|マルシェ|パン|スイーツ|COFFEE|コーヒー|味覚|バイキング|キッチンカー|収穫|みかん|ぶどう|いちご|りんご|珈琲|ワイン|鍋|ふるまい|ラー1/i,'food'],
