@@ -80,6 +80,15 @@ def tsugi(r, today, en):
         d += datetime.timedelta(days=1)
         if hyou(r, d): return d
     return ""
+def hyou_cl(r, today, st, en, hi=21):
+    """12/23 開催日の表の休みが一覧に届かず、土日とも休みの催し（姫路の有本芳水展 12/26・27）が「今週末」に出ていた
+    → きょうから hi 日の休む日を、一覧の cl（"-2026-12-26"）の形で返す。"""
+    if not isinstance(r, dict): return []
+    a, b = _d(today), min(_d(en), _d(today) + datetime.timedelta(days=hi)); o = []
+    while a <= b:
+        if a.isoformat() >= (st or "") and hyou(r, a) is False: o.append("-" + a.isoformat())
+        a += datetime.timedelta(days=1)
+    return o
 def yasumi_bun(r, today, st, en):
     """12/23 休みの日を表に持っているのに1件ページに書いていなかった（46枚。テート美術館 ターナー展の年末の休みなど）→「月曜（1/11は開く）、12/28〜1/4」の1行にする。
     開く日の方が少ない催し・これからの休みが無い催しは ""。"""

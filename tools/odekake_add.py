@@ -3,12 +3,21 @@
 行の形：【夜 おでかけ追加】府県｜名前｜期間｜時間｜料金｜会場（市区町村）｜休み｜公式URL（休みは無くてもよい）
 ・同じ公式URL・同じ名前のカードがあれば足さない。終わった物（終わり < 今日）は足さない。
 ・同じ府県の最後のカードの後ろに入れる。足した後は odekake_ld.py・odekake_pref.py・odekake_spot.py を回す（帳面 odekake-list-1947.md）。"""
-import re, sys, datetime, html, json, hashlib
+import os, re, sys, datetime, html, json, hashlib
 P = "links/index.html"
 W = "月火水木金土日"
 TODAY = datetime.date.today().isoformat()
 PREF = {"大阪府": "大阪", "京都府": "京都", "兵庫県": "兵庫", "奈良県": "奈良", "滋賀県": "滋賀", "和歌山県": "和歌山"}
 NG = r"未確認|不明|確認できず|not checked"
+
+
+# 12/23 市の名前の無い札が約50枚あった（会場の名前だけでは、どの町か読む人に伝わらず、地図の点も外れる）→ 会場の名前から市を足す
+KAIJO = [x.rstrip("\n").split("\t") for x in open(os.path.join(os.path.dirname(__file__), "kaijo_shi.tsv"), encoding="utf-8") if "\t" in x]
+
+
+def shi(place):
+    """会場の名前から市区町村（表 tools/kaijo_shi.tsv → 「〇〇市立△△」の頭）。分からなければ空"""
+    return next((c for k, c in KAIJO if k in place), "") or next(iter(re.findall(r"^([^\s・、]{1,5}?[市町村])立", place)), "")
 
 
 def d(s):
@@ -56,7 +65,9 @@ for line in src.splitlines():
         continue
     city = re.search(r"（([^（）]*?[市町村区])）", ven)
     place = re.sub(r"（[^（）]*）", "", ven).strip()
-    cityn = city.group(1) if city else ""
+    cityn = city.group(1) if city else shi(place)
+    if not cityn:
+        print("!! 市の名前が無い（tools/kaijo_shi.tsv に会場を足す）", pf, name, place)
     dtxt = (f"{md(a)}" if a == b else f"{md(a)}〜{md(b)}")
     if multi:
         dtxt = "・".join(re.sub(r"^\d{4}/", "", x) for x in re.split(r"[・、]", multi)) + "のみ"

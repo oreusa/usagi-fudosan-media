@@ -211,6 +211,9 @@ def odekake():
         sq = lambda x: re.sub(r'\s', '', x)
         if sq(vn) in sq(ven) or sq(ven) in sq(vn) or re.search(r'[。円]', ven) or len(ven) > 26: return vn
         return ven
+    try: _KAIS = {re.sub(r'\s+', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaisaibi.json'), encoding='utf-8')).items()}
+    except Exception: _KAIS = {}
+    KYO = __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600))
     items, seen = [], set()
     for attrs, body in re.findall(r'<a class="card"([^>]*)>(.*?)</a>', src, re.S):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
@@ -230,6 +233,7 @@ def odekake():
         _dl = T((re.search(r'class="d">(.*?)</div>', body, re.S) or [None, ''])[1])
         _y0 = int((it['s'] or it['e'])[:4]); _m0 = int((it['s'] or it['e'])[5:7])
         _cl = [c for c in (a.get('data-cl') or '').split(',') if c and c[0] in '+-'] + KYU.cl_from_text(_dl, lambda mo: _y0 + (1 if mo < _m0 else 0))
+        _cl += [c for c in KYU.hyou_cl(_KAIS.get(re.sub(r'\s+', '', t)), KYO, it['s'], it['e']) if '+' + c[1:] not in _cl and c not in _cl]
         if _cl: it['cl'] = ','.join(_cl)
         for k in ('hk', 'ds', 'h', 'cr', 'cu', 'im'):
             if v.get(k): it[k] = v[k]
