@@ -1,0 +1,106 @@
+{
+ "n1": {
+  "time": "07:00",
+  "digest": "3c17e33edd5dfcd4",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x07": {
+  "time": "07:00",
+  "digest": "f291c41172c95932",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "S1": {
+  "time": "08:00",
+  "digest": "b60d88855bfa4a57",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n2": {
+  "time": "09:00",
+  "digest": "8b5aeeeadd41f71e",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x09": {
+  "time": "09:00",
+  "digest": "94c304df44290076",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x0930": {
+  "time": "09:30",
+  "digest": "aee0a89650cafc71",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n3": {
+  "time": "12:00",
+  "digest": "1086ec9d949d2790",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x12": {
+  "time": "12:00",
+  "digest": "f5a8b8037d5c3e89",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n8": {
+  "time": "13:00",
+  "digest": "b2094ef7891a1445",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n5": {
+  "time": "15:00",
+  "digest": "286f2a0fe0937719",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n6": {
+  "time": "18:00",
+  "digest": "1fa6e5cc37b94e00",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x18": {
+  "time": "18:00",
+  "digest": "6bace3a0fa5bbb9f",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "n7": {
+  "time": "21:00",
+  "digest": "229c2d3430c779bc",
+  "at": "2026-12-23T06:29:15+09:00",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ },
+ "x21": {
+  "time": "21:00",
+  "digest": "bbf2976d9118425b",
+  "at": "2026-12-23T06:29:15+09:00",
+  "threads": "X だけの枠",
+  "tries": 1,
+  "error": "InvalidInputError: Invalid post: Image could not be read from its URL."
+ }
+}
