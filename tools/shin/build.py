@@ -203,6 +203,8 @@ def odekake():
                 if re.search(pat.replace('\\/', '/'), txt, re.I if fl else 0): return k
         return 'spot'
     T = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
+    try: _MORET = {re.sub(r'\s', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'odekake_more.json'), encoding='utf-8'))['rows'].items()}
+    except Exception: _MORET = {}
     items, seen = [], set()
     for attrs, body in re.findall(r'<a class="card"([^>]*)>(.*?)</a>', src, re.S):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
@@ -237,6 +239,9 @@ def odekake():
         g = gn.get(norm(t)) or gn.get(norm(v.get('n', '')))
         if g and g[0] is not None:
             x, y = proj((g[1], g[0])); it['xy'] = [round(x, 2), round(y, 2)]
+        # 12/22 夜：カードの時間が古い短い形「10:00-20:00」のまま（ルーシー・リー展は土日祝18時まで・ドーンセンターは日曜17時まで）→ 曜日で違う物は確かめた時間の文を使う
+        _t = (_MORET.get(re.sub(r'\s', '', t)) or {}).get('time') or ''
+        if len(set(re.findall(r'\d{1,2}:\d{2}\s*[-〜~～]\s*\d{1,2}:\d{2}', _t))) > 1 and re.search(r'平日|土日|日祝|休日|[月火水木金土日][〜～][月火水木金土日]|[月火水木金土]曜', _t): it['h'] = _t
         items.append(it)
     print('odekake items', len(items), 'photos', sum('im' in i for i in items), 'map', sum('xy' in i for i in items))
     cfg = {'nav': [{'t': '開催中', 'ic': 'now', 'a': 'now'}, {'t': '今週末', 'ic': 'we', 'a': 'we'}, {'t': '地図', 'ic': 'map', 'a': 'map'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}],
