@@ -1,7 +1,12 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
 # 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL
 
+2026-12-20｜関西｜太陽の塔｜TikTok｜73｜1｜1｜-｜https://www.tiktok.com/@townnote/video/7720959183574617351
+2026-12-20｜関東｜榛名湖 花火｜TikTok｜85｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7720959377133325576
+2026-12-19｜関西｜神戸メリケンクリスマス｜TikTok｜220｜12｜1｜-｜https://www.tiktok.com/@townnote/video/7720960320130272530
+2026-12-19｜関東｜お台場レインボー花火｜TikTok｜87｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7720960393052458258
 2026-12-17｜関西｜京都・亀岡 夢ナリエ｜YouTube｜6｜-｜-｜-｜https://www.youtube.com/shorts/JpV2TXcNYTY
+2026-12-17｜関東｜横浜赤レンガ倉庫 スケート｜TikTok｜278｜3｜0｜-｜https://www.tiktok.com/@townnote/video/7719884081009413384
 2026-12-15｜関西｜なばなの里｜YouTube｜9｜-｜-｜-｜https://www.youtube.com/shorts/DubTIoVQ1k8
 2026-12-15｜関西｜なばなの里｜TikTok｜11｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719126601530690824
 2026-12-14｜関西｜ひらかたパーク｜YouTube｜20｜-｜-｜-｜https://www.youtube.com/shorts/9Sl1yBQeoto
