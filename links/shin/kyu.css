@@ -533,14 +533,14 @@ html.iro .c3u.k .c3b a:not(.f){background:linear-gradient(#000,#000) padding-box
    ④ 数字＝箱にしない。上下の細い線と縦の細い線で区切って並べる
    ⑤ ページの終わり＝「あわせて見る」は線の一覧 → 戻るは細い線の丸ボタン1つ */
 html body .fseg,html body .kt-tab{display:flex!important;gap:2px!important;padding:4px!important;margin-top:16px;border:0!important;border-radius:999px!important;background:var(--chip,#F4F2EF)!important;overflow:visible}
-html body .fseg button,html body .kt-tab button{flex:1 1 0!important;min-height:34px!important;height:34px;padding:0 12px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--sub)!important;font:500 13px/1 var(--sans)!important;letter-spacing:0!important}
+html body .fseg button,html body .kt-tab button{flex:1 1 0!important;min-height:42px!important;height:42px;padding:0 12px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:var(--sub)!important;font:500 13px/1 var(--sans)!important;letter-spacing:0!important}
 html body .fseg button[aria-selected=true],html body .kt-tab button.on{background:var(--on,#1D1D1F)!important;color:var(--bg,#fff)!important;font-weight:600!important}
 
 html body .flt{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto;margin:16px -20px 0!important;padding:2px 20px 4px!important;border:0!important;background:transparent!important;scrollbar-width:none}
 html body .flt::-webkit-scrollbar{display:none}
 html body .flt button,html body .kt-f button,html body .toc a{flex:0 0 auto!important;display:inline-flex!important;align-items:center;height:34px!important;min-height:34px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card,#fff)!important;color:var(--chipt,var(--ink))!important;font:500 13px/1 var(--sans)!important;letter-spacing:0!important;opacity:1!important;text-decoration:none!important;white-space:nowrap}
 html body .flt button.on.on,html body .kt-f button.on.on{background:var(--on,#1D1D1F)!important;border-color:var(--on,#1D1D1F)!important;color:var(--bg,#fff)!important}
-html body .chip{height:34px}
+html body .chip{height:40px}
 
 html body .dchs button,html body .kt-q button,html body .bud .bc button{min-height:44px!important;border-radius:14px!important;border:1px solid var(--line)!important;background:var(--card,#fff)!important;color:var(--ink)!important;box-shadow:none!important;font-family:var(--sans)!important}
 html body .dchs button.on,html body .dchs button[aria-pressed=true],html body .kt-q button.on,html body .bud .bc button.on{background:var(--on,#1D1D1F)!important;border-color:var(--on,#1D1D1F)!important;color:var(--bg,#fff)!important}

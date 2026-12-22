@@ -387,7 +387,7 @@ def hatsu_table(h, region):
         m = re.match(r"(?:初売り|年始営業) (\d{1,2})/(\d{1,2})", hk); tmm = re.search(r"\d{1,2}:\d\d", hk)
         if not m: continue
         mc = next((k for k in _MACHI.get(region, []) if k in it["t"]), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
-        if not mc: continue
+        if not mc or not tmm: continue  # 「時刻が分かる店だけ」の表なので、時刻の無い館は入れない
         mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
         rows.setdefault(mc, []).append((int(m.group(1)), int(m.group(2)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
     rows = {k: sorted(v)[:6] for k, v in rows.items() if v}
@@ -397,7 +397,7 @@ def hatsu_table(h, region):
     for mc in [k for k in _MACHI[region] if k in rows]:
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
         for mo, d, tm, n, i in rows[mc]:
-            o += f'<tr><td style="padding:4px 6px;white-space:nowrap">{mo}/{d}</td><td style="padding:4px 6px;white-space:nowrap">{(_h.escape(tm.lstrip("0") if not tm.startswith("0:") else tm) + "から") if tm != "99:99" else "時刻は公式で"}</td><td style="padding:4px 6px"><a href="/hatsuuri/{i}" data-k="初売り｜街の表">{_h.escape(n)}</a></td></tr>'
+            o += f'<tr><td style="padding:4px 6px;white-space:nowrap">{mo}/{d}</td><td style="padding:4px 6px;white-space:nowrap">{(_h.escape(tm.lstrip("0") if not tm.startswith("0:") else tm) + "から") if tm != "99:99" else "時刻は公式で"}</td><td style="padding:0 6px"><a href="/hatsuuri/{i}" data-k="初売り｜街の表" style="display:block;padding:11px 0">{_h.escape(n)}</a></td></tr>'
         o += "</table>"
     return o + "</section>"
 

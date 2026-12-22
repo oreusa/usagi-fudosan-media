@@ -55,7 +55,7 @@ function hit(v){v=kana(v);if(!v)return [];var out=[];D.cats.forEach(function(c){
   /* 12/21 帳面 C-4：「45L」のような規格で探すと品物の名前に当たらず出なかった → 商品名にも当てる（名前で当たった種類の後ろ） */D.cats.forEach(function(c){if(out.indexOf(c)<0&&(c.o||[]).some(function(o){return kana(o.n).indexOf(v)>=0}))out.push(c)});
   Object.keys(SYN).forEach(function(s){if((s.indexOf(v)===0||v.indexOf(s)===0)&&BY[SYN[s]]&&out.indexOf(BY[SYN[s]])<0)out.push(BY[SYN[s]])});return out.slice(0,6)}
 q.addEventListener("input",function(){var v=q.value.trim();if(!v){sug.classList.remove("op");return}var L=hit(v);
-  sug.innerHTML=L.length?L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yu(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の21種類から選んでください</p>';sug.classList.add("op")});
+  sug.innerHTML=L.length?L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yu(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の一覧から選んでください</p>';sug.classList.add("op")});
 sug.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;q.blur();sug.classList.remove("op");openKind(BY[b.dataset.k])});
 
 /* ブラックフライデー（夜が確かめた行だけ・11/25 1:59 まで） */
