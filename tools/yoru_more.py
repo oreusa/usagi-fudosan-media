@@ -49,7 +49,8 @@ def parse(line):
     if not r: return None
     r["day"] = day
     if src: r["src"] = src[0].replace("\\", "")  # ドライブの写しの「\_」を戻す
-    return f[2].strip(), r
+    # 12/23 名前に見えない字（U+200B）や「\\!」が混ざった行は、一覧の名前と合わず詳しい説明が消えていた → ここで外す
+    return re.sub("[\u200b\u200c\u200d\ufeff\\\\]", "", f[2]).replace("&amp;", "&").strip(), r
 
 
 REG = "関西"
