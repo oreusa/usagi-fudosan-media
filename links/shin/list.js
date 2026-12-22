@@ -22,7 +22,7 @@ if(KT){IT.forEach(function(x){var s=(x.dd||x.id||"").slice(0,8);x._t=/^\d{8}$/.t
   if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}
 /* 12/4 owner「開店閉店もお洒落に・なんだこれ」：同じ日・同じ店が2つの発表（公式とプレスリリース）から2回出ていた（関西16件）→ 名前の「店」・空白・全角半角をそろえて1つに（写真がある方を残す） */
 if(KT){(function(){var seen={},out=[];function nm(t){t=String(t||"");try{t=t.normalize("NFKC")}catch(e){}return t.replace(/[\s・]/g,"").replace(/店$/,"").toLowerCase()}
-  IT.forEach(function(x){var k=(x.id||"").slice(0,8)+"|"+x.w+"|"+nm(x.t),o=seen[k];if(!o){seen[k]=x;out.push(x);return}if(!o.im&&x.im){o.im=x.im;o.cr=x.cr;o.cu=x.cu;o.th=x.th}if((x.hk||"").length>(o.hk||"").length&&!/^同じ日に/.test(x.hk||""))o.hk=x.hk});
+  IT.forEach(function(x){var k=(x.dd||x.id||"").slice(0,8)+"|"+x.w+"|"+nm(x.t),o=seen[k];if(!o){seen[k]=x;out.push(x);return}if(!o.im&&x.im){o.im=x.im;o.cr=x.cr;o.cu=x.cu;o.th=x.th}if((x.hk||"").length>(o.hk||"").length&&!/^同じ日に/.test(x.hk||""))o.hk=x.hk});
   if(out.length<IT.length){IT=out;BYI={};IT.forEach(function(x){BYI[x.i]=x});if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}})()}
 /* 12/4 新しい形（?nx=1）：頭文字の四角をやめ、写真が無いお店は種類の絵。同じ日に同じチェーンが何店も開く時は1行にまとめる（押すと全部） */
 var NX=KT&&(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
