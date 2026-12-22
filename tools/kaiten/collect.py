@@ -46,6 +46,8 @@ _OTHER += {"kansai": ["茨城", "栃木", "群馬", "埼玉", "神奈川", "横�
 _NG = {"kansai": {"福島", "長野", "山口"}, "kanto": {"石川", "宮崎", "島根", "佐賀", "富山", "山口"}}[REGION]  # その地方にも同じ地名（大阪の福島区・河内長野、横浜の石川町・宮崎台、足立の島根、江東の佐賀）
 _RX = {"岡山": "(?<!大)岡山", "浜松": "浜松(?!町)", "大分": "大分(?!け|割)"}  # 大岡山（大田区）・浜松町（港区）を外す
 AWAY = AWAY + "|" + "|".join(_RX.get(w, w) for w in sorted(set(_OTHER) - _NG, key=len, reverse=True))
+# 12/22 夜：「山口井筒屋店」「コンフォートホテル富山南口」が会社の本社（東京）の住所で東京に出ていた → _NG の地名も「県・市・駅・井筒屋」などが付けばほかの地方
+AWAY += {"kansai": "|(?:福島|長野|山口)(?:県|市)|山口(?:駅|店|井筒屋)|長野(?:駅|店)|郡山", "kanto": "|(?:石川|宮崎|島根|佐賀|富山|山口)(?:県|市|駅|店|[東西南北]口)|山口井筒屋"}[REGION]
 HOME = {"kansai": r"大阪|梅田|難波|なんば|心斎橋|天王寺|(?<!東)京都|神戸|三宮|姫路|奈良|滋賀|大津|草津|和歌山|関西|近畿",
         "kanto": r"東京|秋葉原|渋谷|新宿|池袋|銀座|横浜|川崎|大宮|浦和|千葉|船橋|柏|埼玉|神奈川|茨城|栃木|群馬|関東|首都圏"}[REGION]
 
@@ -198,12 +200,20 @@ def from_release(u, t, pub, h):
         if a.count("(") + a.count("（") > a.count(")") + a.count("）"):   # 12/16 変さがし：「店名(住所…」が60字で切れて かっこが閉じない → 住所だけ（切れた最後の語は外す）
             _i = max(a.rfind("("), a.rfind("（")); _in = a[_i + 1:]
             a = (_in.rsplit(" ", 1)[0] if " " in _in.strip() else _in) if re.match(r"\S{2,3}[都道府県]", _in) else a[:_i].strip(" ・")
+        _o = re.match(ALLP, a)
+        if _o and _o.group(0) not in PREFS and not addr and not re.search(HOME, t):
+            return None  # 12/22 店の所在地がほかの地方（富山県…）なのに読み飛ばして、後ろの本社（東京）を拾っていた
         if pref_of(a) or (shops and re.match(r"\S+?[市区町村]", a)):
             addr = a
             break
     oa = re.match(ALLP, addr)
     if oa and oa.group(0) not in PREFS:
         return None  # 11/17 住所がほかの地方（広島のお店が「位置情報」の別の店で大阪に入った）
+    # 12/22 夜：マレーシア・富山・霧島の店が会社の本社（東京）の住所で出ていた → 拾った住所が会社の「本社所在地」と同じで、題か書き出しがほかの地方・海外なら載せない
+    _hq = re.search(r"本社所在地</dt><dd[^>]*>([^<]+)", h)
+    _nz = lambda v: re.sub(r"\D+", "-", re.sub(r"[\s〒＞>]|\d{3}-\d{4}", "", z2h(v).translate(str.maketrans("一二三四五六七八九", "123456789")))).strip("-")[:6]
+    if addr and _hq and _nz(addr) and _nz(addr) == _nz(_hq.group(1)) and re.search(AWAY + r"|マレーシア|台湾|韓国|タイ(?:王国|・バンコク)|シンガポール|ベトナム|香港|上海|海外", t + " " + body[:400]) and not re.search(HOME, t):
+        return None
     p = pref_of(addr) or (pref_of(shops[0]) if shops else "")
     _st = re.search(r"([^\s「」『』、。:：・]{1,14}?)駅", z2h(body))
     if re.search(AWAY, t + " " + (_st.group(1) if _st else "")) and not re.search(HOME, t):

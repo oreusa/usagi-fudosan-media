@@ -55,6 +55,19 @@ def md(v):
     return [(int(y) if y else None, int(a), int(b)) for y, a, b in m if 1 <= int(a) <= 12 and 1 <= int(b) <= 31]
 
 
+def owari_hi(v):
+    """クリスマスの「期間」の終わりの日（12/22 夜：「〜2027/2/14、12/31休園」が 12/31 まで・「〜2027/2/28の開催日、12/5〜31は毎日」が 12/5 までと出ていた）。
+    休みの句を外し、いちばん遅い日。shin/nenmatsu.py の _md と同じ読み方"""
+    t = re.sub(r"20\d\d[/年]\s*", "", v or "")
+    t = re.sub(r"（[^）]*(?:休|だけ|点灯)[^）]*）", "", t)
+    t = "、".join(c for i, c in enumerate(re.split(r"[、。]", t)) if i == 0 or not re.search(r"休|のみ|だけ", c))
+    t = re.sub(r"(\d{1,2})/(\d{1,2})\s*〜\s*(\d{1,2})(?![/\d:：時])", r"\1/\2〜\1/\3", t)
+    while re.search(r"(\d{1,2})/(\d{1,2})・(\d{1,2})(?![/\d:：時])", t): t = re.sub(r"(\d{1,2})/(\d{1,2})・(\d{1,2})(?![/\d:：時])", r"\1/\2、\1/\3", t, count=1)
+    d = [(a if a >= 6 else a + 12, a, b) for _, a, b in md(t)]
+    if len(d) < 2: return ""
+    x = max(d); return f"{x[1]}/{x[2]}"
+
+
 def access(frag):
     """tsuika.py が入れた節から 最寄り駅・駅から・駐車場・年末年始 を取る"""
     out = {}
@@ -100,9 +113,7 @@ def std(seg, rv, ac):
     allv = "、".join(rv.values())
     if seg == "christmas":
         itsu = take("期間"); jikan = take("時間"); ryo = take("入場料")
-        d = md(itsu)
-        if len(d) >= 2: owari = f"{d[-1][1]}/{d[-1][2]}"
-        elif re.search(r"〜\s*(\d{1,2})日?$", itsu) and d: owari = f"{d[0][1]}/{re.search(r'〜\s*(\d{1,2})', itsu).group(1)}"
+        owari = owari_hi(itsu)
     elif seg == "hatsumode":
         jikan = take("時間")
         itsu = "大晦日（12/31）の夜から" if re.search(r"12/31|大晦日|除夜", allv) else "元日（1/1）から"
@@ -174,6 +185,7 @@ def lead(seg, h1, pf, rows):
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
     if i_: s += f"{i_}します。" if i_.endswith("から営業") else f"日にちは{i_}。"
+    if j_ and "休" in j_ and not re.search(r"\d[:：時]\d*", j_): j_ = ""  # 12/22 「時間は2027/1/1 休業。」と出ていた（休みは「いつ」で言っている）
     if j_: s += f"時間は{j_}。"
     seen = s
     for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
@@ -187,10 +199,8 @@ def lead(seg, h1, pf, rows):
 def cal(seg, h1, pf, rows, url, path):
     d = dict(rows)
     if seg == "christmas":
-        x = md(d.get("いつ"))
-        if not x or not known(d.get("終わる日")): return ""
-        y, m, dd = x[-1] if len(x) >= 2 else (None, *map(int, d["終わる日"].split("/")))
-        y = y or (2027 if m <= 4 else 2026)
+        if not known(d.get("終わる日")): return ""
+        m, dd = map(int, d["終わる日"].split("/")); y = 2027 if m <= 5 else 2026
         a = f"{y}{m:02d}{dd:02d}"; lbl = f"{m}/{dd}までをカレンダーに入れる"; t = f"{h1}（きょうまで）"
     elif seg == "hatsumode": a, lbl, t = "20270101", "元日の初詣をカレンダーに入れる", f"初詣：{h1}"
     elif seg == "toshikoshi": a, lbl, t = "20261231", "大晦日をカレンダーに入れる", h1

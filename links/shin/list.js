@@ -77,10 +77,11 @@ function sunset(){var d=dd(TD),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))
 /* 12/5 雨の日でも行ける（屋根の下の所だけ）：美術館・博物館・水族館・ホールなど。紅葉・花・外の光は入れない */
 function AME(x){return x.k!=="koyo"&&x.k!=="flower"&&x.k!=="light"&&/美術館|博物館|水族館|ミュージアム|科学館|プラネタリウム|館内|ホール|ドーム|屋内|室内|ギャラリー|記念館|資料館|文学館/.test((x.v||"")+" "+(x.t||""))}
 function LITE(x){try{var ss=sunset().split(":"),n=new Date(Date.now()+9*36e5),now=n.getUTCHours()*60+n.getUTCMinutes()+(x.mn||0);return now>=(+ss[0]*60+ +ss[1])-90}catch(e){return true}}
+function NTD(){var n=new Date(Date.now()+9*36e5);if(n.getUTCHours()>=21)n=new Date(+n+864e5);return n.toISOString().slice(0,10)}
 function pick(){var L=IT.filter(function(x){
   if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(x.ks&&x.ks.indexOf(S.k)>=0)&&!(S.k==="_fav"&&FAV[x.id||x.t])&&!(S.k==="_ame"&&AME(x)))return false;
   if(S.w&&PG.tabs){var tb=PG.tabs.filter(function(t){return t[0]===S.w})[0];if(tb&&tb[2]&&x[tb[2]]!==tb[3])return false}
-  if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない */if(S.m&&(x.mn==null||x.mn>S.m))return false;/* 12/15 夜の UI/UX：朝に「約15分」で点灯が16時の光が出ていた → 着く時刻が日の入りの90分より前の光・イルミは出さない */if(x.k==="light"&&!LITE(x))return false;/* 12/22 着く頃には閉まっている展示（10〜18時の会場が19時に）が残っていた → 閉まる30分前までに着けない所は出さない。光・イルミは終わる10分前。最終入場だけ分かる所は c（21時からは「あした」の並びなのでそのまま） */if(x.mn!=null&&LATE(x))return false}
+  if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない *//* 12/22 夜：21時からの「あした開いている」に、あしたが休みの所（こどもの国スケート場・水曜）ときょうで終わる所が出ていた → no＝休みと分かっている日 */if(x.no&&x.no.indexOf(NTD())>=0||x.e&&x.e<NTD())return false;if(S.m&&(x.mn==null||x.mn>S.m))return false;/* 12/15 夜の UI/UX：朝に「約15分」で点灯が16時の光が出ていた → 着く時刻が日の入りの90分より前の光・イルミは出さない */if(x.k==="light"&&!LITE(x))return false;/* 12/22 着く頃には閉まっている展示（10〜18時の会場が19時に）が残っていた → 閉まる30分前までに着けない所は出さない。光・イルミは終わる10分前。最終入場だけ分かる所は c（21時からは「あした」の並びなのでそのまま） */if(x.mn!=null&&LATE(x))return false}
   if(KT&&S.c&&na(x).indexOf(S.c)<0)return false;
   return true});
   if(PG.near)L.sort(function(a,b){return (a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)});
