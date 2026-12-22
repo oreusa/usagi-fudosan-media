@@ -1,39 +1,39 @@
-# 2026-12-21T20:24:12.585Z 関西 サイトマップ426本・読むのは160枚
-# 2026-12-21T20:26:49.531Z 関東 サイトマップ892本・読むのは160枚
+# 2026-12-22T03:59:49.193Z 関西 サイトマップ474本・読むのは160枚
+# 2026-12-22T04:02:14.746Z 関東 サイトマップ905本・読むのは160枚
 ○ 穴さがし：0（全ページ・開店のデータ・本番読み）
+？ 変（本番・関西）かっこの片割れ：ranking.html に 1か所（例 ranking.html「四つ橋線（7駅」）
 ？ 変（本番・関西）めずらしい記号：kaiten.html に 1か所（例 kaiten.html「「》」(U+300B) 《》韓国発ドーナツカフェブランド泉南ロングパーク店」）
-？ 変（本番・関西）めずらしい記号：o/* に 1か所（例 o/be260e5f.html「「〉」(U+3009) アパホテル〈東梅田 南森町駅前〉」）
-？ 変（本番・関西）同じ文が1ページに2回：o/* に 19か所（例 o/0f7097c1.html「ドイツ祭り2026 Beer & Wine Fest」）
+？ 変（本番・関西）めずらしい記号：kaiten/* に 1か所（例 kaiten/20261217-0e86c9.html「「〉」(U+3009) ジュエリーブランド〈MARIA BLACK〉の​ホリデーの​ポップアップ。​ふだん​扱いの​無い​アイテムも​並ぶ。」）
+？ 変（本番・関西）同じ文が1ページに2回：o/* に 25か所（例 o/0f7097c1.html「ドイツ祭り2026 Beer & Wine Fest」）
 ？ 変（本番・関西）同じ文が1ページに2回：hatsuuri.html に 2か所（例 hatsuuri.html「初売り 1/3 9:30〜19:00 元日・1/2 休み」）
-？ 変（本番・関西）同じ文が1ページに2回：hatsuuri/* に 2か所（例 hatsuuri/1ad51b.html「初売り 1/3 9:30〜19:00 元日・1/2 休み」）
-？ 変（本番・関西）同じ文が1ページに2回：christmas/* に 2か所（例 christmas/2965b6.html「SHIRARAHAMA LIGHT PARADE by FeStA LuCe」）
-？ 変（本番・関西）同じ文が1ページに2回：uru-eki-o9fb9c3.html に 1か所（例 uru-eki-o9fb9c3.html「親が認知症で家を売る時の家庭裁判所：大阪家庭裁判所 堺支部」）
+？ 変（本番・関西）同じ文が1ページに2回：uru-eki-oc33f19.html に 1か所（例 uru-eki-oc33f19.html「親が認知症で家を売る時の家庭裁判所：大阪家庭裁判所 堺支部」）
+？ 変（本番・関西）同じ文が1ページに2回：uru-eki-o2dd932.html に 1か所（例 uru-eki-o2dd932.html「親が認知症で家を売る時の家庭裁判所：大阪家庭裁判所（本庁）」）
 ？ 変（本番・関西）同じ文が1ページに2回：uru-nagaya.html に 1か所（例 uru-nagaya.html「長屋​（連棟住宅）を​売る​時の​3つの​道」）
-？ 変（本番・関西）同じ文が1ページに2回：uru-eki-o8e0584.html に 1か所（例 uru-eki-o8e0584.html「親が認知症で家を売る時の家庭裁判所：大阪家庭裁判所 岸和田支部」）
 ？ 変（本番・関西）同じ文が1ページに2回：uru-akiya-3000.html に 1か所（例 uru-akiya-3000.html「相続した​空き家を​売る​時の​3,000万円の​特例」）
-？ 変（本番・関西）同じ文が1ページに2回：toshikoshi/* に 1か所（例 toshikoshi/b9f950.html「ラ・スイート神戸 Jazz & Magic Live Countdown Party」）
 ？ 変（本番・関東）かっこの片割れ：kaimawari.html に 2か所（例 kaimawari.html「★＼当店が4年連続年間ランキング入賞／★PP食パン袋 半斤用 300枚（100枚…」）
-？ 変（本番・関東）かっこの片割れ：o/* に 2か所（例 o/30b76279.html「Gunma Flower Park +​（ぐんまフでは​「2027年の​お正月は、​1月2日(土)より​営業を​スタートいたします!」と​紹」）
-？ 変（本番・関東）かっこの片割れ：kaiten.html に 1か所（例 kaiten.html「)の最新情報です。」）
-？ 変（本番・関東）かっこの片割れ：okaimono-softener.html に 1か所（例 okaimono-softener.html「ファーファ(FaFa) 柔軟剤 ファインフレグランス(FINE」）
-？ 変（本番・関東）かっこの片割れ：okaimono-petsheet.html に 1か所（例 okaimono-petsheet.html「デオシート しっかり​超吸収 無香消臭タイプ レギュラー(」）
 ？ 変（本番・関東）かっこの片割れ：okaimono-copypaper.html に 1か所（例 okaimono-copypaper.html「コピー用紙 A4 5000枚(500枚×10冊)ペーパーワン​（PAPER」）
-？ 変（本番・関東）めずらしい記号：o/* に 4か所（例 o/d2ea0cf7.html「「💕」(U+1F495) 行方​市観光協会では​「行方​市の​観光交流拠点である​✨ ランドマークである​『虹の​塔』が​クリスマス仕様に​」）
-？ 変（本番・関東）めずらしい記号：kaimawari.html に 1か所（例 kaimawari.html「「⇒」(U+21D2) 通常価格1,200円⇒セール価格1,000円 Petamii タグ用 お名前シー…」）
+？ 変（本番・関東）かっこの片割れ：okaimono-softener.html に 1か所（例 okaimono-softener.html「ファーファ(FaFa) 柔軟剤 ファインフレグランス(FINE」）
+？ 変（本番・関東）かっこの片割れ：kaiten.html に 1か所（例 kaiten.html「)の最新情報です。」）
+？ 変（本番・関東）かっこの片割れ：okaimono-petsheet.html に 1か所（例 okaimono-petsheet.html「デオシート しっかり​超吸収 無香消臭タイプ レギュラー(」）
+？ 変（本番・関東）かっこの片割れ：o/* に 1か所（例 o/184291bd.html「出典：Gunma Flower Park +​（ぐんまフ（元の​ページ）」）
 ？ 変（本番・関東）めずらしい記号：furusato-tp.html に 1か所（例 furusato-tp.html「「》」(U+300B) 芳香 ローズ トイレットペーパー ダブル 2倍巻き 72ロール 50m ローザリー《豊前市》…」）
-？ 変（本番・関東）めずらしい記号：kaiten/* に 1か所（例 kaiten/20261210-b7a426.html「「↗」(U+2197) PR TIMES（会社の発表） ↗」）
-？ 変（本番・関東）同じ文が1ページに2回：o/* に 13か所（例 o/039138bc.html「東武博物館 みんな​集まれ！​キッズコンサート」）
+？ 変（本番・関東）めずらしい記号：kaimawari.html に 1か所（例 kaimawari.html「「⇒」(U+21D2) 通常価格1,200円⇒セール価格1,000円 Petamii タグ用 お名前シー…」）
+？ 変（本番・関東）めずらしい記号：odekake.html に 1か所（例 odekake.html「「〉」(U+3009) 夜に​あらわれる​光の​横浜〈ヨルノヨ2026〉」）
+？ 変（本番・関東）めずらしい記号：kaiten/* に 1か所（例 kaiten/20261214-6571f1.html「「↗」(U+2197) PR TIMES（会社の発表） ↗」）
+？ 変（本番・関東）めずらしい記号：odekake-gunma.html に 1か所（例 odekake-gunma.html「「─」(U+2500) ウジェーヌ・ブーダン展 印象派の​父 ─ 光を​求めて」）
+？ 変（本番・関東）同じ文が1ページに2回：o/* に 12か所（例 o/850695f8.html「IBARAKI is Blossoming 続 薬屋の巡遊録」）
 ？ 変（本番・関東）同じ文が1ページに2回：tanka.html に 9か所（例 tanka.html「Yahoo!ショッピングでは​（送料無料・​同じ​物差し）」）
-？ 変（本番・関東）同じ文が1ページに2回：nenmatsu.html に 2か所（例 nenmatsu.html「役所の​休み 12/29〜1/3休み・神奈川県」）
 ？ 変（本番・関東）同じ文が1ページに2回：nesage.html に 2か所（例 nesage.html「11/12 5,440円 → 今 4,950円」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-soymilk.html に 1か所（例 okaimono-soymilk.html「マルサン 毎日​おいしい​ 無調整豆乳 1L 紙パック 1000ml」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-battery.html に 1か所（例 okaimono-battery.html「単3形 40本 三菱電機 アルカリ乾電池 LR6N/10S x4パック 水銀」）
+？ 変（本番・関東）同じ文が1ページに2回：nenmatsu.html に 2か所（例 nenmatsu.html「役所の​休み 12/29〜1/3休み・神奈川県」）
 ？ 変（本番・関東）同じ文が1ページに2回：index.html に 1か所（例 index.html「HARMONY OF LIGHT 2026 光​の​花​あそび」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-tp.html に 1か所（例 okaimono-tp.html「トイレットペーパー ダブル まとめ買い 3倍長持ち スコッティ フラワーパック」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-pasta.html に 1か所（例 okaimono-pasta.html「バリラ No.5 5kg 3袋 業務用 パスタ スパゲティ」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-water.html に 1か所（例 okaimono-water.html「クリスタルガイザー 水 C​RYSTAL GEYSER 500ml × 48本」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-tissue.html に 1か所（例 okaimono-tissue.html「スコッティ カシミヤ ティッシュペーパー 220組 20箱 まとめ買い」）
 ？ 変（本番・関東）同じ文が1ページに2回：okaimono-copypaper.html に 1か所（例 okaimono-copypaper.html「PPC コピー用紙 A4 5000枚 高白色​（500枚×10冊）​ 印」）
 ？ 変（本番・関東）同じ文が1ページに2回：okaimono-mugicha.html に 1か所（例 okaimono-mugicha.html「サントリー GREEN DA KA RA グリーン ダカラ やさしい​麦茶」）
-？ 変（本番・関東）同じ文が1ページに2回：ima.html に 1か所（例 ima.html「約20分・4.9km・えこっくる江東 東京都江東区」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-tissue.html に 1か所（例 okaimono-tissue.html「スコッティ カシミヤ ティッシュペーパー 220組 20箱 まとめ買い」）
 ？ 変（本番・関東）同じ文が1ページに2回：hatsuuri.html に 1か所（例 hatsuuri.html「初売り 1/1〜1/3 NEW YEAR SALE…​ 元日 営業」）
-？ 変（本番・関東）同じ文が1ページに2回：okaimono-water.html に 1か所（例 okaimono-water.html「クリスタルガイザー 水 C​RYSTAL GEYSER 500ml × 48本」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-tp.html に 1か所（例 okaimono-tp.html「トイレットペーパー ダブル まとめ買い 3倍長持ち スコッティ フラワーパック」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-soymilk.html に 1か所（例 okaimono-soymilk.html「マルサン 毎日​おいしい​ 無調整豆乳 1L 紙パック 1000ml」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-battery.html に 1か所（例 okaimono-battery.html「単3形 40本 三菱電機 アルカリ乾電池 LR6N/10S x4パック 水銀」）
+？ 変（本番・関東）同じ文が1ページに2回：okaimono-pasta.html に 1か所（例 okaimono-pasta.html「バリラ No.5 5kg 3袋 業務用 パスタ スパゲティ」）
+？ 変（本番・関東）同じ文が1ページに2回：kaiten-week.html に 1か所（例 kaiten-week.html「12/22​（火）​開店・川崎市川崎区駅前本町12-1 川崎駅前タワーリバーク 21F・川崎駅から​徒歩1分」）
+？ 変（本番・関東）同じ文が1ページに2回：christmas/* に 1か所（例 christmas/ff75f2.html「クリスマスマーケット2026 in 横浜赤レンガ倉庫」）
