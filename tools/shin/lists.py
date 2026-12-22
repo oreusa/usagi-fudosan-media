@@ -60,6 +60,18 @@ def kaisai(x, TD):
         return False
     return None
 
+def shimari(t, _R={}):
+    """いまから行ける用：開く時刻が分からなくても「〜17:00（最終入場 16:30）」と公式の欄にあれば最終入場の時刻を返す。
+    曜日や日で変わると書いてある物（最終が2回以上・金曜・土曜など）は毎日同じと言えないので返さない"""
+    if not _R:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.', 'odekake_more.json')
+        for k, v in json.load(open(p, encoding='utf-8'))['rows'].items():
+            if isinstance(v, dict): _R[re.sub(r'[\s\u200b\u2060]+', '', k)] = str(v.get('time') or '')
+    s = _R.get(re.sub(r'[\s\u200b\u2060]+', '', t), '')
+    m = re.match(r'(?:\d{1,2}:\d\d)?〜\d{1,2}:\d\d（最終入場 ?(\d{1,2}:\d\d)）(.*)', s)
+    if not m or re.search(r'最終|[金土]曜?(?:は|日|\d)|夜間|延長|\d{1,2}:\d\d|カレンダー', m.group(2)): return None
+    return m.group(1)
+
 def tobi(x, TD):
     """飛び飛びの開催日が書いてあれば、TD（YYYY-MM-DD）がその日か。書いていなければ None"""
     k = kaisai(x, TD)
@@ -276,6 +288,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             if k in seen or (k2[0] and k2 in seen): continue
             seen.add(k); seen.add(k2)
             it = dict(x); it['ll'] = [round(36 - x['xy'][1] / 100, 4), round(x['xy'][0] / 82.2 + 134, 4)]
+            c = shimari(x['t'])
+            if c and not it.get('h'): it['c'] = c
             im.append(it)
     ode('ima', '/ima', 'いまから行ける関西のおでかけ｜近い順・きょう開いている所｜TOWN NOTE',
         'いる場所といまの時刻から、きょう開いている関西のおでかけを近い順に並べます。30分・1時間・1時間半で行ける所がすぐ分かります。',
