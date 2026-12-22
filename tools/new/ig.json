@@ -1717,5 +1717,35 @@
    "thekobecruise"
   ],
   "auto": 1
+ },
+ "京都国立博物館 和束谷の開拓者": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "北野天満宮 梅花祭・野点大茶湯": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 光雲寺特別公開": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "東本願寺 御影堂門・冬の特別公開": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "カエルの卵の観察会": {
+  "acc": [
+   "wakayama_museum_nat_his"
+  ],
+  "auto": 1
  }
 }

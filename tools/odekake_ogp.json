@@ -367,6 +367,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=3967": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3967-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-22"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=5661": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/5661-1.jpg",
@@ -968,6 +974,12 @@
 "img": "",
 "site": "tanzan.or.jp",
 "tried": "2026-12-05"
+},
+"https://thekobecruise.com/topics/11099": {
+"desc": "2027年の幕開けは、海の上から！ 新しい一年のはじまりは、船上から望む初日の出とともに。2027年元旦、レス",
+"img": "https://thekobecruise.com/wp-content/uploads/2022/03/ogp-thum.jpg",
+"site": "THE KOBE DINING CRUISE -",
+"tried": "2026-12-22"
 },
 "https://toji.or.jp/exhibition/2026_autumn/": {
 "desc": "真言宗総本山 東寺〔教王護国寺〕の公式サイトです。境内・歴史の紹介、特別公開のお知らせ。法要や拝観のご案内。",
@@ -2306,6 +2318,12 @@
 "site": "MBS",
 "tried": "2026-12-22"
 },
+"https://www.mibudera.com/annual-event.html": {
+"desc": "年間行事のご紹介",
+"img": "",
+"site": "mibudera.com",
+"tried": "2026-12-22"
+},
 "https://www.miho.jp/en/exhibition/autumn2026/": {
 "desc": "",
 "img": "",
@@ -2439,6 +2457,12 @@
 "img": "https://www.nishi.or.jp/images/ogp.png",
 "site": "nishi.or.jp",
 "tried": "2026-12-05"
+},
+"https://www.nishi.or.jp/kurashi/anshin/shobokyoku/shobo/oshirase/kaji.html": {
+"desc": "",
+"img": "https://www.nishi.or.jp/images/ogp.png",
+"site": "nishi.or.jp",
+"tried": "2026-12-22"
 },
 "https://www.ohmitetudo.co.jp/ropeway/icoico/event/hatsuhinode-2027/": {
 "desc": "滋賀県近江八幡市の八幡山ロープウェーで初日の出をお楽しみいただけます。",
