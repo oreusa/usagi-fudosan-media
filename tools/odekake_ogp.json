@@ -53,6 +53,22 @@
 "site": "biwako-otsukan.jp",
 "tried": "2026-12-05"
 },
+"https://botanical-garden.nagai-park.jp/events/16695/": {
+"desc": "イベント情報の「アイスチューリップフェア」のページ。大阪市立 長居植物園は、大阪市東住吉区にある長居公園（ながいこうえん）内にある大阪市立の植物園です。長居公園の東南の一角にあるおよそ24.2haを占める植物園で、1万年～200万年前の大阪の原生林（氷期・ 間氷期植物群）、照葉樹林、二次林など大阪の樹木を時代別に、その代表種によって再現されています。",
+"img": "",
+"site": "botanical-garden.nagai-park.jp",
+"tried": "2026-12-22"
+},
+"https://burari-tambaji.com/event/1013": {
+"err": "<urlopen error timed out>",
+"tried": "2026-12-22"
+},
+"https://domyojitenmangu.com/event.html": {
+"desc": "1400年の歴史ある道明寺天満宮。結婚式場 天寿殿。四季折々の自然が彩る日本庭園を望む空間での披露宴。",
+"img": "https://www.domyojitenmangu.com/images/ogimg0.jpg",
+"site": "道明寺天満宮",
+"tried": "2026-12-22"
+},
 "https://education.be-kyoto.jp/winter2026/": {
 "desc": "be-京都は町家を改装し、絵画・立体などあらゆるジャンルに適した貸しギャラリー・貸教室です。個展、グループ展にご利用いただけます。激安なのでお気軽にどうぞ。",
 "img": "",
@@ -76,6 +92,12 @@
 "img": "https://storage.googleapis.com/production-os-assets/assets/514a9425-eeaa-4c72-9fb8-e2f5f59561e9",
 "site": "ENLIGHTENMENT JAPAN",
 "tried": "2026-12-05"
+},
+"https://event.city.kobe.lg.jp/event/Y9iorrReb9qRS0mfr0R3": {
+"desc": "西神中央公園にて、とんど（左義長）まつりを開催します。とんど（左義長）の他、よさこい匠の演舞や、和太鼓の演奏も行われます。 ※焼却の注連飾り等は、点火時刻（10時）までにご持参ください。",
+"img": "https://image.event-kobe.work/v2/main/public%2Fitems%2FY9iorrReb9qRS0mfr0R3%2Fimagemain%2Ftondo2.JPG",
+"site": "おでかけKOBE | 神戸市イベントサイト",
+"tried": "2026-12-22"
 },
 "https://event.city.kobe.lg.jp/event/bs0DBI1hWQu8GNd9UGDg": {
 "desc": "消防職員・消防団員が一堂に集まり、地域を守る決意を新たにする新春恒例の消防出初式。迫力ある訓練や車両展示を通じて、消防の力強さと防火・防災の大切さを身近に感じていただけます。",
@@ -173,6 +195,12 @@
 "site": "hanabun-osaka.witc-pm.jp",
 "tried": "2026-12-05"
 },
+"https://hanabun-osaka.witc-pm.jp/news/202612and202701/": {
+"desc": "",
+"img": "",
+"site": "hanabun-osaka.witc-pm.jp",
+"tried": "2026-12-22"
+},
 "https://harborland.co.jp/": {
 "desc": "ショッピング・グルメ・アミューズメント・ウエディング・シネマエンターテイメント＆ホテル 神戸の楽しみが光りきらめく街 神戸ハーバーランド",
 "img": "",
@@ -196,6 +224,12 @@
 "img": "https://test.hikari-kyoen.com/wp-content/uploads/2026/10/ogp.jpg",
 "site": "大阪・光の饗宴2026",
 "tried": "2026-12-05"
+},
+"https://hirotahonsya.or.jp/pages/49?b_id=250&detail=1&r_id=46": {
+"desc": "令和９年２月３日(水) 節分祭を斎行いたします。１日のタイムスケジュールはこちら↓↓時間行事内容場所備考８時３０分福火着火式広場しめ縄をお入れください９時‐１２",
+"img": "https://hirotahonsya.or.jp/files/libs/2754/202612160859489082.JPG",
+"site": "廣田神社",
+"tried": "2026-12-22"
 },
 "https://hnfd119.jp/?p=45664": {
 "desc": "",
@@ -583,6 +617,12 @@
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
 },
+"https://narashikanko.or.jp/event/detail_10277.html": {
+"desc": "節分の日は主に3つの儀式が執り行われます。10時頃からは、二月堂の東南に位置する飯道神社の上の壇で「還宮（げんぐう）」と呼ばれるお焚き上げが行われ、昨年おまつりしていたお札やお守りなどを納めます（お札を納めるのは年末から前日まで、二月堂受付に…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0277/10277_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-22"
+},
 "https://narashikanko.or.jp/event/detail_10281.html": {
 "desc": "唐招提寺の礼堂にて毎年1月15日に行われる法要。600巻の大般若経を1つ1つ空中に乱舞させながら読み、天下泰平・国家安穏・家内安全等を祈願します。※状況により、内容が変更される場合があります。詳しくは唐招提寺公式ウェブサイトをご覧ください。",
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0281/10281_1_l.jpg",
@@ -659,6 +699,12 @@
 "site": "大阪府民の森",
 "tried": "2026-12-05"
 },
+"https://oomiwa.or.jp/omatsuri/1gatsu/?sy=2027": {
+"desc": "「大神神社 １月のおまつり｣ 繞道祭(にょうどうさい)／四方拝(しほうはい)／昭和天皇祭遙拝／献燈祭／大とんど／",
+"img": "",
+"site": "大神神社（おおみわじんじゃ） - 大和国一之宮 三輪明神 大",
+"tried": "2026-12-22"
+},
 "https://osaka-christmasmarket.com/": {
 "desc": "クリスマスマーケット in 大阪 てんしば 2026 公式サイト。【入場無料】2025年11月28日（金）～12月25日（木）まで、大阪 天王寺公園・天王寺動物園 「てんしば」「てんしばi:na」にて開催！",
 "img": "https://osaka-christmasmarket.com/images/ogp.png",
@@ -725,6 +771,12 @@
 "site": "PR TIMES",
 "tried": "2026-12-05"
 },
+"https://qs-mall.jp/minoh/event/detail/1999": {
+"desc": "みのおキューズモールのイベントキャンペーンです。",
+"img": "https://qs-mall.jp/minoh/theme/minohqsmall/assets/images/ogp.png",
+"site": "みのおキューズモール",
+"tried": "2026-12-22"
+},
 "https://racco-taiken.com/sionji/riyou": {
 "desc": "所在地 〒581-0854大阪府八尾市大竹5丁目143番地の２TEL＆FAX 072-941-3114 開館時",
 "img": "https://racco-taiken.com/sionji/wp-content/uploads/hpb-media/img/rootmap-150x150.jpg",
@@ -767,10 +819,22 @@
 "site": "sakura-strawberry.com",
 "tried": "2026-12-22"
 },
+"https://sasakijinja.or.jp/hatsumoude-2027/": {
+"desc": "令和9年（2027年）の沙沙貴神社の初詣についてご案内します。歳旦祭の日時、ご祈祷の受付開始日、厄除祈祷や恵方についてのお知らせです。内容は随時更新いたします。",
+"img": "https://sasakijinja.or.jp/wp/wp-content/uploads/2026/11/初詣-ご案内_page-0001-1.jpg",
+"site": "沙沙貴神社 | 国家安泰・病気平癒の神 少彦名神  近江源氏",
+"tried": "2026-12-22"
+},
 "https://select-type.com/p/asf/": {
 "desc": "2023年にオープン！いちご狩りハウス Aska Strawberry Field。奈良県ブランドのいちご｢古都華」を是非一度ご賞味下さい！",
 "img": "",
 "site": "いちご狩りAska Strawberry Field",
+"tried": "2026-12-22"
+},
+"https://sorakuen.com/2027%E5%86%AC%E3%81%BC%E3%81%9F%E3%82%93%E5%B1%95%E3%80%802027-1-6%EF%BC%88%E6%B0%B4%EF%BC%89%EF%BD%9E1-13%EF%BC%88%E6%B0%B4%EF%BC%89/": {
+"desc": "",
+"img": "",
+"site": "sorakuen.com",
 "tried": "2026-12-22"
 },
 "https://souda-kyoto.jp/other/autumn2026/": {
@@ -820,6 +884,12 @@
 "img": "",
 "site": "東寺 – 世界遺産 真言宗総本山 教王護国寺",
 "tried": "2026-12-05"
+},
+"https://tonboike-osakap.com/event/event_event/entry-788.html": {
+"desc": "蜻蛉池公園 2026年度季刊誌 冬号（PDF）はこちら ※プログラムによってはご予約が必要になります。 ※全ての予約必須プログラムに関して、キャンセル待ちは行っておりません。 また、空き状況に関しましては、ご自身で確認をお願いいたします。 ※本ページに記載のイベント情報については、予告なく変更や中止となる場合がございます。 ※各イベント詳細・ご予約につきましては、下記それぞれのイベントページをご確認ください。 ■イベント ※各イベントページの準備が出来しだい、随時リンクを更新させていただきます。 小鬼トリオをつくろう 1/17（日） 水仙春待ち祭り 1/23（土）24（日） オニの豆くばり 1",
+"img": "https://tonboike-osakap.com/media/001/202612/季刊誌2026年冬号.jpg",
+"site": "蜻蛉池公園（とんぼ池公園）",
+"tried": "2026-12-22"
 },
 "https://totteoki.kyoto.travel/events/12138/": {
 "err": "HTTP Error 403: Forbidden",
@@ -923,6 +993,12 @@
 "site": "aham.jp",
 "tried": "2026-12-05"
 },
+"https://www.amagasaki-daikakuji-setsubun.com/schedule/": {
+"desc": "スケジュール開催日：令和９年２月３日（水）開門時間：8時～18時豆まき：12時・16時護摩祈願受付：8時～18時授与品 / 御朱印：8時～18時からくり御籤：10時～17時【狂言演目】...",
+"img": "",
+"site": "amagasaki-daikakuji-setsubun.com",
+"tried": "2026-12-22"
+},
 "https://www.asahigroup-oyamazaki.com/exhibition/monet/": {
 "desc": "● アサヒグループが所蔵する全8点のモネ作品を10年ぶりに一挙展示*● 安藤忠雄氏設計、《睡蓮》のための展示室「地中の宝石箱」（地中館）● モネ晩年の畢生の大作",
 "img": "",
@@ -995,6 +1071,12 @@
 "img": "",
 "site": "blumenooka.jp",
 "tried": "2026-12-05"
+},
+"https://www.burari-konan.jp/asobu/hiking/post_53/": {
+"desc": "湖南市観光ガイド ぶらりこなん 古刹めぐり・宿場町散策・温泉満喫、楽しみいろいろ！",
+"img": "https://www.burari-konan.jp/common/img/ogp.png",
+"site": "滋賀県湖南市観光ガイド　ぶらりこなん",
+"tried": "2026-12-22"
 },
 "https://www.chion-in.or.jp/": {
 "desc": "知恩院は浄土宗の開祖、法然上人がお念仏のみ教えを広め、入寂された遺跡に建つ京都の由緒ある寺院です。正式名称は華頂山知恩教院大谷寺という、浄土宗の総本山です。",
@@ -1191,6 +1273,12 @@
 "site": "city.kashiwara.lg.jp",
 "tried": "2026-12-19"
 },
+"https://www.city.kawachinagano.lg.jp/soshiki/1/132208.html": {
+"desc": "",
+"img": "",
+"site": "city.kawachinagano.lg.jp",
+"tried": "2026-12-22"
+},
 "https://www.city.kishiwada.lg.jp/site/kouhou/202612p13.html": {
 "desc": "",
 "img": "",
@@ -1301,11 +1389,23 @@
 "site": "京都市情報館",
 "tried": "2026-12-22"
 },
+"https://www.city.kyoto.lg.jp/shobo/page/0000360202.html": {
+"desc": "",
+"img": "https://www.city.kyoto.lg.jp/css/img/ogp.png",
+"site": "京都市情報館",
+"tried": "2026-12-22"
+},
 "https://www.city.nara.lg.jp/site/shimindayori/280118.html": {
 "desc": "",
 "img": "https://www.city.nara.lg.jp/img/ogp-nara.png",
 "site": "奈良市ホームページ",
 "tried": "2026-12-13"
+},
+"https://www.city.nara.lg.jp/site/shobo-kyukyu/279217.html": {
+"desc": "",
+"img": "https://www.city.nara.lg.jp/img/ogp-nara.png",
+"site": "奈良市ホームページ",
+"tried": "2026-12-22"
 },
 "https://www.city.ono.hyogo.jp/soshikikarasagasu/kokokan/kaisaiitiran/kikakuten/15320.html": {
 "desc": "伊藤家は江戸時代はじめ小野藩の家老を務めました。江戸時代中期以降は黒石家に次ぐ格式の家として中老を歴任します。伊藤家には、江戸時代から昭和20年代までの古文書6600点余りが遺されており、好古館で整理を進めていましたが、昨年度伊藤家文書目録を刊行し、今年4月に小野市指定文化財に指定されました。この企画展では、史料や生活道具などから小野藩上級武士の暮らしを紹介します。 企画展詳細 会期 令和8年12月19日（土曜）～令和9年5月23日（日曜） 会場 小野市立好古館2階展示室 開館時間 9時30分～17時（入館は16時30分まで） 入館料 大人（高校生以上）200円 小・中学生100円（ひょうごっ",
@@ -1425,6 +1525,12 @@
 "img": "",
 "site": "和歌山市",
 "tried": "2026-12-05"
+},
+"https://www.city.wakayama.wakayama.jp/kankou/nenkangyoji/1006603.html": {
+"desc": "開催日：2月3日、開催場所：紀三井寺、問い合わせ先：紀三井寺（電話：073-444-1002）",
+"img": "",
+"site": "和歌山市",
+"tried": "2026-12-22"
 },
 "https://www.daigoji.or.jp/event/detail7.html": {
 "desc": "世界遺産醍醐寺。真言宗醍醐派總本山。京都市伏見区。国宝五重塔をはじめ数々の国宝・重要文化財を蔵する醍醐寺の境内、行事、略縁起などを紹介。",
@@ -1685,6 +1791,12 @@
 "site": "jb-honshi.co.jp",
 "tried": "2026-12-05"
 },
+"https://www.jonangu.com/festival1.html": {
+"desc": "",
+"img": "",
+"site": "jonangu.com",
+"tried": "2026-12-22"
+},
 "https://www.jonangu.com/shidareume.html": {
 "desc": "",
 "img": "",
@@ -1750,6 +1862,12 @@
 "img": "",
 "site": "kintetsu-g-hd.co.jp",
 "tried": "2026-12-05"
+},
+"https://www.kintetsu-g-hd.co.jp/culture/yamato/exhibition/kabuongyoku.html": {
+"desc": "本展は、没後50年を記念し、中村博士がこよなく愛した「双柏文庫」の古文書を、博士自身の言葉とともに紹介します。博士のまなざしを通して、“古文書の魅力”をあらためて見つめ直します。",
+"img": "",
+"site": "kintetsu-g-hd.co.jp",
+"tried": "2026-12-22"
 },
 "https://www.kishiwada-f.jp/reserve/2027/01": {
 "desc": "大阪府岸和田市のいちご狩り・BBQ・特産水なす漬販売と言えばきしかん。時間無制限食べ放題・練乳、ホイップクリームおかわり自由の大人気いちご狩りと持ち込みプランも用意されたBBQスペース完備。手ぶらで堪能できるいちご狩り＋BBQコースや特産水なす漬のお土産がおすすめです。",
@@ -2003,6 +2121,12 @@
 "site": "和歌山県立近代美術館",
 "tried": "2026-12-05"
 },
+"https://www.mozu8.com/home": {
+"desc": "百舌鳥八幡宮は、大阪市、堺市及び近郊の人々の参詣多く、江戸時代に大阪堂島より二三百人の大団体が献納物を奉じて賑々しく参拝しています。堺市の如きは準氏子地の如き関係を有し、現在でも参拝,御祈祷,七五三参り,厄除祈願,古式弓道射初式などが有名です。",
+"img": "",
+"site": "mozu8.com",
+"tried": "2026-12-22"
+},
 "https://www.nabunken.go.jp/asuka/info/2026/08/post-560.html": {
 "desc": "",
 "img": "",
@@ -2185,6 +2309,12 @@
 "site": "大阪府",
 "tried": "2026-12-20"
 },
+"https://www.pref.osaka.lg.jp/moyo/o130140/000224.html": {
+"desc": "",
+"img": "",
+"site": "大阪府",
+"tried": "2026-12-22"
+},
 "https://www.pref.osaka.lg.jp/o120180/senshunm/tyokubaijo/nazo_event/event.html": {
 "desc": "南大阪地域に隠された数々の謎。手がかりをもとに謎を解き、物語を進めながら地域を巡る謎解きゲームです。あなたはすべての謎を解き明かし、ゴールにたどり着くことができるでしょうか。 ぜひこの機会に、南大阪地域の魅力を体感しながら謎解きの冒険をお楽しみください。",
 "img": "",
@@ -2262,6 +2392,12 @@
 "img": "",
 "site": "sci-museum.jp",
 "tried": "2026-12-11"
+},
+"https://www.shimogamo-jinja.or.jp/saiji/setsubun2027": {
+"desc": "",
+"img": "",
+"site": "shimogamo-jinja.or.jp",
+"tried": "2026-12-22"
 },
 "https://www.shitennoji.or.jp/information/": {
 "desc": "四天王寺からのお知らせ情報",
@@ -2513,6 +2649,12 @@
 "site": "やぶ市観光協会",
 "tried": "2026-12-05"
 },
+"https://www.yamakara.com/course/1730/detail": {
+"desc": "コース紹介",
+"img": "https://www.yamakara.com/image/nc/4K1nWVIoImNruThrWYQZ5vfUatb0hQyw.webp",
+"site": "登山ツアーYamakara",
+"tried": "2026-12-22"
+},
 "https://www.yk-kankou.jp/event/blog.html": {
 "desc": "大和郡山市観光協会観光公式サイト「金魚とお城のまち やまとこおりやま」です。大和郡山市内で行われる様々なイベントを、季節・月ごとに一覧でご覧いただけます。",
 "img": "",
@@ -2531,6 +2673,12 @@
 "site": "淀川河川公園 | 都会の中の自然にでかけよう!発見しよう!",
 "tried": "2026-12-20"
 },
+"https://www.yoshidajinja.com/": {
+"desc": "京都市左京区に鎮座し、節分祭や厄除詣発祥の社としてご崇敬いただいております。",
+"img": "",
+"site": "yoshidajinja.com",
+"tried": "2026-12-22"
+},
 "https://www.yumebutai.co.jp/?mode=pc": {
 "desc": "淡路夢舞台は、兵庫県淡路市にある自然豊かなリゾート施設。温室植物園、野外劇場、レストラン、国際会議場、ホテルなどがあり、子供とのお出かけにやデートスポットにオススメです。",
 "img": "",
@@ -2547,6 +2695,12 @@
 "desc": "いつもご来園、ありがとうございます。今シーズンは昨シーズン同様、12月19日（土）から開園いたします。年内の開園日は、12月19日（土）・20日（日）・26日（土）・27...",
 "img": "https://cdn.goope.jp/41267/2410210619253mep.png",
 "site": "ヤマネコファーム",
+"tried": "2026-12-22"
+},
+"https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/03east_area/isonokamijingu/event/7chbzc6fa6/": {
+"desc": "前年にお世話になったお札・お守をお焚き上げする祭典 古神符焼納祭。石上神宮。天理市。山の辺・飛鳥・橿原・宇陀エリア。イベント・体験。奈良県観光公式サイト「あをによし なら旅ネット」(旧大和路アーカイブ)あおによし なら旅ネット。奈良大和路への旅に役立つ観光情報満載！伝統行事をはじめ、神社仏閣の秘宝・秘仏の特別公開などのイベント・体験、観光名所、観光モデルコース、ガイドツアー、宿泊温泉、グルメお土産などのおすすめ情報がご覧いただけます。",
+"img": "",
+"site": "奈良県観光[公式サイト] あをによし なら旅ネット",
 "tried": "2026-12-22"
 },
 "https://yamatoji.nara-kankou.or.jp/01shaji/02tera/02west_area/shigisanchogosonshiji/event/a9sgzuiiel/": {
@@ -2578,6 +2732,12 @@
 "img": "https://yamayaki.pref.nara.lg.jp/common/uploads/ogp.png",
 "site": "若草山焼き行事 公式サイト",
 "tried": "2026-12-05"
+},
+"https://yoshino-kankou.jp/onifes/index.html": {
+"desc": "2027年2月3日吉野山金峯山寺節分会「鬼火の祭典」に合わせ、1月23日～2月3日に鬼火の祭典キャンペーン2027 in 吉野山が開催されます。",
+"img": "https://yoshino-kankou.jp/onifes/images/ogp2027.jpg",
+"site": "鬼火の祭典キャンペーン2027in 吉野山",
+"tried": "2026-12-22"
 },
 "https://yukitouro.jp/": {
 "desc": "日本の原風景が広がる京都美山かやぶきの里で冬季限定の幻想的な冬景色が楽しめる「美山かやぶきの里冬灯廊」の公式WEBサイト。ライトアップや奉納舞踊、駐車場予約などイベントに関する情報をお届けします。",
