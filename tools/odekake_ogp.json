@@ -2992,6 +2992,12 @@
 "site": "koyasan.or.jp",
 "tried": "2026-12-05"
 },
+"https://www.kozame-ten.com/outline/": {
+"desc": "",
+"img": "",
+"site": "kozame-ten.com",
+"tried": "2026-12-23"
+},
 "https://www.kunigikankounouen.com/fruit": {
 "desc": "和歌山県橋本市にある国城観光農園です。当園は8月下旬から12上旬にかけて、梨狩り、みかん狩り、柿狩り、キウイ狩りを行っております。果物によって旬の時期が異なるのでご注意ください。キウイ以外の果物は食べ放題になっております。",
 "img": "",
@@ -3556,6 +3562,10 @@
 "site": "神戸・六甲山 公式おでかけサイト |",
 "tried": "2026-12-22"
 },
+"https://www.sagawa-artmuseum.or.jp/plan/2026/10/post-183.html": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-23"
+},
 "https://www.sakai-tcb.or.jp/spot/detail/125": {
 "desc": "",
 "img": "https://www.sakai-tcb.or.jp/assets/img/ogp.png",
@@ -3837,6 +3847,12 @@
 "img": "",
 "site": "Universal Studios Japan",
 "tried": "2026-12-05"
+},
+"https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027/tickets/26OCT0401": {
+"desc": "異なる表情を持つさまざまなエリアは、感動がいっぱいの別世界。ハリウッドの超大作映画をテーマにした興奮のライドや人気キャラクターたちのショーなど、子どもから大人まで楽しめる、ワールドクラスのエンターテイメントを集めたテーマパーク。",
+"img": "",
+"site": "Universal Studios Japan",
+"tried": "2026-12-23"
 },
 "https://www.uzu-shio.com/specialcruise/firstsunrise/kanrinmaru/": {
 "desc": "新年の幕開けは、淡路島の海の上で！淡路島うずしおクルーズでは2027年1月1日(金・祝)限定で、遊覧船「咸臨丸」に乗って初日の出を迎える「初日の出クルーズ」を特別運航いたします。",
