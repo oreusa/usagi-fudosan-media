@@ -1,15 +1,18 @@
-# リンクの確かめ（2026-12-23 19:56 JST・3214件・HPの全ページ）
+# リンクの確かめ（2026-12-23 20:00 JST・3214件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／5・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1435／11・ほか 776／30
+種類ごと（見た数／開けない数）：不動産 845／5・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1435／14・ほか 776／31
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 石山寺 梅つくし（links/index.html）500 https://otsu.or.jp/events/umesakura-ishiyamadera/
+- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
+- ✗ [おでかけ] ガラスフェスKOBE 2027（links/index.html）URLError https://glass-fest.jp/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
+- ✗ [おでかけ] 堀川戎神社 十日戎（links/index.html）URLError https://horikawa-ebisu.or.jp/toka_ebisu2027.htm
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/afbe5df0.html）500 https://otsu.or.jp/
