@@ -167,10 +167,29 @@ def _name_of(title):
 
 
 def pref_of(s):
+    s = s.replace("東京都", "東京 都")  # 12/23 「東京都府中市」の中の「京都府」を拾い、府中市役所のタリーズが京都の店になっていた
     for p in PREFS:
-        if p in s:
+        if p in s.replace("東京 都", "東京都") and (p != "京都府" or p in s):
             return p
     return ""
+
+
+def owari(body, d):
+    """12/23 期間限定の店の終わりの日を本文の「12月2日（水）〜12月8日（火）」「12月1日から12月13日まで」から拾う。始まりがその店の日と同じ物だけ。2つの会場で終わりがちがう時は入れない（人が見る）"""
+    y = r"(?:(20\d\d)[年/.]\s*)?"
+    w = r"\s*日?\s*(?:[（(][^）)]{1,6}[）)])?\s*"
+    got = set()
+    for m in re.finditer(y + r"(\d{1,2})[月/.]\s*(\d{1,2})" + w + r"(?:\d{1,2}[:：]\d\d\s*)?(?:[~～〜\-－–―ー]|から)\s*" + y + r"(?:(\d{1,2})[月/.]\s*)?(\d{1,2})\s*日?", z2h(body)):
+        if (int(m.group(2)), int(m.group(3))) != (d.month, d.day):
+            continue
+        mo = int(m.group(5) or m.group(2))
+        try:
+            e = datetime.date(int(m.group(4) or (d.year + (mo < d.month))), mo, int(m.group(6)))
+        except ValueError:
+            continue
+        if d < e <= d + datetime.timedelta(days=400):
+            got.add(e)
+    return got.pop() if len(got) == 1 else None
 
 
 def kind_of(title):
@@ -289,6 +308,10 @@ def from_release(u, t, pub, h):
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
         x["end"] = ds[1].isoformat()
+    if k == "pop":  # 12/23 終わりの日が拾えていない店が50あった → 本文の期間を読む（ds の2つ目より確か）
+        e = owari(body, ds[0])
+        if e:
+            x["end"] = e.isoformat()
     if re.search(r"リニューアル", t):
         x["sub"] = "リニューアル"
     # 12/11 お店ではない「オープン」（検定・サイト・オンラインの店）が開店として載り、速報の列にも入った → 載せない

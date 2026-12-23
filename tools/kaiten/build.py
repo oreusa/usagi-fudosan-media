@@ -95,6 +95,13 @@ items = [x for x in items if not _autobad(x)]
 # 12/16 関西の外の店（岩手のサロンが西宮に化けた等）を落とす：tools/kaiten/chiiki_out.json（名前と日付）
 _cout = {tuple(a) for a in json.load(open(os.path.join(HERE, "chiiki_out.json"), encoding="utf-8")).get("items", [])}
 items = [x for x in items if (x.get("n"), x.get("d")) not in _cout]
+# 12/23 名前の書き方がちがう同じ店（FENDI とフェンディ・ブランド名とルクアの店名）が2枚出ていた：tools/kaiten/kasanari.json の外す行を落とし、前のアドレスには残した店への案内を置く
+_kasa = {(a["n"], a["d"]): a["to"] for a in json.load(open(os.path.join(HERE, "kasanari.json"), encoding="utf-8"))["items"]}
+_names = {x.get("n") for x in items}
+for _x in items:
+    if _kasa.get((_x.get("n"), _x.get("d"))) in _names: _x["_to"] = _kasa[(_x["n"], _x["d"])]
+_DROPPED += [x for x in items if x.get("_to")]
+items = [x for x in items if not x.get("_to")]
 for _x in items:
     if _x.get("src") == "prtimes" and re.fullmatch(_GENN, _x.get("n", "").strip()):
         _c = [c for c in re.findall(r"「([^」]{3,40})」", _x.get("pt", "")) if re.search(r"店|館|ストア|STORE|SHOP", c) and not re.fullmatch(_GENN, c)]
@@ -113,6 +120,8 @@ def bucket(x, t=TODAY):
         return "soon"
     if x["k"] == "pop" and x.get("end"):
         return "done" if datetime.date.fromisoformat(x["end"]) >= t else None
+    if x["k"] == "pop" and not x.get("itsu"):  # 12/23 終わりの日が分からない期間限定の店が、終わった後も「開いている店」に残っていた（関西17・関東8）→ 2週間で一覧から外す。長く続くと公式にある店は itsu に書く
+        return "done" if n >= -14 else None
     return "done" if n >= -DONE_DAYS else None
 
 
@@ -970,7 +979,9 @@ def store_page(x, shell, near):
     if x.get("tm"):
         rows.append(("営業時間", E(x["tm"].lstrip("は"))))
     if x.get("end"):
-        e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e))))
+        e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e) + ("（終わりました）" if e < TODAY else ""))))
+    elif x.get("itsu"):
+        rows.append(("いつまで", E(x["itsu"])))
     if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
         rows.append(("ジャンル", E(g)))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
@@ -1132,7 +1143,7 @@ def moved_pages(spd, kept):
     n = 0
     for x in _DROPPED:
         try:
-            k = next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
+            k = next((y for y in kept if y["n"] == x.get("_to")), None) or next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
             if not k or slug(k) == slug(x): continue
             to = "/kaiten/" + slug(k); nm = html.escape(k["n"])
             open(os.path.join(spd, slug(x) + ".html"), "w", encoding="utf-8").write(
