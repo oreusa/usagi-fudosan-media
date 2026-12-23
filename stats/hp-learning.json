@@ -3,15 +3,15 @@
  "types": [
   {
    "type": "入口",
-   "ext7": 4,
+   "ext7": 5,
    "ext_prev7": 13,
-   "views7": 126
+   "views7": 127
   },
   {
    "type": "おでかけ",
-   "ext7": 0,
+   "ext7": 1,
    "ext_prev7": 2,
-   "views7": 58
+   "views7": 59
   },
   {
    "type": "1件ページ",
