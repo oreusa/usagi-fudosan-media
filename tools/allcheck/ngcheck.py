@@ -116,9 +116,10 @@ OK_SAME = {"https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka13
 
 
 def hi_chigai(t, u, n):
-    """1枚の予定表（公園の1月の講座など）に並ぶ1日だけの催しで、日も名前も全部違う時だけ True（別の催し）。期間のある物が1つでも混ざれば今まで通り赤"""
+    """同じ公式ページのカードが何枚あっても、名前が全部違い、日が重ならない（または片方だけが1日の催し）時だけ True（別の催し）。展覧会どうしの日が重なれば今まで通り赤"""
     c = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(u) + r'".*?<div class="t">([^<]*)', t)
-    return len(c) == n and all(a == b for a, b, _ in c) and len({a for a, _, _ in c}) == n and len({x for _, _, x in c}) == n
+    return len(c) == n and len({x for _, _, x in c}) == n and all(
+        b < x or y < a or ((a == b) != (x == y)) for i, (a, b, _) in enumerate(c) for x, y, _ in c[i + 1:])
 
 
 for f in [os.path.join(root, "index.html")] + sorted(glob.glob(os.path.join(root, "illumination*.html"))) + sorted(glob.glob(os.path.join(root, "koyo*.html"))):
