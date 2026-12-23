@@ -51,6 +51,7 @@ def get(u, tries=2):
 def kind(path):
     p = path.strip("/")
     if not p: return "top"
+    if p.startswith("kaiten/kan-"): return "kaiten/kan-*"   # 12/23 館ごとのまとめ（ItemList）は、1店ページとは別の種類
     if "/" in p: return p.split("/")[0] + "/"
     return re.sub(r"-.*", "-*", p)
 
