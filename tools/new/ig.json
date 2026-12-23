@@ -2143,5 +2143,107 @@
    "hattoritenjingu.official"
   ],
   "auto": 1
+ },
+ "ちいかわ むちゃフォトパーティ!!（イオンモール大和郡山）": {
+  "acc": [
+   "aeonmall_yamatokoriyama"
+  ],
+  "auto": 1
+ },
+ "アオウミガメ産卵の島 父島の展示（京エコロジーセンター）": {
+  "acc": [
+   "miyako_ecology_center"
+  ],
+  "auto": 1
+ },
+ "西宮神社 十日えびす": {
+  "acc": [
+   "nishinomiya_ebisu_official"
+  ],
+  "auto": 1
+ },
+ "大パノラマレールトイ展（六甲山サイレンスリゾート）": {
+  "acc": [
+   "rokkosan_silence_resort"
+  ],
+  "auto": 1
+ },
+ "植物画が完成するまで展（神戸市立森林植物園）": {
+  "acc": [
+   "kobe_arboretum"
+  ],
+  "auto": 1
+ },
+ "新春洋ラン展（手柄山温室植物園）": {
+  "acc": [
+   "tegara_shokubutsuen"
+  ],
+  "auto": 1
+ },
+ "なかやまきんに君 お笑いステージ（あまがさきキューズモール）": {
+  "acc": [
+   "amagasaki_qs_mall"
+  ],
+  "auto": 1
+ },
+ "フラワ三兄弟さよならイベント（北条鉄道）": {
+  "acc": [
+   "hojorailway_official"
+  ],
+  "auto": 1
+ },
+ "永井秀幸 とびでる！錯覚3Dアート展 in 尼崎": {
+  "acc": [
+   "alab_amalove"
+  ],
+  "auto": 1
+ },
+ "ひなかざり（旧岡田家住宅）": {
+  "acc": [
+   "itami_museum"
+  ],
+  "auto": 1
+ },
+ "ポムポムプリン スペシャルステージ（イオンモール和歌山）": {
+  "acc": [
+   "aeonmallwakayama"
+  ],
+  "auto": 1
+ },
+ "今宮戎神社 十日戎": {
+  "acc": [
+   "imamiya.ebisu.jinja"
+  ],
+  "auto": 1
+ },
+ "鉄道博2027": {
+  "acc": [
+   "tetsudouhaku"
+  ],
+  "auto": 1
+ },
+ "深海推し活イベント うみハマ6": {
+  "acc": [
+   "shinkaiumihama"
+  ],
+  "auto": 1
+ },
+ "船場エレガンスな着物（大阪くらしの今昔館）": {
+  "acc": [
+   "osaka_kurashino_konjyakukan"
+  ],
+  "auto": 1
+ },
+ "クリスマスローズフェア2027（咲くやこの花館）": {
+  "acc": [
+   "sakuyakonohanakan"
+  ],
+  "auto": 1
+ },
+ "ベトナムと海のやきもの（大阪市立美術館）": {
+  "acc": [
+   "ocmfa_since1936"
+  ],
+  "auto": 1
  }
 }
