@@ -1,39 +1,17 @@
-# リンクの確かめ（2026-12-23 16:03 JST・3210件・HPの全ページ）
+# リンクの確かめ（2026-12-23 16:22 JST・3210件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／11・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1431／17・ほか 776／32
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1431／9・ほか 776／32
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] いっしょに作ろう！親子ものづくり体験（links/index.html）522 https://www.city.kyoto.lg.jp/nakagyo/page/0000360139.html
-- ✗ [おでかけ] 子育て家庭の防災講座「いつもの暮らしに、もしもの備え」（links/index.html）522 https://www.city.kyoto.lg.jp/fushimi/page/0000360740.html
-- ✗ [おでかけ] 第4回左京区民親子ふれあいセミナー（links/index.html）522 https://www.city.kyoto.lg.jp/sakyo/page/0000360237.html
-- ✗ [おでかけ] すなまちラボ 冒険タイム「まちの中で、歩いて・見つめて・楽しむ」（links/index.html）522 https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
-- ✗ [おでかけ] 花背 どんど焼きとお餅つき（links/index.html）522 https://www.city.kyoto.lg.jp/sankan/page/0000360101.html
-- ✗ [おでかけ] 令和9年京都市消防出初式（links/index.html）522 https://www.city.kyoto.lg.jp/shobo/page/0000360202.html
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
-- ✗ [おでかけ] 上京・京菓子マルシェ2027（links/index.html）522 https://www.city.kyoto.lg.jp/kamigyo/page/0000360254.html
-- ✗ [おでかけ] 松尾大社 節分祭（links/index.html）TimeoutError https://www.matsunoo.or.jp/2026/12/01/%e5%8f%a4%e7%a5%9e%e6%9c%ad%e7%84%bc%e7%b4%8d%e7%a5%ad%e3%83%bb%e7%af%80%e5%88%86%e7%a5%ad-%e3%81%8a%e7%84%9a%e3%81%8d%e4%b8%8a%e3%81%92%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/efdb38e4.html）429 https://commons.wikimedia.org/wiki/File:Jofuku_park01bs2048.jpg
-- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
-- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/febddfda.html）503 https://umie.jp/news
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
@@ -45,12 +23,14 @@
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] PR TIMES（会社の発表） ↗（links/kaiten/20261118-ba5e44.html）500 https://prtimes.jp/main/html/rd/p/000000001.000185926.html
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
+- ✗ [ほか] PR TIMES（会社の発表） ↗（links/kaiten/20261219-ec4e44.html）500 https://prtimes.jp/main/html/rd/p/000000010.000145975.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
@@ -71,10 +51,7 @@
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
-- ✗ [不動産] 京都市中京区中京区 まつりと地価10/25（日）は二条駅①番出口すぐの中京中学校（links/fudosan-list.html）522 https://www.city.kyoto.lg.jp/nakagyo/page/0000358690.html
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
-- ✗ [不動産] 京都市 推計人口京都市11区 9月に人が増えた1位は右京区+336人京都市の人口（links/fudosan-list.html）503 https://www2.city.kyoto.lg.jp/sogo/toukei/Population/Suikei/
-- ✗ [不動産] 京都市11/1〜11/23 先斗町公園と鴨川が仮設階段でつながる京都市の社会実験（links/fudosan-list.html）522 https://www.city.kyoto.lg.jp/tokei/page/0000359589.html
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
