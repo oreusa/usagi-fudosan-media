@@ -1916,6 +1916,12 @@
   ],
   "auto": 1
  },
+ "安倍文殊院 未年のジャンボ花絵": {
+  "acc": [
+   "abemonjuin"
+  ],
+  "auto": 1
+ },
  "太秦映画村 冬ねぶた祭り": {
   "acc": [
    "uzumasa_eigamura"
@@ -1952,6 +1958,18 @@
   ],
   "auto": 1
  },
+ "猫とこたつのあったかフェア2026（六甲山）": {
+  "acc": [
+   "omo.rokko"
+  ],
+  "auto": 1
+ },
+ "淡路人形座 新春公演「南あわじに福が来た」": {
+  "acc": [
+   "awaji_ningyoza"
+  ],
+  "auto": 1
+ },
  "四季の郷公園 屋外スケートリンク AOZORA ICE PARK": {
   "acc": [
    "fhp.wakayama"
@@ -1973,6 +1991,18 @@
  "和歌山城「幕末維新の和歌山城」展示": {
   "acc": [
    "wakayamajo_official"
+  ],
+  "auto": 1
+ },
+ "川湯温泉 仙人風呂": {
+  "acc": [
+   "kumano_hongu_official"
+  ],
+  "auto": 1
+ },
+ "三段壁洞窟 星降る洞窟ナイトウォーク": {
+  "acc": [
+   "nankishirahama_navi"
   ],
   "auto": 1
  },
@@ -2012,6 +2042,18 @@
   ],
   "auto": 1
  },
+ "こたつ水上ピクニック（β本町橋）": {
+  "acc": [
+   "citysup"
+  ],
+  "auto": 1
+ },
+ "ハーベストの丘 年末年始の羊イベント": {
+  "acc": [
+   "harvesthill_sakai"
+  ],
+  "auto": 1
+ },
  "中之島EAST 水辺の散歩道2026": {
   "acc": [
    "findosakariverside"
@@ -2021,12 +2063,6 @@
  "おくとろ公園イルミネーション": {
   "acc": [
    "kitayamamura_kankou"
-  ],
-  "auto": 1
- },
- "空庭温泉 光の庭園 2026": {
-  "acc": [
-   "solaniwaonsen"
   ],
   "auto": 1
  }
