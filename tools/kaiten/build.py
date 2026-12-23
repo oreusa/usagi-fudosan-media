@@ -811,6 +811,10 @@ def machi_nums(pl2):
     return k, u, "".join(s)
 
 
+# 12/23 館や会社のサイトの説明（「…店舗をご案内します」「大阪・奈良・東京に店舗を置く…」）は、その店の紹介ではない
+ANNAI = re.compile(r"ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ")
+
+
 def intro_html(x, g, dl, srcname, stn):
     """どんなお店？：データの事実で1文＋公式の発表の紹介文（短く引用）＋初出店など。2〜4文"""
     d = day(x); fz = x.get("fuzzy"); past = d <= TODAY and not fz
@@ -831,6 +835,7 @@ def intro_html(x, g, dl, srcname, stn):
     og = og.replace("\\", "").strip()   # 12/16 変さがし（関東で見つけた）：「✨新着情報✨ \\2027年春…」の「\\」が本文に出る
     if re.search(r"新着情報|お知らせ一覧|ニュース一覧", og): og = ""
     if hi_kawari(x, og): og = ""
+    if ANNAI.search(og): og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
@@ -1012,6 +1017,9 @@ def store_page(x, shell, near):
         body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
     else:  # 12/11 1文だけ（上の欄と同じ中身）の時は見出しを立てない
         body += f'<section class="sp-sec"><p class="sp-pt">{E(itx)}</p></section>'
+    # 12/23 その店だけの「行く前に知りたい事」（shosai の qa＝[[質問, 答え], …]。公式の発表で確かめた物だけ）
+    if _sh.get("qa"):
+        body += '<section class="sp-sec"><h2>行く前に知りたい事</h2><dl class="sp-dl">' + "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in _sh["qa"]) + "</dl></section>"
     vk, vl = venue(x)
     if stn:
         rr = ([("建物", E(vl))] if vl else []) + ([("住所", E(x["p"] + "・" + pl2))] if pl2 else []) + [("駅から", E(f"{a} {b}")) for a, b in stn]
@@ -1075,6 +1083,7 @@ def store_page(x, shell, near):
     if x["k"] == "close" and _sh.get("sale"): qa.append((f"{x['n']}の閉店セールは？", _sh["sale"].rstrip("。") + "（公式の発表による。品切れや終わる日は店でご確認ください）。"))
     if x["k"] == "close" and _sh.get("ato"): qa.append((f"{x['n']}が閉まった後の問い合わせ先は？", _sh["ato"] + "です。"))
     if _sh.get("perk"): qa.append((f"{x['n']}のオープン記念は？", _sh["perk"].rstrip("。") + "（公式の発表による。数や条件は公式でご確認ください）。"))
+    qa += [(f"{x['n']}：{a}", b) for a, b in _sh.get("qa", [])]
     ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     thin = (not fz and (TODAY - d).days > 45 and not has_og and not stn and not sb and not sc and not ptc(x))
