@@ -4,6 +4,7 @@
 ・同じ公式URL・同じ名前のカードがあれば足さない。終わった物（終わり < 今日）は足さない。
 ・同じ府県の最後のカードの後ろに入れる。足した後は odekake_ld.py・odekake_pref.py・odekake_spot.py を回す（帳面 odekake-list-1947.md）。"""
 import os, re, sys, datetime, html, json, hashlib
+from muryou import tada
 P = "links/index.html"
 W = "月火水木金土日"
 TODAY = datetime.date.today().isoformat()
@@ -89,7 +90,7 @@ for line in src.splitlines():
         dtxt = "・".join(re.sub(r"^\d{4}/", "", x) for x in re.split(r"[・、]", multi)) + "のみ"
     if rest and not re.search(NG, rest):
         dtxt += f"（{rest}）"
-    free = "無料" if re.fullmatch(r"(入場|観覧|参加)?無料", fee or "") else ""
+    free = "無料" if tada(fee) else ""
     if free:
         dtxt += "　入場無料"
     sub = "。".join(x for x in [tm, "" if free else fee] if x and not re.search(NG, x))
