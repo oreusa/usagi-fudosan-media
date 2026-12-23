@@ -332,6 +332,12 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-16"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3727679.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3727679/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-23"
+},
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
 "tried": "2026-12-16"
@@ -461,6 +467,12 @@
 "img": "https://prcdn.freetls.fastly.net/release_image/81646/279/81646-279-16892efd1c4abc5e23e3c497dd8db27e-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
 "site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
 "tried": "2026-12-18"
+},
+"https://prtimes.com/main/html/rd/p/000000345.000086964.html": {
+"desc": "株式会社エルティーアールのプレスリリース（2026年12月23日 12時32分）ディズニー・アニメーション映画『おしゃれキャット』のスペシャルカフェが、東京・大阪・愛知で開催決定！「ディズニー マリー」OH MY CAFE 期間限定オープン！！",
+"img": "https://prcdn.freetls.fastly.net/release_image/86964/345/86964-345-6978b04cecdf136eb9df2219973bdee3-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "プレスリリース・ニュースリリース配信シェアNo.1｜PR T",
+"tried": "2026-12-23"
 },
 "https://prtimes.com/main/html/rd/p/000000374.000084326.html": {
 "desc": "株式会社ベルコのプレスリリース（2026年12月19日 12時00分）ベルコ初のペット葬儀事業「ベルコのペットセレモニー ありがとうの杜」が2026年12月21日（月）にオープン",

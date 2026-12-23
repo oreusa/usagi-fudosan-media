@@ -2047,6 +2047,8 @@
 "https://www.city.osaka.lg.jp/suminoe/page/0000694189.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000694190.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000694191.html",
+"https://www.city.osaka.lg.jp/suminoe/page/0000694521.html",
+"https://www.city.osaka.lg.jp/suminoe/page/0000694525.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000694527.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000694528.html",
 "https://www.city.osaka.lg.jp/suminoe/page/0000694669.html",
@@ -3317,6 +3319,7 @@
 "https://www.nankai.co.jp/lib/company/ir/library/tanshin/pdf/261102_1.pdf",
 "https://www.nankai.co.jp/lib/company/ir/news/pdf/261125.pdf",
 "https://www.nankai.co.jp/lib/company/ir/news/pdf/261127.pdf",
+"https://www.nankai.co.jp/lib/company/ir/news/pdf/261223.pdf",
 "https://www.nankai.co.jp/lib/company/news/pdf/261204.pdf",
 "https://www.nankai.co.jp/lib/groupinfo/news/pdf/260916.pdf",
 "https://www.nankai.co.jp/lib/groupinfo/news/pdf/261021.pdf",
@@ -3398,10 +3401,12 @@
 "https://www.hankyu-hanshin.co.jp/2026/11/f13bba8a94d5bed2d606acd9c03326149254f55c.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/126793a0447c711e8fda70867a8b46c2c5056d2c.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/2ecb15af1f9b68f9b90d87fbba7dd53fafa2d967.pdf",
+"https://www.hankyu-hanshin.co.jp/2026/12/4418a4774a455fee21111498dcd4385f5f0048c0.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/a5ca173b703d8e17d0d501b2d5552322663a3361.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/b43b8e7cb5f8fff9f4cf98a932e6b25c189c5098.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/c7c198ac3846b3439cdd7c344737352d50444ea4.pdf",
 "https://www.hankyu-hanshin.co.jp/2026/12/d02fc7470b795a13b25ef1b911b232eead174434.pdf",
+"https://www.hankyu-hanshin.co.jp/2026/12/e777631c7bbf14acfbec6fb3d0b1e483a2826c9c.pdf",
 "https://www.hankyu-hanshin.co.jp/contact/",
 "https://www.hankyu-hanshin.co.jp/corporate/",
 "https://www.hankyu-hanshin.co.jp/corporate/about_us/",
@@ -3521,6 +3526,8 @@
 "https://www.hankyu-hanshin.co.jp/release/2026/12/1050c4956f607db23a5f1b9f2c0700810de40183.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/23562d8e5dcfb0a9e33400d3f1cfb1a4e80381bb.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/2590764db7ecc297080ecb744532f38f7bd3b4c0.pdf",
+"https://www.hankyu-hanshin.co.jp/release/2026/12/26df2c6f8154e2188d97a81b928597b12001cbd2.pdf",
+"https://www.hankyu-hanshin.co.jp/release/2026/12/28495c40f9b8d1d7a18f37f33504f6bdb0a142d5.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/294bc78823882f1fc761ac5fdbc4a8c36c6cc77f.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/3473d7d3ed46ca2b935248b49cbcaa9ca81398d6.pdf",
 "https://www.hankyu-hanshin.co.jp/release/2026/12/3c32d318ce931c94382d8e3bbb8d15536f323e31.pdf",
@@ -4039,6 +4046,27 @@
 "cat": "seido",
 "t": "滋賀で一緒に保育しよ！再就職支援研修、保育補助者研修",
 "url": "https://www.pref.shiga.lg.jp/jc00/35845.html"
+},
+{
+"date": "2026-12-23",
+"src": "阪急阪神HD ニュース",
+"cat": "dekiru",
+"t": "2026.12.23 不動産 【リリース】 阪急大阪梅田駅周辺における「芝田1丁目計画」の実施について -UR都市機構･東宝が参画、「世界と関西をつなぐ国際交流拠点」の実現を目指して-（阪急電鉄、阪急阪神不動産）",
+"url": "https://www.hankyu-hanshin.co.jp/release/2026/12/26df2c6f8154e2188d97a81b928597b12001cbd2.pdf"
+},
+{
+"date": "2026-12-23",
+"src": "阪急阪神HD ニュース",
+"cat": "dekiru",
+"t": "2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得(芝田1丁目計画)に関するお知らせ",
+"url": "https://www.hankyu-hanshin.co.jp/release/2026/12/28495c40f9b8d1d7a18f37f33504f6bdb0a142d5.pdf"
+},
+{
+"date": "2026-12-23",
+"src": "阪急阪神HD ニュース",
+"cat": "dekiru",
+"t": "2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得（芝田 1 丁目計画）に関するお知らせ",
+"url": "https://www.hankyu-hanshin.co.jp/2026/12/e777631c7bbf14acfbec6fb3d0b1e483a2826c9c.pdf"
 }
 ]
 }
