@@ -336,7 +336,7 @@ for sp in spots:
         while len(_s) > 1 and not re.search(r"無料|\d円", _s[0]): _s[:2] = [_s[0] + "・" + _s[1]]
         pl_price = re.sub(r"^(?:入館|入場|参加|観覧|参加費)無料$", "無料", re.sub(r"^(?:入館料|受講料|参加費)(?!のみ|込)[ :：]?(?=.*\d円)", "", _s[0])).strip()
         pl_memo = "。".join(_s[1:])
-    where = (sp["city"] + ("の" + sp["place"] if sp["place"] and sp["place"] != sp["city"] else "")) or fu
+    where = (sp["place"] if sp["city"] and sp["place"].startswith(sp["city"]) else sp["city"] + ("の" + sp["place"] if sp["place"] else "")) or fu  # 12/24「西宮市の西宮市津門飯田町の特設テント」のように市の名を2回書かない
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
     if not _ds: _ds = sorted(next((v.get("days") or [] for k, v in KAISAI.items() if k == sp["key"]), []))   # 12/22 焼き芋の4日を「1/16から2/7まで」と書いていた
     if len(_ds) > 1 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] and len(_ds) <= 8: when = "・".join(jd(d) for d in _ds)
