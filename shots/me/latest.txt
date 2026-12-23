@@ -1,17 +1,21 @@
-# 2026-12-23 21:14 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/uru-akiya-3000 https://kansai.townnote.app/toshikoshi https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/uru-akiya-3000
-？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（Anker Store Select ららぽーと和泉）｜写真内の告知には「12/23 水 オープン」とあるのに、下の説明が「あと1日で開店」となっていて食い違っている｜「きょう開店・大阪」に修正する
+# 2026-12-24 03:44 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/chika-kansai https://kansai.townnote.app/christmas https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/chika-kansai
+？ 目（関西）https://kansai.townnote.app/ y0｜画面上部の日付表示｜今日は12月24日なのに「12.23 WED」と表示されている｜「12.24 THU」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（Anker Store Select ららぽーと和泉）｜12/23オープンとあり今日は12/24なのに「きょう開店」と表示されている｜「昨日開店」に修正するか「もうすぐ開くお店」から外す
+？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（サウィ食堂 和泉店）｜画像には12.21オープンとあり今日は12/24なのに「きょう開店」と表示されている｜正しいオープン日時に修正するか「もうすぐ開くお店」から外す
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/uru-akiya-3000：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/toshikoshi：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/toshikoshi：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/chika-kansai：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/chika-kansai：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目：Gemini のエラー 21回（429 503 TimeoutError）・17分
+？ 目（関東）https://kanto.townnote.app/chika-kansai：Gemini が答えない
+？ 目：Gemini のエラー 44回（429 503 TimeoutError）・22分
