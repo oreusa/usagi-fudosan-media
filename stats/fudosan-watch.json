@@ -322,6 +322,7 @@
 "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/0523.htm",
 "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/0523_04.htm",
 "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm",
+"https://www.nta.go.jp/publication/pamph/shotoku/kakuteishinkokukankei/kasoutuka/index.htm",
 "https://www.nta.go.jp/publication/statistics/tokumei_data/index.htm",
 "https://www.nta.go.jp/publication/webtaxtv/index.htm",
 "https://www.nta.go.jp/saiyo_0025004-046/shiryo/index.htm",
@@ -1402,6 +1403,7 @@
 "https://www.pref.shiga.lg.jp/cd00/press-release/35836.html",
 "https://www.pref.shiga.lg.jp/cd00/press-release/35974.html",
 "https://www.pref.shiga.lg.jp/cd30/press-release/34681.html",
+"https://www.pref.shiga.lg.jp/cd30/press-release/35465.html",
 "https://www.pref.shiga.lg.jp/cd30/press-release/35577.html",
 "https://www.pref.shiga.lg.jp/cd40/press-release/35066.html",
 "https://www.pref.shiga.lg.jp/cd40/press-release/35097.html",
@@ -1418,6 +1420,7 @@
 "https://www.pref.shiga.lg.jp/cv00/press-release/34995.html",
 "https://www.pref.shiga.lg.jp/cv00/press-release/35196.html",
 "https://www.pref.shiga.lg.jp/cv00/press-release/35269.html",
+"https://www.pref.shiga.lg.jp/cv00/press-release/35482.html",
 "https://www.pref.shiga.lg.jp/cv00/press-release/35711.html",
 "https://www.pref.shiga.lg.jp/dd00/press-release/35062.html",
 "https://www.pref.shiga.lg.jp/dd00/press-release/35113.html",
@@ -1439,6 +1442,8 @@
 "https://www.pref.shiga.lg.jp/df00/press-release/35731.html",
 "https://www.pref.shiga.lg.jp/dg00/press-release/35003.html",
 "https://www.pref.shiga.lg.jp/dg00/press-release/35522.html",
+"https://www.pref.shiga.lg.jp/dg00/press-release/35650.html",
+"https://www.pref.shiga.lg.jp/dg00/press-release/35817.html",
 "https://www.pref.shiga.lg.jp/dj00/press-release/35725.html",
 "https://www.pref.shiga.lg.jp/dj00/press-release/35882.html",
 "https://www.pref.shiga.lg.jp/dk00/press-release/34868.html",
@@ -1530,6 +1535,7 @@
 "https://www.pref.shiga.lg.jp/ha08/press-release/34813.html",
 "https://www.pref.shiga.lg.jp/ha08/press-release/35300.html",
 "https://www.pref.shiga.lg.jp/ha08/press-release/35326.html",
+"https://www.pref.shiga.lg.jp/ha08/press-release/35372.html",
 "https://www.pref.shiga.lg.jp/ha08/press-release/35445.html",
 "https://www.pref.shiga.lg.jp/ha08/press-release/35701.html",
 "https://www.pref.shiga.lg.jp/ha08/press-release/35811.html",
@@ -1543,6 +1549,7 @@
 "https://www.pref.shiga.lg.jp/jb00/press-release/35478.html",
 "https://www.pref.shiga.lg.jp/jb00/press-release/36006.html",
 "https://www.pref.shiga.lg.jp/jc00/35463.html",
+"https://www.pref.shiga.lg.jp/jc00/35845.html",
 "https://www.pref.shiga.lg.jp/jc00/press-release/34470.html",
 "https://www.pref.shiga.lg.jp/kensou/index.html",
 "https://www.pref.shiga.lg.jp/lc00/press-release/35309.html",
@@ -3998,6 +4005,13 @@
 "cat": "dekiru",
 "t": "2026.12.22 不動産 【お知らせ】 阪急阪神ホテルズ 月次営業概況（2026年11月）を更新しました",
 "url": "https://www.hankyu-hanshin.co.jp/2026/12/a5ca173b703d8e17d0d501b2d5552322663a3361.pdf"
+},
+{
+"date": "2026-12-23",
+"src": "滋賀県",
+"cat": "seido",
+"t": "滋賀で一緒に保育しよ！再就職支援研修、保育補助者研修",
+"url": "https://www.pref.shiga.lg.jp/jc00/35845.html"
 }
 ]
 }
