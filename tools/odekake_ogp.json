@@ -262,6 +262,12 @@
 "site": "NAKED GARDEN ONE KYOTO | NAKED",
 "tried": "2026-12-05"
 },
+"https://glass-fest.jp/": {
+"desc": "[ガラスフェス] GLASS ART & CRAFT FESTIVAL -硝子の魅力発掘!!-",
+"img": "",
+"site": "glass-fest.jp",
+"tried": "2026-12-23"
+},
 "https://glass-fest.jp/kobe27/": {
 "err": "HTTP Error 404: Not Found",
 "tried": "2026-12-23"
