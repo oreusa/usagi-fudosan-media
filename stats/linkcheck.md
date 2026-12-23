@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-23 12:31 JST・3152件・HPの全ページ）
+# リンクの確かめ（2026-12-23 12:35 JST・3153件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／7・紅葉 8／1・イルミ 110／9・初もうで 40／1・おでかけ 1376／26・ほか 773／35
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1377／8・ほか 773／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -25,12 +25,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6b78725c.html）URLError https://rokkomeetsart.jp/hikarinomori/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/be66a7ba.html）URLError https://www.rokkosan.com/museum/sikigarden/?lang=en
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c1de31e6.html）URLError https://www.rokkosan.com/top/facility/gt/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f9860219.html）URLError https://rokkomeetsart.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/61a83072.html）URLError https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/febddfda.html）503 https://umie.jp/news
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
@@ -47,7 +42,6 @@
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/cb3391.html）URLError https://www.spaworld.co.jp/event/spaworld-gokuraku-christmas-2026/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
@@ -97,6 +91,7 @@
 - links/index.html：学芸講座① くらしをくらべる－明治から平成、時々古墳時代 ／ 学芸講座②「旧堺燈台」堺を見守り続けて150年 → https://www.city.sakai.lg.jp/kanko/hakubutsukan/exhibition/kikaku_tokubetsu/timetravel2026.html
 - links/index.html：映画上映会「禁じられた声」 ／ 野外観察会「大阪湾のなりたちを知る・大阪層群の地層と化石」 → https://www.city.kishiwada.lg.jp/site/kouhou/202612p13.html
 - links/index.html：3Dプリンターで作ったモチーフ付き！季節のリースづくり ／ こうえんの、アートクラス。 ／ ツリーイングを楽しもう！ ／ 夜空との交流～土星と冬の星座～ ／ 夜空との交流～月と冬の星座～ ／ 夜空との交流～木星と火星と冬の星座～ ／ 木のぬくもりと自然の色を感じるリースづくり体験 ／ 本気のどんぐりゴマづくり！～よく回るコマの科学～ ／ 英語でサッカーを楽しもう！ ／ 親子でダンボール織り！「手作りネックレス」をつくろう！ ／ 青空の下 えいご絵本であそぼう！ → https://www.city.toyonaka.osaka.jp/machi/kouen_midori/event/1000re.html
+- links/index.html：服部天神宮 とんど焼き ／ 豊中えびす祭（服部天神宮） → https://hattoritenjingu.or.jp/news/1550/
 
 ※ 403 はサイトが機械を断っているだけのことが多いので、数に入れない。
 ※ 市や県・観光協会のサイトは、外国（GitHub の機械）からだと 404 や つながらない を返すことがある（10/31 天理市・高槻市・新宮・好古園は WebFetch では開けた）。直す前に WebFetch で開けるか必ず確かめ、開ければそのままにする。
