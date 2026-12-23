@@ -1,6 +1,8 @@
 # 関西イルミネーション2026-2027 の一覧（10/31 確認。リンクは主催者・公式のページ。公式が無い物は市や観光協会のページ）
 # (府県, 名前, 市町村｜会場, 始まり, 終わり, 無料, URL, 昨年の期間=発表前のときだけ)
 ITEMS = [
+ ("京都","京都るり渓温泉 シナスタジアヒルズ","南丹市｜京都るり渓温泉","2026-12-15","2027-05-15",False,"https://www.synesthesia-hills.jp/",None),
+ ("大阪","泉佐野駅前LEDイルミネーション","泉佐野市｜南海 泉佐野駅前ロータリー","2026-12-11","2027-01-11",True,"https://www.kankou-izumisano.jp/50on/a/illumination1.html",None),
  ("滋賀","近江今津駅 街にあかりをプロジェクト2026","高島市｜近江今津駅 西口広場","2026-11-29","2027-01-11",True,"https://www.biwako-visitors.jp/event/detail/30383/",None),
  ("大阪","空庭温泉 光の庭園 2026","大阪市港区｜空庭温泉 OSAKA BAY TOWER","2026-11-13","2027-03-09",False,"https://solaniwa.com/news/illumi2026_teaser/",None),
  ("大阪","金剛きらめきイルミネーション2026","富田林市｜こんGO!パーク・金剛中央公園など","2026-11-22","2027-01-17",True,"https://www.city.tondabayashi.lg.jp/soshiki/36/16001.html",None),
