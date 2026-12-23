@@ -55,7 +55,7 @@ function hit(v){v=kana(v);if(!v)return [];var out=[];D.cats.forEach(function(c){
   /* 12/21 帳面 C-4：「45L」のような規格で探すと品物の名前に当たらず出なかった → 商品名にも当てる（名前で当たった種類の後ろ） */D.cats.forEach(function(c){if(out.indexOf(c)<0&&(c.o||[]).some(function(o){return kana(o.n).indexOf(v)>=0}))out.push(c)});
   Object.keys(SYN).forEach(function(s){if((s.indexOf(v)===0||v.indexOf(s)===0)&&BY[SYN[s]]&&out.indexOf(BY[SYN[s]])<0)out.push(BY[SYN[s]])});return out.slice(0,6)}
 q.addEventListener("input",function(){var v=q.value.trim();if(!v){sug.classList.remove("op");return}var L=hit(v);
-  sug.innerHTML=L.length?L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yu(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の一覧から選んでください</p>';sug.classList.add("op")});
+  sug.innerHTML=L.length?'<p>全'+D.cats.length+'種類から探しています</p>'+L.map(function(c){return '<button data-k="'+c.k+'"><b>'+esc(c.nm)+'</b><small>'+per(c,c.best)+'</small><span>'+yu(c.best.u)+'〜</span></button>'}).join(""):'<p>まだ調べていない品物です。下の一覧から選んでください</p>';sug.classList.add("op")});
 sug.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;q.blur();sug.classList.remove("op");openKind(BY[b.dataset.k])});
 
 /* ブラックフライデー（夜が確かめた行だけ・11/25 1:59 まで） */
@@ -110,10 +110,10 @@ function spark(h){if(!h||h.length<3)return "";var mx=Math.max.apply(null,h),mn=M
 /* 12/23 おむつは新生児のテープと大きいパンツが1つの順位に並ぶ → サイズと形の札（名前に無い物は「サイズの表示なし」） */
 function omu(n){var z=/新生児|お誕生/.test(n)?"新生児":/ビッグ/.test(n)?"ビッグ":(/(?:^|[^A-Za-z])(LL|XL|S|M|L)(?=サイズ|[\s　0-9〜~（(]|$)/.exec(n.normalize("NFKC"))||[])[1],f=/パンツ/.test(n)?"パンツ":/テープ/.test(n)?"テープ":"";return (z?(/^[A-Z]/.test(z)?z+"サイズ":z):"サイズの表示なし")+(f?"・"+f:"")}
 function thick(c,o){if(c.k!=="tp"&&c.k!=="diaper")return "";var n=o.n||"",t=c.k==="diaper"?omu(n):/ダブル/.test(n)?"ダブル":/シングル/.test(n)?"シングル":"厚みの表示なし";return '<span class="sp" style="background:var(--ink);color:var(--bg)">'+t+'</span>'}
-function row(c,o,i){var d=drop(o);
+function row(c,o,i,eq){/* 12/23 夜 C-4：同じ値段なのに上下に並ぶと優劣があるように見える → 「同じ値段あり」と書く */var d=drop(o);
   return '<a class="of" href="'+esc(o.url)+'" target="_blank" rel="noopener sponsored" style="--sc:'+SC[o.w]+'"><span class="oi">'+(o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy">':icon(c.k))+'</span>'+
    '<span class="ot"><span class="sp">'+o.w+'</span>'+thick(c,o)+'<b>'+esc(o.n)+'</b><small>'+esc(o.a)+(o.rc?'・★'+o.av+'（'+o.rc+'件）':"")+'</small>'+(d?'<em class="dr">30日でいちばん安い・'+d+'%下がった</em>':"")+'</span>'+
-   '<span class="oprc"><strong>'+yen(o.p)+'</strong><small>'+per(c,o)+' '+yu(o.u)+'</small><small class="prl" style="display:block;width:max-content;margin:2px 0 0 auto;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.7">PR</small></span></a>'}
+   '<span class="oprc"><strong>'+yen(o.p)+'</strong><small>'+per(c,o)+' '+yu(o.u)+'</small>'+(eq?'<small>同じ値段あり</small>':'')+'<small class="prl" style="display:block;width:max-content;margin:2px 0 0 auto;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.7">PR</small></span></a>'}
 function openKind(c,oi){if(!c)return;/* 12/15 夜の提案（3回目）：「−27%」の札から開くと、先頭が別の最安の商品で、値下がりした物がどれか分からなかった → 札の商品を先頭に、最安は別の段に */var dp=(oi!=null&&oi!=="")?c.o[+oi]:null;if(dp===c.best)dp=null;var one=c.o.length<2,sh=c.sh,b=c.best,mx=0,bf=bfOf(c.k),amz=bf.filter(function(x){return x.w==="Amazon"})[0];
   Object.keys(sh).forEach(function(w){mx=Math.max(mx,sh[w].u)});var on=MY.indexOf(c.k)>=0,d=drop(b);
   var cmp=["楽天","Yahoo!"].map(function(w){var o=sh[w];if(!o)return '<div class="srow no"><span class="sn">'+w+'</span><span class="ssv">今回は見つかりませんでした</span></div>';
@@ -133,7 +133,7 @@ function openKind(c,oi){if(!c)return;/* 12/15 夜の提案（3回目）：「−
    (b.h?'<div class="hs"><small>この30日の値段'+(d?'・<b class="up">いまがいちばん安い（'+d+'%下がった）</b>':'')+'</small>'+spark(b.h)+'</div>':"")+
    '<a class="go" href="'+esc(b.url)+'" target="_blank" rel="noopener sponsored">'+b.w+'で見る<small class="prl" style="display:inline-block;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:15px;opacity:.75;font-weight:600">PR</small></a></section>'+
    (bf.length?'<section class="pc"><h3>ブラックフライデー<small>11/25 1:59まで</small></h3>'+bf.map(function(x){return '<a class="of" href="'+esc(x.url)+'" target="_blank" rel="noopener sponsored" style="--sc:'+(SC[x.w]||"#888")+'"><span class="ot"><span class="sp">'+x.w+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.q||"")+(x.cp?'・'+esc(x.cp):"")+'</small></span><span class="oprc"><strong>'+esc(x.p)+'</strong></span></a>'}).join("")+'</section>':"")+
-   (one?'':'<section class="pc"><h3>安い順にぜんぶ<small>'+per(c,b)+'が安い順</small></h3><div class="ofs">'+c.o.map(function(o,i){return row(c,o,i)}).join("")+'</div></section>')+
+   (one?'':'<section class="pc"><h3>安い順にぜんぶ<small>'+per(c,b)+'が安い順</small></h3><div class="ofs">'+c.o.map(function(o,i){return row(c,o,i,c.o.some(function(x,j){return j!==i&&yu(x.u)===yu(o.u)}))}).join("")+'</div></section>')+
    '<div class="acts"><button class="pr" id="myb">'+(on?"★ いつもの物から外す":"☆ いつもの物にする")+'</button></div>'+
    '<p class="cr">'+when(D.at)+' に調べた値段です。お店で変わることがあります。同じ量あたりの値段は、送料込みの値段を量で割っています。お店へのリンクは広告（PR）です。</p></div>',null,function(box){
     $("#myb",box).onclick=function(){var i=MY.indexOf(c.k);if(i>=0)MY.splice(i,1);else MY.unshift(c.k);saveMy();myBox();S_.bars($("#myx"));this.textContent=MY.indexOf(c.k)>=0?"★ いつもの物から外す":"☆ いつもの物にする"}})}
