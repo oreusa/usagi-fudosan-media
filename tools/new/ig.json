@@ -2360,6 +2360,12 @@
   ],
   "auto": 1
  },
+ "門戸厄神 厄除大祭": {
+  "acc": [
+   "mondoyakujin_toukouji"
+  ],
+  "auto": 1
+ },
  "大阪オートメッセ2027": {
   "acc": [
    "osaka_automesse"

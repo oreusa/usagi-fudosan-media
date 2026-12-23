@@ -1,18 +1,22 @@
-# リンクの確かめ（2026-12-23 15:58 JST・3207件・HPの全ページ）
+# リンクの確かめ（2026-12-23 16:03 JST・3210件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1428／27・ほか 776／30
+種類ごと（見た数／開けない数）：不動産 845／11・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1431／17・ほか 776／32
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
+- ✗ [おでかけ] いっしょに作ろう！親子ものづくり体験（links/index.html）522 https://www.city.kyoto.lg.jp/nakagyo/page/0000360139.html
+- ✗ [おでかけ] 子育て家庭の防災講座「いつもの暮らしに、もしもの備え」（links/index.html）522 https://www.city.kyoto.lg.jp/fushimi/page/0000360740.html
+- ✗ [おでかけ] 第4回左京区民親子ふれあいセミナー（links/index.html）522 https://www.city.kyoto.lg.jp/sakyo/page/0000360237.html
+- ✗ [おでかけ] すなまちラボ 冒険タイム「まちの中で、歩いて・見つめて・楽しむ」（links/index.html）522 https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
+- ✗ [おでかけ] 花背 どんど焼きとお餅つき（links/index.html）522 https://www.city.kyoto.lg.jp/sankan/page/0000360101.html
+- ✗ [おでかけ] 令和9年京都市消防出初式（links/index.html）522 https://www.city.kyoto.lg.jp/shobo/page/0000360202.html
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
-- ✗ [おでかけ] ガラスフェスKOBE 2027（links/index.html）URLError https://glass-fest.jp/
+- ✗ [おでかけ] 上京・京菓子マルシェ2027（links/index.html）522 https://www.city.kyoto.lg.jp/kamigyo/page/0000360254.html
+- ✗ [おでかけ] 松尾大社 節分祭（links/index.html）TimeoutError https://www.matsunoo.or.jp/2026/12/01/%e5%8f%a4%e7%a5%9e%e6%9c%ad%e7%84%bc%e7%b4%8d%e7%a5%ad%e3%83%bb%e7%af%80%e5%88%86%e7%a5%ad-%e3%81%8a%e7%84%9a%e3%81%8d%e4%b8%8a%e3%81%92%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
-- ✗ [おでかけ] 堀川戎神社 十日戎（links/index.html）URLError https://horikawa-ebisu.or.jp/toka_ebisu2027.htm
-- ✗ [おでかけ] 船場エレガンスな着物（大阪くらしの今昔館）（links/index.html）429 https://www.osaka-angenet.jp/konjyakukan
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
@@ -67,7 +71,10 @@
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
+- ✗ [不動産] 京都市中京区中京区 まつりと地価10/25（日）は二条駅①番出口すぐの中京中学校（links/fudosan-list.html）522 https://www.city.kyoto.lg.jp/nakagyo/page/0000358690.html
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
+- ✗ [不動産] 京都市 推計人口京都市11区 9月に人が増えた1位は右京区+336人京都市の人口（links/fudosan-list.html）503 https://www2.city.kyoto.lg.jp/sogo/toukei/Population/Suikei/
+- ✗ [不動産] 京都市11/1〜11/23 先斗町公園と鴨川が仮設階段でつながる京都市の社会実験（links/fudosan-list.html）522 https://www.city.kyoto.lg.jp/tokei/page/0000359589.html
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
