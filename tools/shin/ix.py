@@ -124,7 +124,7 @@ def _ix_body(name, data, root):
         for x in data["rows"]:
             if x.get("n"): rows.append(_li("", x["n"], x.get("why", "")))
     elif isinstance(data.get("towns"), list):
-        label = "街の一覧（家と土地の相場）"
+        label = "街・駅のまわりの相場と、売る前に読むページ"  # 12/23 街だけでなく駅と案内も並ぶので名前を合わせた
         for x in data["towns"]:
             if not x.get("id") or not x.get("n"): continue
             href = "/machi/" + x["id"] if has("/machi/" + x["id"]) else ""

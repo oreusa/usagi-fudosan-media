@@ -41,7 +41,8 @@ V3 = day >= "2026-12-11"
 if V3:
     kk = sorted(x for x in (hm(l) for l in text.splitlines() if l.lstrip("*# ").startswith("【夜 この回】") and same_day(l)) if x is not None)
     last = kk[-1] if kk else 7 * 60
-    if 7 * 60 + 150 <= nowm <= 23 * 60 + YOYUU and min(nowm, 23 * 60) - last > 150:
+    aida = 270 if day >= "2026-12-23" else 150  # 12/23 使用を節約：夜は1日4回（9・13・17・21時）→ 4時間半まで待つ。回を増やしたら 150 に戻す
+    if 7 * 60 + aida <= nowm <= 23 * 60 + YOYUU and min(nowm, 23 * 60) - last > aida:
         bad.append(f"× 夜 この回：{(min(nowm, 23 * 60) - last) // 60}時間{(min(nowm, 23 * 60) - last) % 60}分 来ていない（最後 {last // 60:02d}:{last % 60:02d}・{day}・来た {len(kk)}回）")
     else:
         rows.append(f"○ 夜 この回（v3）：{len(kk)}回・最後 {last // 60:02d}:{last % 60:02d}")
