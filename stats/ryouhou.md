@@ -1,8 +1,7 @@
-# 関西と関東の並べ（2026-12-23 04:12UTC）
+# 関西と関東の並べ（2026-12-23 05:11UTC）
 
 
-**違い 1 件**
-- × 「kaiten/」のページ：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 ItemList
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -31,14 +30,15 @@
 - kaitai-*：関西 43・関東 44
 - kaiten：関西 1・関東 1
 - kaiten-*：関西 1・関東 1
-- kaiten/：関西 78・関東 502
+- kaiten/：関西 76・関東 497
+- kaiten/kan-*：関西 2・関東 5
 - kawaru：関西 1・関東 1
 - kawaru/：関西 3・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 6・関東 11
 - nesage：関西 1・関東 1
-- o/：関西 508・関東 677
+- o/：関西 533・関東 677
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -80,7 +80,8 @@
 - kaitai-*：同じ
 - kaiten：同じ
 - kaiten-*：同じ
-- × kaiten/：構造化 関西 BreadcrumbList,FAQPage,Organization,Place／関東 ItemList（例 https://kansai.townnote.app/kaiten/kan-lalaport-kadoma ／ https://kanto.townnote.app/kaiten/kan-lalaport-ebina）
+- kaiten/：同じ
+- kaiten/kan-*：同じ
 - kawaru：同じ
 - koyo：同じ
 - nenmatsu：同じ
@@ -125,7 +126,7 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2026-12-23：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 10}／関東 {'本数': 18, 'HPへのリンク': 18, '1件ページへ': 14}
+- 2026-12-23：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 10}／関東 {'本数': 19, 'HPへのリンク': 19, '1件ページへ': 15}
 - 2026-12-24：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
