@@ -1,14 +1,18 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
 # 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL
 
-2026-12-20｜関西｜太陽の塔｜TikTok｜73｜1｜1｜-｜https://www.tiktok.com/@townnote/video/7720959183574617351
-2026-12-20｜関東｜榛名湖 花火｜TikTok｜85｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7720959377133325576
-2026-12-19｜関西｜神戸メリケンクリスマス｜TikTok｜220｜12｜1｜-｜https://www.tiktok.com/@townnote/video/7720960320130272530
-2026-12-19｜関東｜お台場レインボー花火｜TikTok｜87｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7720960393052458258
+2026-12-20｜関西｜太陽の塔｜TikTok｜76｜1｜1｜-｜https://www.tiktok.com/@townnote/video/7720959183574617351
+2026-12-20｜関東｜榛名湖 花火｜TikTok｜106｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7720959377133325576
+2026-12-19｜関西｜神戸メリケンクリスマス｜TikTok｜250｜13｜1｜-｜https://www.tiktok.com/@townnote/video/7720960320130272530
+2026-12-19｜関東｜お台場レインボー花火｜TikTok｜109｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7720960393052458258
 2026-12-17｜関西｜京都・亀岡 夢ナリエ｜YouTube｜6｜-｜-｜-｜https://www.youtube.com/shorts/JpV2TXcNYTY
-2026-12-17｜関東｜横浜赤レンガ倉庫 スケート｜TikTok｜278｜3｜0｜-｜https://www.tiktok.com/@townnote/video/7719884081009413384
+2026-12-17｜関西｜京都・亀岡 夢ナリエ｜TikTok｜114｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719883911647546631
+2026-12-17｜関東｜横浜赤レンガ倉庫 スケート｜TikTok｜375｜3｜0｜-｜https://www.tiktok.com/@townnote/video/7719884081009413384
+2026-12-16｜関西｜宇治 萬福寺｜TikTok｜62｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7719493942563114247
+2026-12-16｜関東｜行幸通り 金の並木｜TikTok｜65｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7719494233916198162
 2026-12-15｜関西｜なばなの里｜YouTube｜9｜-｜-｜-｜https://www.youtube.com/shorts/DubTIoVQ1k8
-2026-12-15｜関西｜なばなの里｜TikTok｜11｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719126601530690824
+2026-12-15｜関西｜なばなの里 光の花のトンネル｜TikTok｜63｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719126601530690824
+2026-12-15｜関東｜青の洞窟 SHIBUYA｜TikTok｜95｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7719130094903594258
 2026-12-14｜関西｜ひらかたパーク｜YouTube｜20｜-｜-｜-｜https://www.youtube.com/shorts/9Sl1yBQeoto
 2026-12-14｜関西｜ひらかたパーク｜TikTok｜73｜2｜0｜0｜https://www.tiktok.com/@townnote/video/7718722769906666760
 2026-12-14｜関東｜東京ミッドタウン｜TikTok｜44｜1｜0｜0｜https://www.tiktok.com/@townnote/video/7718723022009502984
