@@ -3,7 +3,7 @@
 何度回しても同じ（前に入れた data-tsuika の節を外してから入れる）。usuku_kisetsu.py より前に回す。
 使い方: python3 tsuika.py <links か site> <データ json>
 関西 usagi tools/seo/tsuika.py ＝ 関東 akari scripts/tsuika.py（写し。片方を直したら cp）"""
-import html, json, os, re, sys
+import html, json, os, re, sys, unicodedata
 
 
 def kasanari_faq(faq):
@@ -24,7 +24,7 @@ def kasanari_faq(faq):
 R, D = sys.argv[1], sys.argv[2]
 if not os.path.exists(D): sys.exit(0)
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
-_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+_MEMO = re.compile(r"未確認|要確認|別確認|記載なし|年ごとに確認|別条件|条件は別|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
@@ -66,7 +66,7 @@ for _r in data.get("rows", []):   # メモだけだった答え・欄は消す
   # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
 SEGS = ("o", "hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
 norm = lambda u: re.sub(r"^https?://(www\.)?|/$|#.*$", "", (u or "").strip()).lower()
-nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", html.unescape(s or ""))
+nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", unicodedata.normalize("NFKC", html.unescape(s or "")))  # 12/23 「靖」の異体字で靖國神社の中身が出ていなかった
 by_url, by_name = {}, {}
 for r in data.get("rows", []):
     if r.get("url"): by_url.setdefault(norm(r["url"]), r)
@@ -126,7 +126,7 @@ for seg in SEGS:
             p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = OLD.sub("", s0)
             m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
             if not m: continue
-            h1 = re.sub(r"<[^>]+>", "", m.group(1)); r = by_name.get(nk(h1))
+            h1 = re.sub(r"<[^>]+>", "", re.sub(r"<span.*?</span>", "", m.group(1), flags=re.S)); r = by_name.get(nk(h1)) or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))  # 12/23 おでかけ1件は題の後ろに「2026 日程・場所」の span が付き、名前で一度も当たっていなかった
             if not r:
                 for u in dict.fromkeys(norm(html.unescape(u)) for u in re.findall(OFF, s)):
                     c = by_url.get(u)
@@ -134,7 +134,11 @@ for seg in SEGS:
             b = block(r) if r else ""
             if b:
                 i = s.find("</section>", m.end())
-                s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
+                # 12/23 <section> も <article> も無いおでかけ1件（関西163枚）は入れる場所が無く、黙って出ていなかった → 近くの宿・ほかのおでかけの前
+                q = None if i > 0 or "</article>" in s else re.search(r"<h2[^>]*>[^<]*(?:近くの宿|ほかのおでかけ|同じ時期に開かれる)", s[m.end():])
+                if i > 0: s = s[:i + 10] + b + s[i + 10:]
+                elif q: s = s[:m.end() + q.start()] + b + s[m.end() + q.start():]
+                else: s = s.replace("</article>", b + "</article>", 1)
             # 12/8 doc.js は開いた時に <script id="d"> の html で描き直す → そちらにも入れないと人には見えない
             dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
             if dm:

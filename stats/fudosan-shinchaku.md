@@ -1,9 +1,13 @@
-# 不動産リストの新着の候補（2026-12-23・22ページを見た）
+# 不動産リストの新着の候補（2026-12-24・22ページを見た）
 
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（42件）
+## 候補（46件）
+- 2026-12-23｜滋賀県｜[seido] 滋賀で一緒に保育しよ！再就職支援研修、保育補助者研修｜https://www.pref.shiga.lg.jp/jc00/35845.html
+- 2026-12-23｜阪急阪神HD ニュース｜[dekiru] 2026.12.23 不動産 【リリース】 阪急大阪梅田駅周辺における「芝田1丁目計画」の実施について -UR都市機構･東宝が参画、「世界と関西をつなぐ国際交流拠点」の実現を目指して-（阪急電鉄、阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/26df2c6f8154e2188d97a81b928597b12001cbd2.pdf
+- 2026-12-23｜阪急阪神HD ニュース｜[dekiru] 2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得(芝田1丁目計画)に関するお知らせ｜https://www.hankyu-hanshin.co.jp/release/2026/12/28495c40f9b8d1d7a18f37f33504f6bdb0a142d5.pdf
+- 2026-12-23｜阪急阪神HD ニュース｜[dekiru] 2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得（芝田 1 丁目計画）に関するお知らせ｜https://www.hankyu-hanshin.co.jp/2026/12/e777631c7bbf14acfbec6fb3d0b1e483a2826c9c.pdf
 - 2026-12-22｜滋賀県｜[seido] 滋賀県国土利用計画・土地利用基本計画改定の答申について｜https://www.pref.shiga.lg.jp/cd00/press-release/35974.html
 - 2026-12-22｜阪急阪神HD ニュース｜[dekiru] 2026.12.22 その他 【リリース】 尼崎市と阪神電気鉄道がまちづくり協定を更新 ～南部地域の都市再生を目指した取組みを継続･拡充していきます～｜https://www.hankyu-hanshin.co.jp/release/2026/12/59d659bc1f012e98608d4a00ef3f985fa72fef96.pdf
 - 2026-12-22｜阪急阪神HD ニュース｜[dekiru] 2026.12.22 不動産 【お知らせ】 阪急阪神ホテルズ 月次営業概況（2026年11月）を更新しました｜https://www.hankyu-hanshin.co.jp/2026/12/a5ca173b703d8e17d0d501b2d5552322663a3361.pdf

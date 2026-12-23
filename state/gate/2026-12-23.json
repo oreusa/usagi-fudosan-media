@@ -122,6 +122,16 @@
    "x": true,
    "th": false
   },
+  "s1": {
+   "ok": true,
+   "time": "19:25",
+   "head": "宇治市・JR宇治駅から徒歩4分に、「東横INN JR宇治駅南口」が12月25日（金）にオープンします。",
+   "bad": [],
+   "warn": [],
+   "digest": "24fd957cdb1b2b45",
+   "x": true,
+   "th": true
+  },
   "n7": {
    "ok": true,
    "time": "21:00",

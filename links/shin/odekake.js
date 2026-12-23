@@ -35,7 +35,7 @@ function hvKey(x){return x.o||x.t}
 function vnOf(x){var v=x.v||x.a||"";if(x.hk&&v.slice(0,5)===x.hk.slice(0,5))return x.a&&x.a!==v?x.a:"";return v}
 function hvSave(){try{localStorage.setItem(HK,JSON.stringify(HV))}catch(e){}}
 var HVI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
-function inW(x,w){if(w==="now")return x.st==="now";if(w==="end")return x.st==="now"&&x.left<=7;if(w==="td")return x.st==="now"&&x.left===0;if(w==="new")return x.st==="up"&&diff(TD,x.s)<=7;if(w==="we")return x.s<=SUN&&x.e>=SAT;return x.st==="up"}
+function inW(x,w){if(w==="now")return x.st==="now";if(w==="end")return x.st==="now"&&x.left<=7;if(w==="td")return x.st==="now"&&x.left===0;if(w==="new")return x.st==="up"&&diff(TD,x.s)<=7;if(w==="we")return [SAT,SUN].some(function(d){return x.s<=d&&x.e>=d&&!(S_.shut&&S_.shut(x,d))});/* 12/23 土日とも休みの催しは「今週末」に出さない */return x.st==="up"}
 function base(x){if((PG.free||Q.get("c")==="free")&&!x.f)return false;/* 12/21 夜の UI/UX：?c=free を開いても有料のイルミが出ていた → URL の「無料」も効かせる */if(S.g==="_hv")return !!HV[hvKey(x)]&&(!S.p||x.p===S.p);if(S.p&&x.p!==S.p)return false;if(S.g&&x.k!==S.g)return false;return true}
 function wCounts(){var c={now:0,we:0,end:0,up:0,td:0,new:0};IT.forEach(function(x){if(!base(x))return;for(var w in c)if(inW(x,w))c[w]++});return c}
 function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(function(a,b){
@@ -45,7 +45,7 @@ function pick(){return IT.filter(function(x){return base(x)&&inW(x,S.w)}).sort(f
 /* 12/23 滋賀のページに「146件 きょう開いている」と関西ぜんぶの数が出ていた → 府県のページはその府県だけ数える */function NP(x){return !PG.p||x.p===PG.p}
 var nNow=IT.filter(function(x){return NP(x)&&x.st==="now"&&!x.sh}).length;/* 12/14 夜の競合UI/UX調べ：きょう休館の所は数に入れない（12/21 名前を「きょう開いている」に：タブ・ホームの「開催中」は休館も入れた数で、同じ名前で126と131が並んでいた） */
 var nEnd=IT.filter(function(x){return NP(x)&&x.st==="now"&&x.left<=7}).length,nTd=IT.filter(function(x){return NP(x)&&x.st==="now"&&x.left===0}).length,
- nWe=IT.filter(function(x){return NP(x)&&x.s<=SUN&&x.e>=SAT}).length,nNew=IT.filter(function(x){return NP(x)&&x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
+ nWe=IT.filter(function(x){return NP(x)&&inW(x,"we")}).length,nNew=IT.filter(function(x){return NP(x)&&x.st==="up"&&diff(TD,x.s)<=7}).length,DT=dd(TD),EN=["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][DT.getUTCDay()];
 var T1=nTd?["きょうまで",nTd,"td"]:["7日以内に始まる",nNew,"new"];
 S_.main.innerHTML='<div class="wrap"><section class="hero"><h1 class="h1t">'+esc(PG.h1||RG.n+"のおでかけ・イベント")+'</h1><p class="h1p">'+esc(PG.sub||RG.pfs)+'</p>'+
  '<p class="dl">'+(DT.getUTCMonth()+1)+'月'+DT.getUTCDate()+'日（'+"日月火水木金土"[DT.getUTCDay()]+'）<span>きょう開いている <b data-n="'+nNow+'">0</b>件</span></p>'+
@@ -122,6 +122,7 @@ function sync(){drawChips();S_.navCur(S.w);saveQ();if(REM)try{if(S.p)localStorag
 var cache={};
 /* 12/14 夜の競合UI/UX調べ（Japan Explorers・Walker）：点灯の「いま点灯中／何時から／きょうは終了」を一覧で分ける → 時間（h）がある催しのカードに出す */
 function tenko(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(x.h||"");if(!m||!x.s||!x.e||x.sh||(x.k!=="light"&&x.k!=="xmas"))return "";/* 12/14 10:10 夜の UI/UX：謎解き（開館時間）に「いま点灯中」が出ていた → 光・イルミとクリスマスだけ */var n=new Date(Date.now()+324e5),d=n.toISOString().slice(0,10),t=n.getUTCHours()*60+n.getUTCMinutes();if(d<x.s||d>x.e)return "";if(x.nd&&x.nd.indexOf(d)>=0)return '<b class="lit off">きょうは点灯なし</b>';var a=+m[1]*60+(+m[2]),b=+m[3]*60+(+m[4]),bh=(+m[3]>=24?(+m[3]-24):+m[3])+":"+m[4];
+/* 12/23 昼から開く催し（てんしばのマーケット 11:00〜）に「11:00から点灯」と出ていた → 15時より前に始まる物は「点灯」と言わない */if(+m[1]<15&&+m[1]>4)return t>=a&&t<b?'<b class="lit on">いま開いています・'+bh+'まで</b>':t<a?'<b class="lit">'+(+m[1])+":"+m[2]+'から</b>':'<b class="lit off">きょうは終わりました</b>';
  if(t>=a&&t<b||t+1440<b)return '<b class="lit on">'+(document.documentElement.classList.contains("k6")?"点灯中〜"+bh:"いま点灯中・"+bh+"まで")+'</b>';if(t<a)return '<b class="lit">'+(+m[1])+":"+m[2]+'から点灯</b>';return '<b class="lit off">きょうの点灯は終了</b>'}
 /* 12/20 手本O①：料金の札。「無料」は緑、入場料などがはっきり読める時だけ「1,200円」（分からない物は出さない） */
 function yen(x){if(x.yen!=null)return x.yen;if(x.f)return "無料";var t=[x.fe,x.v,x.a].filter(Boolean).join("。");var m=/(?:^|[。、\s・（(]|一般|大人|入場料|入館料|観覧料|参加費|料金|中学生以上|高校生以上)[:：\s]*([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{2,4})円/.exec(t);if(m&&!/割引|ポイント|送料|駐車/.test(t.slice(Math.max(0,m.index-6),m.index+m[0].length)))return m[1]+"円";if(/(入場|入館|観覧|参加|見学|拝観)無料|^無料/.test(t))return "無料";return ""}

@@ -85,3 +85,13 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', src, re.S):
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(res, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('done', len(res), sum(1 for v in res.values() if v[2] in ('place', 'spot', 'title')), 'exact')
+# 12/23 高取町の催しが奈良市、河内長野市の出初式が堺の点になり、公開前の点検（geocheck）が次の直しごと止めた
+# → 市区町村・府県の形から外れた点は、ここで捨てる（手で決めた manual・fix は残す）。場所なし＝「近くの宿」は出さない
+import sys
+sys.path.insert(0, 'tools/allcheck')
+import geocheck
+for line in geocheck.check('links'):
+    m = re.search(r'の外：(.+)（[\d.]+,[\d.]+(?: は [^）]*)?', line)
+    if m and res.get(m[1], [0, 0, 'manual'])[2] not in ('manual', 'fix'):
+        print('形の外なので外した', line); res[m[1]] = [None, None, 'none']
+json.dump(res, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

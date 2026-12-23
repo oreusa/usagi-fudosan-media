@@ -3,12 +3,35 @@
 行の形：【夜 おでかけ追加】府県｜名前｜期間｜時間｜料金｜会場（市区町村）｜休み｜公式URL（休みは無くてもよい）
 ・同じ公式URL・同じ名前のカードがあれば足さない。終わった物（終わり < 今日）は足さない。
 ・同じ府県の最後のカードの後ろに入れる。足した後は odekake_ld.py・odekake_pref.py・odekake_spot.py を回す（帳面 odekake-list-1947.md）。"""
-import re, sys, datetime, html, json, hashlib
+import os, re, sys, datetime, html, json, hashlib
+from muryou import tada
 P = "links/index.html"
 W = "月火水木金土日"
 TODAY = datetime.date.today().isoformat()
 PREF = {"大阪府": "大阪", "京都府": "京都", "兵庫県": "兵庫", "奈良県": "奈良", "滋賀県": "滋賀", "和歌山県": "和歌山"}
 NG = r"未確認|不明|確認できず|not checked"
+
+
+# 12/23 市の名前の無い札が約50枚あった（会場の名前だけでは、どの町か読む人に伝わらず、地図の点も外れる）→ 会場の名前から市を足す
+KAIJO = [x.rstrip("\n").split("\t") for x in open(os.path.join(os.path.dirname(__file__), "kaijo_shi.tsv"), encoding="utf-8") if "\t" in x]
+
+
+def betsu(a, b, x, y):
+    """同じ公式ページの2件が別の催しか：日が重ならない、または片方だけが1日の催し（展覧会と、その中の無料の日）"""
+    return b < x or y < a or (a == b) != (x == y)
+
+
+def onaji_url(url, a, b, s):
+    """同じ公式URLのカードがもう有るか。公園の講座の予定表や、美術館の次の展覧会のように、日が違えば別の催し"""
+    if url not in s:
+        return False
+    ima = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(html.escape(url)) + '"', s)
+    return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
+
+
+def shi(place):
+    """会場の名前から市区町村（表 tools/kaijo_shi.tsv → 「〇〇市立△△」の頭）。分からなければ空"""
+    return next((c for k, c in KAIJO if k in place), "") or next(iter(re.findall(r"^([^\s・、]{1,5}?[市町村])立", place)), "")
 
 
 def d(s):
@@ -25,6 +48,17 @@ s = open(P, encoding="utf-8").read()
 # 12/22 1枚にまとめた ハーベストの丘 が毎時戻って2枚になった → イルミの表（data.py）に同じ公式ページがある物・hazure.json で外した物は足さない
 ILLUMI = set(re.findall(r'"(https?://[^"]+)"', open("tools/illumi/data.py", encoding="utf-8").read()))
 HAZURE = json.load(open("tools/hazure.json", encoding="utf-8"))
+
+
+def shi_naosu(m):
+    """12/24 会場の表に後から市を足しても、もう出ている札は市が抜けたままだった → 毎回、市の無い札（data-map が「会場 」で終わる）を表で埋める"""
+    c = shi(html.unescape(m[2]))
+    if not c:
+        return m[0]
+    return m[1] + m[2] + " " + c + m[3].replace(f'<div class="m">{m[2]}', f'<div class="m">{c}｜{m[2]}', 1)
+
+
+s = re.sub(r'(<a class="card[^>]*? data-map=")([^"]+?) ("[^>]*>.*?</a>)', shi_naosu, s)
 n = 0
 for line in src.splitlines():
     m = re.match(r"【夜 おでかけ追加】(.*)", line)
@@ -50,19 +84,24 @@ for line in src.splitlines():
         multi = ""
     if re.search(r"イルミ|ライトアップ", name):  # イルミ・ライトアップは tools/illumi/data.py の係
         continue
-    if b.isoformat() < TODAY or url in s or f">{html.escape(name)}<" in s:
+    if b.isoformat() < TODAY or f">{html.escape(name)}<" in s:
+        continue
+    if onaji_url(url, a, b, s):
+        print("・同じ公式ページで日も重なる物がもう有る（足さない）", pf, name, url)
         continue
     if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue
     city = re.search(r"（([^（）]*?[市町村区])）", ven)
     place = re.sub(r"（[^（）]*）", "", ven).strip()
-    cityn = city.group(1) if city else ""
+    cityn = city.group(1) if city else shi(place)
+    if not cityn:
+        print("!! 市の名前が無い（tools/kaijo_shi.tsv に会場を足す）", pf, name, place)
     dtxt = (f"{md(a)}" if a == b else f"{md(a)}〜{md(b)}")
     if multi:
         dtxt = "・".join(re.sub(r"^\d{4}/", "", x) for x in re.split(r"[・、]", multi)) + "のみ"
     if rest and not re.search(NG, rest):
         dtxt += f"（{rest}）"
-    free = "無料" if re.fullmatch(r"(入場|観覧|参加)?無料", fee or "") else ""
+    free = "無料" if tada(fee) else ""
     if free:
         dtxt += "　入場無料"
     sub = "。".join(x for x in [tm, "" if free else fee] if x and not re.search(NG, x))
