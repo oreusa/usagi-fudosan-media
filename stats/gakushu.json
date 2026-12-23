@@ -26,7 +26,7 @@
   {
    "id": "jikkou",
    "name": "指令をやったか（月）",
-   "num": "月あての指令 7本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
+   "num": "月あての指令 8本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
    "line": "きのうの1つをやった・3日以上 手が無い指令 0本",
    "ans": "外れ",
    "why": "仕組みを作っても、月が指令どおりに動かなければ意味がない（11/12 オーナー）",
@@ -53,11 +53,11 @@
   {
    "id": "spot-more",
    "name": "1件ページの中身（時間・料金・駐車場）",
-   "num": "719件のうち 時間か料金つき 601件・まだ調べていない 56件・最後に足した日 12-23・外から 39人/週",
+   "num": "719件のうち 時間か料金つき 611件・まだ調べていない 45件・最後に足した日 12-23・外から 39人/週",
    "line": "1日5件足す・外から 週10人",
    "ans": "当たり",
    "why": "題は探す人の言葉になっている。足りないのは、探す人が知りたい中身",
-   "val": 601
+   "val": 611
   },
   {
    "id": "post",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7814・OAI-SearchBot 1126・crawler 23・bingbot 18・Reflectionbot 6・ExaSearchBot 5",
+   "num": "HeadlessChrome 7814・OAI-SearchBot 1256・crawler 23・bingbot 18・Reflectionbot 6・ExaSearchBot 5",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -291,6 +291,15 @@
    "to": "月の朝",
    "item": "form",
    "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 1件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
+   "why": "仕組みが目的・決まりからずれている",
+   "kind": "作る",
+   "days": 1,
+   "idle": 1
+  },
+  {
+   "to": "月の朝",
+   "item": "form",
+   "order": "【決まりと違う】お客さんの画面の言葉：2枚（o/3001d6e1.html（中の名前・中の言葉）, shin/o/3001d6e1.html（中の名前・中の言葉））。tools/allcheck/ngcheck.py links で場所を出して直す（決まり：中の名前・使わない言葉をお客さんのページに出さない）",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -547,7 +556,7 @@
   {
    "to": "月の朝",
    "item": "spot-more",
-   "order": "1件ページに、公式ページの通りの 時間・料金・駐車場 を足す（tools/odekake_more.json）。きょうの5件：ふたつの万博をめぐる光の旅（EXPO&#x27;70パビリオン）・箕面大滝ほか 秋のライトアップ（箕面公園 滝道）・Christmas Concert 2026: Gospel and Others・夜空との交流～月と冬の星座～・ドイツ祭り2026 Beer &amp; Wine Fest。公式に無ければ nashi:true で残す",
+   "order": "1件ページに、公式ページの通りの 時間・料金・駐車場 を足す（tools/odekake_more.json）。きょうの5件：ふたつの万博をめぐる光の旅（EXPO&#x27;70パビリオン）・箕面大滝ほか 秋のライトアップ（箕面公園 滝道）・Christmas Concert 2026: Gospel and Others・ドイツ祭り2026 Beer &amp; Wine Fest・東福寺。公式に無ければ nashi:true で残す",
    "why": "中では見られているのに外から0。題は直っている",
    "kind": "作る",
    "days": 1,
@@ -2618,7 +2627,7 @@
    ],
    [
     "2026-12-23",
-    601
+    611
    ]
   ],
   "city-tasu": [
@@ -5107,6 +5116,10 @@
    [
     "2026-12-23",
     285
+   ],
+   [
+    "2026-12-23",
+    285
    ]
   ],
   "idx": [
@@ -6640,6 +6653,10 @@
    ],
    [
     "2026-12-22",
+    156
+   ],
+   [
+    "2026-12-23",
     156
    ],
    [

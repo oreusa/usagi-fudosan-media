@@ -2083,5 +2083,35 @@
    "ramen_expo"
   ],
   "auto": 1
+ },
+ "NHK VR「サムライの見た夢 幻の豊臣大坂城」": {
+  "acc": [
+   "nhk_vr_samurai"
+  ],
+  "auto": 1
+ },
+ "ニフレル 閉館後の「夜にふれる」": {
+  "acc": [
+   "NIFREL_OFFICIAL"
+  ],
+  "auto": 1
+ },
+ "中之島EAST 水辺の散歩道2026": {
+  "acc": [
+   "findosakariverside"
+  ],
+  "auto": 1
+ },
+ "おくとろ公園イルミネーション": {
+  "acc": [
+   "kitayamamura_kankou"
+  ],
+  "auto": 1
+ },
+ "空庭温泉 光の庭園 2026": {
+  "acc": [
+   "solaniwaonsen"
+  ],
+  "auto": 1
  }
 }

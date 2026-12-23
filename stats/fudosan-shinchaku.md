@@ -52,4 +52,5 @@
 - 国土交通省 報道発表
 
 ## 開けなかったページ（続けば PAGES のアドレスを直す）
+- 京都府 https://www.pref.kyoto.jp/（HTTPError）
 - 近鉄 ニュース https://www.kintetsu.co.jp/news/（HTTPError）
