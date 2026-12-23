@@ -53,6 +53,16 @@ for f in glob.glob("links/machi/*.html"):
 
 # 12/5 夜の行のメモには書き手向けの決まり（「〜と書かない」「断定しない」等）が混ざる→その文はお客さんに出さない
 _MEMO_NG = re.compile(r"(と|とは)書かない|断定しない|追記候補|個別URL|既報|と区別|記事への|要確認|固定ではない|公式には.{0,3}まで")
+def iu(k, v):
+    """12/24 時間・料金を文にする。「時間は6:30から入場できますです」「料金はお参りは無料です」のような二重の言い方を作らない（関西・関東で同じ）"""
+    v = v.strip().rstrip("。")
+    v = re.sub(r"(公式)(?:ページ|サイト)?(?:で確認|案内参照|の公式告知参照)$", r"公式ページで確かめてください", v)
+    owari = "" if re.search(r"(?:ます|です|ません|ください)$", v) else "です"
+    if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
+    atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
+    return f"{atama}{v}{owari}。"
+
+
 def _memo_clean(s):
     return "".join(t for t in re.split(r"(?<=。)", s or "") if t and not _MEMO_NG.search(t))
 
@@ -346,9 +356,9 @@ for sp in spots:
     if sp["free"] and mo.get("price") and not re.search(r"\d[\d,]*円", mo["price"]): mo.pop("price")  # 11/20「入場：無料」と「料金：入場は無料」が2行続いていた（関東と同じ）
     has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
     if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
-    if mo.get("time"): lead += f"時間は{mo['time']}です。"
-    if mo.get("price"): lead += f"料金は{mo['price']}です。"
-    if mo.get("park"): lead += f"駐車場は{mo['park']}です。"
+    if mo.get("time"): lead += iu('時間', mo['time'])
+    if mo.get("price"): lead += iu('料金', mo['price'])
+    if mo.get("park"): lead += iu('駐車場', mo['park'])
     if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
@@ -370,8 +380,8 @@ for sp in spots:
     _wh = where if where.startswith(fu) else fu + where
     qa = [(f"{nm}の日程は？", f"{when}です。"), (f"{nm}の場所は？", f"{_wh}です。")]
     if sp["free"]: qa.append((f"{nm}は入場無料？", "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"))
-    if mo.get("time"): qa.append((f"{nm}の時間は？", f"{mo['time']}です。"))
-    if mo.get("price"): qa.append((f"{nm}の料金は？", f"{mo['price']}です。"))
+    if mo.get("time"): qa.append((f"{nm}の時間は？", iu('', mo['time'])))
+    if mo.get("price"): qa.append((f"{nm}の料金は？", iu('', mo['price'])))
     fq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa]}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ev, bc, fq]}, ensure_ascii=False).replace("</", "<\\/")
     # 12/18 手本 recheck5：曜日だけ開く催し（ほしだ＝土日祝）は日程の欄にも書く（tools/kaisaibi.json の dow）
