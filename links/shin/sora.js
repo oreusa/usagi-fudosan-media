@@ -480,7 +480,7 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
    door("ie","HOME &amp; LAND","家と土地","自分の街の家と土地が、いくらか分かる",rn+" <b>"+d.ie.n+"</b>の街","/fudosan-list",'<canvas data-s="ie"></canvas>')+
    door("ka","SHOPPING","おかいもの","水・お米・洗剤を、いちばん安い店で買う","<b>"+d.kau.n+"</b>種類 ・ 楽天 Yahoo! Amazon","/okaimono",'<canvas data-s="ka"></canvas>'+((d.kau.ks||[]).filter(function(q){return q.img}).length?'<span class="sokp">'+(d.kau.ks||[]).filter(function(q){return q.img}).slice(0,3).map(function(q){return '<img src="'+q.img+'" alt="" loading="lazy" decoding="async">'}).join("")+'</span>':''))+
-   door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",(function(){var q=d.kai.x&&d.kai.x.im?d.kai.x:((d.kai.l||[])[0]);return q&&q.im?'<img class="sop sokt" src="'+q.im+'" alt="" loading="lazy" decoding="async">':'<canvas data-s="kt"></canvas>'})())+
+   door("kt","NEW SHOPS","開店閉店","近くに来るお店と、閉まるお店","これから <b>"+d.kai.n+"</b>店","/kaiten",(function(){var q=d.kai.x&&d.kai.x.im?d.kai.x:((d.kai.l||[])[0]);return q&&q.im?'<img class="sop sokt" src="'+(q.im.indexOf("/")>=0?q.im:"/assets/ph/m/"+q.im)+'" alt="" loading="lazy" decoding="async">':'<canvas data-s="kt"></canvas>'})())+
    '</div></section>';
   M.insertBefore(D.createRange().createContextualFragment(h),M.firstChild);H.classList.add("sotop");
   try{mine()}catch(e){}try{qbox()}catch(e){}try{saved()}catch(e){}rv();

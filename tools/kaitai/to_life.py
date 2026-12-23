@@ -40,9 +40,10 @@ if _rows:
                   for c in dict.fromkeys(r[0] for r in _rows) if c in _sl and os.path.exists(os.path.join(_site, f"kaitai-{_sl[c][0]}.html")))
     _kh = ('<section id="hojo" class="ps" style="--c:#4F7BA8"><h2>解体の補助がある市区</h2><p class="rk-sub">公式ページで確かめられた市区だけ・順に足します</p>'
            + (f'<p class="kt-ci" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">{_ci}</p>' if _ci else "")
+           + f'<details class="kt-hd"><summary style="cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:12px;font-weight:700;font-size:14px;margin:0 0 12px">{len(set(r[0] for r in _rows))}市区の補助の中身をぜんぶ見る</summary>'  # 12/23 夜の指摘 C-5：市の補助が150枚ならび、下の「片付けの費用」まで約1.6万px あった → 市ごとの中身は押すと開く形に（市ごとのページへの丸いボタンはそのまま）
            + "".join(f'<div class="kt-hj"><b>{_E(c)}</b>' + (f'<em class="{"x" if st in ("受付停止", "受付終了") else ""}">{_E(st)}</em>' if st else "")
                      + f'<p>{_E(tx)}</p><a href="{_E(u)}" target="_blank" rel="noopener" data-k="費用｜市の補助｜{_E(c)}">{_E(c)}の公式ページ（{_E(d)}に確認） →</a></div>' for c, tx, st, u, d in _rows)
-           + '<p class="kt-n">もらえるかどうかと金額は、役所の審査で決まります（このページは、確かめた日の公式の内容をまとめた物で、受け取りを約束するものではありません）。受付・条件・上限は変わります。交付が決まる前に契約や工事を始めると、対象外になる市区が多いので、見積りの前に公式ページで確かめてください。ここに無い市区も、役所の「空き家」の窓口で聞けます。</p></section>')
+           + '</details><p class="kt-n">もらえるかどうかと金額は、役所の審査で決まります（このページは、確かめた日の公式の内容をまとめた物で、受け取りを約束するものではありません）。受付・条件・上限は変わります。交付が決まる前に契約や工事を始めると、対象外になる市区が多いので、見積りの前に公式ページで確かめてください。ここに無い市区も、役所の「空き家」の窓口で聞けます。</p></section>')
 # 部品の版：関西の側の数字は何でもよく、関東の側は akari-auto site/moushikomi.html の今の版に合わせる（11/12 古い版の数字に戻してしまう穴を塞いだ）
 _mo = open(os.path.join(os.path.dirname(dst), "moushikomi.html"), encoding="utf-8").read()
 for _js in ("night", "menu", "v2sub"):

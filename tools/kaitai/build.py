@@ -29,9 +29,9 @@ _hj = [(c, h, tx, st, u) for c, rows in J_CITY for h, tx, st, u in rows if "解�
 # 11/15 同じ市に制度が2つある時は、見出しに制度の名前を足す（重なって見えないように）
 _hn = {}
 for _c, *_ in _hj: _hn[_c] = _hn.get(_c, 0) + 1
-hojo = ('<!--hojo--><section id="hojo" class="ps" style="--c:#4F7BA8"><h2>解体の補助がある市</h2><p class="rk-sub">公式ページで確かめられた市だけ・順に足します</p>'
+hojo = ('<!--hojo--><section id="hojo" class="ps" style="--c:#4F7BA8"><h2>解体の補助がある市</h2><p class="rk-sub">公式ページで確かめられた市だけ・順に足します</p>' + f'<details class="kt-hd"><summary style="cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:12px;font-weight:700;font-size:14px;margin:0 0 12px">{len(_hn)}市の補助の中身をぜんぶ見る</summary>'  # 12/23 夜の指摘 C-5：市の補助が150枚ならび、下の「片付けの費用」まで約1.6万px あった → 市ごとの中身は押すと開く形に（市ごとのページへの丸いボタンはそのまま）
         + "".join(f'<div class="kt-hj"><b>{E(c)}</b>' + (f'<span style="font-size:13px;margin-left:6px">{E(h)}</span>' if _hn[c] > 1 else "") + (f'<em class="{"x" if st in ("受付停止", "受付終了") else ""}">{st}</em>' if st else "") + f'<p>{E(tx)}</p><a href="{E(u)}" target="_blank" rel="noopener" data-k="費用｜市の補助｜{E(c)}">{E(c)}の公式ページ（{J_DATE.get(c, "2026年11月10日")}に確認） →</a></div>' for c, h, tx, st, u in _hj)
-        + '<p class="kt-n">もらえるかどうかと金額は、役所の審査で決まります（このページは、確かめた日の公式の内容をまとめた物で、受け取りを約束するものではありません）。受付・条件・上限は変わります。交付が決まる前に契約や工事を始めると、対象外になる市が多いので、見積りの前に公式ページで確かめてください。ここに無い市も、市役所の「空き家」の窓口で聞けます。</p></section><!--/hojo-->')
+        + '</details><p class="kt-n">もらえるかどうかと金額は、役所の審査で決まります（このページは、確かめた日の公式の内容をまとめた物で、受け取りを約束するものではありません）。受付・条件・上限は変わります。交付が決まる前に契約や工事を始めると、対象外になる市が多いので、見積りの前に公式ページで確かめてください。ここに無い市も、市役所の「空き家」の窓口で聞けます。</p></section><!--/hojo-->')
 secs = (
  '<section id="keisan" class="ps" style="--c:#4F7BA8"><h2>30秒で目安を出す</h2>'
  '<div class="kt-c"><div class="kt-tab" role="tablist"><button type="button" class="on" data-t="k" role="tab" aria-selected="true">解体</button><button type="button" data-t="t" role="tab" aria-selected="false">片付け</button></div>'
