@@ -8,6 +8,7 @@ import unicodedata
 import datetime, html, json, os, re, sys, urllib.parse
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
+__import__("sys").path.insert(0, HERE)  # 12/23 ほかの機械（tools/shin/build.py の runpy）から呼ばれても kan.py を読めるように
 BASE = "https://kansai.townnote.app/"
 E = html.escape
 DONE_DAYS = 30  # 「開いた」に残す日数
@@ -1041,6 +1042,7 @@ def store_page(x, shell, near):
         body += f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場を見る →</a></p>'
     # 12/11 外した：body += shop_links(x)。店の名前をそのまま楽天・Yahoo で検索する広告リンクが317枚すべてに付いていた（例「伊藤潤二 POP UP STORE 残叫 守口」で検索）＝
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
+    body += __import__('kan').link_of(x, items, TODAY)  # 12/23 館のまとめへ
     body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
@@ -1149,11 +1151,13 @@ for x in SP:
     else:
         made.append(slug(x))
 print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
+import kan as _kan  # 12/23 館ごとの開店・閉店まとめ
+made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE)); print("館のまとめ", _km)
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):
         t0 = t = open(p, encoding="utf-8").read()
-        t = re.sub(r"<url><loc>" + re.escape(BASE) + r"kaiten/([0-9a-f-]+)</loc>.*?</url>\n?", lambda m: m.group(0) if m.group(1) in made else "", t)
+        t = re.sub(r"<url><loc>" + re.escape(BASE) + r"kaiten/([0-9a-z-]+)</loc>.*?</url>\n?", lambda m: m.group(0) if m.group(1) in made else "", t)
         add = "".join(f"<url><loc>{BASE}kaiten/{m}</loc><lastmod>{TODAY}</lastmod></url>\n" for m in made if f"{BASE}kaiten/{m}<" not in t)
         t = t.replace("</urlset>", add + "</urlset>", 1)
         if t != t0:
