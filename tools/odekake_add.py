@@ -48,6 +48,17 @@ s = open(P, encoding="utf-8").read()
 # 12/22 1枚にまとめた ハーベストの丘 が毎時戻って2枚になった → イルミの表（data.py）に同じ公式ページがある物・hazure.json で外した物は足さない
 ILLUMI = set(re.findall(r'"(https?://[^"]+)"', open("tools/illumi/data.py", encoding="utf-8").read()))
 HAZURE = json.load(open("tools/hazure.json", encoding="utf-8"))
+
+
+def shi_naosu(m):
+    """12/24 会場の表に後から市を足しても、もう出ている札は市が抜けたままだった → 毎回、市の無い札（data-map が「会場 」で終わる）を表で埋める"""
+    c = shi(html.unescape(m[2]))
+    if not c:
+        return m[0]
+    return m[1] + m[2] + " " + c + m[3].replace(f'<div class="m">{m[2]}', f'<div class="m">{c}｜{m[2]}', 1)
+
+
+s = re.sub(r'(<a class="card[^>]*? data-map=")([^"]+?) ("[^>]*>.*?</a>)', shi_naosu, s)
 n = 0
 for line in src.splitlines():
     m = re.match(r"【夜 おでかけ追加】(.*)", line)
