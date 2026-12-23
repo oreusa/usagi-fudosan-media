@@ -386,7 +386,7 @@ for sp in spots:
     _rows = []
     _t, _t2 = _wake(mo.get("time"), r"(最終|受付|入場は|入館は|入園は)")
     _pr, _pr2 = _wake(mo.get("price"), r"(要予約|予約|事前予約|申込|申し込み|整理券|抽選|先着)")
-    for lb, v in (("時間", _t), ("最終・受付", _t2), ("料金", _pr), ("予約・申込", _pr2), ("休み", KY.yasumi_bun(KAISAI.get(re.sub(r"\s+", "", nm)), d0, sp["st"], sp["en"]) if sp["st"] and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") and sp["en"] >= TODAY else ""), ("駐車場", mo.get("park"))):
+    for lb, v in (("時間", _t), ("最終・受付", _t2), ("料金", _pr), ("予約・申込", _pr2), ("申し込み", KY.mosu_bun(nm, d0)), ("休み", KY.yasumi_bun(KAISAI.get(re.sub(r"\s+", "", nm)), d0, sp["st"], sp["en"]) if sp["st"] and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") and sp["en"] >= TODAY else ""), ("駐車場", mo.get("park"))):
         if v: big += f'<div class="w"><span>{lb}</span><b style="font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700;line-height:1.7">{e(v)}</b></div>'
     big += f'<div class="w"><span>場所</span><b>{e(where if where.startswith(fu) else fu + where)}</b></div>'
     q = sp["map"] or (sp["place"] + " " + sp["city"])
