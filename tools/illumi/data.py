@@ -1,6 +1,14 @@
 # 関西イルミネーション2026-2027 の一覧（10/31 確認。リンクは主催者・公式のページ。公式が無い物は市や観光協会のページ）
 # (府県, 名前, 市町村｜会場, 始まり, 終わり, 無料, URL, 昨年の期間=発表前のときだけ)
 ITEMS = [
+ ("滋賀","近江今津駅 街にあかりをプロジェクト2026","高島市｜近江今津駅 西口広場","2026-11-29","2027-01-11",True,"https://www.biwako-visitors.jp/event/detail/30383/",None),
+ ("大阪","空庭温泉 光の庭園 2026","大阪市港区｜空庭温泉 OSAKA BAY TOWER","2026-11-13","2027-03-09",False,"https://solaniwa.com/news/illumi2026_teaser/",None),
+ ("大阪","金剛きらめきイルミネーション2026","富田林市｜こんGO!パーク・金剛中央公園など","2026-11-22","2027-01-17",True,"https://www.city.tondabayashi.lg.jp/soshiki/36/16001.html",None),
+ ("大阪","中之島EAST 水辺の散歩道2026","大阪市中央区｜天満橋 八軒家浜・中之島公園の東の端","2026-11-10","2027-01-31",True,"https://www.suito-osaka.jp/info/event/5786/",None),
+ ("兵庫","尼崎イルミネーション ODA DE NIGHT","尼崎市｜JR尼崎駅の北側・南側ロータリー、大物公園","2026-11-21","2027-02-28",True,"https://www.city.amagasaki.hyogo.jp/kurashi/siminsanka/014odatiikisinko/1016152/1044548.html",None),
+ ("和歌山","くしもとイルミネーション2026","串本町｜橋杭海水浴場","2026-12-05","2027-02-28",True,"https://www.wakayama-kanko.or.jp/events/detail_4565.html",None),
+ ("和歌山","那智勝浦町イルミネーション","那智勝浦町｜紀伊勝浦駅前〜勝浦湾","2026-12-05","2027-01-31",True,"https://www.wakayama-kanko.or.jp/events/detail_4522.html",None),
+ ("和歌山","おくとろ公園イルミネーション","北山村｜おくとろ公園・北山村観光センター","2026-12-04","2027-01-31",True,"https://www.wakayama-kanko.or.jp/events/detail_4566.html",None),
  ("和歌山","徐福公園ライトアップ 2026-2027","新宮市｜徐福公園","2026-12-01","2027-01-31",True,"http://www.jofuku.or.jp/index.htm",None),
  ("京都","同志社大学 京田辺キャンパス クリスマスツリー 2026","京田辺市｜同志社大学 京田辺キャンパス","2026-11-30","2027-01-04",True,"https://christian-center.doshisha.ac.jp/cc/christianism/xmas/tree.html",None),
  ("大阪","あべてん ウィンタープレゼント 2026（てんしば）","大阪市天王寺区｜天王寺公園 てんしば","2026-11-03","2027-01-31",True,"https://www.hikari-kyoen.com/area/program07/",None),
