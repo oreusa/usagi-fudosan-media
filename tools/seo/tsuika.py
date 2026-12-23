@@ -134,7 +134,11 @@ for seg in SEGS:
             b = block(r) if r else ""
             if b:
                 i = s.find("</section>", m.end())
-                s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
+                # 12/23 <section> も <article> も無いおでかけ1件（関西163枚）は入れる場所が無く、黙って出ていなかった → 近くの宿・ほかのおでかけの前
+                q = None if i > 0 or "</article>" in s else re.search(r"<h2[^>]*>[^<]*(?:近くの宿|ほかのおでかけ|同じ時期に開かれる)", s[m.end():])
+                if i > 0: s = s[:i + 10] + b + s[i + 10:]
+                elif q: s = s[:m.end() + q.start()] + b + s[m.end() + q.start():]
+                else: s = s.replace("</article>", b + "</article>", 1)
             # 12/8 doc.js は開いた時に <script id="d"> の html で描き直す → そちらにも入れないと人には見えない
             dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
             if dm:
