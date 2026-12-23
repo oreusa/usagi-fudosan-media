@@ -236,6 +236,7 @@ def from_release(u, t, pub, h):
     _nz = lambda v: re.sub(r"\D+", "-", re.sub(r"[\s〒＞>]|\d{3}-\d{4}", "", z2h(v).translate(str.maketrans("一二三四五六七八九", "123456789")))).strip("-")[:6]
     if addr and _hq and _nz(addr) and _nz(addr) == _nz(_hq.group(1)) and re.search(AWAY + r"|マレーシア|台湾|韓国|タイ(?:王国|・バンコク)|シンガポール|ベトナム|香港|上海|海外", t + " " + body[:400]) and not re.search(HOME, t):
         return None
+    addr = re.sub(r"^[＞>：:\s]+", "", addr or "")  # 12/23 「＜住所＞ 千葉県…」の「＞」が場所の頭に残っていた
     p = pref_of(addr) or (pref_of(shops[0]) if shops else "")
     _st = re.search(r"([^\s「」『』、。:：・]{1,14}?)駅", z2h(body))
     if re.search(AWAY, t + " " + (_st.group(1) if _st else "")) and not re.search(HOME, t):
@@ -265,6 +266,9 @@ def from_release(u, t, pub, h):
     n = name_of(t)
     if not n or NOTNAME.search(t[t.find(n) + len(n):][:22]) or ABROAD.search(t):
         return None  # 12/23 料理・設備・製品の名前が店名になっていた（「ポークグリル」「レインボー」など）
+    # 12/23 ブランド「TeaDrop.」が「東急フードショーエッジ」にオープン → 館の名前だけが店名になっていた
+    m = re.search(r"「([^「」]{2,30})」[^「」]{0,14}「" + re.escape(n) + r"」内?[にへ]", t)
+    if m: n = m.group(1) + " " + n + ("" if n.endswith("店") else "店")
     if "店" not in n:  # 12/23 「クラブピラティス」「セルフカフェ」だけでは、どこの店か分からない → 題に「名前…〇〇店」があれば、その店の名前まで入れる
         m = re.search(re.escape(n) + r"[」』]?(?:が|は)?[\s　]?([一-龥ァ-ヶー]{2,12}店)(?=[がはをに、。！!\s」』]|\d|$)", t)
         if m and not re.search(r"^(?:新|旗艦|路面|常設|直営|専門|号|初出|新規出)店$|百貨店|専門店", m.group(1)): n = n + " " + m.group(1)
