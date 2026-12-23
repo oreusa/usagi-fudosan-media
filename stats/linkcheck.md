@@ -1,28 +1,29 @@
-# リンクの確かめ（2026-12-23 20:00 JST・3214件・HPの全ページ）
+# リンクの確かめ（2026-12-23 20:25 JST・3214件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／5・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1435／14・ほか 776／31
+種類ごと（見た数／開けない数）：不動産 845／5・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1435／15・ほか 776／30
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 石山寺 梅つくし（links/index.html）500 https://otsu.or.jp/events/umesakura-ishiyamadera/
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
-- ✗ [おでかけ] ガラスフェスKOBE 2027（links/index.html）URLError https://glass-fest.jp/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
-- ✗ [おでかけ] 堀川戎神社 十日戎（links/index.html）URLError https://horikawa-ebisu.or.jp/toka_ebisu2027.htm
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/afbe5df0.html）500 https://otsu.or.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
+- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
+- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/febddfda.html）503 https://umie.jp/news
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
+- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
