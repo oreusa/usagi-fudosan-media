@@ -45,6 +45,12 @@
 "site": "有田観光サイト　山海あおし 遊ぼよありだ｜和歌山県有田地域の",
 "tried": "2026-12-05"
 },
+"https://awaji-botanicalgarden.com/": {
+"desc": "",
+"img": "",
+"site": "awaji-botanicalgarden.com",
+"tried": "2026-12-23"
+},
 "https://awaji-botanicalgarden.com/wintergarden26/": {
 "desc": "",
 "img": "",
@@ -78,6 +84,12 @@
 "img": "https://camp.shosapo.jp/camp/wp-content/uploads/2026/10/②スノーフェス雪.jpg",
 "site": "SHOSAPO そとあそび研究所-NPO法人生涯学習サポート",
 "tried": "2026-12-22"
+},
+"https://christian-center.doshisha.ac.jp/cc/christianism/xmas/tree.html": {
+"desc": "同志社大学の公式サイトです。1875年創立。大学紹介、教育・研究活動、入試情報、イベントなどの各種情報や、教員、学生の活躍などを発信しています。",
+"img": "",
+"site": "同志社大学　キリスト教文化センター",
+"tried": "2026-12-23"
 },
 "https://cl318web.shizenhaku.wakayama-c.ed.jp/event.html": {
 "desc": "和歌山県立自然博物館は主に和歌山県内の自然を調査・研究し、みなさまに自然の素晴らしさをお伝えする施設です。",
@@ -261,15 +273,23 @@
 },
 "https://hikari-kyoen.com/core/midosuji": {
 "desc": "",
-"img": "https://test.hikari-kyoen.com/wp-content/uploads/2026/10/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "大阪・光の饗宴2026",
 "tried": "2026-12-05"
 },
 "https://hikari-kyoen.com/core/renaissance": {
 "desc": "",
-"img": "https://test.hikari-kyoen.com/wp-content/uploads/2026/10/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "大阪・光の饗宴2026",
 "tried": "2026-12-05"
+},
+"https://hikarimasse.osaka-chushin.fun/spot_2026/ebisubashisuji_luckycharm/": {
+"desc": "【点灯期間】2026年11月24日（火）～ 2027年1月11日（月） 【点灯時間】15:00 - 24:00",
+"img": "",
+"site": "まいどおおきに 大阪ミナミ 光マッセ！ - 大阪ミナミのイル",
+"tried": "2026-12-23"
 },
 "https://hirotahonsya.or.jp/pages/49?b_id=250&detail=1&r_id=46": {
 "desc": "令和９年２月３日(水) 節分祭を斎行いたします。１日のタイムスケジュールはこちら↓↓時間行事内容場所備考８時３０分福火着火式広場しめ縄をお入れください９時‐１２",
@@ -943,6 +963,12 @@
 "site": "大阪浮世絵美術館",
 "tried": "2026-12-05"
 },
+"https://osaka.jp-kitte.jp/merry_go_christmas/": {
+"desc": "2026�N11��18���i���j?12��25���i���j�A�j�h�s�s�d���ŁuMerry go Christmas�v���J�ÁB�ؐ��̂��炭�肨�����Ⴊ�͂ރN���X�}�X�c���[��A���X�֋ǂ̕ǖʂ��ʂ�v���W�F�N�V�����}�b�s���O���o��B���y���C�u��M�t�g�A�H���ƂƂ��ɁA�S�������܂�N���X�}�X�����y���݂��������B",
+"img": "https://osaka.jp-kitte.jp/merry_go_christmas/img/ogp.jpg",
+"site": "�j�h�s�s�d���",
+"tried": "2026-12-23"
+},
 "https://osaka.nutsberry-resort.com/": {
 "desc": "関西 親子で泊まって遊べる体験型リゾート",
 "img": "",
@@ -996,6 +1022,12 @@
 "img": "https://qs-mall.jp/minoh/theme/minohqsmall/assets/images/ogp.png",
 "site": "みのおキューズモール",
 "tried": "2026-12-22"
+},
+"https://qs-mall.jp/morinomiya/": {
+"desc": "もりのみやキューズモールBASEのオフィシャルサイトです。大阪城公園がある中央区森ノ宮に位置し、日本国内の商業施設では初めて屋上に本格的なランニングトラック（エアトラック）を常設するショッピングセンターです。電話番号：06-6493-5583",
+"img": "https://qs-mall.jp/morinomiya/theme/morinomiyaqsmall/assets/images/ogp.png",
+"site": "もりのみやキューズモールBASE",
+"tried": "2026-12-23"
 },
 "https://racco-taiken.com/sionji/riyou": {
 "desc": "所在地 〒581-0854大阪府八尾市大竹5丁目143番地の２TEL＆FAX 072-941-3114 開館時",
@@ -2012,6 +2044,12 @@
 "site": "グランフロント大阪｜GRAND FRONT OSAKA",
 "tried": "2026-12-05"
 },
+"https://www.grandfront-osaka.jp/xmas2026/": {
+"desc": "大阪の玄関口に広がる大きな未来。世界のとなり、未来のちかく、グランフロント大阪の公式サイトです。",
+"img": "https://www.grandfront-osaka.jp/xmas2026/img/ogp.jpg",
+"site": "GRAND WISH CHRISTMAS 2026 | グラ",
+"tried": "2026-12-23"
+},
 "https://www.hakodateyama.com/winter/slope/": {
 "desc": "",
 "img": "",
@@ -2083,6 +2121,13 @@
 "img": "https://www.higashiomi.net/dcms_media/image/C25_eastreinbo.jpg",
 "site": "higashiomi.net",
 "tried": "2026-12-22"
+},
+"https://www.hikari-kyoen.com/area/program07/": {
+"desc": "てんしばの木々や芝生エリアを光が縁取り、冬の公園を幻想的に彩ります。",
+"img": "",
+"shared": 1,
+"site": "大阪・光の饗宴2026",
+"tried": "2026-12-23"
 },
 "https://www.himeji-kanko.jp/feature/63/": {
 "desc": "兵庫県姫路市の観光情報サイトです。姫路市のおすすめ観光情報や人気イベント情報、コンベンション情報、ロケ地情報をご紹介いたします。",
@@ -2245,6 +2290,12 @@
 "img": "",
 "site": "jr-odekake.net",
 "tried": "2026-12-22"
+},
+"https://www.jrw-urban.co.jp/piole-himeji/lp/illumination2026/#top": {
+"desc": "ピオレ姫路と姫路市が贈る「Stellar Christmas 2026」。11/20〜12/28は姫路駅周辺でイルミネーション、12/18〜25は大手前公園などでクリスマスマーケットを開催。北欧の動物たちと「幸せの星」を探す物語をお楽しみください。",
+"img": "https://www.jrw-urban.co.jp/piole-himeji/lp/illumination2026/images/og_image.jpg",
+"site": "ピオレ姫路 piole HIMEJI",
+"tried": "2026-12-23"
 },
 "https://www.kaiyukan.com/": {
 "desc": "大阪にある世界最大級の水族館「海遊館」。大きなジンベエザメたちが悠々と泳ぐ巨大な水槽や、自然を体感するエリアなどで、たくさんの感動に出会えます。ダイナミックな太平洋をめぐる旅へ出かけましょう。",
@@ -2521,6 +2572,18 @@
 "img": "",
 "site": "library.pref.nara.jp",
 "tried": "2026-12-13"
+},
+"https://www.lic-habikino.jp/": {
+"desc": "LICはびきののウェブサイトです",
+"img": "",
+"site": "lic-habikino.jp",
+"tried": "2026-12-23"
+},
+"https://www.lucua.jp/": {
+"desc": "ルクア大阪の公式サイトです。ショップニュース、おすすめ情報、営業時間をご案内します。",
+"img": "https://www.lucua.jp/assets/lucua/images/icon/ogp.png",
+"site": "LUCUA osaka",
+"tried": "2026-12-23"
 },
 "https://www.mbs.jp/skate-rink/": {
 "desc": "開催日程：2026年11月21日（土）～2027年2月23日（火・祝） 会場：グランフロント大阪 うめきた広場",
@@ -2842,6 +2905,12 @@
 "desc": "",
 "img": "",
 "site": "premiumoutlets.co.jp",
+"tried": "2026-12-23"
+},
+"https://www.rihga.co.jp/osaka/christmas2026": {
+"desc": "リーガロイヤルホテルからの特別なクリスマス。ステイプランやレストランでのディナー、イベント情報やクリスマススイーツをご紹介いたします。",
+"img": "https://www.rihga.co.jp/hubfs/assets/img/osaka/carousel/osaka-xmas-car.jpg",
+"site": "rihga.co.jp",
 "tried": "2026-12-23"
 },
 "https://www.rokkosan-katsuyo.com/info/27huyu/": {
