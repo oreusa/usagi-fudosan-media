@@ -341,7 +341,7 @@ def convert(path, L, rel, kind):
            + head + f'<link rel="stylesheet" href="/shin/v2.css?v={ver(L, "v2.css")}">' + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&display=swap">'
            + '<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/shin/*"}}]},"eagerness":"moderate"}]}</script>'
            + '</head>' + body + ix + bar + scripts
-           + f'<script src="/shin/v2.js?v={ver(L, "v2.js")}" defer></script><script src="/shin/bx.js?v=1" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
+           + f'<script src="/shin/v2.js?v={ver(L, "v2.js")}" defer></script><script src="/shin/bx.js?v=2" defer></script><script src="/shin/ip.js" type="module" defer></script></body></html>\n')
     open(path, "w", encoding="utf-8").write(out)
     return True
 

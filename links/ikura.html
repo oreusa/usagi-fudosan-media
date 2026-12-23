@@ -59,10 +59,10 @@ if(ty==="m"){if(!(a>0))a=x[3];est=x[1]*a;u=["この市区で売れたマンシ�
 else if(ty==="k"){if(!(a>0))a=x[2];est=x[1]/x[2]*a;u=["この市区で売れた一戸建て "+x[0]+"件","平均 "+yen(x[1])+"（土地 "+x[2]+"㎡・建物 "+x[3]+"㎡・築 "+Math.round(x[4])+"年）"]}
 else{if(!(a>0))a=x[3];est=x[1]*a;u=["この市区で売れた土地 "+x[0]+"件","平均 "+yen(x[2])+"（平均 "+x[3]+"㎡）","1㎡あたり "+x[1]+"万円"]}
 $("cn").textContent="2025年度に"+LB[ty][2]+"が "+x[0]+"件 売れた市区です";
-$("rl").textContent=nm+"の"+LB[ty][2]+(inA?"（"+Math.round(a)+"㎡）":"（広さ未入力・この街の平均"+Math.round(a)+"㎡で計算）");
+$("rl").textContent=nm+"の"+LB[ty][2]+(inA?"（"+Math.round(a*100)/100+"㎡）":"（広さ未入力・この街の平均"+Math.round(a)+"㎡で計算）");
 $("rb").innerHTML=yen(est*0.85)+"〜"+yen(est*1.15);
 $("ru").innerHTML=u.map(function(s){return"<li>"+s+"</li>"}).join("");
-var memo=nm+"・"+LB[ty][2]+"・"+(inA?Math.round(a)+"㎡":"広さ未入力（平均"+Math.round(a)+"㎡で計算）")+"・目安"+man(est*0.85)+"〜"+yen(est*1.15)+"";
+var memo=nm+"・"+LB[ty][2]+"・"+(inA?Math.round(a*100)/100+"㎡":"広さ未入力（平均"+Math.round(a)+"㎡で計算）")+"・目安"+yen(est*0.85)+"〜"+yen(est*1.15)+"";
 $("go").href=gol(k,memo);
 var first=r.style.display!=="block";r.style.display="block";if(first&&window.__ikU)setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"center"})},60);c("いくら｜出した｜"+ty+"｜"+nm)}
 $("ty").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ty=b.dataset.v;[].forEach.call($("ty").children,function(x){x.setAttribute("aria-pressed",x===b)});ar.value="";fill();calc()});

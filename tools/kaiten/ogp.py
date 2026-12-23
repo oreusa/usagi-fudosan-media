@@ -74,6 +74,7 @@ def main():
             if BAD_IMG.search(img) or not img.startswith("https://"):
                 img = ""
         desc = re.sub(r"\s+", " ", meta(h, "og:description", "description"))
+        if len(re.findall(r"[,，]", desc)) >= 3 and not re.search(r"[。、]", desc): desc = ""   # 12/22 検索用の言葉の並び（ゆで太郎の「…,フランチャイズ,オーナー,蕎麦」）は紹介文ではない
         db[u] = {"img": img, "desc": re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", desc)[:300], "site": site_name(host, h), "tried": today}
         n += 1
         if n % 20 == 0:  # 途中で止まっても集めた分は残す

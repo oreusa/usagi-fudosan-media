@@ -4,9 +4,11 @@
 形は関西の初詣ページ（links/hatsumode.html）の頭と下のバー・MENU・night.js を借りる。夜の色は night.js が作るので、ここでは書かない。
 中身は全部 HTML に書く（Google が読めるように）。「これから／開いた／閉まる」と府県の切り替えは、見る日の日付で JS が分ける。
 使い方: python3 tools/kaiten/build.py 2026-11-17"""
+import unicodedata
 import datetime, html, json, os, re, sys, urllib.parse
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
+__import__("sys").path.insert(0, HERE)  # 12/23 ほかの機械（tools/shin/build.py の runpy）から呼ばれても kan.py を読めるように
 BASE = "https://kansai.townnote.app/"
 E = html.escape
 DONE_DAYS = 30  # 「開いた」に残す日数
@@ -54,8 +56,12 @@ def mclean(v):
         keep = [s for c in _cl for s in re.split(r"[・／]", c) if s.strip() and not _MEMO.search(s)]
         if keep: out.append(sep.join(keep) + ("。" if sent.endswith("。") else ""))
     return re.sub(r"・{2,}", "・", "".join(out)).strip(" ・、")
+def tmclean(v):
+    # 12/23 営業時間の欄に「内は時間を気にせず…」「や費用」「未発表」（文の切れ端・中身なし）が出ていた → 時刻か「〇〇に準ずる」が無ければ欄ごと出さない
+    if not isinstance(v, str) or re.search(r"\d|[一二三四五六七八九十]時|終日|^[^にのは].*準(?:ずる|じ)", v): return v
+    return ""
 def mclean_all(o):
-    if isinstance(o, dict): return {k: (mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
+    if isinstance(o, dict): return {k: (tmclean(mclean_all(x)) if k == "tm" else mclean_all(x) if k not in ("u", "n", "id", "img", "src") else x) for k, x in o.items()}
     if isinstance(o, list): return [mclean_all(x) for x in o]
     return mclean(o)
 items = mclean_all(json.load(open(os.path.join(HERE, "kansai.json"), encoding="utf-8"))["items"])
@@ -146,21 +152,22 @@ cnt = {k: sum(bucket(x) == k for x in live) for k in ("soon", "done", "close")}
 GEN = [  # (名前, 目印の絵, 言葉)
     ("カフェ", "cup", r"カフェ|Matcha|抹茶|CAFE|Cafe|珈琲|コーヒー|喫茶|スタバ|スターバックス|(?<!ジモ)ティー(?!スポット)|茶房|Teahouse|茶室|茶寮|ゴンチャ|Gong cha"),
     ("パン・スイーツ", "cake", r"パン|ベーカリー|ベーグル|スイーツ|ケーキ|洋菓子|和菓子|菓子|カステラ|ドーナツ|チョコ|アイス|クレープ|プリン|まんじゅう|焼き芋|パティスリー"),
-    ("ごはん", "bowl", r"ラーメン|SPAGHETTI|スパゲッティ|スパゲティ|TEPPAN|鉄板|らーめん|麺|そば|うどん|寿司|すし|鮨|焼肉|焼鳥|焼き鳥|居酒屋|食堂|レストラン|ダイニング|バル|ビストロ|定食|丼|カレー|パスタ|ピザ|餃子|中華|イタリアン|フレンチ|和食|天ぷら|揚げ|鰻|うなぎ|ステーキ|ハンバーグ|バーガー|酒場|ビュッフェ|料理|グルメ|フード|ごはん|割烹|麻婆|天下一品|ブッフェ|サイゼリヤ|スシロー|くら寿司|王将|丸亀|マクドナルド|肉"),
-    ("スーパー・コンビニ", "cart", r"ヤマダストアー|スーパー|マーケット|東武ストア|東急ストア|京急ストア|京王ストア|相鉄ローゼン|小田急OX|西友|いなげや|ヤオコー|マルエツ|サミット|ベルク|阪急オアシス|ローソン|セブン|ファミリーマート|万代|ライフ|イオン(?!モール)|オーケー|ロピア|業務スーパー|コープ|産直|市場|食品館|成城石井|コストコ"),
+    ("ごはん", "bowl", r"ラーメン|麻辣湯|マーラータン|SPAGHETTI|スパゲッティ|スパゲティ|TEPPAN|鉄板|らーめん|麺|そば|うどん|寿司|すし|鮨|焼肉|焼鳥|焼き鳥|居酒屋|食堂|レストラン|ダイニング|バル|ビストロ|定食|丼|カレー|パスタ|ピザ|餃子|中華|イタリアン|フレンチ|和食|天ぷら|揚げ|鰻|うなぎ|ステーキ|ハンバーグ|バーガー|酒場|ビュッフェ|料理|グルメ|フード|ごはん|割烹|麻婆|天下一品|ブッフェ|サイゼリヤ|スシロー|くら寿司|王将|丸亀|マクドナルド|肉"),
+    ("スーパー・コンビニ", "cart", r"ヤマダストアー|スーパー|マーケット|東武ストア|東急ストア|京急ストア|京王ストア|相鉄ローゼン|小田急OX|西友|いなげや|ヤオコー|マルエツ|サミット|ベルク|阪急オアシス|ローソン|セブン|ファミリーマート|万代|ライフ(?!スタイル)|イオン(?!モール)|オーケー|ロピア|業務スーパー|コープ|産直|市場|食品館|成城石井|コストコ"),
     ("ドラッグ・薬", "pill", r"ドラッグ|薬局|薬店|調剤|ツルハ|サンドラッグ|ウエルシア|スギ|コスモス|マツキヨ|ココカラ"),
     ("服・雑貨", "bag", r"ファッション|セカンドストリート|2nd STREET|リユース|ジモティー|古着|ブックオフ|BOOKOFF|オフハウス|ワッツ|Watts|アパレル|服|ドレス|ウェア|バッグ|帽子|時計|ブランド|ジュエリー|アクセサリー|雑貨|インテリア|家具|ニトリ|デコホーム|無印|ユニクロ|GU|しまむら|ワークマン|靴|シューズ|メガネ|眼鏡|DAISO|ダイソー|THREEPPY|Standard Products|キャンドゥ|セリア|3COINS|ショップ|ストア|STORE|SHOP|コムサ|ホームセンター|ホダカ|コーナン|カインズ|ドン・キホーテ|ドンキ|書店|本屋|ロフト|LOFT|グッズ|家具|ヒルフィガー|グラニフ|ムーンスター|MOONSTAR|NARUMIYA|ナルミヤ|ビッグウッド|マホウドコロ|クラークス|Clarks|SHIPS|Gap|GAP|LEPSIM|ル・クルーゼ|madras|PLST|ジーユー|HMV|ゴルフ|マイゴル|B-DESIGN"),
-    ("美容・からだ", "spark", r"美容|サロン|THANN|BYREDO|バイレード|香水|フレグランス|ヘア|ネイル|エステ|コスメ|化粧|ジム|フィットネス|整体|マッサージ|クリニック|歯科|医院|サウナ|スパ|温浴|湯|銭湯"),
+    ("美容・からだ", "spark", r"美容|サロン|THANN|BYREDO|バイレード|香水|フレグランス|ヘア|ネイル|エステ|コスメ|化粧|ジム|フィットネス|整体|マッサージ|クリニック|歯科|医院|サウナ|スパ|温浴|(?<!麻辣)湯(?!島|火功)|銭湯"),
     ("遊び・体験", "star", r"ゲーム|GiGO|ギーゴ|アミューズメント|クレーン|カラオケ|ボウリング|体験|ミュージアム|美術館|水族館|映画|シネマ|テーマパーク|キッズ|遊び|プレイ|NICOPA|ラウンジ|クッキング|教室"),
     ("泊まる", "bed", r"(?<!ペット)(?<!ペット )ホテル|旅館|(?<![新原仲])宿(?![場泊])|(?<!PET )HOTEL|(?<!Pet )Hotel|ゲストハウス|リゾート"),  # 12/14 関東の UIUX：ペットホテル併設・新宿/仲宿の店が「泊まる」
-    ("車・家電", "car", r"自動車|バイク|タイヤ|カー用品|家電|電機|ヤマダデンキ|ビックカメラ|ヨドバシ|エディオン|ケーズデンキ|ジョーシン|アップガレージ|ナップス|ライダース"),
+    ("車・家電", "car", r"自動車|中古車|レンタカー|バイク|タイヤ|カー用品|家電|電機|ヤマダデンキ|ビックカメラ|ヨドバシ|エディオン|ケーズデンキ|ジョーシン|アップガレージ|ナップス|ライダース"),
     ("施設", "bldg", r"モール|ショッピングセンター|SC|駅ビル|百貨店|商業施設|ルミネ|パルコ|PARCO|ららぽーと|アウトレット|ビル"),
 ]
 STRONG = [("くらし", "shop", r"コインランドリー|ランドリー|WASH|介護|デイサービス|老人ホーム|グループホーム|サービス付き高齢者|保育園|こども園|学童"),  # 12/17 夜 C-2：ホテル一体型のコインランドリーが「泊まる」・介護の施設が「スーパー」
           ("美容・からだ", "spark", r"LifeFit|chocoZAP|チョコザップ|エニタイム|ANYTIME|カーブス|RIZAP|ライザップ|ジム|フィットネス"),
           ("遊び・体験", "star", r"タイトー|TAITO|ゲーセン|ラウンドワン|ROUND1|アニタッチ|スキー場|スノーパーク|ふれあい"),
           ("スーパー・コンビニ", "cart", r"リカーマウンテン|リカー|酒販|酒のやまや|カクヤス"),
-          ("服・雑貨", "bag", r"買取|おたからや|大黒屋|なんぼや|ブランドオフ")]
+          ("ドラッグ・薬", "pill", r"^(?:ウエルシア|ツルハ|スギ薬局|スギドラッグ|サンドラッグ|マツモトキヨシ|マツキヨ|ココカラファイン|コスモス薬局|クスリのアオキ|キリン堂|ドラッグ)"),  # 12/22 夜：「ウエルシア イオンタウン富雄南」が建物の名前でスーパーに
+          ("服・雑貨", "bag", r"^(?:西松屋|しまむら|アカチャンホンポ|バースデイ|ニトリ|ユニクロ|無印良品)|買取|おたからや|大黒屋|なんぼや|ブランドオフ")]
 ICON = {  # 線の絵（24×24、線1.6）。色は文字の色（夜は night.js が反転）
     "cup": '<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.3 1 2.3M11.5 3.5c0 1 1 1.3 1 2.3"/>',
     "cake": '<path d="M4 20h16v-7H4z"/><path d="M4 15c2 1.3 4 1.3 6 0s4-1.3 6 0 3 1.3 4 .5"/><path d="M12 13V9"/><path d="M12 6.5c-.8-.8-.8-2 0-3 .8 1 .8 2.2 0 3z"/>',
@@ -178,6 +185,13 @@ ICON = {  # 線の絵（24×24、線1.6）。色は文字の色（夜は night.j
 }
 
 
+def hi_kawari(x, s):
+    """12/22 夜：開店日が変わった店（アドレスの日付と開店日が違う）で、発表文に前の日付（みつぼしや「12月23日(水)オープン」）が残っていた → その文は引かない"""
+    if not x.get("slug") or x["slug"][:8] == x["d"].replace("-", ""): return False
+    m = re.findall(r"(\d{1,2})[月/](\d{1,2})日?", s or "")
+    return bool(m) and (str(int(x["d"][5:7])), str(int(x["d"][8:]))) not in m
+
+
 def genre(x):
     if x.get("g"):
         for nm, ic, _ in GEN:
@@ -193,6 +207,9 @@ def genre(x):
     # 12/17 v2 の一覧づくりで：介護付き老人ホーム「ベストライフ大阪平野」が名前の「ライフ」でスーパーになっていた → 紹介文の介護・保育を先に
     if re.search(STRONG[0][2], x.get("pt", "")): return STRONG[0][0], STRONG[0][1]
     t = x["n"] + " " + x.get("pt", "")
+    # 12/22 夜：ピラティス（ウェア無料の字）・個室ゴルフ（「ブランド」の字）が「服・雑貨」に入っていた
+    if re.search(r"ピラティス|Pilates|ヨガ|ボディメイク", t): return "美容・からだ", "spark"
+    if re.search(r"ゴルフ|(?<![A-Za-z])GOLF", t) and not re.search(r"ゴルフ(?:ウェア|用品|ショップ|パートナー|５|5)", t): return "遊び・体験", "star"
     # 12/13 夜の Google調べ：「フレンチ系メンズ」の服の店が「ごはん」（フレンチ）になっていた → 服の言葉が先
     if re.search(r"メンズ|レディース|アパレル|セレクトショップ|ファッション|セットアップ|ウェア|シューズ|ジュエリー", t) and not re.search(r"レストラン|料理|カフェ|ベーカリー", t):
         return "服・雑貨", "bag"
@@ -743,20 +760,32 @@ def _plc(x):
     return pl2, city
 
 
+def _juusho(pl2):
+    """住所を（町名＋番地, 建物の名前）に分ける。12/22 番地の切れ端「-18」「番20号」を建物の名前と読み、別の住所の店を「同じ建物」と出していた"""
+    t = unicodedata.normalize("NFKC", re.sub(r"[\u200b\u2060]", "", pl2 or ""))
+    t = re.sub(r"(?<=\d)\s*[‐‑‒–—―−ー－]\s*(?=\d)", "-", t)
+    m = re.match(r"\D*?\d+(?:丁目|番地の?|番|号|丁|地|の(?=\d)|-(?=\d)|\d)*", t)
+    if not m: return "", ""
+    a = re.sub(r"丁目|番地の?|番(?=\d)|丁|の(?=\d)", "-", m.group(0)); a = re.sub(r"[\s号番地]+$|-+$", "", a)
+    n = re.split(r"[・、,()]", t[m.end():])[0]
+    n = re.sub(r"\s*(?:(?:地下|B)?\d+(?:[・~\-]\d+)?\s*(?:階|F)|\d+号?室?).*$", "", n); n = re.sub(r"\s", "", n)
+    return (a if "-" in a else ""), (n if len(re.findall(r"[ぁ-んァ-ヶ一-龥A-Za-z]", n)) >= 3 and not re.match(r"[ァ-ヶー]?店$|階|F[一-龥]", n) else "")
+
+
 def _bld(pl2):  # 同じ建物かを見る言葉（番地より後ろ・階は外す）
-    m = re.search(r"\d[\d\-－丁目番地号]*\s*([^\d・、（）()\s][^・、（）()]{2,30}?)(?:\s*(?:\d+|地下\d+|B\d+)[階F]|$|・)", pl2 or "")
-    return re.sub(r"\s", "", m.group(1)) if m else ""
+    return _juusho(pl2)[1]
 
 
 def same_time(x, pool):
     """同じ建物・同じ市区町村で、前後30日に開く（開いた）お店。kansai.json から数える"""
-    d = day(x); vk, vl = venue(x); pl2, city = _plc(x); b = _bld(pl2)
+    d = day(x); vk, vl = venue(x); pl2, city = _plc(x); ban, b = _juusho(pl2)
     same_b, same_c = [], []
     for y in pool:
         if y is x or y["k"] == "close" or abs((day(y) - d).days) > 30 or y["n"] == x["n"] or (y["d"] == x["d"] and re.sub(r"\s", "", y["n"])[:3] == re.sub(r"\s", "", x["n"])[:3]):  # 12/5 同じ店の2件目（店名の書き方違い）は出さない
             continue
         yk, _ = venue(y); ypl, yc = _plc(y)
-        if (vk and yk == vk) or (b and _bld(ypl) == b):
+        yban, yb = _juusho(ypl)
+        if (vk and yk == vk) or (b and yb == b and yc == city) or (ban and yban == ban):
             same_b.append(y)
         elif city and yc == city and y["p"] == x["p"]:
             same_c.append(y)
@@ -801,6 +830,7 @@ def intro_html(x, g, dl, srcname, stn):
     if _youbi_ng(og, (x.get("d") or "2026")[:4]): og = ""
     og = og.replace("\\", "").strip()   # 12/16 変さがし（関東で見つけた）：「✨新着情報✨ \\2027年春…」の「\\」が本文に出る
     if re.search(r"新着情報|お知らせ一覧|ニュース一覧", og): og = ""
+    if hi_kawari(x, og): og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
@@ -862,17 +892,19 @@ def quick_next(x, near):
     try:
         _bl, sb, _c, sc = same_time(x, SP)
     except Exception:
-        sb, sc = [], []
+        sb, sc, _c = [], [], ""
     ok = {id(y) for y in SP}
     pick = [y for y in (sb + sc) if id(y) in ok and y["d"] >= TODAY.isoformat()][:3]
-    hd = "近くで新しく開くお店" if pick else f'{x["p"]}で新しく開くお店'
+    # 12/22 夜：同じ市・区というだけで「近く」と呼び、府県の遠い店も足していた → 同じ建物か、市・区の名前で言う。市・区の店がある時は府県の店を混ぜない
+    hd = "同じ建物で新しく開くお店" if pick and all(any(y is z for z in sb) for y in pick) else f'{(_c if pick else "") or x["p"]}で新しく開くお店'
+    if pick: near = []
     for c, y in (near or []):
         if len(pick) >= 3: break
         if isinstance(c, str) and id(y) in ok and y not in pick and y["d"] >= TODAY.isoformat(): pick.append(y)
     pick = [y for y in pick if y["d"] >= TODAY.isoformat()]   # 12/17 夜 C-2：「近くで新しく開く」に、もう開いた 12/1・12/16 が混ざっていた → きょう以降だけ
     if not pick: return ""
     if any(y.get("k") == "close" for y in pick):   # 12/11 夜：閉店の店が並ぶのに見出しが「新しく開くお店」だった
-        hd = "近くのお店の開店・閉店" if hd.startswith("近く") else f'{x["p"]}のお店の開店・閉店'
+        hd = hd.replace("で新しく開くお店", "のお店の開店・閉店")
     li = ""
     for y in pick:
         dy = datetime.date.fromisoformat(y["d"])
@@ -923,6 +955,7 @@ def store_page(x, shell, near):
     if _re and x["k"] == "open":
         title = f"{x['n']}はいつ{_re}？{dl}{_re}｜{area}の場所{'・時間' if x.get('tm') else ''}"[:70]; lab = _re
     if x["k"] != "close" and d <= TODAY:
+        _mall = area if _mall and re.sub(r"\s", "", _mall).replace("アーバンドック", "") in re.sub(r"\s", "", x["n"]) else _mall  # 12/23 店名に施設の名前が入った店で「ゴンチャ ららぽーと門真（ららぽーと門真）」とくり返さない
         title = f"{x['n']}（{_mall or area}）｜{dl}{_re or 'オープン'}・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
@@ -941,13 +974,16 @@ def store_page(x, shell, near):
         rows.insert(-1, ("営業時間", E(_sh["tm"])))
     if _sh.get("what"):  # 12/11 【夜 開店 詳しく】7つ目：その店だけの事（公式の発表から夜が調べた1〜2文）
         rows.insert(0, ("どんな店", E(_sh["what"])))
+    # 12/23 館の公式のお知らせと案内から（kanri/kakunin/lala.py）：何階・扱う品・閉店セール・閉店後の問い合わせ先。閉まる店のページが日付と住所だけだった
+    for _f, _lab in (("kai", "館の中の場所"), ("atsukai", "扱う品"), ("sale", "閉店セール"), ("ato", "閉店後の問い合わせ")):
+        if _sh.get(_f) and (_f not in ("sale", "ato") or x["k"] == "close"): rows.append((_lab, E(_sh[_f])))
     if _sh.get("perk"):
         _pk, _jk = perk_split(_sh["perk"])
         rows.append(("オープン記念", E(_pk)))
         if _jk:  # 12/17 欄分け：先着・なくなり次第・1人1回などの条件は別の行に（読む人が「もらえるか」をすぐ分かる）
             rows.append(("記念の条件", E(_jk)))
-    if _sh.get("park"):
-        rows.append(("駐車場", E(_sh["park"] if re.search(r"[台し]", _sh["park"]) else _sh["park"] + "台")))
+    if _sh.get("park") and "記載なし" not in _sh["park"]:
+        rows.append(("駐車場", E(_sh["park"] + ("台" if _sh["park"][-1:].isdigit() else ""))))  # 12/22 「あり」が「あり台」と出る所だった → 数字だけの時に台を付ける
     if _sh.get("flyer"):
         rows.append(("チラシ", f'<a href="{E(_sh["flyer"])}" target="_blank" rel="noopener" data-k="1店｜チラシ">オープンのチラシを見る ↗</a>'))
     if _sh.get("job"):  # 12/5 夜が公式の求人ページを確かめた店だけ（【夜 外 見本】・【夜 開店 詳しく】9つ目）
@@ -984,9 +1020,9 @@ def store_page(x, shell, near):
     bl, sb, cty, sc = same_time(x, SP)
     shown = set()
     if sb or sc:
-        body += '<section class="sp-sec"><h2>同じ建物・近くで同じ時期に開くお店</h2>'
+        body += '<section class="sp-sec"><h2>' + E('同じ建物で同じ時期に開くお店' if sb and not sc else ('同じ建物・' if sb else '') + cty + 'で同じ時期に開くお店') + '</h2>'
         lead = []
-        if sb: lead.append(f"{bl}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
+        if sb: lead.append(f"{bl or '同じ住所の建物'}では、このお店の前後30日に、ほかに{len(sb)}店が開きます（開きました）。")
         if sc: lead.append(f"{cty}では、同じ時期にほかに{len(sc)}店。")
         body += f'<p class="sp-chk">{E("".join(lead))}関西の開店・閉店ニュースの記録（各社の公式の発表）から数えています。</p>'
         # 12/11 ほかの店のカード（1店あたり全文）を最大13枚付けていた＝そのページだけの字が13％（中央241字／全体1,627字）で、どのページも似て見える。
@@ -1006,6 +1042,7 @@ def store_page(x, shell, near):
         body += f'<p class="sp-more"><a href="{mu}" data-k="1店｜この街の数字">{E(mk)}の家と土地の相場を見る →</a></p>'
     # 12/11 外した：body += shop_links(x)。店の名前をそのまま楽天・Yahoo で検索する広告リンクが317枚すべてに付いていた（例「伊藤潤二 POP UP STORE 残叫 守口」で検索）＝
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
+    body += __import__('kan').link_of(x, items, TODAY)  # 12/23 館のまとめへ
     body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
@@ -1032,7 +1069,11 @@ def store_page(x, shell, near):
     if x.get("tm"): qa.append((f"{x['n']}の営業時間は？", x["tm"].lstrip("は") + "です（発表による）。"))
     if x.get("end"): qa.append((f"{x['n']}はいつまでですか？", wdate(datetime.date.fromisoformat(x["end"])) + "までの期間限定です。"))
     # 12/5 行く前の質問（【夜 開店 詳しく】の駐車場・オープン記念。表に出している物だけ）
-    if _sh.get("park"): qa.append((f"{x['n']}に駐車場はありますか？", ("ありません" if re.match(r"なし|無", _sh["park"]) else "あります（" + _sh["park"] + ("" if re.search(r"[台し]", _sh["park"]) else "台") + "）") + "。公式の発表によります。"))
+    if _sh.get("park") and "記載なし" not in _sh["park"]:  # 12/22 「専用なし」の店が「あります（専用なし台）」と出ていた
+        _pk = _sh["park"]; _na = re.match(r"なし|無(?!料)|(?:専用|駐車|駐輪)[^、。（(]*なし", _pk); _yo = re.sub(r"^[^、（(]*[、（(]?|[）)]$", "", _pk) if _na else ""
+        qa.append((f"{x['n']}に駐車場はありますか？", (("お店専用の駐車場はありません" + (f"（{_yo}）" if _yo else "")) if _na else "あります" if re.fullmatch(r"(?:駐車場)?あり", _pk) else "あります（" + _pk + ("台" if _pk[-1:].isdigit() else "") + "）") + "。公式の発表によります。"))
+    if x["k"] == "close" and _sh.get("sale"): qa.append((f"{x['n']}の閉店セールは？", _sh["sale"].rstrip("。") + "（公式の発表による。品切れや終わる日は店でご確認ください）。"))
+    if x["k"] == "close" and _sh.get("ato"): qa.append((f"{x['n']}が閉まった後の問い合わせ先は？", _sh["ato"] + "です。"))
     if _sh.get("perk"): qa.append((f"{x['n']}のオープン記念は？", _sh["perk"].rstrip("。") + "（公式の発表による。数や条件は公式でご確認ください）。"))
     ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
@@ -1110,11 +1151,13 @@ for x in SP:
     else:
         made.append(slug(x))
 print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
+import kan as _kan  # 12/23 館ごとの開店・閉店まとめ
+made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE)); print("館のまとめ", _km)
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):
         t0 = t = open(p, encoding="utf-8").read()
-        t = re.sub(r"<url><loc>" + re.escape(BASE) + r"kaiten/([0-9a-f-]+)</loc>.*?</url>\n?", lambda m: m.group(0) if m.group(1) in made else "", t)
+        t = re.sub(r"<url><loc>" + re.escape(BASE) + r"kaiten/([0-9a-z-]+)</loc>.*?</url>\n?", lambda m: m.group(0) if m.group(1) in made else "", t)
         add = "".join(f"<url><loc>{BASE}kaiten/{m}</loc><lastmod>{TODAY}</lastmod></url>\n" for m in made if f"{BASE}kaiten/{m}<" not in t)
         t = t.replace("</urlset>", add + "</urlset>", 1)
         if t != t0:

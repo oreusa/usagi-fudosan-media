@@ -2,7 +2,7 @@
 (function(){try{var K=window.SHIN&&window.SHIN.data&&window.SHIN.data.kai;if(!K)return;function c(t){var m=String(t||"").match(/(\d{1,2})\/(\d{1,2})/);if(!m)return 0;var n=new Date(Date.now()+9*36e5),y=n.getUTCFullYear(),M=+m[1],tm=n.getUTCMonth()+1;if(M<tm-6)y++;else if(M>tm+6)y--;var a=y*1e4+M*100+(+m[2]),b=n.getUTCFullYear()*1e4+tm*100+n.getUTCDate();return a<b?-1:a>b?1:0}
  function ok(q){return q&&(c(q.d)>=0||/期間限定/.test(q.big||"")&&!/きょう|あと/.test(q.big||""))}
  if(K.l)K.l=K.l.filter(ok);if(K.x&&!ok(K.x))K.x=(K.l||[])[0]||null;
- [].concat(K.l||[],K.x?[K.x]:[]).forEach(function(q){if(q&&c(q.d)===0&&/^あと/.test(q.big||""))q.big=q.big.replace(/^あと\d+日で/,"きょう")})}catch(e){}})();
+ [].concat(K.l||[],K.x?[K.x]:[]).forEach(function(q){if(q&&c(q.d)===0&&/^あと/.test(q.big||""))q.big=q.big.replace(/^あと\d+日で/,"きょう");/* 12/23 夜 00:00枠：日付が変わった後、朝に作った「あと2日で開店」が1日多いまま → 見た日で数え直す */var g=q&&/^あと\d+日で/.test(q.big||"")&&/(\d{1,2})\/(\d{1,2})/.exec(q.d||"");if(g){var n=new Date(Date.now()+9*36e5),y=n.getUTCFullYear(),z=(Date.UTC(y,+g[1]-1,+g[2])-Date.UTC(y,n.getUTCMonth(),n.getUTCDate()))/864e5;if(z<-180)z=(Date.UTC(y+1,+g[1]-1,+g[2])-Date.UTC(y,n.getUTCMonth(),n.getUTCDate()))/864e5;if(z>0)q.big=q.big.replace(/^あと\d+日で/,"あと"+z+"日で")}})}catch(e){}})();
 /* 新しい表紙（見本 /shin/cover2 → OK後に / と入れ替え）。
    11/19 23:16 owner「表紙ほぼおでかけじゃん」「地図も変」「全然お洒落でもAppleっぽくもない」。
    役目＝開いてすぐ、このサイトで分かること（おでかけ・家と土地・おかいもの・開店閉店）が同じ重さで見え、1タップで行ける。

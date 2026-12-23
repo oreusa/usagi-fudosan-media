@@ -284,7 +284,7 @@ def kaitai(path, L, ver, region="関西"):
            '<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".dc[data-d]").forEach(function(a){var d=new Date(a.dataset.d+"T00:00:00"),n=Math.round((d-t)/864e5);if(n<0)a.remove();else a.querySelector(".ato span").textContent=n})})()</script>') if dl else ""
     body = (defs(MAP) + dls + sec("上限が高い市", cards, f"{len(cards)}市", "#kaitai") + calc
             + f'<div class="doc">{doc}</div>')
-    bar = f'<div class="bar"><div><b>うちの場合はいくら？</b><u>無料・書くのは3つだけ</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
+    bar = f'<div class="bar"><div><b>うちの場合はいくら？</b><u>無料・書くのは2つだけ</u></div><a class="go" href="{E(go)}" data-k="下の帯｜無料で聞く">無料で聞く</a></div>'
     pc = {}
     for pf, *_ in rows: p = pf[:-1] if pf[-1] in "府県" else pf; pc[p] = pc.get(p, 0) + 1
     chips = [("all", "すべて", len(cards))] + [("p:" + p, p, pc[p]) for p in PREF if p in pc]

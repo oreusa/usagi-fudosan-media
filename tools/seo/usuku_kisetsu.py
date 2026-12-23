@@ -16,11 +16,15 @@ def text_len(s):
 # 12/17 Google は関西・関東とも0枚登録（表紙も「クロール済み・未登録」）。Google に出すのは自前の字が400字以上の厚い1件だけにし、残りは noindex で待たせる（書き足されれば自動で戻る）
 OWN_MIN = 400
 import collections
-_cnt = collections.Counter(); _segs = {}
+_cnt = collections.Counter(); _segs = {}; _O = [False]
+# 12/22 おでかけ1件：近くの宿（PR）・ほかの催しの名前・公式の紹介文の引き写しまで「自前の字」に数え、自分の文が無い19枚が検索に出ていた → その段は数えない
+_YOSO = re.compile(r"<h[23][^>]*>[^<]*(?:近くの宿|近くのホテル|同じ時期に開かれる|ほかのおでかけ|この街の数字|次の一歩|公式ページの紹介).*?(?=<h[23][ >]|</main>|<footer|</body>)", re.S)
 def _seg_list(s):
+    if _O[0]: s = _YOSO.sub(" ", s)
     b = re.sub(r"<(script|style|svg|noscript)[^>]*>.*?</\1>", "", s.replace(META, ""), flags=re.S | re.I)
     return [x.strip() for x in re.split(r"<[^>]+>", b) if len(x.strip()) >= 8]
 for seg in SEGS:
+    _O[0] = seg == "o"
     for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
         if not os.path.isdir(base): continue
         for f in os.listdir(base):
@@ -87,3 +91,13 @@ for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
         y = re.sub(r"<url>\s*<loc>https://" + re.escape(HOST) + "/" + re.escape(u) + r"/?</loc>.*?</url>\s*", "", y, flags=re.S)
     if y != x: rm += x.count("<url>") - y.count("<url>"); open(p, "w", encoding="utf-8").write(y)
 print(f"季節の1件ページ：薄い {len(thin)}枚 noindex・サイトマップから {rm}行外した／中身あり {len(keep)}枚")
+
+# 12/22 20:35 の回が保存できずに終わっていた：この回が作った新しい開店ページ（links/kaiten の未登録の物）を保存の対象に入れておらず、
+#   同じ頃に kaiten-collect が同じページを保存すると、取り込みが「上書きされる」と止まって、その回の数字もページも全部消えた → 保存の対象に入れる（同じ名前はいま作った物を残す）
+if os.environ.get("GITHUB_ACTIONS"):
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", os.path.join(R, "kaiten")], capture_output=True, text=True)
+    new = r.stdout.split()
+    if new:
+        subprocess.run(["git", "add", "--"] + new)
+        print(f"新しい開店ページを保存の対象に入れた {len(new)}枚")

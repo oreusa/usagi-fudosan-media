@@ -20,6 +20,26 @@ def clean(t, sep="、"):
     return sep.join(out).strip("、。 ")
 
 
+# 12/23 夜の行の名前 → 一覧の名前（違うと詳しい説明が1件ページに出ない。見張り＝kanri/kakunin/na_chigai.py）
+NAME = {}
+# 夜の作り手の覚え書き（お客の文に出さない）
+OBOE = re.compile(r"既報別枠の補足。|演出時刻の補足。|不足の利用案内：|【夜 年越し】には別枠で既報。|学園クリスマスのプログラムとは別枠。")
+
+
+def hi(d):
+    """day の並べ方をそろえる（「1215 12:00」→「2026-12-15」）"""
+    m = re.match(r"(\d\d)(\d\d) ", d or "")
+    return f"2026-{m[1]}-{m[2]}" if m else d or ""
+
+
+def awase(rows, nm):
+    """一覧の名前・空白だけ違う前の名前にそろえる（同じ催しの説明が2つにならないように）"""
+    nm = NAME.get(nm, nm)
+    if nm in rows: return nm
+    k = re.sub(r"\s", "", nm)
+    return next((x for x in rows if re.sub(r"\s", "", x) == k), nm)
+
+
 def parse(line):
     f = line.strip().split("｜")
     if len(f) < 4 or not f[0].startswith("【夜 1件の中身】") or f[1] != "関西": return None
@@ -49,7 +69,8 @@ def parse(line):
     if not r: return None
     r["day"] = day
     if src: r["src"] = src[0].replace("\\", "")  # ドライブの写しの「\_」を戻す
-    return f[2].strip(), r
+    # 12/23 名前に見えない字（U+200B）や「\\!」が混ざった行は、一覧の名前と合わず詳しい説明が消えていた → ここで外す
+    return re.sub("[\u200b\u200c\u200d\ufeff\\\\]", "", f[2]).replace("&amp;", "&").strip(), r
 
 
 REG = "関西"
@@ -67,7 +88,12 @@ def main():
             if len(g) > 3 and g[0].startswith("【夜 1件の中身】") and g[1] == REG and not re.match(r"^\S{2,12}(市|区|町|村)$", g[2].strip()): bad.append(g[2])
             continue
         nm, r = p
-        if D["rows"].get(nm, {}).get("day", "") > r["day"]: continue
+        nm = awase(D["rows"], nm)
+        if r.get("note"): r["note"] = OBOE.sub("", r["note"])
+        o = D["rows"].get(nm, {})
+        # 12/23 毎時、前の報告も読み直すので、同じ日の行や、短い行で手の直し・詳しい説明を上書きしない
+        if o and (hi(o.get("day")) >= hi(r["day"]) or len(o.get("note", "")) > 1.5 * len(r.get("note", ""))): continue
+        if re.search("未確認|既報", nm): continue  # 名前に作り手の覚え書きがある行は載せない
         r = {**D["rows"].get(nm, {}), **r}  # 11/27 新しい行に無い欄（駐車場・注意など）は前の物を残す
         D["rows"][nm] = r; n += 1
     json.dump(D, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

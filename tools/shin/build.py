@@ -34,6 +34,19 @@ _PMF = os.path.join(R, 'tools/shin/photo_m.json')
 try: _PM = json.load(open(_PMF, encoding='utf-8'))
 except Exception: _PM = {}
 # 11/20 暗い昼の写真（木陰の寺など）を「夜の写真」と取り違えていた → 暗い所の割合・上の方（空）の暗さ・青空の割合も量る
+def _illumi_hoka(items, il, td):
+    """おでかけの一覧のうち題がイルミの物で、イルミの表（il）に無い物。同じ公式ページ、または年と飾りの言葉を取った名前が重なる物は同じと見る"""
+    import unicodedata as _ud
+    key = lambda t: re.sub(r"20\d\d|クリスマス|イルミネーション|ウィンター|ウインター|illuminations?|winter|[\W_]", "", _ud.normalize("NFKC", t).lower())
+    has = [(x["p"], key(x["t"]), x.get("u", "").rstrip("/")) for x in il]; out = []
+    for x in items:
+        if not re.search(r"イルミ|illumi", x["t"], re.I) or not x.get("s") or (x.get("e") or "") < td or x["t"].startswith("ROPPONGI HILLS CHRISTMAS 66"): continue  # 六本木は表に2行ある（66プラザ・毛利庭園）
+        k, u = key(x["t"]), x.get("u", "").rstrip("/")
+        if any(p == x["p"] and (u and u == b or k and k == a or min(len(k), len(a)) >= 3 and (k in a or a in k)) for p, a, b in has): continue
+        has.append((x["p"], k, u)); out.append(dict(x, k="light"))
+    return out
+
+
 def NIGHT(px):
     lum = [0.299*r + 0.587*g + 0.114*b for r, g, b in px]; top = lum[:64*12]
     return [round(sum(v < 35 for v in lum)/len(lum), 2), round(sum(v < 40 for v in top)/len(top), 2),
@@ -203,6 +216,17 @@ def odekake():
                 if re.search(pat.replace('\\/', '/'), txt, re.I if fl else 0): return k
         return 'spot'
     T = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
+    try: _MORET = {re.sub(r'\s', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'odekake_more.json'), encoding='utf-8'))['rows'].items()}
+    except Exception: _MORET = {}
+    def _ven(ven, vn):
+        """カードの場所の名前。vn は写真を探すための言い換え（橿原文化会館→大和八木駅）なので、会場の名前と別の物なら会場の方を出す"""
+        if not vn or not ven: return ven or vn
+        sq = lambda x: re.sub(r'\s', '', x)
+        if sq(vn) in sq(ven) or sq(ven) in sq(vn) or re.search(r'[。円]', ven) or len(ven) > 26: return vn
+        return ven
+    try: _KAIS = {re.sub(r'\s+', '', k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kaisaibi.json'), encoding='utf-8')).items()}
+    except Exception: _KAIS = {}
+    KYO = __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600))
     items, seen = [], set()
     for attrs, body in re.findall(r'<a class="card"([^>]*)>(.*?)</a>', src, re.S):
         a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
@@ -211,17 +235,19 @@ def odekake():
         u = html.unescape(a.get('href', ''))
         key = (t, a.get('data-s'))
         if not t or key in seen or not a.get('data-e'): continue
+        if KYU.mosu_sumi(t, KYO): continue   # 12/23 申し込みが終わった催しは一覧に並べない（1件ページは残す）
         seen.add(key)
         v = byn.get(norm(t)) or byu.get(u) or {}
         area, _, ven = m.partition('｜')
         it = {'t': t, 'u': u, 'p': a.get('data-pref', ''), 's': a.get('data-s', ''), 'e': a.get('data-e', ''),
-              'a': area.strip(), 'v': (v.get('vn') or ven).strip(), 'k': kind(t, m)}
+              'a': area.strip(), 'v': _ven(ven.strip(), (v.get('vn') or '').strip()), 'k': kind(t, m)}
         if a.get('data-tag') == '無料': it['f'] = 1
         # 11/24 休館日：曜日（data-days）・休む日（data-cl）・日付の文の「（11/16・11/24は休館）」→ shin.js の SHIN.shut で「きょうは休館」
         if a.get('data-days'): it['dy'] = a['data-days']
         _dl = T((re.search(r'class="d">(.*?)</div>', body, re.S) or [None, ''])[1])
         _y0 = int((it['s'] or it['e'])[:4]); _m0 = int((it['s'] or it['e'])[5:7])
         _cl = [c for c in (a.get('data-cl') or '').split(',') if c and c[0] in '+-'] + KYU.cl_from_text(_dl, lambda mo: _y0 + (1 if mo < _m0 else 0))
+        _cl += [c for c in KYU.hyou_cl(_KAIS.get(re.sub(r'\s+', '', t)), KYO, it['s'], it['e']) if '+' + c[1:] not in _cl and c not in _cl]
         if _cl: it['cl'] = ','.join(_cl)
         for k in ('hk', 'ds', 'h', 'cr', 'cu', 'im'):
             if v.get(k): it[k] = v[k]
@@ -237,6 +263,9 @@ def odekake():
         g = gn.get(norm(t)) or gn.get(norm(v.get('n', '')))
         if g and g[0] is not None:
             x, y = proj((g[1], g[0])); it['xy'] = [round(x, 2), round(y, 2)]
+        # 12/22 夜：カードの時間が古い短い形「10:00-20:00」のまま（ルーシー・リー展は土日祝18時まで・ドーンセンターは日曜17時まで）→ 曜日で違う物は確かめた時間の文を使う
+        _t = (_MORET.get(re.sub(r'\s', '', t)) or {}).get('time') or ''
+        if len(set(re.findall(r'\d{1,2}:\d{2}\s*[-〜~～]\s*\d{1,2}:\d{2}', _t))) > 1 and re.search(r'平日|土日|日祝|休日|[月火水木金土日][〜～][月火水木金土日]|[月火水木金土]曜', _t): it['h'] = _t
         items.append(it)
     print('odekake items', len(items), 'photos', sum('im' in i for i in items), 'map', sum('xy' in i for i in items))
     cfg = {'nav': [{'t': '開催中', 'ic': 'now', 'a': 'now'}, {'t': '今週末', 'ic': 'we', 'a': 'we'}, {'t': '地図', 'ic': 'map', 'a': 'map'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}],
@@ -302,6 +331,8 @@ def odekake():
         city, _, ven = m.partition('｜')
         _nd = [d for d in YAS.get(n, []) if d >= TD]
         il.append(fin({'t': n, 'u': url, 'p': p_, 's': s_, 'e': e_, 'a': city, 'v': ven, 'k': 'light', **({'f': 1} if free else {}), **({'nd': _nd} if _nd else {})}, n))
+    # 12/23 おでかけの方にだけ入っているイルミも一覧に載せる（関東 scripts/shin_kanto.py と同じ）
+    il += _illumi_hoka(items, il, TD)
     ky = []
     for row in KY:
         p_, n, m, s_, e_, od, hrs, fee, url = row[:9]
@@ -591,7 +622,7 @@ try:
     _kd = os.path.join(L, 'shin', 'kaiten'); _sh2.rmtree(_kd, ignore_errors=True); os.makedirs(_kd)
     _n = 0
     for _f in sorted(os.listdir(os.path.join(L, 'kaiten'))):
-        if not re.match(r'^\d{8}-[0-9a-f]+\.html$', _f): continue
+        if not re.match(r'^(?:\d{8}-[0-9a-f]+|kan-[a-z-]+)\.html$', _f): continue
         _p = os.path.join(L, 'kaiten', _f)
         if 'data-moved="1"' in open(_p, encoding='utf-8').read(): continue  # まとめた店の前のアドレス（案内だけ・tools/kaiten/build.py moved_pages）
         _d = _Y.shop(_p, [['関西おでかけリスト', '/odekake'], ['今から行ける所', '/ima'], ['関西のイルミネーション', '/illumination']])

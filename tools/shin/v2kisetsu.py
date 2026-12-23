@@ -73,6 +73,9 @@ def unsure(x):
     return bool(UNSURE.search(rw.get("期間", "") + "／" + rw.get("時間", "") + "／" + (x.get("hk") or "")))
 
 
+SHUKU = {"2027-01-01", "2027-01-11", "2027-02-11", "2027-02-23", "2027-03-21", "2027-03-22", "2027-04-29", "2027-05-03", "2027-05-04", "2027-05-05", "2027-07-19", "2027-08-11", "2027-09-20", "2027-09-23", "2027-10-11", "2027-11-03", "2027-11-23"}
+
+
 def is_open(x, day, ks, pr):
     if not pr or not (pr[0] <= day <= pr[1]): return False
     if pr[2] is not None and day not in pr[2]: return False
@@ -84,8 +87,10 @@ def is_open(x, day, ks, pr):
     if k.get("ima") is False: return False
     if "days" in k: return iso in k["days"]
     if k.get("from") and iso < k["from"] or k.get("to") and iso > k["to"]: return False
-    if "dow" in k and "土日" in k["dow"]: return day.weekday() >= 5
+    if iso in (k.get("yasumi") or []) or any(a <= iso <= b for a, b in (k.get("yasumi_kikan") or [])): return False
+    if "dow" in k: return "月火水木金土日"[day.weekday()] in k["dow"] or ("祝" in k["dow"] and iso in SHUKU)  # 12/22 祝日（1/1・1/11）と「木金土日祝」が休みと出ていた
     if "months" in k:
+        if str(day.month) not in k["months"] and (k.get("yasumi") or k.get("yasumi_kikan")): return True  # 12/22 休みの日だけが決まっている月（HIKARIUM の12月）が全部休みになっていた
         return day.day in (k["months"].get(str(day.month)) or [])
     if iso in (k.get("yasumi") or []): return False
     if any(a <= iso <= b for a, b in (k.get("yasumi_kikan") or [])): return False  # 12/18 東京メガイルミ 12/24〜1/1 の休業が「開く日」になっていた

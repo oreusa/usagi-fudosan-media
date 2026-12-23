@@ -1,16 +1,15 @@
 {
- "at": "2026-12-21T21:07:01+09:00",
- "error": [
-  {
-   "id": "6b26357ed0c4ec9f2a45978f",
-   "channelService": "youtube",
-   "dueAt": "2026-12-19T22:30:00.000Z",
-   "status": "error"
-  }
- ],
+ "at": "2026-12-23T16:07:09+09:00",
+ "error": [],
  "count": {
-  "scheduled": 0,
-  "sent": 36,
-  "error": 1
+  "scheduled": 4,
+  "sent": 30,
+  "error": 0
+ },
+ "kaisu": {
+  "calls": {
+   "2026-12-23": 33
+  },
+  "at": "2026-12-23T16:07:09+09:00"
  }
 }

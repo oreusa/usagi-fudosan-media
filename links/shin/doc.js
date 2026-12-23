@@ -22,5 +22,7 @@ var tq=$("#tq");if(tq){var TW=null,box=$("#tqo");
 if(D.js){try{(new Function(D.js))()}catch(e){}}
 /* 選んだ印が動く（chips の aria-pressed） */
 $$(".dc .dchs").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&!RM)b.animate([{transform:"scale(.96)"},{transform:"none"}],{duration:180})})});
+/* 12/22 夜の指摘：一覧で「今週末」などを選んで1件を見た後、「おでかけリストへ」で戻ると選んだ物が消えた → 来た一覧（選んだ形のアドレス）へ戻す */
+try{var rf=document.referrer&&new URL(document.referrer);if(rf&&rf.origin===location.origin&&rf.search)$$('.dc a.dlk[href^="/odekake"]').forEach(function(a){if(a.pathname===rf.pathname)a.href=rf.pathname+rf.search})}catch(e){}
 S_.ready();
 })();

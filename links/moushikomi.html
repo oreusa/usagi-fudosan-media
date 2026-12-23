@@ -209,6 +209,7 @@ var $=function(i){return document.getElementById(i)},hide=function(el){if(el)el.
 var nm=$("nm"),ln=lab(nm);if(ln)ln.innerHTML="お名前<em>必須・名字だけでOK</em>";nm.placeholder="例）山田";var kw=$("kw");if(kw)kw.open=false;
 ["kind","want"].forEach(function(n){var r=f.querySelector('input[name="'+n+'"]');if(r){var c=r.closest(".ch");hide(c);hide(lab(c));}});
 var W=P.get("want")||"",kt=/片付け/.test(W)?"片付け":(/解体/.test(W)||!W)?"解体":"査定";/* 12/14 夜（Astra）査定14例：?want=査定してほしい が「解体費用」と出ていた */var KH={"片付け":["片付け・遺品整理の概算を聞く","片付け・遺品整理の見積り","例）3LDKの一戸建て。家具と家電が残っています。2階にも荷物があります"],"解体":["解体費用の概算を聞く","解体費用の見積り","例）木造2階建て、30坪くらい。前の道に車が入れます"],"査定":["売ったらいくらか、査定を聞く",W.replace(/[<>&"]/g,""),"例）築30年くらいの木造2階建て。土地は30坪ほど。いまは空き家です"]}[kt];
+if(kt==="解体"||kt==="片付け"){/* 12/23 夜の指摘 C-5：解体・片付けで来た人に「なるべく高く」「査定をご希望の方」が出て、売る用紙に見えた → 売る時だけの欄を隠す */if(!/査定|売|相続/.test(W)){var ad=lab($("k_ad"));if(ad)ad.innerHTML="くわしい住所（町名・番地）<em>任意</em>";["k_pr","k_age"].forEach(function(n){var r=f.querySelector('input[name="'+n+'"]');if(r){var c=r.closest(".ch");hide(c);hide(lab(c));}});}}
 var h=document.querySelector(".s3h h1"),l=document.querySelector(".s3l"),m=document.querySelector(".s3m");
 if(h)h.textContent=KH[0];/* 12/13 夜（Astra）実操作：片付けと解体が同じ見出し・用件が見えない → 見出しと「ご用件」を分ける */try{var yk=document.createElement("p");yk.className="lyk";yk.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#F4EFE9;font-size:14px;color:#231E1B";yk.innerHTML="ご用件：<b>"+KH[1]+"</b>";f.insertBefore(yk,f.firstElementChild);}catch(e){}document.title=(kt==="査定"?"査定を聞く":kt+"の費用を聞く")+"｜TOWN NOTE";
 if(l)l.innerHTML="必須は3つだけ（場所・お名前・メールか電話）。お名前は名字だけで大丈夫です。<br><small style=\"font-size:12.5px;color:#857A70\">関西（大阪・京都・兵庫・奈良・滋賀・和歌山）のお家が対象です。</small>";
@@ -217,7 +218,7 @@ if(m)m.innerHTML="<b style=\"display:block;font-size:13.5px;color:#231E1B\">お�
 var pl=$("pl"),tx=$("tx"),em=$("em"),tl=$("tl"),first=f.firstElementChild;
 [lab(pl),pl,lab(tx),tx].forEach(function(el){if(el)f.insertBefore(el,first);});
 var lt=lab(tx);if(lt)lt.innerHTML="聞きたいこと<em>任意・ひとことでOK</em>";tx.placeholder=KH[2];tx.style.minHeight="88px";
-var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value="目安で見た内容："+memo+"\n";
+var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value=(/。$/.test(memo)?"":"目安で見た内容：")+memo+"\n";
 var le=lab(em);if(le)le.innerHTML="メールアドレス<em>メールか電話、どちらか1つ必須</em>";
 var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>メールか電話、どちらか1つ必須</em>";
 var tt=$("ttw");

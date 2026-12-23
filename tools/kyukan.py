@@ -6,7 +6,7 @@
   cl  = "-2026-11-24,+2026-11-23"  休む日（-）・開く日（+）を1日ずつ
   dline = カードの日付の文。「（11/16・11/24は休館）」「（11/16・11/24は休み）」も休む日として読む
 shin.js の SHIN.shut と同じ答えを返す。"""
-import re, datetime
+import datetime, json, os, re
 
 # 日本の祝日（振替休日を含む）。shin.js の HOL と同じ
 HOL = {"2026-11-03", "2026-11-23", "2027-01-01", "2027-01-11", "2027-02-11", "2027-02-23", "2027-03-21", "2027-03-22",
@@ -54,3 +54,101 @@ def shut(dy, cl, day, extra_cl=()):
             if str(wd(p)) not in days: return "祝日の翌日で休館"
             p -= datetime.timedelta(days=1)
     return ""
+
+
+def hyou(r, day):
+    """開催日の表（kaisaibi.json の1件）で day に開いているか。True/False。表で決まらない時は None"""
+    day = _d(day); t = day.isoformat()
+    if not r: return None
+    if t in (r.get("yasumi") or []): return False
+    if any(a <= t <= b for a, b in (r.get("yasumi_kikan") or [])): return False
+    if r.get("days"): return t in r["days"]
+    if r.get("from") and t < r["from"] or r.get("to") and t > r["to"]: return False
+    if r.get("months"):
+        m = r["months"].get(str(day.month))
+        if m is None: return True if r.get("yasumi") or r.get("yasumi_kikan") else None  # 表に無い月＝休みの日だけが決まっている月（HIKARIUM の12月）
+        return day.day in m
+    if r.get("dow"): return "月火水木金土日"[day.weekday()] in r["dow"] or ("祝" in r["dow"] and t in HOL)
+    return True if r.get("yasumi") or r.get("yasumi_kikan") else None
+
+
+def tsugi(r, today, en):
+    """12/22 開いていない日に1件ページが「開催中・あと◯日」と出していた → きょう休みなら、次に開く日（無ければ ''）。きょう開いている・分からない時は None"""
+    if hyou(r, today) is not False: return None
+    d = _d(today); en = _d(en)
+    while d < en:
+        d += datetime.timedelta(days=1)
+        if hyou(r, d): return d
+    return ""
+def hyou_cl(r, today, st, en, hi=21):
+    """12/23 開催日の表の休みが一覧に届かず、土日とも休みの催し（姫路の有本芳水展 12/26・27）が「今週末」に出ていた
+    → きょうから hi 日の休む日を、一覧の cl（"-2026-12-26"）の形で返す。"""
+    if not isinstance(r, dict): return []
+    a, b = _d(today), min(_d(en), _d(today) + datetime.timedelta(days=hi)); o = []
+    while a <= b:
+        if a.isoformat() >= (st or "") and hyou(r, a) is False: o.append("-" + a.isoformat())
+        a += datetime.timedelta(days=1)
+    return o
+def yasumi_bun(r, today, st, en):
+    """12/23 休みの日を表に持っているのに1件ページに書いていなかった（46枚。テート美術館 ターナー展の年末の休みなど）→「月曜（1/11は開く）、12/28〜1/4」の1行にする。
+    開く日の方が少ない催し・これからの休みが無い催しは ""。"""
+    if not isinstance(r, dict) or r.get("days") or r.get("dow"): return ""
+    a, b = max(_d(today), _d(st) if st else _d(today)), _d(en); one = datetime.timedelta(days=1)
+    zen = [a + one * i for i in range((b - a).days + 1)]
+    iso = set(r.get("yasumi") or []); kk = r.get("yasumi_kikan") or []
+    off = [d for d in zen if d.isoformat() in iso or any(x <= d.isoformat() <= y for x, y in kk)]
+    if not off or len(off) * 2 > len(zen): return ""
+    shu, ake = [], []
+    for w in range(7):
+        al = [d for d in zen if d.weekday() == w]; op = [d for d in al if d not in off]
+        if len(al) - len(op) >= 3 and len(op) <= 4 and len(op) * 3 <= len(al): shu.append(w); ake += op
+    nokori = [d for d in off if d.weekday() not in shu]
+    g = []
+    for d in sorted(nokori):
+        if g and d - g[-1][1] == one: g[-1][1] = d
+        else: g.append([d, d])
+    for x in g:   # 年末年始のような続いた休みは、両はしの曜日の休みも入れて書く（「12/29〜1/3」ではなく「12/28〜1/4」）
+        if x[1] - x[0] >= one * 2:
+            while x[0] - one in off: x[0] -= one
+            while x[1] + one in off: x[1] += one
+    for i in range(len(g) - 1, 0, -1):
+        if g[i][0] <= g[i - 1][1] + one: g[i - 1][1] = max(g[i][1], g[i - 1][1]); del g[i]
+    md = lambda d: f"{d.month}/{d.day}"
+    nado = len(g) > 6; g = g[:4] if nado else g
+    o = []
+    if shu: o.append("・".join("月火水木金土日"[w] for w in shu) + "曜" + (f"（{'・'.join(md(d) for d in sorted(ake))}は開く）" if ake else ""))
+    o += [md(x) if x == y else f"{md(x)}{'・' if y - x == one else '〜'}{md(y)}" for x, y in g]
+    # 表にあるのが近い日だけの長い催しは、それで全部とは書かない
+    return "、".join(o) + ("など（くわしくは公式で）" if nado else "（ほかの休みは公式で）" if not shu and b - off[-1] > one * 60 else "")
+
+
+def _shimekiri():
+    """申し込みの締め切りの表（関西 tools/shimekiri.json・関東 data/shimekiri.json）。{催しの名前: "2027-01-15"／"済"＝埋まった／""＝締め切りは一部だけの話}
+    kaisaibi.json とは分ける：あちらは名前があるだけで「開く日だけの催し」と読む所がある"""
+    global _SK
+    if _SK is None:
+        _SK = {}; h = os.path.dirname(os.path.abspath(__file__))
+        for f in (os.path.join(h, "shimekiri.json"), os.path.join(h, "..", "data", "shimekiri.json")):
+            if os.path.exists(f):
+                with open(f, encoding="utf-8") as fp: _SK = {re.sub(r"\s+", "", k): v for k, v in json.load(fp).items()}
+                break
+    return _SK
+
+
+_SK = None
+
+
+def mosu_sumi(name, today):
+    """12/23 申し込みが要る催しの受付が終わったか。終わった催しは一覧に並べない"""
+    m = _shimekiri().get(re.sub(r"\s+", "", name or ""))
+    return bool(m) and (m == "済" or _d(m) < _d(today))
+
+
+def mosu_bun(name, today):
+    """1件ページの「申し込み」の欄の文。締め切りの無い催しは "" """
+    m = _shimekiri().get(re.sub(r"\s+", "", name or ""))
+    if not m: return ""
+    if m == "済": return "受付は終わりました"
+    d = _d(m)
+    if mosu_sumi(name, today): return f"受付は{d.month}月{d.day}日で終わりました"
+    return f"{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）まで"

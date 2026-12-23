@@ -11,12 +11,16 @@
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+if __name__ == "__main__":  # 予約の前に main の最新を取り込む（二重の起動の時、前の回の記録を見るため）
+    from saishin import saishin
+    saishin()
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate  # noqa: E402
@@ -33,6 +37,39 @@ POSTS = """query($o: OrganizationId!, $ch: [ChannelId!], $s: DateTime, $e: DateT
         dueAt: {start: $s, end: $e}}}) { edges { node { id channelService dueAt status } } } }"""
 
 
+KAISU = os.path.join(ROOT, "state", "buffer_after.json")
+
+
+def kaisu(headers=None):
+    """12/22：Buffer の30日の残り（3000回）を毎回 state/buffer_after.json の kaisu に残す。
+    残りが198まで減るまで気づかなかった（関東は scripts/lib.py で前から残している）。今の残りを返す（分からない時は None）"""
+    d = load(KAISU, {})
+    k = d.setdefault("kaisu", {})
+    if headers is not None:
+        day = datetime.now(JST).strftime("%Y-%m-%d")
+        c = k.setdefault("calls", {})
+        c[day] = c.get(day, 0) + 1
+        k["calls"] = dict(sorted(c.items())[-35:])
+        k["at"] = datetime.now(JST).isoformat(timespec="seconds")
+        n = nokori_of({a: b for a, b in headers.items() if "limit" in a.lower()})
+        if n is not None:
+            k["left"] = n
+        os.makedirs(os.path.dirname(KAISU), exist_ok=True)
+        json.dump(d, open(KAISU, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return k.get("left")
+
+
+def nokori_of(headers):
+    """答えの見出しから30日の枠の残りを読む（RateLimit の名前に 30d / 30-day / 2592000 が入る物。無ければ None）"""
+    for a, b in headers.items():
+        for part in str(b).split(","):
+            if re.search(r"30[-_ ]?d|month|w=2592000", part + a, re.I):
+                m = re.search(r"(?:^|[;\s])(?:r|remaining)=(\d+)", part)
+                if m:
+                    return int(m.group(1))
+    return None
+
+
 def gql(query, variables):
     key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     body = json.dumps({"query": query, "variables": variables}).encode()
@@ -43,10 +80,16 @@ def gql(query, variables):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.loads(r.read().decode())
+                try:
+                    kaisu(dict(r.headers))
+                except Exception as e:
+                    print(f"回数の記録ができない：{e}")
             if data.get("errors"):
                 raise RuntimeError("Buffer: " + "; ".join(e.get("message", "") for e in data["errors"])[:300])
             return data["data"]
         except (urllib.error.URLError, TimeoutError) as e:
+            if isinstance(e, urllib.error.HTTPError) and 400 <= e.code < 500:  # 上限・鍵・中身の誤りはすぐ聞き直しても同じ（回数だけ減る）
+                raise RuntimeError(f"Buffer {e.code}：{e.read().decode(errors='ignore')[:200]}")
             last = e
             time.sleep(2 ** (i + 1))
     raise RuntimeError(f"Buffer に届かない：{last}")
@@ -119,6 +162,12 @@ def book_day(d, now):
         if not (now + timedelta(minutes=5) < due <= now + timedelta(minutes=CFG.get("lead_min", 720))):
             continue
         due_utc = due.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        # 12/22 回数の節約：同じ枠の失敗は6回まで（直らない誤りを出る時刻まで聞き続けない。文や絵を直すと digest が変わり、また試す）
+        old = booked.get(slot) or {}
+        tries = old.get("tries", 0) if old.get("digest") == g["digest"] else 0
+        if tries >= 6:
+            print(f"!! 予約を6回失敗した枠 {d} {slot}：{old.get('error', '')[:120]}")
+            continue
         rec = {"time": dr["time"], "digest": g["digest"], "at": now.isoformat(timespec="seconds")}
         key = due_utc[:16]
         try:
@@ -139,6 +188,7 @@ def book_day(d, now):
             elif g.get("x") and xs:
                 rec["twitter"] = create("twitter", xs, due_utc, image=dr.get("image_url"), alt=dr.get("image_alt"))["id"]
         except Exception as e:
+            rec["tries"] = tries + 1
             rec["error"] = str(e)[:300]  # 次の回（30分後）にもう一度試す。「もうある」で二重にはならない
         booked[slot] = rec
         print(f"予約 {d} {slot} {dr['time']}：{rec}")
@@ -250,9 +300,14 @@ def after(now):
     """きのう〜あすの予約が出たか・失敗したかを書く（失敗は見回りが朝いちばん上に出す）"""
     if not os.environ.get("BUFFER_API_KEY"):
         return
-    # 12/19 回数の節約：出たかの確かめは3時間に1回（0・3・6…時の前半の回）
-    if now.hour % 3 or now.minute >= 30:
-        return
+    # 回数の節約：出たかの確かめは前の確かめから11時間あける（12/19 は3時間ごと→12/22 1日2回）。残りが250を切ったら1日1回
+    old = load(KAISU, {})
+    left = kaisu()
+    try:
+        if now - datetime.fromisoformat(old["at"]) < timedelta(hours=20 if left is not None and left < 250 else 11):
+            return
+    except (KeyError, ValueError):
+        pass
     s = (now - timedelta(days=1)).replace(hour=0, minute=0).astimezone(timezone.utc)
     e = (now + timedelta(days=1)).replace(hour=23, minute=59).astimezone(timezone.utc)
     z = lambda t: t.isoformat().replace("+00:00", "Z")
@@ -260,8 +315,9 @@ def after(now):
     rows = [x["node"] for x in d["posts"]["edges"] or []]
     out = {"at": now.isoformat(timespec="seconds"), "error": [r for r in rows if r["status"] == "error"],
            "count": {k: sum(r["status"] == k for r in rows) for k in ("scheduled", "sent", "error")}}
+    out["kaisu"] = load(KAISU, {}).get("kaisu", {})
     os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
-    json.dump(out, open(os.path.join(ROOT, "state", "buffer_after.json"), "w", encoding="utf-8"),
+    json.dump(out, open(KAISU, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"Buffer：{out['count']}")
 

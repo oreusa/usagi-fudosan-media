@@ -16,7 +16,7 @@ def _kw(x):
     w = x.get("w")
     if w != "soon" or "日は未発表" in (x.get("d") or ""):
         return w
-    s8 = str(x.get("id") or "")[:8]
+    s8 = str(x.get("dd") or x.get("id") or "")[:8]  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
     if not s8.isdigit():
         return w
     today = (_d.datetime.utcnow() + _d.timedelta(hours=9)).strftime("%Y%m%d")
@@ -59,6 +59,18 @@ def kaisai(x, TD):
             return ('土' in r['dow'] and w == 5) or ('日' in r['dow'] and w == 6) or ('祝' in r['dow'] and TD in HOLI) or any(c in r['dow'] for c in '月火水木金'[w:w+1])
         return False
     return None
+
+def shimari(t, _R={}):
+    """いまから行ける用：開く時刻が分からなくても「〜17:00（最終入場 16:30）」と公式の欄にあれば最終入場の時刻を返す。
+    曜日や日で変わると書いてある物（最終が2回以上・金曜・土曜など）は毎日同じと言えないので返さない"""
+    if not _R:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.', 'odekake_more.json')
+        for k, v in json.load(open(p, encoding='utf-8'))['rows'].items():
+            if isinstance(v, dict): _R[re.sub(r'[\s\u200b\u2060]+', '', k)] = str(v.get('time') or '')
+    s = _R.get(re.sub(r'[\s\u200b\u2060]+', '', t), '')
+    m = re.match(r'(?:\d{1,2}:\d\d)?〜\d{1,2}:\d\d（最終入場 ?(\d{1,2}:\d\d)）(.*)', s)
+    if not m or re.search(r'最終|[金土]曜?(?:は|日|\d)|夜間|延長|\d{1,2}:\d\d|カレンダー', m.group(2)): return None
+    return m.group(1)
 
 def tobi(x, TD):
     """飛び飛びの開催日が書いてあれば、TD（YYYY-MM-DD）がその日か。書いていなければ None"""
@@ -276,6 +288,10 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             if k in seen or (k2[0] and k2 in seen): continue
             seen.add(k); seen.add(k2)
             it = dict(x); it['ll'] = [round(36 - x['xy'][1] / 100, 4), round(x['xy'][0] / 82.2 + 134, 4)]
+            _tm = (datetime.date.fromisoformat(TD) + datetime.timedelta(days=1)).isoformat()
+            if tobi(x, _tm) is False: it['no'] = [_tm]  # 12/22 21時からは「あした開いている所」になる → あした休みの所を list.js が外す
+            c = shimari(x['t'])
+            if c and not it.get('h'): it['c'] = c
             im.append(it)
     ode('ima', '/ima', 'いまから行ける関西のおでかけ｜近い順・きょう開いている所｜TOWN NOTE',
         'いる場所といまの時刻から、きょう開いている関西のおでかけを近い順に並べます。30分・1時間・1時間半で行ける所がすぐ分かります。',
@@ -321,6 +337,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
               'rows': [r for r in [['日', f"{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）{lab}" + (f"〜{x['end']}" if x.get('end') else '')], ['場所', x.get('pl') or x['p']], ['時間', x.get('tm') or '']] if r[1]],
               'mq': (x.get('pl') or '') + ' ' + x['n'], 'big': ('あと' + str((d - datetime.date.today()).days) + '日で' + lab if d.isoformat() > TD else ('きょう' + lab if d.isoformat() == TD else ''))}
         if it['id'] in sp: it['sp'] = '/kaiten/' + it['id']
+        if it['id'][:8] != d.strftime('%Y%m%d'): it['dd'] = d.strftime('%Y%m%d')  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
         # 11/23 夜の見回り：日がまだ発表されていない店（fuzzy＝「2027年3月」）が日付の欄で 3/1 になっていた → 「3月予定（日は未発表）」と書く。期間限定の終わりも「〜12/13」の形に
         if x.get("fuzzy"):
             fz = x["fuzzy"]; it["d"] = re.sub(r"^\d{4}年", "", fz) + "予定（日は未発表）・" + lab; it["big"] = ""
@@ -333,6 +350,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         if og.get('img'):
             it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
+        if it.get('dd') and re.search(r'\d月\d+日', intro) and f'{d.month}月{d.day}日' not in intro: intro = ''  # 12/22 変わる前の日付の発表文（みつぼしや 12月23日オープン）は出さない
         if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
         kt.append(it)
     # 12/4 同じ日・同じ店名（公式と PR TIMES の両方から入った物）は1つに。画面（list.js）だけで消していたので、上の件数・タブ・下の一覧の数が合わなかった
@@ -341,7 +359,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         return re.sub(r'店$', '', re.sub(r'[\s・]', '', _u.normalize('NFKC', str(t or '')))).lower()
     _seen, _out = {}, []
     for _x in kt:
-        _k = (str(_x.get('id', ''))[:8], _x['w'], _nm(_x['t']))
+        _k = (str(_x.get('dd') or _x.get('id', ''))[:8], _x['w'], _nm(_x['t']))
         _o = _seen.get(_k)
         if not _o: _seen[_k] = _x; _out.append(_x); continue
         if not _o.get('im') and _x.get('im'): _o.update({k: _x[k] for k in ('im', 'cr', 'cu', 'th') if k in _x})
@@ -364,8 +382,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     # 12/5 今週オープンのお店（きょうから7日・週ごとの1ページ）：「今週 オープン 大阪」で探す人へ。3店より少ない週は作らない
     try:
         _t0 = datetime.date.today(); _t1 = _t0 + datetime.timedelta(days=6)
-        kw = [x for x in kt if x['w'] == 'soon' and re.match(r'\d{8}', str(x.get('id', ''))) and _t0.strftime('%Y%m%d') <= str(x['id'])[:8] <= _t1.strftime('%Y%m%d')]
-        kw.sort(key=lambda x: str(x['id'])[:8])
+        kw = [x for x in kt if x['w'] == 'soon' and re.match(r'\d{8}', str(x.get('id', ''))) and _t0.strftime('%Y%m%d') <= str(x.get('dd') or x['id'])[:8] <= _t1.strftime('%Y%m%d')]
+        kw.sort(key=lambda x: str(x.get('dd') or x['id'])[:8])
         if len(kw) >= 3:
             _r = f"{_t0.month}/{_t0.day}〜{_t1.month}/{_t1.day}"
             c = copy.deepcopy(cfg)

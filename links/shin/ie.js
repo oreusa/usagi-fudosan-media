@@ -64,9 +64,9 @@ S_.counts(S_.main);
 
 /* 探す（ひらがなでも） */
 var q=$("#q"),sug=$("#sug");
-q.addEventListener("input",function(){/* 12/17 夜 C-23：「大阪府池田市」が見つからない → 頭の都道府県は外し、その府県の中だけで探す */var raw=q.value.trim(),pm=raw.match(/^(東京都|北海道|大阪府|京都府|.{2,3}?県)(?=.)/),pf=pm?pm[1].replace(/[都府県]$/,""):"";if(pm)raw=raw.slice(pm[0].length);var v=kana(raw);if(!v){sug.innerHTML="";sug.classList.remove("op");return}
-  var L=TW.filter(function(t){return (!pf||String(t.p||"").indexOf(pf)>=0)&&(kana(t.n).indexOf(v)>=0||kana(t.k).indexOf(v)>=0)}).slice(0,8);
-  sug.innerHTML=L.length?L.map(function(t){return '<button data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+t.p+'</small><span>'+pct(t.r8)+'</span></button>'}).join(""):'<p>見つかりません。市や区の名前で探してください</p>';sug.classList.add("op")});
+q.addEventListener("input",function(){/* 12/17 夜 C-23：「大阪府池田市」が見つからない → 頭の都道府県は外し、その府県の中だけで探す */var raw=q.value.trim(),pm=raw.match(/^(東京都|北海道|大阪府|京都府|.{2,3}?県)(?=.)/),pf=pm?pm[1].replace(/[都府県]$/,""):"";if(pm)raw=raw.slice(pm[0].length);else{/* 「東京 世田谷区」のように都府県のあとを空けた書き方 */var sp=raw.match(/^(\S{2,3})[\s\u3000]+(?=\S)/);if(sp&&TW.some(function(t){return t.p===sp[1]})){pf=sp[1];raw=raw.slice(sp[0].length)}}raw=raw.replace(/[\s\u3000]+/g,"");var v=kana(raw);if(!v){sug.innerHTML="";sug.classList.remove("op");return}
+  var L=TW.filter(function(t){return (!pf||String(t.p||"").indexOf(pf)>=0)&&(kana(t.n).indexOf(v)>=0||kana(t.k).indexOf(v)>=0)}).sort(function(a,b){return S.p?(b.p===S.p)-(a.p===S.p):0}).slice(0,20);
+  sug.innerHTML=L.length?L.map(function(t){return '<button data-id="'+t.id+'"><b>'+esc(t.n)+'</b><small>'+t.p+'</small><span>'+(S.o==="m"&&t.m?'マンション '+man(t.m[1])+'円':S.o==="h"&&t.h?'一戸建て '+man(t.h[1])+'円':'地価 '+pct(t.r8))+'</span></button>'}).join(""):'<p>見つかりません。市や区の名前で探してください</p>';sug.classList.add("op")});
 [].forEach.call(document.querySelectorAll(".door [data-door]"),function(a){a.addEventListener("click",function(e){e.preventDefault();var top=$("#sent").getBoundingClientRect().top+scrollY-60;scrollTo({top:top,behavior:"smooth"})})});
 if(Q.get("q")){q.value=Q.get("q");q.dispatchEvent(new Event("input"))}
 sug.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;q.blur();sug.classList.remove("op");openTown(BY[b.dataset.id])});
@@ -134,7 +134,7 @@ function mapPaint(){if(!MP)return;var f=SORT[S.o]||SORT.up,sc=scaleOf(S.o),top={
   $("#mlg").innerHTML=(dv?'<span class="ng"><i style="background:#'+c[2]+'"></i>下がった</span>':'')+'<span class="gl"><small>'+(dv?"少し上がった":"安い")+'</small><i style="background:linear-gradient(90deg,#'+c[0]+',#'+c[1]+')"></i><small>'+(dv?"大きく上がった":"高い")+'</small></span><span class="hi5"><i></i>上位5つ</span>';
   size()}
 function nxGo(anim){var f=SORT[S.o]||SORT.up,L=TW.filter(function(t){return (!S.p||t.p===S.p)&&f[1](t)!=null}).sort(function(a,b){return f[1](b)-f[1](a)}),sc=scaleOf(S.o);
-  $("#ch").innerHTML=esc(S.p||RN)+" <b data-n='"+L.length+"'>"+L.length+"</b>の街";$("#cs").textContent=f[0];
+  $("#ch").innerHTML=esc(S.p||RN)+" <b data-n='"+L.length+"'>"+L.length+"</b>の街";var nn=TW.filter(function(t){return !S.p||t.p===S.p}).length-L.length;$("#cs").textContent=f[0]+(nn>0?"・この数字がない街 "+nn+"は出していません":"");
   $$("#mt button").forEach(function(b){b.classList.toggle("on",b.dataset.o===S.o);b.setAttribute("aria-selected",b.dataset.o===S.o)});
   $("#rk").innerHTML=L.slice(0,S.n).map(function(t,i){var v=f[1](t),sub=S.o==="up"?(t.m?"マンション "+man(t.m[1])+"円":t.pop?"人口 "+cm(t.pop[0])+"人":""):("地価 "+pct(t.r8));
     return '<li><button data-id="'+t.id+'"><em>'+(i+1)+'</em><i class="nxd" style="background:'+col(sc(t))+'"></i><span class="tn"><b>'+esc(t.n)+'</b><small>'+esc(t.p)+(sub?'・'+sub:'')+'</small></span><strong class="'+(S.o==="up"||S.o==="pop"?(v>=0?"up":"dn"):"")+'">'+f[2](t)+'</strong></button></li>'}).join("");

@@ -44,6 +44,10 @@ def area(city):
 
 
 def hours(t, alt=""):
+    # 12/22 夜の「使いにくい」：平日と土日祝で開く時間が違う会場（ビバスクエア京都）の、平日の時間だけを一覧に出していた → 曜日で違う時は言い方ごと出す
+    if re.search(r"平日", t) and re.search(r"土|日祝|休日", t) and len(set(re.findall(r"\d{1,2}:\d\d\s*〜\s*\d{1,2}:\d\d", t))) > 1:
+        c = re.sub(r"（[^）]*）", "", t).split("。")[0].strip()
+        return c if len(c) <= 60 else ""
     m = re.search(r"(日没後?|\d{1,2}:\d\d)(?:ごろ)?〜(\d{1,2}:\d\d)", t)
     if m: return f"{'17:00' if m.group(1).startswith('日没') else m.group(1)}-{m.group(2)}"
     m = re.search(r"(\d{1,2})時(半)?〜(\d{1,2})時(半)?", alt)

@@ -17,12 +17,12 @@ if(D.items.some(function(x){return x.bgs}))document.head.insertAdjacentHTML("bef
 var BYI={};IT.forEach(function(x){BYI[x.i]=x});
 /* 12/2 owner「開店閉店まえとかわってない」：開店閉店は「2週間の日にちの帯」「話題の初出店」「日ごとの束」の形。日が過ぎた「これから」は「開いた」へ */
 var KT=PG.id==="kaiten",KT0=Date.parse(TD+"T00:00:00Z"),KWD="日月火水木金土";
-if(KT){IT.forEach(function(x){var s=(x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
+if(KT){IT.forEach(function(x){var s=(x.dd||x.id||"").slice(0,8);x._t=/^\d{8}$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)):KT0;x._n=Math.round((x._t-KT0)/864e5);x._fz=/日は未発表/.test(x.d||"")?1:0;if(x.w==="soon"&&!x._fz&&x._n<0)x.w="done";
     /* 板の大きな字は作った日の数で古くなる→開いた日に数え直す */var lb=((x.d||"").match(/(開店|期間限定|閉店)$/)||[])[1]||"",n=x._n;if(!x._fz)x.big=lb==="閉店"?(n>0?"あと"+n+"日で閉店":n===0?"きょう閉店":"閉店しました"):lb==="期間限定"?(n>0?"あと"+n+"日で始まる（期間限定）":n===0?"きょうから（期間限定）":"開催中（期間限定）"):(n>0?"あと"+n+"日で開店":n===0?"きょう開店":(-n)+"日前に開店")});
   if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}
 /* 12/4 owner「開店閉店もお洒落に・なんだこれ」：同じ日・同じ店が2つの発表（公式とプレスリリース）から2回出ていた（関西16件）→ 名前の「店」・空白・全角半角をそろえて1つに（写真がある方を残す） */
 if(KT){(function(){var seen={},out=[];function nm(t){t=String(t||"");try{t=t.normalize("NFKC")}catch(e){}return t.replace(/[\s・]/g,"").replace(/店$/,"").toLowerCase()}
-  IT.forEach(function(x){var k=(x.id||"").slice(0,8)+"|"+x.w+"|"+nm(x.t),o=seen[k];if(!o){seen[k]=x;out.push(x);return}if(!o.im&&x.im){o.im=x.im;o.cr=x.cr;o.cu=x.cu;o.th=x.th}if((x.hk||"").length>(o.hk||"").length&&!/^同じ日に/.test(x.hk||""))o.hk=x.hk});
+  IT.forEach(function(x){var k=(x.dd||x.id||"").slice(0,8)+"|"+x.w+"|"+nm(x.t),o=seen[k];if(!o){seen[k]=x;out.push(x);return}if(!o.im&&x.im){o.im=x.im;o.cr=x.cr;o.cu=x.cu;o.th=x.th}if((x.hk||"").length>(o.hk||"").length&&!/^同じ日に/.test(x.hk||""))o.hk=x.hk});
   if(out.length<IT.length){IT=out;BYI={};IT.forEach(function(x){BYI[x.i]=x});if(PG.tabs)PG.tabs.forEach(function(t){t[1]=t[1].replace(/\s\d+$/,"")+" "+IT.filter(function(x){return x.w===t[0]}).length})}})()}
 /* 12/4 新しい形（?nx=1）：頭文字の四角をやめ、写真が無いお店は種類の絵。同じ日に同じチェーンが何店も開く時は1行にまとめる（押すと全部） */
 var NX=KT&&(function(pg){var on=false;try{var m=location.search.match(/[?&]nx=([01])/);if(m)localStorage.setItem("tn_nx",m[1]);on=localStorage.getItem("tn_nx")!=="0"}catch(e){on=!/[?&]nx=0/.test(location.search)}
@@ -68,6 +68,7 @@ try{var so=JSON.parse(localStorage.getItem("ls_org")||"null");if(so&&so.length==
 /* 12/21 C-3：送った先で出発の所が消えた → ?o=駅 */if(Q.get("o")){var qo=ORG.filter(function(o){return o[0]===Q.get("o")})[0];if(qo)S.o=qo}if(!S.o)S.o=ORG[0];/* 12/21 夜 UIUX C-2：街の札を押しても検索窓に入るだけで一覧は絞れていなかった → ?m=街 で本当に絞る */if(KT){S.c=(Q.get("m")||"").normalize("NFKC");S.m=0}
 function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
 function mins(k){return Math.round((k*1.3/38*60+12)/5)*5}
+function LATE(x){var n=new Date(Date.now()+9*36e5),t=n.getUTCHours()*60+n.getUTCMinutes();if(t<360||t>=1260)return false;var q=/^(\d{1,2}):(\d\d)$/.exec(x.c||"");if(q)return t+x.mn>+q[1]*60+ +q[2];var m=/^(\d{1,2}):(\d\d)\s*[-〜~]\s*(\d{1,2}):(\d\d)/.exec(x.h||"");if(!m)return false;var c=+m[3]*60+ +m[4];return c>+m[1]*60+ +m[2]&&t+x.mn>c-(x.k==="light"?10:30)}
 function near(){IT.forEach(function(x){if(x.ll){x.km=km(S.o[1],S.o[2],x.ll[0],x.ll[1]);x.mn=mins(x.km)}else{x.km=null;x.mn=null}})}
 function sunset(){var d=dd(TD),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),la=S.o[1]*Math.PI/180,lo=S.o[2],
   de=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+n)/365),ha=Math.acos((Math.sin(-0.833*Math.PI/180)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)))*180/Math.PI,
@@ -76,11 +77,12 @@ function sunset(){var d=dd(TD),n=Math.round((d-Date.UTC(d.getUTCFullYear(),0,0))
 /* 12/5 雨の日でも行ける（屋根の下の所だけ）：美術館・博物館・水族館・ホールなど。紅葉・花・外の光は入れない */
 function AME(x){return x.k!=="koyo"&&x.k!=="flower"&&x.k!=="light"&&/美術館|博物館|水族館|ミュージアム|科学館|プラネタリウム|館内|ホール|ドーム|屋内|室内|ギャラリー|記念館|資料館|文学館/.test((x.v||"")+" "+(x.t||""))}
 function LITE(x){try{var ss=sunset().split(":"),n=new Date(Date.now()+9*36e5),now=n.getUTCHours()*60+n.getUTCMinutes()+(x.mn||0);return now>=(+ss[0]*60+ +ss[1])-90}catch(e){return true}}
+function NTD(){var n=new Date(Date.now()+9*36e5);if(n.getUTCHours()>=21)n=new Date(+n+864e5);return n.toISOString().slice(0,10)}
 function pick(){var L=IT.filter(function(x){
   if(S.p&&x.p!==S.p)return false;if(S.k&&x.k!==S.k&&!(x.ks&&x.ks.indexOf(S.k)>=0)&&!(S.k==="_fav"&&FAV[x.id||x.t])&&!(S.k==="_ame"&&AME(x)))return false;
   if(S.w&&PG.tabs){var tb=PG.tabs.filter(function(t){return t[0]===S.w})[0];if(tb&&tb[2]&&x[tb[2]]!==tb[3])return false}
-  if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない */if(S.m&&(x.mn==null||x.mn>S.m))return false;/* 12/15 夜の UI/UX：朝に「約15分」で点灯が16時の光が出ていた → 着く時刻が日の入りの90分より前の光・イルミは出さない */if(x.k==="light"&&!LITE(x))return false}
-  if(KT&&S.c&&String(x.a||"").normalize("NFKC").indexOf(S.c)<0)return false;
+  if(PG.near){if(x.st==="up")return false;if(S_.shut&&S_.shut(x))return false;/* 11/24 きょう休館の所は「いまから行ける」に出さない *//* 12/22 夜：21時からの「あした開いている」に、あしたが休みの所（こどもの国スケート場・水曜）ときょうで終わる所が出ていた → no＝休みと分かっている日 */if(x.no&&x.no.indexOf(NTD())>=0||x.e&&x.e<NTD())return false;if(S.m&&(x.mn==null||x.mn>S.m))return false;/* 12/15 夜の UI/UX：朝に「約15分」で点灯が16時の光が出ていた → 着く時刻が日の入りの90分より前の光・イルミは出さない */if(x.k==="light"&&!LITE(x))return false;/* 12/22 着く頃には閉まっている展示（10〜18時の会場が19時に）が残っていた → 閉まる30分前までに着けない所は出さない。光・イルミは終わる10分前。最終入場だけ分かる所は c（21時からは「あした」の並びなのでそのまま） */if(x.mn!=null&&LATE(x))return false}
+  if(KT&&S.c&&na(x).indexOf(S.c)<0)return false;
   return true});
   if(PG.near)L.sort(function(a,b){return (a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)});
   if(KT){if(S.d!=null)L=L.filter(kday);
@@ -116,7 +118,7 @@ if(PG.near){S_.seg($("#mseg"),[[30,"30分"],[60,"1時間"],[90,"1時間半"],[0,
   var tick=function(){var t=new Date(Date.now()+9*36e5);$("#clk").textContent=t.getUTCHours()+":"+("0"+t.getUTCMinutes()).slice(-2)};tick();setInterval(tick,3e4);
   near();drawOrg()}
 var KC={};
-function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||!S.c||String(x.a||"").normalize("NFKC").indexOf(S.c)>=0)&&(!KT||(x.w===S.w&&(S.d==null||kday(x))))){c[x.k]=(c[x.k]||0)+1;(x.ks||[]).forEach(function(k){if(k!==x.k)c[k]=(c[k]||0)+1})}});KC=c;return Object.keys(K).filter(function(k){return !K[k][2]&&(c[k]||(KT&&S.k===k))})}
+function kinds(){var c={};IT.forEach(function(x){if((!S.p||x.p===S.p)&&(!KT||!S.c||na(x).indexOf(S.c)>=0)&&(!KT||(x.w===S.w&&(S.d==null||kday(x))))){c[x.k]=(c[x.k]||0)+1;(x.ks||[]).forEach(function(k){if(k!==x.k)c[k]=(c[k]||0)+1})}});KC=c;return Object.keys(K).filter(function(k){return !K[k][2]&&(c[k]||(KT&&S.k===k))})}
 function drawChips(){var ks=kinds(),fv=PG.fav&&Object.keys(FAV).length;$("#chips").style.display=ks.length<2&&!fv?"none":"";
   $("#chips").innerHTML='<button class="chip'+(S.k?"":" on")+'" data-g="">すべて</button>'+(fv?'<button class="chip'+(S.k==="_fav"?" on":"")+'" data-g="_fav">'+S_.IC.star+'保存</button>':"")+(function(){if(KT)return "";/* 12/21 帳面 C-3：駅＋30分で絞っても「雨の日も行ける32」のまま（府県だけで数えていた）→ 一覧と同じ絞り込みで数える */var k0=S.k;S.k="_ame";var n=pick().length;S.k=k0;return (n>=1||S.k==="_ame")?'<button class="chip'+(S.k==="_ame"?" on":"")+'" data-g="_ame" data-k="おでかけ｜雨の日も">雨の日も行ける<em>'+n+'</em></button>':""})()+
    ks.map(function(k){return '<button class="chip'+(S.k===k?" on":"")+'" data-g="'+k+'" style="--c:'+K[k][1]+'"><i></i>'+esc(K[k][0])+(KT?'<em>'+(KC[k]||0)+'</em>':"")+'</button>'}).join("")}
@@ -126,9 +128,9 @@ var qk=$(".tiles.qk");if(qk)qk.addEventListener("click",function(e){var b=e.targ
 function sync(){drawChips();saveQ()}
 
 function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1]+'">'+esc(x.bgs[0][0])+'</span>';if(x.bg)return '<span class="lt'+(x.bgc?" "+x.bgc:"")+'">'+esc(x.bg)+'</span>';
-  if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あしたから":n+"日後から")+'</span>'}
+  if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あした":n+"日後")+(x.s===x.e?"":"から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left!=null&&x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';if(x.st==="now")return '<span class="lt now">開催中</span>';return ""}
-function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+"から":md(x.e)+"まで"}
+function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+(x.s===x.e?"":"から"):md(x.e)+(x.s===x.e?"":"まで")}
 function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(x.a||x.p):esc(x.a||x.p)}
 var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
 /* 12/14 夜の競合UI/UX（Walker 型）：泊まり・一覧にも点灯の「いま点灯中／何時から／きょうは終了」（odekake.js の tenko と同じ） */
@@ -148,10 +150,11 @@ function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(
   return cache[key]=a}
 var grid=$("#grid"),first=true;
 function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
-  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit||"ぜんぶ"));/* 12/13 夜（Astra）：夜中0時すぎに「行ける所 89」と出ていた（ほとんどは閉まっている）→ 21時〜6時は「あした行ける」と言う */var _h=new Date(Date.now()+9*36e5).getUTCHours(),NG=PG.near&&(_h>=21||_h<6);if(NG){tl=tl.replace(/で行ける$|きょう開いている$/,function(m){return m==="きょう開いている"?"あした開いている":"で、あした行ける"});try{var _l=$("#nn").previousElementSibling;if(_l)_l.textContent="あした行ける所"}catch(e){}}
+  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit||"ぜんぶ"));/* 12/13 夜（Astra）：夜中0時すぎに「行ける所 89」と出ていた（ほとんどは閉まっている）→ 21時〜6時は「あした行ける」と言う */var _h=new Date(Date.now()+9*36e5).getUTCHours(),NG=PG.near&&(_h>=21||_h<6);if(NG){tl=tl.replace(/で行ける$|きょう開いている$/,function(m){/* 12/23 夜 00:30枠：0時すぎは日付が変わっているので「あした」ではなく「きょう」（一覧の中身もきょうの分） */var _w=_h<6?"きょう":"あした";return m==="きょう開いている"?_w+"開いている":"で、"+_w+"行ける"});try{var _l=$("#nn").previousElementSibling;if(_l)_l.textContent=(_h<6?"きょう":"あした")+"行ける所"}catch(e){}}
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
+  /* 12/22 街・府県・種類で絞っても「これから 55」が全体の数のままで、押す前の数と中身が合わなかった → 絞った後の数にする */if(KT&&PG.tabs){var w0=S.w,d0=S.d;S.d=null;[].forEach.call(document.querySelectorAll("#tab button[data-v]"),function(b){S.w=b.dataset.v;var n=pick().length;[].forEach.call(b.childNodes,function(t){if(t.nodeType===3&&/\s\d+$/.test(t.nodeValue)&&+t.nodeValue.match(/\d+$/)[0]!==n)t.nodeValue=t.nodeValue.replace(/\d+$/,n)})});S.w=w0;S.d=d0}
   if(KT){KN=0;kcal();kfeat();grid.innerHTML=(S.d!=null?'<button class="kclr" type="button">'+(S.d<0?"2週間より先・日が未発表":kmd(KT0+S.d*864e5))+(S.w==="close"?" に閉まるお店だけ":" に開くお店だけ")+'<span>外す ×</span></button>':"")+(L.length?kgroups(show):'<div class="none">'+(S.d!=null?(S.w==="close"?"この日に閉まるお店の発表は、まだありません":"この日に開くお店の発表は、まだありません"):esc(PG.none||"この条件のお店は、いまはありません"))+'</div>')}
   else{var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag)}
   if(!L.length&&!KT)grid.innerHTML='<div class="none" style="grid-column:1/-1">'+esc(PG.none||"この条件の物は、いまはありません")+'</div>';
@@ -169,7 +172,8 @@ function kchain(L){var B={},out=[];L.forEach(function(x){var b=kbr(x.t);if(b)(B[
 function kchrow(c){var x=c.l[0],ps={};c.l.forEach(function(y){var k=kpl(y);ps[k]=1});var pl=Object.keys(ps);
   return '<details class="kch"><summary class="krw">'+kth({k:x.k,g:x.g},"kth")+'<span class="ktx"><b>'+esc(c.b)+'<span class="kcn">'+c.l.length+'店</span></b><small><em><i style="background:'+x.g[1]+'"></i>'+esc(x.g[0]||x.k)+'</em><span>'+esc(pl.slice(0,2).join("／")+(pl.length>2?" ほか":""))+'</span></small></span><i class="ch" aria-hidden="true">›</i></summary>'+
    '<div class="kcl">'+c.l.map(function(y){return '<a href="'+esc(y.sp||y.u||"#")+'" data-i="'+y.i+'"><b>'+esc(y.t)+'</b><small>'+esc(kpl(y))+'</small></a>'}).join("")+'</div></details>'}
-function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w===(S.w==="close"?"close":"soon")&&(!S.p||x.p===S.p)/* 12/21 夜 UIUX C-2：日付の札の数が種類・街の絞り込みを見ておらず「きょう 1店」を押すと0件だった → 同じ条件で数える */&&(!S.k||x.k===S.k||(x.ks&&x.ks.indexOf(S.k)>=0)||(S.k==="_fav"&&FAV[x.id||x.t]))&&(!S.c||String(x.a||"").normalize("NFKC").indexOf(S.c)>=0)}),h="";
+/* 12/22 住所の字をそろえるのは1回だけ（押すたびに全部の店で計算し直していた） */function na(x){return x._na||(x._na=String(x.a||"").normalize("NFKC"))}
+function kcal(){var c=$("#kcal");if(!c)return;var so=IT.filter(function(x){return x.w===(S.w==="close"?"close":"soon")&&(!S.p||x.p===S.p)/* 12/21 夜 UIUX C-2：日付の札の数が種類・街の絞り込みを見ておらず「きょう 1店」を押すと0件だった → 同じ条件で数える */&&(!S.k||x.k===S.k||(x.ks&&x.ks.indexOf(S.k)>=0)||(S.k==="_fav"&&FAV[x.id||x.t]))&&(!S.c||na(x).indexOf(S.c)>=0)}),h="";
   for(var i=0;i<14;i++){var t=KT0+i*864e5,d=new Date(t),w=d.getUTCDay(),n=so.filter(function(x){return !x._fz&&x._n===i}).length;
     h+='<button type="button" class="kd'+(w===6?" sat":w===0?" sun":"")+(n?"":" zero")+(S.d===i?" on":"")+'" data-d="'+i+'" aria-pressed="'+(S.d===i)+'"><small>'+(i===0?"きょう":i===1?"あした":KWD[w])+'</small><b>'+d.getUTCDate()+'</b><i>'+(n?n+"店":"")+'</i></button>'}
   var lt=so.filter(function(x){return x._fz||x._n>=14}).length;if(lt)h+='<button type="button" class="kd later'+(S.d===-1?" on":"")+'" data-d="-1" aria-pressed="'+(S.d===-1)+'"><small>その先</small><b>›</b><i>'+lt+'店</i></button>';

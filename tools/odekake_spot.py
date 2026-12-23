@@ -23,6 +23,8 @@ for p in FU:
 _yf = "links/kansai-yado-all.json" if os.path.exists("links/kansai-yado-all.json") else "links/kansai-yado.json"
 yado = json.load(open(_yf, encoding="utf-8")) if os.path.exists(_yf) else {}
 yado = {re.sub(r"\s+", "", k): v for k, v in yado.items()}
+try: KAISAI = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kaisaibi.json"), encoding="utf-8")).items() if isinstance(v, dict)}
+except Exception: KAISAI = {}
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
 _MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
 def _mmc(v):
@@ -112,7 +114,7 @@ def nice_map(svg, pc, label):
 
 
 def town(c):  # 「兵庫県姫路市」「橋本市ほか」→「姫路市」「橋本市」
-    return re.sub(r"ほか$", "", re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)", "", c)).strip()
+    return re.sub(r"ほか$", "", re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(?!立)", "", c)).strip()
 
 
 def txt(x): return html.unescape(re.sub("<[^>]+>", "", x)).strip()
@@ -137,7 +139,7 @@ for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', SRC, re.S):
     mm = re.search(r'class="m">(.*?)</div>', b, re.S); dd = re.search(r'class="d">(.*?)</div>', b, re.S)
     parts = txt(mm.group(1)).split("｜") if mm else [""]
     spots.append(dict(name=name, key=key, pref=a["data-pref"], st=st, en=en, url=a.get("href", ""), free="無料" in a.get("data-tag", ""), part="一部有料" in b,
-                      city=(lambda c, r: r if len(r) > 1 else c)(parts[0].strip(), re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)", "", parts[0].strip())), place=re.split(r"[。、]", parts[-1].strip())[0] if len(parts) > 1 else "", dline=txt(dd.group(1)) if dd else "",
+                      city=(lambda c, r: r if len(r) > 1 else c)(parts[0].strip(), re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(?!立)", "", parts[0].strip())), place=re.split(r"[。、]", parts[-1].strip())[0] if len(parts) > 1 else "", dline=txt(dd.group(1)) if dd else "",
                       map=a.get("data-map", ""), dy=a.get("data-days", ""), cl=a.get("data-cl", ""), id=hashlib.md5(key.encode()).hexdigest()[:8],
                       kv={txt(k): txt(v) for k, v in re.findall(r'class="kv"><span>(.*?)</span>(.*?)</div>', b, re.S)}))
 
@@ -195,6 +197,31 @@ def _succ(t):
     if len(k) < 4: return None
     c = [sp for sp in spots if _norm(sp["name"]).startswith(k) and (sp.get("en") or sp.get("st") or "") >= TODAY]
     return c[0] if c else None
+# 12/22 夜の見回り：一覧から外した催し（延期・申込み終了）のページが作り直されず、「あと14日ではじまります」のまま残っていた（ノルンみなかみ）
+# → 終わりの日がまだ先でも、一覧に無い物は「いまの一覧から外れています」と出し、日数の数え下げと検索用の Event を消す。理由が分かる物は tools/hazure.json に {"id": "文"}。一覧に戻れば作り直されて消える
+try: _HZW = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools/hazure.json"), encoding="utf-8"))
+except Exception: _HZW = {}
+
+
+def _hazure(t, i, en):
+    w = _HZW.get(i) or "日程の変更や申込みの終わりなどで外れることがあります。行く前に、公式ページで日程を確かめてください。"
+    bn = f'<p class="lead" data-hazure="{TODAY}" data-hz-end="{en}"><b>{"このページは前の案内です。" if w[0] == "→" else "このおでかけは、いまの一覧から外れています。"}</b>{w.lstrip("→")}</p>'
+    if 'data-hazure="' in t:
+        t = re.sub(r'<p class="lead" data-hazure="([^"]*)"[^>]*>.*?</p>', lambda m: bn.replace(f'data-hazure="{TODAY}"', f'data-hazure="{m.group(1)}"'), t, count=1, flags=re.S)
+        return _fresh(t)
+    if '<div class="big">' not in t: return t
+    t = t.replace('<div class="big">', bn + '<div class="big">', 1)
+    t = re.sub(r'(<span>)いまは(</span><b[^>]*>)[^<]*(</b>)', r'\1いま\2公式ページで確認\3', t, count=1)
+    t = t.replace("まで開かれます。", "までの予定と案内されていました。").replace("に開かれます。", "の予定と案内されていました。")
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>', '', t, flags=re.S)
+    if 'name="robots"' not in t: t = t.replace('</title>', '</title><meta name="robots" content="noindex,follow">', 1)
+    return _fresh(t)
+def _hz_new(f):
+    t = open(f, encoding="utf-8", errors="ignore").read(); m = re.search(r'"endDate": "([0-9-]{10})"', t)
+    return bool(m and m.group(1) >= TODAY and 'data-ended="' not in t and 'data-hazure="' not in t)
+# 一度に60枚を超えたら、催しの表の読み込みが欠けた回とみて付けない（全部のページに札が付くのを防ぐ）
+_HZ_OK = sum(_hz_new(f) for f in glob.glob("links/o/*.html") if os.path.basename(f)[:-5] not in _live) <= 60
+if not _HZ_OK: print("!! 一覧から外れたページが60枚超 → 札を付けない（催しの表が欠けていないか見る）")
 for f in glob.glob("links/o/*.html"):
     _id = os.path.basename(f)[:-5]
     if _id in _live: os.remove(f); continue
@@ -211,8 +238,13 @@ for f in glob.glob("links/o/*.html"):
         if _t2 != _t0: open(f, "w", encoding="utf-8").write(_t2)
         continue
     # 12/3 夜の見回り：橿原神宮 初詣（12/31〜1/7）が一覧から外れた日に「終わりました」になっていた → 日程の終わりがまだ先なら札を付けない
-    _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t)
-    if _ed and _ed.group(1) >= TODAY: continue
+    _ed = re.search(r'"endDate": "(\d{4}-\d\d-\d\d)"', _t) or re.search(r'data-hz-end="(\d{4}-\d\d-\d\d)"', _t)
+    if _ed and _ed.group(1) >= TODAY:
+        if not _HZ_OK: continue
+        _t2 = _hazure(_t, _id, _ed.group(1))
+        if _t2 != _t: open(f, "w", encoding="utf-8").write(_t2)
+        continue
+    _t = re.sub(r'<p class="lead" data-hazure="[^"]*"[^>]*>.*?</p>', "", _t, count=1, flags=re.S)
     _span = re.search(r'<span>日程</span><b>(.*?)</b>', _t)
     _sc = _succ(_t)
     _back = re.search(r'<a [^>]*href="(/odekake-[a-z]+)"[^>]*>([^<]*おでかけリスト)へ?</a>', _t)
@@ -227,6 +259,14 @@ for f in glob.glob("links/o/*.html"):
     if 'name="robots"' not in _t: _t = _t.replace('</title>', '</title><meta name="robots" content="noindex,follow">', 1)
     open(f, "w", encoding="utf-8").write(_fresh(_t))
 # 11/23 夜の見回り：永源寺の場所が「小学生以下は無料」（カードの2つ目が料金の注記）→ 料金・年齢の言葉は場所に使わない（地図の読み上げ・近くのカードも）
+def time_only(t, st, en):
+    """12/23 「時間」の欄の頭に、日程の欄と同じ期間（「12/5～2027/1/29 17:00～21:00」）が二重に出ていた約90枚 → 期間が日程と同じ時だけ外す。違う期間（会期の一部だけの時刻）は残す"""
+    D = r"(?:20\d\d[/年])?(\d{1,2})[/月](\d{1,2})日?(?:[（(][^）)]*[）)])?"
+    m = re.match(rf"(?:{D}\s*[〜～]\s*)?{D}(まで)?[、,\s]+(?=\S)", t or "")
+    if not m or not (m.group(1) or m.group(5)): return t
+    md = lambda d: (int(d[5:7]), int(d[8:10])) if re.fullmatch(r"\d{4}-\d\d-\d\d", d or "") else None
+    if md(en) != (int(m.group(3)), int(m.group(4))) or (m.group(1) and md(st) != (int(m.group(1)), int(m.group(2)))): return t
+    return t[m.end():]
 for _o in spots:
     if re.search(r"無料|有料|\d+円|以下|以上|\d+歳|料金|入場", _o.get("place") or ""): _o["place"] = ""
 for sp in spots:
@@ -245,6 +285,8 @@ for sp in spots:
             # 11/24 夜：開く日だけの催しは、休みの日に「次は◯月◯日」を出す（希望が丘キッチンカーが毎日やっているように読めた）
             _dl = sorted(d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d) and d >= TODAY)
             if _why == "休みの日" and _dl and _dl[0] > TODAY: stat = "きょうはお休み・次は " + ("あした " if (datetime.date.fromisoformat(_dl[0]) - d0).days == 1 else "") + jd(_dl[0])
+            _t = KY.tsugi(KAISAI.get(re.sub(r"\s+", "", nm)), d0, sp["en"])   # 12/22 開催日の表（kaisaibi.json）で、きょう休みなら次に開く日を出す
+            if _t: stat = "きょうはお休み・次は " + ("あした " if (_t - d0).days == 1 else "") + jd(_t.isoformat())
         else: stat = "開催中"
     kv = sp.get("kv", {})
     if not when and kv.get("見頃"): when = "見頃は" + kv["見頃"]
@@ -259,11 +301,27 @@ for sp in spots:
                 when += x
     # 11/20 見直し：カードの2つ目が場所ではなく説明文（「江戸の町並みで」「16時半からの列車で」）の時は、場所に使わない
     if re.search(r"(で|から|まで|の道)$|\d+時|\d+/\d+", sp["place"] or ""): sp["place"] = ""
+    # 12/22 場所の欄に「会場。無料」「会場。大人350円、…」と料金が付いた催しが74件あり、「入場 公式で確認」と「会場。無料で、1月9日に開かれます」が出ていた → 会場と料金に分ける
+    pl_price = pl_memo = ""
+    for _k in ("place", "city"):   # 会場だけの札は city の方に全部入っている
+        if "。" not in (sp[_k] or "") or not re.search(r"無料|\d円", sp[_k].split("。", 1)[1]): continue
+        sp[_k], _t = sp[_k].split("。", 1)
+        _s = [x for x in _t.split("。") if x]
+        while len(_s) > 1 and not re.search(r"無料|\d円", _s[0]): _s[:2] = [_s[0] + "・" + _s[1]]
+        pl_price = re.sub(r"^(?:入館|入場|参加|観覧|参加費)無料$", "無料", re.sub(r"^(?:入館料|受講料|参加費)(?!のみ|込)[ :：]?(?=.*\d円)", "", _s[0])).strip()
+        pl_memo = "。".join(_s[1:])
     where = (sp["city"] + ("の" + sp["place"] if sp["place"] and sp["place"] != sp["city"] else "")) or fu
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
-    lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
+    if not _ds: _ds = sorted(next((v.get("days") or [] for k, v in KAISAI.items() if k == sp["key"]), []))   # 12/22 焼き芋の4日を「1/16から2/7まで」と書いていた
+    if len(_ds) > 1 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] and len(_ds) <= 8: when = "・".join(jd(d) for d in _ds)
+    # 12/23 カードの終わりが「5月中旬」の催しに、仮の日付で「5/15まで・あと143日」と書いていた → 分からない終わりは分からないと書く（関東と同じ）
+    _mt = re.search(r"〜\s*(\d+月(?:上旬|中旬|下旬|末))", sp["dline"] or "") if sp["st"] else None
+    if _mt: when, stat = jd(sp["st"]) + "〜" + _mt.group(1), re.sub(r"・あと\d+日$", "", stat)
+    lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{_mt.group(1)}まで開かれます。" if _mt else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
+    if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
+    if pl_memo and pl_memo[:12] not in (mo.get("note") or ""): mo["note"] = pl_memo + "。" + (mo.get("note") or "")
     # 紅葉・イルミのカードの「料金・時間・駐車場・メモ」も1件ページに出す（11/18 カードからは外して1件ページへ回した）
     for lb, kk in (("時間", "time"), ("料金", "price"), ("駐車場", "park")):
         if kv.get(lb) and not mo.get(kk) and "公式" not in kv[lb]: mo[kk] = kv[lb]
@@ -271,21 +329,22 @@ for sp in spots:
     if kv.get("休み") and not mo.get("note"): mo["note"] = ("開くのは" if "のみ" in kv["休み"].split("・")[0] else "休みは") + kv["休み"].rstrip("。") + "。"  # 11/20「休みは金土日祝のみ」と逆の意味に読めていた
     if sp["free"] and mo.get("price") and not re.search(r"\d[\d,]*円", mo["price"]): mo.pop("price")  # 11/20「入場：無料」と「料金：入場は無料」が2行続いていた（関東と同じ）
     has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
+    if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
     if mo.get("time"): lead += f"時間は{mo['time']}です。"
     if mo.get("price"): lead += f"料金は{mo['price']}です。"
     if mo.get("park"): lead += f"駐車場は{mo['park']}です。"
     if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
-    title = f"{nm if yr in nm else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
+    title = f"{nm if re.search(r'20[23]\d', nm) else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
     _w = re.sub(r"^\d{4}年の日程は", "", when)  # 11/30「2026年の日程は2026年の日程は発表前」と2回続いていた（44ページ）
     desc = f"{nm}（{fu}{where}）の{yr}年の日程は{_w}。{'入場無料。' if sp['free'] else ''}{('時間は' + mo['time'] + '。') if mo.get('time') else ''}{('料金は' + mo['price'] + '。') if mo.get('price') else ''}公式ページ、地図、近くの宿をまとめました。{upd}確認。"
     # 11/30 同じ催しのページが2〜3枚あり検索で取り合っていた（談山神社 ライトアップ 2026 が479回出てクリック0）→ 正のページへ canonical
     canon = f"{BASE}/o/{SAME.get(sp['id'], sp['id'])}"
     ev = {"@type": "Event", "name": nm, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
-          "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": fu + sp["city"]}, "url": sp["url"]}
+          "location": {"@type": "Place", "name": sp["place"] or sp["city"], "address": sp["city"] if sp["city"].startswith(fu) else fu + sp["city"]}, "url": sp["url"]}
     if sp["st"]: ev["startDate"] = sp["st"]
-    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]): ev["endDate"] = sp["en"]
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and not _mt: ev["endDate"] = sp["en"]
     if sp["free"]: ev["isAccessibleForFree"] = True
     bc = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "関西おでかけリスト", "item": BASE + "/odekake"},
@@ -327,7 +386,7 @@ for sp in spots:
     _rows = []
     _t, _t2 = _wake(mo.get("time"), r"(最終|受付|入場は|入館は|入園は)")
     _pr, _pr2 = _wake(mo.get("price"), r"(要予約|予約|事前予約|申込|申し込み|整理券|抽選|先着)")
-    for lb, v in (("時間", _t), ("最終・受付", _t2), ("料金", _pr), ("予約・申込", _pr2), ("駐車場", mo.get("park"))):
+    for lb, v in (("時間", _t), ("最終・受付", _t2), ("料金", _pr), ("予約・申込", _pr2), ("申し込み", KY.mosu_bun(nm, d0)), ("休み", KY.yasumi_bun(KAISAI.get(re.sub(r"\s+", "", nm)), d0, sp["st"], sp["en"]) if sp["st"] and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") and sp["en"] >= TODAY else ""), ("駐車場", mo.get("park"))):
         if v: big += f'<div class="w"><span>{lb}</span><b style="font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700;line-height:1.7">{e(v)}</b></div>'
     big += f'<div class="w"><span>場所</span><b>{e(where if where.startswith(fu) else fu + where)}</b></div>'
     q = sp["map"] or (sp["place"] + " " + sp["city"])
@@ -338,7 +397,7 @@ for sp in spots:
         act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>'
     # 11/27 夜の案・owner「新しいこともどんどん」：行く日を忘れない「カレンダーに入れる」（広告ではない・自動で保存はしない）。
     # 3日までの催しは開く日を、長い催しは終わる日を「きょうまで」の予定に。日付が公式で決まっている物だけ。
-    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY:
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY and not _mt:
         _s, _e = datetime.date.fromisoformat(sp["st"]), datetime.date.fromisoformat(sp["en"])
         _short = (_e - _s).days <= 2
         _a, _b = ((max(_s, d0), _e) if _short else (_e, _e))
@@ -390,6 +449,7 @@ for sp in spots:
     _oi = _og_intro(_o.get("desc", ""), nm)
     if _OGN.get((_o.get("desc") or "")[:60], 0) > 1: _oi = ""
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
+    if re.search(r"未定|見送", mo.get("note") or ""): _oi = ""  # 12/22 西大寺 節分：紹介の定型文が「豆まきが行われます」と言い切るが、同じページに今年は未定とある → 自分の文だけ出す
     ih = (f'<h2>公式ページの紹介</h2><p class="lead">{e(_sn(_o.get("site")))}では「{e(_oi.rstrip("。"))}」と紹介されています。</p><p class="cap">出典：{e(_sn(_o.get("site")))}（<a href="{e(sp["url"])}" target="_blank" rel="noopener">元のページ</a>）</p>') if _oi else ""
     ah = (f'<h2>行き方</h2><p class="lead">{e("".join(dict.fromkeys(_acc)).replace("行き方：", ""))}</p><p class="cap">公式の案内に書いてある道のりです。電車・バスの時刻は公式でご確認ください。</p>') if _acc else ""
     page = f"""<!doctype html>
@@ -401,7 +461,7 @@ for sp in spots:
 <script type="application/ld+json">{ld}</script><style>{CSS}</style>
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
-<div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if yr in nm else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
+<div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if re.search(r'20[23]\d', nm) else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
 <div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{yh}{oh}
 <h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}{nx1(sp["city"])}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>

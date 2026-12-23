@@ -139,6 +139,14 @@ def check_one(dr, d, tab, seen_heads):
         bad.append("Threads の1本目が空")
     if th_on and not (dr.get("threads_topic") or "").strip():
         bad.append("Threads のトピック（threads_topic）が無い")
+    # 12/21 速報が「大阪市・【針中野駅から徒歩1分に」「の好立地。」で出た → 閉じていないカッコ・文の途中から始まる行は止める
+    for t in th + parts(dr, "x"):
+        for a, b in ("「」", "『』", "【】", "（）"):
+            if t.count(a) != t.count(b):
+                bad.append(f"カッコ {a}{b} の数が合わない：{t[:40]}")
+        for ln in t.splitlines():
+            if re.match(r"^(の|を|が|に|は|へ)[\u4e00-\u9fff]", ln):
+                bad.append(f"文の途中から始まる行：{ln[:30]}")
     for i, t in enumerate(th):
         if len(t) > 500:
             bad.append(f"Threads の{i + 1}本目が {len(t)} 字（500まで）")

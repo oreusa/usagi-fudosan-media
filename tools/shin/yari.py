@@ -8,6 +8,15 @@ E = html.escape
 
 
 # 12/20 14:24 手本（owner「字が切れてる」）：題の「イルミネーション2026」が「202／6」で割れた → 数字のかたまり（2字以上）は途中で折らない（タグの中は触らない）
+def danraku(t):
+    """長い紹介文を3文ほどの段落に分ける（12/23 中身を書き足した1件ページが300字ひとかたまりで読みにくい）。"""
+    if len(t) < 170 or '<' in t: return t
+    b = ['']
+    for x in re.findall(r'[^。]*。[）」]?|[^。]+$', t):
+        if len(b[-1]) >= 85: b.append('')
+        b[-1] += x
+    if len(b) > 1 and len(b[-1]) < 30: b[-2:] = [b[-2] + b[-1]]
+    return '<br><br>'.join(b)
 def _nw(h):
     return re.sub(r'(?<![\d.,])(\d[\d.,]*\d)(?![^<>]*>)', r'<span class="nw">\1</span>', h)
 
@@ -272,8 +281,9 @@ def three(b, js):
     b = re.sub(r'(<form class="mf" id="mf"[^>]*>)', lambda m: m.group(1) + F + D + q3 + B + C + more, b, count=1)
     js = js.replace('if(!d.name){er.textContent="お名前を書いてください";return}', 'if(!d.name)d.name="お名前なし";')
     # 12/17 燈の夜の回：かんたん相談で「必須は3つ（場所・お名前・…）」「お名前 必須・名字だけでOK」と出るのに、お名前は「ほかにも書く（任意）」の中にたたまれていた。
-    # 1画面目3つ（11/23 の決め）のまま、言葉を本当の形（お名前は任意）にそろえる。
-    for _a, _b in (('必須は3つだけ（場所・お名前・メールか電話）。お名前は名字だけで大丈夫です。', '書くのは3つだけ（ご用件・場所・メールか電話）。お名前は任意です。'),
+    # 言葉を本当の形（お名前は任意）にそろえる。12/23 関東の写しに入っておらず「必須は3つ」のままだった＋用件をたたむ形では番号が 2 から始まっていた → 見えている順に振り直す。
+    for _a, _b in (('if(l)l.innerHTML="必須は3つだけ（場所・お名前・メールか電話）。お名前は名字だけで大丈夫です。',
+                    '[].slice.call(f.querySelectorAll(".fl>i")).filter(function(x){return x.offsetParent}).forEach(function(x,k){x.textContent=k+1});if(l)l.innerHTML="書くのは2つだけ（お家の場所・メールか電話）。お名前は任意です。'),
                    ('お名前<em>必須・名字だけでOK</em>', 'お名前<em>任意・名字だけでOK</em>')):
         b = b.replace(_a, _b); js = js.replace(_a, _b)
     m = re.search(r'<p class="s3m">.*?</p>', b, re.S)  # 「1社に決めていない窓口」の説明は、3問の後ろ（送るボタンの上）へ
@@ -317,6 +327,7 @@ def spot(path, pn=None):
     body = b[b.index('</div>', b.index('<div class="upd">')) + 6:b.index('<div class="ft">')]
     body = re.sub(r'^\s*</div>', '', body)
     body = re.sub(r'(<div class="big">.*?</div></div>)', lambda m: re.sub(r' style="[^"]*"', '', m.group(1)), body, count=1, flags=re.S)
+    body = re.sub(r'<p class="lead">(.*?)</p>', lambda m: '<p class="lead">' + danraku(m.group(1)) + '</p>', body, count=1, flags=re.S)
     body = body.replace('<p class="lead">', '<p class="dtx olead">').replace('<div class="note">', '<p class="dnote">')
     body = re.sub(r'(<p class="dnote">.*?)</div>', r'\1</p>', body, count=1, flags=re.S)
     body = re.sub(r'<div class="act">(.*?)</div>', lambda m: '<div class="oact">' + re.sub(r'<a class="o"', '<a class="dbtn"', re.sub(r'<a class="g"', '<a class="dbtn2"', m.group(1))) + '</div>', body, count=1, flags=re.S)
@@ -378,6 +389,13 @@ def shop(path, rel=None):
     # 12/11 月：公式の写真（og:image・題の下＝sp-when より前に入る）が、ここで本文を sp-when の後ろから切るため本番で消えていた（関西 305店のうち127店）→ 拾って日付のすぐ下へ
     _pre = re.search(r'<figure class="sp-ph">.*?</figure>', b[:b.index('<div class="sp-when"')], re.S)
     if _pre and 'class="sp-ph"' not in body: body = _pre.group(0) + body
+    # 12/21 UIUX C-2：現地で要る いつ・場所・時間・地図の前に大きな写真があり遠かった → 写真は いつ・場所 の表と地図・公式のボタンの後へ（表が無い時はそのまま）
+    _ph = re.search(r'<figure class="sp-ph">.*?</figure>', body, re.S)
+    if _ph and '<dl class="sp-dl">' in body and _ph.start() < body.index('<dl class="sp-dl">'):
+        body = body[:_ph.start()] + body[_ph.end():]
+        _k = body.index('</dl>', body.index('<dl class="sp-dl">')) + 5
+        if '<div class="sp-btn">' in body[_k:]: _k = body.index('</div>', body.index('<div class="sp-btn">', _k)) + 6  # 12/22 0時 地図・公式のボタンも写真より前に
+        body = body[:_k] + _ph.group(0) + body[_k:]
     body = re.sub(r'<figure class="sp-ph">(<img[^>]*>)(?:<i>.*?</i>)?(<figcaption>.*?</figcaption>)</figure>', r'<figure class="kph">\1\2</figure>', body, flags=re.S)
     # 12/11 月：12/10 に足した「近くで新しく開くお店」（sp-nx）と「カレンダーに入れる」（sp-cal）は、この作り替えを通らず本番で素の箇条書き・出ないボタンになっていた → 新しい土台の部品へ
     _seen = set()

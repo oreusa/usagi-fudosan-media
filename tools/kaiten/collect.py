@@ -46,6 +46,8 @@ _OTHER += {"kansai": ["茨城", "栃木", "群馬", "埼玉", "神奈川", "横�
 _NG = {"kansai": {"福島", "長野", "山口"}, "kanto": {"石川", "宮崎", "島根", "佐賀", "富山", "山口"}}[REGION]  # その地方にも同じ地名（大阪の福島区・河内長野、横浜の石川町・宮崎台、足立の島根、江東の佐賀）
 _RX = {"岡山": "(?<!大)岡山", "浜松": "浜松(?!町)", "大分": "大分(?!け|割)"}  # 大岡山（大田区）・浜松町（港区）を外す
 AWAY = AWAY + "|" + "|".join(_RX.get(w, w) for w in sorted(set(_OTHER) - _NG, key=len, reverse=True))
+# 12/22 夜：「山口井筒屋店」「コンフォートホテル富山南口」が会社の本社（東京）の住所で東京に出ていた → _NG の地名も「県・市・駅・井筒屋」などが付けばほかの地方
+AWAY += {"kansai": "|(?:福島|長野|山口)(?:県|市)|山口(?:駅|店|井筒屋)|長野(?:駅|店)|郡山", "kanto": "|(?:石川|宮崎|島根|佐賀|富山|山口)(?:県|市|駅|店|[東西南北]口)|山口井筒屋"}[REGION]
 HOME = {"kansai": r"大阪|梅田|難波|なんば|心斎橋|天王寺|(?<!東)京都|神戸|三宮|姫路|奈良|滋賀|大津|草津|和歌山|関西|近畿",
         "kanto": r"東京|秋葉原|渋谷|新宿|池袋|銀座|横浜|川崎|大宮|浦和|千葉|船橋|柏|埼玉|神奈川|茨城|栃木|群馬|関東|首都圏"}[REGION]
 
@@ -100,7 +102,29 @@ def find_date(s, pub):
     return out
 
 
+# 12/23 かぎかっこの直後がこの形なら、それはお店ではなく料理・設備・製品・しくみの名前
+NOTNAME = re.compile(r"^[」』”]?(?:など|や「|や『|＆|&|も|が|を|へ|で|の)?(?:新登場|が?登場[！!]|を?公開|を?導入|本格展開|を?提供|が?見つかる|へ全面|に参画|を?搭載|は捨てずに)")
+ABROAD = re.compile(r"(?:中国|アジア|タイ|台湾|韓国|香港|マレーシア|ベトナム|シンガポール|米国|アメリカ|ハワイ)(?:・アジア)?(?:国内)?(?:に|で|へ)?(?:初出店|1号店|初のフードコート|初進出)")
+
+
 def name_of(title):
+    """12/22 夜：「焼肉ホルモン 龍の巣」の店が「シン新宿三丁目店」、「もつ焼きばん」の店が「大宮店」、「ネクステージ桜井店」が「総合店」と出ていた
+    → 地名だけの店名は前の【】「」のお店の名前とつなぐ。「総合店」のような種類の言葉は名前にしない"""
+    n = _name_of(title)
+    if re.fullmatch(r"(?:総合|路面|旗艦|新|直営|常設)(?:店|店舗)", n):
+        c = [x for x in re.findall(r"[「『]([^「」『』]{3,40}店)[」』]", title) if x != n]
+        return c[0] if c else ""
+    if re.fullmatch(r"(?:シン|新)?[一-龥]{1,6}(?:駅前|[東西南北]口|[一二三四五六七八九十\d]丁目)?店", n):
+        i = title.find(n)
+        c = [x.strip() for x in re.findall(r"[【「『]([^【】「」『』]{2,16})[】」』]", title[:max(i, 0)])
+             if not x.strip().endswith("店") and not re.search(r"月|日|年|！|オープン|OPEN|開店|出店|限定|お知らせ|新店|速報|初", x)]
+        if c: return c[-1] + " " + n
+        pre = re.split(r"[！!？?。、\s】\]）)」』“”]", title[:max(i, 0)].rstrip("「『"))[-1]
+        if 2 <= len(pre) <= 16 and not re.search(r"[のがをにではも]$|県|都内|市に|号", pre): return pre + " " + n
+    return n
+
+
+def _name_of(title):
     t = title.replace("『", "「").replace("』", "」")
     # 「A」「B」が…オープン → A・B（主語のかぎかっこ）
     # 「を」は「…をオープン」の時だけ（11/17「こだわりの「だし」を承継」を店の名前にしていた）
@@ -198,12 +222,21 @@ def from_release(u, t, pub, h):
         if a.count("(") + a.count("（") > a.count(")") + a.count("）"):   # 12/16 変さがし：「店名(住所…」が60字で切れて かっこが閉じない → 住所だけ（切れた最後の語は外す）
             _i = max(a.rfind("("), a.rfind("（")); _in = a[_i + 1:]
             a = (_in.rsplit(" ", 1)[0] if " " in _in.strip() else _in) if re.match(r"\S{2,3}[都道府県]", _in) else a[:_i].strip(" ・")
+        _o = re.match(ALLP, a)
+        if _o and _o.group(0) not in PREFS and not addr and not re.search(HOME, t):
+            return None  # 12/22 店の所在地がほかの地方（富山県…）なのに読み飛ばして、後ろの本社（東京）を拾っていた
         if pref_of(a) or (shops and re.match(r"\S+?[市区町村]", a)):
             addr = a
             break
     oa = re.match(ALLP, addr)
     if oa and oa.group(0) not in PREFS:
         return None  # 11/17 住所がほかの地方（広島のお店が「位置情報」の別の店で大阪に入った）
+    # 12/22 夜：マレーシア・富山・霧島の店が会社の本社（東京）の住所で出ていた → 拾った住所が会社の「本社所在地」と同じで、題か書き出しがほかの地方・海外なら載せない
+    _hq = re.search(r"本社所在地</dt><dd[^>]*>([^<]+)", h)
+    _nz = lambda v: re.sub(r"\D+", "-", re.sub(r"[\s〒＞>]|\d{3}-\d{4}", "", z2h(v).translate(str.maketrans("一二三四五六七八九", "123456789")))).strip("-")[:6]
+    if addr and _hq and _nz(addr) and _nz(addr) == _nz(_hq.group(1)) and re.search(AWAY + r"|マレーシア|台湾|韓国|タイ(?:王国|・バンコク)|シンガポール|ベトナム|香港|上海|海外", t + " " + body[:400]) and not re.search(HOME, t):
+        return None
+    addr = re.sub(r"^[＞>：:\s]+", "", addr or "")  # 12/23 「＜住所＞ 千葉県…」の「＞」が場所の頭に残っていた
     p = pref_of(addr) or (pref_of(shops[0]) if shops else "")
     _st = re.search(r"([^\s「」『』、。:：・]{1,14}?)駅", z2h(body))
     if re.search(AWAY, t + " " + (_st.group(1) if _st else "")) and not re.search(HOME, t):
@@ -219,7 +252,8 @@ def from_release(u, t, pub, h):
         # 12/17 「最寄り駅は渋沢駅」の「は渋沢駅」を駅名にしていた → 頭の助詞を外す
         st = f"{re.sub(r'^(?:最寄り?駅?)?[はのがもでにへと]+', '', m.group(1))}から徒歩{m.group(2)}分"
     tm = ""
-    m = re.search(r"営業時間\s*(?:[:：]|は)?\s*([^\n]{3,50})", z2h(body))  # 11/25「営業時間はは昼12時」になっていた
+    # 12/23 「営業時間内は時間を気にせず…」のような文を拾っていた → 時刻のある所を先に選び、無ければ「〇〇に準ずる」だけ
+    m = re.search(r"営業時間[^\n\d]{0,12}?(?:[:：]|は)?\s*((?:\d{1,2}\s*[:：時]|24時間|平日|月)[^\n]{0,49})", z2h(body)) or re.search(r"営業時間\s*(?:[:：]|は)?\s*([^\n]{2,30}準ずる)", z2h(body))  # 11/25「営業時間はは昼12時」になっていた
     if m:
         tm = re.split(r"※|（L\.?O|\(L\.?O|[:：][^\s:：\d]{2,8}[:：]|(?<=まで)として|(?<=\d時)として|、", m.group(1))[0].strip(" ・:：")[:40]
     k = kind_of(t)
@@ -230,8 +264,14 @@ def from_release(u, t, pub, h):
     if not ds:
         return None  # 日付の無い発表は載せない（いつか分からない物は「速報」にならない）
     n = name_of(t)
-    if not n:
-        return None
+    if not n or NOTNAME.search(t[t.find(n) + len(n):][:22]) or ABROAD.search(t):
+        return None  # 12/23 料理・設備・製品の名前が店名になっていた（「ポークグリル」「レインボー」など）
+    # 12/23 ブランド「TeaDrop.」が「東急フードショーエッジ」にオープン → 館の名前だけが店名になっていた
+    m = re.search(r"「([^「」]{2,30})」[^「」]{0,14}「" + re.escape(n) + r"」内?[にへ]", t)
+    if m: n = m.group(1) + " " + n + ("" if n.endswith("店") else "店")
+    if "店" not in n:  # 12/23 「クラブピラティス」「セルフカフェ」だけでは、どこの店か分からない → 題に「名前…〇〇店」があれば、その店の名前まで入れる
+        m = re.search(re.escape(n) + r"[」』]?(?:が|は)?[\s　]?([一-龥ァ-ヶー]{2,12}店)(?=[がはをに、。！!\s」』]|\d|$)", t)
+        if m and not re.search(r"^(?:新|旗艦|路面|常設|直営|専門|号|初出|新規出)店$|百貨店|専門店", m.group(1)): n = n + " " + m.group(1)
     pt = re.sub(r"【[^】]*】|\[[^\]]{1,12}\]|［[^］]{1,12}］|\s+", " ", t).strip()
     if len(pt) > 110:  # 12/11 前は79字で切って「…」＝途中で切れた文がページに出ていた → 句の切れ目で切り「…」を付けない
         pt = re.sub(r"[、｜| ！!。][^、｜| ！!。]*$", "", pt[:110]) or pt[:110]
@@ -242,7 +282,10 @@ def from_release(u, t, pub, h):
     if len(_tp) == 1 and _tp[0] != p:
         _mc = re.search(re.escape(_tp[0]) + r"([^\s、。「」『』（）()]{1,6}?[市区町村])", t)
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
-    x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": (pl + ("・" + st if st and st not in pl else ""))[:70],
+    tm = re.sub(r"^[>＞→\s]+", "", tm)
+    tm = re.sub(r"[\s　・、■※]*(?:定休日|休業日|休館日|所在地|住所|アクセス|電話番号|TEL)\s*[:：]?\s*$", "", tm)  # 12/23 次の項目の見出しだけが後ろに残っていた
+    tm = re.sub(r"^(?:[\[［]|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
+    x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
         x["end"] = ds[1].isoformat()
@@ -433,6 +476,8 @@ def lalaport(have):
                  "pl": (street + "（" + fac + "）")[:70], "tm": "", "u": u, "added": TODAY.isoformat(), "src": "lalaport", "auto": 1}
             if k == "open" and "リニューアル" in ttl:
                 x["sub"] = "リニューアル"
+            if not re.search(r"ららぽーと|アウトレットパーク", n):  # 12/23 「ゴンチャ」「coen」だけでは、どこの店の話か分からない → 施設の名前まで店名に入れる
+                x["n0"] = n; x["n"] = n + " " + fac.replace("アーバンドック ", "")
             out.append(x); have.add((u, n))
     return out
 
@@ -472,7 +517,7 @@ def recheck(items, limit=15):
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
-    have = {(x["u"], x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
+    have = {(x["u"], x.get("n0") or x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
     have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower()) for x in items if x.get("n") and x.get("d")}
     seen = {}
     if os.path.exists(SEEN):

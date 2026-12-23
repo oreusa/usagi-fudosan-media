@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-23",
+ "bad": 0,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "近鉄奈良線の奈良県内8駅、3位の学園前と4位の生駒の差は、1日たった54人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "3c17e33edd5dfcd4",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "京都・四条通に期間限定の「しまむらKYOTO」が12/25（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "f291c41172c95932",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "和歌山市で2025年度に売れた中古の一戸建ては383件、平均1,003万円でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "b60d88855bfa4a57",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "和歌山市のけやき大通りなど全長約3.5kmに、LED 160万9,700球。「KEYAKI LIGHT PARADE」は",
+   "bad": [],
+   "warn": [],
+   "digest": "8b5aeeeadd41f71e",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "大阪・弁天町エリアに完全個室のインドアゴルフ「DOOR TO GOLF 弁天町店」が12/27（日）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "94c304df44290076",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "和歌山・けやき大通りなど約3.5kmに、LED 160万9,700球「KEYAKI LIGHT PARADE」2/28（",
+   "bad": [],
+   "warn": [],
+   "digest": "aee0a89650cafc71",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "京都・四条通に、期間限定の「しまむらKYOTO」が12月25日（金）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "1086ec9d949d2790",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "難波・ジュンク堂書店 難波店の中に「セルフカフェ」が12/25（金）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "f5a8b8037d5c3e89",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "JR大阪駅直結のルクア イーレ2階に、期間限定の「ESTHER BUNNY×My Melody POPUP STORE ",
+   "bad": [],
+   "warn": [],
+   "digest": "b2094ef7891a1445",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": true,
+   "time": "15:00",
+   "head": "大阪・御堂筋の約4kmが、12月31日（木）まで毎晩光っています。",
+   "bad": [],
+   "warn": [],
+   "digest": "286f2a0fe0937719",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "泉南市のりんくう公園（泉南ロングパーク）に、韓国発のドーナツカフェ「BONTEMPS」が、きょう12月23日（水）オープ",
+   "bad": [],
+   "warn": [],
+   "digest": "1fa6e5cc37b94e00",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "和泉市・ららぽーと和泉3階に「Anker Store Select ららぽーと和泉」が12/24（木）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "6bace3a0fa5bbb9f",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "和歌山市杉ノ馬場1丁目の商業地、1㎡12万7,000円。1年で0.8%上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "229c2d3430c779bc",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": true,
+   "time": "21:00",
+   "head": "奈良・天理市に「西松屋 天理田井庄町店」が12/24（木）オープン予定",
+   "bad": [],
+   "warn": [],
+   "digest": "bbf2976d9118425b",
+   "x": true,
+   "th": false
+  }
+ }
+}

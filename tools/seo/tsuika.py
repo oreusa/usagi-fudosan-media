@@ -3,11 +3,28 @@
 何度回しても同じ（前に入れた data-tsuika の節を外してから入れる）。usuku_kisetsu.py より前に回す。
 使い方: python3 tsuika.py <links か site> <データ json>
 関西 usagi tools/seo/tsuika.py ＝ 関東 akari scripts/tsuika.py（写し。片方を直したら cp）"""
-import html, json, os, re, sys
+import html, json, os, re, sys, unicodedata
+
+
+def kasanari_faq(faq):
+    """12/22 言い方を変えただけの同じ質問は1つに（大阪狭山：「消灯後に出庫できる？」「点灯終了後に車で出られる？」の答えが同じ）。答えの長い方を残す。
+    質問どうしも似ている時だけ（答えだけで見ると「開門の時刻」と「参拝の料金」まで消えた）"""
+    g = lambda a: (lambda t: {t[i:i+2] for i in range(len(t) - 1)})(re.sub(r"[\s、。・「」（）()]", "", str(a)))
+    out = []
+    for f in faq:
+        for i, o in enumerate(out):
+            x, y = g(f[1]), g(o[1])
+            if min(len(x), len(y)) >= 8 and len(x & y) / min(len(x), len(y)) >= .6 and len(g(f[0]) & g(o[0])) / max(1, min(len(g(f[0])), len(g(o[0])))) >= .2 and set(re.findall(r"\d+", str(f[1]))) <= set(re.findall(r"\d+", str(o[1]))) :
+                if len(str(f[1])) > len(str(o[1])): out[i] = f
+                break
+        else: out.append(f)
+    return out
+
+
 R, D = sys.argv[1], sys.argv[2]
 if not os.path.exists(D): sys.exit(0)
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
-_MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+_MEMO = re.compile(r"未確認|要確認|別確認|記載なし|年ごとに確認|別条件|条件は別|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
     if isinstance(v, str) and len(v) < 140 and not v.startswith("http"):   # 12/12 変さがし：絵文字を落とす・閉じるかっこだけ余った物（「…1-7-1、総支配人:○○)のレストラン…」）は その区切りの前まで
@@ -44,16 +61,26 @@ def mclean_all(o):
     return mclean(o)
 data = mclean_all(json.load(open(D, encoding="utf-8")))
 for _r in data.get("rows", []):   # メモだけだった答え・欄は消す
-    if isinstance(_r.get("faq"), list): _r["faq"] = [f for f in _r["faq"] if isinstance(f, list) and len(f) > 1 and str(f[1]).strip()]
+    if isinstance(_r.get("faq"), list): _r["faq"] = [f for f in _r["faq"] if isinstance(f, list) and len(f) > 1 and str(f[1]).strip()]; _r["faq"] = kasanari_faq(_r["faq"])
     if isinstance(_r.get("access"), dict): _r["access"] = {k: v for k, v in _r["access"].items() if not isinstance(v, str) or v.strip()}
   # {"rows":[{"name","url","access":{...},"faq":[[q,a],...]}]}
 SEGS = ("o", "hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi")
 norm = lambda u: re.sub(r"^https?://(www\.)?|/$|#.*$", "", (u or "").strip()).lower()
-nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", html.unescape(s or ""))
+nk = lambda s: re.sub(r"[\s・（）()「」『』]", "", unicodedata.normalize("NFKC", html.unescape(s or "")))  # 12/23 「靖」の異体字で靖國神社の中身が出ていなかった
 by_url, by_name = {}, {}
 for r in data.get("rows", []):
     if r.get("url"): by_url.setdefault(norm(r["url"]), r)
     if r.get("name"): by_name.setdefault(nk(r["name"]), r)
+# 12/22 夜：京都市の1つのページを元にした寺10か所全部に、最初の行（鞍馬寺「23時30分から・ケーブルなし」）の答えが出ていた
+# → 名前で先に当てる。URL で当てるのは、その URL の行が1つで、その URL のページも1枚だけの時か、名前がほぼ同じ時だけ
+url_names = {}
+for r in data.get("rows", []):
+    if r.get("url"): url_names.setdefault(norm(r["url"]), set()).add(nk(r.get("name")))
+_core = lambda t: re.sub(r"20\d\d|2027年|除夜の鐘|初売り|福袋|初詣|年末年始|イルミネーション|クリスマス|の$", "", t)
+def onaji(a, b):
+    a, b = _core(nk(a)), _core(nk(b))
+    return len(a) >= 2 and len(b) >= 2 and (a in b or b in a)
+OFF = r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式'
 OLD = re.compile(r'<section class="dsec" data-tsuika="1">.*?</section>(<script type="application/ld\+json" data-tsuika="1">.*?</script>)?', re.S)
 # 12/8 ngcheck：夜の行の書き手向けメモ（「断定しない」等）がページに出た → その文だけ外す
 MEMO = re.compile(r"[^。]*(断定し|と書かない|書かないこと|書き手|月へ|夜へ)[^。]*。?")
@@ -90,20 +117,28 @@ def block(r):
 for seg in SEGS:
     for base in (os.path.join(R, seg), os.path.join(R, "shin", seg)):
         if not os.path.isdir(base): continue
+        page_n = {}
+        for f in os.listdir(base):
+            if f.endswith(".html") and f != "index.html":
+                for u in {norm(html.unescape(u)) for u in re.findall(OFF, open(os.path.join(base, f), encoding="utf-8").read())}: page_n[u] = page_n.get(u, 0) + 1
         for f in os.listdir(base):
             if not f.endswith(".html") or f == "index.html": continue
             p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = OLD.sub("", s0)
             m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
             if not m: continue
-            r = None
-            for u in re.findall(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', s):
-                r = by_url.get(norm(html.unescape(u)))
-                if r: break
-            r = r or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))
+            h1 = re.sub(r"<[^>]+>", "", re.sub(r"<span.*?</span>", "", m.group(1), flags=re.S)); r = by_name.get(nk(h1)) or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))  # 12/23 おでかけ1件は題の後ろに「2026 日程・場所」の span が付き、名前で一度も当たっていなかった
+            if not r:
+                for u in dict.fromkeys(norm(html.unescape(u)) for u in re.findall(OFF, s)):
+                    c = by_url.get(u)
+                    if c and ((len(url_names[u]) == 1 and page_n.get(u) == 1) or onaji(h1, c.get("name"))): r = c; break
             b = block(r) if r else ""
             if b:
                 i = s.find("</section>", m.end())
-                s = s[:i + 10] + b + s[i + 10:] if i > 0 else s.replace("</article>", b + "</article>", 1)
+                # 12/23 <section> も <article> も無いおでかけ1件（関西163枚）は入れる場所が無く、黙って出ていなかった → 近くの宿・ほかのおでかけの前
+                q = None if i > 0 or "</article>" in s else re.search(r"<h2[^>]*>[^<]*(?:近くの宿|ほかのおでかけ|同じ時期に開かれる)", s[m.end():])
+                if i > 0: s = s[:i + 10] + b + s[i + 10:]
+                elif q: s = s[:m.end() + q.start()] + b + s[m.end() + q.start():]
+                else: s = s.replace("</article>", b + "</article>", 1)
             # 12/8 doc.js は開いた時に <script id="d"> の html で描き直す → そちらにも入れないと人には見えない
             dm = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', s, re.S)
             if dm:

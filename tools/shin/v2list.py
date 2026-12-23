@@ -172,7 +172,7 @@ def card(x, today):
 def ldate(x, today):
     """12/17 表示の「8/20（金）開店」の年は、アドレス（id）の日付にいちばん近い年（固定した slug でも数か月しかずれない）。前は今の月から±6か月で決めていて、来年8月の開店を今年の8月＝今週に入れていた"""
     m = re.match(r"(\d{1,2})/(\d{1,2})", x.get("d") or "")
-    i = (x.get("id") or "")[:8]
+    i = (x.get("dd") or x.get("id") or "")[:8]
     try: base = datetime.date(int(i[:4]), int(i[4:6]), int(i[6:8]))
     except ValueError: base = today
     if not m: return base if re.match(r"\d{8}", i) else None
@@ -269,7 +269,7 @@ def kaiten(path, L, ver, region="関西"):
         # 12/17 slug の日付は「アドレスを固定した日」のことがある（マクドナルド 緑橋 20261216-… は 12/21 開店）→ 表示の日付「12/21（月）開店」から
         v = ldate(x, today)
         if v: return v.isoformat()
-        i = x["id"][:8]; return f"{i[:4]}-{i[4:6]}-{i[6:8]}"
+        i = (x.get("dd") or x["id"])[:8]; return f"{i[:4]}-{i[4:6]}-{i[6:8]}"
     def city(x):
         # 12/18 手本スレッド：「県横浜市」「筑区池辺町4035-」「玄坂2丁目」（都筑区の「都」・道玄坂の「道」を府県と読んでいた）・文が入る → 府県は名前で外し、市区町村が読めない時は府県
         a = re.sub(r"^[〒\s]*\d{3}-?\d{4}\s*", "", (x.get("a") or "").strip())
