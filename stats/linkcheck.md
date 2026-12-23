@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-23 12:51 JST・3153件・HPの全ページ）
+# リンクの確かめ（2026-12-23 12:58 JST・3153件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／8・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1377／8・ほか 773／30
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1377／8・ほか 773／30
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -50,8 +50,6 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 中古の一戸建て→（links/machi/shiga-02.html）500 https://realestate.yahoo.co.jp/used/house/search/06/25/25202/
-- ✗ [不動産] 中古の一戸建て→（links/machi/wakayama-17.html）500 https://realestate.yahoo.co.jp/used/house/search/06/30/30391/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusho05.pdf
