@@ -336,7 +336,7 @@ for sp in spots:
     if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
-    title = f"{nm if yr in nm else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
+    title = f"{nm if re.search(r'20[23]\d', nm) else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
     _w = re.sub(r"^\d{4}年の日程は", "", when)  # 11/30「2026年の日程は2026年の日程は発表前」と2回続いていた（44ページ）
     desc = f"{nm}（{fu}{where}）の{yr}年の日程は{_w}。{'入場無料。' if sp['free'] else ''}{('時間は' + mo['time'] + '。') if mo.get('time') else ''}{('料金は' + mo['price'] + '。') if mo.get('price') else ''}公式ページ、地図、近くの宿をまとめました。{upd}確認。"
     # 11/30 同じ催しのページが2〜3枚あり検索で取り合っていた（談山神社 ライトアップ 2026 が479回出てクリック0）→ 正のページへ canonical
@@ -461,7 +461,7 @@ for sp in spots:
 <script type="application/ld+json">{ld}</script><style>{CSS}</style>
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
-<div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if yr in nm else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
+<div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if re.search(r'20[23]\d', nm) else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
 <div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{yh}{oh}
 <h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}{nx1(sp["city"])}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
