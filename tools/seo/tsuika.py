@@ -126,7 +126,7 @@ for seg in SEGS:
             p = os.path.join(base, f); s0 = open(p, encoding="utf-8").read(); s = OLD.sub("", s0)
             m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
             if not m: continue
-            h1 = re.sub(r"<[^>]+>", "", m.group(1)); r = by_name.get(nk(h1))
+            h1 = re.sub(r"<[^>]+>", "", re.sub(r"<span.*?</span>", "", m.group(1), flags=re.S)); r = by_name.get(nk(h1)) or by_name.get(nk(re.sub(r"<[^>]+>", "", m.group(1))))  # 12/23 おでかけ1件は題の後ろに「2026 日程・場所」の span が付き、名前で一度も当たっていなかった
             if not r:
                 for u in dict.fromkeys(norm(html.unescape(u)) for u in re.findall(OFF, s)):
                     c = by_url.get(u)
