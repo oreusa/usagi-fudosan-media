@@ -1946,6 +1946,18 @@
   ],
   "auto": 1
  },
+ "京都水族館 くらげのあかりたち": {
+  "acc": [
+   "kyoto_aquarium"
+  ],
+  "auto": 1
+ },
+ "萩尾望都展 欧州への憧憬": {
+  "acc": [
+   "asahibeer.oyamazaki"
+  ],
+  "auto": 1
+ },
  "アニメーション呪術廻戦展「懐玉・玉折」「渋谷事変」神戸": {
   "acc": [
    "kobe_hankyu"
@@ -1958,15 +1970,27 @@
   ],
   "auto": 1
  },
- "猫とこたつのあったかフェア2026（六甲山）": {
-  "acc": [
-   "omo.rokko"
-  ],
-  "auto": 1
- },
  "淡路人形座 新春公演「南あわじに福が来た」": {
   "acc": [
    "awaji_ningyoza"
+  ],
+  "auto": 1
+ },
+ "世界クリスマス紀行（日本玩具博物館）": {
+  "acc": [
+   "japan_toy_museum"
+  ],
+  "auto": 1
+ },
+ "あの頃の未来展（バンドー神戸青少年科学館）": {
+  "acc": [
+   "kobe_kagakukan"
+  ],
+  "auto": 1
+ },
+ "須磨離宮公園 ポインセチア展": {
+  "acc": [
+   "sumarikyu_kobe"
   ],
   "auto": 1
  },
@@ -2012,12 +2036,6 @@
   ],
   "auto": 1
  },
- "サイレントヒル2 の展覧会（心斎橋PARCO）": {
-  "acc": [
-   "ticketpia"
-  ],
-  "auto": 1
- },
  "大みそかの能と文楽 初心者のための上方伝統芸能ナイト": {
   "acc": [
    "yamamotonohtheater"
@@ -2054,15 +2072,15 @@
   ],
   "auto": 1
  },
- "中之島EAST 水辺の散歩道2026": {
+ "地獄に堕ちる展（なんばパークス）": {
   "acc": [
-   "findosakariverside"
+   "jigokuexhibition"
   ],
   "auto": 1
  },
- "おくとろ公園イルミネーション": {
+ "ラーメンEXPO 2026 最後の6幕（万博公園）": {
   "acc": [
-   "kitayamamura_kankou"
+   "ramen_expo"
   ],
   "auto": 1
  }
