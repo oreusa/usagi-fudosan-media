@@ -235,6 +235,7 @@ def odekake():
         u = html.unescape(a.get('href', ''))
         key = (t, a.get('data-s'))
         if not t or key in seen or not a.get('data-e'): continue
+        if KYU.mosu_sumi(t, KYO): continue   # 12/23 申し込みが終わった催しは一覧に並べない（1件ページは残す）
         seen.add(key)
         v = byn.get(norm(t)) or byu.get(u) or {}
         area, _, ven = m.partition('｜')
