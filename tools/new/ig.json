@@ -2431,5 +2431,23 @@
    "rokkosan_silence_resort"
   ],
   "auto": 1
+ },
+ "三十三間堂 節分会 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 初午祭 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 春桃会 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
  }
 }
