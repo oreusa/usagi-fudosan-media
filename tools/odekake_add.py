@@ -15,14 +15,17 @@ NG = r"未確認|不明|確認できず|not checked"
 KAIJO = [x.rstrip("\n").split("\t") for x in open(os.path.join(os.path.dirname(__file__), "kaijo_shi.tsv"), encoding="utf-8") if "\t" in x]
 
 
+def betsu(a, b, x, y):
+    """同じ公式ページの2件が別の催しか：日が重ならない、または片方だけが1日の催し（展覧会と、その中の無料の日）"""
+    return b < x or y < a or (a == b) != (x == y)
+
+
 def onaji_url(url, a, b, s):
-    """同じ公式URLのカードがもう有るか。1日だけの催しが月の予定表1枚に並ぶ時（公園の講座など）は、日が違えば別の催し"""
+    """同じ公式URLのカードがもう有るか。公園の講座の予定表や、美術館の次の展覧会のように、日が違えば別の催し"""
     if url not in s:
         return False
-    if a != b:
-        return True
     ima = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(html.escape(url)) + '"', s)
-    return not ima or any(x != y or x == a.isoformat() for x, y in ima)
+    return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
 
 
 def shi(place):
@@ -69,7 +72,10 @@ for line in src.splitlines():
         multi = ""
     if re.search(r"イルミ|ライトアップ", name):  # イルミ・ライトアップは tools/illumi/data.py の係
         continue
-    if b.isoformat() < TODAY or onaji_url(url, a, b, s) or f">{html.escape(name)}<" in s:
+    if b.isoformat() < TODAY or f">{html.escape(name)}<" in s:
+        continue
+    if onaji_url(url, a, b, s):
+        print("・同じ公式ページで日も重なる物がもう有る（足さない）", pf, name, url)
         continue
     if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue
