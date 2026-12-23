@@ -2251,5 +2251,125 @@
    "ocmfa_since1936"
   ],
   "auto": 1
+ },
+ "京の冬の旅 知恩院 三門": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 知恩院 大方丈・小方丈": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 大聖寺（旧御寺御所）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 宝鏡寺（旧百々御所）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 北野天満宮 宝物殿": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 曇華院（旧竹御所）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 仁和寺 御影堂": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京の冬の旅 大覚寺 霊宝館": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 楊枝のお加持": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "泉山七福神めぐり（泉涌寺）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "東寺 修正会": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都御所 新春の展示": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "旧三井家下鴨別邸 冬の特別公開": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "全日本居合道選手権大会 形": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京料理展示大会": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都マラソン2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "駒井家住宅にピーターラビットがやってきた！": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都あちこちスタンプラリー2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "大阪オートメッセ2027": {
+  "acc": [
+   "osaka_automesse"
+  ],
+  "auto": 1
+ },
+ "阪神の有名駅弁とうまいもんまつり": {
+  "acc": [
+   "hanshin_dept"
+  ],
+  "auto": 1
  }
 }
