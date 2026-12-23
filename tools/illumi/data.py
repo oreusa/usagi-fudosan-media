@@ -1,6 +1,17 @@
 # 関西イルミネーション2026-2027 の一覧（10/31 確認。リンクは主催者・公式のページ。公式が無い物は市や観光協会のページ）
 # (府県, 名前, 市町村｜会場, 始まり, 終わり, 無料, URL, 昨年の期間=発表前のときだけ)
 ITEMS = [
+ ("京都","同志社大学 京田辺キャンパス クリスマスツリー 2026","京田辺市｜同志社大学 京田辺キャンパス","2026-11-30","2027-01-04",True,"https://christian-center.doshisha.ac.jp/cc/christianism/xmas/tree.html",None),
+ ("大阪","あべてん ウィンタープレゼント 2026（てんしば）","大阪市天王寺区｜天王寺公園 てんしば","2026-11-03","2027-01-31",True,"https://www.hikari-kyoen.com/area/program07/",None),
+ ("大阪","ルクア大阪 クリスマスイルミネーション 2026","大阪市北区｜ルクア大阪 東側の壁","2026-11-04","2026-12-25",True,"https://www.lucua.jp/",None),
+ ("大阪","グランフロント大阪 シャンパンゴールドイルミネーション","大阪市北区｜グランフロント大阪・うめきた公園","2026-11-04","2027-02-28",True,"https://www.grandfront-osaka.jp/xmas2026/",None),
+ ("大阪","KITTE大阪 Merry go Christmas","大阪市北区｜KITTE大阪 1階アトリウム","2026-11-18","2026-12-25",True,"https://osaka.jp-kitte.jp/merry_go_christmas/",None),
+ ("大阪","リーガロイヤルホテル大阪 ロイヤル・クリスマス 2026","大阪市北区｜リーガロイヤルホテル大阪","2026-11-01","2026-12-25",True,"https://www.rihga.co.jp/osaka/christmas2026",None),
+ ("大阪","もりのみやキューズモール ウインターイルミネーション 2026","大阪市中央区｜もりのみやキューズモールBASE","2026-11-13","2027-02-28",True,"https://qs-mall.jp/morinomiya/",None),
+ ("大阪","戎橋筋商店街 縁起物イルミネーション 2026","大阪市中央区｜戎橋筋商店街","2026-11-24","2027-01-11",True,"https://hikarimasse.osaka-chushin.fun/spot_2026/ebisubashisuji_luckycharm/",None),
+ ("大阪","LICはびきの ウィンターイルミネーション 2026","羽曳野市｜LICはびきの","2026-11-28","2026-12-25",True,"https://www.lic-habikino.jp/",None),
+ ("兵庫","姫路駅前 Stellar Christmas 2026","姫路市｜姫路駅北 にぎわい交流広場","2026-11-20","2026-12-28",True,"https://www.jrw-urban.co.jp/piole-himeji/lp/illumination2026/#top",None),
+ ("兵庫","あわじグリーン館 ウィンターガーデン 2026","淡路市｜あわじグリーン館","2026-11-14","2027-01-17",False,"https://awaji-botanicalgarden.com/",None),
  ("大阪","御堂筋イルミネーション2026","大阪市｜御堂筋（梅田〜なんば 約4km）","2026-11-03","2026-12-31",True,"https://www.hikari-kyoen.com/midosuji/",None),
  ("大阪","OSAKA光のルネサンス 中之島イルミネーションストリート","大阪市北区｜中之島・御堂筋","2026-11-03","2026-12-31",True,"https://hikari-kyoen.com/core/renaissance",None),
  ("大阪","中央公会堂プロジェクションマッピング","大阪市北区｜大阪市中央公会堂","2026-12-11","2026-12-25",True,"https://hikari-kyoen.com/core/renaissance",None),
@@ -28,7 +39,7 @@ ITEMS = [
  ("兵庫","神戸ルミナリエ","神戸市中央区｜旧外国人居留地・東遊園地・メリケンパーク","2027-01-29","2027-02-07",False,"https://www.city.kobe.lg.jp/a64051/284690987078.html",None),  # 11/6 夜の指摘→神戸市の発表（5/29）で確認
  ("奈良","PRISON BY NIGHT（奈良監獄ミュージアム）","奈良市｜奈良監獄ミュージアム","2026-12-04","2027-01-31",False,"https://hoshinoresorts.com/nara-prison-museum/ja/activities-events/prison-by-night/",None),
  ("奈良","天理市 光の祭典","天理市｜田井庄池公園","2026-12-06","2027-01-16",True,"https://www.city.tenri.nara.jp/kakuka/shichoukoushitsu/sougouseisakuka/teijyujirituken/teijujiritsukenibentojoho/15242.html","11/16〜1/17"),
- ("奈良","桜井イルミネーション","桜井市｜桜井駅 南口・北口","2026-11-20",None,True,"https://www.city.sakurai.lg.jp/",None),
+ ("奈良","桜井イルミネーション","桜井市｜桜井駅 南口・北口","2026-11-20","2027-01-29",True,"https://www.city.sakurai.lg.jp/",None),
  ("奈良","イルミネーション in かしはら","橿原市｜大和八木駅・畝傍駅","2026-12-05","2027-01-31",True,"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html","12/6〜1/31"),
  ("奈良","馬見クリスマス きらめきマルシェ","河合町｜馬見丘陵公園","2026-12-19","2026-12-25",True,"https://www.pref.nara.lg.jp/n157/event/00001.html",None),
  ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯",None,None,True,"https://rurie.jp/","2/8〜2/14（一部有料）"),

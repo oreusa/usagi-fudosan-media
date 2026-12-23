@@ -34,6 +34,19 @@ _PMF = os.path.join(R, 'tools/shin/photo_m.json')
 try: _PM = json.load(open(_PMF, encoding='utf-8'))
 except Exception: _PM = {}
 # 11/20 暗い昼の写真（木陰の寺など）を「夜の写真」と取り違えていた → 暗い所の割合・上の方（空）の暗さ・青空の割合も量る
+def _illumi_hoka(items, il, td):
+    """おでかけの一覧のうち題がイルミの物で、イルミの表（il）に無い物。同じ公式ページ、または年と飾りの言葉を取った名前が重なる物は同じと見る"""
+    import unicodedata as _ud
+    key = lambda t: re.sub(r"20\d\d|クリスマス|イルミネーション|ウィンター|ウインター|illuminations?|winter|[\W_]", "", _ud.normalize("NFKC", t).lower())
+    has = [(x["p"], key(x["t"]), x.get("u", "").rstrip("/")) for x in il]; out = []
+    for x in items:
+        if not re.search(r"イルミ|illumi", x["t"], re.I) or not x.get("s") or (x.get("e") or "") < td or x["t"].startswith("ROPPONGI HILLS CHRISTMAS 66"): continue  # 六本木は表に2行ある（66プラザ・毛利庭園）
+        k, u = key(x["t"]), x.get("u", "").rstrip("/")
+        if any(p == x["p"] and (u and u == b or k and k == a or min(len(k), len(a)) >= 3 and (k in a or a in k)) for p, a, b in has): continue
+        has.append((x["p"], k, u)); out.append(dict(x, k="light"))
+    return out
+
+
 def NIGHT(px):
     lum = [0.299*r + 0.587*g + 0.114*b for r, g, b in px]; top = lum[:64*12]
     return [round(sum(v < 35 for v in lum)/len(lum), 2), round(sum(v < 40 for v in top)/len(top), 2),
@@ -317,6 +330,8 @@ def odekake():
         city, _, ven = m.partition('｜')
         _nd = [d for d in YAS.get(n, []) if d >= TD]
         il.append(fin({'t': n, 'u': url, 'p': p_, 's': s_, 'e': e_, 'a': city, 'v': ven, 'k': 'light', **({'f': 1} if free else {}), **({'nd': _nd} if _nd else {})}, n))
+    # 12/23 おでかけの方にだけ入っているイルミも一覧に載せる（関東 scripts/shin_kanto.py と同じ）
+    il += _illumi_hoka(items, il, TD)
     ky = []
     for row in KY:
         p_, n, m, s_, e_, od, hrs, fee, url = row[:9]
