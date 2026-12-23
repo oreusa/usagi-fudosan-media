@@ -10699,9 +10699,9 @@
 "hatsumode": 20,
 "hatsuuri": 6,
 "jikka": 1,
-"kaiten": 548,
+"kaiten": 618,
 "nenmatsu": 11,
-"o": 738,
+"o": 741,
 "toshikoshi": 25
 },
 "pages": {
@@ -10837,7 +10837,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 656
+"n": 657
 },
 "/kaiten-week": {
 "k": "items",
@@ -10862,35 +10862,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 317
+"n": 316
 },
 "/okaimono": {
 "at": "2026-12-24",
@@ -10992,7 +10992,7 @@
 },
 "/uru": {}
 },
-"sitemap": 1525
+"sitemap": 1598
 },
 "関西": {
 "dirs": {
@@ -11000,20 +11000,16 @@
 "hatsumode": 30,
 "hatsuuri": 7,
 "jikka": 1,
-"kaiten": 250,
+"kaiten": 279,
 "kawaru": 3,
 "nenmatsu": 6,
-"o": 587,
+"o": 598,
 "toshikoshi": 36
 },
 "pages": {
 "/akiya-ranking": {
 "k": "rows",
 "n": 181
-},
-"/cake": {
-"k": "items",
-"n": 7
 },
 "/chika-kansai": {
 "k": "rows",
@@ -11032,7 +11028,7 @@
 "n": 205
 },
 "/furusato": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "k": "cats",
 "n": 3
 },
@@ -11085,7 +11081,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 159
+"n": 187
 },
 "/jikka": {
 "k": "tw",
@@ -11157,42 +11153,42 @@
 "n": 81
 },
 "/nesage": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "k": "rows",
 "n": 241
 },
 "/odekake": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-nara": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 588
+"n": 598
 },
 "/okaimono": {
-"at": "2026-12-23",
+"at": "2026-12-24",
 "k": "cats",
-"n": 82
+"n": 83
 },
 "/otoku": {},
 "/present": {
@@ -11201,7 +11197,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 85
+"n": 86
 },
 "/sagasu": {
 "k": "rows",
@@ -11209,7 +11205,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 151
+"n": 170
 },
 "/toshikoshi": {
 "k": "items",
@@ -11229,6 +11225,7 @@
 "/uru-eki-h9a95f9": {},
 "/uru-eki-ha866a1": {},
 "/uru-eki-haa21b5": {},
+"/uru-eki-hea218c": {},
 "/uru-eki-o2a11f3": {},
 "/uru-eki-o2dd932": {},
 "/uru-eki-o3cbaf3": {},
@@ -11250,14 +11247,16 @@
 "/uru-eki-oc2618e": {},
 "/uru-eki-oc33f19": {},
 "/uru-eki-oc533ff": {},
+"/uru-eki-oc6016c": {},
 "/uru-eki-oc9f42f": {},
+"/uru-eki-occ7141": {},
 "/uru-eki-ocea69e": {},
 "/uru-eki-oe17940": {},
 "/uru-kaitai-shimekiri": {},
 "/uru-kouken": {},
 "/uru-nagaya": {}
 },
-"sitemap": 1059
+"sitemap": 1101
 }
 }
 }
