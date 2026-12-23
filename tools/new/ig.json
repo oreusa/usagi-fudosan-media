@@ -1861,5 +1861,53 @@
    "namikirihallofficial"
   ],
   "auto": 1
+ },
+ "あわじグリーン館 ウィンターガーデン 2026": {
+  "acc": [
+   "Awaji_botanicalg"
+  ],
+  "auto": 1
+ },
+ "同志社大学 京田辺キャンパス クリスマスツリー 2026": {
+  "acc": [
+   "doshisha_kirib"
+  ],
+  "auto": 1
+ },
+ "リーガロイヤルホテル大阪 ロイヤル・クリスマス 2026": {
+  "acc": [
+   "rihgaroyalhotel_official"
+  ],
+  "auto": 1
+ },
+ "あべてん ウィンタープレゼント 2026（てんしば）": {
+  "acc": [
+   "hikari_kyouen"
+  ],
+  "auto": 1
+ },
+ "ルクア大阪 クリスマスイルミネーション 2026": {
+  "acc": [
+   "lucua_osaka"
+  ],
+  "auto": 1
+ },
+ "グランフロント大阪 シャンパンゴールドイルミネーション": {
+  "acc": [
+   "grand.front.osaka"
+  ],
+  "auto": 1
+ },
+ "KITTE大阪 Merry go Christmas": {
+  "acc": [
+   "kitteosaka"
+  ],
+  "auto": 1
+ },
+ "LICはびきの ウィンターイルミネーション 2026": {
+  "acc": [
+   "lichabikino"
+  ],
+  "auto": 1
  }
 }

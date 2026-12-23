@@ -687,6 +687,12 @@
 "site": "大阪中之島美術館 |",
 "tried": "2026-12-05"
 },
+"https://namikiri.jp/event/11191/": {
+"desc": "",
+"img": "https://namikiri.jp/wp-content/uploads/d2753e42a6d71a0e8758d2c3febac2fc.jpg",
+"site": "南海浪切ホール",
+"tried": "2026-12-23"
+},
 "https://nanzenji.or.jp/": {
 "desc": "臨済宗大本山 南禅寺 公式サイト",
 "img": "",
@@ -1145,6 +1151,12 @@
 "site": "筒井八幡神社",
 "tried": "2026-12-22"
 },
+"https://uji-citypark.jp/botanical/pages/63/": {
+"desc": "宇治市植物公園のイベント案内です",
+"img": "https://uji-citypark.jp/botanical/files/site_config/capture.jpg",
+"site": "宇治市植物公園",
+"tried": "2026-12-23"
+},
 "https://umedameetsheart.com/": {
 "err": "<urlopen error [Errno -3] Temporary failure in name resolution>",
 "tried": "2026-12-23"
@@ -1375,6 +1387,12 @@
 "img": "",
 "site": "尼崎市公式ホームページ",
 "tried": "2026-12-13"
+},
+"https://www.city.asago.hyogo.jp/site/takeda/27864.html": {
+"desc": "竹田城 いつ開いている 積雪 観覧時間 初日の出 元旦",
+"img": "",
+"site": "city.asago.hyogo.jp",
+"tried": "2026-12-23"
 },
 "https://www.city.asago.hyogo.jp/soshiki/5.html": {
 "desc": "",
