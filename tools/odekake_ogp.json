@@ -205,6 +205,12 @@
 "site": "event.nsa.pref.nara.jp",
 "tried": "2026-12-05"
 },
+"https://events.p-e.jp/kyotokogen/nijojo2027/spring/": {
+"desc": "そうだ 京都、行こう。Presents｜2027年3月19日(金)〜4月18日(日)、世界遺産・二条城で史上最大の夜桜ライトアップ。50品種の桜と100台のプロジェクターが城全域を彩ります。18:00〜22:00(最終入場21:00)。",
+"img": "https://events.p-e.jp/kyotokogen/nijojo2027/spring/assets/ogp-sakura-kv.jpg",
+"site": "京都光源",
+"tried": "2026-12-23"
+},
 "https://farm.or.jp/event/13354": {
 "desc": "あったかお風呂にの～んびりつかるカピバラさん♨ カピバラ温泉 寒～い冬はカピバラた",
 "img": "",
@@ -2105,6 +2111,12 @@
 "img": "https://www.city.kyotanabe.lg.jp/design_img/",
 "site": "京田辺市ホームページ",
 "tried": "2026-12-13"
+},
+"https://www.city.kyoto.lg.jp/bunshi/page/0000361194.html": {
+"desc": "",
+"img": "https://www.city.kyoto.lg.jp/css/img/ogp.png",
+"site": "京都市情報館",
+"tried": "2026-12-23"
 },
 "https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html": {
 "desc": "",
