@@ -242,11 +242,23 @@
 "site": "ららぽーとEXPOCITY",
 "tried": "2026-12-04"
 },
+"https://mitsui-shopping-park.com/lalaport/expocity/shopguide/3670308.html": {
+"desc": "クラークス店舗紹介ページ。ららぽーとEXPOCITY 2F 〒565-0826 大阪府吹田市千里万博公園2-1。営業時間 施設営業時間に準ずる TEL 06-4860-6422",
+"img": "https://mitsui-shopping-park.com/lalaport/expocity/shopguide/3670308/image1.jpg",
+"site": "ららぽーとEXPOCITY",
+"tried": "2026-12-23"
+},
 "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041.html": {
 "desc": "",
 "img": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041/image1.jpg",
 "site": "ららぽーと和泉",
 "tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/": {
+"desc": "オープン・リニューアルのご紹介ページです。「ららぽーと門真」は「三井アウトレットパーク 大阪門真」との複合型ショッピングモール！黒門市場をはじめとする魅力的なグルメ、シネマも楽しめる充実の約250店舗。",
+"img": "",
+"site": "ららぽーと門真",
+"tried": "2026-12-23"
 },
 "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3657281.html": {
 "desc": "",
@@ -296,6 +308,12 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-04"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667149.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667149/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-23"
+},
 "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3671429.html": {
 "desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
 "img": "",
@@ -331,6 +349,12 @@
 "img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3690873/image1.png",
 "site": "ららぽーと堺",
 "tried": "2026-12-10"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3700108.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3700108/image1_1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-23"
 },
 "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3703111.html": {
 "desc": "",
@@ -450,15 +474,24 @@
 "site": "PAPABUBBLE ONLINE",
 "tried": "2026-12-04"
 },
+"https://pilates-totoyase.com/bentencho/": {
+"desc": "完全個室で整体×マシンピラティスなら弁天町駅から徒歩1分のピラティス・トトヤセ 弁天町店。女性専用のプライベート空間で個々に合わせて不調改善とスタイルを同時に叶える寄り添い型スタジオです。 当スタジオでは、プロのインストラクターがマシンピラ",
+"img": "",
+"shared": 1,
+"site": "ピラティス・トトヤセ",
+"tried": "2026-12-23"
+},
 "https://pilates-totoyase.com/organization/recruit-2/": {
 "desc": "RECRUITING 現在の募集店舗 営業中の店舗と、これからオープンする店舗で募集しています。 松江店（島根）11月22日 OPEN 弁天町店（大阪）2026年12月オープン予定 豊中店（大阪）2027年1月オープン予定 本八幡店（千葉）",
-"img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
+"img": "",
+"shared": 1,
 "site": "ピラティス・トトヤセ",
 "tried": "2026-12-04"
 },
 "https://pilates-totoyase.com/toyonaka/": {
 "desc": "阪急「豊中」駅から徒歩3分、1月4日オープン予定のピラティス・トトヤセ豊中店。女性専用・完全個室で、整体とマシンピラティスを組み合わせたマンツーマンレッスンを行います。初回体験は90分1,000円。",
-"img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
+"img": "",
+"shared": 1,
 "site": "ピラティス・トトヤセ",
 "tried": "2026-12-12"
 },
@@ -1814,6 +1847,12 @@
 "err": "HTTP Error 403: Forbidden",
 "tried": "2026-12-22"
 },
+"https://www.aeontown.co.jp/matsubara/shop/detail/?id=005021": {
+"desc": "イオンタウン松原の楽天モバイルをご紹介しています。",
+"img": "https://www.aeontown.co.jp/chuzai/uploads/images/resized/0x0/aeontown/000462/000462/4db738dc.png",
+"site": "イオンタウン松原",
+"tried": "2026-12-23"
+},
 "https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002": {
 "err": "HTTP Error 403: Forbidden",
 "tried": "2026-12-22"
@@ -2010,6 +2049,12 @@
 "site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
 "tried": "2026-12-07"
 },
+"https://www.maru-jyu.com/shop/172/": {
+"desc": "あまがさきキューズモール店 ※閉店 ｜ 手芸の丸十は、関西を中心に全国で61店舗を展開しています。「あなたの近くにある手芸屋さん」として、地域に寄り添いながら、手芸材料や手芸キット、生地・布などの手芸用品を販売しています。",
+"img": "",
+"site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
+"tried": "2026-12-23"
+},
 "https://www.okuwa.net/kouhou/pdf/2026/release1127.pdf": {
 "desc": "",
 "img": "",
@@ -2057,6 +2102,12 @@
 "img": "",
 "site": "toyoko-inn.com",
 "tried": "2026-12-04"
+},
+"https://www.watts-jp.com/shop/54455/": {
+"desc": "100円ショップ・生活雑貨のワッツ（Watts）の ワッツウィズ神野フーディーズ店<!- 18104 -> の店舗詳細情報ページです。 - 株式会社ワッツ",
+"img": "https://www.watts-jp.com/wp-content/uploads/2023/05/ogp.png",
+"site": "株式会社ワッツ",
+"tried": "2026-12-23"
 },
 "https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/": {
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
