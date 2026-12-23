@@ -218,7 +218,7 @@ if(m)m.innerHTML="<b style=\"display:block;font-size:13.5px;color:#231E1B\">お�
 var pl=$("pl"),tx=$("tx"),em=$("em"),tl=$("tl"),first=f.firstElementChild;
 [lab(pl),pl,lab(tx),tx].forEach(function(el){if(el)f.insertBefore(el,first);});
 var lt=lab(tx);if(lt)lt.innerHTML="聞きたいこと<em>任意・ひとことでOK</em>";tx.placeholder=KH[2];tx.style.minHeight="88px";
-var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value="目安で見た内容："+memo+"\n";
+var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value=(/。$/.test(memo)?"":"目安で見た内容：")+memo+"\n";
 var le=lab(em);if(le)le.innerHTML="メールアドレス<em>メールか電話、どちらか1つ必須</em>";
 var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>メールか電話、どちらか1つ必須</em>";
 var tt=$("ttw");
