@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-23 11:55 JST・3150件・HPの全ページ）
+# リンクの確かめ（2026-12-23 12:07 JST・3152件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／10・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1374／8・ほか 773／29
+種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1376／8・ほか 773／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -49,10 +49,6 @@
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 土地→（links/machi/hyogo-14.html）500 https://realestate.yahoo.co.jp/land/search/06/28/28214/
-- ✗ [不動産] 中古マンション→（links/machi/hyogo-16.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/28/28219/
-- ✗ [不動産] 土地→（links/machi/kyoto-20.html）500 https://realestate.yahoo.co.jp/land/search/06/26/26322/
-- ✗ [不動産] 中古マンション→（links/machi/kyoto-24.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/26/26206/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusho05.pdf
@@ -61,7 +57,9 @@
 
 ## 別の催しに同じURL（どちらかが違うページかも）
 - links/index.html：みんなおいで！おはなしレストラン ／ 新春コンサート ／ 親子であそぼ♪～クリスマスコンサート～ → https://www.city.nara.lg.jp/site/shimindayori/280118.html
+- links/index.html：大和文華館 無料招待デー ／ 歌舞音曲の美術（大和文華館） → https://www.kintetsu-g-hd.co.jp/culture/yamato/exhibition/kabuongyoku.html
 - links/index.html：宝塚西谷の森公園 凧作りと凧あげ ／ 宝塚西谷の森公園 初日の出登山 ／ 宝塚西谷の森公園 森で短歌を楽しもう ／ 宝塚西谷の森公園 火起こし体験と焼きマシュマロ ／ 宝塚西谷の森公園 蜜蝋でろうそく作り ／ 宝塚西谷の森公園 里山アイディア料理 → https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf
+- links/index.html：福の神すたいる 堀内ゑびすコレクション展（酒ミュージアム） ／ 節句の人形 馬車行列でゆく春の宴（酒ミュージアム） → https://sake-museum.jp/exhibitions/3567/
 - links/index.html：楽しいお天気講座 雪の結晶を作ろう ／ 科学実験大会2027（観覧） → https://www.sci-museum.jp/event/schedule/
 - links/index.html：ぜんざいの振る舞い ／ 冬の野鳥観察会 → https://nishikori.osaka-park.or.jp/eventpage/
 - links/index.html：学芸講座① くらしをくらべる－明治から平成、時々古墳時代 ／ 学芸講座②「旧堺燈台」堺を見守り続けて150年 → https://www.city.sakai.lg.jp/kanko/hakubutsukan/exhibition/kikaku_tokubetsu/timetravel2026.html
