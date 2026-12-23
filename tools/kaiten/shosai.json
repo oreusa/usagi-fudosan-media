@@ -2121,11 +2121,14 @@
    "when": "2027/1/11（月・祝）で営業終了",
    "tm": "平日10:00〜20:00、土日祝10:00〜21:00",
    "park": "ららぽーと堺の無料駐車場 約3,050台",
-   "what": "トレーニング・格闘技・スポーツの道具と服の店。ららぽーと堺の2階にあり、1月11日（月・祝）で営業を終える（前に出ていた1/10から1日のびた）。近鉄の河内松原駅からバスで約18分、「美原区役所東口」から歩いて約5分。",
+   "what": "ダンベルやボクシングのグローブ、運動の服の店。",
    "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3690873.html",
    "p": "大阪",
    "d": "2027-01-11",
-   "fix": 1
+   "fix": 1,
+   "kai": "2F",
+   "atsukai": "スポーツアパレル・シューズ・トレーニング用品・格闘技用品",
+   "ato": "BODYMAKER イオンモール堺鉄砲町店"
   },
   "餃子酒飯大阪王バルチカ03店": {
    "n": "餃子酒飯 大阪王 バルチカ03店",
@@ -2747,6 +2750,116 @@
    "u": "https://prtimes.jp/main/html/rd/p/000000006.000182814.html",
    "p": "群馬",
    "d": "2026-11-22"
+  },
+  "commecastyleららぽーと和泉": {
+   "n": "COMME CA STYLE ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3702041.html",
+   "kai": "3F",
+   "atsukai": "レディス、メンズ、キッズ",
+   "ato": "株式会社ファイブフォックス カスタマーサービス（電話 0120-114-563、10:00〜18:00）",
+   "what": "コムサイズムなど、大人と子ども（100〜130cm）の服の店。"
+  },
+  "ikkaららぽーと堺": {
+   "n": "ikka ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3705449.html",
+   "kai": "1F",
+   "sale": "12/1から閉店セール",
+   "what": "家族の服がそろうカジュアルの店。"
+  },
+  "spinnsららぽーと堺": {
+   "n": "SPINNS ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-04",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3715774.html",
+   "kai": "3F",
+   "sale": "店の全品10％引き、古着は50％引き",
+   "what": "若い人向けの服の店。"
+  },
+  "orihicahalfmarketららぽーと堺": {
+   "n": "ORIHICA HALF MARKET ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3709861.html",
+   "kai": "1F",
+   "sale": "最大70％引き",
+   "what": "仕事の服ORIHICAを、値下げして売る店。"
+  },
+  "onwardcrossetselectららぽーと堺": {
+   "n": "ONWARD CROSSET SELECT ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3704031.html",
+   "kai": "1F",
+   "atsukai": "ANY SIS、UNFILO、ANY、steppi",
+   "sale": "12/18から、全品2点買うと10％引き",
+   "what": "ANY SISやUNFILOなど、オンワードのネット店の服を試せる店。"
+  },
+  "マークスアンドウェブららぽーと堺": {
+   "n": "マークスアンドウェブ ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-24",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717725.html",
+   "kai": "2F",
+   "ato": "マークスアンドウェブ お客様窓口（電話 0120-75-6868、9:00〜17:00）",
+   "what": "植物の成分を使ったせっけんや、体の手入れの品の店。"
+  },
+  "cocohillsららぽーと堺": {
+   "n": "COCOHILLS ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3717712.html",
+   "kai": "1F",
+   "ato": "株式会社KINDREAM",
+   "what": "D.KELLYとHUND REDのバッグの店。"
+  },
+  "kebozららぽーと門真": {
+   "n": "KEBOZ ららぽーと門真",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/3718610.html",
+   "ato": "KEBOZ蔵前店（電話 03-5846-9395、12:00〜20:00）",
+   "what": "服のブランド「KEBOZ」の店。2階のアウトレットフロアにある。"
+  },
+  "citenユナイテッドアローズららぽーと堺": {
+   "n": "CITENユナイテッドアローズ ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3720734.html",
+   "kai": "2F",
+   "atsukai": "服、ファッション雑貨",
+   "what": "ユナイテッドアローズが2021年に始めた服のブランドの店。"
+  },
+  "coenららぽーと堺": {
+   "n": "coen ららぽーと堺",
+   "p": "大阪",
+   "d": "2027-01-17",
+   "u": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3716640.html",
+   "kai": "1F",
+   "sale": "12/29まで、セール品が2点で10％、3点で20％引き",
+   "what": "ふだん着の服の店。"
+  },
+  "カメラのキタムラららぽーと甲子園": {
+   "n": "カメラのキタムラ ららぽーと甲子園",
+   "p": "兵庫",
+   "d": "2027-01-24",
+   "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3725167.html",
+   "kai": "ウッズウォークモール 2F",
+   "atsukai": "デジカメプリント、写真関連グッズ",
+   "ato": "カメラのキタムラ エビスタ西宮店（電話 0798-37-1633、10:00〜21:00）",
+   "what": "写真のプリントとフォトブックの店。"
+  },
+  "ベストライフららぽーと甲子園": {
+   "n": "ベストライフ ららぽーと甲子園",
+   "p": "兵庫",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3724757.html",
+   "kai": "リバーウォークモール 2F",
+   "ato": "ベストライフ苦楽園口駅前店（電話 0120-260-308、10:00〜19:00）",
+   "what": "貴金属やブランド品、お酒、家電などの買い取りの店。"
   }
  }
 }
