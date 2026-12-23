@@ -102,6 +102,11 @@ def find_date(s, pub):
     return out
 
 
+# 12/23 かぎかっこの直後がこの形なら、それはお店ではなく料理・設備・製品・しくみの名前
+NOTNAME = re.compile(r"^[」』”]?(?:など|や「|や『|＆|&|も|が|を|へ|で|の)?(?:新登場|が?登場[！!]|を?公開|を?導入|本格展開|を?提供|が?見つかる|へ全面|に参画|を?搭載|は捨てずに)")
+ABROAD = re.compile(r"(?:中国|アジア|タイ|台湾|韓国|香港|マレーシア|ベトナム|シンガポール|米国|アメリカ|ハワイ)(?:・アジア)?(?:国内)?(?:に|で|へ)?(?:初出店|1号店|初のフードコート|初進出)")
+
+
 def name_of(title):
     """12/22 夜：「焼肉ホルモン 龍の巣」の店が「シン新宿三丁目店」、「もつ焼きばん」の店が「大宮店」、「ネクステージ桜井店」が「総合店」と出ていた
     → 地名だけの店名は前の【】「」のお店の名前とつなぐ。「総合店」のような種類の言葉は名前にしない"""
@@ -258,8 +263,11 @@ def from_release(u, t, pub, h):
     if not ds:
         return None  # 日付の無い発表は載せない（いつか分からない物は「速報」にならない）
     n = name_of(t)
-    if not n:
-        return None
+    if not n or NOTNAME.search(t[t.find(n) + len(n):][:22]) or ABROAD.search(t):
+        return None  # 12/23 料理・設備・製品の名前が店名になっていた（「ポークグリル」「レインボー」など）
+    if "店" not in n:  # 12/23 「クラブピラティス」「セルフカフェ」だけでは、どこの店か分からない → 題に「名前…〇〇店」があれば、その店の名前まで入れる
+        m = re.search(re.escape(n) + r"[」』]?(?:が|は)?[\s　]?([一-龥ァ-ヶー]{2,12}店)(?=[がはをに、。！!\s」』]|\d|$)", t)
+        if m and not re.search(r"^(?:新|旗艦|路面|常設|直営|専門|号|初出|新規出)店$|百貨店|専門店", m.group(1)): n = n + " " + m.group(1)
     pt = re.sub(r"【[^】]*】|\[[^\]]{1,12}\]|［[^］]{1,12}］|\s+", " ", t).strip()
     if len(pt) > 110:  # 12/11 前は79字で切って「…」＝途中で切れた文がページに出ていた → 句の切れ目で切り「…」を付けない
         pt = re.sub(r"[、｜| ！!。][^、｜| ！!。]*$", "", pt[:110]) or pt[:110]
@@ -271,6 +279,7 @@ def from_release(u, t, pub, h):
         _mc = re.search(re.escape(_tp[0]) + r"([^\s、。「」『』（）()]{1,6}?[市区町村])", t)
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
     tm = re.sub(r"^[>＞→\s]+", "", tm)
+    tm = re.sub(r"[\s　・、■※]*(?:定休日|休業日|休館日|所在地|住所|アクセス|電話番号|TEL)\s*[:：]?\s*$", "", tm)  # 12/23 次の項目の見出しだけが後ろに残っていた
     tm = re.sub(r"^(?:[\[［]|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
@@ -463,6 +472,8 @@ def lalaport(have):
                  "pl": (street + "（" + fac + "）")[:70], "tm": "", "u": u, "added": TODAY.isoformat(), "src": "lalaport", "auto": 1}
             if k == "open" and "リニューアル" in ttl:
                 x["sub"] = "リニューアル"
+            if not re.search(r"ららぽーと|アウトレットパーク", n):  # 12/23 「ゴンチャ」「coen」だけでは、どこの店の話か分からない → 施設の名前まで店名に入れる
+                x["n0"] = n; x["n"] = n + " " + fac.replace("アーバンドック ", "")
             out.append(x); have.add((u, n))
     return out
 
@@ -502,7 +513,7 @@ def recheck(items, limit=15):
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
-    have = {(x["u"], x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
+    have = {(x["u"], x.get("n0") or x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
     have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower()) for x in items if x.get("n") and x.get("d")}
     seen = {}
     if os.path.exists(SEEN):
