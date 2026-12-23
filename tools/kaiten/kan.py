@@ -1,0 +1,101 @@
+"""館ごとの「開店・閉店まとめ」ページ（/kaiten/kan-〇〇）。12/23 月：閉まる店のページが店ごとに分かれ、館でまとめて見られる所が無かった。
+行（kansai.json / kaiten.json）と店の中身（shosai）から作るだけで、新しい事実は足さない。動く予定が4店より少ない館は作らない。
+関東は scripts/kaiten_kan.py（この写し）。"""
+import datetime
+import json
+import os
+import re
+
+W = "月火水木金土日"
+KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知らせの一覧
+    ("ららぽーと堺", "lalaport-sakai", r"ららぽーと堺", "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/"),
+    ("ららぽーと門真", "lalaport-kadoma", r"ららぽーと門真", "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/"),
+    ("ららぽーと横浜", "lalaport-yokohama", r"ららぽーと横浜", "https://mitsui-shopping-park.com/lalaport/yokohama/openrenewal/"),
+    ("ららぽーと湘南平塚", "lalaport-hiratsuka", r"ららぽーと湘南平塚", "https://mitsui-shopping-park.com/lalaport/hiratsuka/openrenewal/"),
+    ("ららぽーと柏の葉", "lalaport-kashiwa", r"ららぽーと柏の葉", "https://mitsui-shopping-park.com/lalaport/kashiwa/openrenewal/"),
+    ("ららぽーと立川立飛", "lalaport-tachikawa", r"ららぽーと立川立飛", "https://mitsui-shopping-park.com/lalaport/tachikawa/openrenewal/"),
+    ("ららぽーと海老名", "lalaport-ebina", r"ららぽーと海老名", "https://mitsui-shopping-park.com/lalaport/ebina/openrenewal/"),
+]
+
+
+def _d(x): return datetime.date.fromisoformat(x["d"])
+
+
+def rows_of(k, items, today):
+    """その館の、これから動く店と、この45日に動いた店"""
+    return [x for x in items if re.search(k[2], (x.get("pl") or "") + " " + x["n"]) and (_d(x) - today).days >= -45]
+
+
+def kans(items, today):
+    out = []
+    for k in KAN:
+        r = rows_of(k, items, today)
+        if sum(1 for x in r if _d(x) >= today) >= 3 and len(r) >= 4: out.append((k, r))
+    return out
+
+
+def link_of(x, items, today):
+    """1店のページから館のまとめへの1行（館のページがある時だけ）"""
+    for k, r in kans(items, today):
+        if any(y is x for y in r): return f'<p class="sp-more"><a href="/kaiten/kan-{k[1]}" data-k="1店｜館のまとめ">{k[0]}の開店・閉店をまとめて見る →</a></p>'
+    return ""
+
+
+def pages(items, today, spd, slug, shosai, esc, base):
+    made = []
+    for k, r in kans(items, today):
+        name = k[0]
+        src = next((os.path.join(spd, slug(x) + ".html") for x in r if os.path.exists(os.path.join(spd, slug(x) + ".html"))), None)
+        if not src: continue
+        t = open(src, encoding="utf-8").read()
+        if '<nav class="sp-bc"' not in t or '<div class="kfol">' not in t: continue
+        up = sorted((x for x in r if _d(x) >= today), key=lambda x: (x["d"], x["n"]))
+        cl = [x for x in up if x["k"] == "close"]; op = [x for x in up if x["k"] != "close"]
+        dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
+        nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
+        ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
+
+        def li(x):
+            s = shosai(x["n"], x["d"]); d = _d(x)
+            w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
+            v = "閉店" if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
+            bits = [f"{w} {v}", s.get("kai", ""), (s.get("what") or "").rstrip("。"), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
+            nm = x.get("n0") or x["n"]
+            u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
+            return f'<a href="{esc(u)}" data-k="館のまとめ｜店">{esc(nm)}<small>{esc("・".join(b for b in bits if b))}</small></a>'
+
+        def sec(h, p, xs):
+            return f'<section class="sp-sec"><h2>{esc(h)}</h2><p class="sp-chk">{esc(p)}</p><div class="drel">' + "".join(li(x) for x in xs) + "</div></section>" if xs else ""
+        sale = [x for x in cl if shosai(x["n"], x["d"]).get("sale")]
+        lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
+        ver = "閉店" if nx["k"] == "close" else "オープン"
+        when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
+        dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}〜{_d(cl[-1]).month}/{_d(cl[-1]).day}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
+             [("元の発表", f'<a href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式">{esc(name)}の公式のお知らせ ↗</a>')]
+        g = re.search(r'<div class="sp-hero">.*?<h1>', t, re.S).group(0)
+        g = re.sub(r'<span class="tag [a-z]+">.*?</span>', '<span class="tag open">まとめ</span>', g); g = re.sub(r'(<span class="gn">.*?</svg>)[^<]*', r'\1施設', g, flags=re.S); g = re.sub(r'<span class="hs">.*?</span>', "", g)
+        bc = re.sub(r'› [^›<]*</nav>$', f'› {esc(name)}</nav>', re.search(r'<nav class="sp-bc".*?</nav>', t, re.S).group(0), flags=re.S)
+        h1 = f"{name}の開店・閉店"
+        body = (bc + g + esc(h1) + "</h1></div></div>" + when + f'<p class="sp-pt">{esc(lead)}</p><dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl) + "</dl>"
+                f'<div class="sp-btn"><a class="p" href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式ボタン">公式のお知らせを見る ↗</a><button type="button" class="s" id="sh" data-k="館のまとめ｜送る">LINEなどで送る</button></div>'
+                + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl)
+                + sec(f"{name}でこれから開く店", "期間限定の店と、館の中で移る店も入れています。", op)
+                + sec("この45日に開いた店・閉まった店", "新しい順です。", dn))
+        a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
+        t = t[:a] + body + t[b:]
+        yr = sorted({_d(x).year for x in up}); title = f"{name}の閉店・開店 {yr[-1]}｜これから閉まる{len(cl)}店" + (f"・開く{len(op)}店" if op else "") + "の日付と階" if cl else f"{name}の新しいお店 {yr[-1]}｜これから開く{len(op)}店"
+        names = "・".join((x.get("n0") or x["n"]) for x in (cl or op)[:4])
+        desc = f"{lead}{names}ほか。{today.month}/{today.day}に確かめました。"
+        url = f"{base}kaiten/kan-{k[1]}"; old = re.search(r'<link rel="canonical" href="([^"]+)"', t); old = old.group(1) if old else ""
+        t = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", t, count=1, flags=re.S)
+        for prop in ('<meta name="description" content="', '<meta property="og:description" content="'):
+            t = re.sub("(" + re.escape(prop) + ')[^"]*', lambda m: m.group(1) + esc(desc), t, count=1)
+        t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(h1), t, count=1)
+        if old: t = t.replace(f'"{old}"', f'"{url}"')
+        t = re.sub(r'<script type="application/ld\+json">.*?</script>', "", t, flags=re.S).replace('<meta name="robots" content="noindex,follow">', "")
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(up), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": x["n"], "url": f"{base}kaiten/{slug(x)}"} for i, x in enumerate(up)]}
+        t = t.replace("</head>", f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>', 1)
+        open(os.path.join(spd, f"kan-{k[1]}.html"), "w", encoding="utf-8").write(t)
+        made.append(f"kan-{k[1]}")
+    return made
