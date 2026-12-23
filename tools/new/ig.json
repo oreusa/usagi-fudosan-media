@@ -1843,5 +1843,17 @@
    "sakai_city_museum"
   ],
   "auto": 1
+ },
+ "宇治市植物公園 お正月と縁起の良い植物展・ひょうたん展": {
+  "acc": [
+   "ucbpark"
+  ],
+  "auto": 1
+ },
+ "竹田城跡 初日の出の特別観覧": {
+  "acc": [
+   "takeda_castle"
+  ],
+  "auto": 1
  }
 }
