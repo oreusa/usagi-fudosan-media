@@ -66,6 +66,21 @@ def _sn(t):  # 12/5 出典の名前：【公式】・[公式サイト]・「 - �
     t = re.split(r"\s+[-–]|｜|\|", t)[0]
     t = re.sub(r"20\d\d", "", t).strip(" 　-–:：")
     return t[:24] or "公式ページ"
+
+def _hi_chigau(t, st, en):
+    """12/23 公式ページの紹介に、別の会場・去年の日が書いてあった（水戸の展覧会に「3/26(水)より松屋銀座」・てんしばに「2025年11月28日〜」）
+    → 紹介の中に日付があるのに、この催しの期間に1つも入らない時は、紹介を出さない。"""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", st or ""): return False
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", en or ""): en = st
+    hi = []
+    for y, m, d in re.findall(r"(?:(20\d\d)\s*[年/.]\s*)?(?<![\d/])(\d{1,2})\s*[月/]\s*(\d{1,2})(?=\s*(?:日|[(（]|[〜～~\-]))", t):
+        if y and int(y) < 2024: continue
+        if not (1 <= int(m) <= 12 and 1 <= int(d) <= 31): continue
+        for yy in ([y] if y else [st[:4], en[:4]]):
+            hi.append(f"{yy}-{int(m):02d}-{int(d):02d}")
+    return bool(hi) and not any(st <= h <= en for h in hi)
+
+
 def _og_intro(d, nm):
     d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(d or "")))).strip()
     # 12/5 見直し：サイト全体の決まり文句（「〜の情報サイト」「掲載しています」）・別の年の回・※の注意書きは使わない
@@ -73,6 +88,7 @@ def _og_intro(d, nm):
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
     if any(int(y) not in (_yr, _yr + 1) for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
+    d = re.sub("[\u2600-\u27BF\uFE0F\U0001F300-\U0001FAFF]+ *", "", d)  # 12/23 絵文字のまま引いていた（「⛄️❄️ 冬まつり」）
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
     d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
     if len(re.findall(r"[A-Za-z]", d)) > len(d) * .3: return ""
@@ -447,6 +463,7 @@ for sp in spots:
     _acc = [z for z in re.split(r"(?<=。)", _src) if re.search(r"駅|バス|シャトル|行き方", z) and len(z) < 160]
     _o = _OGP.get(sp["url"]) or {}
     _oi = _og_intro(_o.get("desc", ""), nm)
+    if _hi_chigau(_o.get("desc") or "", sp["st"], sp["en"]): _oi = ""
     if _OGN.get((_o.get("desc") or "")[:60], 0) > 1: _oi = ""
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
     if re.search(r"未定|見送", mo.get("note") or ""): _oi = ""  # 12/22 西大寺 節分：紹介の定型文が「豆まきが行われます」と言い切るが、同じページに今年は未定とある → 自分の文だけ出す
