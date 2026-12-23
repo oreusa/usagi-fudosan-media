@@ -285,6 +285,8 @@ def from_release(u, t, pub, h):
     n = name_of(t)
     if not n or NOTNAME.search(t[t.find(n) + len(n):][:22]) or ABROAD.search(t):
         return None  # 12/23 料理・設備・製品の名前が店名になっていた（「ポークグリル」「レインボー」など）
+    if re.search(r"モデルルーム|開店後|オープン後初|お披露目会|住宅展示場", t):
+        return None  # 12/24 もう開いている店の新商品の催し（Cookie Monday）・マンションのモデルルームが、新しい店として入っていた
     if re.search(r"(?:大市|朝市|歳末市|フェア|セール|キャンペーン|バーゲン|まつり|祭り|物産展)$", n):
         return None  # 12/23 店の売り出し「歳末大市」（黒門中川）が、新しい店として入っていた（催しは おでかけ で出す）
     # 12/23 ブランド「TeaDrop.」が「東急フードショーエッジ」にオープン → 館の名前だけが店名になっていた
