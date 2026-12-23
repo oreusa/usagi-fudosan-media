@@ -348,6 +348,8 @@ def _wk_html(wk, root):
                 d = re.match(r"(\d+)/(\d+)（(.)）", sub)
                 if not d: continue
                 a = re.sub(r"^(東京都|北海道|大阪府|京都府|.{2,3}県)", "", seg[2] if len(seg) > 2 else "")
+                # 12/23 「ららぽーと和泉 3階（和泉市」とかっこの途中で切れて出ていた → かっこの中が市から始まれば、そこから読む
+                a = re.sub(r"^[^（(]*[（(](?:東京都|北海道|大阪府|京都府|.{2,3}県)?(?=[^（）()]{1,6}[市区町村])", "", a)
                 c = re.match(r"^(.+?市.+?区|.+?[市区町村])", a)
                 ks.append((int(d.group(1)) * 100 + int(d.group(2)) + (10000 if int(d.group(1)) < 6 and mon > 6 else 0), d, t, h, c.group(1) if c else (seg[1] if len(seg) > 1 else "")))
             ks.sort(key=lambda x: x[0])
