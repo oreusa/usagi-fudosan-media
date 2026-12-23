@@ -1,6 +1,7 @@
 # 関西イルミネーション2026-2027 の一覧（10/31 確認。リンクは主催者・公式のページ。公式が無い物は市や観光協会のページ）
 # (府県, 名前, 市町村｜会場, 始まり, 終わり, 無料, URL, 昨年の期間=発表前のときだけ)
 ITEMS = [
+ ("和歌山","徐福公園ライトアップ 2026-2027","新宮市｜徐福公園","2026-12-01","2027-01-31",True,"http://www.jofuku.or.jp/index.htm",None),
  ("京都","同志社大学 京田辺キャンパス クリスマスツリー 2026","京田辺市｜同志社大学 京田辺キャンパス","2026-11-30","2027-01-04",True,"https://christian-center.doshisha.ac.jp/cc/christianism/xmas/tree.html",None),
  ("大阪","あべてん ウィンタープレゼント 2026（てんしば）","大阪市天王寺区｜天王寺公園 てんしば","2026-11-03","2027-01-31",True,"https://www.hikari-kyoen.com/area/program07/",None),
  ("大阪","ルクア大阪 クリスマスイルミネーション 2026","大阪市北区｜ルクア大阪 東側の壁","2026-11-04","2026-12-25",True,"https://www.lucua.jp/",None),
@@ -55,7 +56,6 @@ ITEMS = [
  ("和歌山","SHIRARAHAMA Light Parade","白浜町｜白良浜","2026-10-29","2027-03-14",True,"https://www.nankishirahama.jp/news/19718/",None),
  ("和歌山","けやきライトパレード","和歌山市｜JR和歌山駅〜和歌山城〜県庁前（約3.5km）","2026-11-21","2027-02-28",True,"https://keyaki-light-parade.jp/",None),
  ("和歌山","貴志川イルミネーション","紀の川市｜平池緑地公園","2026-12-05","2027-01-29",True,"https://www.wakayama-kanko.or.jp/features/detail_236.html","12/6〜1/30"),
- ("和歌山","徐福公園イルミネーション","新宮市｜徐福公園",None,None,True,"https://www.wakayama-kanko.or.jp/features/detail_750.html","12月初旬〜1月末"),
  ("大阪","ほしだ園地 星のブランコ 光の架け橋","交野市｜大阪府民の森 ほしだ園地","2026-10-18","2027-01-11",False,"https://o-wonderforest.com/hoshida/","10/18〜1/11の土日祝だけ（平日は点かない）"),  # 12/18 手本スレッド：土日祝だけと書く（夜 C-23 が公式で確かめた）
  # 11/2 夜 抜けゼロの確認で追加（ウォーカープラス関西100件＋ジョルダン府県別73件と照合）
  ("大阪","大阪ステーションシティ Twilight Fantasy 2026 MIRACLE CHRISTMAS","大阪市北区｜大阪ステーションシティ","2026-11-02","2026-12-25",True,"https://osakastationcity.com/event/6459/",None),
