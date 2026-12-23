@@ -1,34 +1,16 @@
-# リンクの確かめ（2026-12-23 11:49 JST・3150件・HPの全ページ）
+# リンクの確かめ（2026-12-23 11:55 JST・3150件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／15・紅葉 8／1・イルミ 110／6・初もうで 40／1・おでかけ 1374／26・ほか 773／33
+種類ごと（見た数／開けない数）：不動産 845／10・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1374／8・ほか 773／29
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
-- ✗ [おでかけ] たき火で焼き芋を焼こう（links/index.html）522 https://www.pref.kyoto.jp/kyotoyamashirokanko/event/r8december.html
-- ✗ [おでかけ] 日本各地の凧展（links/index.html）522 https://www.city.fukuchiyama.lg.jp/soshiki/30/18343.html
-- ✗ [おでかけ] 学びでつながる居場所づくり講座～地域でこどもを育てよう～（links/index.html）522 https://www.city.kyotanabe.lg.jp/0000024492.html
-- ✗ [おでかけ] Kyoto Art for Tomorrow 2027 京都府新鋭選抜展（links/index.html）522 https://www.pref.kyoto.jp/bungei/shinei.html
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
-- ✗ [おでかけ] 宇治市消防出初式（links/index.html）522 https://www.city.uji.kyoto.jp/site/ujishobo1952/82570.html
-- ✗ [おでかけ] 二条城の早春（links/index.html）522 https://nijo-jocastle.city.kyoto.lg.jp/event/soushun2027/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/2ae58b54.html）522 https://nijo-jocastle.city.kyoto.lg.jp/event/matsuri2026-1/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d2fc6591.html）522 https://www.city.uji.kyoto.jp/
-- ✗ [おでかけ] Asacyan（CC BY-SA 3.0・Wikimedia Commons）（links/o/f0dd0858.html）429 https://commons.wikimedia.org/wiki/File:Tsukashin_01.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/febddfda.html）503 https://umie.jp/news
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
@@ -58,29 +40,19 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/e34674.html）404 https://www.d-kintetsu.co.jp/app-topics/wakayama/topic-1001678.html
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
-- ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/4bd58b.html）522 https://www.city.uji.kyoto.jp/site/gomi/95534.html
-- ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/772a92.html）522 https://www.city.yawata.kyoto.jp/0000003008.html
-- ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/7c7702.html）522 https://www.city.joyo.kyoto.jp/0000003452.html
 - ✗ [ほか] 町の公式の案内を見る ↗（links/shin/nenmatsu/7d76dd.html）404 https://www.town.kamigori.hyogo.jp/importantnewslist/7924.html
-- ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/de384b.html）522 https://www.city.fukuchiyama.lg.jp/soshiki/24/89907.html
-- ✗ [イルミ] 光のページェント TWINKLE JOYO（links/illumination-kyoto.html）522 https://www.city.joyo.kyoto.jp/joint/0000012800.html
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
-- ✗ [不動産] https://www.pref.kyoto.jp/youchi/documen（links/chika-kansai.html）522 https://www.pref.kyoto.jp/youchi/documents/r8tikakouzigaiyou.pdf
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
-- ✗ [不動産] 京都府 令和8年地価調査（7月1日時点）京都府の市 住宅地の上がり幅1位は向日市（links/fudosan-list.html）522 https://www.pref.kyoto.jp/youchi/documents/r8chika-shikucyosonbetsu-taizennenhikaku.pdf
-- ✗ [不動産] 笠置町（国勢調査 速報）笠置町 人口 953人2025年10月1日の国勢調査（速（links/fudosan-list.html）522 https://www.pref.kyoto.jp/tokei/news/press/2026/5/documents/2025prefsokuho_gaiyo.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
-- ✗ [不動産] 宇治市宇治市 耐震改修の補助 上限115万円木造住宅を耐震改修して評点1.0以上（links/fudosan-list.html）522 https://www.pref.kyoto.jp/taishin/documents/2seidogaiyou.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 京都市京都市 窓の断熱に最大120万円戸建ての窓と断熱を直すと、工事費の2/3が（links/fudosan-list.html）522 https://zerocarbonkyoto.city.kyoto.lg.jp/support/dannetsu/
-- ✗ [不動産] 宇治市の公式ページ →（links/jikka/kyoto-12.html）522 https://www.city.uji.kyoto.jp/soshiki/48/88936.html
-- ✗ [不動産] 城陽市の公式ページ →（links/jikka/kyoto-13.html）522 https://www.city.joyo.kyoto.jp/0000000618.html
-- ✗ [不動産] 京田辺市の公式ページ →（links/jikka/kyoto-18.html）522 https://www.city.kyotanabe.lg.jp/0000023867.html
-- ✗ [不動産] 京田辺市の公式ページ →（links/jikka/kyoto-18.html）522 https://www.city.kyotanabe.lg.jp/0000012033.html
+- ✗ [不動産] 土地→（links/machi/hyogo-14.html）500 https://realestate.yahoo.co.jp/land/search/06/28/28214/
+- ✗ [不動産] 中古マンション→（links/machi/hyogo-16.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/28/28219/
+- ✗ [不動産] 土地→（links/machi/kyoto-20.html）500 https://realestate.yahoo.co.jp/land/search/06/26/26322/
+- ✗ [不動産] 中古マンション→（links/machi/kyoto-24.html）500 https://realestate.yahoo.co.jp/used/mansion/search/06/26/26206/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusho05.pdf
