@@ -26,6 +26,7 @@ def bun(s):
     for x in re.split(r"<[^>]+>", html.unescape(s)):
         if KAZU.search(x.strip()):
             continue
+        x = x.replace("会場の写真：", "写真：")  # 12/24 呼び方だけの直しで、全ページの更新日を進めない
         x = re.sub(r"[\s・／|｜→（）()]+", "", HIGAWARI.sub("", x))
         if len(x) > 1:
             o.append(x)
