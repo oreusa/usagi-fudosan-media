@@ -1,7 +1,5 @@
-# 2026-12-24 03:44 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/chika-kansai https://kansai.townnote.app/christmas https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/chika-kansai
-？ 目（関西）https://kansai.townnote.app/ y0｜画面上部の日付表示｜今日は12月24日なのに「12.23 WED」と表示されている｜「12.24 THU」に更新する
-？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（Anker Store Select ららぽーと和泉）｜12/23オープンとあり今日は12/24なのに「きょう開店」と表示されている｜「昨日開店」に修正するか「もうすぐ開くお店」から外す
-？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（サウィ食堂 和泉店）｜画像には12.21オープンとあり今日は12/24なのに「きょう開店」と表示されている｜正しいオープン日時に修正するか「もうすぐ開くお店」から外す
+# 2026-12-24 21:05 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/chika-kansai https://kansai.townnote.app/christmas https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/chika-kansai
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店（カテゴリカード）｜背景画像に含まれる文字（「STORE」「12月に3店舗…」）とUIの文字（「NEW SHOPS」）が重なって読みにくい｜文字を含まない写真に変更するか、文字の背面に暗いオーバーレイを敷いて視認性を確保する
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
@@ -18,4 +16,4 @@
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/chika-kansai：Gemini が答えない
-？ 目：Gemini のエラー 44回（429 503 TimeoutError）・22分
+？ 目：Gemini のエラー 19回（503 TimeoutError）・9分
