@@ -235,6 +235,24 @@
  },
  {
   "date": "2026-12-24",
+  "slot": "s3",
+  "time": "18:25",
+  "type": "dekiru",
+  "threads_text": "西宮市上甲子園5丁目1番8号に、「BYD AUTO 西宮」が1月4日（月）にオープンします。\n時間は平日 9:30 - 19:00 / 土日祝 9:30 - 20:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "BYD AUTO 西宮（西宮市上甲子園5丁目1番8号）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270104-b4f91c?f=th-dekiru-1224s3"
+  ],
+  "x_text": "西宮・上甲子園に「BYD AUTO 西宮」が1/4（月）オープン\n平日 9:30 - 19:00 / 土日祝 9:30 - 20:00\n開いたら、行ってみたいですか？\n#西宮",
+  "x_thread": [
+   "BYD AUTO 西宮のお知らせです（12/24時点）\nhttps://prtimes.com/main/html/rd/p/000000263.000043078.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270104-b4f91c?f=x-sokuhou-1224s3"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1224-3.jpg",
+  "image_alt": "西宮市上甲子園5丁目1番8号に、「BYD AUTO 西宮」が1月4日（月）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-24",
   "slot": "n7",
   "time": "21:00",
   "type": "hitoeki",
