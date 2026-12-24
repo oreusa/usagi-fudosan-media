@@ -2455,5 +2455,29 @@
    "osakamuseums"
   ],
   "auto": 1
+ },
+ "dancyu祭2027 in 京都": {
+  "acc": [
+   "dancyu_mag"
+  ],
+  "auto": 1
+ },
+ "北野天満宮 筆始祭・天満書（書初め）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "八坂神社 初能奉納": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "八坂神社 祇園のえべっさん": {
+  "acc": [
+   "kyotogionyasaka"
+  ],
+  "auto": 1
  }
 }
