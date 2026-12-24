@@ -11,6 +11,12 @@
 "site": "notomatikyo.com",
 "tried": "2026-12-05"
 },
+"http://www.hasedera.or.jp/free/?id=531": {
+"desc": "奈良大和路の花の御寺、総本山・長谷寺。真言宗豊山派。由来や寺宝の紹介、行事や四季の花、お祭りの紹介、写真ギャラリー。",
+"img": "",
+"site": "hasedera.or.jp",
+"tried": "2026-12-24"
+},
 "http://www.jofuku.or.jp/index.htm": {
 "desc": "���c�@�l�V�{��������̃z�[���y�[�W�ł��B�����䂩��̏��E�ό���񓙂��f�ڂ��Ă��܂��B",
 "img": "",
@@ -1060,6 +1066,12 @@
 "site": "奈良県橿原文化会館",
 "tried": "2026-12-05"
 },
+"https://kashiharajingu.or.jp/event/": {
+"desc": "- 橿原神宮の公式ホームページです。橿原神宮は、奈良県橿原市にあり、御祭神として日本の初代天皇・神武天皇（じんむてんのう）と媛蹈鞴五十鈴媛皇后（ひめたたらいすずひめこうごう）をお祀りしております。ホームページでは、当宮の御由緒、歴史、祭事・行事、境内のみどころなどをご紹介しております。",
+"img": "",
+"site": "kashiharajingu.or.jp",
+"tried": "2026-12-24"
+},
 "https://kashiharajingu.or.jp/news/%E5%88%9D%E8%A9%A3%E6%83%85%E5%A0%B1/14655.html": {
 "desc": "橿原神宮の公式ホームページです。橿原神宮は、奈良県橿原市にあり、御祭神として日本の初代天皇・神武天皇（じんむてんのう）と媛蹈鞴五十鈴媛皇后（ひめたたらいすずひめこうごう）をお祀りしております。ホームページでは、当宮の御由緒、歴史、祭事・行事、境内のみどころなどをご紹介しております。※掲載の情報は予告なく変更となる場合がございます。※掲載の情報は令和8年12月2日時点の内容です。決...",
 "img": "",
@@ -1500,6 +1512,12 @@
 "site": "えびす宮総本社 西宮神社 公式サイト",
 "tried": "2026-12-23"
 },
+"https://niutsuhime.or.jp/event/annual": {
+"desc": "",
+"img": "https://niutsuhime.or.jp/wp-content/uploads/2023/12/e176bd8ce53d91a2651ecdf3f3d3e782.png",
+"site": "丹生都比売神社 | 紀伊山地の霊場と参詣道の世界文化遺産",
+"tried": "2026-12-24"
+},
 "https://o-wonderforest.com/hoshida/": {
 "desc": "クライミングウォールや吊り橋、展望スポット、小屋など遊べるスポット盛りだくさんの森。公共交通機関でお越しください。",
 "img": "",
@@ -1554,6 +1572,18 @@
 "site": "OSAKA INFO",
 "tried": "2026-12-05"
 },
+"https://osaka-naritasan.or.jp/event/%e5%88%9d%e4%b8%8d%e5%8b%95/": {
+"desc": "",
+"img": "https://osaka-naritasan.or.jp/system/wp-content/uploads/2020/11/ogp.jpg",
+"site": "成田山不動尊",
+"tried": "2026-12-24"
+},
+"https://osaka-naritasan.or.jp/event/%e7%af%80%e5%88%86%e7%a5%ad/": {
+"desc": "",
+"img": "https://osaka-naritasan.or.jp/system/wp-content/uploads/2020/11/ogp.jpg",
+"site": "成田山不動尊",
+"tried": "2026-12-24"
+},
 "https://osaka-ukiyoe-museum.com/exhibition.html": {
 "desc": "大阪浮世絵美術館の公式サイトです。大阪浮世絵美術館は、大阪の心斎橋にあり、世界に誇る浮世絵版画を間近でご覧いただける浮世絵専門の美術館です。",
 "img": "https://osaka-ukiyoe-museum.com/bdflashinfo/thumbnail.png",
@@ -1578,6 +1608,12 @@
 "site": "大阪ステーションシティ",
 "tried": "2026-12-05"
 },
+"https://osakatemmangu.or.jp/saijireki": {
+"desc": "天満宮の一年ページです。大阪天満宮（おおさかてんまんぐう）は、菅原道真公をお祀りした神社であり、市民の皆さまからは「天満の天神さん」と呼ばれ親しまれています。毎年7月24日から25日にかけて行われる天神祭は日本三大祭、大阪三大夏祭りとして有名です。",
+"img": "https://osakatemmangu.or.jp/wp/wp-content/uploads/2020/10/ogp-2.jpg",
+"site": "大阪天満宮",
+"tried": "2026-12-24"
+},
 "https://osakatemmangu.or.jp/saijireki/ume": {
 "desc": "梅まつりページです。大阪天満宮（おおさかてんまんぐう）は、菅原道真公をお祀りした神社であり、市民の皆さまからは「天満の天神さん」と呼ばれ親しまれています。毎年7月24日から25日にかけて行われる天神祭は日本三大祭、大阪三大夏祭りとして有名です。",
 "img": "https://osakatemmangu.or.jp/wp/wp-content/uploads/2020/10/ogp-2.jpg",
@@ -1595,6 +1631,12 @@
 "img": "https://otsu.or.jp/wp2/wp-content/uploads/2026/02/c51c1e11d75102274f63e9aa6da77ecc-1088x630.jpg",
 "site": "びわ湖大津トラベルガイド",
 "tried": "2026-12-22"
+},
+"https://oumijingu.org/pages/132/": {
+"desc": "近江神宮の１年間の祭典行事を一覧にしてご紹介します",
+"img": "https://oumijingu.org/files/libs/1186/201708181253293474.jpg?1798141920",
+"site": "近江神宮",
+"tried": "2026-12-24"
 },
 "https://p-con.iroawase.jp/hikonyan/": {
 "desc": "ひこにゃんと一緒に、国宝彦根城に眠る謎に挑戦！城内の歴史や景色を巡りながら解き進む周遊型謎解きです。制限時間なし・ヒントありで、謎解きが初めての方やお子さまも安心。2026年10月1日〜2027年3月31日、彦根城にて開催中。",
@@ -1787,6 +1829,12 @@
 "img": "https://takarazuka-c.jp/archives/",
 "site": "宝塚市文化財団",
 "tried": "2026-12-22"
+},
+"https://takidanifudouson.or.jp/schedule/hatsufudou/": {
+"desc": "年間行事 | 瀧谷不動尊は大阪府富田林に位置し、平安時代に開創された祈願のお寺です。日本三大不動の一といわれ眼病平癒、厄除・開運・商売繁盛などの祈願で有名です",
+"img": "https://takidanifudouson.or.jp/cms/wp-content/uploads/2021/11/7420b8766d5fa74f98d04048c31aa559.jpg",
+"site": "瀧谷不動明王寺（瀧谷不動尊）",
+"tried": "2026-12-24"
 },
 "https://tamatsushimajinja.jp/news/detail/?id=162": {
 "desc": "聖なる地、国名勝「和歌の浦」にたたずむ玉津島神社と鹽竈神社。今も残る万葉の情趣と、歴史を刻んだ悠久の時の流れ、美しき和歌の神の雅に、あなたも優しく包まれてみませんか。",
@@ -2881,6 +2929,12 @@
 "site": "hasedera.or.jp",
 "tried": "2026-12-05"
 },
+"https://www.hasedera.or.jp/promotion/1/blog_detail.html?key=entry&value=574": {
+"desc": "年の瀬も押し迫って参りました。１２月に入っても比較的暖かい日が続いたために、ここ最近の気温低下になかなか身体が付いて行かないような感じがいたします。皆様どうぞ、健康には十分ご留意ください。 さて、長谷寺では大晦日から翌年１月上旬にかけて、さまざまな正月行事を行います。新しい年が災いなく安泰であ....",
+"img": "",
+"site": "hasedera.or.jp",
+"tried": "2026-12-24"
+},
 "https://www.heian.ac.jp/topics/event": {
 "desc": "国際文化観光都市･京都の真ん中で、おもてなしや観光、語学を学ぶ国際観光学部と自然や子どもに囲まれて保育士や幼稚園、小学校教諭への学びに取り組む子ども教育学部。いずれも専門的な学びとともに、幅広い教養や社会人としての基本の力を身につけることに大きな重点を置いています。",
 "img": "https://framerusercontent.com/images/qWahUKROmEOTyiIU5pdaexZpaUs.jpg",
@@ -3164,6 +3218,12 @@
 "site": "海遊館",
 "tried": "2026-12-05"
 },
+"https://www.kakurinji.or.jp/event/shuseikai/": {
+"desc": "1月8日正月に、旧年までの悪い行いを正し、その年の吉祥を祈る法要です。鶴林寺ではまず、鬼追いの由来を伝えた謡曲の奉納があり、その後、悔過(けか:犯した罪・過ちを悔い改めること)法要が営まれます。この法要のなかで『鬼追い』が行われます。小鬼た...",
+"img": "https://www.kakurinji.or.jp/wp-content/uploads/2019/10/onioi.jpg",
+"site": "鶴林寺公式ホームページ",
+"tried": "2026-12-24"
+},
 "https://www.kankou-izumisano.jp/50on/a/illumination1.html": {
 "desc": "冬の寒空の下、心地よいオルゴールの音色とシャンパンゴールドのイルミネーションが幻想的に灯り、泉佐野駅前を温かく包みます。 ・点灯期間：12月中旬～1月中旬・点灯時間：午後5時～午前1時・点灯場所：南海本線「泉佐野」駅前ロータリー",
 "img": "",
@@ -3235,6 +3295,18 @@
 "img": "https://www.kiyomizudera.or.jp/ogp.jpg",
 "site": "音羽山 清水寺",
 "tried": "2026-12-05"
+},
+"https://www.kiyoshikojin.or.jp/event/hatsu/": {
+"desc": "山伏を先導に上堂 大般若経転読（楽人を随えて） 新春の華やかさを醸し出す雅楽 「初荒神」として親しまれる ご信者の方々には「初荒神」として親しまれています。27日は午前、28日は午前と午後、大般若経転読法要が奉修され、世 […]",
+"img": "https://www.kiyoshikojin.or.jp/wordpress/wp-content/uploads/2017/11/hatsu01.jpg",
+"site": "真言三宝宗 清荒神清澄寺",
+"tried": "2026-12-24"
+},
+"https://www.kiyoshikojin.or.jp/event/hoshimatsuri/": {
+"desc": "荒神星祭 昼間の大般若経転読法要 星供祈願会 夕刻の大般若経転読法要 仏教を護る十二の仏、荒々しい神・鬼神を供養するための神供 星祭荘厳 本年の当り星（当年星）を祭り、凶年の方は悪事災難を除き、吉年の方は益々招福するよう […]",
+"img": "https://www.kiyoshikojin.or.jp/wordpress/wp-content/uploads/2017/11/hoshi_2019_02.jpg",
+"site": "真言三宝宗 清荒神清澄寺",
+"tried": "2026-12-24"
 },
 "https://www.kobe-bunka.jp/facilities/nishi/pianoconcert/": {
 "desc": "音楽で西区から平和の大切さをお届けするピアノコンサート 西区 ...",
@@ -3673,6 +3745,12 @@
 "site": "国立国会図書館",
 "tried": "2026-12-23"
 },
+"https://www.negoroji.org/nenkann-gyoujiyotei.html": {
+"desc": "�V�`�^���@�@���{�R�@���Ҏ�(������)�́A�a�̎R���k���@��o�s�Ɉʒu�����s�������60���A���E�g�t�E�ԋF���E�����{�̂����Ō����L���̊ό������ł��B�������ōs�����N�Ԃ̍s���\\������ē��������܂��B",
+"img": "",
+"site": "negoroji.org",
+"tried": "2026-12-24"
+},
 "https://www.nifrel.jp/dokunifrel/": {
 "desc": "毒のイメージがガラッと変わる、ニフレルだけの展示空間「どくにふれる」。自然界を生き抜くために獲得した毒を、POPで洗練された空間アート体験とともに紹介。",
 "img": "https://www.nifrel.jp/dokunifrel/ogp.png",
@@ -4049,6 +4127,12 @@
 "site": "shorenin.com",
 "tried": "2026-12-05"
 },
+"https://www.shosha.or.jp/schedule/": {
+"desc": "天台宗別格本山 書寫山圓教寺 のWEBサイトです",
+"img": "",
+"site": "shosha.or.jp",
+"tried": "2026-12-24"
+},
 "https://www.skybldg.co.jp/event/xmas/": {
 "desc": "ワンダースクエア、空中庭園展望台、滝見小路など、梅田スカイビルのクリスマス情報をご紹介します。クリスマス限定の謎解きも登場！",
 "img": "https://www.skybldg.co.jp/event/xmas/asset/img/ogp.png",
@@ -4072,6 +4156,12 @@
 "img": "https://www.suito-osaka.jp/wp-content/themes/swell_child/img/common/suito-osaka_ogp.jpg",
 "site": "水都大阪",
 "tried": "2026-12-23"
+},
+"https://www.sumiyoshitaisha.net/events/annualevents/01.html": {
+"desc": "1月の行事｜摂津国一之宮、いのちの根源、海の神、住吉大社の公式ウェブサイト。 住吉大社は、全国の住吉神社の総本社であり、日本を代表する神社の一つです。大阪をはじめ地域の方々からは親しみをこめて「すみよっさん」と呼ばれ、世界中からたくさんの参拝者が訪れます。",
+"img": "",
+"site": "住吉大社",
+"tried": "2026-12-24"
 },
 "https://www.superblue.com/": {
 "desc": "Explore immersive art by world-renowned artists at Superblue Miami. Discover awe-inspiring art experiences and book your visit.",
