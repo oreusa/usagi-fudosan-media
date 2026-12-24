@@ -134,6 +134,23 @@
  },
  {
   "date": "2026-12-25",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "甲子園球場が建っているのは、もとは川が流れていた場所です。\n氾濫をくり返していた武庫川下流の枝川と申川を、兵庫県が改修して廃川にしました。\nその土地を阪神電気鉄道が買い取り、1924年8月1日に「甲子園大運動場」ができました。\n外壁のツタは、コンクリートだけの壁が殺風景だったので、同じ1924年の12月に植えられたものです。\n場所は兵庫県西宮市甲子園町1-82。球場に駐車場はありません。\n甲子園の近く、ふだん通りますか？",
+  "threads_thread": [
+   "出典：阪神甲子園球場「これまでの歩み」\nhttps://www.hanshin.co.jp/koshien/history/\n\n住所：阪神甲子園球場「球場に行く」\nhttps://www.hanshin.co.jp/koshien/access/",
+   "兵庫のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-hyogo?f=th-odekake-1225b"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-hakken-1225-n5.jpg",
+  "image_alt": "甲子園球場が建っているのは、もとは川が流れていた場所です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-25",
   "slot": "x18",
   "time": "18:00",
   "type": "sokuhou",
@@ -163,6 +180,23 @@
   "threads_topic": "大阪",
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-open-1225-s1.jpg",
   "image_alt": "大阪・住之江区の玉出南港通りに、ケンタッキーフライドチキン 玉出南港通り店が12月30日（水）オープン。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "n9",
+  "time": "20:00",
+  "type": "iedo",
+  "threads_text": "例として、神戸市の古い空き家の解体の補助を見てみます。\n家の道 その6｜例：市の解体の補助🏠\n1986年12月31日以前に建った、傷みのある空き家が対象です。住宅でなくてもかまいません。\n補助は床面積で決まる定額で、30㎡未満は20万円、80㎡以上は60万円です（共同住宅は別の額）。\n申し込みは2027年1月12日（火）まで。予算がなくなりしだい終わります。\n補助が決まる前に業者と契約したり、工事を始めたりすると、補助は受けられません。\n次回（火曜20時）は「不安への答え」です。\n住んでいる街の名前をコメントしてください。その街の家と土地の値段のページを返します。",
+  "threads_thread": [
+   "出典：神戸市「老朽空き家等解体補助 手引き」（12/25時点）\nhttps://www.city.kobe.lg.jp/documents/25370/r8_9rokyutebiki.pdf",
+   "神戸市の解体の補助と、費用の目安は、こちら。\nhttps://kansai.townnote.app/kaitai-kobe?f=th-iedo-1225a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-iedo-1225-n9.jpg",
+  "image_alt": "例として、神戸市の古い空き家の解体の補助を見てみます。",
   "booked": false
  },
  {
