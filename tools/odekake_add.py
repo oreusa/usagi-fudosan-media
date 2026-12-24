@@ -70,9 +70,10 @@ for line in src.splitlines():
     pref, name, per, tm, fee, ven = f[:6]
     url = next((x for x in reversed(f) if x.startswith("http")), "").split()[0]
     rest = "" if f[6].startswith("http") else f[6]
-    pf = PREF.get(pref)
+    pf = PREF.get(pref, pref if pref in PREF.values() else None)
     ds = re.findall(r"\d{4}/\d{1,2}/\d{1,2}", per)
     if not pf or not ds or not url:
+        print("!! 読めない行（府県・日付・URL のどれかが無い）", line[:90])  # 12/24 「大阪」と短く書いた行が黙って落ちていた
         continue
     a, b = d(ds[0]), d(ds[-1])
     tail = re.findall(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", per.split(ds[-1], 1)[1])
