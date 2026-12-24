@@ -3140,15 +3140,24 @@
 "site": "kyoto-sports.or.jp",
 "tried": "2026-12-22"
 },
+"https://www.kyoto-station-building.co.jp/": {
+"desc": "京都駅ビル公式サイト。京都駅ビルのカフェやレストランなどのグルメ情報や、イベント情報、駐車場、周辺案内など最新情報をご紹介！",
+"img": "",
+"shared": 1,
+"site": "京都駅ビル",
+"tried": "2026-12-24"
+},
 "https://www.kyoto-station-building.co.jp/events/ksb-christmas/": {
 "desc": "京都駅ビル公式サイト。京都駅ビルのカフェやレストランなどのグルメ情報や、イベント情報、駐車場、周辺案内など最新情報をご紹介！",
-"img": "https://www.kyoto-station-building.co.jp/app/themes/kyoto-station-building/common/images/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "京都駅ビル",
 "tried": "2026-12-05"
 },
 "https://www.kyoto-station-building.co.jp/events/santa-greetings-2026/": {
 "desc": "京都駅ビル公式サイト。京都駅ビルのカフェやレストランなどのグルメ情報や、イベント情報、駐車場、周辺案内など最新情報をご紹介！",
-"img": "https://www.kyoto-station-building.co.jp/app/themes/kyoto-station-building/common/images/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "京都駅ビル",
 "tried": "2026-12-05"
 },
