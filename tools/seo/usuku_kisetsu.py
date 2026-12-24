@@ -101,3 +101,9 @@ if os.environ.get("GITHUB_ACTIONS"):
     if new:
         subprocess.run(["git", "add", "--"] + new)
         print(f"新しい開店ページを保存の対象に入れた {len(new)}枚")
+
+# 12/24 関東だけ：サイトマップの更新日を本当に中身が変わった日にする（関西は tools/sitemap_dates.py がする）。同じ場所に sitemap_hi.py がある時だけ動く
+_hi = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitemap_hi.py")
+if os.path.exists(_hi):
+    import subprocess
+    subprocess.run([sys.executable, _hi, R, HOST])
