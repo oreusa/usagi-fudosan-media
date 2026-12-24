@@ -2,26 +2,26 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 26038 |
-| 🔗 Unique      | 5015  |
-| ✅ Successful  | 5878  |
+| 🔍 Total       | 31311 |
+| 🔗 Unique      | 5741  |
+| ✅ Successful  | 6937  |
 | ⏳ Timeouts    | 10    |
-| 🔀 Redirected  | 1208  |
-| 👻 Excluded    | 19417 |
+| 🔀 Redirected  | 1245  |
+| 👻 Excluded    | 23600 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 9     |
-| ⛔ Unsupported | 724   |
+| 🚫 Errors      | 10    |
+| ⛔ Unsupported | 754   |
 
 ## Errors per input
 
 ### Errors in links/kaiten/20261201-bd7474.html
 
 * [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1024) | Rejected status code: 500 Internal Server Error
-* [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1213) | Error (cached)
+* [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1213) | Rejected status code: 500 Internal Server Error
 
 ### Errors in links/kaiten/20261209-49843a.html
 
-* [500] <https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top> (at 67:1571) | Rejected status code: 500 Internal Server Error
+* [500] <https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top> (at 67:1692) | Rejected status code: 500 Internal Server Error
 
 ### Errors in links/kaiten/20261218-225906.html
 
@@ -37,6 +37,10 @@
 
 * [ERROR] <https://www.hyakusaiji.jp/> (at 56:39608) | Connection refused - server may be down or port blocked
 
+### Errors in links/o/4ac89d79.html
+
+* [404] <https://www.osaka-marathon.com/> (at 56:51392) | Rejected status code: 404 Not Found
+
 ### Errors in links/o/d3c4a478.html
 
 * [ERROR] <https://umedameetsheart.com/> (at 56:52001) | Connection failed. Check network connectivity and firewall settings
@@ -45,7 +49,7 @@
 
 ### Timeouts in links/o/013e2921.html
 
-* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H008> (at 56:52157) | Request timed out
+* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H008> (at 56:52301) | Request timed out
 
 ### Timeouts in links/o/2de3620a.html
 
@@ -77,10 +81,10 @@
 
 ### Timeouts in links/o/fb1309ac.html
 
-* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H007> (at 56:52292) | Request timed out
+* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H007> (at 56:52437) | Request timed out
 
 ### Timeouts in links/o/ffe5d747.html
 
-* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:48008) | Request timed out
+* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:48007) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51210840915?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51475667937?check_suite_focus=true)
