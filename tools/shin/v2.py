@@ -199,18 +199,6 @@ def _cr(L, im):
     return _CRS.get(im)
 
 
-_VPI = set()
-def _kaijo(L, fig):
-    """会場ごとに選んだ写真（venue_photos）は、昼や別の年に撮った物が多い。催しの写真と読まれないよう「会場の写真」と書く"""
-    if not _VPI:
-        _VPI.add("")
-        for f in (("data",), ("tools", "new")):
-            try: _VPI.update(v["img"] for v in json.load(open(os.path.join(L, "..", *f, "venue_photos.json"), encoding="utf-8")).values() if isinstance(v, dict) and v.get("img"))
-            except Exception: pass
-    m = re.search(r'<img src="/assets/ph/(?:m/)?([^"]+)"', fig)
-    return re.sub(r"(<figcaption>\s*)写真：", r"\1会場の写真：", fig, count=1) if m and m.group(1) in _VPI else fig
-
-
 _OIMS = {}
 def _oim(L):
     """/o/ の id → (写真, 題, 日付の短い字)。おでかけ一覧のデータ（shin/_old/odekake.html）から"""
@@ -323,7 +311,7 @@ def convert(path, L, rel, kind):
     rest = re.sub(r'<section class="dsec"><h2>(.*?)</h2>.*?</section>', _dd, rest, flags=re.S)
 
     sd = f' data-s="{s.isoformat()}" data-e="{(e or s).isoformat()}" data-k="{kind}"' if s else ""
-    hero = (f'<div class="hero">{re.sub(r"プレスリリース・ニュースリリース配信シェアNo\.1｜PR ?T[A-Z]*", "PR TIMES", _kaijo(L, ph.group(0))).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')  # 12/18 写真の出どころの名前が「プレスリリース・ニュースリリース配信シェアNo.1｜PR T」と切れていた
+    hero = (f'<div class="hero">{re.sub(r"プレスリリース・ニュースリリース配信シェアNo\.1｜PR ?T[A-Z]*", "PR TIMES", ph.group(0)).replace("<figure class=\"sp-ph\">", "<figure class=\"kph\">")}' if ph else '<div class="hero np">')  # 12/18 写真の出どころの名前が「プレスリリース・ニュースリリース配信シェアNo.1｜PR T」と切れていた
     hero += (f'<a class="hb hl" href="{BACK.get(kind, "/")}" aria-label="一覧へ戻る" data-k="v2｜戻る">{I_BACK}</a>'
              f'<button type="button" class="hb hs" aria-label="送る" data-k="v2｜送る">{I_SHARE}</button>'
              f'<button type="button" class="hb hh" aria-label="保存する" aria-pressed="false" data-k="v2｜保存">{I_HEART}</button></div>')
