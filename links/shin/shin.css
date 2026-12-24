@@ -1625,7 +1625,7 @@ html.nt body:has(>#app:empty)::before,html.nt.nx-cover:not(.sotop):not(.sofb) bo
    → 動き比べの B（tn_ab5=1・shin.js が html.k6 を付ける）だけ、全ページの頭・検索・切り替え・カードをホームの未来的な形にそろえる。
    決まり kanri/kaizou/mihon-1217/kaizen-1219/README-k6.md。動きは数字の数え上げ1回と玉のすべりだけ（下へ進むと浮かぶ動きは無し） ===== */
 html.k6{--k6s:cubic-bezier(.34,1.4,.5,1)}
-html.k6od{--pc:#E0613A;--pc2:#F29A5B}html.k6ie{--pc:#2F66D9;--pc2:#6C8CFF}html.k6ka{--pc:#14936F;--pc2:#3CC79A}html.k6kt{--pc:#8656D9;--pc2:#B48CFF}
+/* 12/25 色が4つの一覧にしか決まっていなくて、初詣・イルミ・年越し・プレゼントなどで選んだ札の字が白いまま見えなかった → 分野の印（data-f）でも決める */html.k6od,html.k6[data-f="od"]{--pc:#E0613A;--pc2:#F29A5B}html.k6ie,html.k6[data-f="ie"]{--pc:#2F66D9;--pc2:#6C8CFF}html.k6ka,html.k6[data-f="kau"]{--pc:#14936F;--pc2:#3CC79A}html.k6kt,html.k6[data-f="kai"]{--pc:#8656D9;--pc2:#B48CFF}
 /* 1. ページの頭：英字の札（look.js の data-en）＋題＋細い大きな数字の計器。説明の行と日付の行は外す */
 html.k6 .hero{position:relative;padding-top:6px!important}
 html.k6 .hero::before{content:"";position:absolute;right:-16px;top:-30px;width:200px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--pc) 0,#0000 70%);opacity:.22;pointer-events:none;z-index:-1}
