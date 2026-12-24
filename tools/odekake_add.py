@@ -23,10 +23,22 @@ def betsu(a, b, x, y):
 
 def onaji_url(url, a, b, s):
     """同じ公式URLのカードがもう有るか。公園の講座の予定表や、美術館の次の展覧会のように、日が違えば別の催し"""
-    if url not in s:
+    if f'href="{html.escape(url)}"' not in s:  # 12/25 「…/saijireki/ume」が有るだけで「…/saijireki」が落ちていた → まるごと同じ時だけ
         return False
     ima = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(html.escape(url)) + '"', s)
     return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
+
+
+def nita(pf, name, a, b, place, s):
+    """12/25 同じ展覧会が、市の案内と美術館の公式の2つの住所から別の題で2枚になった
+    → 同じ府県・同じ会場・同じ期間で、題に5文字以上の同じ並びがある札の題を返す（無ければ空）"""
+    w = lambda x: re.sub(r"\s", "", x)
+    nm, pl = w(name), w(place)
+    for m, t in re.findall(rf'data-pref="{pf}"[^>]*data-s="{a}" data-e="{b}"[^>]*data-map="([^"]*)".*?class="t">([^<]*)<', s):
+        t, kai = html.unescape(t), html.unescape(m).split(" ")[0]
+        if kai and kai in pl and any(w(t)[i:i + 5] in nm for i in range(len(w(t)) - 4)):
+            return t
+    return ""
 
 
 def shi(place):
@@ -89,6 +101,9 @@ for line in src.splitlines():
         continue
     if onaji_url(url, a, b, s):
         print("・同じ公式ページで日も重なる物がもう有る（足さない）", pf, name, url)
+        continue
+    if a != b and nita(pf, name, a, b, ven, s):
+        print("・同じ会場・同じ期間で似た題の札がもう有る（足さない）", pf, name, "＝", nita(pf, name, a, b, ven, s))
         continue
     if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue

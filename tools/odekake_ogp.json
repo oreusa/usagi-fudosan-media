@@ -11,6 +11,12 @@
 "site": "notomatikyo.com",
 "tried": "2026-12-05"
 },
+"http://www.hasedera.or.jp/free/?id=531": {
+"desc": "奈良大和路の花の御寺、総本山・長谷寺。真言宗豊山派。由来や寺宝の紹介、行事や四季の花、お祭りの紹介、写真ギャラリー。",
+"img": "",
+"site": "hasedera.or.jp",
+"tried": "2026-12-24"
+},
 "http://www.jofuku.or.jp/index.htm": {
 "desc": "���c�@�l�V�{��������̃z�[���y�[�W�ł��B�����䂩��̏��E�ό���񓙂��f�ڂ��Ă��܂��B",
 "img": "",
@@ -132,6 +138,12 @@
 "img": "https://www.shizenhaku.wakayama-c.ed.jp/images/ogp.jpg",
 "site": "cl318web.shizenhaku.wakayama-c.ed.jp",
 "tried": "2026-12-22"
+},
+"https://dancyu.jp/fes/kyoto-2027/": {
+"desc": "2027年1月23日・24日、京都に食いしん坊のための祭典「dancyu祭」がやってきます。全国の美味しいものや料理人が集結。出店ラインナップ、会場マップ、楽しみ方、アクセスなどをご紹介します。",
+"img": "",
+"site": "dancyu祭 2027 in 京都",
+"tried": "2026-12-24"
 },
 "https://dmdepart.jp/museum/umeda/usamaru-ten/": {
 "desc": "大丸・松坂屋各店舗で開催の展覧会情報をご紹介しています。",
@@ -508,6 +520,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=12541": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/12541-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=13015": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/13015-1.jpg",
@@ -538,11 +556,53 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-13"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=14921": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/14921-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15416": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15416-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15540": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15540-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15575": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15575-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15580": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15580-1.png",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=15597": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/15597-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-06"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15711": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15711-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15712": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15712-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=15848": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -640,6 +700,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=15936": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15936-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=15944": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/15944-1.jpg",
@@ -658,11 +724,83 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-22"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=15983": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15983-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15993": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15993-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=15994": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/15994-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=16007": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/16007-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=16146": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/16146-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=16196": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/16196-1.png",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=16201": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/16201-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2498": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2498-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2513": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2513-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2524": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2524-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2525": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2525-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2573": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2573-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=2593": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2593-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=2595": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -670,11 +808,67 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-22"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=3799": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3799-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3863": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3863-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3866": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3866-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3871": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "",
+"shared": 1,
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3872": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3872-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3873": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3873-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=3874": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/3874-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3928": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3928-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3930": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3930-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3932": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "",
+"shared": 1,
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=3967": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -682,11 +876,42 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-22"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=3976": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3976-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=3977": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/3977-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4229": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4229-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=4347": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
-"img": "https://ja.kyoto.travel/img/ogp/ogp_event.jpg",
+"img": "",
+"shared": 1,
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4350": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4350-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4351": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4351-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=4352": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -694,17 +919,91 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=4354": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4354-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4355": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4355-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4356": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4356-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4359": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4359-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4360": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4360-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4396": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4396-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4397": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/4397-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=4401": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
-"img": "https://ja.kyoto.travel/img/ogp/ogp_event.jpg",
+"img": "",
+"shared": 1,
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4402": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "",
+"shared": 1,
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=5623": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/5623-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=5661": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/5661-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-05"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=7476": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/7476-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=7493": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/7493-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=7528": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/7528-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=7709": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -717,6 +1016,13 @@
 "img": "https://ja.kyoto.travel/resource/event/9217-1.jpg",
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-10"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=9469": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "",
+"shared": 1,
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/resource/event/14477-pdf.pdf": {
 "desc": "",
@@ -759,6 +1065,12 @@
 "img": "https://kashibun.jp/wp/wp-content/uploads/2026/09/20261226Ensemble-Gala.jpg",
 "site": "奈良県橿原文化会館",
 "tried": "2026-12-05"
+},
+"https://kashiharajingu.or.jp/event/": {
+"desc": "- 橿原神宮の公式ホームページです。橿原神宮は、奈良県橿原市にあり、御祭神として日本の初代天皇・神武天皇（じんむてんのう）と媛蹈鞴五十鈴媛皇后（ひめたたらいすずひめこうごう）をお祀りしております。ホームページでは、当宮の御由緒、歴史、祭事・行事、境内のみどころなどをご紹介しております。",
+"img": "",
+"site": "kashiharajingu.or.jp",
+"tried": "2026-12-24"
 },
 "https://kashiharajingu.or.jp/news/%E5%88%9D%E8%A9%A3%E6%83%85%E5%A0%B1/14655.html": {
 "desc": "橿原神宮の公式ホームページです。橿原神宮は、奈良県橿原市にあり、御祭神として日本の初代天皇・神武天皇（じんむてんのう）と媛蹈鞴五十鈴媛皇后（ひめたたらいすずひめこうごう）をお祀りしております。ホームページでは、当宮の御由緒、歴史、祭事・行事、境内のみどころなどをご紹介しております。※掲載の情報は予告なく変更となる場合がございます。※掲載の情報は令和8年12月2日時点の内容です。決...",
@@ -986,11 +1298,41 @@
 "site": "臨済宗大本山 南禅寺",
 "tried": "2026-12-05"
 },
+"https://narashikanko.or.jp/event/detail_10157.html": {
+"desc": "奈良市東南の山間にある正暦3年（992年）創建の正暦寺の本堂では、毎年1月3日～5日の3日間、新たな1年の安穏を祈る修正会（しゅしょうえ）が行われます。正暦寺に古くから伝わる独自の声明によって執り行われるところが特徴です。※状況により、内容が変更さ…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0157/10157_2_l.png",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
+"https://narashikanko.or.jp/event/detail_10158.html": {
+"desc": "八乙女（やおとめ）と称される8人の御巫（みかんこ）が御本社（大宮）の本殿前で社伝神楽（春日大社で伝承されてきた）を奉奏し、今年1年の神楽奉奏の無事と国家安泰を祈念します。奉奏の始めに秘曲の「神おろし」を奏し、一臈（いちろう。最上位の意味）の…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0158/10158_4_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
+"https://narashikanko.or.jp/event/detail_10159.html": {
+"desc": "ならまちに位置する南市恵毘須神社は市場の神様がまつられた春日大社の末社で、鎌倉時代に創建。かつては南市という市場があり、その守護神として信仰を集めました。初えびすでは、商売繁盛や家内安全を願う人々で賑わいます。はかま姿の福娘が迎えてくれる…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0159/10159_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
+"https://narashikanko.or.jp/event/detail_10160.html": {
+"desc": "「ゆりまつり」で知られる率川神社境内の摂社「阿波神社（あわじんじゃ）」で行われる初戎。奈良市内で最も古くからえびす様をおまつりする神社といわれ、毎年商売繁盛を祈る参拝者で賑わいます。吉兆福笹の授与も。※状況により、内容が変更される場合があり…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0160/10160_2_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
 "https://narashikanko.or.jp/event/detail_10161.html": {
 "desc": "国家安泰や皇室と国民の攘災（じょうさい）繁栄を祈る年頭の行事「御祈祷始式（ごきとうはじめしき）」。神職が中臣祓（なかとみのはらえ）を奉唱し祈祷。続いて、直会殿（なおらいでん）にて、掲げてある春日明神の「鹿島立神影図」に対して拝礼が行われた…",
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0161/10161_2_l.jpg",
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
+},
+"https://narashikanko.or.jp/event/detail_10162.html": {
+"desc": "えびすさんと親しまれている「蛭子神（ひるこのかみ）」がまつられている、春日大社境内にある末社 佐良気神社（さらけじんじゃ）では毎年1月10日、「十日えびす」が行われます。佐良気神社は春日若宮の南側に鎮座。境内に吉兆笹（きっちょうざさ）が用意さ…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0162/10162_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
 },
 "https://narashikanko.or.jp/event/detail_10163.html": {
 "desc": "鎌倉時代から催されている茶儀。高僧、叡尊上人が正月の修正会の結願のお礼として1月16日に八幡神社に献茶をされ、その折に参拝の民衆にもお茶を振る舞ったことに始まります。戒律によってお酒を飲まないため、酒盛に代わって「茶盛（ちゃもり）」と称されま…",
@@ -1045,6 +1387,18 @@
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0175/10175_4_l.jpg",
 "site": "奈良市観光協会",
 "tried": "2026-12-22"
+},
+"https://narashikanko.or.jp/event/detail_10178.html": {
+"desc": "平安末期より続く、御田植神事（おたうえしんじ）。若宮でお祓いを受けた田主（たぬし）、神楽男、八乙女（御巫）たちが、大宮（本社）林檎の庭・榎本神社前・若宮前の3か所で田舞の奉納を行います。田主が鍬（くわ）を使って耕す所作を行い、牛面をつけた牛…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0178/10178_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
+"https://narashikanko.or.jp/event/detail_10217.html": {
+"desc": "1月5日は「初玄奘縁日」（はつげんじょうえんにち）とされており、その年最初の法会が執り行われます。玄奘塔での読経の後、大唐西域壁画殿（だいとうさいいきへきがでん）にて法要が厳修されます。2月5日は法相宗の始祖である玄奘三蔵（げんじょうさんぞう…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0217/10217_1_l.png",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
 },
 "https://narashikanko.or.jp/event/detail_10220.html": {
 "desc": "霊山寺では、年の変わり目である節分に、その年の当たり星をまつり、悪年の人は悪事や災難を免れるように、また善年の人はより一層よくなるように、厄除開運の法要が行われます。法要後は福豆の授与がされます。※状況により、内容が変更される場合があります…",
@@ -1118,6 +1472,12 @@
 "site": "奈良市観光協会",
 "tried": "2026-12-05"
 },
+"https://narashikanko.or.jp/event/detail_10288.html": {
+"desc": "奈良公園内、春日大社境内地の飛火野（とびひの）で、朝の風物詩になっている「鹿寄せ」。ナチュラルホルンの音色によって、群れをなして呼び寄せられる鹿の姿を見ることができます。通常有料ですが、期間中は無料に。空気が澄んだ冬の朝、散歩がてらにいか…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0288/10288_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
 "https://narashikanko.or.jp/event/detail_10289.html": {
 "desc": "奈良市東部に位置する月ヶ瀬は、日本屈指の梅の名所。五月川の渓谷沿いに、約1万本の紅白鮮やかな梅の木が広がることから、「月ヶ瀬梅渓（月ヶ瀬梅林）」と呼ばれており、毎年2～3月頃には「梅まつり」が行われます。期間中は、月ヶ瀬梅の資料館など各所でイ…",
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0289/10289_1_l.jpg",
@@ -1135,6 +1495,18 @@
 "img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0311/10311_1_l.jpg",
 "site": "奈良市観光協会",
 "tried": "2026-12-22"
+},
+"https://narashikanko.or.jp/event/detail_10479.html": {
+"desc": "奈良市街地をぶらりと巡る冬のキャンペーン「路地ぶら ならまち・きたまち 2027」。第5回目となる今回は、「ならまち・きたまち」エリアをはじめ、奈良市内中心部で計46の寺社・店舗が参加します。キャンペーン限定の特別御朱印の授与を行う「期間限定！特別…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0479/10479_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
+},
+"https://narashikanko.or.jp/event/detail_10480.html": {
+"desc": "今回で4回目を迎える「奈良いちごまみれ！」には、過去最多となる市内22店舗が参加します。奈良のブランドいちごとして全国的に有名になりつつある「古都華（ことか）」をはじめとして、「あすかルビー」「ならあかり」など、旬を迎える奈良県産のいちごを使…",
+"img": "https://narashikanko.or.jp/lsc/upfile/spot/0001/0480/10480_1_l.jpg",
+"site": "奈良市観光協会",
+"tried": "2026-12-24"
 },
 "https://nature.or.jp/event/month_1/8.html": {
 "desc": "",
@@ -1200,6 +1572,12 @@
 "site": "えびす宮総本社 西宮神社 公式サイト",
 "tried": "2026-12-23"
 },
+"https://niutsuhime.or.jp/event/annual": {
+"desc": "",
+"img": "https://niutsuhime.or.jp/wp-content/uploads/2023/12/e176bd8ce53d91a2651ecdf3f3d3e782.png",
+"site": "丹生都比売神社 | 紀伊山地の霊場と参詣道の世界文化遺産",
+"tried": "2026-12-24"
+},
 "https://o-wonderforest.com/hoshida/": {
 "desc": "クライミングウォールや吊り橋、展望スポット、小屋など遊べるスポット盛りだくさんの森。公共交通機関でお越しください。",
 "img": "",
@@ -1254,6 +1632,18 @@
 "site": "OSAKA INFO",
 "tried": "2026-12-05"
 },
+"https://osaka-naritasan.or.jp/event/%e5%88%9d%e4%b8%8d%e5%8b%95/": {
+"desc": "",
+"img": "https://osaka-naritasan.or.jp/system/wp-content/uploads/2020/11/ogp.jpg",
+"site": "成田山不動尊",
+"tried": "2026-12-24"
+},
+"https://osaka-naritasan.or.jp/event/%e7%af%80%e5%88%86%e7%a5%ad/": {
+"desc": "",
+"img": "https://osaka-naritasan.or.jp/system/wp-content/uploads/2020/11/ogp.jpg",
+"site": "成田山不動尊",
+"tried": "2026-12-24"
+},
 "https://osaka-ukiyoe-museum.com/exhibition.html": {
 "desc": "大阪浮世絵美術館の公式サイトです。大阪浮世絵美術館は、大阪の心斎橋にあり、世界に誇る浮世絵版画を間近でご覧いただける浮世絵専門の美術館です。",
 "img": "https://osaka-ukiyoe-museum.com/bdflashinfo/thumbnail.png",
@@ -1278,6 +1668,12 @@
 "site": "大阪ステーションシティ",
 "tried": "2026-12-05"
 },
+"https://osakatemmangu.or.jp/saijireki": {
+"desc": "天満宮の一年ページです。大阪天満宮（おおさかてんまんぐう）は、菅原道真公をお祀りした神社であり、市民の皆さまからは「天満の天神さん」と呼ばれ親しまれています。毎年7月24日から25日にかけて行われる天神祭は日本三大祭、大阪三大夏祭りとして有名です。",
+"img": "https://osakatemmangu.or.jp/wp/wp-content/uploads/2020/10/ogp-2.jpg",
+"site": "大阪天満宮",
+"tried": "2026-12-24"
+},
 "https://osakatemmangu.or.jp/saijireki/ume": {
 "desc": "梅まつりページです。大阪天満宮（おおさかてんまんぐう）は、菅原道真公をお祀りした神社であり、市民の皆さまからは「天満の天神さん」と呼ばれ親しまれています。毎年7月24日から25日にかけて行われる天神祭は日本三大祭、大阪三大夏祭りとして有名です。",
 "img": "https://osakatemmangu.or.jp/wp/wp-content/uploads/2020/10/ogp-2.jpg",
@@ -1295,6 +1691,12 @@
 "img": "https://otsu.or.jp/wp2/wp-content/uploads/2026/02/c51c1e11d75102274f63e9aa6da77ecc-1088x630.jpg",
 "site": "びわ湖大津トラベルガイド",
 "tried": "2026-12-22"
+},
+"https://oumijingu.org/pages/132/": {
+"desc": "近江神宮の１年間の祭典行事を一覧にしてご紹介します",
+"img": "https://oumijingu.org/files/libs/1186/201708181253293474.jpg?1798141920",
+"site": "近江神宮",
+"tried": "2026-12-24"
 },
 "https://p-con.iroawase.jp/hikonyan/": {
 "desc": "ひこにゃんと一緒に、国宝彦根城に眠る謎に挑戦！城内の歴史や景色を巡りながら解き進む周遊型謎解きです。制限時間なし・ヒントありで、謎解きが初めての方やお子さまも安心。2026年10月1日〜2027年3月31日、彦根城にて開催中。",
@@ -1487,6 +1889,12 @@
 "img": "https://takarazuka-c.jp/archives/",
 "site": "宝塚市文化財団",
 "tried": "2026-12-22"
+},
+"https://takidanifudouson.or.jp/schedule/hatsufudou/": {
+"desc": "年間行事 | 瀧谷不動尊は大阪府富田林に位置し、平安時代に開創された祈願のお寺です。日本三大不動の一といわれ眼病平癒、厄除・開運・商売繁盛などの祈願で有名です",
+"img": "https://takidanifudouson.or.jp/cms/wp-content/uploads/2021/11/7420b8766d5fa74f98d04048c31aa559.jpg",
+"site": "瀧谷不動明王寺（瀧谷不動尊）",
+"tried": "2026-12-24"
 },
 "https://tamatsushimajinja.jp/news/detail/?id=162": {
 "desc": "聖なる地、国名勝「和歌の浦」にたたずむ玉津島神社と鹽竈神社。今も残る万葉の情趣と、歴史を刻んだ悠久の時の流れ、美しき和歌の神の雅に、あなたも優しく包まれてみませんか。",
@@ -2581,6 +2989,12 @@
 "site": "hasedera.or.jp",
 "tried": "2026-12-05"
 },
+"https://www.hasedera.or.jp/promotion/1/blog_detail.html?key=entry&value=574": {
+"desc": "年の瀬も押し迫って参りました。１２月に入っても比較的暖かい日が続いたために、ここ最近の気温低下になかなか身体が付いて行かないような感じがいたします。皆様どうぞ、健康には十分ご留意ください。 さて、長谷寺では大晦日から翌年１月上旬にかけて、さまざまな正月行事を行います。新しい年が災いなく安泰であ....",
+"img": "",
+"site": "hasedera.or.jp",
+"tried": "2026-12-24"
+},
 "https://www.heian.ac.jp/topics/event": {
 "desc": "国際文化観光都市･京都の真ん中で、おもてなしや観光、語学を学ぶ国際観光学部と自然や子どもに囲まれて保育士や幼稚園、小学校教諭への学びに取り組む子ども教育学部。いずれも専門的な学びとともに、幅広い教養や社会人としての基本の力を身につけることに大きな重点を置いています。",
 "img": "https://framerusercontent.com/images/qWahUKROmEOTyiIU5pdaexZpaUs.jpg",
@@ -2762,6 +3176,30 @@
 "site": "兵庫観光navi",
 "tried": "2026-12-23"
 },
+"https://www.hyogo-tourism.jp/event/detail_6851.html": {
+"desc": "普段非公開の育成温室を特別に公開し、ランやベゴニア、ストレプトカーパス、花壇苗等を中心にご案内します。展示をしていない時期の植物の姿や、発芽したばかりの幼苗が展示されるようになるまでの生長過程などをご覧いただき、そこに携わるスタッフのプロ…",
+"img": "https://www.hyogo-tourism.jp/lsc/upfile/spot/0000/6851/6851_1_l.jpg",
+"site": "兵庫観光navi",
+"tried": "2026-12-24"
+},
+"https://www.hyogo-tourism.jp/event/detail_6852.html": {
+"desc": "フラワーセンターと加西市観光協会が共催し、園内で係留した気球への搭乗体験を実施します。上空から見るフラワーセンターは一見の価値ありです。大人3,550円､高校生以下1,000円(小学生未満無料)",
+"img": "https://www.hyogo-tourism.jp/lsc/upfile/spot/0000/6852/6852_1_l.jpg",
+"site": "兵庫観光navi",
+"tried": "2026-12-24"
+},
+"https://www.hyogo-tourism.jp/event/detail_6866.html": {
+"desc": "江戸時代後期に賀集珉平が現在の南あわじ市で創始した珉平焼。本展では、珉平焼窯跡の発掘調査で出土した明治～大正時代の陶磁器・タイルとそれらの生産道具を展示し、明らかになった近代窯業の一端を紹介します。👉冬季企画展「珉平焼窯跡－発掘された陶磁…",
+"img": "https://www.hyogo-tourism.jp/lsc/upfile/spot/0000/6866/6866_1_l.png",
+"site": "兵庫観光navi",
+"tried": "2026-12-24"
+},
+"https://www.hyogo-tourism.jp/event/detail_6869.html": {
+"desc": "「イザ！美かえる大キャラバン！」とは、防災教育、防災啓発に取り組む様々な団体が一堂に集まり、たくさんの防災体験ブースが並ぶ、防災教育の見本市イベントです。それぞれが震災の記憶と、そこから得られた教訓を次世代に伝えるためのユニークな体験プロ…",
+"img": "https://www.hyogo-tourism.jp/lsc/upfile/spot/0000/6869/6869_1_l.png",
+"site": "兵庫観光navi",
+"tried": "2026-12-24"
+},
 "https://www.hyogo-vplaza.jp/c2/collabonet_event/collabonet-132840.html": {
 "desc": "●内容 親子で気軽に雪遊びやスキーを体験できるバスツアーです。 たつの市龍野町の兵庫県龍野庁舎発着で宍粟市のちくさ高原スキー場へ。一番低いところでも標高約９００ｍ、最新の降雪機を備えたゲレンデや、安心して雪遊びが楽しめるエリアで親子いっしょに雪の世界を楽しみましょう！貸切バスだから行き帰りの急な雪道の運転も安心です。 スキー場での楽しみ方は３通り。経験者向けのスキー教室、未経験者向けのスキー教室、そり滑りや雪合戦などの雪遊び及び観覧の中からお選びいただけます。 ●開催日時 令和９年２月６日（土） 8:10～17:00（受付8:00） ●行先 ちくさ高原スキー場（宍粟市千種町西河内1047-21",
 "img": "https://www.hyogo-vplaza.jp/media/002/202611/HP用ニシーとハリー(雪遊び）.jpg",
@@ -2864,6 +3302,12 @@
 "site": "海遊館",
 "tried": "2026-12-05"
 },
+"https://www.kakurinji.or.jp/event/shuseikai/": {
+"desc": "1月8日正月に、旧年までの悪い行いを正し、その年の吉祥を祈る法要です。鶴林寺ではまず、鬼追いの由来を伝えた謡曲の奉納があり、その後、悔過(けか:犯した罪・過ちを悔い改めること)法要が営まれます。この法要のなかで『鬼追い』が行われます。小鬼た...",
+"img": "https://www.kakurinji.or.jp/wp-content/uploads/2019/10/onioi.jpg",
+"site": "鶴林寺公式ホームページ",
+"tried": "2026-12-24"
+},
 "https://www.kankou-izumisano.jp/50on/a/illumination1.html": {
 "desc": "冬の寒空の下、心地よいオルゴールの音色とシャンパンゴールドのイルミネーションが幻想的に灯り、泉佐野駅前を温かく包みます。 ・点灯期間：12月中旬～1月中旬・点灯時間：午後5時～午前1時・点灯場所：南海本線「泉佐野」駅前ロータリー",
 "img": "",
@@ -2935,6 +3379,18 @@
 "img": "https://www.kiyomizudera.or.jp/ogp.jpg",
 "site": "音羽山 清水寺",
 "tried": "2026-12-05"
+},
+"https://www.kiyoshikojin.or.jp/event/hatsu/": {
+"desc": "山伏を先導に上堂 大般若経転読（楽人を随えて） 新春の華やかさを醸し出す雅楽 「初荒神」として親しまれる ご信者の方々には「初荒神」として親しまれています。27日は午前、28日は午前と午後、大般若経転読法要が奉修され、世 […]",
+"img": "https://www.kiyoshikojin.or.jp/wordpress/wp-content/uploads/2017/11/hatsu01.jpg",
+"site": "真言三宝宗 清荒神清澄寺",
+"tried": "2026-12-24"
+},
+"https://www.kiyoshikojin.or.jp/event/hoshimatsuri/": {
+"desc": "荒神星祭 昼間の大般若経転読法要 星供祈願会 夕刻の大般若経転読法要 仏教を護る十二の仏、荒々しい神・鬼神を供養するための神供 星祭荘厳 本年の当り星（当年星）を祭り、凶年の方は悪事災難を除き、吉年の方は益々招福するよう […]",
+"img": "https://www.kiyoshikojin.or.jp/wordpress/wp-content/uploads/2017/11/hoshi_2019_02.jpg",
+"site": "真言三宝宗 清荒神清澄寺",
+"tried": "2026-12-24"
 },
 "https://www.kobe-bunka.jp/facilities/nishi/pianoconcert/": {
 "desc": "音楽で西区から平和の大切さをお届けするピアノコンサート 西区 ...",
@@ -3373,6 +3829,12 @@
 "site": "国立国会図書館",
 "tried": "2026-12-23"
 },
+"https://www.negoroji.org/nenkann-gyoujiyotei.html": {
+"desc": "�V�`�^���@�@���{�R�@���Ҏ�(������)�́A�a�̎R���k���@��o�s�Ɉʒu�����s�������60���A���E�g�t�E�ԋF���E�����{�̂����Ō����L���̊ό������ł��B�������ōs�����N�Ԃ̍s���\\������ē��������܂��B",
+"img": "",
+"site": "negoroji.org",
+"tried": "2026-12-24"
+},
 "https://www.nifrel.jp/dokunifrel/": {
 "desc": "毒のイメージがガラッと変わる、ニフレルだけの展示空間「どくにふれる」。自然界を生き抜くために獲得した毒を、POPで洗練された空間アート体験とともに紹介。",
 "img": "https://www.nifrel.jp/dokunifrel/ogp.png",
@@ -3749,6 +4211,12 @@
 "site": "shorenin.com",
 "tried": "2026-12-05"
 },
+"https://www.shosha.or.jp/schedule/": {
+"desc": "天台宗別格本山 書寫山圓教寺 のWEBサイトです",
+"img": "",
+"site": "shosha.or.jp",
+"tried": "2026-12-24"
+},
 "https://www.skybldg.co.jp/event/xmas/": {
 "desc": "ワンダースクエア、空中庭園展望台、滝見小路など、梅田スカイビルのクリスマス情報をご紹介します。クリスマス限定の謎解きも登場！",
 "img": "https://www.skybldg.co.jp/event/xmas/asset/img/ogp.png",
@@ -3772,6 +4240,12 @@
 "img": "https://www.suito-osaka.jp/wp-content/themes/swell_child/img/common/suito-osaka_ogp.jpg",
 "site": "水都大阪",
 "tried": "2026-12-23"
+},
+"https://www.sumiyoshitaisha.net/events/annualevents/01.html": {
+"desc": "1月の行事｜摂津国一之宮、いのちの根源、海の神、住吉大社の公式ウェブサイト。 住吉大社は、全国の住吉神社の総本社であり、日本を代表する神社の一つです。大阪をはじめ地域の方々からは親しみをこめて「すみよっさん」と呼ばれ、世界中からたくさんの参拝者が訪れます。",
+"img": "",
+"site": "住吉大社",
+"tried": "2026-12-24"
 },
 "https://www.superblue.com/": {
 "desc": "Explore immersive art by world-renowned artists at Superblue Miami. Discover awe-inspiring art experiences and book your visit.",
@@ -3977,6 +4451,36 @@
 "site": "和歌山県公式観光サイト",
 "tried": "2026-12-05"
 },
+"https://www.wakayama-kanko.or.jp/events/detail_3042.html": {
+"desc": "和歌浦天満宮は、北野天満宮・大宰府天満宮と並び三菅廟と呼ばれます。三聖と称された書道の神様、菅原道真にちなんで県内の小中学生を対象に新春書き初め大会が毎年開催されています。奉納された作品の中から入賞作品が選ばれ、後日展示されます。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3042/3042_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3045.html": {
+"desc": "紀州の十日戎祭発祥の社として知られ、正月九日の宵戎、十日の本戎、十一日の残り福には、福を授かるべく老若男女が参詣し、吉兆（福笹）を求めて帰る人々で賑わいます。また、「のし飴」発祥の神社としても有名で、この「のし飴」は、ほかではみられない紀…",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3045/3045_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3056.html": {
+"desc": "獅子神楽によるおはらいが、盛大に行われます。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3056/3056_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3084.html": {
+"desc": "卯杖で邪気を祓うと伝えられる厄除の祭典。14日夜には小豆粥を炊き、その中に竹筒を沈めて、中に入った粥の量で、稲や農作物の豊凶を占います。この小豆粥は15日の祭典後に振舞われ、これを頂くと魔除けになり、無病息災になるといわれています。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3084/3084_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_3128.html": {
+"desc": "祭神である少彦名命が裁縫の道を始めて教えたといわれることから始まった神事です。1年の間に納められた針を本殿にて祓いを受けた後、鉢塚に納め塩をかけて土に返すことで、針の労をねぎらい、今後の上達を祈るお祭りです。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3128/3128_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
 "https://www.wakayama-kanko.or.jp/events/detail_3873.html": {
 "desc": "紀州徳川家初代藩主頼宣が築造したとされる西の丸庭園は、昔から「紅葉渓」の名で親しまれ、その名の通り紅葉がひときわ美しい名園です。庭園内には、和歌山市の名誉市民・故松下幸之助氏より寄贈された茶室 紅松庵があり、渓流のひびきに耳を傾けながら点出…",
 "img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3873/3873_1_l.jpg",
@@ -4001,11 +4505,23 @@
 "site": "和歌山県公式観光サイト",
 "tried": "2026-12-09"
 },
+"https://www.wakayama-kanko.or.jp/events/detail_3994.html": {
+"desc": "1年で最初の観音様ご縁日。午後1時より本堂で「大般若経転読会」が厳修され、僧侶方により次々と経本が転読されます。信徒には、法令後1年の無事息災を祈って経本加持が施されます。",
+"img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/3994/3994_1_l.webp",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
+},
 "https://www.wakayama-kanko.or.jp/events/detail_4029.html": {
 "desc": "和歌山県で唯一の&ldquo;屋外設置型&rdquo;アイススケート場「AOZORA ICE PARK」が昨年大好評につき今年は期間を延長して12月12日にOPENします!!本物の氷を張ったスケートリンクがまるで池の上に浮かんでいるかのような素敵な場所となります。新たな…",
 "img": "https://www.wakayama-kanko.or.jp/lsc/upfile/spot/0000/4029/4029_1_l.webp",
 "site": "和歌山県公式観光サイト",
 "tried": "2026-12-23"
+},
+"https://www.wakayama-kanko.or.jp/events/detail_4058.html": {
+"desc": "和歌山県串本町の潮岬にある望楼の芝で開催され、広大な芝生に串本古座高校の弓道部員が放つ火矢で点火し、春の訪れを告げる幻想的な火祭りで、地元グルメや踊りも楽しめるイベントです。&nbsp;",
+"img": "https://www.wakayama-kanko.or.jp/common/images/ogImg.png",
+"site": "和歌山県公式観光サイト",
+"tried": "2026-12-24"
 },
 "https://www.wakayama-kanko.or.jp/events/detail_4396.html": {
 "desc": "和歌山県南東部、熊野灘沿岸地域（新宮市・那智勝浦町・太地町・串本町）の捕鯨文化についてのストーリー、「鯨とともに生きる」が日本遺産に認定されてから今年で10周年を迎えたことを記念し、2026年8月1日より「『鯨とともに生きる』周遊スタンプラリー」…",
@@ -4102,6 +4618,12 @@
 "img": "https://www.yamakara.com/image/nc/4K1nWVIoImNruThrWYQZ5vfUatb0hQyw.webp",
 "site": "登山ツアーYamakara",
 "tried": "2026-12-22"
+},
+"https://www.yasaka-jinja.or.jp/event/ebisu/": {
+"desc": "八坂神社の祇園えびす（十日えびす）は商売繁盛を祈願し、七福神を乗せた「えびす船」が八坂神社から四条烏丸間を往復します。また、新春恒例の初蛭子にあわせ、1月9日・10日と「福笹・吉兆品の授与、三社詣」を執り行ないます。",
+"img": "",
+"site": "【公式】八坂神社　京都",
+"tried": "2026-12-24"
 },
 "https://www.yasaka-jinja.or.jp/event/shougatsu/": {
 "desc": "八坂神社の正月、三が日の祭事をご紹介。をけら詣り、初能奉納、かるた始め式について解説と動画を掲載しています。",

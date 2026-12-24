@@ -2455,5 +2455,389 @@
    "osakamuseums"
   ],
   "auto": 1
+ },
+ "dancyu祭2027 in 京都": {
+  "acc": [
+   "dancyu_mag"
+  ],
+  "auto": 1
+ },
+ "北野天満宮 筆始祭・天満書（書初め）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "八坂神社 初能奉納": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "八坂神社 祇園のえべっさん": {
+  "acc": [
+   "kyotogionyasaka"
+  ],
+  "auto": 1
+ },
+ "下鴨神社 蹴鞠はじめ": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "城南宮 釿始式": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂神社 白馬奏覧神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "西院春日神社 若菜節句祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "北白川天神宮 御弓祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "第52回 雅風展（小品盆栽フェア）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "毘沙門堂 初寅大祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "伏見稲荷大社 奉射祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "法界寺 裸踊り": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "下鴨神社 御粥神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂神社 武射神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "城南宮 湯立神楽": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "東寺 初弘法": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "北野天満宮 初天神": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "狸谷山不動院 初不動": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "妙心寺 東林院 小豆粥で初春を祝う会": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "都七福神まいり 2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都十六社朱印めぐり 2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "六波羅蜜寺 皇服茶": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "法輪寺 針供養（嵐山）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "梅宮大社 甘酒祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "三千院 初午大根焚き": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "醍醐寺 五大力さん": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂 さんやれ祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "科博連サイエンスフェスティバル": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都市京セラ美術館 時を塗る 京都のうるし": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "比叡山延暦寺 寒行の集い": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "第76回 京おどり": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "ジミー大西「ホームタウン」京都展": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "ラファエル・ザルカ：幾何学、時間、スケートボード": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "円山応挙と伊藤若冲（相国寺承天閣美術館）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "新春展 意外とかわいい樂焼の世界": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "新春展「唐物誕生」殷周青銅器から胡銅へ": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "今年の漢字展（漢字ミュージアム）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "第8回 ちはやふる小倉山杯": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "国会議事堂のインテリアファブリック（川島織物文化館）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "高台寺 冬の夜の茶会「夜咄」": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "ハインツ・ヴェルナー展 現代マイセンの磁器": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "サイバーコネクトツー展 京都会場": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "新春特集展示 ひつじづくし 干支を愛でる": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "特集展示 茶の湯の道具と次第": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "Timeless Code 現代 ⇔ 江戸": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上徳寺 世継地蔵尊大祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "冨田屋 町家のお正月「歳徳神」": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "絹の美、織の技 山口伊太郎と源氏物語錦織絵巻": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "小栗忠順の生きた時代 小栗と勝海舟": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "近江神宮 かるた祭・かるた開きの儀": {
+  "acc": [
+   "oumijingu_official"
+  ],
+  "auto": 1
+ },
+ "近江神宮 競技かるた名人位・クイーン位決定戦": {
+  "acc": [
+   "oumijingu_official"
+  ],
+  "auto": 1
+ },
+ "橿原神宮 紀元祭": {
+  "acc": [
+   "kashihara_jingu"
+  ],
+  "auto": 1
+ },
+ "長谷寺 だだおし": {
+  "acc": [
+   "hase_dera"
+  ],
+  "auto": 1
+ },
+ "長谷寺 観音万燈会・新春大観音特別拝観": {
+  "acc": [
+   "hase_dera"
+  ],
+  "auto": 1
+ },
+ "書写山圓教寺 修正会（鬼追い）": {
+  "acc": [
+   "shoshazan_engyouji"
+  ],
+  "auto": 1
+ },
+ "丹生都比売神社 御田祭": {
+  "acc": [
+   "niutsuhimejinja.official"
+  ],
+  "auto": 1
+ },
+ "住吉大社 踏歌神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "住吉大社 白馬神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "住吉大社 御結鎮神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "成田山不動尊 初不動": {
+  "acc": [
+   "naritasan_osaka"
+  ],
+  "auto": 1
+ },
+ "成田山不動尊 節分祭": {
+  "acc": [
+   "naritasan_osaka"
+  ],
+  "auto": 1
+ },
+ "瀧谷不動明王寺 初不動": {
+  "acc": [
+   "takidanifudouson"
+  ],
+  "auto": 1
+ },
+ "大阪天満宮 初天神・うそ替え神事": {
+  "acc": [
+   "osakatemmangu.official"
+  ],
+  "auto": 1
  }
 }
