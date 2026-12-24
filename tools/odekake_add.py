@@ -29,7 +29,7 @@ def onaji_url(url, a, b, s):
     return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
 
 
-def nita(pf, name, a, b, ven, s):
+def nita(pf, name, a, b, place, s):
     """12/25 同じ展覧会が、市の案内と美術館の公式の2つの住所から別の題で2枚になった
     → 同じ府県・同じ会場・同じ期間で、題に5文字以上の同じ並びがある札の題を返す（無ければ空）"""
     w = lambda x: re.sub(r"\s", "", x)
