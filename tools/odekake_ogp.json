@@ -2188,11 +2188,40 @@
 "site": "びわ湖バレイ　スキー場／びわ湖テラス -",
 "tried": "2026-12-05"
 },
+"https://www.biwako-visitors.jp/event/detail/29835/": {
+"desc": "～JRふれあいハイキング～東海道のひな人形と北島酒造を訪ねて",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
+},
 "https://www.biwako-visitors.jp/event/detail/30383/": {
 "desc": "街にあかりをプロジェクト2026",
-"img": "https://www.biwako-visitors.jp/assets/img/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "滋賀観光",
 "tried": "2026-12-23"
+},
+"https://www.biwako-visitors.jp/event/detail/30567/": {
+"desc": "特別公開 薬師如来像",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
+},
+"https://www.biwako-visitors.jp/event/detail/32789/": {
+"desc": "ビアンカ没入型ディナークルーズ「びわ湖ワンダーナイト」",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
+},
+"https://www.biwako-visitors.jp/event/detail/32792/": {
+"desc": "特別陳列Ⅵ「滋賀の縄文・弥生・古墳時代」",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
 },
 "https://www.biwako-visitors.jp/event/detail/32802/": {
 "desc": "びわ湖クルーズ 冬季ダイヤ",
@@ -2200,6 +2229,27 @@
 "shared": 1,
 "site": "滋賀観光",
 "tried": "2026-12-05"
+},
+"https://www.biwako-visitors.jp/event/detail/32814/": {
+"desc": "長谷寺（はせでら）「徐昼（じょちゅう）の鐘」",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
+},
+"https://www.biwako-visitors.jp/event/detail/32817/": {
+"desc": "琵琶湖初詣クルーズ2027",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
+},
+"https://www.biwako-visitors.jp/event/detail/32826/": {
+"desc": "ブルーメの丘 冬の熱々鍋バイキング",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
 },
 "https://www.biwako-visitors.jp/event/detail/32832/": {
 "desc": "講演「舟で詣でる白鬚さん」",
@@ -2210,9 +2260,17 @@
 },
 "https://www.biwako-visitors.jp/event/detail/32834/": {
 "desc": "STAGEXで迎えるお正月（どんど焼きとお正月あそび）",
-"img": "https://www.biwako-visitors.jp/assets/img/ogp.jpg",
+"img": "",
+"shared": 1,
 "site": "滋賀観光",
 "tried": "2026-12-22"
+},
+"https://www.biwako-visitors.jp/event/detail/32889/": {
+"desc": "雪化粧の比良山系と近江八景菓子めぐり",
+"img": "",
+"shared": 1,
+"site": "滋賀観光",
+"tried": "2026-12-24"
 },
 "https://www.biwako-visitors.jp/spot/detail/1259/?active=hana&hana_kinds=4": {
 "desc": "湖東三山の一つで、奈良時代に聖武（しょうむ）天皇の勅願により行基が開山した天台宗の寺院。本尊は行基...",
@@ -2918,6 +2976,30 @@
 "img": "https://www.expo70-park.jp/sys/wp-content/uploads/29f250197d361b372220ba0b4cad8e7e-640x473.png",
 "site": "万博記念公園",
 "tried": "2026-12-05"
+},
+"https://www.feel-kobe.jp/event/39180/": {
+"desc": "",
+"img": "https://www.feel-kobe.jp/wp-content/uploads/hotelplazakobe-very-berry_01.jpg",
+"site": "Feel KOBE 神戸公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.feel-kobe.jp/event/39208/": {
+"desc": "",
+"img": "https://www.feel-kobe.jp/wp-content/uploads/yonaguni_2612.jpg",
+"site": "Feel KOBE 神戸公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.feel-kobe.jp/event/39465/": {
+"desc": "",
+"img": "https://www.feel-kobe.jp/wp-content/uploads/a0b728779e23949681b96ee56f6ea18a.jpg",
+"site": "Feel KOBE 神戸公式観光サイト",
+"tried": "2026-12-24"
+},
+"https://www.feel-kobe.jp/event/39591/": {
+"desc": "",
+"img": "https://www.feel-kobe.jp/wp-content/uploads/91050773f0da8acf1bfdecdca180f1bb.png",
+"site": "Feel KOBE 神戸公式観光サイト",
+"tried": "2026-12-24"
 },
 "https://www.feel-kobe.jp/feature/kobe-autumn-leaves/": {
 "desc": "神戸では、市街地、六甲山・摩耶山、有馬温泉など、様々なエリアに美しい紅葉を鑑賞できるスポットがあります。それぞれの場所で環境が異なり、見頃の時期もずれるので、長期にわたって紅葉を楽しむことができるのが、神戸の紅葉の魅力。神戸にあるオススメの紅葉スポットと、紅葉に合わせて開催されるイベントをご紹介します。",
