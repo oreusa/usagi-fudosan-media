@@ -93,7 +93,9 @@ for line in src.splitlines():
         continue
     city = re.search(r"（([^（）]*?[市町村区])）", ven)
     place = re.sub(r"（[^（）]*）", "", ven).strip()
-    cityn = city.group(1) if city else shi(place)
+    # 12/24 「会場（府県＋住所）」の形で渡すと市の名前が空のまま出ていた → 住所の頭からも読む（郡の名前は書かない）
+    addr = re.search(r"（(?:..[都府県]|...県)?(?:[^（）\d]{1,4}郡(?!山))?([^（）\d]{1,6}?[市町村](?:[^（）\d市町村]{1,4}?区)?)", ven)
+    cityn = city.group(1) if city else (shi(place) or (addr.group(1) if addr else ""))
     if not cityn:
         print("!! 市の名前が無い（tools/kaijo_shi.tsv に会場を足す）", pf, name, place)
     dtxt = (f"{md(a)}" if a == b else f"{md(a)}〜{md(b)}")
