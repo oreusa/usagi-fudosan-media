@@ -3481,6 +3481,12 @@
 "site": "奈良県",
 "tried": "2026-12-05"
 },
+"https://www.pref.nara.lg.jp/n046/p107045.html": {
+"desc": "",
+"img": "",
+"site": "奈良県",
+"tried": "2026-12-24"
+},
 "https://www.pref.nara.lg.jp/n047/p108034.html": {
 "desc": "図書情報館の冬の風物詩「クリスマスマーケット」を開催します。絵本や手作りの雑貨、焼き菓子が並ぶ小さなお店43店がオープンします。クリスマスの名作絵本の展示や、親子で楽しめるワークショップも開催。寒い冬の日、みんなの笑顔であたたまる、クリスマスマーケットへぜひ遊びにお越しください。",
 "img": "",
@@ -3859,6 +3865,12 @@
 "img": "https://www.tv-osaka.co.jp/event/gacha/images/ogp.jpg",
 "site": "ガチャガチャ展 in 大阪 | TVO テレビ大阪",
 "tried": "2026-12-05"
+},
+"https://www.tv-osaka.co.jp/event/reptiles2027winter/": {
+"desc": "エキゾチックアニマルの祭典「レプタイルズフィーバー」がスケールアップ！TV番組から生まれた植物マーケット「変態植物倶楽部FES」とのスペシャルコラボ開催が実現！エキゾチックアニマルと珍奇植物、200を超えるショップが集結する展示即売イベント。かつてない偏愛マーケットが誕生します！2027年2月20日(土)・21日(日) 10:00～17:00 @インテックス大阪 6号館D",
+"img": "https://www.tv-osaka.co.jp/event/reptiles2027winter/images/ogp.jpg",
+"site": "レプタイルズフィーバー2027 Winter × 変態植物倶",
+"tried": "2026-12-24"
 },
 "https://www.tv-osaka.co.jp/tetsudou2027/": {
 "desc": "2027年1月9日(土)～11日(月･祝) ATC Galleryで開催！鉄道の魅力を発信します！",
