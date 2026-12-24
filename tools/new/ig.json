@@ -2479,5 +2479,161 @@
    "kyotogionyasaka"
   ],
   "auto": 1
+ },
+ "下鴨神社 蹴鞠はじめ": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "城南宮 釿始式": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂神社 白馬奏覧神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "西院春日神社 若菜節句祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "北白川天神宮 御弓祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "第52回 雅風展（小品盆栽フェア）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "毘沙門堂 初寅大祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "伏見稲荷大社 奉射祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "法界寺 裸踊り": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "下鴨神社 御粥神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂神社 武射神事": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "城南宮 湯立神楽": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "東寺 初弘法": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "北野天満宮 初天神": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "狸谷山不動院 初不動": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "妙心寺 東林院 小豆粥で初春を祝う会": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "都七福神まいり 2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都十六社朱印めぐり 2027": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "六波羅蜜寺 皇服茶": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "法輪寺 針供養（嵐山）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "梅宮大社 甘酒祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "三千院 初午大根焚き": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "醍醐寺 五大力さん": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "上賀茂 さんやれ祭": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "科博連サイエンスフェスティバル": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "京都市京セラ美術館 時を塗る 京都のうるし": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
  }
 }
