@@ -1,0 +1,16 @@
+# 2026-12-25 03:26 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/odekake-osaka https://kansai.townnote.app/illumination https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/odekake-osaka
+？ 目（関西）https://kansai.townnote.app/ y0｜画面左上（日付表示）｜今日は12月25日なのに「12.24 THU」と昨日の日付が表示されている｜「12.25 FRI」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（Anker Store マリンピア神戸）｜画像内には「12/23オープン」とあるのに下の表記が「きょう開店」になっており食い違っている｜オープン済みの表記に更新するか、正しい開店日に直す
+？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake-osaka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/illumination：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/illumination：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目：Gemini のエラー 35回（429 503 TimeoutError）・23分
