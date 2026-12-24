@@ -30,7 +30,7 @@ MAXOPEN = 60
 WANT = re.compile(r"オープン|ＯＰＥＮ|OPEN|開店|閉店|出店|新店|移転|開業|グランドオープン|リニューアル")
 NOT = re.compile(r"ブースを出|出展|展示会|講演会|トークイベント|相談会|オンライン|ＥＣ|EC|Amazon|楽天市場|TikTok|アプリ|サイト|チャンネル|ウェビナー|セミナー|説明会|募集|求人|採用|大会|"
                  r"出店者|催事|販売開始|発売|予約開始|配信|放送|連載|ラボ|オープンイノベーション|オープンハウス|オープンキャンパス|"
-                 r"オープンソース|オープンデータ|オープンAPI|記念|周年|特許|株式|決算|資金調達|提携|受賞|ランキング|調査|アンケート")
+                 r"オープンソース|オープンデータ|オープンAPI|記念|周年|特許|株式|決算|資金調達|提携|受賞|ランキング|調査|アンケート|開店後|オープン後|お披露目会|グランドメニュー")  # 12/24 もう開いている店の新作・献立の話（Cookie Monday・MARFA CAFE）
 SHOPLOC = re.compile(r"店舗・民間施設")
 # 11/23 夜の見回り：秋葉原UDXの「もりもり寿し」が、本文の会社の住所（大阪市北区）で関西に入った。
 # 題か駅の名前に、ほかの地方の地名だけがある時は載せない。
@@ -167,10 +167,29 @@ def _name_of(title):
 
 
 def pref_of(s):
+    s = s.replace("東京都", "東京 都")  # 12/23 「東京都府中市」の中の「京都府」を拾い、府中市役所のタリーズが京都の店になっていた
     for p in PREFS:
-        if p in s:
+        if p in s.replace("東京 都", "東京都") and (p != "京都府" or p in s):
             return p
     return ""
+
+
+def owari(body, d):
+    """12/23 期間限定の店の終わりの日を本文の「12月2日（水）〜12月8日（火）」「12月1日から12月13日まで」から拾う。始まりがその店の日と同じ物だけ。2つの会場で終わりがちがう時は入れない（人が見る）"""
+    y = r"(?:(20\d\d)[年/.]\s*)?"
+    w = r"\s*日?\s*(?:[（(][^）)]{1,6}[）)])?\s*"
+    got = set()
+    for m in re.finditer(y + r"(\d{1,2})[月/.]\s*(\d{1,2})" + w + r"(?:\d{1,2}[:：]\d\d\s*)?(?:[~～〜\-－–―ー]|から)\s*" + y + r"(?:(\d{1,2})[月/.]\s*)?(\d{1,2})\s*日?", z2h(body)):
+        if (int(m.group(2)), int(m.group(3))) != (d.month, d.day):
+            continue
+        mo = int(m.group(5) or m.group(2))
+        try:
+            e = datetime.date(int(m.group(4) or (d.year + (mo < d.month))), mo, int(m.group(6)))
+        except ValueError:
+            continue
+        if d < e <= d + datetime.timedelta(days=400):
+            got.add(e)
+    return got.pop() if len(got) == 1 else None
 
 
 def kind_of(title):
@@ -266,6 +285,10 @@ def from_release(u, t, pub, h):
     n = name_of(t)
     if not n or NOTNAME.search(t[t.find(n) + len(n):][:22]) or ABROAD.search(t):
         return None  # 12/23 料理・設備・製品の名前が店名になっていた（「ポークグリル」「レインボー」など）
+    if re.search(r"モデルルーム|開店後|オープン後初|お披露目会|住宅展示場", t):
+        return None  # 12/24 もう開いている店の新商品の催し（Cookie Monday）・マンションのモデルルームが、新しい店として入っていた
+    if re.search(r"(?:大市|朝市|歳末市|フェア|セール|キャンペーン|バーゲン|まつり|祭り|物産展)$", n):
+        return None  # 12/23 店の売り出し「歳末大市」（黒門中川）が、新しい店として入っていた（催しは おでかけ で出す）
     # 12/23 ブランド「TeaDrop.」が「東急フードショーエッジ」にオープン → 館の名前だけが店名になっていた
     m = re.search(r"「([^「」]{2,30})」[^「」]{0,14}「" + re.escape(n) + r"」内?[にへ]", t)
     if m: n = m.group(1) + " " + n + ("" if n.endswith("店") else "店")
@@ -289,6 +312,10 @@ def from_release(u, t, pub, h):
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
         x["end"] = ds[1].isoformat()
+    if k == "pop":  # 12/23 終わりの日が拾えていない店が50あった → 本文の期間を読む（ds の2つ目より確か）
+        e = owari(body, ds[0])
+        if e:
+            x["end"] = e.isoformat()
     if re.search(r"リニューアル", t):
         x["sub"] = "リニューアル"
     # 12/11 お店ではない「オープン」（検定・サイト・オンラインの店）が開店として載り、速報の列にも入った → 載せない

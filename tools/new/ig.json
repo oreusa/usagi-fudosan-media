@@ -2377,5 +2377,83 @@
    "hanshin_dept"
   ],
   "auto": 1
+ },
+ "大阪モーターサイクルショー2027": {
+  "acc": [
+   "osakamotorcycleshow"
+  ],
+  "auto": 1
+ },
+ "京都光源 二条城 光の大夜桜会〈グラン・ブルーム〉": {
+  "acc": [
+   "pixelengine_ltd"
+  ],
+  "auto": 1
+ },
+ "1月イエス、能。「宇髙竜成の部屋」（無鄰菴）": {
+  "acc": [
+   "murinan_garden"
+  ],
+  "auto": 1
+ },
+ "トリオ・ジャパン 2027ニューイヤーコンサート": {
+  "acc": [
+   "moon.japan_music"
+  ],
+  "auto": 1
+ },
+ "かるた始め式2027（八坂神社）": {
+  "acc": [
+   "visit_kyoto"
+  ],
+  "auto": 1
+ },
+ "大雛人形展2027（六甲山サイレンスリゾート）": {
+  "acc": [
+   "rokkosan_silence_resort"
+  ],
+  "auto": 1
+ },
+ "六甲山 年納め・つきたてお餅を味わう会 2026（六甲山サイレンスリゾート）": {
+  "acc": [
+   "rokkosan_silence_resort"
+  ],
+  "auto": 1
+ },
+ "六甲山 初日の出（六甲山サイレンスリゾート 絶景テラス）": {
+  "acc": [
+   "rokkosan_silence_resort"
+  ],
+  "auto": 1
+ },
+ "サンタグリーティング in 六甲山（六甲山サイレンスリゾート）": {
+  "acc": [
+   "rokkosan_silence_resort"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 節分会 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 初午祭 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
+ },
+ "三十三間堂 春桃会 2027": {
+  "acc": [
+   "sanjusangendo_temple"
+  ],
+  "auto": 1
+ },
+ "特集展示「中世・大阪の城をさぐる」": {
+  "acc": [
+   "osakamuseums"
+  ],
+  "auto": 1
  }
 }

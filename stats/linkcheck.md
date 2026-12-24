@@ -1,37 +1,33 @@
-# リンクの確かめ（2026-12-23 16:22 JST・3210件・HPの全ページ）
+# リンクの確かめ（2026-12-24 18:35 JST・3291件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 845／6・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1431／9・ほか 776／32
+種類ごと（見た数／開けない数）：不動産 845／10・紅葉 8／1・イルミ 110／6・初もうで 40／1・おでかけ 1488／9・ほか 800／28
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H007
-- ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）TimeoutError https://www.hitohaku.jp/musepub/seminar/?id=2026H008
+- ✗ [おでかけ] 京都駅ビルにサンタがやってきた！（links/index.html）404 https://www.kyoto-station-building.co.jp/events/santa-greetings-2026/
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
+- ✗ [おでかけ] 松尾大社 節分祭（links/index.html）TimeoutError https://www.matsunoo.or.jp/2026/12/01/%e5%8f%a4%e7%a5%9e%e6%9c%ad%e7%84%bc%e7%b4%8d%e7%a5%ad%e3%83%bb%e7%af%80%e5%88%86%e7%a5%ad-%e3%81%8a%e7%84%9a%e3%81%8d%e4%b8%8a%e3%81%92%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
+- ✗ [おでかけ] 宝塚温泉 ホテル若水2.3km・★4.51・12,100円〜（links/o/81ad3265.html）TimeoutError https://img.travel.rakuten.co.jp/image/tr/api/hs/dQ4dX/?f_no=24567
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/febddfda.html）503 https://umie.jp/news
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/akasakaumaya/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.aeontown.co.jp/matsubara/shopnews/detail/?id=034998&scd=005002
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-open/?page=1
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.watts-jp.com/shop/54455/ワッツウィズ-神野フーディーズ店（兵庫県）12-4金open/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] PR TIMES（会社の発表） ↗（links/kaiten/20261118-ba5e44.html）500 https://prtimes.jp/main/html/rd/p/000000001.000185926.html
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
-- ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
+- ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261204-9d031f.html）404 https://www.gfo-sc.jp/shop-open/?page=1
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
-- ✗ [ほか] PR TIMES（会社の発表） ↗（links/kaiten/20261219-ec4e44.html）500 https://prtimes.jp/main/html/rd/p/000000010.000145975.html
+- ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-1c38e1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0d3d0b.html）502 https://www.cainz.com/information/info_20261130.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
@@ -49,13 +45,18 @@
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
+- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）URLError https://rurie.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
+- ✗ [不動産] 紀の川市紀の川市 耐震改修の補助 合計最大131万6千円耐震診断の結果に応じて、（links/fudosan-list.html）URLError https://www.city.kinokawa.lg.jp/038/2025-0206-1143-93.html
+- ✗ [不動産] 田辺市田辺市 耐震改修の補助 最大150万円耐震診断で評点1.0未満の住宅の耐震（links/fudosan-list.html）URLError https://www.city.tanabe.lg.jp/soshiki/kensetsu/2/1/2/1565.html
+- ✗ [不動産] 有田市の公式ページ →（links/jikka/wakayama-04.html）URLError https://www.city.arida.lg.jp/kurashi/sumai/1001036.html
+- ✗ [不動産] 田辺市の公式ページ →（links/jikka/wakayama-06.html）URLError https://www.city.tanabe.lg.jp/soshiki/kikaku/2/4/6_1/195.html
+- ✗ [不動産] 紀の川市の公式ページ →（links/jikka/wakayama-08.html）URLError https://www.city.kinokawa.lg.jp/006/2021-0721-1820-73.html
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
-- ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000073/73257/hakusho05.pdf
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
@@ -65,6 +66,7 @@
 - links/index.html：作ろう、あめ細工！ ／ 出張工房！ステンドグラス教室 → https://education.be-kyoto.jp/winter2026/
 - links/index.html：マティスとデュフィ 色彩が奏でる、ふたつの世界 ／ モネを問う ／ 描かれた場所を訪れてみよう 姫路・野里 ／ 美術館、まちへ出る 第6回 作品でたどる彫刻の世界 ／ 美術館、夜のまちへ出る → https://www.city.himeji.lg.jp/art/0000033647.html
 - links/index.html：九鬼隆一と岡倉天心の光と影～二人が残したものとは～ ／ 昔の道具展示（冬）～昭和100年記念～ → https://www.city.sanda.lg.jp/kanko_bunka_sports/event/25700.html
+- links/index.html：三十三間堂 初午祭 2027 ／ 三十三間堂 春桃会 2027 ／ 三十三間堂 節分会 2027 → http://www.sanjusangendo.jp/event/
 - links/index.html：宝塚西谷の森公園 凧作りと凧あげ ／ 宝塚西谷の森公園 初日の出登山 ／ 宝塚西谷の森公園 森で短歌を楽しもう ／ 宝塚西谷の森公園 火起こし体験と焼きマシュマロ ／ 宝塚西谷の森公園 蜜蝋でろうそく作り ／ 宝塚西谷の森公園 里山アイディア料理 → https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/003/149/2027chirashi1.pdf
 - links/index.html：福の神すたいる 堀内ゑびすコレクション展（酒ミュージアム） ／ 節句の人形 馬車行列でゆく春の宴（酒ミュージアム） → https://sake-museum.jp/exhibitions/3567/
 - links/index.html：楽しいお天気講座 雪の結晶を作ろう ／ 科学実験大会2027（観覧） → https://www.sci-museum.jp/event/schedule/

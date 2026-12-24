@@ -1,9 +1,12 @@
-# 不動産リストの新着の候補（2026-12-23・22ページを見た）
+# 不動産リストの新着の候補（2026-12-24・22ページを見た）
 
 月曜と木曜の 19:47 の回が、上から公式ページで確かめ、合う物を tools/fudosan_list/facts.json に足して make.py を回す。
 足した物・合わない物は stats/fudosan-watch.json の done に URL を入れる（次から出ない）。
 
-## 候補（46件）
+## 候補（49件）
+- 2026-12-24｜国税庁｜[seido] 令和7事務年度における相続税の調査等の状況（令和8年12月）｜https://www.nta.go.jp/information/release/kokuzeicho/2026/sozoku_chosa/index.htm
+- 2026-12-24｜国税庁｜[seido] 相続税法基本通達等の一部改正について（法令解釈通達）｜https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku/kaisei/261200/index.htm
+- 2026-12-24｜国税庁｜[seido] 相続税法基本通達等の一部改正について（法令解釈通達）のあらまし（情報）｜https://www.nta.go.jp/law/joho-zeikaishaku/sozoku/r0812/index.htm
 - 2026-12-23｜滋賀県｜[seido] 滋賀で一緒に保育しよ！再就職支援研修、保育補助者研修｜https://www.pref.shiga.lg.jp/jc00/35845.html
 - 2026-12-23｜阪急阪神HD ニュース｜[dekiru] 2026.12.23 不動産 【リリース】 阪急大阪梅田駅周辺における「芝田1丁目計画」の実施について -UR都市機構･東宝が参画、「世界と関西をつなぐ国際交流拠点」の実現を目指して-（阪急電鉄、阪急阪神不動産）｜https://www.hankyu-hanshin.co.jp/release/2026/12/26df2c6f8154e2188d97a81b928597b12001cbd2.pdf
 - 2026-12-23｜阪急阪神HD ニュース｜[dekiru] 2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得(芝田1丁目計画)に関するお知らせ｜https://www.hankyu-hanshin.co.jp/release/2026/12/28495c40f9b8d1d7a18f37f33504f6bdb0a142d5.pdf

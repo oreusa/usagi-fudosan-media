@@ -509,6 +509,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         try:
             from ix import answers as _ans
             D2['ans'] = _ans(items + [x for x in il + ky if x.get('t')], TD, tobi)
+            D2['ans']['nw'] = _ans(items, TD, tobi)['nw']  # 12/24 押した先（/odekake?w=we）と同じ物だけ数える（イルミ・紅葉の表の重なりを足さない）
         except Exception as _e: print('ans', _e)
         # 12/6 owner「常に見てもらえるHP」→ わたしの街（トップで街を選ぶと、その街の新しい店・閉まる店・おでかけ）
         try:

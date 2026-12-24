@@ -575,7 +575,7 @@ orders = _act
 _y1 = (today - timedelta(days=1)).isoformat()
 _hito1 = sum(int(r.get("n", 0) or 0) for r in rows if r.get("day", "") == _y1 and r.get("k", "").startswith("来た元：") and "機械" not in r.get("k", "")) if _src else None
 top3 = [{"name": f"来た人（人だけ・きのう {_y1[5:].replace('-', '/')}）", "num": _hito1, "line": f"1日43人（7日で {_hito}）", "note": ("数えはじめ 11/12（7日ぶんがそろうのは 11/19）" if today.isoformat() < "2026-11-19" else "") if _src else "数えはじめ 11/12。それまでの「外から」は機械まじり"},
-        {"name": "Google に載った枚数", "num": f"関西 {_ik if _ik is not None else '未確認'}・関東 {_it if _it is not None else '未確認'}", "line": "関西100・関東100", "note": ""},
+        {"name": "Google に載っている枚数（見本110枚を毎朝検査）", "num": f"関西 {_ik if _ik is not None else '未確認'}・関東 {_it if _it is not None else '未確認'}", "line": "関西100・関東100", "note": ""},
         {"name": "反響（送信・7日）", "num": sent, "line": "週1件", "note": ""}]
 hist.setdefault("hito", []).append([today.isoformat(), _hito]); hist.setdefault("idx", []).append([today.isoformat(), (_ik or 0) + (_it or 0)])
 _c = [o for o in orders if o["to"] == "月の朝" and o["kind"] == "作る"]

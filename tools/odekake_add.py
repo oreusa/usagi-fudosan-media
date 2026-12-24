@@ -48,6 +48,17 @@ s = open(P, encoding="utf-8").read()
 # 12/22 1枚にまとめた ハーベストの丘 が毎時戻って2枚になった → イルミの表（data.py）に同じ公式ページがある物・hazure.json で外した物は足さない
 ILLUMI = set(re.findall(r'"(https?://[^"]+)"', open("tools/illumi/data.py", encoding="utf-8").read()))
 HAZURE = json.load(open("tools/hazure.json", encoding="utf-8"))
+
+
+def shi_naosu(m):
+    """12/24 会場の表に後から市を足しても、もう出ている札は市が抜けたままだった → 毎回、市の無い札（data-map が「会場 」で終わる）を表で埋める"""
+    c = shi(html.unescape(m[2]))
+    if not c:
+        return m[0]
+    return m[1] + m[2] + " " + c + m[3].replace(f'<div class="m">{m[2]}', f'<div class="m">{c}｜{m[2]}', 1)
+
+
+s = re.sub(r'(<a class="card[^>]*? data-map=")([^"]+?) ("[^>]*>.*?</a>)', shi_naosu, s)
 n = 0
 for line in src.splitlines():
     m = re.match(r"【夜 おでかけ追加】(.*)", line)
@@ -59,9 +70,10 @@ for line in src.splitlines():
     pref, name, per, tm, fee, ven = f[:6]
     url = next((x for x in reversed(f) if x.startswith("http")), "").split()[0]
     rest = "" if f[6].startswith("http") else f[6]
-    pf = PREF.get(pref)
+    pf = PREF.get(pref, pref if pref in PREF.values() else None)
     ds = re.findall(r"\d{4}/\d{1,2}/\d{1,2}", per)
     if not pf or not ds or not url:
+        print("!! 読めない行（府県・日付・URL のどれかが無い）", line[:90])  # 12/24 「大阪」と短く書いた行が黙って落ちていた
         continue
     a, b = d(ds[0]), d(ds[-1])
     tail = re.findall(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", per.split(ds[-1], 1)[1])
@@ -82,7 +94,9 @@ for line in src.splitlines():
         continue
     city = re.search(r"（([^（）]*?[市町村区])）", ven)
     place = re.sub(r"（[^（）]*）", "", ven).strip()
-    cityn = city.group(1) if city else shi(place)
+    # 12/24 「会場（府県＋住所）」の形で渡すと市の名前が空のまま出ていた → 住所の頭からも読む（郡の名前は書かない）
+    addr = re.search(r"（(?:..[都府県]|...県)?(?:[^（）\d]{1,4}郡(?!山))?([^（）\d]{1,6}?[市町村](?:[^（）\d市町村]{1,4}?区)?)", ven)
+    cityn = city.group(1) if city else (shi(place) or (addr.group(1) if addr else ""))
     if not cityn:
         print("!! 市の名前が無い（tools/kaijo_shi.tsv に会場を足す）", pf, name, place)
     dtxt = (f"{md(a)}" if a == b else f"{md(a)}〜{md(b)}")

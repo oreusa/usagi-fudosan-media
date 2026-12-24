@@ -17,6 +17,12 @@
 "site": "jofuku.or.jp",
 "tried": "2026-12-23"
 },
+"http://www.sanjusangendo.jp/event/": {
+"desc": "",
+"img": "https://www.sanjusangendo.jp/wp-content/uploads/2023/05/ogp.jpg",
+"site": "蓮華王院　三十三間堂",
+"tried": "2026-12-23"
+},
 "https://8ken-ya.osaka/event/2165/": {
 "desc": "「雨」をテーマに、あらぶる雨とめぐみの雨に注目した、雨の不思議に迫る企画展",
 "img": "https://8ken-ya.osaka/wp/wp-content/uploads/2024/09/306fd5148f00900deaa5256d01b38e84.jpg",
@@ -204,6 +210,12 @@
 "img": "",
 "site": "event.nsa.pref.nara.jp",
 "tried": "2026-12-05"
+},
+"https://events.p-e.jp/kyotokogen/nijojo2027/spring/": {
+"desc": "そうだ 京都、行こう。Presents｜2027年3月19日(金)〜4月18日(日)、世界遺産・二条城で史上最大の夜桜ライトアップ。50品種の桜と100台のプロジェクターが城全域を彩ります。18:00〜22:00(最終入場21:00)。",
+"img": "https://events.p-e.jp/kyotokogen/nijojo2027/spring/assets/ogp-sakura-kv.jpg",
+"site": "京都光源",
+"tried": "2026-12-23"
 },
 "https://farm.or.jp/event/13354": {
 "desc": "あったかお風呂にの～んびりつかるカピバラさん♨ カピバラ温泉 寒～い冬はカピバラた",
@@ -682,6 +694,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=4401": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/img/ogp/ogp_event.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-23"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=5661": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/5661-1.jpg",
@@ -882,6 +900,12 @@
 "site": "大阪・兵庫の厄除け厄払いは【門戸厄神】松泰山東光寺",
 "tried": "2026-12-23"
 },
+"https://moonjapan.net/1937/": {
+"desc": "■公演名トリオ・ジャパン2027ニューイヤーコンサート ■出演石田泰尚（ヴァイオリン）西谷牧人（チェロ）佐藤卓史（ピアノ） ■会場京都コンサートホールアンサンブルホールムラタ ■公演期間2027年1月7日（木）18：00開演※開場は開演の30分前 ■チケット料金プレミアム席 10,000円（前方・クリアファイル・ポストカード付き）S席 6,500円 ■注意事項※未就学児入場不可■車椅子席※車椅子席をご希望のお客様は、必ず公演の",
+"img": "",
+"site": "株式会社Moon",
+"tried": "2026-12-23"
+},
 "https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/": {
 "desc": "守山駅前の冬を彩るイルミネーション「もりやま冬ホタル2026」の点灯にあわせて、11月27日(金)に「点灯カウ…",
 "img": "https://moriyama-cci.or.jp/wp/wp-content/uploads/2026/10/もりやま冬ホタル2026_チラシ.jpg",
@@ -898,7 +922,13 @@
 "desc": "",
 "img": "",
 "site": "mucha.sakai-bunshin.com",
-"tried": "2026-12-21"
+"tried": "2026-12-24"
+},
+"https://murin-an.jp/events/event-20270107/": {
+"desc": "",
+"img": "",
+"site": "murin-an.jp",
+"tried": "2026-12-23"
 },
 "https://nachikan.jp/news/10372/": {
 "desc": "※内容に変更がありましたので再掲載いたします山と海がつながる、那智勝浦の“やりすぎ”な8日間和歌山県那智勝浦町では、地域資源である「まぐろ」をテーマに、山と海の魅力を楽しめるイベント「やりすぎまぐろフェス～山と海がつながる～」を今年も開催し...",
@@ -1176,6 +1206,12 @@
 "site": "大阪府民の森",
 "tried": "2026-12-05"
 },
+"https://ocm.osaka/press-release/27878/": {
+"desc": "大阪博物館機構は、博物館及び美術館を設置して、歴史、美術、自然、科学及び科学技術に関する資料等を収集し、保管して公衆の観覧に供するとともに、当該資料等に関する調査研究及び普及活動を通じて、市民の文化と教養の向上を図るとともに、学術の発展に寄与します。",
+"img": "https://ocm.osaka/sys/wp-content/uploads/2026/02/プレスリリースアイコン-1.png",
+"site": "地方独立行政法人　大阪市博物館機構",
+"tried": "2026-12-24"
+},
 "https://omnh.jp/tokuten/2027yamatogawa/": {
 "desc": "",
 "img": "",
@@ -1266,6 +1302,12 @@
 "site": "ひこにゃん 滋賀魅力発見なぞとき",
 "tried": "2026-12-05"
 },
+"https://prtimes.jp/main/html/rd/p/000000006.000195618.html": {
+"desc": "有限会社 黒門中川のプレスリリース（2026年12月23日 17時00分）「もう一度、黒門へ。」大阪の台所に、年末の買い出し客を呼び戻す。黒門中川、リニューアル後初の「歳末大市」へ",
+"img": "https://prcdn.freetls.fastly.net/release_image/195618/6/195618-6-76ffee8c1016ca5c2c54ae1a8b9831a1-1271x519.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+"site": "PR TIMES",
+"tried": "2026-12-23"
+},
 "https://prtimes.jp/main/html/rd/p/000000009.000184772.html": {
 "desc": "NPO法人南河内こどもステーションのプレスリリース（2026年12月17日 10時30分）正月飾りを燃やし、人形劇を観る 40年続く羽曳野のこども団体が1月・2月に冬の行事／南河内こどもステーション",
 "img": "https://prcdn.freetls.fastly.net/release_image/184772/9/184772-9-06339be17741e0e946ddc637a99f79ba-1200x630.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
@@ -1327,6 +1369,30 @@
 "tried": "2026-12-22"
 },
 "https://rokkosansilence-resort.com/2026112-4": {
+"desc": "",
+"img": "",
+"site": "rokkosansilence-resort.com",
+"tried": "2026-12-23"
+},
+"https://rokkosansilence-resort.com/20261120-1": {
+"desc": "",
+"img": "",
+"site": "rokkosansilence-resort.com",
+"tried": "2026-12-23"
+},
+"https://rokkosansilence-resort.com/20261210-4": {
+"desc": "",
+"img": "",
+"site": "rokkosansilence-resort.com",
+"tried": "2026-12-23"
+},
+"https://rokkosansilence-resort.com/20261213-2": {
+"desc": "",
+"img": "",
+"site": "rokkosansilence-resort.com",
+"tried": "2026-12-23"
+},
+"https://rokkosansilence-resort.com/20261217-03": {
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
@@ -2100,6 +2166,12 @@
 "site": "京田辺市ホームページ",
 "tried": "2026-12-13"
 },
+"https://www.city.kyoto.lg.jp/bunshi/page/0000361194.html": {
+"desc": "",
+"img": "https://www.city.kyoto.lg.jp/css/img/ogp.png",
+"site": "京都市情報館",
+"tried": "2026-12-23"
+},
 "https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html": {
 "desc": "",
 "img": "",
@@ -2148,6 +2220,12 @@
 "shared": 1,
 "site": "京都市情報館",
 "tried": "2026-12-22"
+},
+"https://www.city.maibara.lg.jp/topics/24557.html": {
+"desc": "チラシは下記からご覧ください。Out of KidZania in まいばら チラシ(PDFファイル:13.7MB)",
+"img": "",
+"site": "city.maibara.lg.jp",
+"tried": "2026-12-24"
 },
 "https://www.city.nagahama.lg.jp/section/kwbc/topbotom.html": {
 "desc": "",
@@ -2992,6 +3070,12 @@
 "site": "koyasan.or.jp",
 "tried": "2026-12-05"
 },
+"https://www.kozame-ten.com/outline/": {
+"desc": "",
+"img": "",
+"site": "kozame-ten.com",
+"tried": "2026-12-23"
+},
 "https://www.kunigikankounouen.com/fruit": {
 "desc": "和歌山県橋本市にある国城観光農園です。当園は8月下旬から12上旬にかけて、梨狩り、みかん狩り、柿狩り、キウイ狩りを行っております。果物によって旬の時期が異なるのでご注意ください。キウイ以外の果物は食べ放題になっております。",
 "img": "",
@@ -3196,6 +3280,12 @@
 "site": "和歌山県立近代美術館",
 "tried": "2026-12-05"
 },
+"https://www.motorcycleshow.jp/about/": {
+"desc": "第43回大阪モーターサイクルショー2027のABOUTです。",
+"img": "https://www.motorcycleshow.jp/ogp.png?20240112001",
+"site": "第43回大阪モーターサイクルショー2027",
+"tried": "2026-12-23"
+},
 "https://www.mozu8.com/home": {
 "desc": "百舌鳥八幡宮は、大阪市、堺市及び近郊の人々の参詣多く、江戸時代に大阪堂島より二三百人の大団体が献納物を奉じて賑々しく参拝しています。堺市の如きは準氏子地の如き関係を有し、現在でも参拝,御祈祷,七五三参り,厄除祈願,古式弓道射初式などが有名です。",
 "img": "",
@@ -3379,7 +3469,7 @@
 "desc": "",
 "img": "",
 "site": "京都府",
-"tried": "2026-12-21"
+"tried": "2026-12-24"
 },
 "https://www.pref.kyoto.jp/kyotoyamashirokanko/event/r8december.html": {
 "desc": "",
@@ -3402,6 +3492,12 @@
 "img": "",
 "site": "奈良県",
 "tried": "2026-12-05"
+},
+"https://www.pref.nara.lg.jp/n046/p107045.html": {
+"desc": "",
+"img": "",
+"site": "奈良県",
+"tried": "2026-12-24"
 },
 "https://www.pref.nara.lg.jp/n047/p108034.html": {
 "desc": "図書情報館の冬の風物詩「クリスマスマーケット」を開催します。絵本や手作りの雑貨、焼き菓子が並ぶ小さなお店43店がオープンします。クリスマスの名作絵本の展示や、親子で楽しめるワークショップも開催。寒い冬の日、みんなの笑顔であたたまる、クリスマスマーケットへぜひ遊びにお越しください。",
@@ -3549,6 +3645,10 @@
 "shared": 1,
 "site": "神戸・六甲山 公式おでかけサイト |",
 "tried": "2026-12-22"
+},
+"https://www.sagawa-artmuseum.or.jp/plan/2026/10/post-183.html": {
+"err": "HTTP Error 403: Forbidden",
+"tried": "2026-12-23"
 },
 "https://www.sakai-tcb.or.jp/spot/detail/125": {
 "desc": "",
@@ -3778,6 +3878,12 @@
 "site": "ガチャガチャ展 in 大阪 | TVO テレビ大阪",
 "tried": "2026-12-05"
 },
+"https://www.tv-osaka.co.jp/event/reptiles2027winter/": {
+"desc": "エキゾチックアニマルの祭典「レプタイルズフィーバー」がスケールアップ！TV番組から生まれた植物マーケット「変態植物倶楽部FES」とのスペシャルコラボ開催が実現！エキゾチックアニマルと珍奇植物、200を超えるショップが集結する展示即売イベント。かつてない偏愛マーケットが誕生します！2027年2月20日(土)・21日(日) 10:00～17:00 @インテックス大阪 6号館D",
+"img": "https://www.tv-osaka.co.jp/event/reptiles2027winter/images/ogp.jpg",
+"site": "レプタイルズフィーバー2027 Winter × 変態植物倶",
+"tried": "2026-12-24"
+},
 "https://www.tv-osaka.co.jp/tetsudou2027/": {
 "desc": "2027年1月9日(土)～11日(月･祝) ATC Galleryで開催！鉄道の魅力を発信します！",
 "img": "https://www.tv-osaka.co.jp/tetsudou2027/images/ogp.jpg",
@@ -3831,6 +3937,12 @@
 "img": "",
 "site": "Universal Studios Japan",
 "tried": "2026-12-05"
+},
+"https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027/tickets/26OCT0401": {
+"desc": "異なる表情を持つさまざまなエリアは、感動がいっぱいの別世界。ハリウッドの超大作映画をテーマにした興奮のライドや人気キャラクターたちのショーなど、子どもから大人まで楽しめる、ワールドクラスのエンターテイメントを集めたテーマパーク。",
+"img": "",
+"site": "Universal Studios Japan",
+"tried": "2026-12-23"
 },
 "https://www.uzu-shio.com/specialcruise/firstsunrise/kanrinmaru/": {
 "desc": "新年の幕開けは、淡路島の海の上で！淡路島うずしおクルーズでは2027年1月1日(金・祝)限定で、遊覧船「咸臨丸」に乗って初日の出を迎える「初日の出クルーズ」を特別運航いたします。",
@@ -4004,6 +4116,12 @@
 "desc": "",
 "img": "",
 "site": "淀川河川公園 | 都会の中の自然にでかけよう!発見しよう!",
+"tried": "2026-12-23"
+},
+"https://www.yodoko-geihinkan.jp/2026/12/07/27_hina/": {
+"desc": "",
+"img": "",
+"site": "yodoko-geihinkan.jp",
 "tried": "2026-12-23"
 },
 "https://www.yoshidajinja.com/": {

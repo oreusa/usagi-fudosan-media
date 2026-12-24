@@ -53,6 +53,16 @@ for f in glob.glob("links/machi/*.html"):
 
 # 12/5 夜の行のメモには書き手向けの決まり（「〜と書かない」「断定しない」等）が混ざる→その文はお客さんに出さない
 _MEMO_NG = re.compile(r"(と|とは)書かない|断定しない|追記候補|個別URL|既報|と区別|記事への|要確認|固定ではない|公式には.{0,3}まで")
+def iu(k, v):
+    """12/24 時間・料金を文にする。「時間は6:30から入場できますです」「料金はお参りは無料です」のような二重の言い方を作らない（関西・関東で同じ）"""
+    v = v.strip().rstrip("。")
+    v = re.sub(r"(公式)(?:ページ|サイト)?(?:で確認|案内参照|の公式告知参照)$", r"公式ページで確かめてください", v)
+    owari = "" if re.search(r"(?:ます|です|ません|ください)$", v) else "です"
+    if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
+    atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
+    return f"{atama}{v}{owari}。"
+
+
 def _memo_clean(s):
     return "".join(t for t in re.split(r"(?<=。)", s or "") if t and not _MEMO_NG.search(t))
 
@@ -66,6 +76,21 @@ def _sn(t):  # 12/5 出典の名前：【公式】・[公式サイト]・「 - �
     t = re.split(r"\s+[-–]|｜|\|", t)[0]
     t = re.sub(r"20\d\d", "", t).strip(" 　-–:：")
     return t[:24] or "公式ページ"
+
+def _hi_chigau(t, st, en):
+    """12/23 公式ページの紹介に、別の会場・去年の日が書いてあった（水戸の展覧会に「3/26(水)より松屋銀座」・てんしばに「2025年11月28日〜」）
+    → 紹介の中に日付があるのに、この催しの期間に1つも入らない時は、紹介を出さない。"""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", st or ""): return False
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", en or ""): en = st
+    hi = []
+    for y, m, d in re.findall(r"(?:(20\d\d)\s*[年/.]\s*)?(?<![\d/])(\d{1,2})\s*[月/]\s*(\d{1,2})(?=\s*(?:日|[(（]|[〜～~\-]))", t):
+        if y and int(y) < 2024: continue
+        if not (1 <= int(m) <= 12 and 1 <= int(d) <= 31): continue
+        for yy in ([y] if y else [st[:4], en[:4]]):
+            hi.append(f"{yy}-{int(m):02d}-{int(d):02d}")
+    return bool(hi) and not any(st <= h <= en for h in hi)
+
+
 def _og_intro(d, nm):
     d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(d or "")))).strip()
     # 12/5 見直し：サイト全体の決まり文句（「〜の情報サイト」「掲載しています」）・別の年の回・※の注意書きは使わない
@@ -73,6 +98,7 @@ def _og_intro(d, nm):
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
     if any(int(y) not in (_yr, _yr + 1) for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
+    d = re.sub("[\u2600-\u27BF\uFE0F\U0001F300-\U0001FAFF]+ *", "", d)  # 12/23 絵文字のまま引いていた（「⛄️❄️ 冬まつり」）
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
     d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
     if len(re.findall(r"[A-Za-z]", d)) > len(d) * .3: return ""
@@ -310,7 +336,7 @@ for sp in spots:
         while len(_s) > 1 and not re.search(r"無料|\d円", _s[0]): _s[:2] = [_s[0] + "・" + _s[1]]
         pl_price = re.sub(r"^(?:入館|入場|参加|観覧|参加費)無料$", "無料", re.sub(r"^(?:入館料|受講料|参加費)(?!のみ|込)[ :：]?(?=.*\d円)", "", _s[0])).strip()
         pl_memo = "。".join(_s[1:])
-    where = (sp["city"] + ("の" + sp["place"] if sp["place"] and sp["place"] != sp["city"] else "")) or fu
+    where = (sp["place"] if sp["city"] and sp["place"].startswith(sp["city"]) else sp["city"] + ("の" + sp["place"] if sp["place"] else "")) or fu  # 12/24「西宮市の西宮市津門飯田町の特設テント」のように市の名を2回書かない
     _ds = [d for d in (sp.get("dy") or "").split(",") if re.fullmatch(r"\d{4}-\d\d-\d\d", d)]
     if not _ds: _ds = sorted(next((v.get("days") or [] for k, v in KAISAI.items() if k == sp["key"]), []))   # 12/22 焼き芋の4日を「1/16から2/7まで」と書いていた
     if len(_ds) > 1 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] and len(_ds) <= 8: when = "・".join(jd(d) for d in _ds)
@@ -330,9 +356,9 @@ for sp in spots:
     if sp["free"] and mo.get("price") and not re.search(r"\d[\d,]*円", mo["price"]): mo.pop("price")  # 11/20「入場：無料」と「料金：入場は無料」が2行続いていた（関東と同じ）
     has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
     if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
-    if mo.get("time"): lead += f"時間は{mo['time']}です。"
-    if mo.get("price"): lead += f"料金は{mo['price']}です。"
-    if mo.get("park"): lead += f"駐車場は{mo['park']}です。"
+    if mo.get("time"): lead += iu('時間', mo['time'])
+    if mo.get("price"): lead += iu('料金', mo['price'])
+    if mo.get("park"): lead += iu('駐車場', mo['park'])
     if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
@@ -354,8 +380,8 @@ for sp in spots:
     _wh = where if where.startswith(fu) else fu + where
     qa = [(f"{nm}の日程は？", f"{when}です。"), (f"{nm}の場所は？", f"{_wh}です。")]
     if sp["free"]: qa.append((f"{nm}は入場無料？", "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"))
-    if mo.get("time"): qa.append((f"{nm}の時間は？", f"{mo['time']}です。"))
-    if mo.get("price"): qa.append((f"{nm}の料金は？", f"{mo['price']}です。"))
+    if mo.get("time"): qa.append((f"{nm}の時間は？", iu('', mo['time'])))
+    if mo.get("price"): qa.append((f"{nm}の料金は？", iu('', mo['price'])))
     fq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa]}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [ev, bc, fq]}, ensure_ascii=False).replace("</", "<\\/")
     # 12/18 手本 recheck5：曜日だけ開く催し（ほしだ＝土日祝）は日程の欄にも書く（tools/kaisaibi.json の dow）
@@ -447,6 +473,7 @@ for sp in spots:
     _acc = [z for z in re.split(r"(?<=。)", _src) if re.search(r"駅|バス|シャトル|行き方", z) and len(z) < 160]
     _o = _OGP.get(sp["url"]) or {}
     _oi = _og_intro(_o.get("desc", ""), nm)
+    if _hi_chigau(_o.get("desc") or "", sp["st"], sp["en"]): _oi = ""
     if _OGN.get((_o.get("desc") or "")[:60], 0) > 1: _oi = ""
     if _oi and (_oi[:18] in lead or len(set(_oi) & set(lead)) > len(set(_oi)) * .85): _oi = ""
     if re.search(r"未定|見送", mo.get("note") or ""): _oi = ""  # 12/22 西大寺 節分：紹介の定型文が「豆まきが行われます」と言い切るが、同じページに今年は未定とある → 自分の文だけ出す

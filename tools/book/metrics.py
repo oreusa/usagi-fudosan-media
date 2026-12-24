@@ -99,6 +99,9 @@ def main():
             print("5時間以内に取ったので飛ばす"); return 0
     except (KeyError, ValueError):
         pass
+    # 12/23：Buffer の30日の枠が戻る日までは、夜の点検の前の1回だけ取る
+    if "--force" not in sys.argv and book.setsuyaku(datetime.now(JST)) and datetime.now(JST).hour < 19:
+        print("節約の間は夜の1回だけ取る"); return 0
     today = datetime.now(JST).date()
     days = [(today - timedelta(days=b)).isoformat() for b in (0, 1, 2)]
     seen_types = set()

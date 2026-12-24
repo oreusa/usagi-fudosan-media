@@ -124,7 +124,7 @@ def _ix_body(name, data, root):
         for x in data["rows"]:
             if x.get("n"): rows.append(_li("", x["n"], x.get("why", "")))
     elif isinstance(data.get("towns"), list):
-        label = "街の一覧（家と土地の相場）"
+        label = "街・駅のまわりの相場と、売る前に読むページ"  # 12/23 街だけでなく駅と案内も並ぶので名前を合わせた
         for x in data["towns"]:
             if not x.get("id") or not x.get("n"): continue
             href = "/machi/" + x["id"] if has("/machi/" + x["id"]) else ""
@@ -348,6 +348,8 @@ def _wk_html(wk, root):
                 d = re.match(r"(\d+)/(\d+)（(.)）", sub)
                 if not d: continue
                 a = re.sub(r"^(東京都|北海道|大阪府|京都府|.{2,3}県)", "", seg[2] if len(seg) > 2 else "")
+                # 12/23 「ららぽーと和泉 3階（和泉市」とかっこの途中で切れて出ていた → かっこの中が市から始まれば、そこから読む
+                a = re.sub(r"^[^（(]*[（(](?:東京都|北海道|大阪府|京都府|.{2,3}県)?(?=[^（）()]{1,6}[市区町村])", "", a)
                 c = re.match(r"^(.+?市.+?区|.+?[市区町村])", a)
                 ks.append((int(d.group(1)) * 100 + int(d.group(2)) + (10000 if int(d.group(1)) < 6 and mon > 6 else 0), d, t, h, c.group(1) if c else (seg[1] if len(seg) > 1 else "")))
             ks.sort(key=lambda x: x[0])
@@ -412,7 +414,15 @@ def answers(items, td, ok=None, n=5):
     if t0.weekday() == 6: sat = t0 - _d.timedelta(days=1)
     sun = sat + _d.timedelta(days=1)
     S, U = sat.isoformat(), sun.isoformat()
-    ok = ok or (lambda x, d: None)
+    ok0 = ok or (lambda x, d: None)
+    try:
+        import sys as _s
+        _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import kyukan as _kk
+    except Exception as _e:
+        print("ix answers 休館", _e); _kk = None
+    # 12/24 一覧（odekake.js）は曜日の休館（dy・cl）も見る → 表紙の答えと件数も同じ見方に
+    ok = lambda x, d: False if _kk and _kk.shut(x.get("dy") or "", x.get("cl") or "", d) else ok0(x, d)
     def row(x, days=""):
         r = {k: x[k] for k in ("t", "o", "p", "s", "e", "im") if x.get(k)}
         hm = __import__("re").search(r"\d{1,2}:\d\d\s*[-〜~～]\s*\d{1,2}:\d\d|\d{1,2}:\d\d", str(x.get("h") or ""))
@@ -440,7 +450,7 @@ def answers(items, td, ok=None, n=5):
         seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; we.append(row(x, "・".join(ds)))
         if len(we) >= n: break
     n_td = sum(1 for x in (items or []) if x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False)
-    n_we = sum(1 for x in (items or []) if x.get("s", "9") <= U and x.get("e", "") >= S)
+    n_we = sum(1 for x in (items or []) if any(x.get("s", "9") <= d <= x.get("e", "") and ok(x, d) is not False for d in (S, U)))  # 12/24 一覧（odekake.js の inW）と同じ：土日とも休みの催しは数えない
     return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td}
 
 

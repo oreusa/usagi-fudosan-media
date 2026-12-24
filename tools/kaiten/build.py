@@ -95,6 +95,13 @@ items = [x for x in items if not _autobad(x)]
 # 12/16 関西の外の店（岩手のサロンが西宮に化けた等）を落とす：tools/kaiten/chiiki_out.json（名前と日付）
 _cout = {tuple(a) for a in json.load(open(os.path.join(HERE, "chiiki_out.json"), encoding="utf-8")).get("items", [])}
 items = [x for x in items if (x.get("n"), x.get("d")) not in _cout]
+# 12/23 名前の書き方がちがう同じ店（FENDI とフェンディ・ブランド名とルクアの店名）が2枚出ていた：tools/kaiten/kasanari.json の外す行を落とし、前のアドレスには残した店への案内を置く
+_kasa = {(a["n"], a["d"]): a["to"] for a in json.load(open(os.path.join(HERE, "kasanari.json"), encoding="utf-8"))["items"]}
+_names = {x.get("n") for x in items}
+for _x in items:
+    if _kasa.get((_x.get("n"), _x.get("d"))) in _names: _x["_to"] = _kasa[(_x["n"], _x["d"])]
+_DROPPED += [x for x in items if x.get("_to")]
+items = [x for x in items if not x.get("_to")]
 for _x in items:
     if _x.get("src") == "prtimes" and re.fullmatch(_GENN, _x.get("n", "").strip()):
         _c = [c for c in re.findall(r"「([^」]{3,40})」", _x.get("pt", "")) if re.search(r"店|館|ストア|STORE|SHOP", c) and not re.fullmatch(_GENN, c)]
@@ -113,6 +120,8 @@ def bucket(x, t=TODAY):
         return "soon"
     if x["k"] == "pop" and x.get("end"):
         return "done" if datetime.date.fromisoformat(x["end"]) >= t else None
+    if x["k"] == "pop" and not x.get("itsu"):  # 12/23 終わりの日が分からない期間限定の店が、終わった後も「開いている店」に残っていた（関西17・関東8）→ 2週間で一覧から外す。長く続くと公式にある店は itsu に書く
+        return "done" if n >= -14 else None
     return "done" if n >= -DONE_DAYS else None
 
 
@@ -167,7 +176,20 @@ STRONG = [("くらし", "shop", r"コインランドリー|ランドリー|WASH|
           ("遊び・体験", "star", r"タイトー|TAITO|ゲーセン|ラウンドワン|ROUND1|アニタッチ|スキー場|スノーパーク|ふれあい"),
           ("スーパー・コンビニ", "cart", r"リカーマウンテン|リカー|酒販|酒のやまや|カクヤス"),
           ("ドラッグ・薬", "pill", r"^(?:ウエルシア|ツルハ|スギ薬局|スギドラッグ|サンドラッグ|マツモトキヨシ|マツキヨ|ココカラファイン|コスモス薬局|クスリのアオキ|キリン堂|ドラッグ)"),  # 12/22 夜：「ウエルシア イオンタウン富雄南」が建物の名前でスーパーに
-          ("服・雑貨", "bag", r"^(?:西松屋|しまむら|アカチャンホンポ|バースデイ|ニトリ|ユニクロ|無印良品)|買取|おたからや|大黒屋|なんぼや|ブランドオフ")]
+          ("服・雑貨", "bag", r"^(?:西松屋|しまむら|アカチャンホンポ|バースデイ|ニトリ|ユニクロ|無印良品)|買取|おたからや|大黒屋|なんぼや|ブランドオフ"),
+    # 12/23 本番を目で見て：ケンタッキー・サブウェイ・ジム・保険など約110店が「その他」だった → 名前で決める
+    ("ごはん", "bowl", r"ケンタッキー|wanna manna|太陽ノ塔パーラー|秋野テーブル|BAR LIVET|やよい軒|夏火鉢|博多大衆|ウェンディーズ|サブウェイ|^松屋|もんじゃ|しゃぶ葉|おむすび|おにぎり|鶏笑|からあげ|洋食|オムライス|コロッケ|スナック横丁|赤坂うまや|Burger|京鼎樓|サラダワークス|WithGreen|ハマグリ鍋|釜めし|一品香|UOBase|アマガサキダウンタウン|吾座|今未|だし尾粂"),
+    ("パン・スイーツ", "cake", r"たい焼き|タルト|Hyde＆Away|OrySNACK|ヒトツブカンロ|堂島ロール|PAPABUBBLE|ほしいも|ノワ・ドゥ・ブール|ビアードパパ|ワッフル|グラニースミス|ヨーグルト|^HATCH$|イヴァン・シュヴァリエ"),
+    ("カフェ", "cup", r"COFFEE|煎茶堂|MELON LAB"),
+    ("スーパー・コンビニ", "cart", r"^ビッグ・エー|ビオラル|ヴェルジェ|マジヤス|カクヤス|KAKUYASU|まいばすけっと|ローゼン|ロビン・フッド"),
+    ("ドラッグ・薬", "pill", r"^ダックス"),
+    ("美容・からだ", "spark", r"FiT24|つぼみや|Choki Peta|QB PREMIUM|シミケア|Kick|キックボクシング|BOXING|b-monster|おふろの王様|メイクアップ|Suilive"),
+    ("遊び・体験", "star", r"ガシャポン|ケンエレスタンド|カンドゥートンネル|gashacoco|カプセル楽局|HOLD.EM|OSAKA WHEEL|いちご狩り|PHOTO STUDIO|TOKIO KYOTO|TAG GALLERY"),
+    ("泊まる", "bed", r"東急ステイ|ファーストキャビン|THE KNOT|東横INN|コートヤード|LISGO TOKYO"),
+    ("車・家電", "car", r"KeePer|バイチャリ|BYD|カワサキ|Joshin|洗車|スプラッシュンゴー|Anker"),
+    ("服・雑貨", "bag", r"L\.L\.Bean|アモスタイル|きもの|BRAND OFF|WETSUITS|POP MART|手芸|AYANOKOJI|anytee|CRONOS|アニメイト|NUIR VINTAGE|高く売れる|Alpen|^スミス|e\.r\.g|コメリ|TXまるしぇ|dig kamakura"),
+    ("くらし", "shop", r"ニッカホーム|AONA|me:rise|BIZcomfort|ENN Space|ワンルーク|セレイエ|ソーシャルインクルー|ルネ鎌倉|SMOKERS|保険見直し|ペットセレモニー|家族葬|ZEH|リバブル|平屋展示場|Flower shop|ベル・フルール|ソプラ|老人ホーム|エクラシア"),
+    ("施設", "bldg", r"^HiViE|^アトレ中野$|高島屋S\.C\.")]
 ICON = {  # 線の絵（24×24、線1.6）。色は文字の色（夜は night.js が反転）
     "cup": '<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.3 1 2.3M11.5 3.5c0 1 1 1.3 1 2.3"/>',
     "cake": '<path d="M4 20h16v-7H4z"/><path d="M4 15c2 1.3 4 1.3 6 0s4-1.3 6 0 3 1.3 4 .5"/><path d="M12 13V9"/><path d="M12 6.5c-.8-.8-.8-2 0-3 .8 1 .8 2.2 0 3z"/>',
@@ -811,6 +833,10 @@ def machi_nums(pl2):
     return k, u, "".join(s)
 
 
+# 12/23 館や会社のサイトの説明（「…店舗をご案内します」「大阪・奈良・東京に店舗を置く…」）は、その店の紹介ではない
+ANNAI = re.compile(r"ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ")
+
+
 def intro_html(x, g, dl, srcname, stn):
     """どんなお店？：データの事実で1文＋公式の発表の紹介文（短く引用）＋初出店など。2〜4文"""
     d = day(x); fz = x.get("fuzzy"); past = d <= TODAY and not fz
@@ -831,6 +857,7 @@ def intro_html(x, g, dl, srcname, stn):
     og = og.replace("\\", "").strip()   # 12/16 変さがし（関東で見つけた）：「✨新着情報✨ \\2027年春…」の「\\」が本文に出る
     if re.search(r"新着情報|お知らせ一覧|ニュース一覧", og): og = ""
     if hi_kawari(x, og): og = ""
+    if ANNAI.search(og): og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")
@@ -965,11 +992,16 @@ def store_page(x, shell, near):
     if x.get("tm"):
         rows.append(("営業時間", E(x["tm"].lstrip("は"))))
     if x.get("end"):
-        e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e))))
+        e = datetime.date.fromisoformat(x["end"]); rows.append(("いつまで", E(wdate(e) + ("（終わりました）" if e < TODAY else ""))))
+    elif x.get("itsu"):
+        rows.append(("いつまで", E(x["itsu"])))
     if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
         rows.append(("ジャンル", E(g)))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
     _sh = shosai(x["n"], x.get("d", ""))
+    # 12/23 館に入るのに整理券がいる日がある所（館の公式の案内）。1店ずつ書かず、場所の階から全部の店に足す
+    if x["k"] != "close" and re.search(r"(?:ルクア ?サウス|LUCUA SOUTH) ?1[0-3](?:F|階)", unicodedata.normalize("NFKC", x.get("pl") or "")):
+        _sh = {**_sh, "qa": [*_sh.get("qa", []), ["入るのに整理券はいる？", "日によっていります。10〜13階のキャラクターの階は、混む日に入場の整理券を配ります。その日の朝8時から、ルクア大阪の公式ページで先着順です。店ごとの整理券がいる日もあり、一度出ると原則また入れません。行く前に、公式の「入場に関するご案内」で日ごとの表を見てください。"]]}
     if _sh.get("tm") and not x.get("tm"):
         rows.insert(-1, ("営業時間", E(_sh["tm"])))
     if _sh.get("what"):  # 12/11 【夜 開店 詳しく】7つ目：その店だけの事（公式の発表から夜が調べた1〜2文）
@@ -1012,6 +1044,9 @@ def store_page(x, shell, near):
         body += f'<section class="sp-sec"><h2>{E(x["n"])}はどんなお店？</h2><p class="sp-pt">{E(itx)}</p></section>'
     else:  # 12/11 1文だけ（上の欄と同じ中身）の時は見出しを立てない
         body += f'<section class="sp-sec"><p class="sp-pt">{E(itx)}</p></section>'
+    # 12/23 その店だけの「行く前に知りたい事」（shosai の qa＝[[質問, 答え], …]。公式の発表で確かめた物だけ）
+    if _sh.get("qa"):
+        body += '<section class="sp-sec"><h2>行く前に知りたい事</h2><dl class="sp-dl">' + "".join(f"<dt>{E(a)}</dt><dd>{E(b)}</dd>" for a, b in _sh["qa"]) + "</dl></section>"
     vk, vl = venue(x)
     if stn:
         rr = ([("建物", E(vl))] if vl else []) + ([("住所", E(x["p"] + "・" + pl2))] if pl2 else []) + [("駅から", E(f"{a} {b}")) for a, b in stn]
@@ -1075,6 +1110,7 @@ def store_page(x, shell, near):
     if x["k"] == "close" and _sh.get("sale"): qa.append((f"{x['n']}の閉店セールは？", _sh["sale"].rstrip("。") + "（公式の発表による。品切れや終わる日は店でご確認ください）。"))
     if x["k"] == "close" and _sh.get("ato"): qa.append((f"{x['n']}が閉まった後の問い合わせ先は？", _sh["ato"] + "です。"))
     if _sh.get("perk"): qa.append((f"{x['n']}のオープン記念は？", _sh["perk"].rstrip("。") + "（公式の発表による。数や条件は公式でご確認ください）。"))
+    qa += [(f"{x['n']}：{a}", b) for a, b in _sh.get("qa", [])]
     ldj.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     thin = (not fz and (TODAY - d).days > 45 and not has_og and not stn and not sb and not sc and not ptc(x))
@@ -1123,7 +1159,7 @@ def moved_pages(spd, kept):
     n = 0
     for x in _DROPPED:
         try:
-            k = next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
+            k = next((y for y in kept if y["n"] == x.get("_to")), None) or next((y for y in kept if y.get("d") == x.get("d") and (y.get("u") == x.get("u") or (len(re.sub(r"\s", "", y["n"])) >= 4 and re.sub(r"\s", "", y["n"]) in re.sub(r"\s", "", x.get("pt", "") + x.get("n", ""))))), None)
             if not k or slug(k) == slug(x): continue
             to = "/kaiten/" + slug(k); nm = html.escape(k["n"])
             open(os.path.join(spd, slug(x) + ".html"), "w", encoding="utf-8").write(

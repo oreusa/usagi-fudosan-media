@@ -54,6 +54,8 @@ def kaisu(headers=None):
         n = nokori_of({a: b for a, b in headers.items() if "limit" in a.lower()})
         if n is not None:
             k["left"] = n
+        else:  # 12/23 残りが読めないまま（left がずっと空）→ 見出しをそのまま残し、次に読み方を直せるようにする
+            k["headers"] = {a.lower(): str(b)[:200] for a, b in headers.items() if "limit" in a.lower()}
         os.makedirs(os.path.dirname(KAISU), exist_ok=True)
         json.dump(d, open(KAISU, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return k.get("left")
@@ -61,6 +63,9 @@ def kaisu(headers=None):
 
 def nokori_of(headers):
     """答えの見出しから30日の枠の残りを読む（RateLimit の名前に 30d / 30-day / 2592000 が入る物。無ければ None）"""
+    h = {a.lower(): str(b) for a, b in headers.items()}
+    if re.fullmatch(r"\d+", h.get("x-ratelimit-remaining", "")) and int(re.sub(r"\D", "", h.get("x-ratelimit-limit", "")) or 0) >= 1000:
+        return int(h["x-ratelimit-remaining"])   # 12/24：3000回の枠の残りはこの見出しに出る（15分の枠 150回とは別）
     for a, b in headers.items():
         for part in str(b).split(","):
             if re.search(r"30[-_ ]?d|month|w=2592000", part + a, re.I):
@@ -93,6 +98,28 @@ def gql(query, variables):
             last = e
             time.sleep(2 ** (i + 1))
     raise RuntimeError(f"Buffer に届かない：{last}")
+
+
+_E = {}
+
+
+def e_deta(url):
+    """12/23：絵がまだネットに出ていないうちに予約して、朝の14枠が2日続けて全部失敗した（回数だけ減った）
+    → 先に絵を自分で見て、出ていなければ20秒おきに3回まで待つ。出ていない枠はこの回は飛ばす（Buffer には聞かない）"""
+    if not url or _E.get(url):
+        return True
+    for i in range(1 if url in _E or False in _E.values() else 4):  # 1枚待ってもだめなら、残りは待たずに1回だけ見る
+        if i:
+            time.sleep(20)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "townnote-book"}), timeout=20) as r:
+                if r.status == 200 and r.headers.get("Content-Type", "").startswith(("image/", "video/", "application/octet-stream")):
+                    _E[url] = True
+                    return True
+        except (urllib.error.URLError, TimeoutError):
+            pass
+    _E[url] = False
+    return False
 
 
 def create(svc, texts, due_utc, topic=None, image=None, alt="", draft=False, video=None):
@@ -168,6 +195,9 @@ def book_day(d, now):
         if tries >= 6:
             print(f"!! 予約を6回失敗した枠 {d} {slot}：{old.get('error', '')[:120]}")
             continue
+        if not e_deta(dr.get("image_url")):
+            print(f"絵がまだ出ていないので次の回に予約する {d} {slot}")
+            continue
         rec = {"time": dr["time"], "digest": g["digest"], "at": now.isoformat(timespec="seconds")}
         key = due_utc[:16]
         try:
@@ -192,6 +222,8 @@ def book_day(d, now):
             rec["error"] = str(e)[:300]  # 次の回（30分後）にもう一度試す。「もうある」で二重にはならない
         booked[slot] = rec
         print(f"予約 {d} {slot} {dr['time']}：{rec}")
+        if "Image could not be read" in rec.get("error", ""):  # 同じ理由でほかの枠も落ちる → この回はここまで（30分後に続き）
+            break
     os.makedirs(os.path.dirname(bp), exist_ok=True)
     json.dump(booked, open(bp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -296,6 +328,11 @@ def book_reel_sns(d, now):
         json.dump(booked, open(bp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def setsuyaku(now):
+    """回数を節約する間か（config の setsuyaku_until まで。Buffer の30日の枠が戻る日）"""
+    return now.date().isoformat() <= CFG.get("setsuyaku_until", "")
+
+
 def after(now):
     """きのう〜あすの予約が出たか・失敗したかを書く（失敗は見回りが朝いちばん上に出す）"""
     if not os.environ.get("BUFFER_API_KEY"):
@@ -304,7 +341,7 @@ def after(now):
     old = load(KAISU, {})
     left = kaisu()
     try:
-        if now - datetime.fromisoformat(old["at"]) < timedelta(hours=20 if left is not None and left < 250 else 11):
+        if now - datetime.fromisoformat(old["at"]) < timedelta(hours=20 if setsuyaku(now) or (left is not None and left < 250) else 11):
             return
     except (KeyError, ValueError):
         pass

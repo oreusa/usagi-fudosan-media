@@ -200,6 +200,24 @@
  },
  {
   "date": "2026-12-23",
+  "slot": "s1",
+  "time": "19:25",
+  "type": "dekiru",
+  "threads_text": "宇治市・JR宇治駅から徒歩4分に、「東横INN JR宇治駅南口」が12月25日（金）にオープンします。\n宇治市で初めての東横INN。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "東横INN JR宇治駅南口（京都府宇治市・JR宇治駅から徒歩4分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261225-1e6dd8?f=th-dekiru-1223s1"
+  ],
+  "x_text": "宇治に「東横INN JR宇治駅南口」が12/25（金）オープン\n宇治市で初めての東横INN\n開いたら、行ってみたいですか？\n#宇治",
+  "x_thread": [
+   "東横INN JR宇治駅南口のお知らせです（12/23時点）\nhttps://www.toyoko-inn.com/campaign/open_soon/\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261225-1e6dd8?f=x-sokuhou-1223s1"
+  ],
+  "threads_topic": "京都",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1223-1.jpg",
+  "image_alt": "宇治市・JR宇治駅から徒歩4分に、「東横INN JR宇治駅南口」が12月25日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-23",
   "slot": "n7",
   "time": "21:00",
   "type": "hitoeki",

@@ -557,6 +557,8 @@ def _ophoto():
     import html as _h
     t = open(os.path.join(L, 'shin', 'odekake.html'), encoding='utf-8').read()
     d = json.loads(_h.unescape(re.search(r'id="d" type="application/json">(.*?)</script>', t, re.S).group(1)).replace('<\\/', '</'))
+    # 12/24 会場ごとに選んだ写真は、昼や別の年の物が多い（なんば光旅＝2007年の昼）→ 催しの写真と読まれないよう「会場の写真」と書く
+    vp = {v['img'] for v in json.load(open(os.path.join(L, '..', 'tools', 'new', 'venue_photos.json'), encoding='utf-8')).values() if isinstance(v, dict) and v.get('img')}
     n = 0
     for x in d['items']:
         if not (x.get('o') and x.get('im')): continue
@@ -565,7 +567,7 @@ def _ophoto():
         h = open(p, encoding='utf-8').read()
         if 'class="kph"' in h or '<div class="big">' not in h: continue
         src = x['im'] if '/' in x['im'] else '/assets/ph/' + x['im']
-        cr = (' 写真：' + (f'<a href="{_h.escape(x["cu"])}" target="_blank" rel="noopener">{_h.escape(x["cr"])}</a>' if x.get('cu') else _h.escape(x['cr']))) if x.get('cr') else ''
+        cr = ((' 会場の写真：' if x['im'] in vp else ' 写真：') + (f'<a href="{_h.escape(x["cu"])}" target="_blank" rel="noopener">{_h.escape(x["cr"])}</a>' if x.get('cu') else _h.escape(x['cr']))) if x.get('cr') else ''
         fig = f'<figure class="kph"><img src="{src}" alt="" fetchpriority="high" decoding="async"><figcaption>{cr}</figcaption></figure>'
         h = h.replace('<div class="big">', fig + '<div class="big">', 1)
         open(p, 'w', encoding='utf-8').write(h); n += 1
