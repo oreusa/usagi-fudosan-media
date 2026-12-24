@@ -414,7 +414,15 @@ def answers(items, td, ok=None, n=5):
     if t0.weekday() == 6: sat = t0 - _d.timedelta(days=1)
     sun = sat + _d.timedelta(days=1)
     S, U = sat.isoformat(), sun.isoformat()
-    ok = ok or (lambda x, d: None)
+    ok0 = ok or (lambda x, d: None)
+    try:
+        import sys as _s
+        _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import kyukan as _kk
+    except Exception as _e:
+        print("ix answers 休館", _e); _kk = None
+    # 12/24 一覧（odekake.js）は曜日の休館（dy・cl）も見る → 表紙の答えと件数も同じ見方に
+    ok = lambda x, d: False if _kk and _kk.shut(x.get("dy") or "", x.get("cl") or "", d) else ok0(x, d)
     def row(x, days=""):
         r = {k: x[k] for k in ("t", "o", "p", "s", "e", "im") if x.get(k)}
         hm = __import__("re").search(r"\d{1,2}:\d\d\s*[-〜~～]\s*\d{1,2}:\d\d|\d{1,2}:\d\d", str(x.get("h") or ""))
