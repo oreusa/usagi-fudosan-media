@@ -29,6 +29,18 @@ def onaji_url(url, a, b, s):
     return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
 
 
+def nita(pf, name, a, b, ven, s):
+    """12/25 同じ展覧会が、市の案内と美術館の公式の2つの住所から別の題で2枚になった
+    → 同じ府県・同じ会場・同じ期間で、題に5文字以上の同じ並びがある札の題を返す（無ければ空）"""
+    w = lambda x: re.sub(r"\s", "", x)
+    nm, pl = w(name), w(place)
+    for m, t in re.findall(rf'data-pref="{pf}"[^>]*data-s="{a}" data-e="{b}"[^>]*data-map="([^"]*)".*?class="t">([^<]*)<', s):
+        t, kai = html.unescape(t), html.unescape(m).split(" ")[0]
+        if kai and kai in pl and any(w(t)[i:i + 5] in nm for i in range(len(w(t)) - 4)):
+            return t
+    return ""
+
+
 def shi(place):
     """会場の名前から市区町村（表 tools/kaijo_shi.tsv → 「〇〇市立△△」の頭）。分からなければ空"""
     return next((c for k, c in KAIJO if k in place), "") or next(iter(re.findall(r"^([^\s・、]{1,5}?[市町村])立", place)), "")
@@ -89,6 +101,9 @@ for line in src.splitlines():
         continue
     if onaji_url(url, a, b, s):
         print("・同じ公式ページで日も重なる物がもう有る（足さない）", pf, name, url)
+        continue
+    if a != b and nita(pf, name, a, b, ven, s):
+        print("・同じ会場・同じ期間で似た題の札がもう有る（足さない）", pf, name, "＝", nita(pf, name, a, b, ven, s))
         continue
     if (url in ILLUMI and url.count("/") > 3) or hashlib.md5(re.sub(r"\s", "", name).encode()).hexdigest()[:8] in HAZURE:
         continue
