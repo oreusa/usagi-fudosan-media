@@ -99,6 +99,7 @@ EMO = re.compile('[\U0001F000-\U0001FAFF☀-➿️⛩]+')
 ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n in [
     {'t': '開催中', 'ic': 'now', 'href': '/odekake'}, {'t': '今週末', 'ic': 'we', 'href': '/odekake?w=we'},
     {'t': 'いまから', 'ic': 'map', 'href': '/ima'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}]]
+THEMA = []  # 季節の行事ごとのまとめ（build.py が入れる）
 ALSO = [['関西のおでかけ・イベント', '/odekake'], ['関西のイルミネーション', '/illumination'], ['関西の紅葉', '/koyo'],
         ['いまから行けるおでかけ', '/ima'], ['泊まりで行くおでかけ', '/tomari'], ['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['初売り・福袋2027', '/hatsuuri']]
 
@@ -136,6 +137,16 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         page.setdefault('also', [a for a in ALSO if a[1] != cur])
         URL[name] = url
         write(name, title, c, {'items': its, 'icons': icons, 'page': page}, js='list')
+
+    # ---------- 12/25 季節の行事ごとのまとめ（tools/shin/thema.py） ----------
+    for nm_, url_, ti_, de_, pg_, its_ in THEMA:
+        ode(nm_, url_, ti_, de_, pg_, its_, url_)
+        for sm in ('sitemap.xml', 'sitemap-all.xml'):
+            _p = os.path.join(L, sm)
+            if os.path.exists(_p):
+                _x = open(_p, encoding='utf-8').read()
+                if f'{url_}<' not in _x: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', f'<url><loc>https://kansai.townnote.app{url_}</loc><lastmod>{TD}</lastmod></url>\n</urlset>', 1))
+        print('まとめ', nm_, len(its_))
 
     # ---------- 初詣 ----------
     HC = runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['chips']

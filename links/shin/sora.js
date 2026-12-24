@@ -1,4 +1,4 @@
-var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
+var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
 /* 12/1 owner「4分野ごっちゃ・初見は戻り方も分からない・死ぬほどお洒落に幻想的に」→ 見本 ?mihon=4（この端末で覚える・?mihon=0 で外す）
    4冊のノート：おでかけ＝夕焼け・家と土地＝朝の青空・おかいもの＝木もれ日・開店閉店＝藤色の黄昏。ノートごとの本物の空（雲は流れる）＋色＋「いまここ」＋下のバーに「ホーム」。
    夜は今の星空（shin.js stars）の下に、そのノートの色の大気の光をにじませるだけ。関東 akari site/shin/sora.js は写し（片方を直したら必ずもう片方へ） */

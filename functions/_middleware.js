@@ -46,7 +46,7 @@ const PF = ["osaka", "kyoto", "hyogo", "nara", "shiga", "wakayama"];
 const SHIN = new Set([
   ...PF.map(x => "/odekake-" + x), "/illumination", "/illumination-muryo", ...PF.map(x => "/illumination-" + x),
   "/koyo", ...PF.map(x => "/koyo-" + x),
-  "/hatsumode", "/hatsuuri", "/nenmatsu", "/christmas", "/toshikoshi", "/kawaru", "/cake", "/present", "/tomari", "/ima", "/kaiten", "/kaiten-week", "/ranking", "/uru", "/ikura", "/furusato", "/nesage", "/chika-kansai", "/chika-osaka", "/sagasu", "/jikka", "/jikka/shindan", "/akiya-ranking", "/moushikomi", "/koe", "/otoku", "/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori",
+  "/hatsumode", "/hatsuuri", "/nenmatsu", "/christmas", "/toshikoshi", "/kawaru", "/setsubun", "/ebisu", "/ume", "/ichigo", "/hina", "/cake", "/present", "/tomari", "/ima", "/kaiten", "/kaiten-week", "/ranking", "/uru", "/ikura", "/furusato", "/nesage", "/chika-kansai", "/chika-osaka", "/sagasu", "/jikka", "/jikka/shindan", "/akiya-ranking", "/moushikomi", "/koe", "/otoku", "/gyosha", "/gyosha-jikka", "/gyosha-kyoyu", "/gyosha-saikenchiku", "/gyosha-shakuchi", "/gyosha-urenokori",
 ]);
 // 新しい土台のページ（functions/*.js が /shin を出す所）にはかぶせない
 // 12/12 売るガイド（大阪・兵庫の家を売る・相続の深いページ・tools/uru_guide）。毎日足すので形で決める
