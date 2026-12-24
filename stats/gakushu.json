@@ -26,7 +26,7 @@
   {
    "id": "jikkou",
    "name": "指令をやったか（月）",
-   "num": "月あての指令 6本・3日以上 手が無い 3本（city-retsu・form・search-kansai）・きのうの【きょうの1つ】やった",
+   "num": "月あての指令 5本・3日以上 手が無い 3本（city-retsu・form・search-kansai）・きのうの【きょうの1つ】やった",
    "line": "きのうの1つをやった・3日以上 手が無い指令 0本",
    "ans": "外れ",
    "why": "仕組みを作っても、月が指令どおりに動かなければ意味がない（11/12 オーナー）",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7970・OAI-SearchBot 1197・crawler 26・bingbot 15・ExaSearchBot 5・BingPreview 2",
+   "num": "HeadlessChrome 7970・OAI-SearchBot 1199・crawler 27・bingbot 16・ExaSearchBot 5・BingPreview 2",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -286,15 +286,6 @@
    "days": 1,
    "idle": 1,
    "first": true
-  },
-  {
-   "to": "月の朝",
-   "item": "form",
-   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 14件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
-   "why": "仕組みが目的・決まりからずれている",
-   "kind": "作る",
-   "days": 1,
-   "idle": 1
   },
   {
    "to": "月の朝",
@@ -5266,6 +5257,10 @@
    [
     "2026-12-24",
     258
+   ],
+   [
+    "2026-12-24",
+    258
    ]
   ],
   "idx": [
@@ -7068,6 +7063,10 @@
    [
     "2026-12-24",
     156
+   ],
+   [
+    "2026-12-24",
+    1
    ],
    [
     "2026-12-24",
