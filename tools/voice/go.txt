@@ -1,3 +1,2 @@
-# 12/22 21:55 12/25 分 読み直し（グリュウワイン・大人2000円・あたたかい飲み物）
-tools/voice/tenshiba-1225.json
-tools/voice/toyosu-1225.json
+# 12/24 8:45 mother-1226 読み直し（東京湾・900円）
+tools/voice/mother-1226.json
