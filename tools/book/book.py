@@ -63,6 +63,9 @@ def kaisu(headers=None):
 
 def nokori_of(headers):
     """答えの見出しから30日の枠の残りを読む（RateLimit の名前に 30d / 30-day / 2592000 が入る物。無ければ None）"""
+    h = {a.lower(): str(b) for a, b in headers.items()}
+    if re.fullmatch(r"\d+", h.get("x-ratelimit-remaining", "")) and int(re.sub(r"\D", "", h.get("x-ratelimit-limit", "")) or 0) >= 1000:
+        return int(h["x-ratelimit-remaining"])   # 12/24：3000回の枠の残りはこの見出しに出る（15分の枠 150回とは別）
     for a, b in headers.items():
         for part in str(b).split(","):
             if re.search(r"30[-_ ]?d|month|w=2592000", part + a, re.I):
