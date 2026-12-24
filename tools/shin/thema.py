@@ -95,3 +95,39 @@ def pages(region, site, items, more, td, minimum=5):
     for o in out:
         o[4]["also"] = [list(m) for m in made if m[1] != o[1]] + [[f"{region}のおでかけ・イベント", "/odekake"], ["いまから行けるおでかけ", "/ima"]]
     return out
+
+
+# ---------- 1件ページ（/o/）から同じ行事のまとめへ ----------
+_OLD = re.compile(r'<section class="dsec" data-thema="1">.*?</section>', re.S)
+_MAE = re.compile(r'<section class="dsec"><h2>[^<]*(?:同じ時期に開かれる|ほかのおでかけ|この街の数字|次の一歩)')
+
+
+def link(root):
+    """/o/ の1件ページに「ほかの節分・豆まき」（日の近い順に4件・同じ府県を先に）とまとめページへのリンクを入れる。何度回しても同じ"""
+    import html, json, os
+    n = 0
+    for T in THEMA:
+        p = next((q for q in (os.path.join(root, "shin", T["id"] + ".html"), os.path.join(root, T["id"] + ".html")) if os.path.exists(q)), None)
+        if not p: continue
+        s = open(p, encoding="utf-8").read()
+        na = html.unescape(re.search(r"<title>([^<｜]*)", s).group(1)); h1 = html.unescape((re.search(r'aria-label="([^"]*)の一覧"', s) or [0, na])[1])
+        L = [(o, html.unescape(t), sub.split("・")[0], (re.findall(r"・(\d+/\d+)〜(\d+/\d+)(?=・|$)", sub) or [("", "")])[0]) for o, t, sub in re.findall(r'<li><a href="/o/([0-9a-f]{8})">([^<]*)</a><span>([^<]*)</span>', s)]
+        for i, (o, _, pf, _) in enumerate(L):
+            f = next((q for q in (os.path.join(root, "shin", "o", o + ".html"), os.path.join(root, "o", o + ".html")) if os.path.exists(q)), "")
+            if not f: continue
+            hoka = sorted((j for j in range(len(L)) if j != i), key=lambda j: (L[j][2] != pf, abs(j - i)))[:4]
+            hi = lambda d: ("・" + d[0] if d[0] == d[1] else f"・{d[0]}〜{d[1]}") if d[0] else ""
+            b = (f'<section class="dsec" data-thema="1"><h2>ほかの{html.escape(h1.split("の", 1)[-1])}</h2><div class="drel">'
+                 + "".join(f'<a href="/o/{L[j][0]}" data-k="1件｜同じ行事">{html.escape(L[j][1])}<small>{html.escape(L[j][2])}{hi(L[j][3])}</small></a>' for j in sorted(hoka))
+                 + f'</div><a class="dlk" href="/{T["id"]}" data-k="1件｜まとめへ">{html.escape(h1)}を日の順に見る</a></section>')
+
+            def ireru(h):
+                h = _OLD.sub("", h); m = _MAE.search(h)
+                return h[:m.start()] + b + h[m.start():] if m else h
+            t0 = open(f, encoding="utf-8").read(); d = re.search(r'(<script id="d" type="application/json">)(.*?)(</script>)', t0, re.S)
+            if d:
+                D = json.loads(d.group(2)); D["html"] = ireru(D.get("html", ""))
+                t = ireru(t0[:d.start()]) + d.group(1) + json.dumps(D, ensure_ascii=False).replace("</", "<\\/") + d.group(3) + t0[d.end():]
+            else: t = ireru(t0)
+            if t != t0: open(f, "w", encoding="utf-8").write(t); n += 1
+    print("同じ行事のまとめへのリンク", n, "ページ")

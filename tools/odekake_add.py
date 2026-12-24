@@ -118,7 +118,7 @@ for line in src.splitlines():
     if multi:
         dtxt = "・".join(re.sub(r"^\d{4}/", "", x) for x in re.split(r"[・、]", multi)) + "のみ"
     if rest and not re.search(NG, rest):
-        dtxt += f"（{rest}）"
+        if rest != "なし": dtxt += f"（{rest}）"  # 12/25 「1/11（月）（なし）」と出ていた
     free = "無料" if tada(fee) else ""
     if free:
         dtxt += "　入場無料"

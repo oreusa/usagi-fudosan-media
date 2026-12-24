@@ -152,3 +152,10 @@ for seg in SEGS:
             if s != s0:
                 open(p, "w", encoding="utf-8").write(s); n += 1 if b else 0
 print(f"足した中身（見どころ・行く前に・アクセス・よくある質問） {n}ページ")
+# 12/25 節分・梅・いちごなどの1件ページから、同じ行事のまとめページへ（関西 tools/shin/thema.py・関東 scripts/shin_thema.py）
+try:
+    _h = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_h, os.path.join(_h, "..", "shin")]
+    try: import thema as _tm
+    except ImportError: import shin_thema as _tm
+    _tm.link(R)
+except Exception as _e: print("まとめへのリンクは入れない", repr(_e))
