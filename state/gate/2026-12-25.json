@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-25",
+ "bad": 4,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "京阪本線の京都府内16駅で、1年にいちばん伸びたのは伏見稲荷。+21.9%でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "f8e39e5d58f86b35",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "玉出・南港通り沿いに「ケンタッキーフライドチキン 玉出南港通り店」が12/30（水）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "8e46fdb4e6ed9539",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "奈良・ミ・ナーラ4階の奈良金魚ミュージアムで、冬の企画展「銀魚展2」が2月28日（日）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "6a415ae01a488a71",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "大津・びわ湖大津館のイングリッシュガーデンで、冬のイルミネーションが1月31日（日）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "edf2d241d27f5f00",
+   "x": false,
+   "th": true
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "大津・びわ湖大津館の冬のイルミネーション「光が織りなす世界旅行」は1/31（日）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "7c96a25c8472fa8e",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "宇治市に、初めての東横INN「東横INN JR宇治駅南口」が12月25日（金）、きょう開業。",
+   "bad": [],
+   "warn": [],
+   "digest": "9bfabeccb859da8d",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "宇治・JR宇治駅南口に「東横INN JR宇治駅南口」が12/25（金）きょう開業",
+   "bad": [],
+   "warn": [],
+   "digest": "e9d5612384ecda21",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": true,
+   "time": "13:00",
+   "head": "大阪・天神橋筋商店街に、中華そばの「トンちゃんラーメン 天満店」が12月28日（月）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "6a62b42108a31973",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": true,
+   "time": "18:00",
+   "head": "天満・天神橋筋商店街に「トンちゃんラーメン 天満店」が12/28（月）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "42332c6ab42e764f",
+   "x": true,
+   "th": false
+  },
+  "n6": {
+   "ok": true,
+   "time": "18:00",
+   "head": "大阪・住之江区の玉出南港通りに、ケンタッキーフライドチキン 玉出南港通り店が12月30日（水）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "2dc71414725ff3a8",
+   "x": false,
+   "th": true
+  },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "宇治市宇治宇文字の商業地、1㎡35万2,000円。1年で9.0%上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "a86bb3af2637d7f4",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": false,
+   "time": "09:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n9": {
+   "ok": false,
+   "time": "20:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
