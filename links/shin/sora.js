@@ -645,9 +645,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
     if(sal){sal.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(fx)},{passive:true});prep();addEventListener("resize",prep);
       new MutationObserver(function(){sal.scrollLeft=0;prep();sal.classList.remove("k5in");void sal.offsetWidth;sal.classList.add("k5in");
         $$(".sac",sal).forEach(function(c,i){c.style.animationDelay=(i*.06)+"s"});setTimeout(function(){sal.classList.remove("k5in");fx()},900)}).observe(sal,{childList:true})}
-    /* 5. 分野の件数を見えた時に1回だけ数え上げ */
-    var io="IntersectionObserver" in window;
-    $$(".sods .sod .sol b").forEach(function(b){var v=+b.textContent.replace(/,/g,"");if(!v||!io)return;b.textContent="0";var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){count(b,v,1000);o.disconnect()}},{threshold:.6});o.observe(b)});
+    /* 5. 分野の件数は最初から本当の数を出す（12/24：見えるまで「0件」と書かれていて、低い画面では0のまま残った） */
     /* 7.（12/20 owner「下にスクロールすると浮かび上がる演出はいらない」＝11/21 と同じ決まり → 外した。段は最初から完成の形） */
     /* 8. 下のメニュー：今いるページの下に光る短い線 */
     var nv=$("#nav"),cu=nv&&$("a.cur",nv);if(cu&&!$(".k5ind",nv)){var ind=D.createElement("i");ind.className="k5ind";ind.setAttribute("aria-hidden","true");nv.appendChild(ind);ind.style.transform="translateX("+(cu.offsetLeft+cu.offsetWidth/2-11)+"px)"}

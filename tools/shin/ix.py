@@ -442,7 +442,7 @@ def answers(items, td, ok=None, n=5):
         seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; we.append(row(x, "・".join(ds)))
         if len(we) >= n: break
     n_td = sum(1 for x in (items or []) if x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False)
-    n_we = sum(1 for x in (items or []) if x.get("s", "9") <= U and x.get("e", "") >= S)
+    n_we = sum(1 for x in (items or []) if any(x.get("s", "9") <= d <= x.get("e", "") and ok(x, d) is not False for d in (S, U)))  # 12/24 一覧（odekake.js の inW）と同じ：土日とも休みの催しは数えない
     return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td}
 
 
