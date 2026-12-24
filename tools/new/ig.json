@@ -2755,5 +2755,89 @@
    "visit_kyoto"
   ],
   "auto": 1
+ },
+ "近江神宮 かるた祭・かるた開きの儀": {
+  "acc": [
+   "oumijingu_official"
+  ],
+  "auto": 1
+ },
+ "近江神宮 競技かるた名人位・クイーン位決定戦": {
+  "acc": [
+   "oumijingu_official"
+  ],
+  "auto": 1
+ },
+ "橿原神宮 紀元祭": {
+  "acc": [
+   "kashihara_jingu"
+  ],
+  "auto": 1
+ },
+ "長谷寺 だだおし": {
+  "acc": [
+   "hase_dera"
+  ],
+  "auto": 1
+ },
+ "長谷寺 観音万燈会・新春大観音特別拝観": {
+  "acc": [
+   "hase_dera"
+  ],
+  "auto": 1
+ },
+ "書写山圓教寺 修正会（鬼追い）": {
+  "acc": [
+   "shoshazan_engyouji"
+  ],
+  "auto": 1
+ },
+ "丹生都比売神社 御田祭": {
+  "acc": [
+   "niutsuhimejinja.official"
+  ],
+  "auto": 1
+ },
+ "住吉大社 踏歌神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "住吉大社 白馬神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "住吉大社 御結鎮神事": {
+  "acc": [
+   "sumiyoshitaisha_shrine"
+  ],
+  "auto": 1
+ },
+ "成田山不動尊 初不動": {
+  "acc": [
+   "naritasan_osaka"
+  ],
+  "auto": 1
+ },
+ "成田山不動尊 節分祭": {
+  "acc": [
+   "naritasan_osaka"
+  ],
+  "auto": 1
+ },
+ "瀧谷不動明王寺 初不動": {
+  "acc": [
+   "takidanifudouson"
+  ],
+  "auto": 1
+ },
+ "大阪天満宮 初天神・うそ替え神事": {
+  "acc": [
+   "osakatemmangu.official"
+  ],
+  "auto": 1
  }
 }
