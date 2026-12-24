@@ -142,6 +142,16 @@
    "x": true,
    "th": false
   },
+  "s3": {
+   "ok": true,
+   "time": "18:25",
+   "head": "西宮市上甲子園5丁目1番8号に、「BYD AUTO 西宮」が1月4日（月）にオープンします。",
+   "bad": [],
+   "warn": [],
+   "digest": "6deedad22cdf18e5",
+   "x": true,
+   "th": true
+  },
   "n7": {
    "ok": true,
    "time": "21:00",

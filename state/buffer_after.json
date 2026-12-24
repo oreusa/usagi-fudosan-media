@@ -9,9 +9,9 @@
  "kaisu": {
   "calls": {
    "2026-12-23": 38,
-   "2026-12-24": 25
+   "2026-12-24": 28
   },
-  "at": "2026-12-24T16:42:47+09:00",
+  "at": "2026-12-24T18:10:36+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -23,6 +23,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 126
+  "left": 123
  }
 }
