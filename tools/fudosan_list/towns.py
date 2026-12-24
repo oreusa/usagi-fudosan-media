@@ -776,7 +776,8 @@ def jikka_page(t):
         {"@type": "ListItem", "position": 1, "name": "TOWN NOTE", "item": f"{BASE}/"},
         {"@type": "ListItem", "position": 2, "name": "実家・空き家ノート", "item": f"{BASE}/jikka/"},
         {"@type": "ListItem", "position": 3, "name": f"{n}の実家・空き家", "item": url}]}]}
-    steps = "".join(f'<div class="st"><i>{i:02d}</i><div><b>{E(h)}</b><p>{E(p)}</p><a href="{E(u)}" target="_blank" rel="noopener" data-k="実家｜出典｜{i:02d}">出典：{E(s)}</a></div></div>'
+    steps = "".join(f'<div class="st"><i>{i:02d}</i><div><b>{E(h)}</b><p>{E(p)}</p><a href="{E(u)}" target="_blank" rel="noopener" data-k="実家｜出典｜{i:02d}">出典：{E(s)}</a>'
+                    + ('<br><a href="/uru-souzoku-touki" data-k="実家｜相続登記の期限">期限と、間に合わない時の届け出をくわしく</a>' if i == 1 else "") + '</div></div>'
                     for i, (h, p, s, u) in enumerate(J_SRC, 1))
     tc, tp = tk_of(t)
     if tc.get("vr") is not None:
