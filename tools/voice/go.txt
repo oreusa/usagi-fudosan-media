@@ -1,2 +1,3 @@
-# 12/24 8:45 mother-1226 読み直し（東京湾・900円）
-tools/voice/mother-1226.json
+# 12/24 21:50 12/29 分（ハルカス300／コスモクロック21）
+tools/voice/harukas-1229.json
+tools/voice/cosmo-1229.json
