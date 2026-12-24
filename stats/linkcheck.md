@@ -1,18 +1,36 @@
-# リンクの確かめ（2026-12-25 00:01 JST・3299件・HPの全ページ）
+# リンクの確かめ（2026-12-25 00:52 JST・3299件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／5・紅葉 8／1・イルミ 110／5・初もうで 40／1・おでかけ 1488／9・ほか 805／30
+種類ごと（見た数／開けない数）：不動産 848／6・紅葉 8／1・イルミ 110／8・初もうで 40／1・おでかけ 1488／26・ほか 805／34
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 東条湖おもちゃ王国 トミカ・プラレールランド（links/index.html）URLError https://www.omochaoukoku.com/tojoko/
+- ✗ [おでかけ] 第16回 大和な雛まつり（links/index.html）URLError https://www.yk-kankou.jp/eventDetail29.html
+- ✗ [おでかけ] 第66回 大和郡山お城まつり（links/index.html）URLError https://www.yk-kankou.jp/event/blog.html
+- ✗ [おでかけ] 六甲山アスレチックパーク GREENIA「Chibidoland」（links/index.html）URLError https://www.rokkosan.com/greenia/pickup/special/6031/
+- ✗ [おでかけ] 六甲山スノーパーク 冬季営業（links/index.html）URLError https://www.rokkosan.com/ski/information/
+- ✗ [おでかけ] ソリごたつ・スノーボウリング（links/index.html）URLError https://www.rokkosan.com/
 - ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
-- ✗ [おでかけ] ガラスフェスKOBE 2027（links/index.html）URLError https://glass-fest.jp/
+- ✗ [おでかけ] 六甲ガーデンテラス 初日の出 早朝営業（links/index.html）URLError https://www.rokkosan.com/top/season_event/view/27152/
+- ✗ [おでかけ] とんど祭＆もちつき大会（links/index.html）URLError https://burari-tambaji.com/event/1013
+- ✗ [おでかけ] 猫とこたつのあったかフェア2026（六甲山）（links/index.html）URLError https://www.rokkosan.com/top/season_event/%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88/16403/
+- ✗ [おでかけ] 企画展 海南の古刹 願成寺（links/index.html）URLError https://hakubutu.wakayama.jp/exhibit/ganjouji2026/
 - ✗ [おでかけ] きしわだパフォーマンスバトル（links/index.html）500 https://namikiri.jp/event/11191/
-- ✗ [おでかけ] 堀川戎神社 十日戎（links/index.html）URLError https://horikawa-ebisu.or.jp/toka_ebisu2027.htm
-- ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1035e8e6.html）URLError https://hakubutu.wakayama.jp/exhibit/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）URLError https://www.tsurumi-ryokuchi.jp/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/24fad350.html）URLError https://www.kiboupark-shiga.or.jp/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6b78725c.html）URLError https://rokkomeetsart.jp/hikarinomori/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/be66a7ba.html）URLError https://www.rokkosan.com/museum/sikigarden/?lang=en
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c1de31e6.html）URLError https://www.rokkosan.com/top/facility/gt/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f1e4c085.html）500 https://kansai-tourism-amagasaki.jp/event/21665/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f9860219.html）URLError https://rokkomeetsart.jp/
+- ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/61a83072.html）URLError https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/
+- ✗ [おでかけ] タオル フェイスタオル 3枚セット 34×80cm タオル 綿100％ バスタオ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/auc-kaei-trading/towel-01-3580-3p/
+- ✗ [おでかけ] ヘルシースタイル雑炊 6種類18食 ダイエット食品 ダイエット雑炊 ダイエット食（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/pururunhime/8360_2om/
+- ✗ [おでかけ] オーガニック・ルイボスティー なごみ ティーバッグ 100包 植物由来ティーバッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/nagomisabo/100p_new/
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
@@ -28,10 +46,13 @@
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261211-1c38e1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270226-385ae9.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/cb3391.html）URLError https://www.spaworld.co.jp/event/spaworld-gokuraku-christmas-2026/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
+- ✗ [ほか] big-wood.co.jp ↗（links/shin/_old/kaiten/20261127-270ab3.html）URLError https://www.big-wood.co.jp/info/6801/
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/0c23d9.html）404 https://kyotokatsuragawa.aeonmall.jp/event/044ed607-301f-4e42-9d34-fdebe10a1d55
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/christmas/7cf29e.html）404 https://www.kyoto-station-building.co.jp/events/santa-greetings-2026/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
@@ -43,14 +64,18 @@
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
 - ✗ [ほか] 町の公式の案内を見る ↗（links/shin/nenmatsu/7d76dd.html）404 https://www.town.kamigori.hyogo.jp/importantnewslist/7924.html
+- ✗ [イルミ] ホテルオークラ神戸 クリスマスイルミネーション（links/illumination-hyogo.html）URLError https://www.kobe.hotelokura.co.jp/
+- ✗ [イルミ] 好古園 紅葉会（links/illumination-hyogo.html）URLError https://www.himeji-kanko.jp/feature/63/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
 - ✗ [イルミ] HEP FIVE クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hepfive.jp/
+- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）TimeoutError https://rurie.jp/
 - ✗ [イルミ] 勝尾寺 錦秋の宵詣り2026（links/illumination-osaka.html）URLError https://katsuo-ji-temple.or.jp/autumn/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
+- ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.osaka-monorail.co.jp/company/corporate-info/plan/pdf/ekibetu_2024.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
