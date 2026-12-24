@@ -283,6 +283,7 @@
 "https://www.nta.go.jp/information/release/kokuzeicho/2026/hojin_shinkoku/index.htm",
 "https://www.nta.go.jp/information/release/kokuzeicho/2026/sasatsu/r07_sasatsu.pdf",
 "https://www.nta.go.jp/information/release/kokuzeicho/2026/shotoku_shohi/index.htm",
+"https://www.nta.go.jp/information/release/kokuzeicho/2026/sozoku_chosa/index.htm",
 "https://www.nta.go.jp/information/release/pdf/0024005-100.pdf",
 "https://www.nta.go.jp/information/release/pdf/0026005-037.pdf",
 "https://www.nta.go.jp/information/system-info/0026012-084_01.htm",
@@ -1948,6 +1949,7 @@
 "https://www.city.osaka.lg.jp/kikikanrishitsu/page/0000684623.html",
 "https://www.city.osaka.lg.jp/kita/page/0000690266.html",
 "https://www.city.osaka.lg.jp/kita/page/0000693741.html",
+"https://www.city.osaka.lg.jp/kita/page/0000695452.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000043968.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000673568.html",
 "https://www.city.osaka.lg.jp/kodomo/page/0000675020.html",
@@ -4149,6 +4151,13 @@
 "cat": "dekiru",
 "t": "2026.12.23 阪急阪神HD 【適時開示】 固定資産の取得（芝田 1 丁目計画）に関するお知らせ",
 "url": "https://www.hankyu-hanshin.co.jp/2026/12/e777631c7bbf14acfbec6fb3d0b1e483a2826c9c.pdf"
+},
+{
+"date": "2026-12-24",
+"src": "国税庁",
+"cat": "seido",
+"t": "令和7事務年度における相続税の調査等の状況（令和8年12月）",
+"url": "https://www.nta.go.jp/information/release/kokuzeicho/2026/sozoku_chosa/index.htm"
 }
 ]
 }
