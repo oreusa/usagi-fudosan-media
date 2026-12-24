@@ -1206,6 +1206,12 @@
 "site": "大阪府民の森",
 "tried": "2026-12-05"
 },
+"https://ocm.osaka/press-release/27878/": {
+"desc": "大阪博物館機構は、博物館及び美術館を設置して、歴史、美術、自然、科学及び科学技術に関する資料等を収集し、保管して公衆の観覧に供するとともに、当該資料等に関する調査研究及び普及活動を通じて、市民の文化と教養の向上を図るとともに、学術の発展に寄与します。",
+"img": "https://ocm.osaka/sys/wp-content/uploads/2026/02/プレスリリースアイコン-1.png",
+"site": "地方独立行政法人　大阪市博物館機構",
+"tried": "2026-12-24"
+},
 "https://omnh.jp/tokuten/2027yamatogawa/": {
 "desc": "",
 "img": "",
@@ -2214,6 +2220,12 @@
 "shared": 1,
 "site": "京都市情報館",
 "tried": "2026-12-22"
+},
+"https://www.city.maibara.lg.jp/topics/24557.html": {
+"desc": "チラシは下記からご覧ください。Out of KidZania in まいばら チラシ(PDFファイル:13.7MB)",
+"img": "",
+"site": "city.maibara.lg.jp",
+"tried": "2026-12-24"
 },
 "https://www.city.nagahama.lg.jp/section/kwbc/topbotom.html": {
 "desc": "",
