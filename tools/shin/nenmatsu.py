@@ -62,6 +62,21 @@ def clean(v):
     return t + ("（ほかは公式で確認）" if cut else "")
 
 
+# 12/24 夜の知らせ：カプリチョーザの福袋の欄に「館全体・福袋ではない」と出ていた（会社は福袋を売る）。同じ種類の作り手の覚え書きが約150店に残っていた
+#   → お客に見せる直前に落とす。元の表の言葉は、上の「年始営業か初売りか」の見分けに使うので消さない
+_OBOE = re.compile(r"(?:施設|館|百貨店|全館|店舗)全体(?:の[^、。]*)?(?:で(?:は)?な[いく]|とは別|と.*分ける)|全館ではな|(?:福袋|時間|時刻|条件)ではない|記載な[しく]|確認でき(?:ず|な)|未照合|索引|直接open|既存の|テナント(?:は別|単店)|併設店は別|個店(?:別|の|$)|サロンの(?:案内|営業)|当店は例外")
+def okyaku(v):
+    if not isinstance(v, str) or not (_OBOE.search(v) or "個店" in v): return v
+    v = v.replace("年始は個店の時間・休業例外あり", "年始は店ごとに違う").replace("1/3個店の例外は別案内", "1/3は一部の店が違う")
+    v = re.sub(r"（([^（）]*)）", lambda m: "" if _OBOE.search(m.group(1)) else m.group(0), v)
+    out = []
+    for s in v.split("。"):
+        c = [x for x in s.split("、") if x.strip() and not _OBOE.search(x)]
+        if c: out.append("、".join(c))
+    t = "。".join(out).replace("個店の例外あり", "一部の店は別").replace("個店例外あり", "一部の店は別").replace("個店例外", "一部の店は別").replace("個店", "店")
+    return t.strip(" 、。・") or "公式で確認"
+
+
 def _rows(path, region):
     if not os.path.exists(path): return []
     rr = [[mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
@@ -139,6 +154,7 @@ def hatsuuri(path, region):
                 else: it["d"] = "福袋の予約は終了"  # 12/17 PC の目視：締切 12/15 を過ぎても締切の文を出していた（柏・横浜高島屋）
             except ValueError: pass
         it["_hs"] = bool(hs)
+        it["rows"] = [[k_, okyaku(v_)] for k_, v_ in it["rows"]]
         its.append(it)
     # 12/17 PC の目視「先頭に初売りの日・何時からが無い」：初売りの日が分かる店を先に（その中は申し込める福袋の締切が近い順）
     its.sort(key=lambda x: (not x.pop("_hs"), x.pop("_dl"), not x.pop("_ok")))  # 申し込める福袋（締切の近い順）→ 分かっている店 → 「公式で確認」だけの店
