@@ -152,3 +152,24 @@ def mosu_bun(name, today):
     d = _d(m)
     if mosu_sumi(name, today): return f"受付は{d.month}月{d.day}日で終わりました"
     return f"{d.month}月{d.day}日（{'月火水木金土日'[d.weekday()]}）まで"
+
+
+def park_bun(p):
+    """12/24 夜の変さがし：「駐車場はありです」「駐車場は駐車場ありです」「駐車場はなしです」「駐車場は能登川支所を利用です」→ 人が書く文にする（関西・関東で同じ）"""
+    p = (p or "").strip().rstrip("。")
+    if not p: return ""
+    m = re.fullmatch(r"(?:専用の?)?(?:駐車場)?(あり|なし)(?:[（(]([^（）()]*)[）)])?", p)
+    if m:
+        bun = "駐車場があります" if m.group(1) == "あり" else "専用の駐車場はありません" if p.startswith("専用") else "駐車場はありません"
+        return bun + (f"（{m.group(2)}）" if m.group(2) else "") + "。"
+    m = re.match(r"(?:(専用)(?:の?駐車場)?|駐車場)?(なし|あり)[、。・](.+)", p)
+    if m:
+        bun = "駐車場があります。" if m.group(2) == "あり" else f"{'専用の' if m.group(1) else ''}駐車場はありません。"
+        nokori = m.group(3)
+        return bun + (nokori if re.search(r"(?:ません|です|ます|ください)$", nokori) else f"案内：{nokori}") + "。"
+    if re.search(r"(?:ません|です|ます|ください)$", p): return (p if p.startswith("駐車場") or re.match(r"[^、。]{1,8}は", p) else f"駐車場は{p}") + "。"
+    if re.search(r"(?<!に)あり$", p) and not re.search(r"[、。]", p): return p[:-2] + ("があります。" if re.search(r"駐車場(?:案内)?あり$|スペースあり$", p) else "の駐車場があります。" if re.search(r"台あり$", p) else "があります。")
+    if re.search(r"にあり$", p) and not re.search(r"[、。]", p): return p[:-2] + "駐車場があります。"
+    if re.search(r"(?:利用|案内)$", p) and not re.search(r"[、。]", p): return (f"{p}します。" if "駐車場" in p or re.match(r"[^、。]{1,8}は", p) else f"駐車場は{p}します。") if re.search(r"を(?:利用|案内)$", p) else f"駐車場の案内：{p}。"
+    if "駐車場" not in p and not re.search(r"[、。]", p) and re.match(r"(?:約?[\d,]+(?:〜[\d,]+)?台|無料|有料|1回|1日|普通車[\d,]+)", p): return f"駐車場は{p}です。"
+    return f"駐車場の案内：{p}。"

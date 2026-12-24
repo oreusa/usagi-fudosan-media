@@ -358,7 +358,7 @@ for sp in spots:
     if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
     if mo.get("time"): lead += iu('時間', mo['time'])
     if mo.get("price"): lead += iu('料金', mo['price'])
-    if mo.get("park"): lead += iu('駐車場', mo['park'])
+    if mo.get("park"): lead += KY.park_bun(mo['park'])
     if mo.get("note"): mo["note"] = _memo_clean(mo["note"])
     if mo.get("note"): lead += mo["note"]
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")

@@ -142,6 +142,7 @@ def render(pref, title, city, label):
                    f'<path class="nb" d="M0 0C-3-7-12-12-12-22a12 12 0 0 1 24 0C12-12 3-7 0 0Z" fill="#fff" stroke="{PC[pref]}" stroke-width="2.4" stroke-linejoin="round"/>'
                    + pin_icon(title, PC[pref]) + '</g>')
         # 会場の名前の札（白い角丸・影）。右に入らなければ左へ
+        label = label if len(label) <= 14 else re.sub(r"(?<=.{3})[（(].*$", "", label)  # 12/24 変さがし：「トロッコ嵯峨駅（京都市右京…」→ 長い名前は（）の前まで
         t = label if len(label) <= 14 else label[:13] + "…"
         bw = (12 * len(t) + 22) * sw; bh = 26 * sw
         bx = lx + 16 * sw
