@@ -297,6 +297,7 @@
 "https://www.nta.go.jp/law/joho-zeikaishaku/sonota/fushhocho/01_32.htm",
 "https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/4-3.htm",
 "https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm",
+"https://www.nta.go.jp/law/joho-zeikaishaku/sozoku/r0812/index.htm",
 "https://www.nta.go.jp/law/kokuji/pdf/0026007-078.pdf",
 "https://www.nta.go.jp/law/kokuji/r0803/05.htm",
 "https://www.nta.go.jp/law/kokuji/r0803/06.htm",
@@ -306,6 +307,7 @@
 "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/2612xx/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/kaisei/kaisei_a.htm",
 "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261211/index.htm",
+"https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku/kaisei/261200/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kihon/tabako/kaisei/20260924/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/kaisei/261223/index.htm",
 "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm",
@@ -4160,6 +4162,20 @@
 "cat": "seido",
 "t": "令和7事務年度における相続税の調査等の状況（令和8年12月）",
 "url": "https://www.nta.go.jp/information/release/kokuzeicho/2026/sozoku_chosa/index.htm"
+},
+{
+"date": "2026-12-24",
+"src": "国税庁",
+"cat": "seido",
+"t": "相続税法基本通達等の一部改正について（法令解釈通達）",
+"url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku/kaisei/261200/index.htm"
+},
+{
+"date": "2026-12-24",
+"src": "国税庁",
+"cat": "seido",
+"t": "相続税法基本通達等の一部改正について（法令解釈通達）のあらまし（情報）",
+"url": "https://www.nta.go.jp/law/joho-zeikaishaku/sozoku/r0812/index.htm"
 }
 ]
 }
