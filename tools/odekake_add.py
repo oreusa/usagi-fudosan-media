@@ -23,7 +23,7 @@ def betsu(a, b, x, y):
 
 def onaji_url(url, a, b, s):
     """同じ公式URLのカードがもう有るか。公園の講座の予定表や、美術館の次の展覧会のように、日が違えば別の催し"""
-    if url not in s:
+    if f'href="{html.escape(url)}"' not in s:  # 12/25 「…/saijireki/ume」が有るだけで「…/saijireki」が落ちていた → まるごと同じ時だけ
         return False
     ima = re.findall(r'data-s="([\d-]+)" data-e="([\d-]+)"[^>]*href="' + re.escape(html.escape(url)) + '"', s)
     return not ima or not all(betsu(a.isoformat(), b.isoformat(), x, y) for x, y in ima)
