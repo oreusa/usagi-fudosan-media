@@ -166,6 +166,24 @@
  },
  {
   "date": "2026-12-24",
+  "slot": "s1",
+  "time": "15:25",
+  "type": "dekiru",
+  "threads_text": "神崎郡神河町長谷987・長谷駅から徒歩10分に、「アタラヨのさと」が12月25日（金）にオープンします。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "アタラヨのさと（神崎郡神河町長谷987・長谷駅から徒歩10分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261225-3f1dbf?f=th-dekiru-1224s1"
+  ],
+  "x_text": "神崎郡神河町長谷987・長谷に「アタラヨのさと」が12/25（金）オープン\n開いたら、行ってみたいですか？\n#神崎郡神河町長谷987",
+  "x_thread": [
+   "アタラヨのさとのお知らせです（12/24時点）\nhttps://prtimes.com/main/html/rd/p/000000883.000052784.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261225-3f1dbf?f=x-sokuhou-1224s1"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1224-1.jpg",
+  "image_alt": "神崎郡神河町長谷987・長谷駅から徒歩10分に、「アタラヨのさと」が12月25日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-24",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
