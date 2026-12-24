@@ -181,6 +181,13 @@ def book_day(d, now):
     rows = {r.get("slot"): r for r in load(os.path.join(ROOT, "schedule", d + ".json"), []) if r.get("date") == d}
     bp = os.path.join(ROOT, "state", "booked", d + ".json")
     booked = load(bp, {})
+    # 12/24 回数の節約：問い合わせは予約する回ごとに1回ずつ減る。枠は12時間前から順に開くので、30分ごとに1枠ずつ予約して毎回聞いていた
+    # → 節約の間は、出るまで3時間を切った枠が出た回だけ、開いている枠をまとめて予約する（速報のように近い枠はすぐ予約される）
+    if setsuyaku(now):
+        aki = [datetime.fromisoformat(f"{d}T{rows[s]['time']}:00+09:00") for s, g in slots.items()
+               if g["ok"] and rows.get(s) and not (s in booked and "error" not in booked[s]) and not (rows[s].get("booked") or {})]
+        if not any(now + timedelta(minutes=5) < t <= now + timedelta(hours=3) for t in aki):
+            return
     for slot, g in slots.items():
         dr = rows.get(slot)
         if not g["ok"] or not dr or (slot in booked and "error" not in booked[slot]) or (dr.get("booked") or {}):
