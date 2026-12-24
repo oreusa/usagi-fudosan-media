@@ -133,6 +133,12 @@
 "site": "cl318web.shizenhaku.wakayama-c.ed.jp",
 "tried": "2026-12-22"
 },
+"https://dancyu.jp/fes/kyoto-2027/": {
+"desc": "2027年1月23日・24日、京都に食いしん坊のための祭典「dancyu祭」がやってきます。全国の美味しいものや料理人が集結。出店ラインナップ、会場マップ、楽しみ方、アクセスなどをご紹介します。",
+"img": "",
+"site": "dancyu祭 2027 in 京都",
+"tried": "2026-12-24"
+},
 "https://dmdepart.jp/museum/umeda/usamaru-ten/": {
 "desc": "大丸・松坂屋各店舗で開催の展覧会情報をご紹介しています。",
 "img": "https://dmdepart.jp/museum/common/img/ogp.jpg",
@@ -664,6 +670,12 @@
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
+"https://ja.kyoto.travel/event/single.php?event_id=2525": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "https://ja.kyoto.travel/resource/event/2525-1.jpg",
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
+},
 "https://ja.kyoto.travel/event/single.php?event_id=2595": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
 "img": "https://ja.kyoto.travel/resource/event/2595-1.jpg",
@@ -684,7 +696,8 @@
 },
 "https://ja.kyoto.travel/event/single.php?event_id=4347": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
-"img": "https://ja.kyoto.travel/img/ogp/ogp_event.jpg",
+"img": "",
+"shared": 1,
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
 },
@@ -696,9 +709,17 @@
 },
 "https://ja.kyoto.travel/event/single.php?event_id=4401": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
-"img": "https://ja.kyoto.travel/img/ogp/ogp_event.jpg",
+"img": "",
+"shared": 1,
 "site": "【京都市公式】京都観光Navi",
 "tried": "2026-12-23"
+},
+"https://ja.kyoto.travel/event/single.php?event_id=4402": {
+"desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
+"img": "",
+"shared": 1,
+"site": "【京都市公式】京都観光Navi",
+"tried": "2026-12-24"
 },
 "https://ja.kyoto.travel/event/single.php?event_id=5661": {
 "desc": "京都の祭りや季節の行事、アートイベント、体験・ツアー、寺院の特別公開まで。今知りたい、旬の観光情報を発信しています。",
@@ -4102,6 +4123,12 @@
 "img": "https://www.yamakara.com/image/nc/4K1nWVIoImNruThrWYQZ5vfUatb0hQyw.webp",
 "site": "登山ツアーYamakara",
 "tried": "2026-12-22"
+},
+"https://www.yasaka-jinja.or.jp/event/ebisu/": {
+"desc": "八坂神社の祇園えびす（十日えびす）は商売繁盛を祈願し、七福神を乗せた「えびす船」が八坂神社から四条烏丸間を往復します。また、新春恒例の初蛭子にあわせ、1月9日・10日と「福笹・吉兆品の授与、三社詣」を執り行ないます。",
+"img": "",
+"site": "【公式】八坂神社　京都",
+"tried": "2026-12-24"
 },
 "https://www.yasaka-jinja.or.jp/event/shougatsu/": {
 "desc": "八坂神社の正月、三が日の祭事をご紹介。をけら詣り、初能奉納、かるた始め式について解説と動画を掲載しています。",
