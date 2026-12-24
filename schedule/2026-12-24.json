@@ -184,6 +184,24 @@
  },
  {
   "date": "2026-12-24",
+  "slot": "s2",
+  "time": "17:00",
+  "type": "dekiru",
+  "threads_text": "生駒市鹿畑町3027 イオンモール奈良登美ヶ丘2F・学研奈良登美ヶ丘駅から徒歩1分に、「眼鏡市場」が1月1日（金）にオープンします。\n時間は9:00〜21:00です。\n開いたら、行ってみたいですか？",
+  "threads_thread": [
+   "眼鏡市場（生駒市鹿畑町3027 イオンモール奈良登美ヶ丘2F・学研奈良登美ヶ丘駅から徒歩1分）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20270101-c588c5?f=th-dekiru-1224s2"
+  ],
+  "x_text": "生駒・鹿畑町に「眼鏡市場」が1/1（金）オープン\n9:00〜21:00\n開いたら、行ってみたいですか？\n#生駒",
+  "x_thread": [
+   "眼鏡市場のお知らせです（12/24時点）\nhttps://prtimes.com/main/html/rd/p/000000342.000096543.html\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20270101-c588c5?f=x-sokuhou-1224s2"
+  ],
+  "threads_topic": "奈良",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1224-2.jpg",
+  "image_alt": "生駒市鹿畑町3027 イオンモール奈良登美ヶ丘2F・学研奈良登美ヶ丘駅から徒歩1分に、「眼鏡市場」が1月1日（金）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-24",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
