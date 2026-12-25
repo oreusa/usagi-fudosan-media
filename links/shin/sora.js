@@ -452,6 +452,10 @@ function mine(){var B=D.getElementById("smn");if(!B)return;var J=null,me=null,pf
   var x=B.querySelector(".smx1");if(x)x.onclick=show;/* 12/22 UIUX C-1：街を選んだ後、選ぶ前（全体）に戻す道が無かった → 「街を外す」 */var rm=B.querySelector(".smrm");if(rm)rm.onclick=function(){me=null;try{localStorage.removeItem("tn_mine")}catch(e){}intro()};list()}
  if(me)get(show);else intro()}
 /* 12/17 owner「HPリニューアル」見本（kanri/kaizou/hyoushi-mihon-1217.png）：1画面目は「今日・今週末・わたしの街」と答えのカード（日・時間・場所・料金）。データは build（ix.answers）が作る d.ans */
+/* 12/26 0時から朝の作り直しまで「今日」がきのうの催しのままだった：日付が変わったら、入れてあるあしたの分に替える（それより古ければ終わった物を外す） */
+function hiJ(){return new Date(Date.now()+9*36e5).toISOString().slice(0,10)}
+function hiKae(A){var n=hiJ();if(!A||!A.d||n<=A.d)return A&&A.hi||0;if(A.tm&&A.tm.d===n){A.td=A.tm.l;A.d=n;return A.hi=A.nt=A.tm.n}A.td=(A.td||[]).filter(function(x){return !x.e||x.e>=n});A.d=n;return 0}
+/* 検索の下の候補の3つ目は時期で替える */function SUGK(){var m=hiJ().slice(5);return m>="11-01"&&m<="12-25"?["クリスマス","クリスマス"]:m>="12-26"||m<="01-07"?["初詣","","/hatsumode"]:["展覧会","","/tenrankai"]}
 function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima"><b>きょう行ける</b><small>いま開いている所</small></a><a href="/odekake?w=we"><b>今週末</b><small>土日に行けるおでかけ</small></a></nav>';
   if(!A||!(A.td||[]).length&&!(A.we||[]).length)return o;
   var E=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},md=function(d){var m=/^\d{4}-(\d\d)-(\d\d)/.exec(d||"");return m?(+m[1])+"/"+(+m[2]):""};
@@ -474,9 +478,9 @@ function doors(){var S_=window.SHIN,M=D.getElementById("main");if(K!=="top"||!S_
   function door(k,en,ttl,line,live,href,bg){return '<a class="sod" href="'+href+'" style="--a:'+COL[k][0]+'">'+bg+'<i class="sog"></i><span class="son"><i></i>'+en+'</span><h3>'+ttl+'</h3><p>'+line+'</p><span class="sol"><span>'+live+'</span><span class="sga">'+AR+'</span></span></a>'}
   var SQ={fuyu:["冬の"+rn+"、","今週はどこへ。"],haru:["春の"+rn+"、","今週はどこへ。"],natsu:["夏の"+rn+"、","今週はどこへ。"],aki:["秋の"+rn+"、","今週はどこへ。"]}[SEASON];
   /* 12/19 未来的な形 第2版（動き比べの B＝html.mr だけ）：日付の行と1文の代わりに、大きな細い日付と「きょう〇件」の計器。検索の後ろにぼかしの膜と候補5つ */
-  var MR=(AB5(),H.classList.contains("mr")),ntd=(d.od&&d.od.n)||(d.ans&&d.ans.nt)||0,/* 12/20 手本：「きょう145」と板の「142 開催中」が食い違った → 板と同じ開催中の数 */
+  var MR=(AB5(),H.classList.contains("mr")),HI=hiKae(d.ans),ntd=HI||(d.od&&d.od.n)||(d.ans&&d.ans.nt)||0,/* 12/20 手本：「きょう145」と板の「142 開催中」が食い違った → 板と同じ開催中の数 */
    hud=MR?'<div class="k5hud"><div class="k5d"><b>'+(t.getMonth()+1)+'<i>.</i>'+("0"+t.getDate()).slice(-2)+'</b><span><em>'+wd[t.getDay()]+'</em>'+(rn==="関西"?"KANSAI":"KANTO")+'</span></div>'+(ntd?'<div class="k5live"><i></i>開催中 <b data-to="'+ntd+'">0</b> 件</div>':'')+'</div><div class="k5veil" aria-hidden="true"></div>':'<p class="soe">'+dt+'</p><p class="sotg">'+rn+'のおでかけ・新しいお店・家の値段が、毎日わかる。</p>',
-   sug=MR?'<div class="k5sug">'+[["きょう無料","無料"],["イルミネーション","イルミネーション"],["クリスマス","クリスマス"],["雨でもOK","屋内"],["新しいお店","","/kaiten"]].map(function(x){return '<a href="'+(x[2]||"#")+'"'+(x[1]?' data-q="'+x[1]+'"':'')+'>'+x[0]+'</a>'}).join("")+'</div>':'';
+   sug=MR?'<div class="k5sug">'+[["きょう無料","無料"],["イルミネーション","イルミネーション"],SUGK(),["雨でもOK","屋内"],["新しいお店","","/kaiten"]].map(function(x){return '<a href="'+(x[2]||"#")+'"'+(x[1]?' data-q="'+x[1]+'"':'')+'>'+x[0]+'</a>'}).join("")+'</div>':'';
   /* 12/20 19時 手本E：帯の最後「きょう行ける145件」と計器の「開催中142」をそろえる */if(d.ans&&ntd)d.ans.ntd=ntd;
   var h='<section class="sodr">'+hud+''+'<h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+S_.reg.brand+'</h1><div class="sq" id="sq"><label class="sqb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="店・街・イベントを探す" aria-label="店・街・イベントを探す"></label><div class="sqr" hidden></div>'+sug+'</div>'+ans(d.ans)+'<div class="smn" id="smn"></div><div class="sods">'+
    door("od","ODEKAKE","おでかけ","いま開催中のイベントを、写真と日付で探す","<b>"+d.od.n+"</b>件 開催中","/odekake",ph?'<img class="sop" src="'+(ph.im.indexOf("/")>=0?ph.im:"/assets/ph/"+ph.im)+'" alt="" fetchpriority="high">':'')+
