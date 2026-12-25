@@ -469,7 +469,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             return json.loads(html.unescape(re.search(r'id="d" type="application/json">(.*?)</script>', t, re.S).group(1)).replace('<\\/', '</'))
         now = [x for x in items if x['s'] <= TD <= x['e'] and tobi(x, TD) is not False]
         pc = {p: sum(1 for x in now if x['p'] == p) for p in PREFS}
-        ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im')]  # 11/21 表紙の顔：中身に合う・きれいな写真を先に
+        ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im') and not (x.get('k') == 'koyo' and not '09-01' <= TD[5:] <= '12-15')]  # 12/26 冬の「いま見頃」に紅葉を出さない　# 11/21 表紙の顔：中身に合う・きれいな写真を先に
         top, used = [], set()
         while len(top) < 8 and ph:
             for p in PREFS:
@@ -517,7 +517,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                'ie': {'n': len(ie['towns']), 'tw': [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in tw]},
                'kau': {'n': len(kau['cats']), 'ks': ks},
                'kai': {'n': cn['soon'], 'x': ka, 'l': (lambda L, S=set(): [y for y in L if not (y['im'] in S or S.add(y['im']))][:6])([{k: x[k] for k in ('t', 'd', 'im', 'sp', 'p', 'big') if k in x} for x in reversed(kt) if x['w'] == 'soon' and x.get('im') and x.get('sp') and (not ka or x.get('sp') != ka.get('sp'))])},  # 12/4 競合くらべ：表紙に「もうすぐ開くお店」の写真6つ
-               'ko': (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
+               'ko': None if not '09-01' <= TD[5:] <= '12-15' else (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
                'ft': [['おでかけ', [['関西のおでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まりで行く', '/tomari'], ['初詣', '/hatsumode']]],
                       ['家と土地', [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['家を買いたい', '/sagasu'], ['実家・空き家ノート', '/jikka/'], ['3問でわかる実家の診断', '/jikka/shindan/'], ['解体・片付けの費用', '/kaitai'], ['解体の補助金', '/kaitai-ranking'], ['空き家が多い街', '/akiya-ranking']]],
                       ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten'], ['今週オープンのお店', '/kaiten-week']]],
