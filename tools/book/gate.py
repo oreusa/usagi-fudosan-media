@@ -204,6 +204,16 @@ def check_one(dr, d, tab, seen_heads):
         hp = [m.group(0) for t in th + xs for m in TOWN_RE.finditer(t)]
         if hp and not any(re.search(r"townnote\.app/(kaiten|o)/", u) for u in hp):
             bad.append("開店・速報の投稿なのに、HPのリンクが店の1件ページ（/kaiten/…）ではない（無ければ tools/kaiten/kansai.json に足して build.py）")
+    # 12/26 知恩院の鐘の練習の投稿が、もう終わった「秋のライトアップ」のページへ連れて行っていた：投稿の日より前に終わった催しの1件ページは止める
+    if d >= "2026-12-27":
+        for oid in sorted({m for t in th + xs for m in re.findall(r"townnote\.app/o/([0-9a-f]{8})", t)}):
+            pg = os.path.join(ROOT, "links", "o", oid + ".html")
+            if not os.path.exists(pg):
+                warn.append(f"1件ページ /o/{oid} がまだリポジトリに無い（公開の前なら開いて確かめる）")
+                continue
+            en = re.search(r'"endDate":\s*"(\d{4}-\d\d-\d\d)|data-ended="(\d{4}-\d\d-\d\d)', open(pg, encoding="utf-8").read())
+            if en and ((en.group(1) and en.group(1) < d) or (en.group(2) and en.group(2) <= d)):   # data-ended は終わった次の日
+                bad.append(f"リンク先 /o/{oid} は {en.group(1) or en.group(2)} の時点で終わっている催しのページ（いま開かれている催しのページか、一覧のページへ替える）")
     if want and want.get("link", True) and not links:
         bad.append("HP（kansai.townnote.app）へのリンクが無い")
     if want and want.get("link") is False and LINK_RE.search(xs[0]):

@@ -10,6 +10,7 @@ URL のすぐ前の短い1行（「〜は、こちら。」など）は、行き
   python3 tools/book/deepen.py schedule/D.json          書き換えて、1件ページの本数を出す
   python3 tools/book/deepen.py --check schedule/D.json  書き換えずに、付け替えられる枠を出すだけ（postlink.py も使う）
 """
+import datetime
 import glob
 import json
 import os
@@ -28,6 +29,7 @@ def norm(s):
     return re.sub(r"\W", "", s or "").lower()
 
 
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime('%Y-%m-%d')
 _IDX = None
 
 
@@ -40,7 +42,11 @@ def index():
     for kind in ("o", "kaiten"):
         for f in glob.glob(os.path.join(ROOT, "links", kind, "*.html")):
             try:
-                m = re.search(r"<h1[^>]*>([^<]+)", open(f, encoding="utf-8").read())
+                t = open(f, encoding="utf-8").read()
+                en = re.search(r'data-ended="(\d{4}-\d\d-\d\d)', t)
+                if en and en.group(1) <= TODAY:   # 12/26 知恩院の鐘の投稿を、終わった秋のライトアップのページへ替えていた
+                    continue
+                m = re.search(r"<h1[^>]*>([^<]+)", t)
             except Exception:
                 continue
             if not m:
