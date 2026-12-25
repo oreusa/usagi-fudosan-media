@@ -26,7 +26,7 @@
   {
    "id": "jikkou",
    "name": "指令をやったか（月）",
-   "num": "月あての指令 6本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
+   "num": "月あての指令 7本・3日以上 手が無い 3本（city-retsu・search-kansai・search-kanto）・きのうの【きょうの1つ】やった",
    "line": "きのうの1つをやった・3日以上 手が無い指令 0本",
    "ans": "外れ",
    "why": "仕組みを作っても、月が指令どおりに動かなければ意味がない（11/12 オーナー）",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 8221・OAI-SearchBot 1386・crawler 27・bingbot 19・ExaSearchBot 5・Reflectionbot 4",
+   "num": "HeadlessChrome 8225・OAI-SearchBot 1386・crawler 27・bingbot 19・ExaSearchBot 5・Reflectionbot 4",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -280,12 +280,21 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（載った数）：2026-12-25→2026-12-26 で +0件（1955件）・最後に載せた時刻 2026-12-25 17:45:30。雫・凪の報告の「見送り・飛ばした理由」を見て、台本（akari scripts/room_auto.py の■載せ方）を直す（決まり：1日10件以上載る（台帳の線））",
+   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 0件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
    "idle": 1,
    "first": true
+  },
+  {
+   "to": "月の朝",
+   "item": "form",
+   "order": "【決まりと違う】楽天ROOM（載った数）：2026-12-25→2026-12-26 で +0件（1955件）・最後に載せた時刻 2026-12-25 17:45:30。雫・凪の報告の「見送り・飛ばした理由」を見て、台本（akari scripts/room_auto.py の■載せ方）を直す（決まり：1日10件以上載る（台帳の線））",
+   "why": "仕組みが目的・決まりからずれている",
+   "kind": "作る",
+   "days": 1,
+   "idle": 1
   },
   {
    "to": "月の朝",
@@ -5511,6 +5520,10 @@
    [
     "2026-12-26",
     263
+   ],
+   [
+    "2026-12-26",
+    263
    ]
   ],
   "idx": [
@@ -7572,6 +7585,10 @@
    ],
    [
     "2026-12-25",
+    3
+   ],
+   [
+    "2026-12-26",
     3
    ],
    [
