@@ -3,7 +3,7 @@
 J_CITY（関西）・kanto_hojo.tsv（関東）を読むどの機械も、この fix_st / fix_j を通す。"""
 import re, datetime
 
-_D = re.compile(r"(?:(20\d\d)年)?(\d{1,2})(?:月|/)(末日|末|\d{1,2})日?")
+_D = re.compile(r"(?:(20\d\d)年)?(\d{1,2})(?:月|/)(末日|末|\d{1,2})日?(?:（[月火水木金土日](?:・祝)?）)?")  # 12/25 「12月28日（月）まで」（四條畷市）が読めていなかった
 
 
 def _today():
@@ -50,7 +50,7 @@ def fix_tx(tx, today=None):
     def r(m):
         k = kigen(m.group(2) + "まで", today)
         return f"{m.group(1)}{m.group(2)}で終わりました" if k and k < today else m.group(0)
-    return re.sub(r"((?:受付|申し込み|申請|募集)は)((?:20\d\d年)?\d{1,2}月(?:末日|末|\d{1,2}日))まで(?:（予算[^）]*）|、[^。）]*)?(?=[）。（]|$)", r, tx or "")
+    return re.sub(r"((?:受付|申し込み|申請|募集)は)((?:20\d\d年)?\d{1,2}月(?:末日|末|\d{1,2}日)(?:（[月火水木金土日](?:・祝)?）)?)まで(?:（予算[^）]*）|、[^。）]*)?(?=[）。（]|$)", r, tx or "")
 
 
 def fix_j(J, today=None):
