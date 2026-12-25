@@ -10,6 +10,14 @@ except ImportError:
 # 12/17 夜 C-3：「12/12・13・19・20・24の5日だけ」の催しを、間の日にも「きょう開いている」と出していた → 飛び飛びの日を読んで、その日だけにする
 _TS = None
 
+def jiki_sugi(x, today):
+    """12/25 「2026年12月上旬」の店が、時期が過ぎても「予定」のままだった → 時期の終わりを過ぎたか"""
+    m = re.search(r"(?:(\d{4})年)?(\d{1,2})月(上旬|中旬|下旬)?", x.get("fuzzy") or "")
+    if not m: return False
+    y, mo = int(m.group(1) or x["d"][:4]), int(m.group(2))
+    return today > f"{y}-{mo:02d}-{ {'上旬': 10, '中旬': 20}.get(m.group(3), 31):02d}"
+
+
 def _kw(x):
     """list.js と同じ：「これから」でも開く日（id の頭8けた）が日本時間のきょうより前なら「開いた」。日が未発表の店はそのまま"""
     import datetime as _d
@@ -354,8 +362,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         if it['id'][:8] != d.strftime('%Y%m%d'): it['dd'] = d.strftime('%Y%m%d')  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
         # 11/23 夜の見回り：日がまだ発表されていない店（fuzzy＝「2027年3月」）が日付の欄で 3/1 になっていた → 「3月予定（日は未発表）」と書く。期間限定の終わりも「〜12/13」の形に
         if x.get("fuzzy"):
-            fz = x["fuzzy"]; it["d"] = re.sub(r"^\d{4}年", "", fz) + "予定（日は未発表）・" + lab; it["big"] = ""
-            it["rows"] = [r for r in [["日", fz + "予定（日はまだ発表されていません）"], ["場所", x.get("pl") or x["p"]], ["時間", x.get("tm") or ""]] if r[1]]
+            fz = x["fuzzy"]; _sg = jiki_sugi(x, TD); it["d"] = re.sub(r"^\d{4}年", "", fz) + ("の予定だった店（開いた日は未発表）・" if _sg else "予定（日は未発表）・") + lab; it["big"] = ""
+            it["rows"] = [r for r in [["日", fz + ("の予定でした（開いた日は発表されていません）" if _sg else "予定（日はまだ発表されていません）")], ["場所", x.get("pl") or x["p"]], ["時間", x.get("tm") or ""]] if r[1]]
         elif x.get("end"):
             _e = datetime.date.fromisoformat(x["end"]); it["rows"][0][1] = it["rows"][0][1].replace("〜" + x["end"], f"〜{_e.month}月{_e.day}日")
         if v: it.update({'im': v['img'], 'cr': v['cr'], 'cu': v.get('page', '')})
