@@ -7,7 +7,7 @@ import datetime as dt, json, re, subprocess, sys, urllib.request, collections, o
 H = {"kansai": "https://kansai.townnote.app", "kanto": "https://kanto.townnote.app"}
 UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 # 片方だけでよい物（理由つき）。足す時は理由を書く
-ONLY_OK = {"ebisu": "十日えびすは関西の行事（12/25）", "tokubetsu": "冬の特別公開は京の冬の旅など関西だけ（12/25）", "gyosha": "関西だけの業者の窓口（11/23 決め）", "ranking": "駅の乗降の数字は関西だけ（関東は国の駅の数字が無い）",
+ONLY_OK = {"kaiten/kouji": "あの工事、何ができる？は関西で先に始めた（12/25・効いたら関東へ）", "ebisu": "十日えびすは関西の行事（12/25）", "tokubetsu": "冬の特別公開は京の冬の旅など関西だけ（12/25）", "gyosha": "関西だけの業者の窓口（11/23 決め）", "ranking": "駅の乗降の数字は関西だけ（関東は国の駅の数字が無い）",
            "okaimono": "おかいものは関東が作り、関西からはリンク", "cake": "クリスマスケーキは、予約の締め切りが過ぎて載せる店が無くなった方から先にサイトマップを外れる（12/24）",
            "furusato": "ふるさと納税は関東が作り、関西からはリンク",
            "tanka": "おかいもの（関東）", "nesage": "おかいもの（関東）", "kaimawari": "両方にある（関西は shin/）", "privacy": "",
