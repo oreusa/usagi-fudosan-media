@@ -188,6 +188,13 @@ def std(seg, rv, ac):
     return rows, rest
 
 
+def gyou(k, v):
+    """時間・車の長い欄は、文ごと（大晦日・元日・2日…）に行を分ける。1つの段落に続けると何日が何時までか読めなかった（12/25 北野天満宮）"""
+    if k not in ("時間", "駐車場", "車・混雑", "福袋", "元日・1/2", "人数・料金", "料金"): return E(v)
+    x = [t for t in re.split(r"(?<=。)(?![^（]*）)", v) if t.strip()]
+    return "<br>".join(E(t.rstrip("。")) for t in x) if len(x) > 1 else E(v)
+
+
 def lead(seg, h1, pf, rows):
     """表の言い写しにしない：短く切った値だけを、読める順に。同じ中身は2回言わない"""
     d = dict(rows)
@@ -290,7 +297,7 @@ def fix(frag, seg, h1, pf, path):
         if len(sh) % 2: lo = [sh.pop()] + lo  # 2列がそろうように
         big = '<!--kt-->'
         if sh: big += '<div class="big">' + "".join(f'<div><span>{E(k)}</span><b style="font-size:17px">{E(v)}</b></div>' for k, v in sh) + "</div>"
-        if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in lo) + "</div>"
+        if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{gyou(k, v)}</b></div>' for k, v in lo) + "</div>"
         if na: big += f'<p class="dnote dnbx">公式の案内で確かめてほしい所：{"・".join(E(k) for k in na)}</p>'
         big += "<!--/kt-->"
     else:
