@@ -297,6 +297,13 @@ def christmas(path, region, today=None):
     return its
 
 
+def toshi_itsu(tm):
+    """12/31の時間 →「12/31の昼」「12/31の夜」「12/31〜元日」。昼の11時につく鐘まで「夜」「〜元日」と出ていた（12/25）"""
+    h = [int(x) for x in re.findall(r"(?<![\d:])(\d{1,2}):\d\d", tm)]
+    if re.search(r"翌|1/1|元日|三が日|年明け", tm): return "12/31〜元日"
+    return "12/31の昼" if h and 5 <= min(h) and max(h) <= 18 else "12/31の夜"
+
+
 def toshikoshi(path, region, today=None):
     """列：地域・都府県・名前・場所・12/31の時間・人数と料金・2026年か例年か・公式URL。1/2になったら全部消す"""
     today = today or datetime.date.today(); its = []
@@ -309,7 +316,7 @@ def toshikoshi(path, region, today=None):
         us = urls.split(); rei = "2026" not in yr
         it = {"t": n, "p": _pf(pf), "a": pf, "v": place, "k": "toshi", "u": us[0] if us else "", "ub": "公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
               "rows": [["12/31の時間", clean(tm)], ["人数・料金", clean(ppl)], ["案内", "例年の案内（2026年の案内が出たら書き換えます）" if rei else "2026年の案内"]],
-              "bg": "例年の案内" if rei else "2026年の案内", "bgc": "off" if rei else "", "d": "12/31〜元日", "e": end, "mq": f"{place or n} {pf}"}
+              "bg": "例年の案内" if rei else "2026年の案内", "bgc": "off" if rei else "", "d": toshi_itsu(clean(tm)), "e": end, "mq": f"{place or n} {pf}"}
         it["hk"] = clean(tm) if clean(tm) != "公式で確認" else clean(ppl)
         if any(x.get("id") == it.get("id") and x.get("p") == it.get("p") for x in its): continue  # 12/6 同じ催しの2行目は出さない
         its.append(it)
@@ -422,7 +429,7 @@ def pages2(region, site, cpath, tpath):
         out.append(("toshikoshi", "/toshikoshi", f"{region}の除夜の鐘・年越しカウントダウン2026-2027｜12/31の時間・人数・料金（{len(t)}か所）｜{site}",
                     f"{region}の除夜の鐘と年越しカウントダウン{len(t)}か所の、大晦日の時間・つける人数や料金を、各寺社・主催の公式ページからまとめました。",
                     {"h1": f"{region}の除夜の鐘・年越し", "sub": f"2026-2027・大晦日・{len(t)}か所", "dl": f"2026年の案内が出た所 <b>{n26}</b>か所",
-                     "K": {"toshi": ["年越し", "#3B4B7A"]}, "cnt": "か所", "unit": "か所", "view": "list",
+                     "K": {"toshi": ["年越し", "#3B4B7A"]}, "cnt": "か所", "unit": "年越し", "view": "list",
                      "note": "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。"}, t))
     k = kawaru(os.path.join(os.path.dirname(tpath), "kawaru.tsv"), region)
     if len(k) >= 5:

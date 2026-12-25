@@ -137,6 +137,8 @@ def std(seg, rv, ac):
         if known(p) and not known(ac.get("駐車場")): ac = dict(ac, 駐車場=p); used.add("車・混雑")
     elif seg == "toshikoshi":
         jikan = take("12/31の時間"); itsu = "大晦日（12/31）の夜"
+        _h = [int(x) for x in re.findall(r"(?<![\d:])(\d{1,2}):\d\d", jikan or "")]
+        if _h and max(_h) <= 18 and not re.search(r"翌|1/1|元日", jikan): itsu = "大晦日（12/31）の昼"
         nr = rv.get("人数・料金", "")
         ryo = clause(nr, r"円|無料|自由|志納") ; yoyaku = clause(nr, r"予約|整理券|申込|申し込み|先着|抽選")
         if ryo or yoyaku: used.add("人数・料金")
