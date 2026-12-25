@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-25 11:18 JST・3447件・HPの全ページ）
+# リンクの確かめ（2026-12-25 11:29 JST・3456件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／5・紅葉 8／1・イルミ 110／7・初もうで 40／1・おでかけ 1627／7・ほか 814／31
+種類ごと（見た数／開けない数）：不動産 848／5・紅葉 8／1・イルミ 110／6・初もうで 40／1・おでかけ 1627／7・ほか 823／31
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -11,16 +11,16 @@
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
+- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
-- ✗ [ほか] 楽天で見る ↗（links/kaiten/20261113-6f74a1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
-- ✗ [ほか] 楽天で見る ↗（links/kaiten/20261118-b06d7c.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] 楽天で見る ↗（links/kaiten/20261128-e25fcd.html）TimeoutError https://search.rakuten.co.jp/search/mall/Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
 - ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261204-9d031f.html）404 https://www.gfo-sc.jp/shop-open/?page=1
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
@@ -42,7 +42,6 @@
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
 - ✗ [ほか] 町の公式の案内を見る ↗（links/shin/nenmatsu/7d76dd.html）404 https://www.town.kamigori.hyogo.jp/importantnewslist/7924.html
-- ✗ [イルミ] 京都るり渓温泉 シナスタジアヒルズ（links/illumination-kyoto.html）URLError https://www.synesthesia-hills.jp/
 - ✗ [イルミ] 大阪梅田ツインタワーズ・ノース クリスマスイルミネーション（links/illumination-muryo.html）URLError https://www.hhp.co.jp/
 - ✗ [イルミ] HERBIS CHRISTMAS（links/illumination-muryo.html）URLError https://www.herbis.jp/
 - ✗ [イルミ] UMEDA MEETS HEART（links/illumination-muryo.html）URLError https://umedameetsheart.com/
