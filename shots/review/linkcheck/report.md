@@ -2,15 +2,15 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 31311 |
-| 🔗 Unique      | 5741  |
-| ✅ Successful  | 6937  |
-| ⏳ Timeouts    | 10    |
-| 🔀 Redirected  | 1245  |
-| 👻 Excluded    | 23600 |
+| 🔍 Total       | 34375 |
+| 🔗 Unique      | 6183  |
+| ✅ Successful  | 7554  |
+| ⏳ Timeouts    | 9     |
+| 🔀 Redirected  | 1285  |
+| 👻 Excluded    | 26038 |
 | ❓ Unknown     | 0     |
 | 🚫 Errors      | 10    |
-| ⛔ Unsupported | 754   |
+| ⛔ Unsupported | 764   |
 
 ## Errors per input
 
@@ -30,8 +30,8 @@
 
 ### Errors in links/kaiten/20270101-09eaf5.html
 
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1336) | Rejected status code: 405 Method Not Allowed
-* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1523) | Rejected status code: 405 Method Not Allowed
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1648) | Rejected status code: 405 Method Not Allowed
+* [405] <https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355> (at 67:1835) | Rejected status code: 405 Method Not Allowed
 
 ### Errors in links/o/2485277c.html
 
@@ -43,17 +43,13 @@
 
 ### Errors in links/o/d3c4a478.html
 
-* [ERROR] <https://umedameetsheart.com/> (at 56:52001) | Connection failed. Check network connectivity and firewall settings
+* [ERROR] <https://umedameetsheart.com/> (at 56:52002) | Connection failed. Check network connectivity and firewall settings
 
 ## Timeouts per input
 
-### Timeouts in links/o/013e2921.html
-
-* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H008> (at 56:52301) | Request timed out
-
 ### Timeouts in links/o/2de3620a.html
 
-* [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51559) | Request timed out
+* [TIMEOUT] <https://katsuo-ji-temple.or.jp/autumn/> (at 56:51560) | Request timed out
 
 ### Timeouts in links/o/45a97cd8.html
 
@@ -61,7 +57,7 @@
 
 ### Timeouts in links/o/48f790f5.html
 
-* [TIMEOUT] <https://www.hepfive.jp/> (at 56:51975) | Request timed out
+* [TIMEOUT] <https://www.hepfive.jp/> (at 56:51976) | Request timed out
 
 ### Timeouts in links/o/6cfe88ea.html
 
@@ -71,6 +67,10 @@
 
 * [TIMEOUT] <https://osakastationcity-nazo.com/> (at 55:52014) | Request timed out
 
+### Timeouts in links/o/9e3a4f74.html
+
+* [TIMEOUT] <https://www.matsunoo.or.jp/2026/12/01/%e5%8f%a4%e7%a5%9e%e6%9c%ad%e7%84%bc%e7%b4%8d%e7%a5%ad%e3%83%bb%e7%af%80%e5%88%86%e7%a5%ad-%e3%81%8a%e7%84%9a%e3%81%8d%e4%b8%8a%e3%81%92%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/> (at 56:47539) | Request timed out
+
 ### Timeouts in links/o/b30179c7.html
 
 * [TIMEOUT] <https://hogonin.jp/> (at 55:47987) | Request timed out
@@ -79,12 +79,8 @@
 
 * [TIMEOUT] <https://www.herbis.jp/> (at 56:51718) | Request timed out
 
-### Timeouts in links/o/fb1309ac.html
-
-* [TIMEOUT] <https://www.hitohaku.jp/musepub/seminar/?id=2026H007> (at 56:52437) | Request timed out
-
 ### Timeouts in links/o/ffe5d747.html
 
-* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:48007) | Request timed out
+* [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:48010) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51475667937?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51695423213?check_suite_focus=true)
