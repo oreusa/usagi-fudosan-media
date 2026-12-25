@@ -15,7 +15,8 @@ for site, host in SITES:
     row = {"day": day, "site": site, "n": 0, "code": None}
     try:
         # 12/17 毎日 800〜1,000件（薄いページも全部・lastmod が毎日きょう）を送っていた → Google に出すのと同じ厚いページだけ（sitemap-main.xml）
-        req = urllib.request.Request(f"https://{host}/sitemap-main.xml", headers={"User-Agent": "Mozilla/5.0"})
+        # 12/25 Google に見せるページを絞ったので（google_shiboru.py）、Bing・Yahoo へは全部入りの一覧から、きょう中身が変わった物だけを知らせる
+        req = urllib.request.Request(f"https://{host}/sitemap-all.xml", headers={"User-Agent": "Mozilla/5.0"})
         xml = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
         ent = re.findall(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml)
         first = not any(r.get("site") == site and r.get("code") in (200, 202) and r.get("n", 0) > 50 for r in st["rows"])
