@@ -388,7 +388,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     URL['kaiten'] = '/kaiten'
     write('kaiten', f'関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOTE', c,
           {'items': kt, 'icons': icons, 'page': {'h1': '関西の開店・閉店', 'sub': '新しいお店・閉まるお店を、公式の発表で', 'view': 'list', 'K': gk, 'fav': 1, 'id': 'kaiten',
-                                                 'dl': f'毎日更新・<b>{len(kt)}</b>件', 'tabs': [['soon', f'これから {cn["soon"]}', 'w', 'soon'], ['done', f'開いた {cn["done"]}', 'w', 'done'], ['close', f'閉まる {cn["close"]}', 'w', 'close']]}}, js='list')
+                                                 'dl': f'毎日更新・<b>{len(kt)}</b>件', 'tabs': [['soon', f'これから {cn["soon"]}', 'w', 'soon'], ['done', f'開いた {cn["done"]}', 'w', 'done'], ['close', f'閉まる {cn["close"]}', 'w', 'close']],
+                                                 'also': [['あの工事、何ができる？', '/kaiten/kouji']]}}, js='list')
 
     # 12/5 今週オープンのお店（きょうから7日・週ごとの1ページ）：「今週 オープン 大阪」で探す人へ。3店より少ない週は作らない
     try:
