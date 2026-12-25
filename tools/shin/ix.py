@@ -455,11 +455,19 @@ def answers(items, td, ok=None, n=5):
     def rank(L):
         # 人気（vb）→ 写真がある（大きな催し）→ 時間が分かる。子ども教室など小さな催しが上に来ないように
         return sorted(L, key=lambda x: (-(x.get("vb") or 0) // 6, 0 if x.get("im") else 1, 0 if x.get("k") in ("light", "fes", "xmas", "art", "spot", "play", "shop") else 1, 0 if __import__("re").search(r"\d:\d\d", str(x.get("h") or "")) else 1, x["e"]))
-    td_, seen, pp = [], set(), {}
-    for x in rank([x for x in (items or []) if x.get("t") and x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False]):
-        if x["t"] in seen or pp.get(x.get("p"), 0) >= 1: continue  # 府県・都県がかたよらないように1つずつ
-        seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; td_.append(row(x))
-        if len(td_) >= n: break
+    def hi(day):
+        """その日に行ける所：カード n 枚と、全部の数"""
+        L = [x for x in (items or []) if x.get("s", "9") <= day <= x.get("e", "") and ok(x, day) is not False]
+        out, seen, pp = [], set(), {}
+        for x in rank([x for x in L if x.get("t")]):
+            if x["t"] in seen or pp.get(x.get("p"), 0) >= 1: continue  # 府県・都県がかたよらないように1つずつ
+            seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; out.append(row(x))
+            if len(out) >= n: break
+        return out, len(L)
+    td_, n_td = hi(td)
+    # 12/26 作り直しは朝8時ごろ＝0時から朝まで、表紙の「今日」がきのうで終わった催しのままだった → あしたの分も入れておき、日付が変わったら sora.js が入れ替える
+    tm = (t0 + _d.timedelta(days=1)).isoformat()
+    tm_, n_tm = hi(tm)
     we, seen, pp = [], set(), {}
     for x in rank([x for x in (items or []) if x.get("t") and x.get("s", "9") <= U and x.get("e", "") >= S]):
         if x["t"] in seen: continue
@@ -467,9 +475,8 @@ def answers(items, td, ok=None, n=5):
         if not ds or pp.get(x.get("p"), 0) >= 1: continue
         seen.add(x["t"]); pp[x.get("p")] = pp.get(x.get("p"), 0) + 1; we.append(row(x, "・".join(ds)))
         if len(we) >= n: break
-    n_td = sum(1 for x in (items or []) if x.get("s", "9") <= td <= x.get("e", "") and ok(x, td) is not False)
     n_we = sum(1 for x in (items or []) if any(x.get("s", "9") <= d <= x.get("e", "") and ok(x, d) is not False for d in (S, U)))  # 12/24 一覧（odekake.js の inW）と同じ：土日とも休みの催しは数えない
-    return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td}
+    return {"td": td_, "we": we, "sat": f"{sat.month}/{sat.day}", "nt": n_td, "nw": n_we, "d": td, "tm": {"d": tm, "l": tm_, "n": n_tm}}
 
 
 def _k3pr(t, y, u):
