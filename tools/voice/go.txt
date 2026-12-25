@@ -1,2 +1,3 @@
-# 12/24 8:45 mother-1226 読み直し（東京湾・900円）
-tools/voice/mother-1226.json
+# 12/25 21:50 12/29 分（大阪城イルミナージュ／よみうりランド ジュエルミネーション）
+tools/voice/illuminage-1229.json
+tools/voice/jewel-1229.json
