@@ -11267,9 +11267,9 @@
 "hatsumode": 20,
 "hatsuuri": 7,
 "jikka": 1,
-"kaiten": 653,
+"kaiten": 666,
 "nenmatsu": 10,
-"o": 836,
+"o": 835,
 "toshikoshi": 25
 },
 "pages": {
@@ -11359,7 +11359,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 364
+"n": 362
 },
 "/jikka": {
 "k": "tw",
@@ -11414,11 +11414,11 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 663
+"n": 673
 },
 "/kaiten-week": {
 "k": "items",
-"n": 26
+"n": 28
 },
 "/kawaru": {
 "k": "items",
@@ -11439,35 +11439,35 @@
 },
 "/odekake": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 346
+"n": 344
 },
 "/okaimono": {
 "at": "2026-12-25",
@@ -11569,7 +11569,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 183
+"n": 181
 },
 "/toshikoshi": {
 "k": "items",
@@ -11589,7 +11589,7 @@
 "n": 15
 }
 },
-"sitemap": 1736
+"sitemap": 1748
 },
 "関西": {
 "dirs": {
@@ -11597,7 +11597,7 @@
 "hatsumode": 30,
 "hatsuuri": 20,
 "jikka": 1,
-"kaiten": 319,
+"kaiten": 324,
 "kawaru": 3,
 "nenmatsu": 6,
 "o": 699,
@@ -11743,11 +11743,11 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 308
+"n": 309
 },
 "/kaiten-week": {
 "k": "items",
-"n": 19
+"n": 20
 },
 "/kawaru": {
 "k": "items",
@@ -11894,7 +11894,7 @@
 "n": 14
 }
 },
-"sitemap": 1270
+"sitemap": 1275
 }
 }
 }
