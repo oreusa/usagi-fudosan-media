@@ -309,7 +309,7 @@ def _kouji(has):
     return ('<div class="k3s"><div class="k3rh"><b>あの工事、何ができる？</b><a href="/kaiten/kouji">すべて</a></div><div class="k3g k3cal">'
             + "".join(f'<a href="/kaiten/kouji-{x["id"]}"><span class="k3d"><b>{int(x["d"][5:7])}月</b><small>{x["d"][:4]}年</small></span>'
                       f'<span class="k3tx"><em>{E(re.sub("^大阪市", "", x["city"]) + x["machi"])}</em><s>{E(x["mise"])}ができる予定</s></span></a>' for x in xs)
-            + '</div><p class="k3note">役所が公開している届け出の書類から</p></div>')
+            + '</div><p class="k3note">役所が公開している届け出の書類から。月は、いちばん早く開く場合です</p></div>')
 
 
 def _wk_html(wk, root):
