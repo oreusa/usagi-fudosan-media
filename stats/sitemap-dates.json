@@ -5140,8 +5140,8 @@
 "2026-12-23"
 ],
 "kaiten/20261119-658317": [
-"975289f2ae43687d",
-"2026-12-17"
+"e51d2706baf6c618",
+"2026-12-25"
 ],
 "kaiten/20261120-10aaf3": [
 "ad0552d09f5c7fa7",
@@ -6228,8 +6228,8 @@
 "2026-12-24"
 ],
 "kaiten/20261224-b0aed6": [
-"4160fd2fc2697a2f",
-"2026-12-24"
+"4281cfaa93b10a28",
+"2026-12-25"
 ],
 "kaiten/20261224-b3eb89": [
 "07b04988818fcd59",
@@ -6332,8 +6332,8 @@
 "2026-12-23"
 ],
 "kaiten/20270101-c588c5": [
-"99cb7456860813ee",
-"2026-12-24"
+"0ecf0fd30cbf21f2",
+"2026-12-25"
 ],
 "kaiten/20270101-edad36": [
 "700182507482968a",
@@ -6580,43 +6580,67 @@
 "2026-12-24"
 ],
 "kaiten/kouji": [
-"49f9b8c4c98bc1af",
+"7c02448564bb3974",
 "2026-12-25"
 ],
 "kaiten/kouji-fushimi-yokooji": [
-"710fea9ae6ecaffd",
+"35e471cb1464cc7e",
 "2026-12-25"
 ],
 "kaiten/kouji-higashiosaka-iwata-4": [
-"054253c67385d12c",
+"57a045278b079454",
 "2026-12-25"
 ],
 "kaiten/kouji-higashiyama-sanjo-keihan": [
-"78a80d39765a3ad9",
+"7a43bf47bc859084",
 "2026-12-25"
 ],
 "kaiten/kouji-hikone-kawasebaba": [
 "514a34e5911fbae3",
 "2026-12-25"
 ],
+"kaiten/kouji-ikoma-ichibu": [
+"d9c64dcb13c9026d",
+"2026-12-25"
+],
+"kaiten/kouji-kato-kaminaka": [
+"2e326d84654fdb24",
+"2026-12-25"
+],
 "kaiten/kouji-konohana-baika-3": [
-"1334d5eb7e13612f",
+"065d0f697b537d76",
+"2026-12-25"
+],
+"kaiten/kouji-miki-yokawa": [
+"2c2652257a60c363",
 "2026-12-25"
 ],
 "kaiten/kouji-neyagawa-takayanagi-7": [
-"c45ad28c444192c9",
+"b6b65b2182f01484",
 "2026-12-25"
 ],
 "kaiten/kouji-neyagawa-uzumasa-sakuragaoka": [
-"22f4890e0ee336cc",
+"38a516e60980f9cd",
+"2026-12-25"
+],
+"kaiten/kouji-nishinomiya-yamaguchi": [
+"c94d2121f77d642d",
+"2026-12-25"
+],
+"kaiten/kouji-ono-oji": [
+"b99bc58cb2106927",
 "2026-12-25"
 ],
 "kaiten/kouji-sakai-seinandai-2": [
-"bc64d10c3bca94df",
+"ffb69ecee72f5392",
 "2026-12-25"
 ],
 "kaiten/kouji-sakai-shimoda": [
-"d47de3ef17877806",
+"450d66632b2b9681",
+"2026-12-25"
+],
+"kaiten/kouji-sanda-yayoigaoka": [
+"5dd4a0c8a8ec7b53",
 "2026-12-25"
 ],
 "kaiten/kouji-shingu-kinokawa": [
@@ -6624,19 +6648,23 @@
 "2026-12-25"
 ],
 "kaiten/kouji-suita-kishibeminami-1": [
-"6400d91c0a8ac208",
+"1de148d37e3c4471",
+"2026-12-25"
+],
+"kaiten/kouji-tenri-bessho": [
+"cbed5b52d23f636b",
 "2026-12-25"
 ],
 "kaiten/kouji-yamashina-kanshuji": [
-"2eebb590439cc2a1",
+"2a0ca73a1f206ae8",
 "2026-12-25"
 ],
 "kaiten/kouji-yamashina-nishino-koyanagi": [
-"b7d053090d665ea9",
+"98b23b29d1bd47da",
 "2026-12-25"
 ],
 "kaiten/kouji-yawata-minamiyama": [
-"91a1d3d3cc94b05e",
+"a8da76a2370e4a91",
 "2026-12-25"
 ],
 "kawaru": [
@@ -8544,8 +8572,8 @@
 "2026-12-22"
 ],
 "o/396f460e": [
-"0c54655625325322",
-"2026-12-22"
+"b0821d4681ec7dd2",
+"2026-12-25"
 ],
 "o/39d8cb7d": [
 "1e21d0d92512f31c",
@@ -10448,8 +10476,8 @@
 "2026-12-24"
 ],
 "o/e48829e8": [
-"e924835404e6da90",
-"2026-12-22"
+"a24aa07a848acbab",
+"2026-12-25"
 ],
 "o/e49fccae": [
 "2766617a63c0a427",
