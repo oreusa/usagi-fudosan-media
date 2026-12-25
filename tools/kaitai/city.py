@@ -13,7 +13,7 @@ BASE = "https://kansai.townnote.app/"
 E = html.escape
 # 市：(ローマ字, 府県, 上限の万円（表を出さない市は None）, 割合（定額・上限だけの市は None）)
 CITY = {
-    "丹波市": ("tamba", "兵庫県", 160, "4/5"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", None, None), "四條畷市": ("shijonawate", "大阪府", None, None), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
+    "丹波市": ("tamba", "兵庫県", 160, "4/5"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", 60, None), "四條畷市": ("shijonawate", "大阪府", 60, "23/100"), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
    
     "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 50, "4/5"), "神戸市": ("kobe", "兵庫県", None, None),
     "奈良市": ("nara", "奈良県", 30, "1/2"), "姫路市": ("himeji", "兵庫県", 50, "1/3"), "尼崎市": ("amagasaki", "兵庫県", 50, "2/3"),
@@ -32,7 +32,7 @@ EXTRA = {"東大阪市": ("上限は1棟50万円。世帯の月収（計算後�
 def load():
     t = open(os.path.join(ROOT, "tools", "fudosan_list", "towns.py"), encoding="utf-8").read()
     a = t.index("J_CITY = ["); J = ast.literal_eval(t[a + 9:t.index("\n]\n", a) + 2])
-    ns = {}; exec(re.search(r"^J_DATE = .*$", t, re.M).group(0), ns)
+    ns = {}; exec("\n".join(re.findall(r"^J_DATE(?: = |\.update).*$", t, re.M)), ns)  # 12/25 後で足した日付の行も読む（11月の日付のまま出ていた）
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen  # 12/17 締め切り後は受付終了
     return kigen.fix_j(J), ns["J_DATE"]
 
@@ -234,9 +234,9 @@ def main():
     assert not miss, f"CITY に無い市: {miss}"
     for c, rows in J:
         if c in have:
-            open(os.path.join(ROOT, "links", f"kaitai-{CITY[c][0]}.html"), "w", encoding="utf-8").write(page(base, c, rows, J_DATE.get(c, "2026年11月10日"), have))
+            open(os.path.join(ROOT, "links", f"kaitai-{CITY[c][0]}.html"), "w", encoding="utf-8").write(page(base, c, rows, J_DATE.get(c, "2026年11月10日"), have).replace("23/100", "23%"))
     rk, n, top = ranking(base, have, J, J_DATE)
-    open(os.path.join(ROOT, "links", "kaitai-ranking.html"), "w", encoding="utf-8").write(rk)
+    open(os.path.join(ROOT, "links", "kaitai-ranking.html"), "w", encoding="utf-8").write(rk.replace("23/100", "23%"))
     # /kaitai の「解体の補助がある市」に、市ごとのページへの道を足す
     # 11/29 両方くらべ：<style> を足すと作り直しの道によって style の数が関東と変わる→形は字の中に書く
     A = 'font-size:13px;padding:7px 12px;border:1px solid #D9D2CB;border-radius:99px;background:#fff;color:inherit;text-decoration:none'

@@ -24,7 +24,7 @@ import ast as _ast
 _t = open(os.path.join(ROOT, "tools", "fudosan_list", "towns.py"), encoding="utf-8").read()
 _a = _t.index("J_CITY = ["); J_CITY = _ast.literal_eval(_t[_a + 9:_t.index("\n]\n", _a) + 2])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import kigen as _kigen; J_CITY = _kigen.fix_j(J_CITY)  # 12/17 締め切り後は受付終了
-_ns = {}; exec(re.search(r"^J_DATE = .*$", _t, re.M).group(0), _ns); J_DATE = _ns["J_DATE"]
+_ns = {}; exec("\n".join(re.findall(r"^J_DATE(?: = |\.update).*$", _t, re.M)), _ns); J_DATE = _ns["J_DATE"]
 _hj = [(c, h, tx, st, u) for c, rows in J_CITY for h, tx, st, u in rows if "解体" in h]
 # 11/15 同じ市に制度が2つある時は、見出しに制度の名前を足す（重なって見えないように）
 _hn = {}

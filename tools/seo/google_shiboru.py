@@ -13,7 +13,7 @@ OFF = False
 META = '<meta name="googlebot" content="noindex,follow" data-shiboru="1">'
 HIKUI = {"kaiten": 800}  # 開店の1店だけは、前に検索から来た人がいちばん多かったので少し低くする
 HIKUI_1KEN = 900
-KATA = re.compile(r"uru-eki-|kaitai-(?!ranking)|koyo")  # 市や駅の名前と数字だけが違う型・終わった紅葉
+KATA = re.compile(r"uru-eki-|koyo")  # 駅の名前と数字だけが違う型・終わった紅葉（市の解体補助は残す：11月に申し込みを開いた本物の人は、この市のページから来ていた）
 
 root, host = sys.argv[1], sys.argv[2]
 
