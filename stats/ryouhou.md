@@ -1,9 +1,7 @@
-# 関西と関東の並べ（2026-12-26 17:23UTC）
+# 関西と関東の並べ（2026-12-26 18:16UTC）
 
 
-**違い 2 件**
-- × 「illumination」のページ：1件へのリンク 関西 75／関東 152
-- × 「固定 /illumination」のページ：1件へのリンク 関西 75／関東 152
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -82,7 +80,7 @@
 - hina：同じ
 - ichigo：同じ
 - ikura：同じ
-- × illumination：1件へのリンク 関西 75／関東 152（例 https://kansai.townnote.app/illumination ／ https://kanto.townnote.app/illumination）
+- illumination：同じ（量だけ違う：1件へのリンク 関西 75／関東 152（12/26 12/25で終わる所が多く、残る数が違う（関西 75・関東 152＝1か所に1リンク）。カードの作りは同じ））
 - illumination-*：同じ
 - ima：同じ
 - jikka：同じ
@@ -120,7 +118,7 @@
 - 固定 /odekake：同じ
 - 固定 /kaiten：同じ
 - 固定 /koyo：同じ
-- × 固定 /illumination：1件へのリンク 関西 75／関東 152（例 https://kansai.townnote.app/illumination ／ https://kanto.townnote.app/illumination）
+- 固定 /illumination：同じ（量だけ違う：1件へのリンク 関西 75／関東 152（12/26 12/25で終わる所が多く、残る数が違う（関西 75・関東 152＝1か所に1リンク）。カードの作りは同じ））
 - 固定 /jikka：同じ
 - 固定 /kaitai：同じ
 - 固定 /moushikomi：同じ
