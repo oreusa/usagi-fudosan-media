@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/24）",
    "num": 45,
-   "line": "1日43人（7日で 315）",
+   "line": "1日43人（7日で 316）",
    "note": ""
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "ほか（www.facebook.com） 95・直接・アプリ 82・ほか（m.facebook.com） 46・Bing 26・X 25・Threads 21・ほか（lm.facebook.com） 7・Yahoo 6",
+   "num": "ほか（www.facebook.com） 95・直接・アプリ 83・ほか（m.facebook.com） 46・Bing 26・X 25・Threads 21・ほか（lm.facebook.com） 7・Yahoo 6",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "当たり",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 9371・OAI-SearchBot 1430・crawler 27・bingbot 20・ExaSearchBot 5・Reflectionbot 4",
+   "num": "HeadlessChrome 9373・OAI-SearchBot 1430・crawler 27・bingbot 20・ExaSearchBot 5・Reflectionbot 4",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -242,11 +242,11 @@
   {
    "id": "room",
    "name": "楽天ROOM",
-   "num": "フォロワー 281（7日で +14）・載っている商品 1955（きのうから +38）・楽天の成果 7日 0件",
+   "num": "フォロワー 282（7日で +15）・載っている商品 1955（きのうから +38）・楽天の成果 7日 0件",
    "line": "商品が1日10件ふえる・フォロワー 週+10・週に1つ売れる",
    "ans": "当たり",
    "why": "台本を出しても、載っていなければ0。載っても、見る人（フォロワー）が増えなければ売れない",
-   "val": 281
+   "val": 282
   },
   {
    "id": "michi",
@@ -2884,7 +2884,7 @@
    ],
    [
     "2026-12-25",
-    281
+    282
    ]
   ],
   "search-kansai": [
@@ -5545,6 +5545,10 @@
    [
     "2026-12-25",
     315
+   ],
+   [
+    "2026-12-25",
+    316
    ]
   ],
   "idx": [
@@ -7523,6 +7527,10 @@
    [
     "2026-12-25",
     1
+   ],
+   [
+    "2026-12-25",
+    3
    ],
    [
     "2026-12-25",
