@@ -206,6 +206,7 @@ _byid = {sp["id"]: sp for sp in spots}
 def _fresh(t):
     """11/27 夜の見回り：残した「終わりました」のページの「ほかのおでかけ」が、作った日の日程のままだった（コナンの延長が11/29のまま）
     → 毎回、今の日程に書き直す。もう一覧に無い催しのリンクは外す"""
+    if 'data-ended=' in t: t = re.sub(r'<a [^>]*href="https://calendar\.google\.com/[^"]*"[^>]*>[^<]*</a>', '', t)  # 12/26 終わった催しに「12/25までをカレンダーに入れる」が残っていた
     def f(m):
         o = _byid.get(m.group(1))
         if not o: return ""
