@@ -582,7 +582,7 @@ def details(name, items, region, site, machi=None, today=None):
         sibs = sibs[:8]
         if sibs:
             html_ += (f'<section class="dsec"><h2>{_e(it["p"])}のほかの{_e({"nenmatsu": "市区", "hatsumode": "初詣", "kawaru": "変わる予定"}.get(name, LBL.split("・")[0]))}</h2><div class="drel">'
-                      + "".join(f'<a href="{x["sp"]}" data-k="1件｜同じ府県">{_e(x["t"])}<small>{_e(re.sub(r"[、。・／（(][^、。・／（(]*$", "", x.get("hk", "")[:40]) if len(x.get("hk", "")) > 40 else x.get("hk", ""))}</small></a>' for x in sibs) + "</div></section>")
+                      + "".join(f'<a href="{x["sp"]}" data-k="1件｜同じ府県">{_e(x["t"])}<small>{_e(re.sub(r"（[^）]*$|[、。・／]+$", "", re.sub(r"[、。・／（(][^、。・／（(]*$", "", x.get("hk", "")[:40])) if len(x.get("hk", "")) > 40 else x.get("hk", ""))}</small></a>' for x in sibs) + "</div></section>")
         rel = [(f"{region}の{LBL}（一覧）", f"/{name}")]
         if mk: rel.append((f"{mk}の家と土地の相場", machi[mk]))
         html_ += ('<section class="dsec"><h2>あわせて見る</h2><div class="drel">'
