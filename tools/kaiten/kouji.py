@@ -121,7 +121,7 @@ def pages(today, spd, esc, base, icons, machi_nums):
         # 街の人は番地より駅の名前で探す → 近い駅（ekin）がある所は、題と書き出しに駅の名前を入れる
         if x.get("ekin"): title = f"{x['ekin']}の近くの工事、何ができる？｜{b}に{x['mise']}・{itu}"
         else: title = f"{b}の工事、何ができる？｜{x['mise']}が{itu}に{'開店' if hy and not kou else '開く予定'}"
-        lead = f"{b}には、{nani}ができる予定です。" + (f"開くのは、早くて{_j(d)}（{W[d.weekday()]}）。{x['yaku']}が公開している書類で分かりました。" if hy else f"開く日は、{x['yaku']}が公開している書類で{_j(d)}（{W[d.weekday()]}）となっています。")
+        lead = f"{b}には、{nani}ができる予定です。" + (f"{x['yaku']}への届け出では、早くて{_j(d)}（{W[d.weekday()]}）。" if hy else f"開く日は、{x['yaku']}が公開している書類で{_j(d)}（{W[d.weekday()]}）となっています。")
         if kou: lead = f"{b}には、{nani}ができます。{kou['k']}が「{kou['t']}に開業」と発表しています。広さや駐車場は、{x['yaku']}が公開している書類で分かりました。"
         elif today > d: lead = f"{b}には、{nani}ができる予定です。{x['yaku']}が公開している書類の予定日（{_j(d)}）は過ぎました。開いたかどうかは、店の公式ページでご確認ください。"
         if x.get("ekin"): lead = f"{x['ekin']}の近く、" + lead
