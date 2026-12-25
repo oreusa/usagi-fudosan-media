@@ -93,7 +93,7 @@ def _when(x):
         return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{x["mise"]}が開く予定</small></b>'
                 '<span class="cd" id="cd" style="display:none"></span></div>')
     d = _d(x["d"])
-    return (f'<div class="sp-when" data-d="{x["d"]}" data-k="open"><b>{d.month}/{d.day}<small>（{W[d.weekday()]}）{"より後に、" + x["mise"] + "が開く予定" if haya(x) else x["mise"] + "が開く予定"}</small></b>'
+    return (f'<div class="sp-when" data-d="{x["d"]}" data-k="open"><b>{d.month}/{d.day}<small>（{W[d.weekday()]}）{"以降に、" + x["mise"] + "が開く予定" if haya(x) else x["mise"] + "が開く予定"}</small></b>'
             f'<span class="cd" id="cd"{" style=display:none" if haya(x) else ""}></span></div>')
 
 
