@@ -118,7 +118,9 @@
 "tried": "2026-12-22"
 },
 "https://burari-tambaji.com/event/1013": {
-"err": "<urlopen error timed out>",
+"desc": "丹波篠山市・丹波市の観光の魅力を紹介する公式観光ポータルサイト",
+"img": "https://www.burari-tambaji.com/img/common/opg.png",
+"site": "ぶらり丹波路",
 "tried": "2026-12-25"
 },
 "https://camp.shosapo.jp/23455": {
@@ -4196,7 +4198,9 @@
 "tried": "2026-12-23"
 },
 "https://www.rokkosan.com/top/season_event/view/27152/": {
-"err": "<urlopen error timed out>",
+"desc": "",
+"img": "https://www.rokkosan.com/top/wp-content/uploads/sites/20/2021/03/ogp.png",
+"site": "神戸・六甲山 公式おでかけサイト |",
 "tried": "2026-12-25"
 },
 "https://www.sagawa-artmuseum.or.jp/plan/2026/10/post-183.html": {
