@@ -30,7 +30,7 @@ if not A[1] and os.path.exists("/tmp/akari/scripts/kaiten.py"):
     try: subprocess.run([sys.executable, "scripts/kaiten.py"], cwd="/tmp/akari", capture_output=True, timeout=200)
     except Exception: pass
 
-SKIP = re.compile(r"/kyu/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/")
+SKIP = re.compile(r"/_old/|/kyu/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/")
 bad = []
 for site, root in (("関西", LINKS), ("関東", SITE)):
     if not os.path.isdir(root): continue
