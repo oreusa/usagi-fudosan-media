@@ -303,7 +303,7 @@ def _kouji(has):
     if not os.path.exists(p) or not has("/kaiten/kouji"): return ""
     import datetime
     td = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
-    xs = sorted((x for x in json.load(open(p, encoding="utf-8"))["items"] if x["d"] >= td and has("/kaiten/kouji-" + x["id"])), key=lambda x: x["d"])[:4]
+    xs = sorted((x for x in json.load(open(p, encoding="utf-8"))["items"] if x["d"] >= td and not x.get("kou") and has("/kaiten/kouji-" + x["id"])), key=lambda x: x["d"])[:4]
     if not xs: return ""
     E = html.escape
     return ('<div class="k3s"><div class="k3rh"><b>あの工事、何ができる？</b><a href="/kaiten/kouji">すべて</a></div><div class="k3g k3cal">'
