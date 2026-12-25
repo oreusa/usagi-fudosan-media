@@ -45,6 +45,8 @@ naka = {u: bun(files(u)[0]) for u in urls if files(u)}
 kazu = collections.Counter(x for v in naka.values() for x in set(v))
 hazusu = set()
 for u, v in naka.items():
+    if u.startswith("kaiten/kouji"):  # 12/25 あの工事、何ができる？：役所の書類から読んだ、ほかに無い中身。何か月も先の店なので日の線にも当てない
+        continue
     if "/" in u.rstrip("/"):
         jimae = sum(len(x) for x in v if kazu[x] <= 2)
         if jimae < HIKUI.get(u.split("/")[0], HIKUI_1KEN) or not chikai(u):
