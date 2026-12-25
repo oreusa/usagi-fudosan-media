@@ -15,7 +15,12 @@
   /* 12/10 23:40 owner「データが足りない所はデータを取ろう」：どこから来た人がどのページに入ったか（入口）と、どこまで読んだか（読了）。関東も数える（クリックの形で送る） */
   if(!O&&!navigator.webdriver)try{
     if(!sessionStorage.getItem("tn_in")){sessionStorage.setItem("tn_in","1");var r2=document.referrer,h2="";try{h2=r2?new URL(r2).hostname:""}catch(e){}
-      if(h2!==location.hostname){var sr=new URLSearchParams(location.search).get("f")?"SNS":!h2?"直接":/google\./.test(h2)?"Google":/yahoo\./.test(h2)?"Yahoo":/bing\.|duckduckgo/.test(h2)?"Bing":/chatgpt|openai|perplexity|gemini/.test(h2)?"AI":/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":/instagram\./.test(h2)?"インスタ":"ほか";s("クリック：入口｜"+sr+"→"+N.slice(0,30))}}
+      if(h2!==location.hostname){var sr=new URLSearchParams(location.search).get("f")?"SNS":!h2?"直接":/google\./.test(h2)?"Google":/yahoo\./.test(h2)?"Yahoo":/bing\.|duckduckgo/.test(h2)?"Bing":/chatgpt|openai|perplexity|gemini/.test(h2)?"AI":/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":/instagram\./.test(h2)?"インスタ":"ほか";s("クリック：入口｜"+sr+"→"+N.slice(0,30));/* 12/25 いちばん多い Facebook から、どのページに着いたか */if(/facebook\./.test(h2))s("クリック：FB着いた｜"+location.pathname.slice(0,40));
+      /* 12/25 SNS から着いたのが人か自動の機械かを見分ける：アプリの中か・指でさわったか・10秒いたか（1回の訪れに1度ずつ） */
+      var sm=/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":"";
+      if(sm){s("クリック：見分け｜"+sm+"｜"+(/FBAN|FBAV|Instagram|Barcelona|Twitter/i.test(navigator.userAgent)?"アプリの中":"ブラウザ"));
+        addEventListener("pointerdown",function(e){if(e.isTrusted)s("クリック：見分け｜"+sm+"｜さわった")},{once:true,passive:true,capture:true});
+        setTimeout(function(){if(!document.hidden)s("クリック：見分け｜"+sm+"｜10秒いた")},10000)}}}
     var dp=0;addEventListener("scroll",function(){var H=document.documentElement.scrollHeight-innerHeight;if(H<200)return;var q=scrollY/H;var st=q>.9?90:q>.5?50:0;if(st>dp&&!(K&&st<90)){dp=st;s("クリック：読了"+st+"｜"+N.slice(0,36))}},{passive:true})
   }catch(e){}
   if(P==="/ikura")return;

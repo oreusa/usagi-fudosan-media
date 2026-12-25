@@ -1,17 +1,18 @@
 {
- "at": "2026-12-24T12:42:03+09:00",
+ "at": "2026-12-25T08:42:19+09:00",
  "error": [],
  "count": {
-  "scheduled": 6,
-  "sent": 26,
+  "scheduled": 8,
+  "sent": 25,
   "error": 0
  },
  "kaisu": {
   "calls": {
    "2026-12-23": 38,
-   "2026-12-24": 28
+   "2026-12-24": 28,
+   "2026-12-25": 19
   },
-  "at": "2026-12-24T18:10:36+09:00",
+  "at": "2026-12-25T16:42:41+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -23,6 +24,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 123
+  "left": 101
  }
 }

@@ -99,6 +99,7 @@ EMO = re.compile('[\U0001F000-\U0001FAFF☀-➿️⛩]+')
 ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n in [
     {'t': '開催中', 'ic': 'now', 'href': '/odekake'}, {'t': '今週末', 'ic': 'we', 'href': '/odekake?w=we'},
     {'t': 'いまから', 'ic': 'map', 'href': '/ima'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}]]
+THEMA = []  # 季節の行事ごとのまとめ（build.py が入れる）
 ALSO = [['関西のおでかけ・イベント', '/odekake'], ['関西のイルミネーション', '/illumination'], ['関西の紅葉', '/koyo'],
         ['いまから行けるおでかけ', '/ima'], ['泊まりで行くおでかけ', '/tomari'], ['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['初売り・福袋2027', '/hatsuuri']]
 
@@ -136,6 +137,16 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         page.setdefault('also', [a for a in ALSO if a[1] != cur])
         URL[name] = url
         write(name, title, c, {'items': its, 'icons': icons, 'page': page}, js='list')
+
+    # ---------- 12/25 季節の行事ごとのまとめ（tools/shin/thema.py） ----------
+    for nm_, url_, ti_, de_, pg_, its_ in THEMA:
+        ode(nm_, url_, ti_, de_, pg_, its_, url_)
+        for sm in ('sitemap.xml', 'sitemap-all.xml'):
+            _p = os.path.join(L, sm)
+            if os.path.exists(_p):
+                _x = open(_p, encoding='utf-8').read()
+                if f'{url_}<' not in _x: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', f'<url><loc>https://kansai.townnote.app{url_}</loc><lastmod>{TD}</lastmod></url>\n</urlset>', 1))
+        print('まとめ', nm_, len(its_))
 
     # ---------- 初詣 ----------
     HC = runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['chips']
@@ -322,6 +333,9 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', d)  # PR TIMES の「〇〇のプレスリリース（日時）」
         d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
         if len(d) < 20 or re.search(r'(?i)not found|404|ページが見つかりません|お探しのページ|ページは存在しません|エラーが発生|javascript|cookie|アクセスが集中|ログインしてください|ブラウザ', d): return ''  # 12/5 読み取り失敗の文は出さない
+        # 12/25 発表元が求人のページの時、「アルバイト募集システムを停止」が店の紹介に出る（関東と同じ決まり）
+        d = ''.join(z for z in re.split(r'(?<=[。！!])', d) if not re.search(r'求人|スタッフ(大)?募集|アルバイト|採用情報|一緒に働|システムメンテナンス|ご不便を?おかけ|ご迷惑を?おかけ|ご応募', z))
+        if len(d) < 20: return ''
         out = ''
         for z in re.split(r'(?<=[。！!])', d):
             if len(out) + len(z) > 110: break
@@ -377,7 +391,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     URL['kaiten'] = '/kaiten'
     write('kaiten', f'関西の開店・閉店ニュース｜新しいお店・閉まるお店を公式の発表で｜TOWN NOTE', c,
           {'items': kt, 'icons': icons, 'page': {'h1': '関西の開店・閉店', 'sub': '新しいお店・閉まるお店を、公式の発表で', 'view': 'list', 'K': gk, 'fav': 1, 'id': 'kaiten',
-                                                 'dl': f'毎日更新・<b>{len(kt)}</b>件', 'tabs': [['soon', f'これから {cn["soon"]}', 'w', 'soon'], ['done', f'開いた {cn["done"]}', 'w', 'done'], ['close', f'閉まる {cn["close"]}', 'w', 'close']]}}, js='list')
+                                                 'dl': f'毎日更新・<b>{len(kt)}</b>件', 'tabs': [['soon', f'これから {cn["soon"]}', 'w', 'soon'], ['done', f'開いた {cn["done"]}', 'w', 'done'], ['close', f'閉まる {cn["close"]}', 'w', 'close']],
+                                                 'also': [['あの工事、何ができる？', '/kaiten/kouji']]}}, js='list')
 
     # 12/5 今週オープンのお店（きょうから7日・週ごとの1ページ）：「今週 オープン 大阪」で探す人へ。3店より少ない週は作らない
     try:
@@ -509,7 +524,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         try:
             from ix import answers as _ans
             D2['ans'] = _ans(items + [x for x in il + ky if x.get('t')], TD, tobi)
-            D2['ans']['nw'] = _ans(items, TD, tobi)['nw']  # 12/24 押した先（/odekake?w=we）と同じ物だけ数える（イルミ・紅葉の表の重なりを足さない）
+            D2['ans']['nw'] = _ans(dj('odekake')['items'], TD, tobi)['nw']  # 12/24 押した先（/odekake?w=we）の一覧そのものを数える（items だけだとイルミ・紅葉が抜け、足すと重なる）
         except Exception as _e: print('ans', _e)
         # 12/6 owner「常に見てもらえるHP」→ わたしの街（トップで街を選ぶと、その街の新しい店・閉まる店・おでかけ）
         try:

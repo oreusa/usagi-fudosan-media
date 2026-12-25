@@ -107,3 +107,9 @@ _hi = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitemap_hi.py")
 if os.path.exists(_hi):
     import subprocess
     subprocess.run([sys.executable, _hi, R, HOST])
+
+# 12/25 関西だけ：Google に見せるページを濃い物だけに絞る（google_shiboru.py が同じ場所にある時だけ動く）
+_gs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_shiboru.py")
+if os.path.exists(_gs):
+    import subprocess
+    subprocess.run([sys.executable, _gs, R, HOST])

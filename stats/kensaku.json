@@ -4006,6 +4006,48 @@
    "idx": 1,
    "noidx": 109,
    "why": "2026-12-24 の検査・見本110枚"
+  },
+  {
+   "day": "2026-12-23",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api",
+   "idx": 2,
+   "noidx": 108,
+   "why": "2026-12-25 の検査・見本110枚"
+  },
+  {
+   "day": "2026-12-23",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 1,
+   "pos": 1.0,
+   "words": [],
+   "pages": [
+    {
+     "u": "https://kanto.townnote.app/machi/saitama-22",
+     "c": 0,
+     "i": 1
+    },
+    {
+     "u": "https://kanto.townnote.app/machi/saitama-66",
+     "c": 0,
+     "i": 1
+    },
+    {
+     "u": "https://kanto.townnote.app/machi/tochigi-25",
+     "c": 0,
+     "i": 1
+    }
+   ],
+   "src": "api",
+   "idx": 1,
+   "noidx": 109,
+   "why": "2026-12-24 の検査・見本110枚"
   }
  ]
 }

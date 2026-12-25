@@ -43,10 +43,16 @@ def cl(v):
 def known(v): return bool(v) and NA not in v[:6] and v not in ("不明", "-", "—")
 
 
+YOYAKU = r"予約|整理券|申込|申し込み|抽選(?!会|券)"  # 12/24 変さがし：買った人が当日に引く「大抽選会」を「予約はいる？」の答えにしていた
+
+
 def clause(v, pat):
     """v の中で pat を含む区切り（、。・/）を1つ返す"""
     for c in re.split(r"[、。；;]|(?<!\d)/|/(?!\d)", v or ""):  # 12/15 変さがし：「正月（1/1〜1/7）」が「正月（1」で切れていた＝日付の / では切らない
-        if re.search(pat, c): return c.strip()
+        if re.search(pat, c):
+            c = c.strip()
+            i, z = c.rfind("（"), c.rfind("）")
+            return c[:i].rstrip() if i > z and i > 0 and re.search(pat, c[:i]) else c  # 12/24 変さがし：「大抽選会（…抽選券1枚」＝（）の中の「。」で切れて、閉じるかっこが無い → （の前まで
     return ""
 
 
@@ -131,6 +137,8 @@ def std(seg, rv, ac):
         if known(p) and not known(ac.get("駐車場")): ac = dict(ac, 駐車場=p); used.add("車・混雑")
     elif seg == "toshikoshi":
         jikan = take("12/31の時間"); itsu = "大晦日（12/31）の夜"
+        _h = [int(x) for x in re.findall(r"(?<![\d:])(\d{1,2}):\d\d", jikan or "")]
+        if _h and max(_h) <= 18 and not re.search(r"翌|1/1|元日", jikan): itsu = "大晦日（12/31）の昼"
         nr = rv.get("人数・料金", "")
         ryo = clause(nr, r"円|無料|自由|志納") ; yoyaku = clause(nr, r"予約|整理券|申込|申し込み|先着|抽選")
         if ryo or yoyaku: used.add("人数・料金")
@@ -165,9 +173,9 @@ def std(seg, rv, ac):
             elif re.match(r"\s*(?:元日|元旦|1/1)(?:〜(?:1/)?[23])?[\s：:は]*(?:\d{1,2}:\d\d|通常営業|営業)", g12) and not re.match(r"[^、。]*休", g12): itsu = "元日（1/1）から営業"
             else: itsu = nenshi(g12) or itsu  # 12/22 上の形に当てはまらず「いつ・時間は公式で確かめて」と出ていた約400ページ
             if itsu != h: jikan = g12; used.add("元日・1/2")
-        yoyaku = clause(ryo, r"予約|抽選|整理券|申込")
+        yoyaku = clause(ryo, YOYAKU)
     if not yoyaku:
-        y = clause(allv, r"予約|整理券|申込|申し込み|抽選")
+        y = clause(allv, YOYAKU)
         yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
     if seg == "hatsuuri" and yoyaku and ryo and yoyaku in ryo: yoyaku = ""  # 12/18 手本 recheck6：柏高島屋の予約の欄が福袋の欄と同じ文 → 福袋の欄だけに
     if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
@@ -178,6 +186,13 @@ def std(seg, rv, ac):
     rows = [("いつ", itsu), ("時間", jikan), (ryo_l, ryo), ("予約", yoyaku), ("最寄り駅", eki), ("駐車場", ac.get("駐車場", "")), ("終わる日", owari)]
     rest = [(k, v) for k, v in rv.items() if k not in used and not (k == "案内" and re.fullmatch(r"20\d\d年の案内", v))]
     return rows, rest
+
+
+def gyou(k, v):
+    """時間・車の長い欄は、文ごと（大晦日・元日・2日…）に行を分ける。1つの段落に続けると何日が何時までか読めなかった（12/25 北野天満宮）"""
+    if k not in ("時間", "駐車場", "車・混雑", "福袋", "元日・1/2", "人数・料金", "料金"): return E(v)
+    x = [t for t in re.split(r"(?<=。)(?![^（]*）)", v) if t.strip()]
+    return "<br>".join(E(t.rstrip("。")) for t in x) if len(x) > 1 else E(v)
 
 
 def lead(seg, h1, pf, rows):
@@ -282,7 +297,7 @@ def fix(frag, seg, h1, pf, path):
         if len(sh) % 2: lo = [sh.pop()] + lo  # 2列がそろうように
         big = '<!--kt-->'
         if sh: big += '<div class="big">' + "".join(f'<div><span>{E(k)}</span><b style="font-size:17px">{E(v)}</b></div>' for k, v in sh) + "</div>"
-        if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in lo) + "</div>"
+        if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{gyou(k, v)}</b></div>' for k, v in lo) + "</div>"
         if na: big += f'<p class="dnote dnbx">公式の案内で確かめてほしい所：{"・".join(E(k) for k in na)}</p>'
         big += "<!--/kt-->"
     else:

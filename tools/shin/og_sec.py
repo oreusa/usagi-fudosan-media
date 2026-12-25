@@ -21,7 +21,7 @@ def sec(path):
         return 'okaimono'
     if re.match(r'^/(fudosan|machi|ie|chika|jikka|gyosha|kaitai|ikura|kau|uru|sagasu|akiya|ranking|moushikomi|nenmatsu|soudan|satei|eki|kyoyu)', p):
         return 'ie'
-    if re.match(r'^/(odekake|o/|o$|illumination|koyo|hatsumode|christmas|ima|tomari|toshikoshi|kawaru|cake|fuyu|event|matsuri|spot)', p):
+    if re.match(r'^/(odekake|o/|o$|illumination|koyo|hatsumode|christmas|ima|tomari|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu|cake|fuyu|event|matsuri|spot)', p):
         return 'odekake'
     return 'top'
 

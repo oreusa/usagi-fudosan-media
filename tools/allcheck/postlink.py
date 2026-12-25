@@ -21,7 +21,7 @@ OK = {
     "jikka": ("/jikka/", "/machi/", "/kaitai", "/moushikomi"),  # 12/8〜 土の S1 は販売（無料で相場を聞く）
     "kaitai": ("/kaitai", "/hojo"),
     "hojo": ("/hojo", "/kaitai"),
-    "odekake": ("/koyo", "/illumination", "/hatsumode", "/odekake", "/o/", "/ima"),
+    "odekake": ("/koyo", "/illumination", "/hatsumode", "/toshikoshi", "/odekake", "/o/", "/ima"),
     "dekiru": ("/kaiten", "/odekake", "/ima", "/koyo", "/illumination", "/hatsumode", "/o/", "/machi/"),
     "nesage": ("/nesage",),
     "iedo": ("/jikka/", "/machi/", "/kaitai", "/uru", "/akiya", "/hojo", "/moushikomi"),  # 12/8〜 家の道（火・金 20:00 n9）

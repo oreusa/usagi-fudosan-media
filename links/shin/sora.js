@@ -1,4 +1,4 @@
-var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
+var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
 /* 12/1 owner「4分野ごっちゃ・初見は戻り方も分からない・死ぬほどお洒落に幻想的に」→ 見本 ?mihon=4（この端末で覚える・?mihon=0 で外す）
    4冊のノート：おでかけ＝夕焼け・家と土地＝朝の青空・おかいもの＝木もれ日・開店閉店＝藤色の黄昏。ノートごとの本物の空（雲は流れる）＋色＋「いまここ」＋下のバーに「ホーム」。
    夜は今の星空（shin.js stars）の下に、そのノートの色の大気の光をにじませるだけ。関東 akari site/shin/sora.js は写し（片方を直したら必ずもう片方へ） */
@@ -357,7 +357,9 @@ function svGet(){try{return JSON.parse(localStorage.getItem("tn_saved")||"[]")}c
 function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80)))}catch(e){}}
 function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/([\w-]+)$/.exec(p),h=D.querySelector("h1");if(!m||!h||D.querySelector(".svb"))return;
  var it={u:p,t:((h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent)||"").replace(/\s*(\d{4}\s*)?日程・場所.*$/,"").trim().slice(0,60),k:m[1]==="o"?"o":"k"};
- if(it.k==="k"){var d=/^(\d{4})(\d{2})(\d{2})/.exec(m[2]);if(d)it.s=it.e=d[1]+"-"+d[2]+"-"+d[3]}
+ /* 12/25 日が変わった店はアドレスの日付が古いまま → ページに出ている日を使う。日が未発表の店は「2027年1月下旬」のまま覚える（1日と決めつけない）・閉まる店は「閉店」 */
+ if(it.k==="k"){var w=/^kan-/.test(m[2])?null/* 館のまとめは1つの日が無い */:D.querySelector(".sp-when[data-d]"),wb=w&&w.querySelector("b"),wt=wb&&wb.firstChild?wb.firstChild.textContent.trim():"",dd=w?w.dataset.d:"";if(w&&w.dataset.k==="close")it.c=1;
+  if(/^kouji-/.test(m[2]))it.z="早くて "+(wt||"日は未発表")/* 役所の書類の「いちばん早い日」。開店日ではない */;else if(dd&&/\d\/\d/.test(wt))it.s=it.e=dd;else if(dd){it.z=wt.replace(/^\d{4}年/,"");it.e=new Date(Date.UTC(+dd.slice(0,4),+dd.slice(5,7),0)).toISOString().slice(0,10)}}
  else[].some.call(D.querySelectorAll('script[type="application/ld+json"]'),function(sc){try{var j=JSON.parse(sc.textContent),g=j["@graph"]||[j];return g.some(function(x){if(x["@type"]==="Event"&&x.startDate){it.s=x.startDate.slice(0,10);it.e=(x.endDate||x.startDate).slice(0,10);return true}})}catch(e){}});
  var b=D.createElement("button");b.type="button";b.className="svb";
  function on(){return svGet().some(function(x){return x.u===p})}
@@ -391,7 +393,7 @@ function lights(){if(!S3||K!=="top"||D.querySelector(".stl"))return;var sq=D.que
 function saved(){var M=D.querySelector(".sodr");if(!M)return;var T=new Date(),f=function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)},td=f(T),tm=f(new Date(T.getTime()+864e5));
  var L=svGet().filter(function(x){return !x.e||x.e>=td});if(!L.length)return;L.sort(function(a,b){return(a.s&&a.s>td?a.s:td).localeCompare(b.s&&b.s>td?b.s:td)||(a.e||"").localeCompare(b.e||"")});
  function md(s){return +s.slice(5,7)+"/"+(+s.slice(8,10))}
- function tag(x){if(x.k==="k")return x.s===td?["きょう開店",1]:x.s===tm?["あした開店",1]:x.s>td?[md(x.s)+" 開店",0]:["開店しました",0];
+ function tag(x){if(x.k==="k"){var kw=x.c?"閉店":"開店";return x.z?[x.z+" "+kw,0]:!x.s?["店のまとめ",0]:x.s===td?["きょう"+kw,1]:x.s===tm?["あした"+kw,1]:x.s>td?[md(x.s)+" "+kw,0]:[kw+"しました",0]}
   if(x.s&&x.s===x.e&&x.s>=td)return x.s===td?["きょうだけ",1]:x.s===tm?["あしただけ",1]:[md(x.s)+"だけ",0];if(x.s&&x.s===tm)return["あしたから",1];if(x.e===td)return["きょうまで",1];if(x.e===tm)return["あしたまで",1];if(x.s&&x.s>td)return[md(x.s)+"から",0];return[x.e?md(x.e)+"まで":"開催中",0]}
  var E=function(z){return String(z||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  var h='<div class="smh"><span class="son"><i style="--a:#E0457B"></i>SAVED</span><span class="svn">'+L.length+'件</span></div><h2 class="smn1">保存したもの</h2>'+L.slice(0,6).map(function(x){var g=tag(x);return '<a class="smr" href="'+E(x.u)+'"><span><b>'+E(x.t)+'</b><small>'+(x.k==="k"?"お店":"おでかけ")+'</small></span><em class="svt'+(g[1]?" hot":"")+'">'+g[0]+'</em></a>'}).join("")+'<p class="svp">この端末だけに残ります。前の日になると「あしたから」と出ます。</p>';
@@ -590,7 +592,9 @@ css.textContent+="\n"+[
 ].join("\n");
 /* 12/9 できあがったら1回だけ出す（shin.js の __sorv）。表紙は扉が入ってから */
 function rv(){if(K==="top"&&!D.querySelector(".sodr"))return;try{window.__sorv&&window.__sorv()}catch(e){}}
-function all(){strip();home();doors();rv();try{savebtn()}catch(e){}try{near()}catch(e){}/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
+/* 12/25 保存のボタンと「この近く」が、開くたびに出たり出なかったりした（8回に3回）：doc.js が本文を組み直す前に付けると一緒に消える → 本文ができてから（DOMContentLoaded の後）付ける */
+function sbs(){var f=function(){try{savebtn()}catch(e){}try{near()}catch(e){}},n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(D.readyState==="interactive"&&!n.domContentLoadedEventStart)D.addEventListener("DOMContentLoaded",f);else f()}
+function all(){strip();home();doors();rv();sbs();/* 中身（扉）を先に出して、空は手が空いた時に */(window.requestIdleCallback||function(f){setTimeout(f,60)})(paint,{timeout:350});var M=D.getElementById("main");if(M&&K==="top")new MutationObserver(function(){if(!D.querySelector(".sodr"))doors()}).observe(M,{childList:true})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",all);else all();
 /* 昼夜を切り替えたら描き直す */
 var NT=H.classList.contains("nt");new MutationObserver(function(){var n=H.classList.contains("nt");if(n===NT)return;NT=n;setCol();paint()}).observe(H,{attributes:true,attributeFilter:["class"]});

@@ -113,11 +113,15 @@ def POP(t):
 
 # 11/20 owner「統一されてない・整理されてない」：MENU の項目と並び順は分野ごとにここ1か所だけ（skin.js の FUD・ODE・OKA・KAI も同じ順）
 MENUS = {
-    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['ケーキ予約の締切', '/cake'], ['除夜の鐘・年越し', '/toshikoshi']],
+    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['ケーキ予約の締切', '/cake'], ['除夜の鐘・年越し', '/toshikoshi'], ['節分・豆まき', '/setsubun'], ['十日えびす', '/ebisu'], ['梅まつり', '/ume'], ['いちご狩り', '/ichigo'], ['ひなまつり', '/hina'], ['展覧会', '/tenrankai'], ['スケート・雪あそび', '/yuki'], ['バレンタイン', '/valentine'], ['冬の特別公開', '/tokubetsu']],
     'Home & Land': [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['解体の費用と補助金', '/kaitai'], ['年末年始のごみ・役所', '/nenmatsu']],
     'Shopping': [['日用品の値段くらべ', '/okaimono'], ['本当に安い？', '/nesage'], ['お得な物', '/otoku'], ['ふるさと納税', '/furusato'], ['初売り・福袋', '/hatsuuri']],
-    'New Shops': [['関西の開店・閉店', '/kaiten']],
+    'New Shops': [['関西の開店・閉店', '/kaiten'], ['あの工事、何ができる？', '/kaiten/kouji']],
 }
+# 12/25 季節の行事のページは、その季節の間だけ MENU に出す（決まりは tools/shin/thema.py の KISETSU）。ページの下の HTML の一覧には全部残す
+import thema as TM
+MENUS_ALL = dict(MENUS)
+MENUS['Odekake'] = TM.menu(MENUS['Odekake'], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
 
 def _nv_k3(data):
     """12/19 owner「月に任せる」→ 第3案の 8：表紙の section.ix.nv を「INDEX／ページ一覧」の分野ごとのガラスの札4つ（写真44px＋分野名＋›・下に丸いボタン）。
@@ -171,7 +175,7 @@ def write(name, title, cfg, data, js=None):
     # 12/11 MENU は JS が描く＝HTML に a が無く、/christmas・/toshikoshi・/present とその1件41枚が「表紙からたどれない迷子」だった（gsc/tsunagari.py）。
     # 全部の一覧への a を HTML のまま置く（一覧と同じ たたんだ形）。
     _nv = '<section class="ix nv" aria-label="ページの一覧"><details><summary>TOWN NOTE のページ一覧</summary><ul>' + ''.join(
-        f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in [['トップ', '/']] + [x[:2] for k in MENUS for x in MENUS[k]]) + '</ul></details></section>'
+        f'<li><a href="{u}">{html.escape(t)}</a></li>' for t, u in [['トップ', '/']] + [x[:2] for k in MENUS_ALL for x in MENUS_ALL[k]]) + '</ul></details></section>'
     _ix = IX(name, data, L)
     if name == 'cover': _nv = _nv_k3(data)
     page = page.replace('<div id="app"></div>', '<div id="app">' + PRE(data) + '</div>' + _ix + _nv, 1)
@@ -402,6 +406,8 @@ def odekake():
     import importlib.util as _iu
     _sp = _iu.spec_from_file_location('lists', os.path.join(R, 'tools/shin/lists.py')); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
     global LISTS; LISTS = _m
+    # 12/25 季節の行事ごとのまとめ（節分・十日えびす・梅・いちご・ひなまつり）
+    LISTS.THEMA = TM.pages('関西', 'TOWN NOTE', items, _MORET, KYO)
     _m.build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP)
 
 odekake()
@@ -624,7 +630,7 @@ try:
     _kd = os.path.join(L, 'shin', 'kaiten'); _sh2.rmtree(_kd, ignore_errors=True); os.makedirs(_kd)
     _n = 0
     for _f in sorted(os.listdir(os.path.join(L, 'kaiten'))):
-        if not re.match(r'^(?:\d{8}-[0-9a-f]+|kan-[a-z-]+)\.html$', _f): continue
+        if not re.match(r'^(?:\d{8}-[0-9a-f]+|kan-[a-z-]+|kouji(?:-[a-z0-9-]+)?)\.html$', _f): continue
         _p = os.path.join(L, 'kaiten', _f)
         if 'data-moved="1"' in open(_p, encoding='utf-8').read(): continue  # まとめた店の前のアドレス（案内だけ・tools/kaiten/build.py moved_pages）
         _d = _Y.shop(_p, [['関西おでかけリスト', '/odekake'], ['今から行ける所', '/ima'], ['関西のイルミネーション', '/illumination']])
@@ -632,6 +638,7 @@ try:
         _ti, _de = _Y.meta(_p)
         _c = {'nav': [{'t': '開店閉店', 'ic': 'now', 'href': '/kaiten'}], 'menu': {'k': 'New Shops', 'items': [['関西の開店・閉店', '/kaiten', 1]]},
               'foot': '日付・場所は各社の公式の発表をもとにしています。出かける前に公式の発表をご確認ください。', 'desc': _de}
+        if _f.startswith('kouji'): _c['foot'] = '日付・広さ・時間は、役所が公開している届け出の書類をもとにした予定です。変わることがあります。'
         URL['kaiten/' + _f[:-5]] = '/kaiten/' + _f[:-5]
         write('kaiten/' + _f[:-5], _ti, _c, _d, js='doc')
         _Y.keep_head(_p, os.path.join(_kd, _f)); _n += 1

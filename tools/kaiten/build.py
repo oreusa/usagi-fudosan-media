@@ -1078,6 +1078,7 @@ def store_page(x, shell, near):
     # 12/11 外した：body += shop_links(x)。店の名前をそのまま楽天・Yahoo で検索する広告リンクが317枚すべてに付いていた（例「伊藤潤二 POP UP STORE 残叫 守口」で検索）＝
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
     body += __import__('kan').link_of(x, items, TODAY)  # 12/23 館のまとめへ
+    body += __import__('kouji').link_of(pl2, TODAY)  # 12/25 同じ市・区の工事へ
     body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
@@ -1189,6 +1190,8 @@ for x in SP:
 print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
 import kan as _kan  # 12/23 館ごとの開店・閉店まとめ
 made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE)); print("館のまとめ", _km)
+import kouji as _kouji  # 12/25 あの工事、何ができる？（役所の公開書類・kouji.json）
+made += (_kj := _kouji.pages(TODAY, SPD, E, BASE, ICON, machi_nums)); print("あの工事", _kj)
 for sm in ("sitemap.xml", "sitemap-all.xml"):
     p = os.path.join(ROOT, "links", sm)
     if os.path.exists(p):

@@ -68,6 +68,7 @@ def _ix_body(name, data, root):
         elif name.startswith("nenmatsu"): label = "年末年始のごみ・役所の一覧"
         elif name.startswith("christmas"): label = "クリスマスの催しの一覧"
         elif name.startswith("toshikoshi"): label = "除夜の鐘・年越しの一覧"
+        elif re.sub(r"\.html$", "", name) in ("setsubun", "ebisu", "ume", "ichigo", "hina", "tenrankai", "yuki", "valentine", "tokubetsu"): label = f"{(data.get('page') or {}).get('h1', '')}の一覧"
         else: label = "このページのおでかけ一覧"
         pg = data.get("page") if isinstance(data.get("page"), dict) else {}
         if pg.get("p"): items = [x for x in items if x.get("p") == pg["p"]]  # 府県・都県のページはその府県だけ（JS の絞り込みと同じ）
@@ -148,6 +149,7 @@ def _ix_body(name, data, root):
             if oid in done or (pf and not fu.startswith(pf)): continue
             rows.append(_li("/o/" + oid, t, fu))
     # 12/6 開店の一覧から「今週オープンのお店」へ（JS の上のボタンだけで、HTML からたどれなかった）
+    if name.split(".")[0] == "kaiten" and has("/kaiten/kouji"): rows.insert(0, _li("/kaiten/kouji", "あの工事、何ができる？", "役所の公開書類から"))
     if name.split(".")[0] == "kaiten" and has("/kaiten-week"): rows.insert(0, _li("/kaiten-week", "今週オープンのお店", "日付順のまとめ"))
     # 11/30 開店の一覧には、一覧から外れた（日が過ぎた）けれど検索に出している1店ページも
     if name.split(".")[0] == "kaiten":
@@ -295,6 +297,21 @@ def _o_photo(root, href):
     return big, (sm if os.path.exists(os.path.join(root, sm.lstrip("/"))) else big)
 
 
+def _kouji(has):
+    """12/25 ホーム：あの工事、何ができる？（関西だけ・tools/kaiten/kouji.json。予定の日が近い順に4か所）"""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kaiten", "kouji.json")
+    if not os.path.exists(p) or not has("/kaiten/kouji"): return ""
+    import datetime
+    td = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
+    xs = sorted((x for x in json.load(open(p, encoding="utf-8"))["items"] if x["d"] >= td and not x.get("kou") and has("/kaiten/kouji-" + x["id"])), key=lambda x: x["d"])[:4]
+    if not xs: return ""
+    E = html.escape
+    return ('<div class="k3s"><div class="k3rh"><b>あの工事、何ができる？</b><a href="/kaiten/kouji">すべて</a></div><div class="k3g k3cal">'
+            + "".join(f'<a href="/kaiten/kouji-{x["id"]}"><span class="k3d"><b>{int(x["d"][5:7])}月</b><small>{x["d"][:4]}年</small></span>'
+                      f'<span class="k3tx"><em>{E(re.sub("^大阪市", "", x["city"]) + x["machi"])}</em><s>{E(x["mise"])}ができる予定</s></span></a>' for x in xs)
+            + '</div><p class="k3note">役所が公開している届け出の書類から。月は、いちばん早く開く場合です</p></div>')
+
+
 def _wk_html(wk, root):
     """12/19 owner「月に任せる」→ 第3案（手本 kanri/kaizou/mihon-1217/kaizen-1219/README-k3.md の 7）：
     今週末＝大きい写真1枚＋横の写真カード（字はすりガラスの板）・開店＝日めくり5行・地価＝棒5行・日用品＝値段5行。
@@ -357,6 +374,7 @@ def _wk_html(wk, root):
             sec.append('<div class="k3s"><div class="k3rh"><b>もうすぐ開くお店</b><a href="/kaiten">すべて</a></div><div class="k3g k3cal">'
                        + "".join(f'<a href="{E(h) if has(h) or h.startswith("/kaiten") else "/kaiten"}"><span class="k3d"><b>{d.group(2)}</b><small>{d.group(1)}月 {E(d.group(3))}</small></span>'
                                  f'<span class="k3tx"><em>{U(_wb(t))}</em><s>{E(c)}</s></span></a>' for _, d, t, h, c in ks[:5]) + '</div></div>')
+            sec.append(_kouji(has))
         elif "地価" in lab:
             bs = []
             for t, h, sub, *_ in rows[:5]:

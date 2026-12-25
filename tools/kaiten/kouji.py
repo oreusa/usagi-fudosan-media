@@ -1,0 +1,183 @@
+"""「あの工事、何ができる？」（/kaiten/kouji と /kaiten/kouji-〇〇）。12/25 月。
+大きな店（売り場1,000㎡をこえる店）は、開く8か月ほど前に役所へ届け出て、その書類が公開される（大規模小売店舗立地法）。
+会社の発表より先に「何ができるか」を書けるので、街で工事を見た人の問いに答えるページを作る。
+元は tools/kaiten/kouji.json だけ。書類にある事だけを書き、日は「早くて」か「予定」と書く。
+日の読み方（12/25 に気づいた）：大きな店は、届け出から8か月たつまで開けない（法5条4項）。書類の日は「8か月ちょうど後」が多く、
+開店日ではなく「いちばん早い日」。haya() がそれを見分け、その時は「早くて〇月〇日」と書く。
+会社が正式に発表したら、kansai.json に足して kouji.json の kaiten に1店ページの名前を書く（こちらのページから案内する）。
+開店の投稿・件数の機械とは混ぜない（届け出の日に「きょうオープン」と出さないため、kansai.json には入れない）。"""
+import datetime
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W = "月火水木金土日"
+YAKUSHO = [  # 新しい届け出の一覧がある所（毎日の見張りは kanri/kakunin/kouji_yomi.py）
+    ("大阪府", "https://www.pref.osaka.lg.jp/o110060/shogyoshien/daikibokouritenpo/08-5-1.html"),
+    ("大阪市", "https://www.city.osaka.lg.jp/keizaisenryaku/page/0000373985.html"),
+    ("堺市", "https://www.city.sakai.lg.jp/sangyo/shienyuushi/kojoricchi/daikibo/todokede/shinsetsu/r8_shinsetsu/index.html"),
+    ("京都市", "https://www.city.kyoto.lg.jp/sankan/page/0000353256.html"),
+    ("京都府", "https://www.pref.kyoto.jp/daikibo/juran.html"),
+    ("滋賀県", "https://www.pref.shiga.lg.jp/fb00/6536.html"),
+    ("兵庫県", "https://web.pref.hyogo.lg.jp/ks21/wd24_000000018.html"),
+    ("奈良県", "https://www.pref.nara.lg.jp/n101/31662.html"),
+    ("和歌山県", "https://www.pref.wakayama.lg.jp/prefg/060300/rittiho/rittihou.html"),
+]
+TENNIS = 23.77 * 10.97  # ダブルスのコート1面（㎡）
+
+
+def load():
+    p = os.path.join(HERE, "kouji.json")
+    return json.load(open(p, encoding="utf-8"))["items"] if os.path.exists(p) else []
+
+
+def _d(s): return datetime.date.fromisoformat(s)
+def _j(d): return f"{d.year}年{d.month}月{d.day}日"
+def _basho(x): return re.sub(r"^(大阪|京都)市(?=.+区)", "", x["city"]) + x["machi"]
+
+
+def haya(x):
+    """書類の日が、届け出の8か月後（＝開いてよい最初の日）と同じなら True"""
+    t = _d(x["todoke"]); m = t.month + 7; y, m = t.year + m // 12, m % 12 + 1
+    hajime = datetime.date(y, m, 1) + datetime.timedelta(days=t.day - 1)
+    return (_d(x["d"]) - hajime).days <= 3
+
+
+def _jun(x):
+    """並べる日。会社が「2027年秋」のように発表した店（kou）は、書類の日ではなく発表の方で並べる"""
+    return x["kou"]["d"] if x.get("kou") else x["d"]
+
+
+def live(today):
+    """予定の日から30日（会社の発表が「秋」などの時は120日）たった物は外す（開いた店は 1店ページ が受け持つ）"""
+    return sorted((x for x in load() if (today - _d(_jun(x))).days <= (120 if x.get("kou") else 30)), key=_jun)
+
+
+def link_of(pl2, today):
+    """同じ市・区の1店ページから、工事のページへの1行"""
+    xs = [x for x in live(today) if pl2 and pl2.startswith(x["city"])]
+    return "".join(f'<p class="sp-more"><a href="/kaiten/kouji-{x["id"]}" data-k="1店｜あの工事">{_basho(x)}の工事、何ができる？ →</a></p>' for x in xs[:2])
+
+
+def _sec(h, inner): return f'<section class="sp-sec"><h2>{h}</h2>{inner}</section>'
+
+
+def _dl(rows): return '<dl class="sp-dl">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+
+
+def _page(shell, esc, base, name, title, h1, desc, kata, icon, when, lead, rows, btn, secs, ld):
+    """1店ページ・館のまとめと同じ部品で組む"""
+    t = shell
+    a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
+    bc = (f'<nav class="sp-bc" aria-label="現在地"><a href="/kaiten">関西の開店・閉店ニュース</a> › '
+          + ('<a href="/kaiten/kouji">あの工事、何ができる？</a> › ' if name != "kouji" else "") + f"{esc(h1)}</nav>")
+    hero = re.search(r'<div class="sp-hero">.*?<div class="tp">', t, re.S).group(0)
+    hero = re.sub(r'<svg.*?</svg>', icon, hero, count=1, flags=re.S)
+    body = (bc + hero + f'<span class="gn">{esc(kata)}</span><span class="tag open">工事中・計画</span></div><h1>{esc(h1)}</h1></div></div>' + when
+            + f'<p class="sp-pt">{esc(lead)}</p>' + (_dl(rows) if name != "kouji" else "")
+            + f'<div class="sp-btn">{btn}<button type="button" class="s" id="sh" data-k="あの工事｜送る">LINEなどで送る</button></div>' + "".join(secs))
+    t = t[:a] + body + t[b:]
+    url = f"{base}kaiten/{name}"; old = re.search(r'<link rel="canonical" href="([^"]+)"', t)
+    t = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>", t, count=1, flags=re.S)
+    for prop in ('<meta name="description" content="', '<meta property="og:description" content="'):
+        t = re.sub("(" + re.escape(prop) + ')[^"]*', lambda m: m.group(1) + esc(desc), t, count=1)
+    t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(h1), t, count=1)
+    if old: t = t.replace(f'"{old.group(1)}"', f'"{url}"')
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>', "", t, flags=re.S).replace('<meta name="robots" content="noindex,follow">', "")
+    return t.replace("</head>", "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in ld) + "</head>", 1)
+
+
+def _when(x):
+    if x.get("kou"):
+        return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{x["mise"]}が開く予定</small></b>'
+                '<span class="cd" id="cd" style="display:none"></span></div>')
+    d = _d(x["d"])
+    return (f'<div class="sp-when" data-d="{x["d"]}" data-k="open"><b>{d.month}/{d.day}<small>（{W[d.weekday()]}）{"より後に、" + x["mise"] + "が開く予定" if haya(x) else x["mise"] + "が開く予定"}</small></b>'
+            f'<span class="cd" id="cd"{" style=display:none" if haya(x) else ""}></span></div>')
+
+
+def pages(today, spd, esc, base, icons, machi_nums):
+    xs = live(today); made = []
+    if not xs: return made
+    # 皮は、写真の無い1店ページを借りる
+    shell = next((t for t in (open(os.path.join(spd, f), encoding="utf-8").read() for f in sorted(os.listdir(spd)) if re.match(r"\d{8}-", f))
+                  if '<nav class="sp-bc"' in t and '<div class="kfol">' in t and 'class="sp-ph"' not in t), None)
+    if not shell: return made
+    ic = lambda x: f'<svg viewBox="0 0 24 24">{icons["pill" if x["kata"] == "ドラッグストア" else "cart"]}</svg>'
+
+    def li(x):
+        d = _d(x["d"]); itsu = x["kou"]["t"] + "の予定" if x.get("kou") else f"{'早くて' if haya(x) else ''}{d.year}年{d.month}/{d.day}{'' if haya(x) else 'の予定'}"
+        hint = x["ekin"] + "の近く" if x.get("ekin") else f"売り場{x['m2']:,}㎡"
+        return (f'<a href="/kaiten/kouji-{x["id"]}" data-k="あの工事｜1件">{esc(_basho(x))} → {esc(x["mise"])}'
+                f'<small>{itsu}・{esc(x["kata"])}・{esc(hint)}</small></a>')
+
+    chui = ("ここに書いた日・広さ・時間は、店が役所へ届け出た書類の予定です。大きな店は、届け出から8か月たつまで開けません。「早くて」と書いた日は、その8か月がすぎる日です。本当の開店は、もっとおそくなることがあります。"
+            "会社が正式な開店日を発表したら、このページも書きかえます。")
+    for x in xs:
+        hy = haya(x); d, td = _d(x["d"]), _d(x["todoke"]); b = _basho(x); nani = x.get("nani") or f"{x['kata']}の「{x['mise']}」"; men = x["m2"] / TENNIS
+        h1 = f"{b}の工事、何ができる？"
+        kou = x.get("kou"); itu = kou["t"] if kou else f"{'早ければ' if hy else ''}{d.year}年{d.month}月"
+        # 街の人は番地より駅の名前で探す → 近い駅（ekin）がある所は、題と書き出しに駅の名前を入れる
+        if x.get("ekin"): title = f"{x['ekin']}の近くの工事、何ができる？｜{b}に{x['mise']}・{itu}"
+        else: title = f"{b}の工事、何ができる？｜{x['mise']}が{itu}に{'開店' if hy and not kou else '開く予定'}"
+        lead = f"{b}には、{nani}ができる予定です。" + (f"開くのは、早くて{_j(d)}（{W[d.weekday()]}）。{x['yaku']}が公開している書類で分かりました。" if hy else f"開く日は、{x['yaku']}が公開している書類で{_j(d)}（{W[d.weekday()]}）となっています。")
+        if kou: lead = f"{b}には、{nani}ができます。{kou['k']}が「{kou['t']}に開業」と発表しています。広さや駐車場は、{x['yaku']}が公開している書類で分かりました。"
+        elif today > d: lead = f"{b}には、{nani}ができる予定です。{x['yaku']}が公開している書類の予定日（{_j(d)}）は過ぎました。開いたかどうかは、店の公式ページでご確認ください。"
+        if x.get("ekin"): lead = f"{x['ekin']}の近く、" + lead
+        hiro = f"{x['m2']:,}㎡（テニスコート約{men:.0f}面分）"
+        rows = [("できる物", esc(x["mise"] if x.get("nani") else f"{x['mise']}（{x['kata']}）")), ("いつ", f'{esc(kou["t"])}の予定（<a href="{esc(kou["u"])}" target="_blank" rel="noopener" data-k="あの工事｜会社の発表">発表のくわしい内容 ↗</a>）' if kou else esc((f"早くて {_j(d)}（{W[d.weekday()]}）" if hy else f"{_j(d)}（{W[d.weekday()]}）の予定"))), ("場所", esc(x["p"] + "・" + x["ad"]))]
+        if x.get("eki"): rows.append(("駅から", esc(x["eki"])))
+        rows += [("営業時間", esc(x["tm"] + "の予定")), ("売り場の広さ", esc(hiro)), ("駐車場", f"{x['car']}台" + (f"（{esc(x['cart'])}）" if x.get("cart") else "")), ("自転車置き場", f"{x['bike']}台"),
+                 ("書類の店名", esc(x["na"]))]
+        if x.get("tate"): rows.append(("建てる会社", esc(x["tate"])))
+        rows += [("届け出た日", esc(_j(td))), ("元の書類", f'<a href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜元の書類">{esc(x["yaku"])}の公開書類 ↗</a>'
+                  + (f'　<a href="{esc(x["u2"])}" target="_blank" rel="noopener" data-k="あの工事｜くわしい書類">くわしい届出書 ↗</a>' if x.get("u2") else ""))]
+        secs = [_sec(f"どんな店になる？", f'<p class="sp-pt">{esc(x["memo"])}</p>')]
+        qa = [(f"{x['ekin'] + 'の近くの' if x.get('ekin') else b + 'の'}工事は何ができる？", f"{nani.translate(str.maketrans('', '', '「」'))}です。{x['yaku']}が公開している書類で分かります。"),
+              ("いつ開く？", f"{kou['t']}の予定です。{kou['k']}が発表しています。役所の書類では、早くて{_j(d)}から開けます。" if kou else f"早くて{_j(d)}です。届け出から8か月たつまで開けない決まりで、これはその最初の日です。正式な開店日は、会社の発表を待ってください。" if hy else f"書類では{_j(d)}の予定です。変わることがあります。"),
+              ("車で行ける？", f"駐車場は{x['car']}台の予定です。" + (("24時間使えます。" if x["cart"] == "24時間" else f"使えるのは{x['cart']}です。") if x.get("cart") else ""))] + [tuple(q) for q in x.get("qa", [])]
+        secs.append(_sec("よくある質問", '<dl class="sp-dl">' + "".join(f"<dt>{esc(q)}</dt><dd>{esc(a)}</dd>" for q, a in qa) + "</dl>"))
+        hoka = sorted((y for y in xs if y is not x), key=lambda y: (y["city"] != x["city"], y["p"] != x["p"], _jun(y)))[:4]
+        if hoka: secs.append(_sec("ほかの工事は何ができる？", '<div class="drel">' + "".join(li(y) for y in hoka) + "</div>"
+                                  + '<p class="sp-more"><a href="/kaiten/kouji" data-k="あの工事｜一覧">「あの工事、何ができる？」の一覧 →</a></p>'))
+        if x.get("kaiten"): secs.insert(0, f'<p class="sp-more"><a href="/kaiten/{esc(x["kaiten"])}" data-k="あの工事｜正式な発表">正式な開店日が発表されました：店のページへ →</a></p>')
+        k, u, _ = machi_nums(x["ad"])
+        if u: secs.append(f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">{esc(k)}の家と土地の相場を見る →</a></p>')
+        secs.append(f'<p class="sp-chk">{chui}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
+        q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
+        btn = (f'<a class="p" href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜書類ボタン">役所の書類を見る ↗</a>'
+               f'<a class="s" href="{q}" target="_blank" rel="noopener" data-k="あの工事｜地図">この辺りの地図</a>')
+        url = f"{base}kaiten/kouji-{x['id']}"
+        ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q_, a_ in qa]},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "関西の開店・閉店ニュース", "item": base + "kaiten"},
+                  {"@type": "ListItem", "position": 2, "name": "あの工事、何ができる？", "item": base + "kaiten/kouji"},
+                  {"@type": "ListItem", "position": 3, "name": h1, "item": url}]}]
+        desc = f"{lead}売り場は{x['m2']:,}㎡、駐車場は{x['car']}台、営業は{x['tm']}の予定。"[:150]
+        name = f"kouji-{x['id']}"
+        open(os.path.join(spd, name + ".html"), "w", encoding="utf-8").write(
+            _page(shell, esc, base, name, title, h1, desc, x["kata"], ic(x), _when(x), lead, rows, btn, secs, ld)); made.append(name)
+
+    # 一覧
+    nx = next((x for x in xs if _d(x["d"]) >= today and not x.get("kou")), xs[0])
+    lead = f"街で見かける工事が何になるかを、役所の公開書類から調べています。いま分かっているのは{len(xs)}か所。つぎは{_basho(nx)}の{nx['mise']}で、早ければ{_d(nx['d']).month}月{_d(nx['d']).day}日に開きます。"
+    towns = {}
+    for x in xs: towns.setdefault(x["city"], []).append(x)
+    rows = [("載せている所", esc("・".join(f"{c}{len(v)}" for c, v in towns.items()))),
+            ("元の書類", "　".join(f'<a href="{u}" target="_blank" rel="noopener" data-k="あの工事｜元の一覧">{n} ↗</a>' for n, u in YAKUSHO))]
+    qa = [("どうして開店の前に分かる？", "売り場が1,000㎡をこえる店は、開く前に都道府県か大きな市へ届け出る決まりがあります（大規模小売店舗立地法）。その書類は、だれでも見られます。"),
+          ("載っていない工事は？", "売り場が1,000㎡までの店・マンション・病院などは、この届け出がいりません。工事の現場にある「建築計画のお知らせ」や「確認済」の板に、建物の使い道が書いてあります。"),
+          ("書いてある日に必ず開く？", "必ずではありません。大きな店は、届け出から8か月たつまで開けない決まりです。書類には、その8か月がすぎる日を書く店が多く、本当の開店はもっとおそくなることがあります。このページでは、そういう日を「早くて」と書いています。")]
+    secs = [_sec("場所から見る", '<div class="drel">' + "".join(li(x) for x in xs) + "</div>"),
+            _sec("気になる工事がある？", '<p class="sp-pt">場所を教えてください。役所の書類で調べて、分かった物をこの一覧に足します。</p><p class="sp-more"><a href="/contact" data-k="あの工事｜場所を教える">工事の場所を教える →</a></p>'),
+            _sec("何を見て調べている？", _dl(rows)),
+            _sec("よくある質問", '<dl class="sp-dl">' + "".join(f"<dt>{q}</dt><dd>{a}</dd>" for q, a in qa) + "</dl>"),
+            f'<p class="sp-chk">{chui}</p>']
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "あの工事、何ができる？", "numberOfItems": len(xs), "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": f"{_basho(x)}の工事：{x['mise']}", "url": f"{base}kaiten/kouji-{x['id']}"} for i, x in enumerate(xs)]}]
+    title = f"あの工事、何ができる？｜関西の大きな新しい店{len(xs)}か所（{'・'.join(list(dict.fromkeys(x['mise'] for x in xs))[:4])}ほか）"
+    open(os.path.join(spd, "kouji.html"), "w", encoding="utf-8").write(
+        _page(shell, esc, base, "kouji", title, "あの工事、何ができる？", lead + "店の名前・開く予定の日・広さ・駐車場が分かります。", "関西", f'<svg viewBox="0 0 24 24">{icons["bldg"]}</svg>', _when(nx), lead, rows,
+              '<a class="p" href="/kaiten" data-k="あの工事｜開店一覧">関西の開店・閉店を見る</a>', secs, ld)); made.append("kouji")
+    return made

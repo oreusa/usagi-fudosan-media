@@ -7,6 +7,9 @@ from datetime import date, timedelta
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kikai_nuku
+kikai_nuku.file(os.path.join(ROOT, "stats", "link-30.json"))  # 12/25 見えない欄まで触った自動の機械を「書きはじめた人」に数えていた
 rows = json.load(open(os.path.join(ROOT, "stats", "link-30.json"), encoding="utf-8")).get("by_day", [])
 # 11/11 自分たちのテスト（stats/tests.json）を引く。お客さんの数と混ぜない
 try:
