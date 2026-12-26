@@ -100,6 +100,9 @@ for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
     p = os.path.join(R, sm)
     if not os.path.exists(p): continue
     x = open(p, encoding="utf-8").read(); y = x
+    # 12/26 作る係が2つ同時に走ると、同じ住所の行が両方から入り2行になる（初売り 921枚）→ 先の1行だけ残す
+    _mita = set()
+    y = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>\s*", lambda m: "" if m.group(1) in _mita else (_mita.add(m.group(1)) or m.group(0)), y, flags=re.S)
     for u in thin:
         if sm != "sitemap-main.xml" and u.split("/")[0] in GDAKE: continue  # Google に渡してあるのは main だけ
         y = re.sub(r"<url>\s*<loc>https://" + re.escape(HOST) + "/" + re.escape(u) + r"/?</loc>.*?</url>\s*", "", y, flags=re.S)
