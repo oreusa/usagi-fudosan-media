@@ -5,6 +5,10 @@
 関西 usagi tools/seo/usuku_kisetsu.py ＝ 関東 akari scripts/usuku_kisetsu.py（写し。片方を直したら cp）"""
 import os, re, sys
 R, HOST = sys.argv[1], sys.argv[2]
+# 12/26 もう過ぎた締め切り・「12/25までのツリー」に「（終わりました）」を付ける（owari.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import owari
+owari.run(R)
 SEGS = ("hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi", "kaiten", "o")  # 12/13 開店1店・おでかけ1件も（自前の字が中央290字・夜が書き足せば自動で戻る）
 META = '<meta name="robots" content="noindex,follow" data-usuku="k">'
 MIN = 600
