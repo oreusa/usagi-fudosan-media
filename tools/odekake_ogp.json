@@ -289,7 +289,9 @@
 "tried": "2026-12-05"
 },
 "https://glass-fest.jp/": {
-"err": "<urlopen error timed out>",
+"desc": "[ガラスフェス] GLASS ART & CRAFT FESTIVAL -硝子の魅力発掘!!-",
+"img": "",
+"site": "glass-fest.jp",
 "tried": "2026-12-26"
 },
 "https://glass-fest.jp/kobe27/": {
