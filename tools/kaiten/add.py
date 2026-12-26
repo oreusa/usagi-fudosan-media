@@ -8,7 +8,7 @@ area, rows = sys.argv[1], sys.argv[2:]
 PREFS = {"kansai": {"大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"}}[area]
 p = os.path.join(HERE, area + ".json")
 j = json.load(open(p, encoding="utf-8"))
-have = {(x["u"], x["n"]) for x in j["items"]}
+have = {(x["u"], n) for x in j["items"] for n in (x["n"], x.get("n0"))}  # 名前を直した店（n0＝元の名前）を二重に入れない
 today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
 added = 0
 for r in rows:
