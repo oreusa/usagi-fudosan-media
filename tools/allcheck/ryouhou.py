@@ -2,7 +2,7 @@
 関西（kansai.townnote.app・usagi）と関東（kanto.townnote.app・akari）を、本番の全部の種類のページ・投稿の予定・動画で並べ、
 場所のほかに違う所を × で出す。毎日 ryouhou.yml が回し、stats/ryouhou.md に書く。kikai.py が最後の回の × を拾う。
 使い方: python3 tools/allcheck/ryouhou.py   （本番に届く所＝GitHub Actions で）"""
-import datetime as dt, json, re, subprocess, sys, urllib.request, collections, os
+import datetime as dt, json, re, subprocess, sys, time, urllib.request, collections, os
 
 H = {"kansai": "https://kansai.townnote.app", "kanto": "https://kanto.townnote.app"}
 UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
@@ -41,15 +41,16 @@ TODAY = JST_NOW.date()
 out, bad = [], []
 
 
-def get(u, tries=2):
-    for _ in range(tries):
+def get(u, tries=3):
+    for n in range(tries):
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30)
             return r.status, r.read().decode("utf-8", "ignore")
         except urllib.error.HTTPError as e:
-            return e.code, ""
+            if e.code != 429 and e.code < 500: return e.code, ""
         except Exception:
             pass
+        time.sleep(4 * (n + 1))  # 12/27 混んでいる時（429・5xx・切れ）は少し待って読み直す
     return 0, ""
 
 
@@ -153,8 +154,12 @@ for p in ["/o/zzzz0000", "/kaiten/20260101-zzzz", "/machi/zzzz-99", "/jikka/zzzz
 
 # ---------- 4. 投稿の予定（きょう・あす） ----------
 out.append("\n## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）\n")
+YOMENAI = []
+
+
 def raw(repo, path):
     st, t = get(f"https://raw.githubusercontent.com/oreusa/{repo}/main/{path}")
+    if st not in (200, 404): YOMENAI.append(f"{repo}/{path}")  # 12/27 読めなかっただけの日を「動画なし」と赤にしていた → 無い（404）と分ける
     return json.loads(t) if st == 200 and t.strip() else None
 for d in (TODAY, TODAY + dt.timedelta(days=1)):
     ka, kt = raw("usagi-fudosan-media", f"schedule/{d}.json"), raw("akari-auto", f"schedule/{d}.json")
@@ -164,6 +169,8 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
         # 1本の投稿を1と数え、その投稿の行き先（同じURLは1つ）で分ける。路線の順位・実家・ひと駅は1件ページが無い型（関西 /ranking・/jikka、関東 /machi・/kaitai）
         per = [set(re.findall(re.escape(host) + r"(/[^\s\"\\?#]*)", json.dumps(p, ensure_ascii=False))) for p in posts]
         return {"本数": len(posts), "HPへのリンク": sum(1 for x in per if x), "1件ページへ": sum(1 for x in per if any(re.match(r"/(o|kaiten)/", l) for l in x))}  # 絵は関東が公開の時に作る（photo_auto.py）ので予定では数えない
+    if any(f"schedule/{d}" in y for y in YOMENAI):
+        out.append(f"- {d}：GitHub から読めなかった（次の回で見る）"); continue
     if ka is None or kt is None:
         # 11/26 直し：前は UTC の時で見ていて、朝5時（UTC 20時）に「あす無し」「きょうの関西無し」を×にしていた。日本の時で見る
         if (d > TODAY and JST_NOW.hour < 22) or (d == TODAY and ka is None and kt is not None and JST_NOW.hour < 7):  # あすの予定は夜22時ごろ・関西のきょうは朝6:30ごろに出来る
@@ -185,6 +192,8 @@ for d in (TODAY, TODAY + dt.timedelta(days=1)):
     a, b = raw("usagi-fudosan-media", f"ig/reels/{d}.json"), raw("akari-auto", f"reel/yt/{d}.json")
     if str(d) in DOUGA_NASHI:  # オーナーが「この日は動画なし」と決めた日は × にしない
         out.append(f"- {d}：動画なし（{DOUGA_NASHI[str(d)]}）"); continue
+    if any(str(d) in y for y in YOMENAI):
+        out.append(f"- {d}：GitHub から読めなかった（次の回で見る）"); continue
     m = "" if (a and b) or (d > TODAY and JST_NOW.hour < 22) else "× "  # あすの動画は夜までに出来る（日本の時で見る）
     if m: bad.append(f"{d} の動画：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")
     out.append(f"- {m}{d}：関西 {'あり' if a else 'なし'}・関東 {'あり' if b else 'なし'}")

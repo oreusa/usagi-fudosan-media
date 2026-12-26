@@ -60,6 +60,15 @@ def _kiru(v, n):
     return v.rstrip("・、（ ／")
 
 
+def _hitokoto(note, n=88):
+    """説明の初めの文を n 字まで（文の途中では切らない）。1文目が長い時はその1文だけ"""
+    out = ""
+    for v in re.findall(r"[^。]*。", re.sub(r"\s+", " ", note).strip()):
+        if out and len(out) + len(v) > n: break
+        out += v
+    return out
+
+
 def _hi(d):
     import datetime
     x = datetime.date.fromisoformat(d)
@@ -80,6 +89,7 @@ def pages(region, site, items, more, td, minimum=5):
             seen.add(key(t))
             r = mo.get(key(t)) or mo.get(re.sub(r"20\d\d$", "", key(t))) or {}
             it = {k: x[k] for k in ("t", "u", "p", "s", "e", "a", "v", "ds", "f", "o", "im", "cr", "cu", "th", "cl", "dy") if x.get(k)}
+            if not it.get("ds") and r.get("note"): it["ds"] = _hitokoto(r["note"])  # 12/27 関西は一覧の元に説明が無く、押した板と HTML の一覧が場所と日だけだった
             jikan, nedan = _kiru(r.get("time") or x.get("h"), 44), _kiru(r.get("price") or x.get("fe"), 40)
             bun = t + str(x.get("ds") or "") + str(r.get("note") or "") + str(r.get("time") or "")
             it["k"] = next(k for k, _, _, w in T["k"] if not w or re.search(w, bun))
