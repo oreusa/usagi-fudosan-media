@@ -18,9 +18,11 @@
       if(h2!==location.hostname){var sr=new URLSearchParams(location.search).get("f")?"SNS":!h2?"直接":/google\./.test(h2)?"Google":/yahoo\./.test(h2)?"Yahoo":/bing\.|duckduckgo/.test(h2)?"Bing":/chatgpt|openai|perplexity|gemini/.test(h2)?"AI":/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":/instagram\./.test(h2)?"インスタ":"ほか";s("クリック：入口｜"+sr+"→"+N.slice(0,30));/* 12/25 いちばん多い Facebook から、どのページに着いたか */if(/facebook\./.test(h2))s("クリック：FB着いた｜"+location.pathname.slice(0,40));
       /* 12/25 SNS から着いたのが人か自動の機械かを見分ける：アプリの中か・指でさわったか・10秒いたか（1回の訪れに1度ずつ） */
       var sm=/facebook\./.test(h2)?"FB":/threads\./.test(h2)?"Threads":/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/.test(h2)?"X":"";
-      if(sm){s("クリック：見分け｜"+sm+"｜"+(/FBAN|FBAV|Instagram|Barcelona|Twitter/i.test(navigator.userAgent)?"アプリの中":"ブラウザ"));
+      if(sm&&!K){s("クリック：見分け｜"+sm+"｜"+(/FBAN|FBAV|Instagram|Barcelona|Twitter/i.test(navigator.userAgent)?"アプリの中":"ブラウザ"));
         addEventListener("pointerdown",function(e){if(e.isTrusted)s("クリック：見分け｜"+sm+"｜さわった")},{once:true,passive:true,capture:true});
-        setTimeout(function(){if(!document.hidden)s("クリック：見分け｜"+sm+"｜10秒いた")},10000)}}}
+        setTimeout(function(){if(!document.hidden)s("クリック：見分け｜"+sm+"｜10秒いた")},10000)}
+      /* 12/26 来た人の数に、開くだけの機械（投稿の下見など）が混ざっていた → どこから来た人も、自分の手でさわった・動かした時に1回だけ「人」と数える */
+      var ht=0,hi=function(e){if(ht||!e.isTrusted)return;ht=1;s("クリック：人｜"+sr)};["pointerdown","wheel","keydown"].forEach(function(n){addEventListener(n,hi,{passive:true,capture:true})})}}
     var dp=0;addEventListener("scroll",function(){var H=document.documentElement.scrollHeight-innerHeight;if(H<200)return;var q=scrollY/H;var st=q>.9?90:q>.5?50:0;if(st>dp&&!(K&&st<90)){dp=st;s("クリック：読了"+st+"｜"+N.slice(0,36))}},{passive:true})
   }catch(e){}
   if(P==="/ikura")return;

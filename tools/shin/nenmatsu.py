@@ -83,7 +83,7 @@ _OBOE = re.compile(r"(?:施設|館|百貨店|全館|店舗)全体(?:の[^、。]
                    # 12/26 Bing に出す前に全部読んだ：「当該店は営業例外なし」「福袋の案内なし」「初売り企画の告知なし」など調べた人の言葉が71か所
                    r"|共通案内|(?:近畿圏|首都圏)の公式案内|例外なし|告知なし|告知に時刻なし|特別案内なし|福袋の案内なし|未記載|変更記載|取り置き保証|個別表参照")
 def okyaku(v):
-    if isinstance(v, str): v = v.replace("当該店の", "この店の").replace("当該店", "この店の")
+    if isinstance(v, str): v = v.replace("当該店の", "この店の").replace("当該店", "この店の").replace("当該売場", "この売場")
     if not isinstance(v, str) or not (_OBOE.search(v) or "個店" in v): return v
     v = v.replace("年始は個店の時間・休業例外あり", "年始は店ごとに違う").replace("1/3個店の例外は別案内", "1/3は一部の店が違う")
     v = re.sub(r"（([^（）]*)）", lambda m: "" if _OBOE.search(m.group(1)) else m.group(0), v)
@@ -266,11 +266,14 @@ def gomi(path, region):
         _x = [sh, sodai, mochi, yaku]
         if any(re.match(r"\s*https?://", v or "") for v in _x):
             print("!! nenmatsu gomi 欄ずれ", n); sh, sodai, mochi, yaku = [("公式で確認" if re.match(r"\s*https?://", v or "") else v) for v in _x]
+        # 12/26 役所の欄の「証明書」で始まる文（コンビニ交付・自動交付機が止まる日）は別の行に出す
+        syo = "。".join(c[4:] for c in yaku.split("。") if c.startswith("証明書："))
+        yaku = "。".join(c for c in yaku.split("。") if not c.startswith("証明書："))
         us = urls.split()
         # 12/16 昨年の案内を今季に差し替えた市は、名前から「（昨年の案内…）」を外してもページのアドレス（id）を変えない
         _idn = ID_KEEP.get(n, n)
         its.append({"t": n, "p": _pf(pf), "a": pf, "k": "gomi", "u": us[0] if us else "", "ub": ("区" if n.endswith("区") else "町" if n.endswith("町") else "村" if n.endswith("村") else "市") + "の公式の案内を見る", "id": hashlib.sha1(_idn.encode()).hexdigest()[:6],
-                    "rows": [["ごみの収集", clean(sh)]] + [[k_, v_] for k_, v_ in (["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)]) if v_ and v_ != "公式で確認"] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],  # 12/17 PC の目視：「公式で確認」だけの欄は出さない
+                    "rows": [["ごみの収集", clean(sh)]] + [[k_, v_] for k_, v_ in (["粗大ごみ", clean(sodai)], ["持ち込み", clean(mochi)], ["役所の休み", clean(yaku)], ["証明書の交付", syo]) if v_ and v_ != "公式で確認"] + [[k_, v_] for k_, v_ in zip(("施設の休み", "休日診療"), _ex) if (v_ or "").strip()],  # 12/17 PC の目視：「公式で確認」だけの欄は出さない
                     "d": "年末年始", "mq": f"{n}{'役場' if n[-1:] in '町村' else '役所'} {pf}"})
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)

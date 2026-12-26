@@ -617,8 +617,7 @@ function AB5(){if(window.__a5v)return window.__a5v;var a5;try{a5="1";/* 12/20 18
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(a5==="1"&&!rm)document.documentElement.classList.add("mr");return window.__a5v=a5}
 (function(){var D=document,H=D.documentElement;var a5=AB5();
   var RMm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-  if(!navigator.webdriver&&!window.__ab5){window.__ab5=1;var c5=function(t){try{window.SHIN_COUNT&&window.SHIN_COUNT("クリック：動き比べ"+(a5==="1"?"B":"A")+"｜"+t)}catch(e){}};setTimeout(function(){c5("表示")},1500);
-    D.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var l=t.closest("a[href]");if(!l)return;var h=l.getAttribute("href")||"";if(/^\/(o|kaiten)\/./.test(h)||l.closest(".sac,.k3pc,.k3hero"))c5("1件");else if(l.closest("#main"))c5("ほか")},true)}
+  /* 12/26 終わった比べ（12/20 に全員へ）の数はもう送らない＝関東の1日100の枠を「人」に使う */
   if(a5!=="1"||RMm)return;H.classList.add("mr");
   var $=function(q,r){return (r||D).querySelector(q)},$$=function(q,r){return [].slice.call((r||D).querySelectorAll(q))};
   function count(el,to,ms){var t0=0,f=function(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString("ja-JP");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}

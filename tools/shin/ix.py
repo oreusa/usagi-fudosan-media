@@ -104,6 +104,10 @@ def _ix_body(name, data, root):
                 if re.match(r"(toshikoshi|hatsumode|hatsuuri|nenmatsu)\b", name):
                     rw = {r[0]: r[1] for r in (x.get("rows") or []) if isinstance(r, (list, tuple)) and len(r) == 2}
                     sub = "・".join(v for v in (sub, _kr(re.sub(r"\s+", " ", x.get("hk") or rw.get("時間") or ""), 70), _kr(rw.get("人数・料金"), 60)) if v)
+                # 12/26 季節のまとめ（十日えびす・節分 など）も、時間が場所の欄に書かれていない催しは「時間」の行から足す
+                elif re.match(r"(ebisu|setsubun|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu)\b", name) and not x.get("h") and not re.search(r"\d(:\d\d|時)", place):
+                    ji = next((r[1] for r in (x.get("rows") or []) if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] == "時間"), "")
+                    if ji: sub += "・時間 " + _kr(re.sub(r"\s+", " ", ji), 60)
             rows.append(_li(href, t, sub))
     elif isinstance(data.get("cats"), list) and data["cats"] and isinstance(data["cats"][0], dict):
         # 12/5 日用品の値段くらべ・ふるさと納税は HTML の字が題だけ（37字・49字）で検索に「薄い」と見られていた
