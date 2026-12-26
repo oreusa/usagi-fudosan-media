@@ -219,6 +219,7 @@ def genre(x):
         for nm, ic, _ in GEN:
             if nm.startswith(x["g"][:2]) or x["g"] in nm:
                 return nm, ic
+        if x["g"] == "くらし": return "くらし", "shop"  # くらしは GEN に無いので、手で決めても「その他」に戻っていた
         if x["g"] in ("コンビニ",):
             return "スーパー・コンビニ", "cart"
         if x["g"] in ("100円ショップ",):
