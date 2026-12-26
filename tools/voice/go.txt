@@ -1,3 +1,3 @@
-# 12/26 8:45 12/29 分の声を短く（約20秒にする）
-tools/voice/illuminage-1229.json
-tools/voice/jewel-1229.json
+# 12/26 21:50 12/30 分（住吉大社／明治神宮）の声
+tools/voice/sumiyoshi-1230.json
+tools/voice/meiji-1230.json
