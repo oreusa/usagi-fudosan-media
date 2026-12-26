@@ -4,24 +4,20 @@
 
 | | 開く(ms) | LCP(ms) | 表示のずれ CLS | 重い処理(ms) |
 |---|---|---|---|---|
-| c-sp | 2712 | 1277 | 0 | 133 |
-| k-pc | 704.0 | 292.0 | 0.0 | 17.0 |
-| k-sp | 626 | 260 | 0 | 6 |
-| t-pc | 885 | 435 | 0 | 57 |
-| t-sp | 639 | 271 | 0 | 4 |
+| c-sp | 3536.5 | 1832.0 | 0.006 | 159.5 |
+| k-pc | 887 | 390 | 0 | 80 |
+| k-sp | 791 | 347 | 0 | 21 |
+| t-pc | 800 | 328 | 0 | 11 |
+| t-sp | 711 | 343 | 0 | 0 |
 
-## k-pc（165ページ・✕ 136）
+## k-pc（165ページ・✕ 135）
 
-- /ima
-  - 押す「メニュー」 押せない（かぶっている button）
-- /okaimono
-  - 表示がずれる CLS 0.892
-  - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
-  - 押す「−21%水1Lあたり 60円」 閉じるが押せない #sh ← div.bk
-- /koyo
-  - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode
   - 隠れて押せない 阪急電鉄 全線 ←  / 阪神電車 全線 ← .on / 南海電鉄 南海線・高野線 ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /ima
+  - 押す「メニュー」 押せない（かぶっている button）
+- /koyo
   - 押す「メニュー」 押せない（かぶっている button）
 - /chika-kansai
   - 押す「メニュー」 押せない（かぶっている button）
@@ -34,7 +30,7 @@
 - /kaitai
   - 押す「メニュー」 押せない（かぶっている button）
 - /kaitai-ranking
-  - 重い処理 815ms
+  - 重い処理 1155ms
 - /akiya-ranking
   - 押す「メニュー」 押せない（かぶっている button）
 - /nesage
@@ -47,105 +43,24 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /koe
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas
+- /setsubun
+  - 重い処理 821ms
   - 押す「メニュー」 押せない（かぶっている button）
-- /cake
+- /ebisu
+  - 押す「メニュー」 押せない（かぶっている button）
+- /ume
+  - 押す「メニュー」 押せない（かぶっている button）
+- /ichigo
+  - 押す「メニュー」 押せない（かぶっている button）
+- /tenrankai
+  - 押す「メニュー」 押せない（かぶっている button）
+- /yuki
+  - 押す「メニュー」 押せない（かぶっている button）
+- /tokubetsu
   - 押す「メニュー」 押せない（かぶっている button）
 - /otoku
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri
-  - 押す「メニュー」 押せない（かぶっている button）
-- /toshikoshi
-  - 押す「メニュー」 押せない（かぶっている button）
-- /nenmatsu
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-akiya-3000
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h02d44c
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h06d201
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h0e4274
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h2211cd
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h5ac70b
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h6bee81
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h70a8f2
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h8f122f
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-h9a95f9
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o2a11f3
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o3cbaf3
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o431bfe
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o45ed83
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o55211a
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o64e63a
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o64fa8d
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o660244
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o8ad838
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o8e0584
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o94eb00
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-o9fb9c3
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-oae3a25
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-ob4864f
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-oc33f19
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-oc533ff
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-ocea69e
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-eki-oe17940
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-kaitai-shimekiri
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-kouken
-  - 押す「メニュー」 押せない（かぶっている button）
-- /uru-nagaya
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha-jikka
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha-kyoyu
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha-saikenchiku
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha-shakuchi
-  - 押す「メニュー」 押せない（かぶっている button）
-- /gyosha-urenokori
-  - 押す「メニュー」 押せない（かぶっている button）
-- /present
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-osaka
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-kyoto
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-hyogo
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-nara
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-shiga
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-wakayama
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/55f462
   - 押す「メニュー」 押せない（かぶっている button）
@@ -195,6 +110,8 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/c370c8
   - 押す「メニュー」 押せない（かぶっている button）
+- /nenmatsu
+  - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/7e3d82
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/8e6ae1
@@ -207,84 +124,163 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/f5c3de
   - 押す「メニュー」 押せない（かぶっている button）
-- /chika-osaka
+- /hatsumode/a422fa
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/e1a5e8
+- /hatsumode/d9a41f
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/6d2640
+- /hatsumode/b12b17
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/cf50f0
+- /hatsumode/7f3e77
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/68314e
+- /christmas
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/34d233
+- /cake
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/7b37fa
+- /toshikoshi
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/ac9b94
+- /hina
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/d82c3f
+- /valentine
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/9d66bf
+- /uru-akiya-3000
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/f453e6
+- /uru-chintai-5nen
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/367bbf
+- /uru-eki-h02d44c
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/7a2fa1
+- /uru-eki-h06d201
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/2965b6
+- /uru-eki-h076475
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/fe8745
+- /uru-eki-h0e4274
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/85b908
+- /uru-eki-h2211cd
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/5dbe26
+- /uru-eki-h5ac70b
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/b84584
+- /uru-eki-h5bf328
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/0c23d9
+- /uru-eki-h6bee81
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/2ed8b5
+- /uru-eki-h70a8f2
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/bccc7c
+- /uru-eki-h7c6c22
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/983bf8
+- /uru-eki-h8f122f
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/d100ba
+- /uru-eki-h965d75
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/4b6b09
+- /uru-eki-h9a95f9
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/654417
+- /uru-eki-ha866a1
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/cb3391
+- /uru-eki-haa21b5
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/364438
-  - 開けない 404
-  - 読めない物 404 /christmas/364438
-- /christmas/60766d
+- /uru-eki-hea218c
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/6c5fb9
+- /uru-eki-o0903c1
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/445692
+- /uru-eki-o105769
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/a864b7a3
-  - 隠れて押せない iPhone・そのほか ← 
+- /uru-eki-o1b0420
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/eca6ae04
-  - 隠れて押せない Googleカレンダー ← .h1p / iPhone・そのほか ← 
+- /uru-eki-o2a11f3
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/ef7339e2
-  - 隠れて押せない iPhone・そのほか ← 
+- /uru-eki-o2dd932
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261220-6bf954
-  - 隠れて押せない Googleカレンダー ← #cd.cd / iPhone・そのほか ← 
+- /uru-eki-o3cbaf3
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261221-820100
-  - 隠れて押せない iPhone・そのほか ← 
+- /uru-eki-o431bfe
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261221-4836e2
-  - 隠れて押せない iPhone・そのほか ← 
+- /uru-eki-o45ed83
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o55211a
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o595c20
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o64e63a
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o64fa8d
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o660244
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o754ac4
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o877773
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o8ad838
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o8d8551
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o8e0584
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o94eb00
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-o9fb9c3
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oa34898
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oae3a25
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-ob4864f
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-ob9cd82
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oc2618e
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oc33f19
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oc533ff
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oc6016c
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oc9f42f
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-occ7141
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-ocea69e
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-eki-oe17940
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-kaitai-shimekiri
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-kouken
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-nagaya
+  - 押す「メニュー」 押せない（かぶっている button）
+- /uru-souzoku-touki
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha-jikka
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha-kyoyu
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha-saikenchiku
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha-shakuchi
+  - 押す「メニュー」 押せない（かぶっている button）
+- /gyosha-urenokori
+  - 押す「メニュー」 押せない（かぶっている button）
+- /present
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/f116181e
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/9d111208
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/4397fa8a
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261227-e45f4e
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261228-20ba08
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .big
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261228-c8dcbc
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
   - 押す「メニュー」 押せない（かぶっている button）
 - /jikka/shindan
   - 押す「メニュー」 押せない（かぶっている button）
@@ -295,50 +291,35 @@
 - /kaitai-neyagawa
   - 押す「メニュー」 押せない（かぶっている button）
 
-## k-sp（165ページ・✕ 10）
+## k-sp（165ページ・✕ 8）
 
-- /
-  - 重なって押し間違える 12/27 まで和歌山城 光​と​幻想​の​夜1 ⇄ 4/11 まで没後​100​年 クロード・モネ​ / 4/11 まで没後​100​年 クロード・モネ​ ⇄ きょう行ける 145件すべて →
-- /fudosan-list
-  - 押す「1大阪市浪速区大阪・マンション 3,70」 閉じるが押せない #sh ← div.bk
-- /okaimono
-  - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
-  - 押す「−21%水1Lあたり 60円」 閉じるが押せない #sh ← div.bk
 - /hatsumode
   - 隠れて押せない 阪急電鉄 全線 ← #ch / 阪神電車 全線 ← #ch / 南海電鉄 南海線・高野線 ← .ld
-  - 重なって押し間違える 南海電鉄 南海線・高野線 ⇄ 電車・バスで大阪駐車場なし住吉大社大晦日〜三が日 / 南海電鉄 南海線・高野線 ⇄ 電車・バスで大阪駐車場なし今宮戎神社大晦日〜三が
-- /uru-kaitai-shimekiri
-  - 重なって押し間違える くわしく ⇄ 市のページ
-- /o/a864b7a3
-  - 隠れて押せない iPhone・そのほか ← 
-- /o/eca6ae04
-  - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261220-6bf954
-  - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261221-820100
-  - 隠れて押せない iPhone・そのほか ← 
-- /kaiten/20261221-4836e2
-  - 隠れて押せない iPhone・そのほか ← 
+  - 重なって押し間違える 南海電鉄 南海線・高野線 ⇄ 駐車場なし電車・バスで大阪住吉大社大晦日〜三が日 / 南海電鉄 南海線・高野線 ⇄ 駐車場なし夜通し参れる大阪今宮戎神社大晦日〜三が
+- /fudosan-list
+  - 押す「1大阪市浪速区大阪・マンション 3,70」 閉じるが押せない #sh ← div.bk
+- /o/f116181e
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /o/9d111208
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /o/4397fa8a
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /kaiten/20261227-e45f4e
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+- /kaiten/20261228-20ba08
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .big
+- /kaiten/20261228-c8dcbc
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
 
-## t-pc（165ページ・✕ 67）
+## t-pc（165ページ・✕ 65）
 
-- /ima
-  - 重い処理 776ms
-- /okaimono
-  - 表示がずれる CLS 0.136
-  - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
-  - 押す「−21%水1Lあたり 60円」 閉じるが押せない #sh ← div.bk
-- /kaiten
-  - 重い処理 707ms
-- /koyo
-  - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode
   - 隠れて押せない 京急電鉄 よこすか​カウントダウン向け ← 
   - 押す「メニュー」 押せない（かぶっている button）
+- /koyo
+  - 押す「メニュー」 押せない（かぶっている button）
 - /chika-kanto
   - 押す「メニュー」 押せない（かぶっている button）
-- /ranking
-  - 重い処理 727ms
 - /uru
   - 押す「メニュー」 押せない（かぶっている button）
 - /ikura
@@ -354,41 +335,24 @@
 - /furusato
   - 押す「メニュー」 押せない（かぶっている button）
 - /kaiten-week
-  - 重い処理 646ms
+  - 押す「メニュー」 押せない（かぶっている button）
 - /moushikomi
   - 押す「メニュー」 押せない（かぶっている button）
 - /koe
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas
-  - 重い処理 828ms
+- /setsubun
   - 押す「メニュー」 押せない（かぶっている button）
-- /cake
+- /ume
+  - 押す「メニュー」 押せない（かぶっている button）
+- /ichigo
+  - 押す「メニュー」 押せない（かぶっている button）
+- /tenrankai
+  - 押す「メニュー」 押せない（かぶっている button）
+- /yuki
   - 押す「メニュー」 押せない（かぶっている button）
 - /otoku
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsuuri
-  - 押す「メニュー」 押せない（かぶっている button）
-- /nenmatsu
-  - 押す「メニュー」 押せない（かぶっている button）
-- /toshikoshi
-  - 押す「メニュー」 押せない（かぶっている button）
-- /odekake-saitama
-  - 重い処理 659ms
-- /present
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-tokyo
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-kanagawa
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-saitama
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-chiba
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-ibaraki
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-tochigi
-  - 押す「メニュー」 押せない（かぶっている button）
-- /koyo-gunma
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/123fdc
   - 押す「メニュー」 押せない（かぶっている button）
@@ -430,32 +394,53 @@
   - 押す「メニュー」 押せない（かぶっている button）
 - /hatsumode/86e8b7
   - 押す「メニュー」 押せない（かぶっている button）
-- /chika-tokyo
-  - 重い処理 648ms
+- /hatsumode/904d9d
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/d4bd27
+- /hatsumode/c2385f
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/e92cda
+- /hatsumode/49d48e
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/1dd21c
+- /hatsumode/d736bd
   - 押す「メニュー」 押せない（かぶっている button）
-- /christmas/ff75f2
+- /nenmatsu
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/de92c9c6
+- /hatsumode/ba793b
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/40e24972
+- /hatsumode/94c173
   - 押す「メニュー」 押せない（かぶっている button）
-- /o/241d7006
-  - 隠れて押せない iPhone・そのほか ← .dsec
+- /hatsumode/d82467
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261220-a800c0
-  - 隠れて押せない iPhone・そのほか ← .dtx
+- /hatsumode/292b76
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261220-6c7705
-  - 隠れて押せない iPhone・そのほか ← .dtx
+- /christmas
   - 押す「メニュー」 押せない（かぶっている button）
-- /kaiten/20261221-7b09c6
-  - 隠れて押せない iPhone・そのほか ← .dtx
+- /cake
+  - 押す「メニュー」 押せない（かぶっている button）
+- /toshikoshi
+  - 押す「メニュー」 押せない（かぶっている button）
+- /hina
+  - 押す「メニュー」 押せない（かぶっている button）
+- /valentine
+  - 押す「メニュー」 押せない（かぶっている button）
+- /present
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/39486dda
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/3111c936
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /o/7e2604e6
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261227-94a8ad
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261228-42f076
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+  - 押す「メニュー」 押せない（かぶっている button）
+- /kaiten/20261228-ab2e84
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
   - 押す「メニュー」 押せない（かぶっている button）
 - /jikka/shindan
   - 押す「メニュー」 押せない（かぶっている button）
@@ -466,19 +451,26 @@
 - /kaitai-kawasaki
   - 押す「メニュー」 押せない（かぶっている button）
 
-## t-sp（165ページ・✕ 5）
+## t-sp（165ページ・✕ 9）
 
+- /hatsumode
+  - 重なって押し間違える 京急電鉄 よこすか​カウントダウン向け ⇄ すべて / 京急電鉄 よこすか​カウントダウン向け ⇄ 夜通し参れる / 京急電鉄 よこすか​カウントダウン向け ⇄ 車で行ける
 - /fudosan-list
   - 押す「1港区東京・人口 272,478人+16」 閉じるが押せない #sh ← div.bk
-- /okaimono
-  - 押す「−27%お米1kgあたり 348円」 閉じるが押せない #sh ← div.bk
-  - 押す「−21%水1Lあたり 60円」 閉じるが押せない #sh ← div.bk
 - /ranking
   - 押す「その​ほか関東7都県の若い街関東7都県の」 閉じるが押せない #sh ← div.bk
   - 押す「その​ほか関東7都県の世帯住宅地の​値段」 閉じるが押せない #sh ← div.bk
   - 押す「その​ほか東京23区の若い街東京23区の」 閉じるが押せない #sh ← div.bk
-- /o/241d7006
-  - 隠れて押せない iPhone・そのほか ← .dsec
-- /kaiten/20261220-6c7705
-  - 隠れて押せない iPhone・そのほか ← .dtx
+- /o/39486dda
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /o/3111c936
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /o/7e2604e6
+  - 隠れて押せない Googleカレンダー ←  / iPhone・そのほか ← 
+- /kaiten/20261227-94a8ad
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+- /kaiten/20261228-42f076
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
+- /kaiten/20261228-ab2e84
+  - 隠れて押せない Googleカレンダー ← .dtx / iPhone・そのほか ← .dtx
 
