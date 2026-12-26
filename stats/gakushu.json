@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 9307・OAI-SearchBot 1477・bingbot 29・crawler 28・ExaSearchBot 5・Reflectionbot 4",
+   "num": "HeadlessChrome 9310・OAI-SearchBot 1477・bingbot 29・crawler 28・ExaSearchBot 5・Reflectionbot 4",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -269,7 +269,7 @@
   {
    "id": "noindex",
    "name": "載せるなの印（noindex）が付いたページ",
-   "num": "サイトマップ 2758枚のうち 0枚",
+   "num": "サイトマップ 2759枚のうち 0枚",
    "line": "0枚",
    "ans": "当たり",
    "why": "付いていると、Google は絶対に載せない",
@@ -5578,6 +5578,10 @@
    [
     "2026-12-26",
     296
+   ],
+   [
+    "2026-12-26",
+    296
    ]
   ],
   "idx": [
@@ -7688,6 +7692,10 @@
    [
     "2026-12-26",
     3
+   ],
+   [
+    "2026-12-26",
+    0
    ],
    [
     "2026-12-26",
