@@ -25,6 +25,7 @@ yado = json.load(open(_yf, encoding="utf-8")) if os.path.exists(_yf) else {}
 yado = {re.sub(r"\s+", "", k): v for k, v in yado.items()}
 try: KAISAI = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kaisaibi.json"), encoding="utf-8")).items() if isinstance(v, dict)}
 except Exception: KAISAI = {}
+FUYOU = re.compile(r"(?:予約|事前申込|申し?込み?)(?:み)?(?:・申し?込み?)?は?(?:不要|要りません|いりません)")  # 12/26 料金の案内が無い催しで「入場 公式で確認」とだけ出ていた（投稿から着く和歌山城）→ 分かっている「申し込みは不要」を出す
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
 _MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
 def _mmc(v):
@@ -412,7 +413,7 @@ for sp in spots:
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
     # 11/20 料金が分かる時は「入場：公式で確認」を出さない（下の「料金」の行で分かる）
-    if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else "公式で確認"}</b></div>'
+    if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else ("申し込みは不要（料金は公式で確認）" if FUYOU.search(mo.get("note", "")) else "公式で確認")}</b></div>'
     # 12/17 夜の提案（687/688/694/698）：「時間」「料金」の1つの欄に、最終入場・受付・予約・申込が混ざって読みにくかった → 区切りごとに別の欄へ（文はそのまま・並べ替えるだけ）
     def _wake(t, rx):
         seg, cur, dep = [], "", 0   # かっこの中では切らない（「（開場17:00、最終入場21:30）」）
