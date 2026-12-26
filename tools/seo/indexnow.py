@@ -21,8 +21,15 @@ for site, host in SITES:
         ent = re.findall(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml)
         first = not any(r.get("site") == site and r.get("code") in (200, 202) and r.get("n", 0) > 50 for r in st["rows"])
         urls = [u for u, lm in ent if first or lm == day or (monday and not lm)]
+        # 12/26 検索に出していなかった種類（初売りの1店 約1,170枚）を出しても、更新日が前の日のままで知らせが届かない → 種類ごとの枚数が前の回より50枚以上ふえたら、その種類は全部知らせる
+        kubun = {}
+        for u, _ in ent: k = u.split("/")[3]; kubun[k] = kubun.get(k, 0) + 1
+        mae = st.setdefault("kubun", {}).get(site)
+        fueta = {k for k, n in kubun.items() if mae and n - mae.get(k, 0) >= 50}
+        urls = list(dict.fromkeys(urls + [u for u, _ in ent if u.split("/")[3] in fueta]))
         urls = [u for u in urls if u.startswith(f"https://{host}/")][:10000]
         row["all"] = len(ent)
+        if fueta: row["fueta"] = sorted(fueta)
         if urls:
             body = json.dumps({"host": host, "key": KEY, "keyLocation": f"https://{host}/{KEY}.txt", "urlList": urls}).encode()
             r = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
