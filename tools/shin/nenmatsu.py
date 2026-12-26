@@ -83,7 +83,7 @@ _OBOE = re.compile(r"(?:施設|館|百貨店|全館|店舗)全体(?:の[^、。]
                    # 12/26 Bing に出す前に全部読んだ：「当該店は営業例外なし」「福袋の案内なし」「初売り企画の告知なし」など調べた人の言葉が71か所
                    r"|共通案内|(?:近畿圏|首都圏)の公式案内|例外なし|告知なし|告知に時刻なし|特別案内なし|福袋の案内なし|未記載|変更記載|取り置き保証|個別表参照")
 def okyaku(v):
-    if isinstance(v, str): v = v.replace("当該店の", "この店の").replace("当該店", "この店の")
+    if isinstance(v, str): v = v.replace("当該店の", "この店の").replace("当該店", "この店の").replace("当該売場", "この売場")
     if not isinstance(v, str) or not (_OBOE.search(v) or "個店" in v): return v
     v = v.replace("年始は個店の時間・休業例外あり", "年始は店ごとに違う").replace("1/3個店の例外は別案内", "1/3は一部の店が違う")
     v = re.sub(r"（([^（）]*)）", lambda m: "" if _OBOE.search(m.group(1)) else m.group(0), v)
