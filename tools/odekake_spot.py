@@ -361,6 +361,9 @@ for sp in spots:
     _mt = re.search(r"〜\s*(\d+月(?:上旬|中旬|下旬|末))", sp["dline"] or "") if sp["st"] else None
     if _mt: when, stat = jd(sp["st"]) + "〜" + _mt.group(1), re.sub(r"・あと\d+日$", "", stat)
     lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{_mt.group(1)}まで開かれます。" if _mt else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
+    # 12/26 終わりの日が決まっていない灯り（通天閣・明石海峡大橋など）に「11月2日に開かれます」と1日だけの催しのように書いていた
+    if sp["st"] and "開催中" in stat and sp["st"] < TODAY and sp["en"] in ("", None, sp["st"]) and len(_ds) < 2 and not _mt:
+        lead = lead.replace(f"、{jd(sp['st'])}に開かれます。", f"、{jd(sp['st'])}から続いています。"); when = f"{jd(sp['st'])}から"
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
     if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
