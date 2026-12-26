@@ -5514,6 +5514,20 @@
    "src": "prtimes",
    "auto": 1,
    "rechk": "2026-12-26"
+  },
+  {
+   "d": "2027-01-22",
+   "k": "open",
+   "p": "兵庫",
+   "n": "松屋 姫路辻井店（松のや併設）",
+   "pt": "牛めしの松屋と、とんかつの松のやが1つの店に入る新店です。朝10時に開きます。",
+   "pl": "姫路市",
+   "tm": "",
+   "u": "https://bento.matsuyafoods-holdings.jp/sp/shopsearch/shop_new_close.html",
+   "added": "2026-12-26",
+   "src": "yoru",
+   "auto": 1,
+   "shinki": "新規"
   }
  ]
 }
