@@ -57,10 +57,17 @@ def iu(k, v):
     """12/24 時間・料金を文にする。「時間は6:30から入場できますです」「料金はお参りは無料です」のような二重の言い方を作らない（関西・関東で同じ）"""
     v = v.strip().rstrip("。")
     v = re.sub(r"(公式)(?:ページ|サイト)?(?:で確認|案内参照|の公式告知参照)$", r"公式ページで確かめてください", v)
-    owari = "" if re.search(r"(?:ます|です|ません|ください)$", v) else "です"
+    v = re.sub(r"^公式(?:ページ|サイト)?で確認(（[^）]*）)$", r"公式ページで確かめてください\1", v)
+    owari = "" if re.search(r"(?:ます|です|ません|ください)(?:（[^）]*）)?$", v) else "です"
     if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
     atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
     return f"{atama}{v}{owari}。"
+def midashi(k, v):
+    """12/26 検索に出る説明の「時間は時間は寺社によってちがう」の二重を作らない（iu と同じ見分け）"""
+    return v if re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は{v}"
+def jikan_ok(v):
+    """12/26 「時間は公開公園です」「時間は駐車場が無料です」「時間は月曜休みです」＝時間でない物は時間の欄に出さない（関西・関東で同じ）"""
+    return bool(re.search(r"\d|終日|日没|日の入|夕|朝|昼|夜|開館|開園|開いて|常時|営業|拝観|いつでも|ちがう|違う|異な|ごと|毎|案内|各店|公式", v or ""))
 
 
 def _memo_clean(s):
@@ -72,10 +79,16 @@ import unicodedata as _ud
 try: _OGP = json.load(open("tools/odekake_ogp.json", encoding="utf-8"))
 except Exception: _OGP = {}
 def _sn(t):  # 12/5 出典の名前：【公式】・[公式サイト]・「 - 」の後ろ・年を外す
-    t = re.sub(r"【[^】]*】|\[[^\]]*\]|（公式[^）]*）|公式(ウェブサイト|サイト|ホームページ|HP)", "", t or "")
+    _kire = len(t or "") == 30 and not re.search(r"\s[-–]\s|｜|\|", t or "")
+    t = re.sub(r"【[^】]*】|\[[^\]]*\]|[≪［]公式[≫］]|（公式[^）]*）|公式(ウェブサイト|サイト|ホームページ|HP)", "", t or "")
     t = re.split(r"\s+[-–]|｜|\|", t)[0]
     t = re.sub(r"20\d\d", "", t).strip(" 　-–:：")
-    return t[:24] or "公式ページ"
+    if not re.fullmatch(r"[\w.\-]+\.[a-z]{2,}", t, re.A) and _kire:
+        # 12/26 変さがし：「WORLD OF ERIC CARLE’S VE」と言葉の途中で切れていた（元の表が30字で切れている）→ 区切りまで戻す。区切りが無ければ「…」
+        k = re.sub(r"[\s　・、/／:：～〜~]+[^\s　・、/／:：～〜~]*$", "", t); k = re.sub(r"(?:\s+(?:of|in|the|by|and|for|at|×))+$", "", k, flags=re.I)
+        t = k if len(k) >= 6 else t + "…"
+    t = re.sub(r"[（(「『［][^）)」』］]*$", "", t).rstrip(" 　+・、-–│")   # 12/25 変さがし：「Gunma Flower Park +（ぐんまフ」＝切った所でかっこが片割れ
+    return t or "公式ページ"
 
 def _hi_chigau(t, st, en):
     """12/23 公式ページの紹介に、別の会場・去年の日が書いてあった（水戸の展覧会に「3/26(水)より松屋銀座」・てんしばに「2025年11月28日〜」）
@@ -151,7 +164,8 @@ def e(x): return html.escape(x, quote=True)
 
 spots, seen = [], set()
 # 11/18 オーナー「改善点はないか常にみてるか？」→ イルミ・紅葉のページのカードにも1件ページを作る（押すとすぐ公式へ飛ぶのをなくす）
-SRC = s + "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob("links/illumination*.html")) + sorted(glob.glob("links/koyo*.html")))
+# 12/26 府県ごとの紅葉ページは件数が0になると作り直されず、古い札が残る（室生寺・勝尾寺が終わりにならなかった）→ 全部入りの2枚だけ読む
+SRC = s + "".join(open(f, encoding="utf-8").read() for f in ["links/illumination.html", "links/koyo.html"] if os.path.exists(f))
 for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', SRC, re.S):
     a = {k: html.unescape(v) for k, v in re.findall(r'(data-[\w-]+|href)="([^"]*)"', m.group(1))}
     b = m.group(2)
@@ -205,6 +219,8 @@ _byid = {sp["id"]: sp for sp in spots}
 def _fresh(t):
     """11/27 夜の見回り：残した「終わりました」のページの「ほかのおでかけ」が、作った日の日程のままだった（コナンの延長が11/29のまま）
     → 毎回、今の日程に書き直す。もう一覧に無い催しのリンクは外す"""
+    if 'data-ended=' in t: t = re.sub(r'<a [^>]*href="https://calendar\.google\.com/[^"]*"[^>]*>[^<]*</a>', '', t)  # 12/26 終わった催しに「12/25までをカレンダーに入れる」が残っていた
+    t = re.sub(r"駐車場はなしです", "駐車場はありません", re.sub(r"駐車場は(?:駐車場)?ありです", "駐車場があります", t))  # 12/26 作り直さない終わったページに前の言い方が残っていた
     def f(m):
         o = _byid.get(m.group(1))
         if not o: return ""
@@ -354,8 +370,9 @@ for sp in spots:
     if kv.get("メモ") and not mo.get("note"): mo["note"] = kv["メモ"].rstrip("。") + "。"
     if kv.get("休み") and not mo.get("note"): mo["note"] = ("開くのは" if "のみ" in kv["休み"].split("・")[0] else "休みは") + kv["休み"].rstrip("。") + "。"  # 11/20「休みは金土日祝のみ」と逆の意味に読めていた
     if sp["free"] and mo.get("price") and not re.search(r"\d[\d,]*円", mo["price"]): mo.pop("price")  # 11/20「入場：無料」と「料金：入場は無料」が2行続いていた（関東と同じ）
-    has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
     if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
+    if mo.get("time") and not jikan_ok(mo["time"]): mo = {k: v for k, v in mo.items() if k != "time"}
+    has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
     if mo.get("time"): lead += iu('時間', mo['time'])
     if mo.get("price"): lead += iu('料金', mo['price'])
     if mo.get("park"): lead += KY.park_bun(mo['park'])
@@ -364,7 +381,7 @@ for sp in spots:
     jn = json.dumps(nm, ensure_ascii=False).replace("</", "<\\/")
     title = f"{nm if re.search(r'20[23]\d', nm) else nm + " " + yr}｜{'・'.join(has) + '・' if has else ''}日程・場所{'' if len(has) > 1 else ('・入場無料' if sp['free'] else '・アクセス')}（{sp['city'] if sp['city'].startswith(fu) else fu + sp['city']}）｜TOWN NOTE"
     _w = re.sub(r"^\d{4}年の日程は", "", when)  # 11/30「2026年の日程は2026年の日程は発表前」と2回続いていた（44ページ）
-    desc = f"{nm}（{fu}{where}）の{yr}年の日程は{_w}。{'入場無料。' if sp['free'] else ''}{('時間は' + mo['time'] + '。') if mo.get('time') else ''}{('料金は' + mo['price'] + '。') if mo.get('price') else ''}公式ページ、地図、近くの宿をまとめました。{upd}確認。"
+    desc = f"{nm}（{fu}{where}）の{yr}年の日程は{_w}。{'入場無料。' if sp['free'] else ''}{(midashi('時間', mo['time']) + '。') if mo.get('time') else ''}{(midashi('料金', mo['price']) + '。') if mo.get('price') else ''}公式ページ、地図、近くの宿をまとめました。{upd}確認。"
     # 11/30 同じ催しのページが2〜3枚あり検索で取り合っていた（談山神社 ライトアップ 2026 が479回出てクリック0）→ 正のページへ canonical
     canon = f"{BASE}/o/{SAME.get(sp['id'], sp['id'])}"
     ev = {"@type": "Event", "name": nm, "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",

@@ -216,3 +216,7 @@ MEISHO = [
  ("滋賀","西明寺（湖東三山）","甲良町","10月下旬〜12月上旬","800円","https://saimyouji.com/flower/",""),
  ("滋賀","メタセコイア並木","高島市","11月下旬〜","無料","https://takashima-kanko.jp/area/autumn.html",""),
 ]
+# 12/26 日程が分からないままの紅葉（好古園・談山神社・室生寺・勝尾寺）が、12月の終わりも「日程は公式ページで」と一覧に残っていた → 紅葉の季節の外（12/16〜7月）は、日の無い紅葉を出さない
+import datetime as _dt
+_kyo = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
+if (12, 16) <= (_kyo.month, _kyo.day) or _kyo.month <= 7: KOYO = [k for k in KOYO if k[3]]

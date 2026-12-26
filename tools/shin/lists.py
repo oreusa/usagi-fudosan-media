@@ -10,6 +10,14 @@ except ImportError:
 # 12/17 夜 C-3：「12/12・13・19・20・24の5日だけ」の催しを、間の日にも「きょう開いている」と出していた → 飛び飛びの日を読んで、その日だけにする
 _TS = None
 
+def jiki_sugi(x, today):
+    """12/25 「2026年12月上旬」の店が、時期が過ぎても「予定」のままだった → 時期の終わりを過ぎたか"""
+    m = re.search(r"(?:(\d{4})年)?(\d{1,2})月(上旬|中旬|下旬)?", x.get("fuzzy") or "")
+    if not m: return False
+    y, mo = int(m.group(1) or x["d"][:4]), int(m.group(2))
+    return today > f"{y}-{mo:02d}-{ {'上旬': 10, '中旬': 20}.get(m.group(3), 31):02d}"
+
+
 def _kw(x):
     """list.js と同じ：「これから」でも開く日（id の頭8けた）が日本時間のきょうより前なら「開いた」。日が未発表の店はそのまま"""
     import datetime as _d
@@ -354,8 +362,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         if it['id'][:8] != d.strftime('%Y%m%d'): it['dd'] = d.strftime('%Y%m%d')  # 12/22 開店日が変わった店はアドレスの日付（id）が古いまま → 本当の日は dd
         # 11/23 夜の見回り：日がまだ発表されていない店（fuzzy＝「2027年3月」）が日付の欄で 3/1 になっていた → 「3月予定（日は未発表）」と書く。期間限定の終わりも「〜12/13」の形に
         if x.get("fuzzy"):
-            fz = x["fuzzy"]; it["d"] = re.sub(r"^\d{4}年", "", fz) + "予定（日は未発表）・" + lab; it["big"] = ""
-            it["rows"] = [r for r in [["日", fz + "予定（日はまだ発表されていません）"], ["場所", x.get("pl") or x["p"]], ["時間", x.get("tm") or ""]] if r[1]]
+            fz = x["fuzzy"]; _sg = jiki_sugi(x, TD); it["d"] = re.sub(r"^\d{4}年", "", fz) + ("の予定だった店（開いた日は未発表）・" if _sg else "予定（日は未発表）・") + lab; it["big"] = ""
+            it["rows"] = [r for r in [["日", fz + ("の予定でした（開いた日は発表されていません）" if _sg else "予定（日はまだ発表されていません）")], ["場所", x.get("pl") or x["p"]], ["時間", x.get("tm") or ""]] if r[1]]
         elif x.get("end"):
             _e = datetime.date.fromisoformat(x["end"]); it["rows"][0][1] = it["rows"][0][1].replace("〜" + x["end"], f"〜{_e.month}月{_e.day}日")
         if v: it.update({'im': v['img'], 'cr': v['cr'], 'cu': v.get('page', '')})
@@ -461,7 +469,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             return json.loads(html.unescape(re.search(r'id="d" type="application/json">(.*?)</script>', t, re.S).group(1)).replace('<\\/', '</'))
         now = [x for x in items if x['s'] <= TD <= x['e'] and tobi(x, TD) is not False]
         pc = {p: sum(1 for x in now if x['p'] == p) for p in PREFS}
-        ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im')]  # 11/21 表紙の顔：中身に合う・きれいな写真を先に
+        ph = [x for x in sorted(now, key=lambda x: ((1 if (x.get('k') == 'light' and not x.get('nt')) or (x.get('k') == 'koyo' and not x.get('wm')) else 0), -(x.get('vb') or 0) // 6, x['e'])) if x.get('im') and not (x.get('k') == 'koyo' and not '09-01' <= TD[5:] <= '12-15')]  # 12/26 冬の「いま見頃」に紅葉を出さない　# 11/21 表紙の顔：中身に合う・きれいな写真を先に
         top, used = [], set()
         while len(top) < 8 and ph:
             for p in PREFS:
@@ -509,7 +517,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                'ie': {'n': len(ie['towns']), 'tw': [{'n': t_['n'], 'r': t_['r8'], 'id': t_['id']} for t_ in tw]},
                'kau': {'n': len(kau['cats']), 'ks': ks},
                'kai': {'n': cn['soon'], 'x': ka, 'l': (lambda L, S=set(): [y for y in L if not (y['im'] in S or S.add(y['im']))][:6])([{k: x[k] for k in ('t', 'd', 'im', 'sp', 'p', 'big') if k in x} for x in reversed(kt) if x['w'] == 'soon' and x.get('im') and x.get('sp') and (not ka or x.get('sp') != ka.get('sp'))])},  # 12/4 競合くらべ：表紙に「もうすぐ開くお店」の写真6つ
-               'ko': (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
+               'ko': None if not '09-01' <= TD[5:] <= '12-15' else (pick_ph(lambda x: x.get('k') == 'koyo' and x.get('im') not in {q['im'] for q in pick_ph(lambda x: True, 5)}, 1) or pick_ph(lambda x: x.get('k') == 'koyo', 1) or [None])[0],
                'ft': [['おでかけ', [['関西のおでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まりで行く', '/tomari'], ['初詣', '/hatsumode']]],
                       ['家と土地', [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['家を買いたい', '/sagasu'], ['実家・空き家ノート', '/jikka/'], ['3問でわかる実家の診断', '/jikka/shindan/'], ['解体・片付けの費用', '/kaitai'], ['解体の補助金', '/kaitai-ranking'], ['空き家が多い街', '/akiya-ranking']]],
                       ['おかいもの', [['日用品の値段くらべ', '/okaimono'], ['値下がりした物', '/nesage'], ['ふるさと納税', '/furusato'], ['開店・閉店ニュース', '/kaiten'], ['今週オープンのお店', '/kaiten-week']]],

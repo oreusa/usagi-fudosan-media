@@ -5,8 +5,16 @@
 関西 usagi tools/seo/usuku_kisetsu.py ＝ 関東 akari scripts/usuku_kisetsu.py（写し。片方を直したら cp）"""
 import os, re, sys
 R, HOST = sys.argv[1], sys.argv[2]
+# 12/26 もう過ぎた締め切り・「12/25までのツリー」に「（終わりました）」を付ける（owari.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import owari
+owari.run(R)
 SEGS = ("hatsumode", "hatsuuri", "kawaru", "christmas", "nenmatsu", "toshikoshi", "kaiten", "o")  # 12/13 開店1店・おでかけ1件も（自前の字が中央290字・夜が書き足せば自動で戻る）
 META = '<meta name="robots" content="noindex,follow" data-usuku="k">'
+# 12/26 年末年始に店や寺の名前で探す人は Bing から着いていた（三宮オーパ2・西宮阪急の年始の営業時間、神戸ラピスホールの除夜の鐘）のに、初売りの1店 約1,170枚は
+# 全部の検索から外れていた。薄いと困るのは Google の評価だけ → この3つは googlebot だけの noindex にし、全部入りのサイトマップ（Bing・IndexNow 用）には残す
+META_G = META.replace('name="robots"', 'name="googlebot"')
+GDAKE = ("hatsuuri", "toshikoshi", "hatsumode")
 MIN = 600
 def text_len(s):
     b = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>", "", s, flags=re.S | re.I)
@@ -43,10 +51,15 @@ for seg in SEGS:
             u = f"{seg}/{f[:-5]}"
             if text_len(s.replace(META, "")) < MIN or own_len(p) < OWN_MIN:
                 thin.add(u)
+                if seg in GDAKE:
+                    t = s.replace(META, "").replace(META_G, "")
+                    if 'name="robots"' not in t: t = t.replace("</head>", META_G + "</head>", 1)
+                    if t != s: open(p, "w", encoding="utf-8").write(t)
+                    continue
                 if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
             else:
                 keep.add(u)
-                if META in s: open(p, "w", encoding="utf-8").write(s.replace(META, ""))
+                if META in s or META_G in s: open(p, "w", encoding="utf-8").write(s.replace(META, "").replace(META_G, ""))
 # 12/5 府県ごとの紅葉・イルミの一覧（/koyo-nara 等）も、載る物が1〜2件だと本文が175〜560字で薄い → 同じ扱い（親の /koyo・/illumination は外さない）
 for sd, f in [(d, f) for d in (R, os.path.join(R, "shin")) if os.path.isdir(d) for f in sorted(os.listdir(d))]:  # 関西は links/shin/・関東は site/ の直下
     if not re.fullmatch(r"(koyo|illumination)-[a-z]+\.html", f) or f == "illumination-muryo.html": continue
@@ -87,7 +100,11 @@ for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
     p = os.path.join(R, sm)
     if not os.path.exists(p): continue
     x = open(p, encoding="utf-8").read(); y = x
+    # 12/26 作る係が2つ同時に走ると、同じ住所の行が両方から入り2行になる（初売り 921枚）→ 先の1行だけ残す
+    _mita = set()
+    y = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>\s*", lambda m: "" if m.group(1) in _mita else (_mita.add(m.group(1)) or m.group(0)), y, flags=re.S)
     for u in thin:
+        if sm != "sitemap-main.xml" and u.split("/")[0] in GDAKE: continue  # Google に渡してあるのは main だけ
         y = re.sub(r"<url>\s*<loc>https://" + re.escape(HOST) + "/" + re.escape(u) + r"/?</loc>.*?</url>\s*", "", y, flags=re.S)
     if y != x: rm += x.count("<url>") - y.count("<url>"); open(p, "w", encoding="utf-8").write(y)
 print(f"季節の1件ページ：薄い {len(thin)}枚 noindex・サイトマップから {rm}行外した／中身あり {len(keep)}枚")

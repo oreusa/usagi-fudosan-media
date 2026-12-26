@@ -239,6 +239,7 @@ def odekake():
         u = html.unescape(a.get('href', ''))
         key = (t, a.get('data-s'))
         if not t or key in seen or not a.get('data-e'): continue
+        if a['data-e'] < str(KYO): continue   # 12/26 12/25 で終わった催しが HTML の一覧に残っていた（画面では隠れるが、検索の機械には「開催中」に見える）
         if KYU.mosu_sumi(t, KYO): continue   # 12/23 申し込みが終わった催しは一覧に並べない（1件ページは残す）
         seen.add(key)
         v = byn.get(norm(t)) or byu.get(u) or {}

@@ -73,13 +73,13 @@
 "desc": "",
 "img": "",
 "site": "awaji-botanicalgarden.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://awaji-botanicalgarden.com/wintergarden26/": {
 "desc": "",
 "img": "",
 "site": "awaji-botanicalgarden.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://awaji-kaikyopark.kkr.mlit.go.jp": {
 "desc": "淡路島 国営明石海峡公園",
@@ -289,8 +289,10 @@
 "tried": "2026-12-05"
 },
 "https://glass-fest.jp/": {
-"err": "<urlopen error timed out>",
-"tried": "2026-12-23"
+"desc": "[ガラスフェス] GLASS ART & CRAFT FESTIVAL -硝子の魅力発掘!!-",
+"img": "",
+"site": "glass-fest.jp",
+"tried": "2026-12-26"
 },
 "https://glass-fest.jp/kobe27/": {
 "err": "HTTP Error 404: Not Found",
@@ -448,7 +450,7 @@
 "desc": "",
 "img": "",
 "site": "hosotsuji-ihee-museum.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://hosotsuji-ihee-museum.com/exhibition#surprising": {
 "desc": "",
@@ -1082,7 +1084,7 @@
 },
 "https://katsuo-ji-temple.or.jp/autumn/": {
 "err": "<urlopen error timed out>",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://keihanna-park.net/event/19th_photocontest/": {
 "desc": "恒例の公募写真展。 けいはんな記念公園の四季折々の景色をプロ・アマのカメラマンが撮った写真を展示します。",
@@ -1242,7 +1244,7 @@
 "desc": "",
 "img": "",
 "site": "murin-an.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://nachikan.jp/news/10372/": {
 "desc": "※内容に変更がありましたので再掲載いたします山と海がつながる、那智勝浦の“やりすぎ”な8日間和歌山県那智勝浦町では、地域資源である「まぐろ」をテーマに、山と海の魅力を楽しめるイベント「やりすぎまぐろフェス～山と海がつながる～」を今年も開催し...",
@@ -1520,7 +1522,7 @@
 "desc": "",
 "img": "",
 "site": "ncmoa.art",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://nesta.co.jp/event/580/": {
 "desc": "大自然を舞台にしたアクティビティをはじめ、手ぶらで楽しめる本格BBQ、天然温泉、プールなど日帰りでも宿泊でも楽しめる大自然の冒険テーマパークです。",
@@ -1776,31 +1778,31 @@
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://rokkosansilence-resort.com/20261120-1": {
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://rokkosansilence-resort.com/20261210-4": {
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://rokkosansilence-resort.com/20261213-2": {
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://rokkosansilence-resort.com/20261217-03": {
 "desc": "",
 "img": "",
 "site": "rokkosansilence-resort.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://saimyouji.com/flower/": {
 "desc": "湖東三山西明寺の公式ホームページ - 湖東三山のひとつ西明寺は、国宝の本堂や三重塔の建造物をはじめ、迫力の二大天王や十二神将といった重要文化財の数々があります。また紅葉と苔が美しい庭園が名所の西明寺は、西国薬師四十九霊場の第三十二番札所でもある。",
@@ -1872,7 +1874,7 @@
 "desc": "",
 "img": "",
 "site": "t.pia.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://takanohara-nigiwai.jp/event/%E3%81%9F%E3%81%8B%E3%81%AE%E3%81%AF%E3%82%89%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B326-27/": {
 "desc": "たかのはらイルミネーション‘26‐27",
@@ -1954,7 +1956,7 @@
 },
 "https://totteoki.kyoto.travel/events/12138/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://tove-moomins.exhibit.jp/": {
 "desc": "神戸市立博物館にて2026年10月10日（土）～12月13日（日）開催",
@@ -1972,7 +1974,7 @@
 "desc": "",
 "img": "",
 "site": "tsunagu.kyonoki-kyoto.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://tutuihachiman.jp/714/": {
 "desc": "新しい年にはじめて神社仏閣へ参り、その年の無病息災や平穏無事を祈り、また一年の誓いなどをお伝えするのが初詣です。来る新年、新しい自分への誓いや家族の安全、健康を願い、お参りください。ご祈祷受付時間午前9時～午後5時まで （家内安全、開運厄除けなど）1月1日～1月3日の三が日の期間はご予約なしで各種ご祈願お受けしております。※4日以降は企業の方のご予約が入っているためお受けできない時間帯がございます。",
@@ -2018,7 +2020,7 @@
 "desc": "",
 "img": "",
 "site": "wakayamajo.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://wakayamajo.jp/official-event/2076/": {
 "desc": "",
@@ -2357,7 +2359,7 @@
 "desc": "",
 "img": "",
 "site": "city.asago.hyogo.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.daito.lg.jp/soshiki/56/65351.html": {
 "desc": "",
@@ -2598,10 +2600,9 @@
 },
 "https://www.city.kusatsu.shiga.jp/citysales/odekakenavi/shokan20260930.html": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.kusatsu.shiga.jp/kurashi/chikicommunity/tabunkakyosei/measures/yasaniti_kouza.html": {
 "desc": "",
@@ -2621,14 +2622,13 @@
 "desc": "",
 "img": "",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.kusatsu.shiga.jp/kusatsujuku/honjin/honjin_2026winter.html": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.city.kusatsu.shiga.jp/images/ogp.png",
 "site": "city.kusatsu.shiga.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.kyotanabe.lg.jp/0000024492.html": {
 "desc": "",
@@ -2638,10 +2638,9 @@
 },
 "https://www.city.kyoto.lg.jp/bunshi/page/0000361194.html": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.city.kyoto.lg.jp/css/img/ogp.png",
 "site": "京都市情報館",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.kyoto.lg.jp/fushimi/page/0000360516.html": {
 "desc": "",
@@ -2766,7 +2765,7 @@
 "desc": "",
 "img": "",
 "site": "city.sakurai.lg.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.city.sanda.lg.jp/kanko_bunka_sports/event/25700.html": {
 "desc": "住所:兵庫県三田市屋敷町7番33号 開館時間:10時～17時休館日:毎週月曜日(月曜日が祝日の場合はその翌平日休館)、年末年始（12月28日～翌年1月4日）",
@@ -2920,7 +2919,7 @@
 "desc": "",
 "img": "",
 "site": "daiwa_com_jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.diamor.jp/": {
 "desc": "阪神梅田駅、大阪市営地下鉄各線梅田駅、JR大阪駅、JR北新地駅を相互に結ぶ、公共地下通路と一体化した地下街。",
@@ -2950,7 +2949,7 @@
 "desc": "",
 "img": "",
 "site": "eco-hyogo.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.eco-hyogo.jp/news/r9123/": {
 "desc": "",
@@ -3050,7 +3049,7 @@
 "desc": "",
 "img": "",
 "site": "hakodateyama.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.hankyu-dept.co.jp/honten/event/": {
 "desc": "大阪・梅田の阪急百貨店、阪急うめだ本店の英国フェアやハワイフェアなど海外フェアや、北海道や九州など日本各地の物産展のほか催し・イベントスケジュールをお届け。9階 催場、祝祭広場、阪急うめだホール、1階 コトコトステージ11など。",
@@ -3214,7 +3213,7 @@
 },
 "https://www.hyakusaiji.jp/": {
 "err": "<urlopen error [Errno 111] Connection refused>",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.hyogo-koukohaku.jp/modules/event/index.php?action=PageView&page_id=375": {
 "desc": "兵庫県立考古博物館公式ウェブサイトのクラフトバンドでつくる弥生のカゴのページです。",
@@ -3357,7 +3356,7 @@
 "desc": "",
 "img": "",
 "site": "jonangu.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.jr-odekake.net/navi/kyoto-150th-30th/assets/pdf/261125_kyoto_zutto_project.pdf": {
 "desc": "",
@@ -3411,7 +3410,7 @@
 "desc": "",
 "img": "",
 "site": "keihan.co.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.kidsplaza.or.jp/event/2026/12/002973/": {
 "desc": "お正月 オリジナル缶バッジをゲットしよう！｜イベントカレンダー｜キッズプラザ大阪は、遊んで学べるこどものための博物館。家族や、学校・幼稚園・保育園・子ども会でも楽しめる安心で安全な「チルドレンズミュージアム」",
@@ -3617,7 +3616,7 @@
 "desc": "",
 "img": "",
 "site": "kozame-ten.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.kunigikankounouen.com/fruit": {
 "desc": "和歌山県橋本市にある国城観光農園です。当園は8月下旬から12上旬にかけて、梨狩り、みかん狩り、柿狩り、キウイ狩りを行っております。果物によって旬の時期が異なるのでご注意ください。キウイ以外の果物は食べ放題になっております。",
@@ -3806,7 +3805,7 @@
 },
 "https://www.mistore.jp/store/kyoto/museum/event_list/event21.html": {
 "err": "The read operation timed out",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.miyako-eco.jp/event/event-39636/": {
 "desc": "",
@@ -3818,7 +3817,7 @@
 "desc": "",
 "img": "",
 "site": "momak.go.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.momaw.jp/exhibit/2026col_painting_sculpture/": {
 "desc": "「ジョージ・シーガル《煉瓦の壁ぞいに歩く男》から」と「和歌山ゆかりの画家と彫刻家を中心に」の2つのコーナーにて、作品を紹介しています。 エントランスホールでは、2016年に収蔵した國府理《ROBO Whale》を収蔵以来初公開。",
@@ -3854,7 +3853,7 @@
 "desc": "",
 "img": "",
 "site": "南海電気鉄道株式会社",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.nankai.co.jp/traffic/digital/nazotoki_2026.html": {
 "desc": "南海電鉄の鉄道情報。列車運行状況、ダイヤ検索、路線図、関西空港アクセスガイド、特急券、お得なきっぷ、バリアフリー情報などをご紹介しています。",
@@ -3914,7 +3913,7 @@
 "desc": "",
 "img": "",
 "site": "国立国会図書館",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.negoroji.org/nenkann-gyoujiyotei.html": {
 "desc": "�V�`�^���@�@���{�R�@���Ҏ�(������)�́A�a�̎R���k���@��o�s�Ɉʒu�����s�������60���A���E�g�t�E�ԋF���E�����{�̂����Ō����L���̊ό������ł��B�������ōs�����N�Ԃ̍s���\\������ē��������܂��B",
@@ -3950,7 +3949,7 @@
 "desc": "",
 "img": "",
 "site": "noh-theater.com",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.ohmitetudo.co.jp/ropeway/icoico/event/hatsuhinode-2027/": {
 "desc": "滋賀県近江八幡市の八幡山ロープウェーで初日の出をお楽しみいただけます。",
@@ -3978,13 +3977,13 @@
 },
 "https://www.osaka-airport.co.jp/": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.osaka-angenet.jp/konjyakukan": {
 "desc": "",
 "img": "",
 "site": "osaka-angenet.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.osaka-art-museum.jp/planned_exhibition/vietnam": {
 "desc": "大阪市立美術館は、特別展（大規模な美術展）や、館蔵品の展覧会などを開催している、歴史ある大阪の美術館です。",
@@ -4009,7 +4008,7 @@
 },
 "https://www.osaka-marathon.com/": {
 "err": "HTTP Error 404: Not Found",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.osaka-marathon.jp/": {
 "desc": "1982年から続く国内唯一の女子エリートマラソン。第46回大会は2027年1月31日（日）ヤンマースタジアム長居で開催。World Athletics プラチナラベル認定・MGCシリーズ女子G1。LA2028五輪＆北京2027世界陸上の日本代表選考競技会。",
@@ -4043,7 +4042,7 @@
 "desc": "",
 "img": "",
 "site": "奈良県",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.pref.nara.lg.jp/n046/p107032.html": {
 "desc": "",
@@ -4103,7 +4102,7 @@
 "desc": "",
 "img": "",
 "site": "大阪府",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.pref.osaka.lg.jp/moyo/o130140/000224.html": {
 "desc": "",
@@ -4145,13 +4144,13 @@
 "desc": "",
 "img": "",
 "site": "滋賀県",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.premiumoutlets.co.jp/kobesanda/information/": {
 "desc": "",
 "img": "",
 "site": "premiumoutlets.co.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.rihga.co.jp/osaka/christmas2026": {
 "desc": "リーガロイヤルホテルからの特別なクリスマス。ステイプランやレストランでのディナー、イベント情報やクリスマススイーツをご紹介いたします。",
@@ -4192,10 +4191,9 @@
 },
 "https://www.rokkosan.com/top/season_event/%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88/16403/": {
 "desc": "",
-"img": "",
-"shared": 1,
+"img": "https://www.rokkosan.com/top/wp-content/uploads/sites/20/2021/03/ogp.png",
 "site": "神戸・六甲山 公式おでかけサイト |",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.rokkosan.com/top/season_event/view/27152/": {
 "desc": "",
@@ -4205,7 +4203,7 @@
 },
 "https://www.sagawa-artmuseum.or.jp/plan/2026/10/post-183.html": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.sakai-tcb.or.jp/spot/detail/125": {
 "desc": "",
@@ -4363,7 +4361,7 @@
 },
 "https://www.takashimaya.co.jp/osaka/precure/": {
 "err": "The read operation timed out",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.tanabe-kanko.jp/view/sizen/kanbai/": {
 "desc": "世界農業遺産「みなべ・田辺の梅システム」認定の地 紀州石神田辺梅林は、梅の産地・田辺市を代表する梅林で、「一目30万本」と謳われます。眼下に広がる梅畑が太平洋に向かって山々と共に折り重なる様は当梅林の醍醐味になっています […]",
@@ -4385,7 +4383,7 @@
 },
 "https://www.tennoji-park.jp/event/detail/dd2f82b9-280e-4e35-92e6-39564f794961": {
 "err": "HTTP Error 403: Forbidden",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.tennojizoo.jp/event-info/48451/": {
 "desc": "天王寺動物園と長居植物園をめぐりながら、動物と植物のふしぎな関係を楽しく学べる人気イベント「動物と植物のつながり図鑑」を今年も開催します！自然の中では、動物と植物はさまざまな形でつながっています。動物が植物の種を運んだり、植物が動物の食べ物...",
@@ -4679,13 +4677,13 @@
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.westjr.co.jp/press/article/2026/09/30/items/260930_00_press_lucuasouth.pdf": {
 "desc": "",
 "img": "",
 "site": "westjr.co.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.yabu-kankou.jp/events/event/%E3%81%AF%E3%81%A1%E3%81%B6%E3%81%9B%E9%9B%AA%E3%81%BE%E3%81%A4%E3%82%8A-2": {
 "desc": "2027年2月27日(土)開催予定 場 所：養父市ハチ高原 ハチ高原スキー場",
@@ -4733,13 +4731,13 @@
 "desc": "",
 "img": "",
 "site": "淀川河川公園 | 都会の中の自然にでかけよう!発見しよう!",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.yodoko-geihinkan.jp/2026/12/07/27_hina/": {
 "desc": "",
 "img": "",
 "site": "yodoko-geihinkan.jp",
-"tried": "2026-12-23"
+"tried": "2026-12-26"
 },
 "https://www.yoshidajinja.com/": {
 "desc": "京都市左京区に鎮座し、節分祭や厄除詣発祥の社としてご崇敬いただいております。",

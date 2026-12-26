@@ -3,7 +3,7 @@
 J_CITY（関西）・kanto_hojo.tsv（関東）を読むどの機械も、この fix_st / fix_j を通す。"""
 import re, datetime
 
-_D = re.compile(r"(?:(20\d\d)年)?(\d{1,2})(?:月|/)(末日|末|\d{1,2})日?")
+_D = re.compile(r"(?:(20\d\d)年)?(\d{1,2})(?:月|/)(末日|末|\d{1,2})日?(?:（[月火水木金土日](?:・祝)?）)?")  # 12/25 「12月28日（月）まで」（四條畷市）が読めていなかった
 
 
 def _today():
@@ -38,12 +38,21 @@ def kigen(tx, today=None):
 
 
 def fix_st(tx, st, today=None):
-    if st != "受付中":
+    if st not in ("受付中", ""):  # 12/25 状態が空の加古川市も締め切りを過ぎたら終わりにする
         return st
     k = kigen(tx, today)
     return "受付終了" if k and k < (today or _today()) else st
 
 
+def fix_tx(tx, today=None):
+    """12/25 丹波市：補助が2種類あり、片方（上限160万円）だけ12/25で終わる → 過ぎた締め切りの「受付は〇日まで」を「〇日で終わりました」に。"""
+    today = today or _today()
+    def r(m):
+        k = kigen(m.group(2) + "まで", today)
+        return f"{m.group(1)}{m.group(2)}で終わりました" if k and k < today else m.group(0)
+    return re.sub(r"((?:受付|申し込み|申請|募集)は)((?:20\d\d年)?\d{1,2}月(?:末日|末|\d{1,2}日)(?:（[月火水木金土日](?:・祝)?）)?)まで(?:（予算[^）]*）|、[^。）]*)?(?=[）。（]|$)", r, tx or "")
+
+
 def fix_j(J, today=None):
     """J_CITY の形 [(市, [(見出し, 本文, 状態, URL), ...]), ...] の状態を直した写しを返す。"""
-    return [(c, [(r[0], r[1], fix_st(r[1], r[2], today), *r[3:]) for r in rows]) for c, rows in J]
+    return [(c, [(r[0], fix_tx(r[1], today), fix_st(r[1], r[2], today), *r[3:]) for r in rows]) for c, rows in J]

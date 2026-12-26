@@ -149,8 +149,12 @@ def std(seg, rv, ac):
         ryo_l = "福袋"
         h = take("初売り", "年始の営業"); ryo = take("福袋"); used.add("閉店時刻")
         if h and "休" in h and not re.search(r"\d{1,2}:\d\d|から|営業(?!時間)|セール|SALE|発売|販売|受取|受付", h): rv["ほかの店"] = h; h = ""  # 12/22 「業務スーパーは1/1〜3休業」が「いつ」に出ていた（ハーバーセンター）
-        x = re.match(r"\s*(\d{1,2}/\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
-        itsu, jikan = (x.group(1) + "から", x.group(3)) if x else (h, "")
+        h = re.sub(r"^(?:(?:年始の営業|初売り)は|新年営業)\s*(?=1/\d)", "", h or "")  # 12/26 「初売りは年始の営業は1/2…です」
+        if re.fullmatch(r"年始営業のみ", ryo or ""): ryo = ""
+        yh = nenshi(h) if re.match(r"\s*(?:2027/)?1/1[^、。]{0,8}休", h) else ""  # !! 12/26 「1/1・2休業、1/3 10:00〜」を「1/1・1/2から・時間は休業」と、休みの日を営業の日に出していた（オークワ12店）
+        x = None if yh else re.match(r"\s*(\d{1,2}/\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
+        itsu, jikan = (x.group(1) + "から", x.group(3)) if x else (yh, h) if yh else (h, "")
+        jikan = re.sub(r"^から\s*(?:通常(?:営業)?\s*(?=\d))?", "", jikan)  # 「時間はから通常10:30」「1/4から（から通常営業）」
         # 12/18 手本スレッドの確かめ：「1/3・4限定福袋受付」が日付 1/3・時間「・4限定福袋受付」になっていた → 日の並び（・4）は日付の側に、
         # 残りに時刻（H:MM）が無ければ時間の欄には出さない（「何時から」が分からないのに時間に見える）
         if x and x.group(2):
@@ -163,8 +167,8 @@ def std(seg, rv, ac):
         if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
         # 12/11 初売りの欄が「未確認」の店が8割（年始の営業時間だけ分かっている）→「いつ・時間：まだ確かめられていない」と出て空に見えた。
         # 初売り＝新年の最初の営業日なので、公式の年始の営業（元日・1/2 の欄）から言える時だけ言う。言えない形は今のまま
-        g12 = rv.get("元日・1/2", "")
-        if not re.search(r"\d", h) and known(g12) and re.search(r"\d", g12):
+        g12 = re.sub(r"^新年営業\s*(?=1/\d)", "", rv.get("元日・1/2", ""))
+        if not re.search(r"(?<!\d)1/\d|元日|元旦|12/\d", h) and known(g12) and re.search(r"\d", g12):
             if re.match(r"\s*(?:1/1〜3|1/1〜1/3|三が日)[^、。]{0,6}(?:休|休業|休館)", g12) and re.search(r"1/4", g12): itsu = "1/4から（1/1〜3は休み）"
             elif re.match(r"\s*(?:2027/)?1/1・2[^、。]{0,6}(?:休|休業|休館)", g12) and re.search(r"1/3", g12): itsu = "1/3から（1/1・2は休み）"
             elif re.match(r"\s*(?:(?:2027/)?1/1|12/\d\d)〜(?:1/)?3[^、。（]{0,4}(?:休|休業|休館)", g12): itsu = "1/4から（1/1〜3は休み）" if re.search(r"1/4", g12) else "1/4以降（1/1〜3は休み）"
@@ -172,7 +176,12 @@ def std(seg, rv, ac):
             elif re.match(r"\s*(?:元日|元旦|1/1)(?!〜)[^、。]{0,8}(?:休|休業|休館)", g12) and re.search(r"1/2[^、。]{0,12}(?:\d{1,2}:\d\d|通常|から|営業)", g12): itsu = "1/2から（元日は休み）"
             elif re.match(r"\s*(?:元日|元旦|1/1)(?:〜(?:1/)?[23])?[\s：:は]*(?:\d{1,2}:\d\d|通常営業|営業)", g12) and not re.match(r"[^、。]*休", g12): itsu = "元日（1/1）から営業"
             else: itsu = nenshi(g12) or itsu  # 12/22 上の形に当てはまらず「いつ・時間は公式で確かめて」と出ていた約400ページ
-            if itsu != h: jikan = g12; used.add("元日・1/2")
+            if itsu != h:
+                jikan = g12; used.add("元日・1/2")
+                if known(h) and "案内" not in rv: rv["案内"] = h
+        jikan = re.sub(r"(〜\d{1,2}:\d\d)\s*(?:から|で)?(?:通常)?(?:営業)?再開", r"\1", jikan or "")
+        jikan = re.sub(r"(\d:\d\d)\s*(?:年始)?(?:営業)?再開", r"\1から", jikan or "")
+        jikan = re.sub(r"〜通常(?:の)?閉店(?:時刻|時間)?", "〜いつもの閉店時間", jikan)
         yoyaku = clause(ryo, YOYAKU)
     if not yoyaku:
         y = clause(allv, YOYAKU)
@@ -183,6 +192,14 @@ def std(seg, rv, ac):
         if ryo and ryo in jikan: ryo = ""  # 時間の欄と同じ文なら料金には書かない
     eki = ac.get("最寄り駅", "")
     if eki and known(ac.get("駅から")): eki = f"{eki}（{ac['駅から']}）"
+    if seg == "hatsuuri" and "休み）" in itsu:  # 12/26 「時間は1/1〜3は万代の店舗休業、1/4 9:00から営業」→ 休みは「いつ」で言っている。時間の欄は時刻から
+        jk = jikan or ""
+        while True:
+            m_ = re.match(r"[^、。（]{0,36}?休(?:業|み|館)?(?:（[^）]*）)?[、。]\s*", jk)
+            if not m_ or not re.search(r"\d[:：]\d\d|\d時", jk[m_.end():]): break
+            jk = jk[m_.end():]
+        jikan = re.sub(r"^1/\d+\s*(?:は|から|の)?\s*(?:営業再開\s*)?朝?(?=\d{1,2}(?:[:：]\d\d|時))", "", jk)
+    if seg == "hatsuuri": jikan = re.sub(r"^12/31\s*[^、。]*閉店[、。]\s*(?=1/1)", "", jikan or "")
     rows = [("いつ", itsu), ("時間", jikan), (ryo_l, ryo), ("予約", yoyaku), ("最寄り駅", eki), ("駐車場", ac.get("駐車場", "")), ("終わる日", owari)]
     rest = [(k, v) for k, v in rv.items() if k not in used and not (k == "案内" and re.fullmatch(r"20\d\d年の案内", v))]
     return rows, rest
@@ -209,14 +226,22 @@ def lead(seg, h1, pf, rows):
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
+    if seg == "hatsuuri":
+        if j_ and not re.search(r"\d[:：]\d\d|\d時", j_): j_ = ""  # 「時間は〜1/4「超！初売り」」
+        if re.match(r"1/\d|元日", i_):  # 12/26 「〇〇店は、大阪府の初売り・福袋です。日にちは…」→ 探している人への答えを1文で
+            m_ = re.fullmatch(r"([^（]+)（([^）]*休み)）", i_)
+            hi = "元日（1/1）から" if i_.endswith("から営業") else m_[1] if m_ else i_
+            s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の{'年始の営業' if NEN else '初売り'}は{hi}です。" + (f"{m_[2]}です。" if m_ else ""); i_ = ""
     if i_: s += f"{i_}します。" if i_.endswith("から営業") else f"日にちは{i_}。"
     if j_ and "休" in j_ and not re.search(r"\d[:：時]\d*", j_): j_ = ""  # 12/22 「時間は2027/1/1 休業。」と出ていた（休みは「いつ」で言っている）
     if j_: s += f"時間は{j_}。"
     seen = s
     for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
         v = sh(d.get(k))
+        if "（終わりました）" in (d.get(k) or "") and "終わりました" not in v:  # 12/26 かっこを外すので「福袋は締切 12/20」とまだ間に合うように読めた
+            m_ = re.match(r"締切 (1[0-2]/\d+)", d[k]); v = f"福袋の予約は{m_[1]}で終わりました" if m_ and k == "福袋" else ""
         if v and v not in seen:
-            s += "予約はいりません。" if k == "予約" and v.startswith("予約なし") else f"{v}。" if re.match(r"[^\d、。]{1,8}は", v) else f"{k}は{v}。"; seen += v
+            s += "予約はいりません。" if k == "予約" and v.startswith("予約なし") else f"{v}。" if v.startswith(k) or re.match(r"[^\d、。]{1,8}は", v) else f"{k}は{v}。"; seen += v
     if seg == "christmas" and known(d.get("終わる日")): s += f"{d['終わる日']}までです。"
     return re.sub(r"。+", "。", s)
 

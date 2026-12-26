@@ -622,8 +622,8 @@ html.nt .cmap .pl{fill:#D9DDE6!important}html.nt .cmap .pn{fill:#F5F5F7}
 .dc .dbtn::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-weight:400}
 .dc .dbtn:active{transform:scale(.985)}
 .dc .dbtn2{display:block;margin:12px 0 0;padding:15px 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 15px var(--sans);text-align:center}
-.dc details{border-top:1px solid var(--line)}
-.dc details:last-child{border-bottom:1px solid var(--line)}
+.dc details:where(:not(.svc)){border-top:1px solid var(--line)}
+.dc details:where(:not(.svc)):last-child{border-bottom:1px solid var(--line)}
 .dc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;font:500 16px/1.5 var(--sans);color:var(--ink)}
 .dc summary::-webkit-details-marker{display:none}
 .dc summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.6px solid var(--mut);border-bottom:1.6px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
@@ -1247,13 +1247,13 @@ html body .dqz .pn{background:none!important;-webkit-backdrop-filter:none;backdr
 .dc .osp{padding-top:8px}.dc .kph{margin:0 0 16px}.dc .kph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}.dc .kph figcaption{font-size:11px;color:var(--mut);margin-top:6px}.dc .kph figcaption a{color:inherit}
 .dc .big b{font:600 16px/1.45 var(--sans)!important;display:block;margin-top:4px}.dc .big span{font-size:12px;color:var(--sub)}.dc .big>.w{grid-column:1/-1}
 .dc .tmap{margin:16px 0 0;padding:10px;border-radius:20px;background:var(--chip)}.dc .tmap svg{display:block;width:100%;height:auto;border-radius:14px}.dc .tmap p{font-size:12px;color:var(--sub);margin:8px 4px 2px}
-.dc .olead{font-size:15px}.dc .oact{display:grid;gap:8px;margin-top:6px}.dc .oact a{margin:0}
+.dc .olead{font-size:15px;color:var(--ink)}.dc .oact{display:grid;gap:8px;margin-top:6px}.dc .oact a{margin:0}
 .dc .oyl small{white-space:normal;text-align:right}
 .dc .opn{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.dc .opn small{flex-basis:100%;font-size:12px;color:var(--sub)}
 .dc .opn a{padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:13px;text-decoration:none;border:1px solid var(--line)}
 .dc .opn a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* 11/23 開店・閉店の1店のページ（yari.shop） */
-.dc .swz{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 16px}.dc .swz b{font:600 34px/1.1 var(--sans);letter-spacing:-.01em}.dc .swz b small{font-size:14px;font-weight:500;margin-left:4px;color:var(--sub)}
+.dc .swz{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 16px}.dc .swz b{font:600 34px/1.1 var(--sans);letter-spacing:-.01em}.dc .swz b small{font-size:14px;font-weight:500;margin-left:4px;color:var(--ink)}
 .dc .swz .cd{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}.dc .swz .cd.done{color:var(--sub)}
 .dc .smap{padding:0;overflow:hidden}.dc .smap iframe{display:block;width:100%;height:240px;border:0}
 .dc .ksns{margin-top:18px}.dc .ksns .ksl{color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-left:8px}
