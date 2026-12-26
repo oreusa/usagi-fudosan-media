@@ -164,7 +164,8 @@ def e(x): return html.escape(x, quote=True)
 
 spots, seen = [], set()
 # 11/18 オーナー「改善点はないか常にみてるか？」→ イルミ・紅葉のページのカードにも1件ページを作る（押すとすぐ公式へ飛ぶのをなくす）
-SRC = s + "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob("links/illumination*.html")) + sorted(glob.glob("links/koyo*.html")))
+# 12/26 府県ごとの紅葉ページは件数が0になると作り直されず、古い札が残る（室生寺・勝尾寺が終わりにならなかった）→ 全部入りの2枚だけ読む
+SRC = s + "".join(open(f, encoding="utf-8").read() for f in ["links/illumination.html", "links/koyo.html"] if os.path.exists(f))
 for m in re.finditer(r'<a class="card[^"]*"([^>]*)>(.*?)</a>', SRC, re.S):
     a = {k: html.unescape(v) for k, v in re.findall(r'(data-[\w-]+|href)="([^"]*)"', m.group(1))}
     b = m.group(2)
