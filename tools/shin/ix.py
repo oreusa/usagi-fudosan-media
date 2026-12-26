@@ -100,6 +100,10 @@ def _ix_body(name, data, root):
                 # 11/30 検索の表示が 1/6 に落ちた（11/19〜23 に一覧を JS で描く形にした後・HTML の字が 3,707→311）→ 画面のカードと同じ事実（時間・無料・見ごろ・1文）を HTML にも
                 sub = "・".join(v for v in (sub, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "",
                                             ("見ごろ " + str(x["pk"])) if x.get("pk") else "", _kr(x.get("ds"), 90)) if v)
+                # 12/26 Bing・Yahoo から来る人の多くは「除夜の鐘・初詣・初売り」で着くのに、題で約束した時間・料金・初売りの日が HTML の一覧に無かった（JS のカードにだけあった）→ 同じ事実を HTML にも
+                if re.match(r"(toshikoshi|hatsumode|hatsuuri|nenmatsu)\b", name):
+                    rw = {r[0]: r[1] for r in (x.get("rows") or []) if isinstance(r, (list, tuple)) and len(r) == 2}
+                    sub = "・".join(v for v in (sub, _kr(re.sub(r"\s+", " ", x.get("hk") or rw.get("時間") or ""), 70), _kr(rw.get("人数・料金"), 60)) if v)
             rows.append(_li(href, t, sub))
     elif isinstance(data.get("cats"), list) and data["cats"] and isinstance(data["cats"][0], dict):
         # 12/5 日用品の値段くらべ・ふるさと納税は HTML の字が題だけ（37字・49字）で検索に「薄い」と見られていた
