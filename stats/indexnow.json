@@ -608,16 +608,22 @@
   {
    "day": "2026-12-26",
    "site": "kansai",
-   "n": 92,
+   "n": 1030,
    "code": 200,
-   "all": 1245
+   "all": 3091,
+   "fueta": [
+    "hatsuuri"
+   ]
   },
   {
    "day": "2026-12-26",
    "site": "kanto",
-   "n": 910,
+   "n": 1170,
    "code": 200,
-   "all": 1689
+   "all": 1940,
+   "fueta": [
+    "hatsuuri"
+   ]
   }
  ],
  "kubun": {
