@@ -1,0 +1,158 @@
+{
+ "date": "2026-12-27",
+ "bad": 6,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "和歌山電鐵貴志川線の和歌山県内14駅、伊太祈曽が1年で5位から3位に上がりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "1933573f211c676a",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "弁天町に「DOOR TO GOLF 弁天町店」がきょう12/27（日）オープン",
+   "bad": [],
+   "warn": [],
+   "digest": "d5f3953ec052e1fe",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "八尾・アリオ八尾3階に「飯・汁・魚 みつぼしや アリオ八尾店」が、あす12月28日（月）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "740d708e210111ff",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "名探偵プリキュア！展が、なんば・大阪髙島屋7階で1月11日（月・祝）まで。きのう始まりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "74d0fed0ff8a51ee",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "名探偵プリキュア！展が、なんば・大阪髙島屋7階で1/11（月・祝）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "933fd7ee7c1ec114",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "和歌山城の「光と幻想の夜」は、きょう12/27（日）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "7dc03e22387789f9",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "弁天町に、24時間使えるゴルフ練習の店「DOOR TO GOLF 弁天町店」が、きょう12月27日（日）オープン。",
+   "bad": [],
+   "warn": [],
+   "digest": "bded595814c1aa59",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "梅田・うめきた公園のCOACHのポップアップは、きょう12/27（日）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "b89c5e03797fb8e5",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": false,
+   "time": "13:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
