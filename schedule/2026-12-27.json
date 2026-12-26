@@ -130,5 +130,104 @@
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1227-x12.jpg",
   "image_alt": "梅田・うめきた公園のCOACHのポップアップは、きょう12/27（日）まで",
   "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "dekiru",
+  "threads_text": "ガンダムベース大阪（THE GUNDAM BASE OSAKA）が、梅田のルクア サウス11階に、2027年2月5日（金）にできます。\n広さは約372坪で、西日本で最大級のガンダムベースです。入場は無料で、10時〜20時。\nただ、2月5日〜15日に入れるのは、抽選で当たった人だけ。申し込みは1月18日（月）10時〜1月25日（月）23時59分です。\n関西弁でしゃべる、直径約1.2mの「おしゃべりたこ焼きハロ」もいます。\nガンプラ、作ったことありますか？",
+  "threads_thread": [
+   "バンダイスピリッツのお知らせ（PR TIMES）\nhttps://prtimes.jp/main/html/rd/p/000000090.000028758.html",
+   "ガンダムベース大阪の場所と抽選の日は\nhttps://kansai.townnote.app/kaiten/20270205-2b2d64?f=th-dekiru-1227b"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-open-1227-n8.jpg",
+  "image_alt": "ガンダムベース大阪が、梅田のルクア サウス11階に、2027年2月5日（金）にできます。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "関西の除夜の鐘と年越しの催し、38か所を府県ごとにまとめました。\n京都19、奈良7、大阪6、兵庫4、和歌山1、滋賀1。うち除夜の鐘は25か所です。\n整理券なし・人数制限なし・だれでもつける、と案内している鐘が5か所あります（勝林院・壬生寺・帯解寺・善峯寺・毘沙門堂）。\n昼のうちにつける鐘もあります（妙満寺・東山浄苑東本願寺）。\nことしの大みそか、どこで年を越しますか？",
+  "threads_thread": [
+   "関西の除夜の鐘・年越しの一覧（時間・人数・料金）\nhttps://kansai.townnote.app/toshikoshi?f=th-odekake-1227b"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "関西",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-matome-1227-n5.jpg",
+  "image_alt": "関西の除夜の鐘と年越しの催し、38か所を府県ごとにまとめました。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "京都の三条駅のすぐ上、昔の地上の駅があった場所に、京阪の新しい商業施設ができるみたいです。\n京都市に出された届け出だと、売り場は6,895㎡。開くのは、早くて2027年5月1日（土）。もっと後になることもあります。\n入る店は、届け出ではまだ「未定」。京阪は商業施設とホテルの建物にすると発表していて、3階の西側には鴨川を見わたすテラスを作る計画です。\n届け出の時間は朝6時から夜10時まで、駐車場は41台です。\n三条に何が入ったらうれしいですか？",
+  "threads_thread": [
+   "出典：京都市「大規模小売店舗立地法の届出の縦覧」（12/25時点）\nhttps://www.city.kyoto.lg.jp/sankan/page/0000353256.html",
+   "何ができるか・届け出の中身は\nhttps://kansai.townnote.app/kaiten/kouji-higashiyama-sanjo-keihan?f=th-kouji-1227a"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "京都",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1227-n6.jpg",
+  "image_alt": "京都の三条駅のすぐ上、昔の地上の駅があった場所に、京阪の新しい商業施設ができるみたいです。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "sokuhou",
+  "threads_text": null,
+  "threads_thread": null,
+  "x_text": "三条駅のすぐ上、もと地上の駅の場所に、京阪の新しい商業施設の届け出（京都市）\n開くのは早くて2027/5/1、入る店はまだ「未定」\n売り場6,895㎡、3階西側に鴨川を見わたすテラスの計画\n#三条 #京阪",
+  "x_thread": [
+   "京都市に出された届け出の中身と場所です（12/25時点）：https://kansai.townnote.app/kaiten/kouji-higashiyama-sanjo-keihan?f=x-kouji-1227a"
+  ],
+  "threads_topic": null,
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1227-x18.jpg",
+  "image_alt": "三条駅のすぐ上、もと地上の駅の場所に、京阪の新しい商業施設の届け出（京都市）",
+  "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": "神戸・布引ハーブ園の「神戸クリスマスマーケット2026 古城のクリスマス」は、あす12月28日（月）が最後の日です。\n時間は9時30分〜21時（ロープウェイの上りの最終は20時15分）。\nロープウェイ往復と入園で、大人3,300円・小人1,650円。\n新神戸駅から歩いて約5分の乗り場から、ロープウェイで約10分です。\n今年のうちに、行けそうですか？",
+  "threads_thread": [
+   "神戸布引ハーブ園のお知らせ（公式）\nhttps://www.kobeherb.com/tips/kobechristmasmarket/",
+   "神戸クリスマスマーケットの時間と行き方は\nhttps://kansai.townnote.app/o/4397fa8a?f=th-odekake-1227c"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1227-n7.jpg",
+  "image_alt": "神戸・布引ハーブ園の「神戸クリスマスマーケット2026 古城のクリスマス」は、あす12月28日（月）が最後の日です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "sokuhou",
+  "threads_text": null,
+  "threads_thread": null,
+  "x_text": "八尾・アリオ八尾3階に「飯・汁・魚 みつぼしや」が、あす12/28（月）オープン\n11:00〜22:00（L.O.21:30）\n1/17まで、2人以上で行くと200円以下の小鉢2品か、ごはん・豚汁のおかわりが無料（小学生以上）\n#みつぼしや #八尾",
+  "x_thread": [
+   "PR TIMES のお知らせです（12/27時点）\nhttps://prtimes.com/main/html/rd/p/000000057.000033002.html\n\n店の場所と入り方：https://kansai.townnote.app/kaiten/20261223-0a90ec?f=x-sokuhou-1227c"
+  ],
+  "threads_topic": null,
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-open-1227-s1.jpg",
+  "image_alt": "八尾・アリオ八尾3階に「飯・汁・魚 みつぼしや」が、あす12/28（月）オープン",
+  "booked": false
  }
 ]
