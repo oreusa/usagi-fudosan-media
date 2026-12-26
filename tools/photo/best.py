@@ -42,6 +42,11 @@ def theme_of(name):
     return ""
 
 
+# 12/26 同じ名前の別の場所の写真が付いていた（東京の高幡不動尊に大阪の金剛寺・神奈川の三崎港に愛媛の三崎港など約20枚）
+#   → ウィキデータの位置がこの地方（緯度・経度の 下・上・左・右）の外なら、その項目は使わない。後から見る機械は kanri/kakunin/shashin_basho.py
+CHIHOU = (33.4, 35.9, 134.2, 136.5)
+
+
 def entity(q):
     """日本(P17=Q17)のウィキデータの項目で、写真の分類(P373)か代表の写真(P18)がある物"""
     hits = js("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbsearchentities", "format": "json", "language": "ja", "uselang": "ja", "type": "item", "limit": 5, "search": q})).get("search", [])
@@ -50,6 +55,8 @@ def entity(q):
     for h in hits:
         c = ents.get(h["id"], {}).get("claims", {})
         if not any(x["mainsnak"].get("datavalue", {}).get("value", {}).get("id") == "Q17" for x in c.get("P17", [])): continue
+        xy = next((x["mainsnak"]["datavalue"]["value"] for x in c.get("P625", []) if x["mainsnak"].get("datavalue")), None)
+        if xy and not (CHIHOU[0] < xy["latitude"] < CHIHOU[1] and CHIHOU[2] < xy["longitude"] < CHIHOU[3]): continue
         cat = c["P373"][0]["mainsnak"]["datavalue"]["value"] if "P373" in c else ""
         p18 = c["P18"][0]["mainsnak"]["datavalue"]["value"] if "P18" in c else ""
         if cat or p18:
