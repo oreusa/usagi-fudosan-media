@@ -13,6 +13,4 @@
 - 国土交通省 報道発表
 
 ## 開けなかったページ（続けば PAGES のアドレスを直す）
-- 近畿レインズ https://www.kinkireins.or.jp/（URLError）
-- JR西日本 ニュースリリース https://www.westjr.co.jp/press/（HTTPError）
 - 近鉄 ニュース https://www.kintetsu.co.jp/news/（HTTPError）
