@@ -79,11 +79,15 @@ import unicodedata as _ud
 try: _OGP = json.load(open("tools/odekake_ogp.json", encoding="utf-8"))
 except Exception: _OGP = {}
 def _sn(t):  # 12/5 出典の名前：【公式】・[公式サイト]・「 - 」の後ろ・年を外す
-    t = re.sub(r"【[^】]*】|\[[^\]]*\]|（公式[^）]*）|公式(ウェブサイト|サイト|ホームページ|HP)", "", t or "")
+    _kire = len(t or "") == 30 and not re.search(r"\s[-–]\s|｜|\|", t or "")
+    t = re.sub(r"【[^】]*】|\[[^\]]*\]|[≪［]公式[≫］]|（公式[^）]*）|公式(ウェブサイト|サイト|ホームページ|HP)", "", t or "")
     t = re.split(r"\s+[-–]|｜|\|", t)[0]
     t = re.sub(r"20\d\d", "", t).strip(" 　-–:：")
-    if not re.fullmatch(r"[\w.\-]+\.[a-z]{2,}", t, re.A): t = t[:24]   # 12/26 名前が無くドメインの時に「〜.or.j」と最後の字が切れていた
-    t = re.sub(r"[（(「『［][^）)」』］]*$", "", t).rstrip(" 　+・、")   # 12/25 変さがし：「Gunma Flower Park +（ぐんまフ」＝切った所でかっこが片割れ
+    if not re.fullmatch(r"[\w.\-]+\.[a-z]{2,}", t, re.A) and _kire:
+        # 12/26 変さがし：「WORLD OF ERIC CARLE’S VE」と言葉の途中で切れていた（元の表が30字で切れている）→ 区切りまで戻す。区切りが無ければ「…」
+        k = re.sub(r"[\s　・、/／:：～〜~]+[^\s　・、/／:：～〜~]*$", "", t); k = re.sub(r"(?:\s+(?:of|in|the|by|and|for|at|×))+$", "", k, flags=re.I)
+        t = k if len(k) >= 6 else t + "…"
+    t = re.sub(r"[（(「『［][^）)」』］]*$", "", t).rstrip(" 　+・、-–│")   # 12/25 変さがし：「Gunma Flower Park +（ぐんまフ」＝切った所でかっこが片割れ
     return t or "公式ページ"
 
 def _hi_chigau(t, st, en):
