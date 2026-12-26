@@ -130,7 +130,10 @@ def std(seg, rv, ac):
         owari = owari_hi(itsu)
     elif seg == "hatsumode":
         jikan = take("時間")
-        itsu = "大晦日（12/31）の夜から" if re.search(r"12/31|大晦日|除夜", allv) else "元日（1/1）から"
+        # 12/26 車の規制の「12/31 23時〜」で「大晦日の夜から」と言っていた（住吉大社）→ 時間の欄だけで決める。大晦日は夕方に閉まり元日0時に開く所（和歌浦天満宮）は 0:00 から
+        _o = "、".join(re.findall(r"(?:12/31|大晦日)[^。]*?(?=元日|1/1|。|$)", jikan or ""))
+        _yoru = re.search(r"(?:12/31|大晦日)[^。、]*〜\s*(?:翌日?|1/1|元日)", jikan or "") or (re.search(r"夜通し|終夜|除夜|2[0-4]\s*[:：時]|24時間|いつでも", _o) if _o else re.search(r"夜通し|終夜|24時間|いつでも", re.split(r"(?:元日|1/1)[はの\s]*(?:午前)?0(?:時|:00|〜)", jikan or "")[0]))
+        itsu = "大晦日（12/31）の夜から" if _yoru or (_o and not re.search(r"(?:元日|1/1)[はの\s]*(?:午前)?0(?:時|:00|〜)", jikan)) else "元日（1/1）の0:00から" if re.search(r"(?:元日|1/1)[はの\s]*(?:午前)?0(?:時|:00|〜)", jikan or "") else "元日（1/1）から"
         owari = "決まりなし（混むのは三が日）"
         p = clause(allv, r"駐車|駐車場|車")
         p = cl(p)
@@ -212,12 +215,13 @@ def gyou(k, v):
     return "<br>".join(E(t.rstrip("。")) for t in x) if len(x) > 1 else E(v)
 
 
-def lead(seg, h1, pf, rows):
+def lead(seg, h1, pf, rows, an=""):
     """表の言い写しにしない：短く切った値だけを、読める順に。同じ中身は2回言わない"""
     d = dict(rows)
     def sh(v):
         if not known(v): return ""
         v = re.sub(r"（ほかは公式で確認）", "", v)
+        while re.search(r"（[^（）]*（[^（）]*）[^（）]*）", v): v = re.sub(r"（([^（）]*)（[^（）]*）([^（）]*)）", r"（\1\2）", v)  # 12/26 かっこの中のかっこで「石山駅）。」と残った
         v = re.sub(r"^[はがもを：:・、\s]+", "", v).strip()  # 「時間はは」防止（値が「は全館…」で始まる時）
         if len(v) <= 32: return v
         c = re.split(r"[、。]", re.sub(r"（[^）]*）", "", v))[0]  # 12/11 かっこの中の「、」で切れて「（地下1階・1〜8階。」になっていた → かっこは外してから切る
@@ -232,17 +236,23 @@ def lead(seg, h1, pf, rows):
             m_ = re.fullmatch(r"([^（]+)（([^）]*休み)）", i_)
             hi = "元日（1/1）から" if i_.endswith("から営業") else m_[1] if m_ else i_
             s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の{'年始の営業' if NEN else '初売り'}は{hi}です。" + (f"{m_[2]}です。" if m_ else ""); i_ = ""
+    if seg in ("hatsumode", "toshikoshi") and i_:  # 12/26 「真如堂の除夜の鐘は、京都府の年越し・除夜の鐘です。日にちは…」→ 答えを1文目に
+        s = f"{h1}{f'（{pf}）' if pf else ''}{'の、2027年の初詣' if seg == 'hatsumode' else ''}は、{i_}です。"; i_ = ""
+        if seg == "toshikoshi" and j_ and j_ != sh("12/31"): j_ = re.sub(r"^(?:2026/)?12/31[\sは]*(?=\D*\d)(?![〜の])", "", j_)
     if i_: s += f"{i_}します。" if i_.endswith("から営業") else f"日にちは{i_}。"
     if j_ and "休" in j_ and not re.search(r"\d[:：時]\d*", j_): j_ = ""  # 12/22 「時間は2027/1/1 休業。」と出ていた（休みは「いつ」で言っている）
     if j_: s += f"時間は{j_}。"
     seen = s
     for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
         v = sh(d.get(k))
+        if k == "駐車場": v = re.sub(r"(?<=閉鎖)で$", "", v)
+        if k == "駐車場" and v and not re.search(r"台|あり|なし|無料|有料|閉鎖|使え|停め|円|公共|電車", v): v = ""  # !! 12/26 春日大社の交通規制の時間を「駐車場は大晦日22時〜元日17時」と読ませていた
         if "（終わりました）" in (d.get(k) or "") and "終わりました" not in v:  # 12/26 かっこを外すので「福袋は締切 12/20」とまだ間に合うように読めた
             m_ = re.match(r"締切 (1[0-2]/\d+)", d[k]); v = f"福袋の予約は{m_[1]}で終わりました" if m_ and k == "福袋" else ""
         if v and v not in seen:
-            s += "予約はいりません。" if k == "予約" and v.startswith("予約なし") else f"{v}。" if v.startswith(k) or re.match(r"[^\d、。]{1,8}は", v) else f"{k}は{v}。"; seen += v
+            s += "予約はいりません。" if k == "予約" and v.startswith("予約なし") else f"{v}。" if v.startswith(k) or re.match(r"[^\d、。（]{1,8}は", v) or k == "予約" and re.match(r"(?:先着|整理券)", v) or k == "駐車場" and "駐車場" in v else f"{k}は{v}。"; seen += v
     if seg == "christmas" and known(d.get("終わる日")): s += f"{d['終わる日']}までです。"
+    if seg == "hatsumode" and re.match(r"昨年|例年", an): s += f"時間は{an[:2]}の案内です（2027年の案内が出たら書き換えます）。"
     return re.sub(r"。+", "。", s)
 
 
@@ -327,7 +337,7 @@ def fix(frag, seg, h1, pf, path):
         big += "<!--/kt-->"
     else:
         big = '<!--kt--><div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v) if known(v) else NA}</b></div>' for k, v in rows) + "</div><!--/kt-->"
-    ld = lead(seg, h1, pf, rows) if seg in PLACE else ""
+    ld = lead(seg, h1, pf, rows, rv.get("案内", "")) if seg in PLACE else ""
     ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE else ""
     inner = re.sub(r'<!--kt-->.*?<!--/kt-->', '<div class="big"></div>', inner, count=1, flags=re.S)
     inner2 = BIG.sub(lambda _: big, inner, count=1)
