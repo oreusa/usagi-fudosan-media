@@ -2,26 +2,30 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 34375 |
-| 🔗 Unique      | 6183  |
-| ✅ Successful  | 7554  |
+| 🔍 Total       | 34888 |
+| 🔗 Unique      | 6134  |
+| ✅ Successful  | 7713  |
 | ⏳ Timeouts    | 9     |
-| 🔀 Redirected  | 1285  |
-| 👻 Excluded    | 26038 |
+| 🔀 Redirected  | 1288  |
+| 👻 Excluded    | 26340 |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 10    |
-| ⛔ Unsupported | 764   |
+| 🚫 Errors      | 12    |
+| ⛔ Unsupported | 814   |
 
 ## Errors per input
 
 ### Errors in links/kaiten/20261201-bd7474.html
 
 * [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1024) | Rejected status code: 500 Internal Server Error
-* [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1213) | Rejected status code: 500 Internal Server Error
+* [500] <https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2> (at 67:1213) | Error (cached)
 
 ### Errors in links/kaiten/20261209-49843a.html
 
 * [500] <https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top> (at 67:1692) | Rejected status code: 500 Internal Server Error
+
+### Errors in links/kaiten/20261216-a66352.html
+
+* [404] <https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/__icsFiles/afieldfile/2026/10/06/Christmassamuneiru_1.jpg> (at 67:823) | Rejected status code: 404 Not Found
 
 ### Errors in links/kaiten/20261218-225906.html
 
@@ -43,7 +47,11 @@
 
 ### Errors in links/o/d3c4a478.html
 
-* [ERROR] <https://umedameetsheart.com/> (at 56:52002) | Connection failed. Check network connectivity and firewall settings
+* [ERROR] <https://umedameetsheart.com/> (at 56:52147) | Connection failed. Check network connectivity and firewall settings
+
+### Errors in links/o/fd123b6d.html
+
+* [500] <https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fimg.travel.rakuten.co.jp%2Fimage%2Ftr%2Fapi%2Fhs%2FdQ4dX%2F%3Ff_no%3D72786> (at 56:49358) | Rejected status code: 500 Internal Server Error
 
 ## Timeouts per input
 
@@ -53,11 +61,11 @@
 
 ### Timeouts in links/o/45a97cd8.html
 
-* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51806) | Request timed out
+* [TIMEOUT] <https://www.hhp.co.jp/> (at 56:51951) | Request timed out
 
 ### Timeouts in links/o/48f790f5.html
 
-* [TIMEOUT] <https://www.hepfive.jp/> (at 56:51976) | Request timed out
+* [TIMEOUT] <https://www.hepfive.jp/> (at 56:52120) | Request timed out
 
 ### Timeouts in links/o/6cfe88ea.html
 
@@ -77,10 +85,10 @@
 
 ### Timeouts in links/o/c3ec0737.html
 
-* [TIMEOUT] <https://www.herbis.jp/> (at 56:51718) | Request timed out
+* [TIMEOUT] <https://www.herbis.jp/> (at 56:51863) | Request timed out
 
 ### Timeouts in links/o/ffe5d747.html
 
 * [TIMEOUT] <https://www.mistore.jp/store/kyoto/museum/event_list/event21.html> (at 56:48010) | Request timed out
 
-[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51695423213?check_suite_focus=true)
+[Full Github Actions output](https://github.com/oreusa/usagi-fudosan-media/actions/runs/51871071509?check_suite_focus=true)
