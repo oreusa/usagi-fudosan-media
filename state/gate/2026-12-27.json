@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "bad": 6,
+ "bad": 0,
  "slots": {
   "n1": {
    "ok": true,
@@ -83,74 +83,62 @@
    "th": false
   },
   "n8": {
-   "ok": false,
+   "ok": true,
    "time": "13:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "ガンダムベース大阪（THE GUNDAM BASE OSAKA）が、梅田のルクア サウス11階に、2027年2月5日（金",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "8814733d6818a6b2",
    "x": false,
    "th": true
   },
   "n5": {
-   "ok": false,
+   "ok": true,
    "time": "15:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "関西の除夜の鐘と年越しの催し、38か所を府県ごとにまとめました。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "d2362cf1bac4c3a9",
    "x": false,
    "th": true
   },
   "n6": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "京都の三条駅のすぐ上、昔の地上の駅があった場所に、京阪の新しい商業施設ができるみたいです。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "47742e92e8f6479a",
    "x": false,
    "th": true
   },
   "x18": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "三条駅のすぐ上、もと地上の駅の場所に、京阪の新しい商業施設の届け出（京都市）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "88cea9f0d8362ae0",
    "x": true,
    "th": false
   },
   "n7": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "神戸・布引ハーブ園の「神戸クリスマスマーケット2026 古城のクリスマス」は、あす12月28日（月）が最後の日です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "b26b092826d5188c",
    "x": false,
    "th": true
   },
   "x21": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "八尾・アリオ八尾3階に「飯・汁・魚 みつぼしや」が、あす12/28（月）オープン",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "ec36aa767a3718ae",
    "x": true,
    "th": false
   }
