@@ -62,6 +62,21 @@ def clean(v):
     return t + ("（ほかは公式で確認）" if cut else "")
 
 
+def _owari(t, tj=None):
+    """12/26 変さがし：福袋の予約の締め切りが過ぎても「締切 12/20」「11/27〜12/21に店頭予約」のまま（両サイト57行）で、まだ申し込めると読めた。
+    過ぎた日のすぐ後ろに「（終わりました）」を付ける。日が変わるたびに作り直すので、手で直さなくてよい。"""
+    tj = tj or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    def f(m):
+        if "終わ" in t[m.end():m.end() + 8]: return m.group(0)
+        mo, d = int(m.group("m") or m.group("m2")), int(m.group("d") or m.group("d2"))
+        try: dd = datetime.date(tj.year + (1 if tj.month >= 10 and mo <= 9 else -1 if tj.month <= 3 and mo >= 10 else 0), mo, d)  # 年末に見る「6/30まで」の券は来年
+        except ValueError: return m.group(0)
+        return m.group(0) + ("（終わりました）" if dd < tj else "")
+    ji = r"(?:\s*(?:（.）|\(.\)))?(?:\s*\d{1,2}(?::\d\d|時(?:\d+分)?))?"
+    return re.sub(rf"(?:締切|締め切り|[〜～])\s*(?P<m>\d{{1,2}})/(?P<d>\d{{1,2}})(?![\d/]){ji}(?:\s*(?:まで|締切|締め切り))?"
+                  rf"|(?<![\d/〜～])(?P<m2>\d{{1,2}})/(?P<d2>\d{{1,2}})(?![\d/]){ji}\s*(?:まで(?!に?(?:発送|お?届))|締切|締め切り)", f, t)
+
+
 # 12/24 夜の知らせ：カプリチョーザの福袋の欄に「館全体・福袋ではない」と出ていた（会社は福袋を売る）。同じ種類の作り手の覚え書きが約150店に残っていた
 #   → お客に見せる直前に落とす。元の表の言葉は、上の「年始営業か初売りか」の見分けに使うので消さない
 _OBOE = re.compile(r"(?:施設|館|百貨店|全館|店舗)全体(?:の[^、。]*)?(?:で(?:は)?な[いく]|とは別|と.*分ける)|全館ではな|(?:福袋|時間|時刻|条件)ではない|記載な[しく]|確認でき(?:ず|な)|未照合|索引|直接open|既存の|テナント(?:は別|単店)|併設店は別|個店(?:別|の|$)|サロンの(?:案内|営業)|当店は例外")
@@ -153,6 +168,11 @@ def hatsuuri(path, region):
                 if _dd >= _tj: it["_dl"] = (_dd - _tj).days; it["bg"] = f"福袋 申込{_dd.month}/{_dd.day}まで"
                 else: it["d"] = "福袋の予約は終了"  # 12/17 PC の目視：締切 12/15 を過ぎても締切の文を出していた（柏・横浜高島屋）
             except ValueError: pass
+        _ow = _owari(it["rows"][2][1])
+        if _ow != it["rows"][2][1]:
+            it["rows"][2][1] = _ow
+            # 「1/2から店で販売…予約は12/25まで」は店でまだ買える → 一覧の1行はそのまま
+            if it["d"] and not it.get("bg", "").startswith("福袋 申込") and not re.search(r"(?<!\d)1/[1-9]", _ow.split("（終わりました）")[0].replace("2027/", "")): it["d"] = "福袋の予約は終了" if re.search(r"予約|締切|承り|応募", _ow) else ""
         it["_hs"] = bool(hs)
         it["rows"] = [[k_, okyaku(v_)] for k_, v_ in it["rows"]]
         its.append(it)
