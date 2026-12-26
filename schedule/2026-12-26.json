@@ -170,15 +170,15 @@
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
-  "threads_text": "東大阪の若江岩田駅のすぐそばに、スーパーの「オーケー」ができるみたいです。\n大阪府に出された届け出だと、場所は改札から直線で約70m。開くのは、早くて来年の1月23日（土）。\n届け出の時間は朝8時半から夜9時半までで、駐車場は35台です。\n会社の発表はまだ見つからなくて、開く日はもっと後になるかもしれません。\n近くの人、もう知ってましたか？",
+  "threads_text": "東大阪の若江岩田駅のすぐそばに、スーパーの「オーケー」ができるみたいです。\n流通の専門メディアの記事だと、開くのは来年5月。\n大阪府に出された届け出では、早くて1月23日（土）から開けられる、という書き方です。\n場所は改札から直線で約70m。届け出の時間は朝8時半から夜9時半までで、駐車場は35台です。\n会社の発表はまだ見つからなくて、日は変わるかもしれません。\n近くの人、もう知ってましたか？",
   "threads_thread": [
-   "出典：大阪府「大規模小売店舗立地法の届出の概要」（12/25時点）\nhttps://www.pref.osaka.lg.jp/documents/127949/todokedegaiyou_okwakaeiwataekimaeten5-1_pdf.pdf",
+   "出典：大阪府「大規模小売店舗立地法の届出の概要」（12/25時点）\nhttps://www.pref.osaka.lg.jp/documents/127949/todokedegaiyou_okwakaeiwataekimaeten5-1_pdf.pdf\n\n激流オンライン「オーケー、来年5月、東大阪市2店舗目を出店」（12/2）\nhttps://gekiryu-online.jp/2026/12/262845",
    "何ができるか・届け出の中身は\nhttps://kansai.townnote.app/kaiten/kouji-higashiosaka-iwata-4?f=th-kouji-1226a"
   ],
   "x_text": "",
   "x_thread": [],
   "threads_topic": "大阪",
-  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1226-n6.jpg",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1226-n6b.jpg",
   "image_alt": "東大阪の若江岩田駅のすぐそばに、スーパーの「オーケー」ができるみたいです。",
   "booked": false
  },
@@ -189,12 +189,12 @@
   "type": "sokuhou",
   "threads_text": "",
   "threads_thread": [],
-  "x_text": "若江岩田駅の改札から直線で約70mに、スーパー「オーケー」の届け出（大阪府）\n開くのは早くて2027年1/23（土）、もっと後になることも\n届け出の時間は8:30〜21:30、駐車場35台\n#オーケー #若江岩田",
+  "x_text": "若江岩田駅の改札から直線で約70mに、スーパー「オーケー」の届け出（大阪府）\n専門メディアの記事では開くのは2027年5月、府の書類では早くて1/23から\n届け出の時間は8:30〜21:30、駐車場35台\n#オーケー #若江岩田",
   "x_thread": [
-   "大阪府に出された届け出の中身と場所です（12/25時点）：https://kansai.townnote.app/kaiten/kouji-higashiosaka-iwata-4?f=x-kouji-1226a"
+   "大阪府の届け出と、激流オンライン（12/2）の記事をもとにしています：https://kansai.townnote.app/kaiten/kouji-higashiosaka-iwata-4?f=x-kouji-1226a"
   ],
   "threads_topic": "",
-  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1226-x18.jpg",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1226-x18b.jpg",
   "image_alt": "若江岩田駅の改札から直線で約70mに、スーパー「オーケー」の届け出（大阪府）",
   "booked": false
  },
