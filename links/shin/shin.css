@@ -241,7 +241,7 @@ html.nt .cd .dt{color:#8FE0B5}
 .nav{position:fixed;left:12px;right:12px;bottom:max(12px,calc(4px + var(--safe)));z-index:50;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:2px;height:62px;padding:6px;border-radius:24px;background:#16130F;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.25,1)}
 html.nt .nav{background:#1A2132;box-shadow:0 14px 34px -12px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06)}
 .nav.hide{transform:none}/* 12/20 owner：メニューは沈めない */
-.nav a,.nav button{position:relative;flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;color:rgba(255,255,255,.8);font-size:10px;font-weight:500;letter-spacing:.04em;overflow:hidden;transition:color .2s}
+.nav a,.nav button{position:relative;flex:1;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;color:rgba(255,255,255,.8);font-size:11px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;padding:0;overflow:hidden;transition:color .2s}
 .nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nav .cur{color:#fff;background:rgba(255,255,255,.09)}
 .nav .cur::before{content:"";position:absolute;top:5px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
@@ -895,7 +895,7 @@ html body .big.big:has(>.w)>div{grid-column:1/-1!important;margin:0!important;pa
 html body .big.big:has(>.w)>div:first-child{border-top:0!important}
 
 /* 11/20 ページの下の一覧（HTML のまま書いてある。検索の機械にも中身とリンクが見えるように）。shin.js が足の上へ動かす */
-.ix{max-width:760px;margin:0 auto;padding:0 16px}.wrap .ix{padding:0;margin:36px 0 0}.ix details{border-top:1px solid var(--line)}.ix summary{cursor:pointer;list-style:none;padding:16px 0;font-size:14px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}.ix summary::-webkit-details-marker{display:none}.ix summary::after{content:"＋";font-weight:400;color:var(--sub)}.ix details[open] summary::after{content:"－"}.ix ul{list-style:none;margin:0;padding:0 0 8px}.ix li{border-top:1px solid var(--line);padding:11px 0;font-size:14px;line-height:1.5}.ix li a,.ix li b{color:var(--ink);text-decoration:none;font-weight:600}.ix li span{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+.ix{max-width:760px;margin:0 auto;padding:0 16px}.wrap .ix{padding:0;margin:36px 0 0}.ix details{border-top:1px solid var(--line)}.ix summary{cursor:pointer;list-style:none;padding:16px 0;font-size:14px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}.ix summary::-webkit-details-marker{display:none}.ix summary::after{content:"＋";font-weight:400;color:var(--sub)}.ix details[open] summary::after{content:"－"}.ix ul{list-style:none;margin:0;padding:0 0 8px}.ix li{border-top:1px solid var(--line);padding:11px 0;font-size:14px;line-height:1.5}.ix li a,.ix li b{color:var(--ink);text-decoration:none;font-weight:600}.ix li>a:first-child{display:block;margin:-11px 0;padding:11px 0}.ix li>a:first-child:not(:last-child){margin-bottom:0;padding-bottom:0}.ix li span{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
 #app>.pre{display:none}
 .ixh{display:none}
 /* 11/20 owner「不動産・実家・空き家 ごっちゃ・バラバラ 整理して」：家と土地を3つの目的に（shin.js / skin.js の ieOrg・見本は ?seiri=1）。
@@ -1186,9 +1186,9 @@ html body .dqz .pn{background:none!important;-webkit-backdrop-filter:none;backdr
 .ktz .kt-n{font-size:13px;line-height:1.8;color:var(--sub);margin:12px 0 0}.ktz .kt-s{font-size:12px;line-height:1.7;color:var(--mut);margin:8px 0 0}.ktz .kt-s a,.ktz .kt-n a{color:inherit;text-underline-offset:3px}
 .ktz .kt-w{overflow-x:auto;margin:0 0 6px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}
 .ktz table.kt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.ktz table.kt th,.ktz table.kt td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ktz table.kt tr:last-child th,.ktz table.kt tr:last-child td{border-bottom:0}
-.ktz table.kt thead th{font-size:12px;font-weight:500;color:var(--sub);background:var(--chip)}.ktz table.kt tbody th{font-weight:600;white-space:nowrap}
-.ktz table.kt a{color:var(--ink);font-weight:600;text-decoration:none}.ktz table.kt small{color:var(--mut)!important}
+.ktz table.kt th,.ktz table.kt td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ktz table.kt tr:last-child th,.ktz table.kt tr:last-child td{border-bottom:0}
+.ktz table.kt thead th{font-size:12px;font-weight:500;color:var(--sub);background:var(--chip)}.ktz table.kt tbody th{font-weight:600}.ktz table.kt td,.ktz table.kt small{white-space:nowrap}.ktz table.kt th:first-child{padding-left:12px}@media (max-width:379px){.ktz table.kt{font-size:13px}.ktz table.kt th,.ktz table.kt td{padding-left:6px;padding-right:4px}}
+.ktz table.kt a{color:var(--ink);font-weight:600;text-decoration:none}.ktz table.kt small{display:block;font-size:12px;font-weight:400;color:var(--mut)!important}
 .ktz .kt-f{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 2px;scrollbar-width:none}.ktz .kt-f::-webkit-scrollbar{display:none}
 .ktz .kt-f button,.ktz .kt-q button{flex:0 0 auto;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
 .ktz .kt-f button.on,.ktz .kt-q button.on{background:var(--on);border-color:var(--on);color:var(--ont,#fff)}
@@ -1204,7 +1204,7 @@ html body .dqz .pn{background:none!important;-webkit-backdrop-filter:none;backdr
 .ktz .kt-st li::before{content:counter(ks);position:absolute;left:0;top:13px;width:32px;height:32px;border-radius:50%;background:var(--chip);font:600 13px/32px var(--sans);text-align:center}
 .ktz .kt-st b{display:block;font:600 16px/1.45 var(--sans)}.ktz .kt-st span{display:block;font-size:14px;line-height:1.8;color:var(--sub);margin-top:3px}
 .ktz .kt-l{margin:0;padding:0 0 0 18px}.ktz .kt-l li{font-size:14px;line-height:1.8;color:var(--sub);padding:2px 0}
-.ktz .kt-ci{display:flex;flex-wrap:wrap;gap:8px}.ktz .kt-ci a{padding:9px 14px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:14px}
+.ktz .kt-ci{display:flex;flex-wrap:wrap;gap:8px}.ktz .kt-ci a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:14px}
 .ktz .faq details{border-bottom:1px solid var(--line)}
 /* 11/23 申し込み・リクエストと感想（yari.form）：入力と送る仕組みは前のまま・見た目を新しい部品に */
 .fmz .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -1443,7 +1443,7 @@ table td>b{white-space:nowrap}
 /* 12/6 全部押す点検：PCで開いた後に画面がずれる（CLS 0.15〜0.9）→ ①「‹ ホーム」の帯の場所を先に空ける ②中身が後から入っても足（ft）が画面の中で跳ねないよう本文に高さ */
 html.sow:not(:has(.soh)) header.top{margin-bottom:40px}#main{min-height:100vh}
 /* 12/6 全部押す点検：1件ページ（おでかけ・開店）の写真が、一覧カード用の .kph（高さ146px・はみ出し隠す）に当たり、写真の上下が切れて「写真：〇〇（CC BY）」の表記が写真の下に隠れていた（表記は必ず見せる約束）→ figure は 4:3 の写真＋下に表記 */
-html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}html body figure.kph>img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}html body figure.kph>figcaption{font-size:11px;color:var(--mut);margin-top:6px;line-height:1.5}html body figure.kph>figcaption a{color:inherit}
+html body figure.kph{height:auto;display:block;overflow:visible;margin:0 0 16px}html body figure.kph>img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}html body figure.kph>figcaption{font-size:12px;color:color-mix(in srgb,var(--ink) 74%,transparent);margin-top:6px;line-height:1.5}html body figure.kph>figcaption a{color:inherit}
 @media (min-width:900px){html body figure.kph>img{max-height:460px}}
 /* 12/6 全部押す点検：1件ページの欄に切れ目の無い長い字（URLなど）が入ると、スマホの画面が725pxに広がり、字が右で切れて MENU が画面の外へ出ていた → どこでも折り返す */
 html body .big b,html body .dsec p,html body .dsec li{overflow-wrap:anywhere;word-break:normal}
@@ -1537,7 +1537,7 @@ html.mr .k5hud{display:flex;align-items:flex-end;justify-content:space-between;m
 html.mr .k5d{display:flex;align-items:flex-end;gap:8px;line-height:.86}
 html.mr .k5d b{font:200 54px/.86 "Helvetica Neue",Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#0b1c3a;font-variant-numeric:tabular-nums}
 html.mr .k5d b i{font-style:normal;color:#3d7bff;opacity:.9}
-html.mr .k5d span{display:flex;flex-direction:column;gap:3px;padding-bottom:4px;font:600 10.5px/1 system-ui;letter-spacing:.22em;color:#5d6d88}
+html.mr .k5d span{display:flex;flex-direction:column;gap:3px;padding-bottom:4px;font:600 11px/1 system-ui;letter-spacing:.2em;color:#3f4d68}
 html.mr .k5d span em{font-style:normal;color:#0b1c3a;letter-spacing:.12em}
 html.mr .k5live{display:flex;align-items:center;gap:7px;padding:8px 12px 8px 10px;border-radius:99px;font:600 12.5px/1 system-ui;color:#0b1c3a;background:linear-gradient(#ffffffd0,#ffffff90) padding-box,linear-gradient(135deg,#fff,#ffffff00 45%,#7fb2ff) border-box;border:1px solid transparent;box-shadow:0 6px 20px #2a5bd71f}
 html.mr .k5live i{width:7px;height:7px;border-radius:50%;background:#19c37d;box-shadow:0 0 0 0 #19c37d88;animation:k5pulse 2.4s ease-out 3}
@@ -1583,8 +1583,8 @@ html.mr .sods{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!impo
 html.mr .sods>.sod{display:flex!important;flex-direction:column;min-height:0!important;height:176px;margin:0!important;border-radius:24px!important;padding:14px!important;box-shadow:0 18px 40px -20px var(--a),0 0 0 1px #ffffff40 inset!important;isolation:isolate;overflow:hidden}
 html.mr .sods>.sod>p,html.mr .sods>.sod .nxsh,html.mr .sods>.sod .sokp,html.mr .sods>.sod .sga{display:none!important}
 html.mr .sods>.sod h3{font-size:19px!important;margin:auto 0 4px!important;position:relative;z-index:2}
-html.mr .sods>.sod .son{font-size:9.5px!important;letter-spacing:.2em!important;position:relative;z-index:2}
-html.mr .sods>.sod .sol{position:relative;z-index:2;margin-top:0!important;padding-top:8px!important;border-top:1px solid #ffffff30!important;font-size:11.5px!important}
+html.mr .sods>.sod .son{font-size:11px!important;letter-spacing:.12em!important;position:relative;z-index:2}
+html.mr .sods>.sod .sol{position:relative;z-index:2;margin-top:0!important;padding-top:8px!important;border-top:1px solid #ffffff30!important;font-size:12px!important}
 html.mr .sods>.sod .sol b{font:200 26px/1 "Helvetica Neue",Inter,system-ui!important;letter-spacing:-.03em;margin-right:2px}
 html.mr .sods>.sod::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;z-index:1;background:radial-gradient(circle,var(--a) 0,#0000 68%);opacity:.55}
 /* 6. 触った所から光 */
@@ -1753,7 +1753,7 @@ html.k6 .sab small{white-space:normal!important;text-overflow:clip!important;ove
 html.k6 .cd>h4{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
 .nw{white-space:nowrap}
 /* 12/20 16:33 手本：計器の数と下の一覧の数が違う時は「載せている〇」を小さく添える */
-html.k6 .k6num small.k9ln{display:block;font:500 11px/1.35 system-ui;color:#5d6b84;margin-top:3px;white-space:nowrap}html.nt.k6 .k6num small.k9ln{color:#aebbd4}
+html.k6 .k6num small.k9ln{display:block;font:500 12px/1.35 system-ui;color:#3f4d68;margin-top:3px;white-space:nowrap}html.nt.k6 .k6num small.k9ln{color:#aebbd4}
 .k8cov .sub+.sub{margin-top:2px}
 /* 12/20 手本③④：写真の無い店は日付の札・説明は短い1文を2行まで出す（B） */
 html.k6 .krw .k9dt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(135deg,var(--pc2,#a77bf0),var(--pc,#8656D9))!important;color:#fff;border-radius:16px!important}
@@ -1762,8 +1762,9 @@ html.k6 .krw .k9dt small{font:700 11px/1 system-ui;color:#fff;opacity:.92}
 html.k6 .krw .kin{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important}
 html.k6 .krw .ktx>b,html.k6 .nxmgc>b{word-break:keep-all;overflow-wrap:anywhere}
 /* 12/20 17時 手本：開店の行の題（ベルコのペットセレモニー …）が2行で切れていた → B は題を全部出す（ホームの「もうすぐ開くお店」も） */html.k6 .ktx b,html.k6 .nxmgc b,html.k6 .kch summary .ktx>b{-webkit-line-clamp:unset!important;line-clamp:none!important;display:block!important;overflow:visible!important;text-overflow:clip!important}
-/* 12/20 19時 手本A・B：頭の数の行を画面の幅に収める（小さい行は数字の下に全幅・開いた板は画面の幅まで） */.k6hud{flex-wrap:wrap;max-width:100%;min-width:0}.k6num{min-width:0}html.k6 .k6hud>small.k9ln{flex:1 0 100%;order:3;margin-top:-4px;white-space:normal;display:block;font:500 11.5px/1.4 system-ui;color:#5d6b84}html.nt.k6 .k6hud>small.k9ln{color:#aebbd4}.sh .pn,.mu .pn{max-width:min(760px,100vw)}html.k6,html.k6 body{overflow-x:clip}.sh .bk,.mu .bk{max-width:100vw}
+/* 12/20 19時 手本A・B：頭の数の行を画面の幅に収める（小さい行は数字の下に全幅・開いた板は画面の幅まで） */.k6hud{flex-wrap:wrap;max-width:100%;min-width:0}.k6num{min-width:0}html.k6 .k6hud>small.k9ln{flex:1 0 100%;order:3;margin-top:-4px;white-space:normal;display:block;font:500 12px/1.4 system-ui;color:#3f4d68}html.nt.k6 .k6hud>small.k9ln{color:#aebbd4}.sh .pn,.mu .pn{max-width:min(760px,100vw)}html.k6,html.k6 body{overflow-x:clip}.sh .bk,.mu .bk{max-width:100vw}
 /* 12/20 19時 手本G（owner「PC版もしっかり横画面になるように」）：PC（900px〜）で頭（題・数・表紙・検索）が 760px で左寄り・下の中身は約1040px で幅がそろわない → 同じ幅に。家と土地の表紙は横長に（高さ 360px まで）・いま値下がり中は下の一覧と同じ4列・開店の行は写真と字の間を詰める・ホームの帯は5枚を横に並べる */
 @media (min-width:900px){html.nx.k6 .hero{max-width:none}html.k6 .k8cov{min-height:220px}html.k6 .k8cov.ie{aspect-ratio:auto;height:360px}html.nx.k6 .nxdp.nxdpS .nxdps{grid-template-columns:repeat(4,1fr)!important;gap:12px}html.k6 .krw.kphr{grid-template-columns:auto 1fr 12px!important;column-gap:16px}html.mr #san .sal{padding:14px 0 8px!important;margin:6px 0 0!important;gap:14px!important;scroll-snap-type:x proximity}html.mr #san .sal>.sac{flex:0 0 calc((100% - 56px)/5)!important;max-width:none;height:330px;margin:0!important;transform:none!important;--dim:0!important}html.mr #san .sal>.sam{flex:0 0 calc((100% - 56px)/5)!important;height:330px;margin:0!important;transform:none!important}}
 
-/* 12/20 手本O：料金の札（写真の左上・無料は緑）・帯の札の横のきょうの時間 */html.k6 .cd .im>.yen,html.k6 #san .sac>.yen{position:absolute;left:8px;top:8px;z-index:2;font-style:normal;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#1d2433;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}html.k6 .cd .im>.yen.fr,html.k6 #san .sac>.yen.fr{background:#1E8A55;color:#fff}html.k6 #san .sac{position:relative}html.k6 #san .sahm{margin-left:6px;opacity:.85;font-weight:500}
+/* 12/20 手本O：料金の札（写真の左上・無料は緑）・帯の札の横のきょうの時間 */html.k6 .cd .im>.yen,html.k6 #san .sac>.yen{position:absolute;left:8px;top:8px;z-index:2;font-style:normal;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#1d2433;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.18)}html.k6 .cd .im>.yen.fr,html.k6 #san .sac>.yen.fr{background:#1A7A4A;color:#fff}html.k6 #san .sac{position:relative}html.k6 #san .sahm{margin-left:6px;opacity:.85;font-weight:500}
+@media (max-width:379px){.nav a,.nav button{font-size:10px;letter-spacing:-.04em;flex:1 1 auto}html.mr .k5live{white-space:nowrap;gap:5px;padding:8px 9px;font-size:11.5px}html.mr .k5d b{font-size:46px}}
