@@ -124,6 +124,7 @@ html.nt .skc #logo,html.nt .skc img[src*="logo-s"]{filter:brightness(1.12) drop-
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 .skc .sh .pn,.skc .mu .pn{max-width:min(760px,100vw)}
 .skc .sh .bk,.skc .mu .bk{max-width:100vw}
+@media (max-width:379px){.skc .nav a,.skc .nav button{font-size:10px;letter-spacing:-.04em;flex:1 1 auto}}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-24px,-40px,0)}}
 @keyframes k7in{from{opacity:0;transform:translateX(22px) scale(.985)}}
 @keyframes k7out{to{opacity:0;transform:translateX(-18px) scale(.985)}}
@@ -265,4 +266,3 @@ html.nt #logo,html.nt img[src*="logo-s"]{filter:brightness(1.12) drop-shadow(0 0
 @keyframes nbsH{0%{opacity:0;scale:.4}10%{opacity:1;scale:1}80%{opacity:.9}100%{opacity:0;scale:.6}}
 @media (max-resolution:1.5dppx){.nbs{height:1.5px}.nbs i{-webkit-mask:none;mask:none;opacity:.85}}
 @media (prefers-reduced-motion:reduce){.nbs{display:none}}
-@media (max-width:379px){.skc .nav a,.skc .nav button{font-size:10px;letter-spacing:-.04em;flex:1 1 auto}}
