@@ -121,6 +121,8 @@ for city, tx, st, u, d in rows:
     s = first_view(s, city, "最大", _cap, st, ended, tx, d)
     n1 = s.count('c("表示：解体・片付けの費用"+'); s = s.replace('c("表示：解体・片付けの費用"+', f'c("表示：市の解体補助 {city}"+', 1).replace('c("クリック：解体・片付けの費用｜"+', f'c("クリック：市の解体補助｜{city}｜"+', 1)
     s = s.replace('"&memo="+encodeURIComponent(l+" "+v)', f'"&memo="+encodeURIComponent("{city} "+l+" "+v)', 1)
+    # 目安を出した後の相談の画面にも市の名前を入れておく（もう一度書かなくてよいように）
+    s = s.replace('+" "+v):"")', '+" "+v):"")+"&pl="+encodeURIComponent("' + pref + city + '")', 1)
     assert n1 == 1 and 'id="hojo"' not in s, city
     open(os.path.join(AK, "site", f"kaitai-{slug}.html"), "w", encoding="utf-8").write(s)
     print("作った", f"site/kaitai-{slug}.html")

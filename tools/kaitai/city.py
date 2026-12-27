@@ -180,6 +180,8 @@ def page(base, city, rows, date, others):
                + '<a href="/jikka/" data-k="あわせて：実家・空き家ノート">実家・空き家ノート</a><a href="/uru" data-k="あわせて：家を売りたい">家を売りたい</a></nav>', s, count=1, flags=re.S)
     s = s.replace('c("表示：解体・片付けの費用"+', f'c("表示：市の解体補助 {city}"+', 1).replace('c("クリック：解体・片付けの費用｜"+', f'c("クリック：市の解体補助｜{city}｜"+', 1)
     s = s.replace('"&memo="+encodeURIComponent(l+" "+v)', f'"&memo="+encodeURIComponent("{city} "+l+" "+v)', 1)
+    # 目安を出した後の相談の画面にも市の名前を入れておく（もう一度書かなくてよいように）
+    s = s.replace('+" "+v):"")', '+" "+v):"")+"&pl="+encodeURIComponent("' + pref + city + '")', 1)
     for bad in ('id="hojo"', 'id="katazuke"x'):
         assert bad not in s, bad
     assert s.count("<h1>") == 1 and f"kaitai-{slug}" in s
