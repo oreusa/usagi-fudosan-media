@@ -1,5 +1,5 @@
 """館ごとの「開店・閉店まとめ」ページ（/kaiten/kan-〇〇）。12/23 月：閉まる店のページが店ごとに分かれ、館でまとめて見られる所が無かった。
-行（kansai.json / kaiten.json）と店の中身（shosai）から作るだけで、新しい事実は足さない。動く予定が4店より少ない館は作らない。
+行（kansai.json / kaiten.json）と店の中身（shosai）から作るだけで、新しい事実は足さない。動いた店と動く予定が合わせて3店より少ない館は作らない。
 関東は scripts/kaiten_kan.py（この写し）。"""
 import datetime
 import json
@@ -30,8 +30,18 @@ def kans(items, today):
     out = []
     for k in KAN:
         r = rows_of(k, items, today)
-        if sum(1 for x in r if _d(x) >= today) >= 3 and len(r) >= 4: out.append((k, r))
+        if sum(1 for x in r if _d(x) >= today) >= 2 and len(r) >= 3: out.append((k, r))  # 12/27 4店→3店：1店の45日が過ぎただけで、出ていたページが急に消えた
     return out
+
+
+def way_of(rows, shosai, esc):
+    """駅からの行き方と駐車場。公式で確かめて1店のページに書いた物を、館のページにも出す"""
+    walk = park = ""
+    for x in rows:
+        s = shosai(x["n"], x["d"])
+        walk = walk or next((a for q, a in s.get("qa") or [] if q.startswith("駅から")), "")
+        park = park or next((a for q, a in s.get("qa") or [] if q.startswith("駐車場")), "") or s.get("park", "")
+    return [(t, esc(v)) for t, v in (("駅から", walk), ("駐車場", park)) if v]
 
 
 def link_of(x, items, today):
@@ -71,6 +81,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         ver = "閉店" if nx["k"] == "close" else "オープン"
         when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
         dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}〜{_d(cl[-1]).month}/{_d(cl[-1]).day}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
+             way_of(r, shosai, esc) + \
              [("元の発表", f'<a href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式">{esc(name)}の公式のお知らせ ↗</a>')]
         g = re.search(r'<div class="sp-hero">.*?<h1>', t, re.S).group(0)
         g = re.sub(r'<span class="tag [a-z]+">.*?</span>', '<span class="tag open">まとめ</span>', g); g = re.sub(r'(<span class="gn">.*?</svg>)[^<]*', r'\1施設', g, flags=re.S); g = re.sub(r'<span class="hs">.*?</span>', "", g)
