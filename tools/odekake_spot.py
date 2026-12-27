@@ -472,7 +472,9 @@ for sp in spots:
         if not (re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"] or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", o["st"] or "")): return False
         a1, a2 = sp["st"], sp["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") else sp["st"]
         b1, b2 = o["st"], o["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", o["en"] or "") else o["st"]
-        return a1 <= b2 and b1 <= a2 and b2 >= TODAY
+        if not (a1 <= b2 and b1 <= a2 and b2 >= TODAY): return False
+        _k = lambda x: KAISAI.get(re.sub(r"\s+", "", x["name"]))
+        return max(a1, b1, TODAY) > min(a2, b2) or KY.tomo(_k(sp), _k(o), max(a1, b1, TODAY), min(a2, b2))
     ovl = [o for o in spots if o is not sp and o["pref"] == p and o["city"] == sp["city"] and _ov(o)]
     oh = ""
     if ovl:

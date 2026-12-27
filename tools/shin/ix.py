@@ -7,6 +7,12 @@ import os, html, re, glob, json
 _AO = {}
 
 
+def _basho(v, n):
+    """場所の文を30字ほどに。「参加無料、通常入館料別（…）」は「参加無料」で切れて、入館料が要らないように読めていた → 切る前に短い形へ"""
+    m = re.sub(r"(参加無料)[、。・]?\s*(?:（?)(?:ほかに|通常|別に)?(入館料|入園料|観覧料)(?:は|が)?(?:別|要る)", r"\1（\2は別）", v or "")
+    return _kr(m, n + 14 if m != v else n)
+
+
 def _kr(v, n):
     """12/12 変さがし：字数で切る時は 区切り（。、・）で止め、かっこの片割れを残さない（「600円（入園料」）。"""
     v = str(v or "")
@@ -95,7 +101,7 @@ def _ix_body(name, data, root):
             if x.get("bg") in ("昨年の案内", "例年の案内"): when += f"（時間は{x['bg']}）"  # 12/27 夜：春日大社の昨年の時間が、一覧の文では今年の時間に見えた
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
-            sub = "・".join(v for v in (x.get("p", ""), _kr(place, 40), when) if v)
+            sub = "・".join(v for v in (x.get("p", ""), _basho(place, 40), when) if v)
             # 11/29 泊まりは近くの宿と1文も HTML に（JS が無い時・検索に見える字。関東と同じ量に）
             if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), _kr(x.get("ds"), 80)) if v)
             else:
@@ -235,7 +241,7 @@ def week(items, kt, tw, cats, td, area):
         if x["t"] in seen: continue
         seen.add(x["t"])
         when = _md(x["s"]) if x["s"] == x["e"] else (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
-        sub = "・".join(v for v in (x.get("p", ""), _kr(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
+        sub = "・".join(v for v in (x.get("p", ""), _basho(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
         rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub, x.get("im") or ""])  # 4つ目＝写真（12/19 第3案の今週末の写真カード）
         if len(rows) >= 24: break
     if rows: g.append([f"今週末（{md(sat)}・{md(sun)}）に行ける{area}のおでかけ", f"{len(ev)}件のうち、人気の順に{len(rows)}件。日と時間は公式の発表から。", rows])

@@ -304,6 +304,7 @@ def odekake():
                 if len(hit) == 1: g = list(next(iter(hit)))
         if g and g[0] is not None:
             x, y = proj((g[1], g[0])); it['xy'] = [round(x, 2), round(y, 2)]
+        if it.get('f') and KYU.betsu((_MORET.get(re.sub(r'\s', '', name)) or {}).get('price')): del it['f']; it['yen'] = '参加無料・入館料別'
         return it
     PFULL = {'大阪': '大阪府', '京都': '京都府', '兵庫': '兵庫県', '奈良': '奈良県', '滋賀': '滋賀県', '和歌山': '和歌山県'}
     SLUG = {'大阪': 'osaka', '京都': 'kyoto', '兵庫': 'hyogo', '奈良': 'nara', '滋賀': 'shiga', '和歌山': 'wakayama'}
