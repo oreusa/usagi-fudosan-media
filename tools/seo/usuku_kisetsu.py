@@ -38,6 +38,7 @@ for seg in SEGS:
         for f in os.listdir(base):
             if not f.endswith(".html") or f == "index.html": continue
             p = os.path.join(base, f); _segs[p] = _seg_list(open(p, encoding="utf-8").read())
+            if f.startswith("kan-"): continue  # 12/27 館のまとめは1店のページの文をくり返す。数えると1店の側が薄く見えて一覧から落ちた
             for x in set(_segs[p]): _cnt[x] += 1
 def own_len(p):
     return sum(len(x) for x in _segs.get(p, []) if _cnt[x] <= 2)
