@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-28 00:10 JST・3493件・HPの全ページ）
+# リンクの確かめ（2026-12-28 00:51 JST・3493件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／5・紅葉 11／2・イルミ 77／1・初もうで 51／2・おでかけ 1655／18・ほか 851／33
+種類ごと（見た数／開けない数）：不動産 848／5・紅葉 11／2・イルミ 77／1・初もうで 51／2・おでかけ 1655／29・ほか 851／32
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -15,14 +15,24 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
 - ✗ [おでかけ] 簡易トイレ 非常用トイレ 防災グッズ 防災 非常用簡易トイレ 携帯トイレ 災害用（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/h2brothers/portabletoilet01/
-- ✗ [おでかけ] 国産 雑穀米「三十雑穀」タマチャンショップの30雑穀米 1日30品目の栄養を実現（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kyunan/20grain/
-- ✗ [おでかけ] ヘルシースタイル雑炊 6種類18食 ダイエット食品 ダイエット雑炊 ダイエット食（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/pururunhime/8360_2om/
+- ✗ [おでかけ] FULNG お風呂 ヘアキャッチャー お風呂 排水溝 排水口 カバー ゴミ受け （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kiroran/dl/
 - ✗ [おでかけ] 広島 訳あり ちりめんじゃこ 50g×2袋 広島県産 広島産 送料込み 限定 カ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/onomichi/1240690/
+- ✗ [おでかけ] 粉なっとうお試しサイズ単品選べる3タイプ腸内環境(腸内フローラ)をケア!納豆菌で（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/has/f60-ad4/
 - ✗ [おでかけ] はちみつ紅茶 ハチミツティー 2箱 50包 25袋入り2箱セット はちみつ紅茶 （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/hanwha/cf-h-tea-2set/
-- ✗ [おでかけ] アロマオイル AEAJ認定 40種から選べる6本 各5ml 精油 100%ピュア（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/ease-aroma/10000347/
-- ✗ [おでかけ] 池田さんの石けん でも食べないでね 25g×3種セット（トライアル）※泡立てネッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/neo-natural/soapset_try_01001/
-- ✗ [おでかけ] 夜道に映える 光る首輪 わずか50g！ 超軽量 長さ調整可 カットOK 圧倒的な（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/next-online/10000228/
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
+- ✗ [おでかけ] コーヒー 100g×2種 飲み比べ とびだすブレンド キリマンジャロ お試しセッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/tobidasu-baisenjo/tbb-set-01/
+- ✗ [おでかけ] お年賀 お歳暮 ギフト お茶 100g×3袋他 選べる お茶 福袋 2027 熊（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/sanrokuen/1bantumia-3/
+- ✗ [おでかけ] 箸10膳セット 選べる福袋 3種 おしゃれ ギフト プレゼント 漆 うるし 箸 （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/karinhonpo2951/set-014/
+- ✗ [おでかけ] キッチンスケール 管理栄養士監修 0.1g 3kg 0.01g 500g 1g （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/latuna/10000005/
+- ✗ [おでかけ] 排水口 ゴミ受け 排水溝 ステンレス 洗面所 お風呂 浅型 髪の毛 キャッチ 洗（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/e-kit/ek-hg001s/
+- ✗ [おでかけ] ボディスクラブ たっぷりお試し 250g 35%増量 無添加 星野家の塩 角質ケ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/hoshinoya-bodyscrub/225gmax/
+- ✗ [おでかけ] 木村石鹸 公式 12/JU-NI(ジューニ)シャンプー・コンディショナー トライ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kimurasoap/juni-sc-trial/
+- ✗ [おでかけ] 中目黒ネイルサロンオーナー監修 ネイルオイル 大容量タイプ ネイルオイルペンタイ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/mikagami/10000007/
+- ✗ [おでかけ] 名前シール 防水 お名前シール ネームシール 小学生 こども 漢字 アルファベッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/bugyo/seal_illust_namae_kids/
+- ✗ [おでかけ] 綿100％ デビラボ BIGシルエット 袖プリント袖リブ 長袖Tシャツ 子供服 （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/devirockstore/10001097/
+- ✗ [おでかけ] ベビーゲート 拡張フレーム付 幅70〜91cm 突っ張り式 ダブルロック オート（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/mamababy/7106812/
+- ✗ [おでかけ] クールネック 犬 裏生地防水 アルミ四層構造生地使用 夏 長時間保冷 クールネッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/bwear/km780g/
+- ✗ [おでかけ] ドッグフード お試し 無添加 国産 おすすめ 手作り ごはん おやつ ドットわん（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/dotwan/otameshi1/
+- ✗ [おでかけ] PET PINA 猫 首輪 迷子札 ペット 名前入り ネームプレート 消えない刻（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/nyandemoya/nameplate-2cm/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
@@ -39,8 +49,8 @@
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-a66352.html）404 https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/12714948_1819.html
 - ✗ [ほか] grandfront-osaka.jp ↗（links/kaiten/20261217-0e86c9.html）404 https://www.grandfront-osaka.jp/event/5894/
 - ✗ [ほか] art.parco.jp ↗（links/kaiten/20261218-225906.html）503 https://art.parco.jp/otherspace/detail/?id=2041
-- ✗ [ほか] 楽天で見る ↗（links/kaiten/20270226-385ae9.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270226-385ae9.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] 楽天市場の福袋2027を見る ↗（links/shin/_old/hatsuuri/001b59.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E7%A6%8F%E8%A2%8B%202027/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/124233.html）404 https://www.aeon.jp/sc/osakadomecity/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26346/49191a5d-b0fd-4d3f-8dc3-65c8746cf332.pdf
@@ -55,7 +65,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/e34674.html）404 https://www.d-kintetsu.co.jp/app-topics/wakayama/topic-1001678.html
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/1c28bd.html）404 https://www.narakotsu.co.jp/news/general/35116/
 - ✗ [ほか] 公式のお知らせを見る ↗（links/shin/kawaru/640eea.html）404 https://www.kintetsu.co.jp/railway/Dia/dia_nara_marathon_20261106.html
-- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）TimeoutError https://rurie.jp/
+- ✗ [イルミ] しあわせ回廊 なら瑠璃絵（links/illumination-muryo.html）URLError https://rurie.jp/
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
