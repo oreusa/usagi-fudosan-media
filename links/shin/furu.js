@@ -10,6 +10,10 @@ function star(r){return r.av?'<span class="fst">★'+(+r.av).toFixed(2)+'<small>
 function at(s){var m=/(\d+)-(\d+)-(\d+) (\d+):(\d+)/.exec(s||"");return m?(+m[2])+"月"+(+m[3])+"日 "+(+m[4])+":"+m[5]+" に調べ直し":""}
 var h="",tabs=[],cur="";
 if(D.kind==="furu"){
+  // 締め切りの文は見る日で変える。ワンストップ特例の紙は、寄付した次の年の1月10日必着
+  var N=new Date(Date.now()+324e5),Y=N.getUTCFullYear(),OS="「ワンストップ特例」（確定申告をしない人の手続き）の申請書は、";
+  var SHIME=N.getUTCMonth()===0&&N.getUTCDate()<=10?(Y-1)+"年に寄付した分の"+OS+"1月10日必着です。いまからの寄付は"+Y+"年の分になります。":
+    Y+"年の分になるのは、12月31日までに支払いが済んだ寄付です。"+OS+(Y+1)+"年1月10日必着。年末の寄付は町からの書類を待つと間に合わないことがあるので、自治体のページで用紙を取るか、オンラインで申請します。";
   var C=D.cats.filter(function(c){return c.top&&c.top.length});cur=C.length?C[0].key:"";
   h+='<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+esc(D.sub)+'</p><p class="fat">'+at(D.at)+'</p></section>';
   h+='<div class="fseg" id="fseg" role="tablist">'+C.map(function(c,i){return '<button type="button" role="tab" data-v="'+c.key+'" aria-selected="'+(i?"false":"true")+'">'+esc(c.title)+'</button>'}).join("")+'</div>';
@@ -20,7 +24,7 @@ if(D.kind==="furu"){
         '<i class="frk">'+(k+1)+'</i>'+img(r.img)+'<span class="ftx"><b>'+esc(r.name)+'</b><small>'+esc(r.shop)+'</small><em>寄付 '+yen(r.price)+'（'+esc(r.amt)+'）'+star(r)+'</em></span>'+
         '<span class="fv"><b>'+r.per+'<small>'+esc(u)+'</small></b><small>1万円あたり</small></span></a></li>'}).join("")+'</ol></section>'}).join("");
   h+='<section class="fno"><h2>くらべ方</h2><p>楽天ふるさと納税の返礼品を毎日しらべ直し、商品名から量を読んで「寄付1万円あたり」に直しました。定期便・選べる物など、量が1つに決まらない物は入れていません。レビュー30件以上・★4.0以上の物だけで、同じ町は1つだけ出しています。</p>'+
-    '<p>寄付できるのは12月31日までです。上限額は、年収と家族の数で変わります。リンクは楽天の広告（PR）です。</p></section>';
+    '<p>'+SHIME+'上限額は、年収と家族の数で変わります。リンクは楽天の広告（PR）です。</p></section>';
 }else{
   var dn=D.downs||[],up=D.ups||[];cur="down";
   h+='<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+esc(D.sub)+'</p><p class="fat">'+at(D.at)+'</p></section>';

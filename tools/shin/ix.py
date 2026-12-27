@@ -122,11 +122,16 @@ def _ix_body(name, data, root):
             top = (c.get("top") if fur else c.get("o")) or []
             bits = []
             for x in top[:3]:
-                n = re.sub(r"\s+", " ", str(x.get("name") if fur else x.get("n") or "")).strip()[:46]
+                n = re.sub(r"\s+", " ", str(x.get("name") if fur else x.get("n") or "")).strip()
+                if fur:   # 12/27 46字で切ると「500ml×42本」が「500ml×4」に見えた → 名前は量の手前まで、量は調べた値で
+                    am = str(x.get("amt") or "") + ("袋" if re.search(r"kg×\d+$", str(x.get("amt") or "")) else "")
+                    n = re.split(r"\s*(?:精米|無洗米|合計|ラベルレス|シングル|ダブル|[／|(（]|\d+(?:\.\d+)?\s*(?:kg|ml|mL|L|m|ロール)(?![a-zA-Z相]))", n)[0].strip() or n[:24]
+                    n = " ".join(v for v in (str(x.get("shop") or ""), n[:40], am) if v)
+                else: n = n[:46]
                 pr = x.get("price") if fur else x.get("p")
                 per = x.get("per") if fur else x.get("u")
                 if not n or not pr: continue
-                bits.append(f"{n} {int(pr):,}円" + (f"（{c.get('unit')}あたり{per:g}{'%' if fur else '円'}）" if per and not fur else (f"（寄付1万円あたり{per:g}{c.get('unit', '')}）" if per and fur else "")))
+                bits.append(f"{n} {int(pr):,}円" + (f"（{c.get('unit')}あたり{per:g}{'%' if fur else '円'}）" if per and not fur else (f"の寄付（1万円あたり{per:g}{c.get('unit', '')}）" if per and fur else "")))
             sub = "・".join(v for v in ((f"{c['seen']}件をくらべた" if c.get("seen") else ""), " ／ ".join(bits)) if v)
             rows.append(_li("", nm, sub))
     elif data.get("kind") == "honto" and isinstance(data.get("rows"), list):
