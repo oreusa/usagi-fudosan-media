@@ -122,6 +122,25 @@ def e_deta(url):
     return False
 
 
+def hp_saki(texts):
+    """返信に公式のURLとうちの1件ページのURLが並ぶ時は、うちのページだけにする（12/27 基本スレッド）。
+    11/27〜12/25 の関西：X は公式URLが先で 24,718回 見られて HP に来たのは139（1,000回に5.6人）。うちのページだけの Threads の開店は1,000回に27人、おでかけは42人。
+    公式への道は1件ページの「公式」ボタンにある。日付（M/D時点）は残す。広告のリンク・1件ページの無い投稿・数字の出典（/machi・/ranking）は変えない。"""
+    out = list(texts[:1])
+    for t in texts[1:]:
+        us = re.findall(r"https?://[^\s）」]+", t)
+        uchi = [u for u in us if re.match(r"https://(?:kansai|kanto)\.townnote\.app/(?:kaiten|o|hatsumode|toshikoshi|illumination|hatsuuri)/[\w-]+", u)]
+        soto = [u for u in us if "townnote" not in u]
+        if len(uchi) == 1 and soto and not re.search(r"rakuten|a8\.net|amazon|amzn|valuecommerce|moshimo|【PR】|#PR|広告", t):
+            for u in soto:
+                t = t.replace(u, "")
+            t = re.sub(r"のお知らせです(?=（\d)", "の発表から", t)
+            t = re.sub(r"の(?:公式)?ページです(?=（\d)", "の公式ページから", t)
+            t = "\n".join(ln.rstrip() for ln in t.split("\n") if ln.strip() and not re.fullmatch(r"\s*(?:公式|出典|くわしくは)?[：:]?\s*", ln))
+        out.append(t)
+    return out
+
+
 def create(svc, texts, due_utc, topic=None, image=None, alt="", draft=False, video=None):
     items = [{"text": t} for t in texts]
     asset = [{"image": {"url": image, "metadata": {"altText": alt or "HPの画面"}}}] if image else None
@@ -219,7 +238,7 @@ def book_day(d, now):
                 rec["threads"] = create("threads", [t for t in th if t.strip()], due_utc, dr.get("threads_topic"),
                                     None if _noimg else dr.get("image_url"), dr.get("image_alt"))["id"]
                 if dr.get("image_url"): rec["threads_img"] = 0 if _noimg else 1
-            xs = [t for t in gate.parts(dr, "x") if t.strip()]
+            xs = hp_saki([t for t in gate.parts(dr, "x") if t.strip()])
             if g.get("x") and xs and ("twitter", key) in have:
                 rec["twitter"] = "もうある"
             elif g.get("x") and xs:
