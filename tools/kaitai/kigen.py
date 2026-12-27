@@ -56,3 +56,15 @@ def fix_tx(tx, today=None):
 def fix_j(J, today=None):
     """J_CITY の形 [(市, [(見出し, 本文, 状態, URL), ...]), ...] の状態を直した写しを返す。"""
     return [(c, [(r[0], fix_tx(r[1], today), fix_st(r[1], r[2], today), *r[3:]) for r in rows]) for c, rows in J]
+
+
+def itsu(tx, today=None):
+    """よくある質問「いつまで申し込めますか？」の答え。12/27 締め切りが本文にあるのに「公式で確認を」とだけ答えていた（大阪市 12/28 など）"""
+    today = today or _today()
+    k = kigen(tx, today)
+    if not k or k < today:
+        return "いまは受付中です。締め切りと残りの予算は、市の公式ページでご確認ください。"
+    s = f"{k.year}年{k.month}月{k.day}日までです。予算に達すると、その前に終わる事があります。"
+    if (k - today).days <= 10:
+        s += "締め切りが近いので、書類のそろえ方と窓口の開いている日を、先に市の窓口へ聞いてください。"
+    return s

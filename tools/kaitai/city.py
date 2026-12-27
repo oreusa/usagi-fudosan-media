@@ -148,7 +148,8 @@ def page(base, city, rows, date, others):
     f1 = s.index('<section class="faq">'); f2 = s.index("</section>", f1) + len("</section>")
     hj_end = s.index("</section>", h1) + len("</section>")
     while s[hj_end:hj_end + 11] == "<!--/hojo-->": hj_end += 11
-    q2 = ("いまは受付中です。締め切りと残りの予算は、市の公式ページでご確認ください。" if st0 == "受付中" else
+    import kigen
+    q2 = (kigen.itsu(tx0) if st0 == "受付中" else
           f"今年度の受付は{'止まっています' if st0 == '受付停止' else '終わっています'}。来年度の受付は、市の公式ページでご確認ください。" if ended else
           "受付の時期と残りの予算は、市の公式ページでご確認ください。予算に達すると、途中で終わる事があります。")
     faq = [(f"{city}の解体の補助は、いくらですか？", f"{h0}：{tx0}"), (f"{city}の解体の補助は、いつまで申し込めますか？", q2),
