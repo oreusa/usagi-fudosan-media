@@ -476,21 +476,31 @@ def pages2(region, site, cpath, tpath):
 # 12/17 PC の目視「初売り 横浜 何時から」に答える上位ページが無い → 一覧の上に「街ごと・初売りの日と時間（早い順）」の表。よそに無い、うちだけの表
 _MACHI = {"関西": ["梅田", "なんば", "難波", "心斎橋", "天王寺", "あべの", "京橋", "京都", "神戸", "三宮", "西宮", "堺", "奈良", "和歌山", "大津", "草津", "枚方", "高槻"],
           "関東": ["横浜", "新宿", "池袋", "渋谷", "銀座", "日本橋", "上野", "立川", "吉祥寺", "町田", "川崎", "大宮", "浦和", "千葉", "船橋", "柏", "藤沢", "所沢"]}
+# 初売りで行く人が多い店（名前の最初の言葉で見る。「叙々苑 大丸心斎橋店」のような館の中の1店は入らない）
+_OOKII = re.compile(r"百貨店|高島屋|阪急うめだ|阪急スクエア|^阪神|^大丸|三越|伊勢丹|松坂屋|松屋銀座|近鉄本店|そごう|^西武|東急|マルイ|モディ|パルコ|ルクア|ロフト|ハンズ|"
+                    r"ヨドバシ|ビックカメラ|イオンモール|ららぽーと|プレミアム・アウトレット|三井アウトレット|アトレ|アリオ|グランフロント|ミオ$")
+
+
+def _ookii(n):
+    return bool(_OOKII.search(n.split()[0])) and not re.search(r"\sB?\d+F?\s", n)
+
+
 def hatsu_table(h, region):
     import html as _h
     rows = {}
     for it in h:
         hk = it.get("hk", "").split("　")[0]
         m = re.match(r"(?:初売り|年始営業) (\d{1,2})/(\d{1,2})", hk); tmm = re.search(r"\d{1,2}:\d\d", hk)
-        if not m: continue
-        mc = next((k for k in _MACHI.get(region, []) if k in it["t"]), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
+        gan = re.match(r"元日 (?:.*?\s)?(\d{1,2}):\d\d", hk) if not m and _ookii(it["t"]) else None  # 12/27：初売りの欄が無くても、元日の開店時刻が公式にある大きな店（ビックカメラ・アウトレットなど）は入れる
+        if not m and not gan: continue
+        mc = next((k for k in _MACHI.get(region, []) if k in it["t"].replace("泉大津", "").replace("下藤沢", "")), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
         if not mc or not tmm: continue  # 「時刻が分かる店だけ」の表なので、時刻の無い館は入れない
         mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
-        rows.setdefault(mc, []).append((int(m.group(1)), int(m.group(2)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
-    rows = {k: sorted(v)[:6] for k, v in rows.items() if v}
+        rows.setdefault(mc, []).append((*((int(m.group(1)), int(m.group(2))) if m else (1, 1)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
+    rows = {k: sorted(sorted(v, key=lambda r: (not _ookii(r[3]), r))[:6]) for k, v in rows.items() if v}  # 6つに入れるのは百貨店や大きな店から
     if not rows: return ""
     o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
-    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売りの日と開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
+    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売り（年明けに初めて開く日）の開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
     for mc in [k for k in _MACHI[region] if k in rows]:
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
         for mo, d, tm, n, i in rows[mc]:
