@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 9322・OAI-SearchBot 1325・bingbot 38・crawler 31・ExaSearchBot 5・Reflectionbot 2",
+   "num": "HeadlessChrome 9322・OAI-SearchBot 1325・bingbot 39・crawler 31・ExaSearchBot 5・Reflectionbot 2",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -260,7 +260,7 @@
   {
    "id": "form",
    "name": "申し込みが送れるか",
-   "num": "2026-12-27 17:15 に本番で通した：関西・関東 各3つの道のうち、だめ 0",
+   "num": "2026-12-27 21:19 に本番で通した：関西・関東 各3つの道のうち、だめ 0",
    "line": "だめ 0・毎日確かめている",
    "ans": "当たり",
    "why": "壊れていても、相談0のままでは気づけない",
@@ -5753,6 +5753,10 @@
    [
     "2026-12-27",
     276
+   ],
+   [
+    "2026-12-27",
+    276
    ]
   ],
   "idx": [
@@ -7946,6 +7950,10 @@
    ],
    [
     "2026-12-26",
+    0
+   ],
+   [
+    "2026-12-27",
     0
    ],
    [
