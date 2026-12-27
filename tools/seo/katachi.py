@@ -211,6 +211,18 @@ def std(seg, rv, ac):
     return rows, rest
 
 
+# 12/27 夜の指摘：近江神宮は 23時に開門するのに、最寄りの京阪大津線は大晦日の終夜運転が無い（最終は23時台）と書いていなかった。
+# 夜中にお参りできる所だけ、終夜運転をしないと鉄道会社が発表した路線を書く（元の発表は 関西 tools/hatsumode/shuya.tsv・関東 data/shuya.tsv）
+SHUYA_NASHI = [(r"京阪.{0,5}(?:近江神宮前|坂本比叡山口|三井寺|石山寺|びわ湖浜大津|唐橋前|滋賀里|大津)", "京阪の大津線"),
+               (r"阪急(?!バス|百貨店)", "阪急電車"), (r"阪神(?!バス|百貨店|高速)", "阪神電車"), (r"南海(?!バス)", "南海電車"), (r"東京メトロ|メトロ", "東京メトロ")]
+
+
+def kaeri(seg, itsu, eki):
+    if seg not in ("hatsumode", "toshikoshi") or not re.search(r"大晦日（12/31）の夜|0:00から", itsu or ""): return ""
+    x = [n for r, n in SHUYA_NASHI if re.search(r, eki or "")]
+    return f"{'・'.join(x)}は、大晦日の終夜運転がありません。夜中に行く時は、帰りの電車を先に確かめてください" if x else ""
+
+
 def gyou(k, v):
     """時間・車の長い欄は、文ごと（大晦日・元日・2日…）に行を分ける。1つの段落に続けると何日が何時までか読めなかった（12/25 北野天満宮）"""
     if k not in ("時間", "駐車場", "車・混雑", "福袋", "元日・1/2", "人数・料金", "料金"): return E(v)
@@ -323,6 +335,8 @@ def fix(frag, seg, h1, pf, path):
     url = html.unescape(u.group(1)) if u else ""
     if seg in PLACE:
         rows, rest = std(seg, rv, ac)
+        _k = kaeri(seg, dict(rows).get("いつ"), dict(rows).get("最寄り駅"))
+        if _k: rest = [("帰りの電車", _k)] + rest
     else:
         rows, rest = list(rv.items()), []
     rest = [(k, v) for k, v in rest if known(v)]
