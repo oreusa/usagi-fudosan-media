@@ -1,3 +1,2 @@
-# 12/26 8:45 12/29 分の声を短く（約20秒にする）
-tools/voice/illuminage-1229.json
-tools/voice/jewel-1229.json
+# 12/26 23:05 12/30 住吉の「そり橋」を「そりばし」に
+tools/voice/sumiyoshi-1230.json
