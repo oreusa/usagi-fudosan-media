@@ -225,7 +225,7 @@ var tt=$("ttw");
 var ag=f.querySelector(".ag span");if(ag)ag.innerHTML='<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（ご相談は、まず運営窓口に届きます。会社へお伝えするのは、ご希望をうかがった後だけです）';
 $("sb").textContent="この内容で聞く（無料）";
 var dn=$("done");if(dn)dn.setAttribute("data-lite","1");/* 12/18 受付の文は送れた時に入る→ lite の言い方はそこで（下の e.getAttribute("data-lite")） */
-var bk=document.querySelector("a.back");if(bk){bk.href="/kaitai";bk.textContent=/\/kaitai/.test(document.referrer)?"費用の目安にもどる":"先に、費用の目安を見る";}
+var bk=document.querySelector("a.back");if(bk){/* 12/27 市のページから来た人は、その市のページへもどす */var kr=/^https?:\/\/[^\/]+(\/kaitai[\w-]*)/.exec(document.referrer);bk.href=kr?kr[1]:"/kaitai";bk.textContent=kr?"費用の目安にもどる":"先に、費用の目安を見る";}
 /* 11/12 街ページ・地価の「いくらで売れるか聞く」からも、名前なしの3つだけで聞ける（来てすぐ名前と連絡先の画面だと、書きはじめる人が1割に届かなかった） */
 if(/査定|売/.test(W)){if(h)h.textContent="いくらで売れそうか聞く";document.title="いくらで売れるか聞く｜TOWN NOTE";
 tx.placeholder="例）築30年くらいの一戸建て。売るかはまだ決めていません";
