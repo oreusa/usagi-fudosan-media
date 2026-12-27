@@ -2,6 +2,9 @@
 今の作り（links/index.html に何枚も上から貼る形）とは別に、1から作る新しい土台。URL は /shin/〜。
 共通の土台＝links/shin/shin.css・shin.js（空・頭・下のバー・MENU・板）。ページの中身＝links/shin/<page>.js。
 python3 tools/shin/build.py"""
+# 12/28 作る機械（GitHub）の時計は世界時。日本の0〜9時に作ると「きょう」が前の日になり、朝8:30のホームが前の日・前の週末のままだった → 日本の時計にそろえる
+import os as _tzo, time as _tzt
+_tzo.environ["TZ"] = "Asia/Tokyo"; _tzt.tzset()
 # 12/11 月：ページの分野の表（kbn.json）を sora.js・shin.js・skin.js の頭の1行へ（5か所の写しをやめた）
 import subprocess as _kbn_sp, sys as _kbn_sys, os as _kbn_os
 _kbn_sp.run([_kbn_sys.executable, _kbn_os.path.join(_kbn_os.path.dirname(_kbn_os.path.abspath(__file__)), "kbn.py")], check=False)

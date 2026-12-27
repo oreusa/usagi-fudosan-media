@@ -3,6 +3,9 @@
 補助を引いた目安＋費用の計算＋無料の見積り相談。形は /kaitai（build.py が先に作る）を借りる。
 市を足す時：J_CITY に公式で確かめた行を足し、下の CITY に（ローマ字・府県・上限の万円・割合）を足す。
 使い方: python3 tools/kaitai/city.py 2026-11-11   （build.py のあとに動かす）"""
+# 12/28 作る機械（GitHub）の時計は世界時。日本の0〜9時に作ると「きょう」が前の日になり、朝8:30のホームが前の日・前の週末のままだった → 日本の時計にそろえる
+import os as _tzo, time as _tzt
+_tzo.environ["TZ"] = "Asia/Tokyo"; _tzt.tzset()
 import ast, datetime, html, json, os, re, sys
 from fractions import Fraction
 from urllib.parse import quote
