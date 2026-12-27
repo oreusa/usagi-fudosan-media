@@ -27,4 +27,4 @@ def shuya(path):
         k = 0 if r[2].startswith("終夜運転あり") else 1 if r[2].startswith("一部") else 2
         ato = re.sub(r"^(?:終夜運転あり|終夜運転なし|一部|なし)[。]?", "", r[2]).strip()
         kumi[k][1].append(f'<a href="{e(r[3])}" target="_blank" rel="noopener" data-k="初詣｜終夜運転 {e(r[0])}">{e(r[0])}</a>（{e(r[1])}）{" " + e(ato) if ato else ""}')
-    return "<br><b>大晦日の夜の電車（各社の公式発表）</b>" + "".join(f"<br><b>{n}</b>：" + "／".join(x) for n, x in kumi if x)
+    return "<br><b>大晦日の夜の電車（各社の公式発表）</b>" + "".join(f"<br><b>{n}</b><br>" + "<br>".join(x) for n, x in kumi if x)
