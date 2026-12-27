@@ -463,6 +463,12 @@ def kaimawari(t):
     mid = mid.replace(' style="color:#A8432F"', '')
     for a_, b_ in (('tx', 'ktx'), ('nm', 'knm'), ('mt', 'kmt2'), ('sh', 'ksh'), ('go', 'kgo')):
         mid = mid.replace(f'<span class="{a_}">', f'<span class="{b_}">')
+    # はちみつ入りの食べ物・飲み物は、1歳未満に与えてはいけない（厚生労働省）。買うボタンの手前に必ず書く。肌や髪に使う品は除く
+    def honey(m):
+        c = m.group(0)
+        if not re.search(r'はちみつ|ハチミツ|蜂蜜|ハニー', c) or re.search(r'シャンプー|石けん|石鹸|ソープ|クリーム|化粧|パック|リップ|ローション|香水|まくら|枕|タオル', c): return c
+        return c.replace('<span class="ksh">', '<span class="kmt2"><b>はちみつ入り。1歳未満の赤ちゃんには与えないでください</b></span><span class="ksh">', 1)
+    mid = re.sub(r'<a class="cd".*?</a>', honey, mid, flags=re.S)
     ft = re.findall(r'<footer class="foot">(.*?)</footer>', b, re.S)
     note = ''.join(f'<p class="dnote">{x}</p>' for x in re.findall(r'<p>(.*?)</p>', ft[0] if ft else '', re.S))
     mid = re.sub(r'\s*→</a>', '</a>', mid); sale = re.sub(r'\s*→</a>', '</a>', sale)
