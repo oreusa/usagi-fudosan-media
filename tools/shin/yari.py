@@ -1,7 +1,7 @@
 """新しいHP：前のページ（頭をかぶせただけ）を、この土台で作り直す（11/23 owner「hpと同じじゃないのあるんじゃない？全部やり変えて」）。
 関西と関東で同じファイル（燈 akari-auto scripts/shin_yari.py は この写し）。
 数字・計算の元は前のページのまま（毎朝ほかの機械が作る）。前のページは消さない。新しい形に書き替えた後は kyu/ に残した前のページから読む。"""
-import html, json, os, re
+import datetime, html, json, os, re
 
 E = html.escape
 
@@ -472,7 +472,13 @@ def kaimawari(t):
     ft = re.findall(r'<footer class="foot">(.*?)</footer>', b, re.S)
     note = ''.join(f'<p class="dnote">{x}</p>' for x in re.findall(r'<p>(.*?)</p>', ft[0] if ft else '', re.S))
     mid = re.sub(r'\s*→</a>', '</a>', mid); sale = re.sub(r'\s*→</a>', '</a>', sale)
-    html_ = ('<section class="dsec osp kmw">' + sale + (f'<p class="dtx">{lead.group(1)}</p>' if lead else '') + '</section>' +
+    # 12/27 夜の指摘：年始の「新春ポイントアップ祭」はマラソンと別の決まり（1店でも対象）なので、終わる日まで案内を出す（楽天の公式ページで確認）
+    haru = ''
+    if '2026-12-26' <= (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime('%Y-%m-%d') <= '2027-01-03':
+        haru = ('<section class="dsec"><h2>1/1〜1/3は「新春ポイントアップ祭」</h2><p class="dtx">お買い物マラソンとは別の企画です。買う前にエントリーが要ります（1/3 23:59まで）。'
+                '対象の買い物が合計5,000円以上（税込・クーポンを使った後・送料は別）なら、1店だけでも対象です。下の「ポイントの計算」はマラソン用なので、この3日間は使いません。</p>'
+                '<a class="dbtn2" href="https://event.rakuten.co.jp/newyear/campaign/pointup/" rel="noopener" target="_blank">楽天の公式ページで決まりを見る</a></section>')
+    html_ = ('<section class="dsec osp kmw">' + sale + (f'<p class="dtx">{lead.group(1)}</p>' if lead else '') + '</section>' + haru +
              '<div class="kmw">' + mid + '</div>' + '<section class="dsec">' + note +
              '<a class="dlk" href="/otoku">お得まとめへ</a><a class="dlk" href="/okaimono">日用品の値段くらべへ</a></section>')
     return {'h1': '買いまわりの1,000円ぽっきり', 'sub': f'<b>{E(ev)}</b><br>1店に数える1,000〜1,199円の物（送料込み）' + (f'<br><small>{up.group(1)}</small>' if up else ''), 'html': html_, 'js': js}

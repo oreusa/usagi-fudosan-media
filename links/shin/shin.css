@@ -1260,7 +1260,7 @@ html body .dqz .pn{background:none!important;-webkit-backdrop-filter:none;backdr
 .dc .ksns .ksl{display:inline-block;white-space:nowrap}
 .hero .h1t{overflow-wrap:anywhere}
 /* 11/23 買いまわり（yari.kaimawari） */
-.dc .kms{margin:0 0 12px;padding:16px 18px;border-radius:20px;background:var(--chip);font-size:14px;line-height:1.8}.dc .kms .st{display:block;font-weight:600;margin-top:4px}
+.dc .kms,.dc .kmw.osp>.dtx{margin:0 0 12px;padding:16px 18px;border-radius:20px;background:var(--chip);font-size:14px;line-height:1.8}.dc .kms .st{display:block;font-weight:600;margin-top:4px}
 .dc .kme{margin:6px 0 4px}.dc .kmw .cpn{margin-top:8px}
 .dc .kpl ol{list-style:none;margin:0;padding:0}.dc .kpl li{padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.8;color:var(--sub)}.dc .kpl li>b{display:block;color:var(--ink);font-size:15px}
 .dc .kpl .sm,.dc .kcalc .sm{font-size:12px;color:var(--mut);margin:8px 0 0}.dc .kpl .tot{margin:12px 0 0;font-size:14px}.dc .kpl .tot b{font-size:18px}
