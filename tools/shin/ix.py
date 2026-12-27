@@ -91,6 +91,7 @@ def _ix_body(name, data, root):
             elif x.get("sp") and has(x["sp"]): href = x["sp"]
             elif x.get("id") and has("/" + name.split("-")[0] + "/" + str(x["id"])): href = "/" + name.split("-")[0] + "/" + str(x["id"])
             when = x.get("d") or ((f"{_md(x['s'])}〜" if x.get("s") else "") + (_md(x["e"]) if x.get("e") else ""))
+            if not x.get("d") and x.get("s") and x.get("s") == x.get("e"): when = _md(x["s"])  # 12/27 1日だけの催しが「2/3〜2/3」と出ていた
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
             sub = "・".join(v for v in (x.get("p", ""), _kr(place, 40), when) if v)
@@ -200,6 +201,9 @@ def _ix_body(name, data, root):
     if name.startswith("nenmatsu"):
         _m = sum(1 for r in rows if 'href="/nenmatsu/' in r)
         if _m and _m < len(rows): cnt = f"{_m}市区町村・ほか関連{len(rows) - _m}件"
+    else:  # 12/27 「節分の一覧（31件）」のうち10件はほかのページへのリンクだった（題は21件）→ 分けて数える
+        _k = sum(1 for r in rows if re.search(r"(関連のページ|府県ごとの一覧|無料で見られる所)</", r))
+        if 0 < _k < len(rows): cnt = f"{len(rows) - _k}件・ほかのページ{_k}枚"
     return (f'<section class="{cls}" aria-label="{E(label)}"><details><summary>{E(label)}（{cnt}）</summary>'
             f'{head if items else ""}<ul>{"".join(rows)}</ul></details></section>')
 
@@ -224,7 +228,7 @@ def week(items, kt, tw, cats, td, area):
     for x in ev:
         if x["t"] in seen: continue
         seen.add(x["t"])
-        when = (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
+        when = _md(x["s"]) if x["s"] == x["e"] else (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
         sub = "・".join(v for v in (x.get("p", ""), _kr(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
         rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub, x.get("im") or ""])  # 4つ目＝写真（12/19 第3案の今週末の写真カード）
         if len(rows) >= 24: break

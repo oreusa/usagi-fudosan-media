@@ -835,7 +835,7 @@ def machi_nums(pl2):
 
 
 # 12/23 館や会社のサイトの説明（「…店舗をご案内します」「大阪・奈良・東京に店舗を置く…」）は、その店の紹介ではない
-ANNAI = re.compile(r"ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ")
+ANNAI = re.compile(r"ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ|Instagram|インスタグラム|ログインして|情報サイト|ページです|サイトです|グループ一丸|スケジュールについて|下記店舗|注目の\d+店舗|各ショップ 新規オープン|思わず誰かに贈って|^を|\.\.\.?\s*$|…\s*$")  # 12/27 インスタのログイン画面の文・会社のサイトの説明・切れた文が「公式の発表では」と出ていた
 
 
 def intro_html(x, g, dl, srcname, stn):
@@ -859,6 +859,9 @@ def intro_html(x, g, dl, srcname, stn):
     if re.search(r"新着情報|お知らせ一覧|ニュース一覧", og): og = ""
     if hi_kawari(x, og): og = ""
     if ANNAI.search(og): og = ""
+    # 関東と同じ：店の名前も「開店・閉店」の話も無い文は、会社の宣伝の決まり文句 → 使わない
+    _n = lambda v: re.sub(r"\s", "", unicodedata.normalize("NFKC", v)).lower()
+    if og and _n(x["n"])[:4] not in _n(og) and not re.search(r"オープン|OPEN|開店|開業|出店|閉店|閉館|リニューアル|誕生|新店", og): og = ""
     pt = ptc(x)
     if og and og[:20] not in pt and pt[:20] not in og:
         out.append("公式の発表では「" + og.rstrip("。").replace("「", "『").replace("」", "』") + "」と紹介されています。")

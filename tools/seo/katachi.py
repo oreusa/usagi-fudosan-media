@@ -189,10 +189,13 @@ def std(seg, rv, ac):
     if not yoyaku:
         y = clause(allv, YOYAKU)
         yoyaku = y or ("予約なし（自由に参拝）" if re.search(r"自由参拝|予約不要|予約なし", allv) else "")
+    m_ = re.search(r"\d.*（([^（）]{0,8}予約なし)）", yoyaku or "")
+    if m_: yoyaku = m_[1]  # 12/27 寒川神社：「予約は2〜4日 6:30〜17:00（予約なし）」＝受け付けの時間が予約の欄に入っていた
     if seg == "hatsuuri" and yoyaku and ryo and yoyaku in ryo: yoyaku = ""  # 12/18 手本 recheck6：柏高島屋の予約の欄が福袋の欄と同じ文 → 福袋の欄だけに
     if not ryo and seg in ("hatsumode", "toshikoshi") and re.search(r"無料|自由参拝", allv):
         ryo = clause(allv, r"無料|自由参拝")
         if ryo and ryo in jikan: ryo = ""  # 時間の欄と同じ文なら料金には書かない
+        if re.search(r"駐車場|バス", ryo): ryo = ""  # 12/27 香取神宮：無料の駐車場やバスの話が「料金」に出ていた
     eki = ac.get("最寄り駅", "")
     if eki and known(ac.get("駅から")): eki = f"{eki}（{ac['駅から']}）"
     if seg == "hatsuuri" and "休み）" in itsu:  # 12/26 「時間は1/1〜3は万代の店舗休業、1/4 9:00から営業」→ 休みは「いつ」で言っている。時間の欄は時刻から

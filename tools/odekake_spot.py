@@ -25,6 +25,7 @@ yado = json.load(open(_yf, encoding="utf-8")) if os.path.exists(_yf) else {}
 yado = {re.sub(r"\s+", "", k): v for k, v in yado.items()}
 try: KAISAI = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kaisaibi.json"), encoding="utf-8")).items() if isinstance(v, dict)}
 except Exception: KAISAI = {}
+FUYOU = re.compile(r"(?:予約|事前申込|申し?込み?)(?:み)?(?:・申し?込み?)?は?(?:不要|要りません|いりません)")  # 12/26 料金の案内が無い催しで「入場 公式で確認」とだけ出ていた（投稿から着く和歌山城）→ 分かっている「申し込みは不要」を出す
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
 _MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
 def _mmc(v):
@@ -58,6 +59,7 @@ def iu(k, v):
     v = v.strip().rstrip("。")
     v = re.sub(r"(公式)(?:ページ|サイト)?(?:で確認|案内参照|の公式告知参照)$", r"公式ページで確かめてください", v)
     v = re.sub(r"^公式(?:ページ|サイト)?で確認(（[^）]*）)$", r"公式ページで確かめてください\1", v)
+    v = re.sub(r"(変わ|違|異な|ちが)(る|う)(（[^）]*）)?$", lambda m: m[1] + ("ります" if m[2] == "る" else "います") + (m[3] or ""), v)   # 12/27「時期により変わるです」
     owari = "" if re.search(r"(?:ます|です|ません|ください)(?:（[^）]*）)?$", v) else "です"
     if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
     atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
@@ -360,6 +362,9 @@ for sp in spots:
     _mt = re.search(r"〜\s*(\d+月(?:上旬|中旬|下旬|末))", sp["dline"] or "") if sp["st"] else None
     if _mt: when, stat = jd(sp["st"]) + "〜" + _mt.group(1), re.sub(r"・あと\d+日$", "", stat)
     lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{_mt.group(1)}まで開かれます。" if _mt else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
+    # 12/26 終わりの日が決まっていない灯り（通天閣・明石海峡大橋など）に「11月2日に開かれます」と1日だけの催しのように書いていた
+    if sp["st"] and "開催中" in stat and sp["st"] < TODAY and sp["en"] in ("", None, sp["st"]) and len(_ds) < 2 and not _mt:
+        lead = lead.replace(f"、{jd(sp['st'])}に開かれます。", f"、{jd(sp['st'])}から続いています。"); when = f"{jd(sp['st'])}から"
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
     if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
@@ -412,7 +417,7 @@ for sp in spots:
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
     # 11/20 料金が分かる時は「入場：公式で確認」を出さない（下の「料金」の行で分かる）
-    if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else "公式で確認"}</b></div>'
+    if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else ("申し込みは不要（料金は公式で確認）" if FUYOU.search(mo.get("note", "")) else "公式で確認")}</b></div>'
     # 12/17 夜の提案（687/688/694/698）：「時間」「料金」の1つの欄に、最終入場・受付・予約・申込が混ざって読みにくかった → 区切りごとに別の欄へ（文はそのまま・並べ替えるだけ）
     def _wake(t, rx):
         seg, cur, dep = [], "", 0   # かっこの中では切らない（「（開場17:00、最終入場21:30）」）
