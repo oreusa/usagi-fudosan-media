@@ -92,6 +92,7 @@ def _ix_body(name, data, root):
             elif x.get("id") and has("/" + name.split("-")[0] + "/" + str(x["id"])): href = "/" + name.split("-")[0] + "/" + str(x["id"])
             when = x.get("d") or ((f"{_md(x['s'])}〜" if x.get("s") else "") + (_md(x["e"]) if x.get("e") else ""))
             if not x.get("d") and x.get("s") and x.get("s") == x.get("e"): when = _md(x["s"])  # 12/27 1日だけの催しが「2/3〜2/3」と出ていた
+            if x.get("bg") in ("昨年の案内", "例年の案内"): when += f"（時間は{x['bg']}）"  # 12/27 夜：春日大社の昨年の時間が、一覧の文では今年の時間に見えた
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
             sub = "・".join(v for v in (x.get("p", ""), _kr(place, 40), when) if v)
