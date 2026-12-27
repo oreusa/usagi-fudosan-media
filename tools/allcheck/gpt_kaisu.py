@@ -31,9 +31,8 @@ DAYS = (day, f"{int(_mo)}/{int(_d)}", _mo + _d)
 def same_day(l):
     return day in l or re.search(r"(?<![\d/])" + DAYS[1] + r"(?![\d])", l) is not None or re.search(r"(?<!\d)" + DAYS[2] + r"(?!\d)", l) is not None
 def hm(l):
-    m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r"|(?<!\d)" + DAYS[2] + r")\s+(\d{1,2}):?(\d\d)(?!\d)", l)
-    if not m:  # 12/25「1225 13時枠」の書き方（時だけ）も読む
-        m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r"|(?<!\d)" + DAYS[2] + r")\s+(\d{1,2})()時", l)
+    # 行の頭に近い日時を取る。「1227 17時」も「12/27 09:59」も同じ式で読む（12/27 本文の後ろにある「12/27 09:59版」を回の時刻と読んで「来ていない」になった）
+    m = re.search(r"(?:" + day + r"|(?<![\d/])" + DAYS[1] + r"|(?<!\d)" + DAYS[2] + r")\s+(\d{1,2})(?::?(\d\d)(?!\d)|時)", l)
     return int(m.group(1)) * 60 + int(m.group(2) or 0) if m else None
 nowm = now.hour * 60 + now.minute if day == now.date().isoformat() else 24 * 60 + YOYUU
 # 12/11 ROOM は 12/7 から GPT の審査で投稿止まり（既知）。【夜 ROOM 再開】が来るまで ROOM の × は出さない（毎時同じ警報が出て本物が埋もれる）

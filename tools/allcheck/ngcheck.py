@@ -111,7 +111,8 @@ if _aspf:
                 bad.append(key)
 # 11/9 おでかけ「高照らすみやこ」が名前違いで2枚あった（リンク点検では見つかっていたのに残った）
 # → 1つのページで、同じURLのカードが2枚以上ある物は赤にする（合同の催しは OK_SAME に足す）。
-OK_SAME = {"https://education.be-kyoto.jp/winter2026/", "https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka1300.or.jp/news130.html", "https://www.city.higashiomi.shiga.jp/"}  # 12/20 東近江市の冬休み体験2つ（鏡の鋳造・勾玉）は別の催しで、市の表紙だけを出典にしていた（12/20 まで）
+OK_SAME = {"https://education.be-kyoto.jp/winter2026/", "https://hikari-kyoen.com/core/renaissance", "https://www.tsubosaka1300.or.jp/news130.html", "https://www.city.higashiomi.shiga.jp/", "https://www.asahigroup-oyamazaki.com/"}  # 12/20 東近江市の冬休み体験2つ（鏡の鋳造・勾玉）は別の催しで、市の表紙だけを出典にしていた（12/20 まで）
+# 12/27 大山崎山荘美術館：年末年始は館のサイトの中のページが止まり（404）、別の2つの展覧会が館の表紙に向く。戻れば元のURLに戻る
 
 
 
