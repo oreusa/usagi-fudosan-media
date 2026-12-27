@@ -13,7 +13,7 @@ BASE = "https://kansai.townnote.app/"
 E = html.escape
 # 市：(ローマ字, 府県, 上限の万円（表を出さない市は None）, 割合（定額・上限だけの市は None）)
 CITY = {
-    "丹波市": ("tamba", "兵庫県", 50, "1/4"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", 60, None), "四條畷市": ("shijonawate", "大阪府", 60, "23/100"), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
+    "丹波市": ("tamba", "兵庫県", 50, "1/4"), "寝屋川市": ("neyagawa", "大阪府", 50, "4/5"), "大東市": ("daito", "大阪府", 80, "4/5"), "堺市": ("sakai", "大阪府", 60, "1/3"), "四條畷市": ("shijonawate", "大阪府", 60, "23/100"), "有田市": ("arida", "和歌山県", None, None),  # 12/14 上限は市のページで確かめる（夜の行では未確認）
    
     "大阪市": ("osaka", "大阪府", 70, "1/3"), "東大阪市": ("higashiosaka", "大阪府", 50, "4/5"), "神戸市": ("kobe", "兵庫県", None, None),
     "奈良市": ("nara", "奈良県", 30, "1/2"), "姫路市": ("himeji", "兵庫県", 50, "1/3"), "尼崎市": ("amagasaki", "兵庫県", 50, "2/3"),
@@ -21,7 +21,7 @@ CITY = {
     "枚方市": ("hirakata", "大阪府", 20, None), "八尾市": ("yao", "大阪府", 40, None), "加古川市": ("kakogawa", "兵庫県", 25, "1/5"),
     "宇治市": ("uji", "京都府", 30, "1/3"), "橿原市": ("kashihara", "奈良県", 50, "4/5"),
     "和泉市": ("izumi", "大阪府", 20, "4/5"),
-    "茨木市": ("ibaraki", "大阪府", 60, None), "岸和田市": ("kishiwada", "大阪府", None, None), "富田林市": ("tondabayashi", "大阪府", 100, "1/3"), "松原市": ("matsubara", "大阪府", 40, None), "伊丹市": ("itami", "兵庫県", 60, None), "草津市": ("kusatsu", "滋賀県", 50, "4/5"), "生駒市": ("ikoma", "奈良県", 50, None), "河内長野市": ("kawachinagano", "大阪府", 25, "1/2"), "泉佐野市": ("izumisano", "大阪府", 130, None), "羽曳野市": ("habikino", "大阪府", 20, "1/2"), "摂津市": ("settsu", "大阪府", 40, None), "大和郡山市": ("yamatokoriyama", "奈良県", 50, "1/2"), "貝塚市": ("kaizuka", "大阪府", 50, "4/5"), "三木市": ("miki", "兵庫県", 100, "1/2"), "香芝市": ("kashiba", "奈良県", 50, "4/5"), "守山市": ("moriyama", "滋賀県", None, None), "舞鶴市": ("maizuru", "京都府", 40, "1/3"), "京田辺市": ("kyotanabe", "京都府", 50, "1/3"),
+    "茨木市": ("ibaraki", "大阪府", 60, None), "岸和田市": ("kishiwada", "大阪府", None, None), "富田林市": ("tondabayashi", "大阪府", 100, "1/3"), "松原市": ("matsubara", "大阪府", 40, None), "伊丹市": ("itami", "兵庫県", 60, None), "草津市": ("kusatsu", "滋賀県", 50, "4/5"), "生駒市": ("ikoma", "奈良県", 50, "23/100"), "河内長野市": ("kawachinagano", "大阪府", 25, "1/2"), "泉佐野市": ("izumisano", "大阪府", 130, None), "羽曳野市": ("habikino", "大阪府", 20, "1/2"), "摂津市": ("settsu", "大阪府", 40, None), "大和郡山市": ("yamatokoriyama", "奈良県", 50, "1/2"), "貝塚市": ("kaizuka", "大阪府", 50, "4/5"), "三木市": ("miki", "兵庫県", 100, "1/2"), "香芝市": ("kashiba", "奈良県", 50, "4/5"), "守山市": ("moriyama", "滋賀県", None, None), "舞鶴市": ("maizuru", "京都府", 40, "1/3"), "京田辺市": ("kyotanabe", "京都府", 50, "1/3"),
     "京都市": ("kyoto", "京都府", 60, "1/2"), "吹田市": ("suita", "大阪府", 50, "4/5"), "西宮市": ("nishinomiya", "兵庫県", None, None)
 }
 END = ("受付停止", "受付終了")
@@ -90,6 +90,10 @@ def rank_view(s, name, cap, n, word, unit):
     return s.replace("</head>", "<style>" + FV_CSS + "</style></head>", 1)
 
 
+# 費用の全額（上限まで）が出ると、市の公式ページに書いてある市
+ZENGAKU = {"摂津市", "松原市", "茨木市", "八尾市", "高槻市", "豊中市", "枚方市"}
+
+
 def man(v):
     v = round(v)
     return f"{v}万円"
@@ -114,10 +118,16 @@ def page(base, city, rows, date, others):
             lo, hi = 3 * t, 5 * t
             sl, sh = (min(cap, lo * fr), min(cap, hi * fr)) if fr else (min(cap, lo), min(cap, hi))
             sub = man(sl) if round(sl) == round(sh) else f"{round(sl)}万〜{man(sh)}"
-            tr += f"<tr><th>{t}坪<small>解体 {lo}万〜{hi}万円</small></th><td>{sub}</td><td><b>{round(lo - sl)}万〜{man(hi - sh)}</b></td></tr>"
-        how = (f"補助は「費用の{ratio}・上限{cap}万円」で計算しています。" if ratio else f"補助は「上限{cap}万円」で計算しています。")
+            if not fr and lo <= cap and city not in ZENGAKU:   # 割合が公式に無い市は「0円で済む」と読ませない
+                sub, pay = f"最大{man(sh)}", "市の計算で決まります"
+            elif round(hi - sh) == 0:
+                pay = "0円"
+            else:
+                pay = f"{round(lo - sl)}万〜{man(hi - sh)}"
+            tr += f"<tr><th>{t}坪<small>{lo}万〜{hi}万円</small></th><td>{sub}</td><td><b>{pay}</b></td></tr>"
+        how = (f"補助は「費用の{'23%' if ratio == '23/100' else ratio}・上限{cap}万円」で計算しています。" if ratio else f"補助は「上限{cap}万円」で計算しています。")
         sec += (f'<section id="hiku" class="ps" style="--c:#4F7BA8"><h2>補助が出た時の目安</h2><p class="rk-sub">木造の家・条件に合った時</p>'
-                '<div class="kt-w"><table class="kt"><thead><tr><th>広さ</th><th>補助の目安</th><th>自分で払う目安</th></tr></thead><tbody>' + tr + '</tbody></table></div>'
+                '<div class="kt-w"><table class="kt"><thead><tr><th>広さ・解体費</th><th>補助の目安</th><th>自分で払う目安</th></tr></thead><tbody>' + tr + '</tbody></table></div>'
                 f'<p class="kt-n">{how}解体の目安は全国の相場（木造1坪3万〜5万円）です。対象になるか・いくら出るかは、市の審査で決まります。</p></section>')
     elif ended:
         sec += (f'<section id="hiku" class="ps" style="--c:#4F7BA8"><h2>今年度の受付について</h2><p class="kt-n" style="font-size:13.5px;color:inherit">{E(city)}の今年度の受付は、'
