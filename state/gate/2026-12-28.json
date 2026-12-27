@@ -1,7 +1,17 @@
 {
  "date": "2026-12-28",
- "bad": 2,
+ "bad": 0,
  "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "近江鉄道の滋賀県内33駅、1年の乗車がいちばん多いのは、八日市ではなく近江八幡でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "15710131ffc3b5c7",
+   "x": false,
+   "th": true
+  },
   "x07": {
    "ok": true,
    "time": "07:00",
@@ -112,6 +122,16 @@
    "x": true,
    "th": false
   },
+  "n7": {
+   "ok": true,
+   "time": "21:00",
+   "head": "近鉄奈良と新大宮、となりどうしの駅で、1日の乗り降りは約2.3倍の差でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "c16b57bffa3b5832",
+   "x": false,
+   "th": true
+  },
   "x21": {
    "ok": true,
    "time": "21:00",
@@ -121,30 +141,6 @@
    "digest": "bc572e90e3553e07",
    "x": true,
    "th": false
-  },
-  "n1": {
-   "ok": false,
-   "time": "07:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
-   "warn": [],
-   "digest": "",
-   "x": false,
-   "th": true
-  },
-  "n7": {
-   "ok": false,
-   "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
-   "warn": [],
-   "digest": "",
-   "x": false,
-   "th": true
   }
  }
 }
