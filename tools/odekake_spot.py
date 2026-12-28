@@ -7,6 +7,7 @@ import re, json, html, sys, datetime, hashlib, os, glob, urllib.parse
 SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1", "c1bfe04f": "f0cb2f7e", "2823c65e": "8edd667a"}  # 重複 → 正（談山神社・ENLIGHTENMENT・東寺・北野天満宮もみじ苑・12/21 ハーベストの丘 Wonder Night Hill＝夜が同じ会期・公式と確かめた）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spot_map
+import sakuhin
 import kyukan as KY
 JOUSETSU = {"長居植物園チームラボボタニカルガーデン大阪"}  # 公式が「常設」と書いている所（名前の空白は外す）
 TODAY = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
@@ -477,6 +478,7 @@ for sp in spots:
         ads = True
         li = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener sponsored">{e(h["n"])}<span>{"すぐそば" if h["km"] < 0.1 else str(h["km"]) + "km"}{"・★" + str(h["r"]) if h.get("r") else ""}{"・" + format(int(h["min"]), ",") + "円〜" if h.get("min") else ""}</span></a></li>' for h in yado[sp["key"]][:3])
         yh = f'<h2>近くの宿</h2><p class="cap">楽天トラベルの評価3.5以上を、ここからの近さで選びました（PR）</p><ul class="yl">{li}</ul>'
+    sh = sakuhin.dan(nm)  # 12/28 人気の作品の催しは、作品の漫画などを楽天でさがす広告リンクを1つ
     # 12/4 同じ街で同じ時期に開かれるおでかけ（一覧の日程が重なる物だけ数える）
     def _ov(o):
         if not (re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"] or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", o["st"] or "")): return False
@@ -523,10 +525,10 @@ for sp in spots:
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
 <div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if re.search(r'20[23]\d', nm) else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
-<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{yh}{oh}
+<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{sh}{yh}{oh}
 <h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}{nx1(sp["city"])}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
-<div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}</div>
+<div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}{"<br>「楽天市場」のリンクは広告です。" if sh else ""}</div>
 <div class="ft">TOWN NOTE ─ 関西おでかけリスト</div></div>
 <script>(function(){{/* 11/6 1件ずつのページの見られた数（オーナーの分は数えない） */try{{if(localStorage.getItem("usagi_owner")==="1")return;}}catch(e){{}}var r=document.referrer,x=r&&r.indexOf(location.host)<0?"（外から）":"";function c(k){{try{{var b=JSON.stringify({{k:k}});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{{method:"POST",body:b,keepalive:true}});}}catch(e){{}}}}c("表示：1件ページ"+x);c("表示：1件ページ｜"+{jn});}})();</script></body></html>
 """
