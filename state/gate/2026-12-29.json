@@ -1,0 +1,172 @@
+{
+ "date": "2026-12-29",
+ "bad": 8,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "京都市営地下鉄東西線で、東山駅の1日の乗車が1年で約15%増え、椥辻と太秦天神川を抜きました。",
+   "bad": [],
+   "warn": [],
+   "digest": "abd212217e5be209",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "京都市営地下鉄東西線、東山駅の乗車が1年で約15%増え、椥辻と太秦天神川を抜きました",
+   "bad": [],
+   "warn": [],
+   "digest": "fdc9d6f1b67eae5f",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": true,
+   "time": "08:00",
+   "head": "USJのカウントダウンは、大みそか12月31日（木）19時から元日1月1日（金・祝）21時まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "816c5b353e973f0e",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": true,
+   "time": "09:00",
+   "head": "万博記念公園の太陽の塔のプロジェクションマッピングは、あす12月30日（水）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "0631a25beec8bdea",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": true,
+   "time": "09:00",
+   "head": "万博記念公園の太陽の塔プロジェクションマッピングは、あす12/30（水）まで",
+   "bad": [],
+   "warn": [],
+   "digest": "122e3638273fdc72",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": true,
+   "time": "09:30",
+   "head": "ライフは1/1（金・祝）・1/2（土）、近畿圏の店はどこもお休み",
+   "bad": [],
+   "warn": [],
+   "digest": "5c62a8d45ac1a00d",
+   "x": true,
+   "th": false
+  },
+  "x12": {
+   "ok": true,
+   "time": "12:00",
+   "head": "大阪・海遊館は年末年始も休みなし、きょう12/29（火）も8:30〜20:30",
+   "bad": [],
+   "warn": [],
+   "digest": "0870fb874e811a3f",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n8": {
+   "ok": false,
+   "time": "13:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n9": {
+   "ok": false,
+   "time": "20:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n7": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
