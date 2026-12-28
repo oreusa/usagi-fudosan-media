@@ -1,6 +1,6 @@
 # tabi.py <sm|mj|hj|ss> <out.mp4>  「◯秒の旅」の形（12/28 20:52 owner が自分で作った動画を手本に渡した：細い明朝・残り秒数が小さく出続ける・owner の曲）
 # 字：Noto Serif JP の細い字だけ・ふち／帯なし・やわらかい影。曲：tools/brand/reel_bgm4.m4a（owner が作った曲・12/28「俺が作ったやつだから」）を頭から・同じ大きさ。
-# 群2カット＝声1文・カットの頭は曲の拍・閃の 24fps 等速・同じ動画は1回だけ、は今まで通り。
+# カット8つ・カットの頭は曲の拍・閃の 24fps 等速・同じ動画は1回だけ。声は無し。
 import os, sys, json, wave, math, subprocess as sp
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -9,36 +9,22 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 r, OUT = sys.argv[1], sys.argv[2]
 C = json.load(open(f'{R}/tools/muse_reel/tabi.json'))[r]
 H = os.environ.get('H', C['H']); W = f'{H}/tabi-{r}'; os.makedirs(W, exist_ok=True)
-FPS, ED, BGM = 24, 3.4, f'{R}/tools/brand/reel_bgm4.m4a'
+FPS, BGM = 24, f'{R}/tools/brand/reel_bgm4.m4a'
 M = lambda n: f'{H}/m/{n}b.mp4' if os.path.exists(f'{H}/m/{n}b.mp4') else f'{H}/m/{n}.mp4'
-def dur(f):
-    w = wave.open(f); return w.getnframes() / w.getframerate()
-# ---- 時間割り（曲の拍）
-bw = f'{W}/bgm.wav'; sp.run(['ffmpeg', '-v', 'error', '-y', '-i', BGM, '-ac', '1', '-ar', '22050', bw], check=True)
-import librosa
-y, sr = librosa.load(bw, sr=22050); _, B = librosa.beat.beat_track(y=y, sr=sr, units='time'); B = [float(b) for b in B]
-def beat(t):
-    for b in B:
-        if b >= t - 1e-3: return round(round(b * FPS) / FPS, 4)
-    sys.exit('曲が足りない')
-cuts, voices, caps, t = [], [], [], 0.0
-for vi, (a, b, cap) in enumerate(C['g']):
-    f = f"{R}/shots/voice/{C['voice']}/20-{vi:02d}.wav"; lead = 0.05 if vi == 0 else 0.15
-    end = beat(max(t + lead + dur(f) + 0.2, t + 2.2)); mid = beat(t + (end - t) / 2 - 0.2)
-    if vi == len(C['g']) - 1: mid = max(mid, beat(end + ED - 4.9))  # 最後のカットは案内まで続く＝5秒の動画で止め絵を作らない
-    voices.append((f, t + lead)); cuts += [(a, mid - t), (b, end - mid)]
-    if cap: caps.append((t, end, cap))
-    t = end
-TG = mid  # 案内は最後のカットの頭から（約4.6秒・読み切れる長さ）
-caps[-1] = (caps[-1][0], TG, caps[-1][2])
-T0 = t; T = T0 + ED; NF = round(T * FPS)
-if T > dur(bw) - 0.1: sys.exit(f'曲（{dur(bw):.1f}秒）より長い {T:.1f}')
-cuts[-1] = (cuts[-1][0], cuts[-1][1] + ED)  # 案内は最後のカットの続き
+# ---- 時間割り（曲の拍・8拍＝約3.3秒ずつ。12/28 21:18 owner「急ぎ気味なのが嫌」「ナレーションなし・音楽と文字だけ」「音楽が綺麗に聞こえない」）
+#   曲は1音もさわらず（音量・音色・切り取りなし＝そのままコピー）頭から曲の終わりまで。動画の長さ＝曲の長さ。
+B = [3.23, 6.55, 9.87, 13.21, 16.53, 19.83, 23.15]  # reel_bgm4 の拍
+T = float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', BGM])); NF = int(T * FPS)
+ed = [0] + [round(x * FPS) for x in B] + [NF]
+cuts = [(n, (ed[k + 1] - ed[k]) / FPS) for k, (n, _) in enumerate(C['c'])]; assert len(cuts) == 8
+caps = [(ed[k] / FPS, ed[k + 1] / FPS, c) for k, (_, c) in enumerate(C['c']) if c]
+TG = ed[7] / FPS
 VF = 'settb=1/24,setpts=N,fps=24,scale=1080:1920:flags=lanczos,eq=gamma=1.04:saturation=0.92,unsharp=5:5:0.4,noise=alls=5:allf=t+u'
 def enc(k):
     n, d = cuts[k]; nf = round(d * FPS); src = float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', M(n)]))
     if d > src: print(f'!! {n} は {src:.2f}秒しか無い（要 {d:.2f}）')
-    ss = min(0 if k in (0, len(cuts) - 1) else 0.2, max(0, src - d - 0.05))
+    ss = 0 if k in (0, len(cuts) - 1) else max(0, (src - d) / 2)
+    ss = C.get('ss', {}).get(n, ss)
     sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', M(n), '-an', '-vf', VF + ',tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(nf),
             '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', f'{W}/c{k:02d}.mp4'], check=True)
 with ThreadPoolExecutor(4) as ex: list(ex.map(enc, range(len(cuts))))
@@ -88,9 +74,9 @@ def gfn(d):
     for k, s in enumerate(C['guide'][1:]): fitc(d, 940 + k * 88, s, 52, 4, 400)
     fitc(d, 1270, '何秒の景色が好き？', 52, 8, 400)
 guide = layer(gfn, (560, 1560, 165))
-HK = min(caps[0][0], 2.9)  # 題は最大2.9秒（はじめから出ている）
+HK = ed[1] / FPS  # 題は1カット目のあいだ
 # 残り秒数は「ちょいちょい」（12/28 21:08 owner「ずっと出てると気になる・ちょいちょい・カウント最後まで」）
-#   ＝群ごとに1回、2カット目の頭に1.1秒だけ。最後の案内では 4→0 まで続けて出す。
+#   ＝1つおきのカットの頭に1.6秒だけ。最後の案内では 4→0 まで続けて出す。
 starts = [0.0]
 for _, dd in cuts[:-1]: starts.append(starts[-1] + dd)
 def calm_y(k):  # 数字のうしろが一番静かな高さ（屋根・鳥居・灯りに重ねない）
@@ -100,7 +86,7 @@ def calm_y(k):  # 数字のうしろが一番静かな高さ（屋根・鳥居�
         q = g[(yy + 10) // 4:(yy + 130) // 4, 95:175]; sc = q.std() + max(0, q.mean() - 120) * 0.5 + abs(yy - 800) * 0.012
         if best is None or sc < best[0]: best = (sc, yy)
     return best[1]
-SHOW = [(starts[k], min(starts[k] + 1.1, starts[k] + cuts[k][1]), calm_y(k)) for k in range(3, len(cuts) - 2, 2)]
+SHOW = [(starts[k], starts[k] + 1.6, calm_y(k)) for k in (1, 3, 5)]
 tc = {}
 def frame(i):
     tt = i / FPS; im = Image.new('RGBA', (1080, 1920)); left = T - tt
@@ -109,21 +95,16 @@ def frame(i):
         if n not in tc: tc[n] = title(n)
         im = fade(tc[n], min(1, (HK - tt) / 0.4)).copy()
     for a, b, yy in SHOW:
-        if a <= tt < b: im.alpha_composite(fade(count(left), max(0, min(1, (tt - a) / 0.15 + 0.2, (b - tt) / 0.3))), (330, yy))
+        if a <= tt < b: im.alpha_composite(fade(count(left), max(0, min(1, (tt - a) / 0.3 + 0.1, (b - tt) / 0.4))), (330, yy))
     for a, b, L in capL:
-        if a <= tt < b: im.alpha_composite(fade(L, min(1, (tt - a) / 0.2 + 0.2, (b - tt) / 0.12 + 0.1)))
+        if a <= tt < b: im.alpha_composite(fade(L, max(0, min(1, (tt - a - 0.25) / 0.5, (b - tt) / 0.35))))
     if tt >= TG:
-        q = min(1, (tt - TG) / 0.3 + 0.1); im.alpha_composite(fade(guide, q)); im.alpha_composite(fade(count(left), q), (330, C.get('gy', 600)))
+        q = min(1, (tt - TG) / 0.5 + 0.05); im.alpha_composite(fade(guide, q)); im.alpha_composite(fade(count(left), q), (330, C.get('gy', 600)))
     return im
 if __name__ == '__main__':
-    IN = []; FC = '[0:v][1:v]overlay=0:0:format=auto[v];'; lab = ''
-    for k, (f, a) in enumerate(voices):
-        ms = int(a * 1000); IN += ['-i', f]; FC += f'[{k+3}:a]aresample=48000,adelay={ms}|{ms},apad[v{k}];'; lab += f'[v{k}]'
-    VB = os.environ.get('VB', '0.15')  # 声と同じ高さ（400〜2800Hz あたり）だけ曲を 5dB 引く＝声に被らない。大きさは終わりまで同じ（声で下げない）
-    FC += f'{lab}amix=inputs={len(voices)}:normalize=0[vo];[2:a]aresample=48000,equalizer=f=1100:t=o:w=2.6:g=-5,volume={VB},afade=t=out:st={T-0.9:.2f}:d=0.9,apad[b];[b][vo]amix=inputs=2:normalize=0,atrim=0:{T:.3f},loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
-    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/l.txt', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', BGM, *IN,
-                  '-filter_complex', FC, '-map', '[v]', '-map', '[a]', '-frames:v', str(NF), '-t', f'{T:.3f}', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
-                  '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
+    p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/l.txt', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', BGM,
+                  '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto[v]', '-map', '[v]', '-map', '2:a', '-frames:v', str(NF), '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                  '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
     for i in range(NF): p.stdin.write(frame(i).tobytes())
     p.stdin.close(); assert p.wait() == 0
-    print('ok', OUT, round(T, 2), [(n, round(d, 2)) for n, d in cuts], [round(a, 2) for _, a in voices])
+    print('ok', OUT, round(T, 2), [(n, round(d, 2)) for n, d in cuts])
