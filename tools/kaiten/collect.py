@@ -223,6 +223,29 @@ def prtimes(seen, have):
     return adds
 
 
+def jikan_zenbu(body, tm):
+    """12/28 営業時間が何行にも分かれた発表で1行目だけを拾い、「ランチだけ」「平日だけ」の時間が出ていた（わらやき屋・かっぱ寿司など15店）
+    → 続きの行（ディナー・土日祝・午後の部…）もつなぐ。長すぎる時は、欠けた時間を出すより空にする。"""
+    if not re.search(r"\d{1,2}\s*[:：時]", tm): return tm
+    han = r"\d{1,2}\s*[:：時]\s*\d{0,2}\s*分?\s*[~〜～\-–－―]\s*翌?\s*\d{1,2}\s*[:：時]"
+    atama = r"^[\[［【・■\s]*(?:平\s*日|全日|[月火水木金土日祝](?:[曜～〜~・、,\-/／:：\s\d]|祝|日)|ランチ|ディナー|モーニング|朝|昼|夜|第[一二三1-3]部|午[前後]|カフェ|バー|\d{1,2}\s*[:：]\s*\d{2}\s*[~〜～\-–－])"
+    for m in re.finditer(r"営業時間", body):
+        g = [s.strip() for s in body[m.end():m.end() + 260].split("\n")]
+        g[0] = re.sub(r"^[^\n\d]{0,4}?[:：]\s*", "", g[0]).lstrip(" 】」)）")
+        if not any(re.search(han, s) and tm[:12] in s for s in g[:3]): continue
+        out = []
+        for i, s in enumerate(g[:9]):
+            if not s or re.match(r"[（(]予定", s): continue
+            if out and "営業時間" in s: break
+            if re.search(han, s) and (not out or re.match(atama, s)):
+                out.append(re.sub(r"\s+", " ", re.sub(r"\s*(?:[（(][^（()）]*(?:L\.?\s?O|ラスト|最終)[^（()）]*[)）]|※.*$)", "", s)).strip(" ・"))
+            elif out and not re.match(r"[※（(]", s): break
+        if len(out) < 2: return tm
+        z = "／".join(dict.fromkeys(out))  # 同じ時間が2回書かれた発表がある
+        return z if len(z) <= 110 else ""
+    return tm
+
+
 def from_release(u, t, pub, h):
     i, j = h.find('id="press-release-body"'), h.find("このプレスリリースには")
     body = text(h[i:j] if i > 0 and j > i else h)
@@ -277,6 +300,7 @@ def from_release(u, t, pub, h):
     m = re.search(r"営業時間[^\n\d]{0,12}?(?:[:：]|は)?\s*((?:\d{1,2}\s*[:：時]|24時間|平日|月)[^\n]{0,49})", z2h(body)) or re.search(r"営業時間\s*(?:[:：]|は)?\s*([^\n]{2,30}準ずる)", z2h(body))  # 11/25「営業時間はは昼12時」になっていた
     if m:
         tm = re.split(r"※|（L\.?O|\(L\.?O|[:：][^\s:：\d]{2,8}[:：]|(?<=まで)として|(?<=\d時)として|、", m.group(1))[0].strip(" ・:：")[:40]
+    tm = jikan_zenbu(z2h(body), tm)
     k = kind_of(t)
     ds = [d for d in find_date(t, pub) if pub - datetime.timedelta(days=45) <= d <= pub + datetime.timedelta(days=400)]
     if not ds:
@@ -311,7 +335,7 @@ def from_release(u, t, pub, h):
         p = _tp[0]; pl = _mc.group(1) if _mc else ""; st = ""
     tm = re.sub(r"^[>＞→\s]+", "", tm)
     tm = re.sub(r"[\s　・、■※]*(?:定休日|休業日|休館日|所在地|住所|アクセス|電話番号|TEL)\s*[:：]?\s*$", "", tm)  # 12/23 次の項目の見出しだけが後ろに残っていた
-    tm = re.sub(r"^(?:[\[［]|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
+    tm = re.sub(r"^(?:[\[［](?!平|土)|定休日\s*[:：]\s*(?=\d)|\(予定\)\s*[:：]?\s*)", "", tm)  # 12/22 「[17:00〜翌5:00」「定休日:10:00〜18:00」
     x = {"d": ds[0].isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt, "pl": re.sub(r"[・\s]*【\s*|\s*】", " ", pl + ("・" + st if st and st not in pl else "")).strip()[:70],
          "tm": tm, "u": u, "added": TODAY.isoformat(), "src": "prtimes", "auto": 1}
     if k == "pop" and len(ds) > 1 and ds[1] > ds[0]:
