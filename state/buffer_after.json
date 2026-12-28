@@ -13,9 +13,9 @@
    "2026-12-25": 19,
    "2026-12-26": 23,
    "2026-12-27": 21,
-   "2026-12-28": 21
+   "2026-12-28": 23
   },
-  "at": "2026-12-28T15:43:32+09:00",
+  "at": "2026-12-28T16:42:19+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -27,6 +27,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 25
+  "left": 23
  }
 }
