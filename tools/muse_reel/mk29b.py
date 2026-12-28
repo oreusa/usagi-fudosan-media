@@ -57,32 +57,18 @@ for vi, pair in G:
         a, b = (g0, mid) if k == 0 else (mid, end)
         cuts.append(dict(n=n, s0=s0, d=round(b - a, 3), j=cap, g=vi))
     t = end
-# つかみの字（0秒から・群0の終わりまで）
-im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-def cline(y, s, fs, fill, sw):
-    f = ImageFont.truetype(FB, fs); w = d.textlength(s, font=f)
-    d.text(((1080 - w) / 2, y), s, font=f, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0, 200))
-for k, s in enumerate(HOOK[:2]):
-    fs = 140
-    while ImageFont.truetype(FB, fs).getlength(s) > 980: fs -= 4
-    cline(230 + k * 175, s, fs, (255, 255, 255, 255), 8)
-fs = 58
-while ImageFont.truetype(FB, fs).getlength(HOOK[2]) > 960: fs -= 2
-cline(600, HOOK[2], fs, (255, 232, 170, 255), 5)
-im.save(f'{W}/hook.png')
+# つかみの字（0秒から・12/28 owner「字体オシャレに」→ ji.py：ふちなし・やわらかい影・Zen Kaku Black＋Jost）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ji
+KICK = {'oc': 'OSAKA · ILLUMINATION', 'yr': 'TOKYO · ILLUMINATION'}[r]
+ji.hook(HOOK[:2], HOOK[2], KICK, f'{W}/hook.png')
 g0end = min(gstart[1], 2.5)  # kata 7番：つかみは2.5秒で消す
 # 字幕の帯（下1/3・群のあいだ出しっぱなし）。インスタの下の文字に重ならない高さ（y 1250〜1420）
-def capimg(j, path):
-    im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); fs = 92
-    while ImageFont.truetype(FB, fs).getlength(j) > 960: fs -= 2
-    f = ImageFont.truetype(FB, fs); w = d.textlength(j, font=f); bh = fs + 56; y0 = 1330 - bh // 2
-    d.rounded_rectangle([(max(30, (1080 - w) / 2 - 40), y0), (min(1050, (1080 + w) / 2 + 40), y0 + bh)], 28, fill=(0, 0, 0, 120))
-    d.text(((1080 - w) / 2, y0 + 22), j, font=f, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 220))
-    im.save(path)
+def capimg(j, path, idx=None):  # 黒い帯・ふちはやめた（ji.cap＝左そろえ・やわらかい影・番号）
+    ji.cap(j, path, idx)
 gcap = {}
 for c in cuts:
     if c['j']: gcap[c['g']] = c['j']
-for gi, j in gcap.items(): capimg(j, f'{W}/cap{gi}.png')
+for k, (gi, j) in enumerate(gcap.items()): capimg(j, f'{W}/cap{gi}.png', f'{k+1:02d}')
 segs = []; JOB = []
 # 12/21 owner「不自然」→ 0.8倍のゆっくりをやめ、閃の 24fps のまま等速で（仕上がりも 24fps）。30 へ変えると混ぜ・補間は5コマ周期の跳ね、0.8倍はふわふわ
 VF = 'settb=1/24,setpts=N,fps=24,scale=1080:1920:flags=lanczos,eq=gamma=1.04:saturation=0.92,unsharp=5:5:0.4,noise=alls=5:allf=t+u'  # 12/23 彩度0.92＋薄い粒子（AI の濃い色を写真の質感に）
@@ -112,18 +98,7 @@ last = cuts[-1]; bg = f'{W}/p/ed-bg.mp4'; ls0 = min(last['s0'], max(0, 5.0 - las
 sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ls0:.3f}', '-i', M(last['n']), '-an', '-vf',
         VF + ',tpad=stop_mode=clone:stop_duration=3', '-t', f'{ED+0.2}',
         '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', bg], check=True)
-top, L = GUIDE; im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-d.rounded_rectangle([(50, 1010), (1030, 1480)], 32, fill=(0, 0, 0, 150))
-def gl(y, s, fs, fill):
-    f = ImageFont.truetype(FB, fs); w = d.textlength(s, font=f); d.text(((1080 - w) / 2, y), s, font=f, fill=fill, stroke_width=2, stroke_fill=(0, 0, 0, 200))
-fz = 64
-while ImageFont.truetype(FB, fz).getlength(top) > 920: fz -= 2
-gl(1045, top, fz, (255, 232, 170, 255)); d.line([(200, 1140), (880, 1140)], fill=(255, 232, 170, 200), width=3)
-for k, s in enumerate(L):
-    fz = 62
-    while ImageFont.truetype(FB, fz).getlength(s) > 920: fz -= 2
-    gl(1170 + k * 98, s, fz, (255, 255, 255, 255))
-im.save(f'{W}/guide.png')
+ji.guide(GUIDE[0], GUIDE[1], f'{W}/guide.png')
 ed = f'{W}/p/ed.mp4'
 sp.run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-loop', '1', '-t', f'{ED}', '-i', f'{W}/guide.png', '-filter_complex',
         '[1:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1[g];[0:v][g]overlay=0:0:shortest=1', '-t', f'{ED}', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', ed], check=True)
