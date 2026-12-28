@@ -72,7 +72,7 @@ def lgrad(amax, y0, y1):  # 左下から薄く暗く（字の側だけ）
 def hook(lines, sub, kicker, path, idx=None):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
     y = 230
-    kicker = None  # 12/28 16:23 owner「よくわからんサポート情報だすのやめろ」→ 英字の見出し・番号・INFORMATION は出さない
+    kicker = None  # 英字の見出し・番号・INFORMATION は出さない（この形で owner 12/28 18:00「差し替え」）
     if kicker:
         k = kicker.upper(); fz = 30
         d.line([(LX, y + 18), (LX + 46, y + 18)], fill=GOLD, width=3)
@@ -89,7 +89,7 @@ def hook(lines, sub, kicker, path, idx=None):
 def cap(s, path, idx=None):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
     y = 1290
-    idx = None  # 番号は出さない（owner 12/28）
+    idx = None  # 番号は出さない
     if idx:
         draw_line(d, LX, y, idx, 30, ZM, GOLD, 6); d.line([(LX + 70, y + 18), (LX + 150, y + 18)], fill=GOLD, width=2); y += 58
     fz = fit(s, 80, ZB, W - LX - 60, 3)
