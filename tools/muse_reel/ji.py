@@ -4,9 +4,9 @@ import os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 A = f'{R}/links/assets'
-ZK = f'{A}/ZenKakuGothicNew-Black.ttf'
-ZB = f'{A}/ZenKakuGothicNew-Bold.ttf'
-ZM = f'{A}/ZenKakuGothicNew-Medium.ttf'
+ZK = f'{A}/ZenKakuGothicNew-Regular.ttf'  # 12/28 16:22 owner「字ふといのやめろ」→ 細い字だけ（Black・Bold は使わない）
+ZB = f'{A}/ZenKakuGothicNew-Regular.ttf'
+ZM = f'{A}/ZenKakuGothicNew-Light.ttf'
 JO = f'{A}/Jost-VF.ttf'
 GOLD = (246, 221, 170, 255)
 W, H = 1080, 1920
@@ -25,13 +25,13 @@ def runs(s):  # 数字・英字は Jost、ほかは Zen
 def width(s, fz, zf, track=0):
     w = 0
     for t, lat in runs(s):
-        f = font(JO, int(fz * 1.08), 560) if lat else font(zf, fz)
+        f = font(JO, int(fz * 1.08), 330) if lat else font(zf, fz)
         w += f.getlength(t) + track * len(t)
     return w
 
 def draw_line(d, x, y, s, fz, zf, fill, track=0):
     for t, lat in runs(s):
-        f = font(JO, int(fz * 1.08), 560) if lat else font(zf, fz)
+        f = font(JO, int(fz * 1.08), 330) if lat else font(zf, fz)
         yy = y - int(fz * 0.06) if lat else y
         for ch in t:
             d.text((x, yy), ch, font=f, fill=fill); x += f.getlength(ch) + track
@@ -72,6 +72,7 @@ def lgrad(amax, y0, y1):  # 左下から薄く暗く（字の側だけ）
 def hook(lines, sub, kicker, path, idx=None):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
     y = 230
+    kicker = None  # 12/28 16:23 owner「よくわからんサポート情報だすのやめろ」→ 英字の見出し・番号・INFORMATION は出さない
     if kicker:
         k = kicker.upper(); fz = 30
         d.line([(LX, y + 18), (LX + 46, y + 18)], fill=GOLD, width=3)
@@ -83,25 +84,25 @@ def hook(lines, sub, kicker, path, idx=None):
         y += 14; fz = fit(sub, 52, ZB, W - LX - 60, 4)
         d.rectangle([(LX, y + 6), (LX + 6, y + fz + 4)], fill=GOLD)
         draw_line(d, LX + 26, y, sub, fz, ZB, (255, 255, 255, 245), 4)
-    top = lgrad(120, -700, 1150); top.alpha_composite(soft(t, 22, 170)); top.save(path)
+    top = lgrad(120, -700, 1150); top.alpha_composite(soft(t, 18, 200)); top.save(path)
 
 def cap(s, path, idx=None):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-    y = 1250
+    y = 1290
+    idx = None  # 番号は出さない（owner 12/28）
     if idx:
         draw_line(d, LX, y, idx, 30, ZM, GOLD, 6); d.line([(LX + 70, y + 18), (LX + 150, y + 18)], fill=GOLD, width=2); y += 58
     fz = fit(s, 80, ZB, W - LX - 60, 3)
     draw_line(d, LX, y, s, fz, ZB, (255, 255, 255, 255), 3)
-    g = lgrad(135, 1000, 1640); g.alpha_composite(soft(t, 14, 175)); g.save(path)
+    g = lgrad(150, 1000, 1640); g.alpha_composite(soft(t, 12, 210)); g.save(path)
 
 def guide(top_s, L, path):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
     y = 1000
-    draw_line(d, LX, y, 'INFORMATION', 28, ZM, GOLD, 8); y += 56
     fz = fit(top_s, 64, ZK, W - LX - 60, 2)
     draw_line(d, LX, y, top_s, fz, ZK, (255, 255, 255, 255), 2); y += fz + 34
     for s in L:
         d.ellipse([(LX + 2, y + 22), (LX + 12, y + 32)], fill=GOLD)
         fz = fit(s, 50, ZM, W - LX - 90, 2)
         draw_line(d, LX + 34, y, s, fz, ZM, (255, 255, 255, 250), 2); y += 84
-    g = lgrad(205, 720, 1760); g.alpha_composite(soft(t, 14, 175)); g.save(path)
+    g = lgrad(210, 720, 1760); g.alpha_composite(soft(t, 12, 210)); g.save(path)
