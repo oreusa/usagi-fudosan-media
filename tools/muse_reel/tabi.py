@@ -1,4 +1,4 @@
-# tabi.py <sm|mj|hj|ss> <out.mp4>  「◯秒の旅」の形（12/28 20:52 owner が自分で作った動画を手本に渡した：細い明朝・残り秒数が小さく出続ける・owner の曲）
+# tabi.py <sm|mj|hj|ss> <out.mp4>  「◯秒の旅」の形（12/28 20:52 owner が自分で作った動画を手本に渡した：細い明朝・秒数は題と最後だけ・owner の曲）
 # 字：Noto Serif JP の細い字だけ・ふち／帯なし・やわらかい影。曲：tools/brand/reel_bgm4.m4a（owner が作った曲・12/28「俺が作ったやつだから」）を頭から・同じ大きさ。
 # カット8つ・カットの頭は曲の拍・閃の 24fps 等速・同じ動画は1回だけ。声は無し。
 import os, sys, json, wave, math, subprocess as sp
@@ -61,10 +61,9 @@ def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」�
         fitc(d, 1100, C['place'][0], 62, 12, 400)
         fitc(d, 1200, C['place'][1], 38, 3, 500)
     return layer(fn, (400, 1400, 125))
-def count(v):  # まん中に小さく、残りの秒
-    im = Image.new('RGBA', (420, 160)); d = ImageDraw.Draw(im); a, b = f'{v:.1f}'.split('.')
-    f = F(84, 400); x0 = 210 - wid(a, f, 10) / 2; x = line(d, x0, 18, a, f, 10); d.text((x - 2, 78), '.' + b, font=F(36, 500), fill=WHITE)
-    return soft(im, 12, 1.1, 3, 0.7)
+def count(n):  # 最後の 3・2・1・0
+    im = Image.new('RGBA', (420, 160)); f = F(96, 350); t = str(n)
+    ImageDraw.Draw(im).text(((420 - f.getlength(t)) / 2, 8), t, font=f, fill=WHITE); return soft(im, 12, 1.1, 3, 0.7)
 def fade(im, a):
     if a >= 0.999: return im
     o = im.copy(); o.putalpha(im.split()[3].point(lambda v: int(v * a))); return o
@@ -74,37 +73,43 @@ def gfn(d):
     for k, s in enumerate(C['guide'][1:]): fitc(d, 940 + k * 88, s, 52, 4, 400)
     fitc(d, 1270, '何秒の景色が好き？', 52, 8, 400)
 guide = layer(gfn, (560, 1560, 165))
-HK = ed[1] / FPS  # 題は1カット目のあいだ
-# 残り秒数は「ちょいちょい」（12/28 21:08 owner「ずっと出てると気になる・ちょいちょい・カウント最後まで」）
-#   ＝1つおきのカットの頭に1.6秒だけ。最後の案内では 4→0 まで続けて出す。
-starts = [0.0]
-for _, dd in cuts[:-1]: starts.append(starts[-1] + dd)
-def calm_y(k):  # 数字のうしろが一番静かな高さ（屋根・鳥居・灯りに重ねない）
-    f = f'{W}/y{k}.png'; sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', '0.5', '-i', f'{W}/c{k:02d}.mp4', '-frames:v', '1', '-vf', 'scale=270:480', f], check=True)
-    g = np.asarray(Image.open(f).convert('L'), float); best = None
-    for yy in range(420, 1000, 20):
-        q = g[(yy + 10) // 4:(yy + 130) // 4, 95:175]; sc = q.std() + max(0, q.mean() - 120) * 0.5 + abs(yy - 800) * 0.012
-        if best is None or sc < best[0]: best = (sc, yy)
-    return best[1]
-SHOW = [(starts[k], starts[k] + 1.6, calm_y(k)) for k in (1, 3, 5)]
+HK = 3.0  # 題は 27・26・25 の3つ分（手本と同じ）
+N0 = 27  # 手本と同じ数え方：0秒で27・1秒ごとに1つ減り・27秒から終わりまで0（曲も動画も28秒なので4本とも必ず同じ）
+# 秒数は「はじめの題」と「最後の 3・2・1・0」だけ（12/28 21:33 owner「カウント出るのが変・出過ぎも気になる」→ 途中は出さない・小数もやめた）
+cc = {}
+def cnt(n):
+    if n not in cc: cc[n] = count(n)
+    return cc[n]
+memo = {}
+def still(key, im):  # 動かない字のコマは1回だけ作る
+    if key not in memo: memo[key] = im().tobytes()
+    return memo[key]
 tc = {}
-def frame(i):
-    tt = i / FPS; im = Image.new('RGBA', (1080, 1920)); left = T - tt
-    if tt < HK:
-        n = math.ceil(left - 1e-6)
-        if n not in tc: tc[n] = title(n)
-        im = fade(tc[n], min(1, (HK - tt) / 0.4)).copy()
-    for a, b, yy in SHOW:
-        if a <= tt < b: im.alpha_composite(fade(count(left), max(0, min(1, (tt - a) / 0.3 + 0.1, (b - tt) / 0.4))), (330, yy))
-    for a, b, L in capL:
-        if a <= tt < b: im.alpha_composite(fade(L, max(0, min(1, (tt - a - 0.25) / 0.5, (b - tt) / 0.35))))
-    if tt >= TG:
-        q = min(1, (tt - TG) / 0.5 + 0.05); im.alpha_composite(fade(guide, q)); im.alpha_composite(fade(count(left), q), (330, C.get('gy', 600)))
+def lay(parts):
+    im = Image.new('RGBA', (1080, 1920))
+    for L, a, pos in parts:
+        if a > 0: im.alpha_composite(fade(L, a), pos)
     return im
+def frame(i):
+    tt = i / FPS; n = max(0, N0 - i // FPS); ps = []; key = None
+    if tt < HK:
+        a = min(1, (HK - tt) / 0.6)
+        if n not in tc: tc[n] = title(n)
+        ps = [(tc[n], a, (0, 0))]; key = ('t', n) if a == 1 else None
+    elif tt >= TG:
+        q = min(1, (tt - TG) / 0.5 + 0.05); ps = [(guide, q, (0, 0))]
+        if n <= 3: ps.append((cnt(n), 1, (330, C.get('gy', 600))))
+        key = ('g', min(n, 4)) if q == 1 else None
+    else:
+        for k, (a0, b0, L) in enumerate(capL):
+            if a0 <= tt < b0:
+                a = max(0, min(1, (tt - a0 - 0.25) / 0.5, (b0 - tt) / 0.35)); ps = [(L, a, (0, 0))]; key = ('c', k) if a == 1 else None
+        if not ps or ps[0][1] == 0: ps = []; key = 'blank'
+    return still(key, lambda: lay(ps)) if key else lay(ps).tobytes()
 if __name__ == '__main__':
     p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/l.txt', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', BGM,
                   '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto[v]', '-map', '[v]', '-map', '2:a', '-frames:v', str(NF), '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
                   '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'copy', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
-    for i in range(NF): p.stdin.write(frame(i).tobytes())
+    for i in range(NF): p.stdin.write(frame(i))
     p.stdin.close(); assert p.wait() == 0
     print('ok', OUT, round(T, 2), [(n, round(d, 2)) for n, d in cuts])
