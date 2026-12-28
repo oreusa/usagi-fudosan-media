@@ -179,7 +179,7 @@ try{var SEEN={},LAST="",SENT=false,F=document.querySelector("form");
  var ER=document.getElementById("er"),EP="";if(ER&&window.MutationObserver)new MutationObserver(function(){var t=(ER.textContent||"").slice(0,30);if(t&&t!==EP)c("申し込み｜止まった｜"+t);EP=t}).observe(ER,{childList:true,characterData:true,subtree:true});
  if(F)F.addEventListener("submit",function(){SENT=true;c("申し込み｜送信を押した")},true);
  window.addEventListener("pagehide",function(){if(!SENT&&LAST)c("申し込み｜離れた｜"+LAST)});}catch(e){}
-c("表示：お申し込み"+(document.referrer&&!/usagi-odekake|townnote.pages/.test(document.referrer)?"（外から）":""));
+c("表示：お申し込み"+(document.referrer&&!/usagi-odekake|townnote.pages/.test(document.referrer)&&document.referrer.indexOf(location.origin+'/')!==0?"（外から）":""));
 var f=document.getElementById("mf"),st=false;if(f){var go=function(){if(st)return;st=true;c("申し込み｜書きはじめ");};f.addEventListener("focusin",go);f.addEventListener("change",go); /* 11/11 iPhoneは丸ボタンを押してもfocusinが来ない → changeでも数える */
  f.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".tknx"):null;if(b)c("申し込み｜次へ｜"+(+b.getAttribute("data-s")+1));});}
 /* 11/11 反響の種類はえらばない：買いたい・借りたい／片付け・解体 もご希望でえらべる */
