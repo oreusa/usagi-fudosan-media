@@ -251,6 +251,18 @@ def card(x, name):
     return f"card-{name}.jpg"
 
 
+def nokori_sukunai(now, saitei=30):
+    """12/28：残り22回の夜に速報が回数を使うと、翌朝の投稿14本の予約が止まる → 残りが少ない間は速報を出さない。
+    枠が戻る時刻（x-ratelimit-reset）を過ぎたら、古い残りの数は信じない"""
+    k = load(os.path.join(R, "state", "buffer_after.json"), {}).get("kaisu", {})
+    try:
+        if now.timestamp() >= int(k["headers"]["x-ratelimit-reset"]):
+            return False
+    except (KeyError, TypeError, ValueError):
+        return False
+    return k.get("left") is not None and k["left"] < saitei
+
+
 def main(argv):
     now = datetime.now(JST)
     if "--now" in argv:
@@ -273,6 +285,8 @@ def main(argv):
         for r in rows:
             if (r.get("slot") or "").startswith("s") and re.match(r"^\d\d:\d\d$", r.get("time") or "") and abs(mins(r["time"]) - nowm) < 60:
                 why = f"1時間に1本（{r['slot']} {r['time']}）"
+    if not why and nokori_sukunai(now):
+        why = "Buffer の30日の残りが少ない（翌朝の予約の分を残す）"
     x = None if why else pick(now, rows, state)
     if not why and not x:
         why = "出す新しい開店なし"
