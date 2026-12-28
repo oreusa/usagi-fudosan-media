@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "bad": 8,
+ "bad": 0,
  "slots": {
   "n1": {
    "ok": true,
@@ -62,6 +62,16 @@
    "x": true,
    "th": false
   },
+  "n3": {
+   "ok": true,
+   "time": "12:00",
+   "head": "ガチャガチャ展 in 大阪が、なんばスカイオ7階で1月12日（火）まで。",
+   "bad": [],
+   "warn": [],
+   "digest": "c0a60aa0eb2f8c0e",
+   "x": false,
+   "th": true
+  },
   "x12": {
    "ok": true,
    "time": "12:00",
@@ -72,99 +82,73 @@
    "x": true,
    "th": false
   },
-  "n3": {
-   "ok": false,
-   "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
-   "warn": [],
-   "digest": "",
-   "x": false,
-   "th": true
-  },
   "n8": {
-   "ok": false,
+   "ok": true,
    "time": "13:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "ライフは、元日1月1日（金・祝）と2日（土）、近畿圏の店がどこもお休みです。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "a58388639c2431cf",
    "x": false,
    "th": true
   },
   "n5": {
-   "ok": false,
+   "ok": true,
    "time": "15:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "全長4キロの御堂筋イルミネーションは、大みそか12月31日（木）まで。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "74cf59d1fce1aa94",
    "x": false,
    "th": true
   },
   "n6": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "京都・山科区の西野小柳町に、イオンリテールの店ができる予定です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "40eb4c8acdba15f0",
    "x": false,
    "th": true
   },
   "x18": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "山科・西野小柳町に、イオンリテールの店の届け出（京都市）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "637a9ddefc9a518b",
    "x": true,
    "th": false
   },
   "n9": {
-   "ok": false,
+   "ok": true,
    "time": "20:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "堺市は、古い木造の家の解体に最大60万円の補助を出しています。申し込みは2027年1月29日（金）までです。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "1033fee22aedc2d4",
    "x": false,
    "th": true
   },
   "n7": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "神戸イルミナージュの年越しは、大みそか12月31日（木）20時から元日の午前2時まで。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "eb9212a94a83f4d9",
    "x": false,
    "th": true
   },
   "x21": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "なんばスカイオ7階で「ガチャガチャ展 in 大阪」1/12（火）まで",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "161a727d42e47333",
    "x": true,
    "th": false
   }
