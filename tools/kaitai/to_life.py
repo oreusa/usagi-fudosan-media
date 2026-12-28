@@ -55,7 +55,7 @@ s, _n = re.subn(r"<!--hojo-->.*?<!--/hojo-->", lambda m: _kh, s, flags=re.S)
 if _n != 1:
     sys.exit("市の補助の段が見つかりません（to_life.py を直す）")
 # 12/4 毎朝の作り直しは og_sec.py の前なので og がまだ ogp.png（ここで止まり関東 /kaitai が作れなかった）→ 先にそろえる
-s = s.replace("https://kansai.townnote.app/assets/ogp.png", "https://kansai.townnote.app/assets/og/ie.jpg")
+s = re.sub(r"https://kansai\.townnote\.app/assets/(?:ogp\.png|og/[a-z0-9-]+\.jpg)", "https://kansai.townnote.app/assets/og/ie.jpg", s)  # 12/29 作りたてのページは og/ranking.jpg のまま来て止まった
 for a, b in PAIRS:
     if a not in s:
         sys.exit("元のページに見つかりません（to_life.py を直す）: " + a)

@@ -85,7 +85,9 @@ s = re.sub(r"<h1>.*?</h1>", "<h1>関西の初詣<span>2027 大晦日・三が日
 s = re.sub(r'<p class="sub">.*?</p>', f'<p class="sub">関西6府県の{N}か所の、大晦日と<br>三が日の時間・交通規制をまとめました。</p>', s, count=1, flags=re.S)
 s = re.sub(r'<nav class="sw".*?</nav>', "", s, count=1, flags=re.S)
 s = re.sub(r'<div class="tnb">.*?</div>', "", s, count=1, flags=re.S)
-a = s.index('<section id="'); b = s.index('<section class="faq">'); e = s.index("</section>", b) + len("</section>")
+# 紅葉が終わると、借りる元のページの「よくある質問」が消える（12/29 に止まった）→ 府県の並びからよくある質問の終わりまで、無ければ最後の府県の終わりまでを入れ替える
+a = s.index('<section id="')
+e = max(m.end() for m in re.finditer(r'<section (?:id="|class="faq").*?</section>', s, flags=re.S))
 s = s[:a] + secs + faq + s[e:]
 s = re.sub(r'<p class="note">.*?</p>', '<p class="note">時間・交通規制・駐車場は、各神社の公式ページの案内をのせています。2027年の案内が出ていない所は、昨年・例年の内容です。名前を押すと公式のページ、「地図」を押すと場所が開きます。お出かけ前にリンク先でご確認ください。</p>', s, count=1, flags=re.S)
 s = re.sub(r'<nav class="also".*?</nav>', '<nav class="also" aria-label="あわせて見る"><small>あわせて見る</small><a href="/illumination" data-k="あわせて：関西イルミネーション">関西イルミネーション</a><a href="/tomari" data-k="あわせて：泊まりで行くおでかけ">泊まりで行くおでかけ</a><a href="/odekake" data-k="あわせて：関西おでかけリスト">関西おでかけリスト</a></nav>', s, count=1, flags=re.S)
