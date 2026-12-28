@@ -69,10 +69,12 @@ def fade(im, a):
     o = im.copy(); o.putalpha(im.split()[3].point(lambda v: int(v * a))); return o
 capL = [(a, b, layer(lambda d, s=s: fitc(d, 1270, s, 78, 8, 400), (1120, 1520, 120))) for a, b, s in caps]
 def gfn(d):
-    fitc(d, 800, C['guide'][0], 72, 8)
-    for k, s in enumerate(C['guide'][1:]): fitc(d, 940 + k * 88, s, 52, 4, 400)
-    fitc(d, 1270, '何秒の景色が好き？', 52, 8, 400)
-guide = layer(gfn, (560, 1560, 165))
+    y = 800 + C.get('dy', 0)
+    fitc(d, y, C['guide'][0], 72, 8)
+    for k, s in enumerate(C['guide'][1:]): fitc(d, y + 134 + k * 88, s, 54, 4, 400)
+    fitc(d, y + 336, '何秒の景色が好き？', 54, 8, 400)
+assert len(C['guide']) == 3, '案内は 名前＋2行まで（約5秒で読み切れる量・12/28 21:43）'
+guide = layer(gfn, (520 + C.get('dy', 0), 1600 + C.get('dy', 0), 165))
 HK = 3.0  # 題は 27・26・25 の3つ分（手本と同じ）
 N0 = 27  # 手本と同じ数え方：0秒で27・1秒ごとに1つ減り・27秒から終わりまで0（曲も動画も28秒なので4本とも必ず同じ）
 # 秒数は「はじめの題」と「最後の 3・2・1・0」だけ（12/28 21:33 owner「カウント出るのが変・出過ぎも気になる」→ 途中は出さない・小数もやめた）
