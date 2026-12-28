@@ -87,6 +87,8 @@ def _ix_body(name, data, root):
                 items = [x for x in items if not _ky.shut(x.get("dy") or "", x.get("cl") or "", _td)]
             except Exception as _e:
                 print("ix ima 休館の絞り", _e)
+        # 12/28 夜：無料イルミの折りたたみの一覧に、有料の所（長居のチームラボなど）が混ざっていた → 画面のカードと同じく無料だけ
+        if isinstance(data.get("page"), dict) and data["page"].get("free"): items = [x for x in items if x.get("f") == 1]
         for x in items[:1500]:  # 12/11 初売りが455館になり、400より後の55ページが HTML のどこからもたどれなかった
             t = x.get("t")
             if not t: continue
