@@ -286,7 +286,9 @@ def gomi(path, region):
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
         if _y and _y != "公式で確認" and len(_y) <= 18: its[-1]["d"] = "役所の休み " + _y
-        its[-1]["hk"] = ("ごみ " + clean(sh)) if clean(sh) != "公式で確認" else ("役所の休み " + clean(yaku))
+        # 12/28 中身は証明書や持ち込みの休みなのに、一覧の行だけ「役所の休み 公式で確認」と出ていた → 分かっている欄を出す
+        _wa = next(((k_, v_) for k_, v_ in its[-1]["rows"] if v_ != "公式で確認"), None)
+        its[-1]["hk"] = ("ごみ " + clean(sh)) if clean(sh) != "公式で確認" else f"{_wa[0]} {_wa[1]}" if _wa else "公式で確認"
     return its
 
 
