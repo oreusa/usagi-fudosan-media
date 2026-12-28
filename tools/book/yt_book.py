@@ -4,7 +4,7 @@
 12/12 オーナー「俺は載せへんで」「管理してないからやん」：夜（ChatGPT）はファイルを送る前に人の許可を待つので
 予定の回では YouTube に載せられない（12/11 関東・12/12 2本が止まった）。→ Buffer の YouTube の枠で機械が予約する。
 
-  きょうとあすの 関西 ig/reels/D.json（7:30）と 関東 akari reel/yt/D.json（19:30）・長尺 yt/long/D.json（20:00・横・regularVideo）を、
+  きょうとあすの 関西 ig/reels/D.json（7:30。無い日は 関東 akari reel/yt/D.json）・長尺 yt/long/D.json（20:00・横・regularVideo）を、
   Buffer に YouTube の枠があれば、まだなら予約する。時刻を過ぎていたら 30分後（22時まで）に出す。
   記録 state/yt/D.json。枠が無い・失敗は「!! YouTube」で出す（毎時の回が拾う）。
 """
@@ -72,6 +72,15 @@ def desc_of(rec, area):
     return c[:4900]
 
 
+def tsugi_dasu(d):
+    """d の前の日に出した時刻の24時間5分後（前の日の記録が無ければ None）。
+    12/29：Buffer の YouTube は「前の公開から24時間で1本」。毎朝 7:30 ちょうどの予約は、前の日の公開が数秒遅れただけでエラーになった。"""
+    mae = (datetime.fromisoformat(d) - timedelta(days=1)).strftime("%Y-%m-%d")
+    st = book.load(os.path.join(ROOT, "state", "yt", mae + ".json"), {})
+    due = [x["due"] for x in st.values() if x.get("id") and x.get("due")]
+    return datetime.fromisoformat(f"{mae}T{max(due)}:00+09:00") + timedelta(hours=24, minutes=5) if due else None
+
+
 def yoyaku_ji(d, area, rec, done, now):
     """いま予約してよい動画なら出す時刻を返す（動画なし・予約ずみ・3回失敗・まだ早い・もう遅い は None）"""
     if not rec or not rec.get("video_url"):
@@ -80,6 +89,8 @@ def yoyaku_ji(d, area, rec, done, now):
         return None
     dflt = {"kansai": "07:30", "kanto": "19:30", "long": "20:00"}[area]
     due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or dflt}:00+09:00")
+    if int(CFG.get("yt_daily", 1)) < 2:
+        due = max(due, tsugi_dasu(d) or due)
     if due <= now + timedelta(minutes=10):
         due = now + timedelta(minutes=30)
         due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
@@ -111,6 +122,8 @@ def main():
                # 12/12 長尺（横・3分超）：yt/long/D.json {video_url, yt_title, caption, yt_time(既定 20:00)}
                "long": lng,
                "kanto": None if (lng and lng.get("video_url")) else load_akari(d)}
+        if int(CFG.get("yt_daily", 1)) < 2 and (src["kansai"] or {}).get("video_url"):
+            src["kanto"] = None  # 24時間に1本なので、関西がある日は関西だけ（関東はインスタに出る）
         s0 = datetime.fromisoformat(f"{d}T00:00:00+09:00").astimezone(timezone.utc)
         z = lambda t: t.isoformat().replace("+00:00", "Z")
         # 12/19 回数の節約：まだ予約していない動画がある日だけ Buffer に聞く
@@ -119,16 +132,13 @@ def main():
             continue
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
                                                          "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
-        # 12/15 月：関東 19:30 の枠が 12/14・12/15 とも Buffer「1日の投稿の上限」でエラー（朝の関西は公開）＝今は1日1本。
-        # 12/28：2週間たったので 12/29 から2本をもう一度試す（config の yt_daily 2。関東がエラーなら 1 に戻す）。
-        # 上限は config の yt_daily（既定1）。1本の日は関西と関東を1日おき（奇数日＝関東を先）。エラーの予約は毎時の回に「!!」で出す。
+        # 12/15・12/29：前の公開から24時間たたない2本目は Buffer が「1日の投稿の上限」でエラーにする → 1日1本（config の yt_daily 1）。
+        # エラーの予約は毎時の回に「!!」で出す。
         for x in have:
             if x.get("status") == "error":
                 print(f"!! YouTube 予約がエラー {d} {x.get('dueAt', '')[:16]}（Buffer で公開されていない）")
         have = [x for x in have if x.get("status") != "error"]
         cap = int(CFG.get("yt_daily", 1))
-        if cap < 2 and int(d[-2:]) % 2 == 1:
-            src = dict(sorted(src.items(), key=lambda kv: {"kanto": 0, "long": 1, "kansai": 2}[kv[0]]))
         for area, rec in src.items():
             due = yoyaku_ji(d, area, rec, st.get(area), now)
             if not due:
