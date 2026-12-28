@@ -337,7 +337,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     OGP = {k: v for k, v in OGP.items() if isinstance(v, dict) and v.get('img') and _ogc[v['img']] < 2 and not re.search(r'/(common|shared|share|icon|logo)[^/]*/|/(shop|logo|default|noimage|no_image|ogp_comimg)[^/]*\.(png|jpe?g|webp|gif)(\?|$)', v['img'], re.I)}
     def _intro(d, n):
         import unicodedata as _u
-        d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', _u.normalize('NFKC', d or '')).strip()
+        # 12/28 「【暮らしのエッセンス】をコンセプトに」のように後ろが助詞なら、かっこの中の言葉を残す
+        d = re.sub(r'【[^】]{0,40}】|\[[^\]]{0,40}\]', '', re.sub(r'【([^】]*)】(?=[にのをがはでへ][^ぁ-ん])|【([^】]*)】(?=をコンセプト)', lambda m: m.group(1) or m.group(2), _u.normalize('NFKC', d or ''))).strip()
         d = re.sub(r'^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*', '', d)  # PR TIMES の「〇〇のプレスリリース（日時）」
         d = re.sub(r'^[^。]{0,160}?(株式会社|有限会社|合同会社|グループ|ホールディングス)[^。]{0,160}?は、', '', d)
         if len(d) < 20 or re.search(r'(?i)not found|404|ページが見つかりません|お探しのページ|ページは存在しません|エラーが発生|javascript|cookie|アクセスが集中|ログインしてください|ブラウザ', d): return ''  # 12/5 読み取り失敗の文は出さない

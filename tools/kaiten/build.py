@@ -311,7 +311,8 @@ def slug(x):
 import unicodedata as _ud
 def ptc(x):
     s = re.sub(r"[Ａ-Ｚａ-ｚ０-９＠]", lambda m: _ud.normalize("NFKC", m.group(0)), x.get("pt") or "").replace("\u3000", " ").strip()
-    s = re.sub(r"^[にがをへで][^。！!]{0,12}[！!。]\s*", "", s)
+    s = re.sub(r"^[にがをへでの][^。！!]{0,12}[！!。]\s*", "", s)
+    s = re.sub(r"^に(?=[一-龥])", "", s)  # 12/28 「に大型複合店「…」が」＝前の【群馬県前橋市初】が消えて助詞から始まっていた
     out = []
     for z in re.split(r"(?<=[。！!])\s*", s):
         if not z: continue
