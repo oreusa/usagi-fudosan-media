@@ -100,6 +100,23 @@
  },
  {
   "date": "2026-12-29",
+  "slot": "n3",
+  "time": "12:00",
+  "type": "dekiru",
+  "threads_text": "ガチャガチャ展 in 大阪が、なんばスカイオ7階で1月12日（火）まで。\n10時〜19時（最後の入場18時30分）、元日1月1日は休館です。\nガチャガチャ100機200面で、大阪会場だけのコーナーもあります。\n一般1,500円、高校生1,300円、小中学生1,100円、未就学児は無料。会場の当日券は現金だけです。\n南海なんば駅から直結です。\n最初に回すなら、どんなガチャですか？",
+  "threads_thread": [
+   "テレビ大阪「ガチャガチャ展 in 大阪」\nhttps://www.tv-osaka.co.jp/event/gacha/\n大阪観光局のイベント案内\nhttps://osaka-info.jp/event/gachagacha-in-osaka/",
+   "地図と行き方、近くのほかのおでかけは、こちら。\nhttps://kansai.townnote.app/o/c888befb?f=th-dekiru-1229b"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1229-n6.jpg",
+  "image_alt": "ガチャガチャ展 in 大阪が、なんばスカイオ7階で1月12日（火）まで。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
   "slot": "x12",
   "time": "12:00",
   "type": "odekake",
@@ -112,6 +129,123 @@
   "threads_topic": null,
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1229-x12.jpg",
   "image_alt": "大阪・海遊館は年末年始も休みなし、きょう12/29（火）も8:30〜20:30",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "odekake",
+  "threads_text": "ライフは、元日1月1日（金・祝）と2日（土）、近畿圏の店がどこもお休みです。\nお正月の分は、大みそかまでに。\n12月30日（水）は9時〜21時、31日（木）は9時〜20時（時間がちがう店があります）。\n1月3日（日）は、ビオラル エキマルシェ大阪・ららぽーと門真・ビオラルさんちか・セブンパーク天美の4店だけ開きます。\nほかの店は、1月4日（月）から開きます。\nお正月の買い出しは、何日に行きますか？",
+  "threads_thread": [
+   "ライフ「年末年始の営業時間（近畿圏）」\nhttps://www.lifecorp.jp/vc-files/images/banner/26-27business_hours1201.pdf",
+   "お店ごとの年始の時間は\nhttps://kansai.townnote.app/hatsuuri?f=th-odekake-1229b"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "関西",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-super-1229-n8.jpg",
+  "image_alt": "ライフは、元日1月1日（金・祝）と2日（土）、近畿圏の店がどこもお休みです。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "全長4キロの御堂筋イルミネーションは、大みそか12月31日（木）まで。\n阪神前の交差点から難波西口の交差点まで、17時ごろ〜25時に点きます。\n大阪市役所の正面と、中之島イルミネーションストリートも31日までです。\n1月1日からは、大阪・光の饗宴の一部の場所だけになります。\n歩くなら、梅田の側となんばの側、どちらから始めますか？",
+  "threads_thread": [
+   "大阪市「御堂筋イルミネーション2026」のお知らせ\nhttps://www.city.osaka.lg.jp/hodoshiryo/keizaisenryaku/0000687506.html",
+   "関西のイルミネーションを、日付と地図で\nhttps://kansai.townnote.app/illumination-muryo?f=th-odekake-1229c"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1229-n5.jpg",
+  "image_alt": "全長4キロの御堂筋イルミネーションは、大みそか12月31日（木）まで。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "京都・山科区の西野小柳町に、イオンリテールの店ができる予定です。\n京都市に出された届け出では、開く予定は2027年11月1日（月）。日は変わることがあります。\n中に入る会社の欄に「イオンリテール株式会社」とあり、店の名前はまだ書かれていません。\n売り場は2,785㎡、駐車場は66台。届け出の時間は朝8時30分から夜11時までです。\n近くの人、いつもはどこで買い物してますか？",
+  "threads_thread": [
+   "出典：京都市「大規模小売店舗立地法の届出の縦覧」（12/25時点）\nhttps://www.city.kyoto.lg.jp/sankan/page/0000353256.html",
+   "何ができるか・届け出の中身は\nhttps://kansai.townnote.app/kaiten/kouji-yamashina-nishino-koyanagi?f=th-kouji-1229a"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "京都",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1229-n3.jpg",
+  "image_alt": "京都・山科区の西野小柳町に、イオンリテールの店ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "sokuhou",
+  "threads_text": null,
+  "threads_thread": null,
+  "x_text": "山科・西野小柳町に、イオンリテールの店の届け出（京都市）\n開く予定は2027/11/1、店の名前はまだ\n売り場2,785㎡・駐車場66台、届け出の時間は8:30〜23:00\n#山科 #イオン",
+  "x_thread": [
+   "京都市に出された届け出の中身と場所です（12/25時点）：https://kansai.townnote.app/kaiten/kouji-yamashina-nishino-koyanagi?f=x-kouji-1229a"
+  ],
+  "threads_topic": null,
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1229-x18.jpg",
+  "image_alt": "山科・西野小柳町に、イオンリテールの店の届け出（京都市）",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "n9",
+  "time": "20:00",
+  "type": "iedo",
+  "threads_text": "堺市は、古い木造の家の解体に最大60万円の補助を出しています。申し込みは2027年1月29日（金）までです。\n家の道 その7｜不安への答え🏠\n対象は、1981年5月31日以前に工事を始めた木造の家で、耐震診断で「倒れるおそれがある」と出た物を、まるごと解体する時です。\n出るのは費用の1/3まで（1戸の上限60万円）。予算がなくなると、締め切りより早く終わることがあります。\n見積りを取っても、売る・壊すと決めなくて大丈夫です。\n街ごとのページは返信のリンクから。",
+  "threads_thread": [
+   "出典：堺市「木造住宅の耐震改修・除却の補助」（12/29時点）\nhttps://www.city.sakai.lg.jp/kurashi/jutaku/kenchiku/anzen/taishinkaishu/26taisinkaisyuu.html",
+   "堺市の解体の補助と、費用の目安は\nhttps://kansai.townnote.app/kaitai-sakai?f=th-iedo-1229a"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-iedo-1229-n9.jpg",
+  "image_alt": "堺市は、古い木造の家の解体に最大60万円の補助を出しています。申し込みは2027年1月29日（金）までです。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": "神戸イルミナージュの年越しは、大みそか12月31日（木）20時から元日の午前2時まで。\n場所は神戸市北区の道の駅 神戸フルーツ・フラワーパーク大沢で、雨でも開きます。\nドローン約500機のショーがあり、23時からはライブです。\n大人（中学生以上）8,000円、小人（1歳〜小学生）4,000円。大阪と三宮からの往復バスつきのプランもあります。\n年越しの瞬間は、どこで迎えますか？",
+  "threads_thread": [
+   "神戸イルミナージュ「カウントダウンフェス2026-2027」\nhttps://illuminagegroup.com/ja/events/kobe/countdown/",
+   "地図と行き方、近くのほかのおでかけは、こちら。\nhttps://kansai.townnote.app/o/019dfe55?f=th-odekake-1229e"
+  ],
+  "x_text": null,
+  "x_thread": null,
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1229-n7.jpg",
+  "image_alt": "神戸イルミナージュの年越しは、大みそか12月31日（木）20時から元日の午前2時まで。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": null,
+  "threads_thread": null,
+  "x_text": "なんばスカイオ7階で「ガチャガチャ展 in 大阪」1/12（火）まで\nガチャガチャ100機200面、大阪会場だけのコーナーも\n10:00〜19:00、元日は休館、一般1,500円（当日券は現金のみ）\n#ガチャガチャ展 #なんば",
+  "x_thread": [
+   "テレビ大阪のお知らせです（12/28時点）\nhttps://www.tv-osaka.co.jp/event/gacha/\n\n地図と行き方：https://kansai.townnote.app/o/c888befb?f=x-odekake-1229b"
+  ],
+  "threads_topic": null,
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1229-x21.jpg",
+  "image_alt": "なんばスカイオ7階で「ガチャガチャ展 in 大阪」1/12（火）まで",
   "booked": false
  }
 ]
