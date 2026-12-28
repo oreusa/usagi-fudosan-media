@@ -7,6 +7,12 @@ import os, html, re, glob, json
 _AO = {}
 
 
+def _basho(v, n):
+    """場所の文を30字ほどに。「参加無料、通常入館料別（…）」は「参加無料」で切れて、入館料が要らないように読めていた → 切る前に短い形へ"""
+    m = re.sub(r"(参加無料)[、。・]?\s*(?:（?)(?:ほかに|通常|別に)?(入館料|入園料|観覧料)(?:は|が)?(?:別|要る)", r"\1（\2は別）", v or "")
+    return _kr(m, n + 14 if m != v else n)
+
+
 def _kr(v, n):
     """12/12 変さがし：字数で切る時は 区切り（。、・）で止め、かっこの片割れを残さない（「600円（入園料」）。"""
     v = str(v or "")
@@ -81,6 +87,8 @@ def _ix_body(name, data, root):
                 items = [x for x in items if not _ky.shut(x.get("dy") or "", x.get("cl") or "", _td)]
             except Exception as _e:
                 print("ix ima 休館の絞り", _e)
+        # 12/28 夜：無料イルミの折りたたみの一覧に、有料の所（長居のチームラボなど）が混ざっていた → 画面のカードと同じく無料だけ
+        if isinstance(data.get("page"), dict) and data["page"].get("free"): items = [x for x in items if x.get("f") == 1]
         for x in items[:1500]:  # 12/11 初売りが455館になり、400より後の55ページが HTML のどこからもたどれなかった
             t = x.get("t")
             if not t: continue
@@ -92,9 +100,10 @@ def _ix_body(name, data, root):
             elif x.get("id") and has("/" + name.split("-")[0] + "/" + str(x["id"])): href = "/" + name.split("-")[0] + "/" + str(x["id"])
             when = x.get("d") or ((f"{_md(x['s'])}〜" if x.get("s") else "") + (_md(x["e"]) if x.get("e") else ""))
             if not x.get("d") and x.get("s") and x.get("s") == x.get("e"): when = _md(x["s"])  # 12/27 1日だけの催しが「2/3〜2/3」と出ていた
+            if x.get("bg") in ("昨年の案内", "例年の案内"): when += f"（時間は{x['bg']}）"  # 12/27 夜：春日大社の昨年の時間が、一覧の文では今年の時間に見えた
             if when and when.endswith("〜"): when = when + "（公式で確認）"
             place = x.get("v") or x.get("a") or ""
-            sub = "・".join(v for v in (x.get("p", ""), _kr(place, 40), when) if v)
+            sub = "・".join(v for v in (x.get("p", ""), _basho(place, 40), when) if v)
             # 11/29 泊まりは近くの宿と1文も HTML に（JS が無い時・検索に見える字。関東と同じ量に）
             if name.startswith("tomari"): sub = "・".join(v for v in (sub, x.get("hk", ""), _kr(x.get("ds"), 80)) if v)
             else:
@@ -121,11 +130,16 @@ def _ix_body(name, data, root):
             top = (c.get("top") if fur else c.get("o")) or []
             bits = []
             for x in top[:3]:
-                n = re.sub(r"\s+", " ", str(x.get("name") if fur else x.get("n") or "")).strip()[:46]
+                n = re.sub(r"\s+", " ", str(x.get("name") if fur else x.get("n") or "")).strip()
+                if fur:   # 12/27 46字で切ると「500ml×42本」が「500ml×4」に見えた → 名前は量の手前まで、量は調べた値で
+                    am = str(x.get("amt") or "") + ("袋" if re.search(r"kg×\d+$", str(x.get("amt") or "")) else "")
+                    n = re.split(r"\s*(?:精米|無洗米|合計|ラベルレス|シングル|ダブル|[／|(（]|\d+(?:\.\d+)?\s*(?:kg|ml|mL|L|m|ロール)(?![a-zA-Z相]))", n)[0].strip() or n[:24]
+                    n = " ".join(v for v in (str(x.get("shop") or ""), n[:40], am) if v)
+                else: n = n[:46]
                 pr = x.get("price") if fur else x.get("p")
                 per = x.get("per") if fur else x.get("u")
                 if not n or not pr: continue
-                bits.append(f"{n} {int(pr):,}円" + (f"（{c.get('unit')}あたり{per:g}{'%' if fur else '円'}）" if per and not fur else (f"（寄付1万円あたり{per:g}{c.get('unit', '')}）" if per and fur else "")))
+                bits.append(f"{n} {int(pr):,}円" + (f"（{c.get('unit')}あたり{per:g}{'%' if fur else '円'}）" if per and not fur else (f"の寄付（1万円あたり{per:g}{c.get('unit', '')}）" if per and fur else "")))
             sub = "・".join(v for v in ((f"{c['seen']}件をくらべた" if c.get("seen") else ""), " ／ ".join(bits)) if v)
             rows.append(_li("", nm, sub))
     elif data.get("kind") == "honto" and isinstance(data.get("rows"), list):
@@ -229,7 +243,7 @@ def week(items, kt, tw, cats, td, area):
         if x["t"] in seen: continue
         seen.add(x["t"])
         when = _md(x["s"]) if x["s"] == x["e"] else (("〜" + _md(x["e"])) if x["s"] <= S else (_md(x["s"]) + "〜" + _md(x["e"])))
-        sub = "・".join(v for v in (x.get("p", ""), _kr(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
+        sub = "・".join(v for v in (x.get("p", ""), _basho(x.get("v") or x.get("a"), 30), when, ("時間 " + x["h"]) if x.get("h") else "", "入場無料" if x.get("f") == 1 else "", _kr(x.get("ds"), 70)) if v)
         rows.append([x["t"], ("/o/" + x["o"]) if x.get("o") else "", sub, x.get("im") or ""])  # 4つ目＝写真（12/19 第3案の今週末の写真カード）
         if len(rows) >= 24: break
     if rows: g.append([f"今週末（{md(sat)}・{md(sun)}）に行ける{area}のおでかけ", f"{len(ev)}件のうち、人気の順に{len(rows)}件。日と時間は公式の発表から。", rows])

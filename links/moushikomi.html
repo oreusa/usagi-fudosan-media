@@ -179,7 +179,7 @@ try{var SEEN={},LAST="",SENT=false,F=document.querySelector("form");
  var ER=document.getElementById("er"),EP="";if(ER&&window.MutationObserver)new MutationObserver(function(){var t=(ER.textContent||"").slice(0,30);if(t&&t!==EP)c("申し込み｜止まった｜"+t);EP=t}).observe(ER,{childList:true,characterData:true,subtree:true});
  if(F)F.addEventListener("submit",function(){SENT=true;c("申し込み｜送信を押した")},true);
  window.addEventListener("pagehide",function(){if(!SENT&&LAST)c("申し込み｜離れた｜"+LAST)});}catch(e){}
-c("表示：お申し込み"+(document.referrer&&!/usagi-odekake|townnote.pages/.test(document.referrer)?"（外から）":""));
+c("表示：お申し込み"+(document.referrer&&!/usagi-odekake|townnote.pages/.test(document.referrer)&&document.referrer.indexOf(location.origin+'/')!==0?"（外から）":""));
 var f=document.getElementById("mf"),st=false;if(f){var go=function(){if(st)return;st=true;c("申し込み｜書きはじめ");};f.addEventListener("focusin",go);f.addEventListener("change",go); /* 11/11 iPhoneは丸ボタンを押してもfocusinが来ない → changeでも数える */
  f.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".tknx"):null;if(b)c("申し込み｜次へ｜"+(+b.getAttribute("data-s")+1));});}
 /* 11/11 反響の種類はえらばない：買いたい・借りたい／片付け・解体 もご希望でえらべる */
@@ -225,7 +225,7 @@ var tt=$("ttw");
 var ag=f.querySelector(".ag span");if(ag)ag.innerHTML='<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を読み、同意します（ご相談は、まず運営窓口に届きます。会社へお伝えするのは、ご希望をうかがった後だけです）';
 $("sb").textContent="この内容で聞く（無料）";
 var dn=$("done");if(dn)dn.setAttribute("data-lite","1");/* 12/18 受付の文は送れた時に入る→ lite の言い方はそこで（下の e.getAttribute("data-lite")） */
-var bk=document.querySelector("a.back");if(bk){bk.href="/kaitai";bk.textContent=/\/kaitai/.test(document.referrer)?"費用の目安にもどる":"先に、費用の目安を見る";}
+var bk=document.querySelector("a.back");if(bk){/* 12/27 市のページから来た人は、その市のページへもどす */var kr=/^https?:\/\/[^\/]+(\/kaitai[\w-]*)/.exec(document.referrer);bk.href=kr?kr[1]:"/kaitai";bk.textContent=kr?"費用の目安にもどる":"先に、費用の目安を見る";}
 /* 11/12 街ページ・地価の「いくらで売れるか聞く」からも、名前なしの3つだけで聞ける（来てすぐ名前と連絡先の画面だと、書きはじめる人が1割に届かなかった） */
 if(/査定|売/.test(W)){if(h)h.textContent="いくらで売れそうか聞く";document.title="いくらで売れるか聞く｜TOWN NOTE";
 tx.placeholder="例）築30年くらいの一戸建て。売るかはまだ決めていません";

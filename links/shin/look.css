@@ -429,7 +429,7 @@ html.lk .yh a{min-width:0;padding:0 4px!important;font-size:13px!important;lette
 html.lk .yh a i{font-size:11px}
 /* 11/21 owner「文字が太いだけでお洒落でもない」→ 見本 ?ty=1（lk-t1）：見出しは細く大きく・字の間を詰める（Apple の型）。上に細い英字。写真の色を少し整える */
 html.lk-t1 .h1t,html.lk-t1 main h1,html.lk-t1.lk-f h1{font-weight:300!important;letter-spacing:-.045em!important;line-height:1.18!important;font-size:min(38px,9.4vw)!important;color:var(--ink,#1d1d1f)}
-html.lk-t1 .h1t[data-en]::before{content:attr(data-en);display:block;font:500 11px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.34em;margin:0 0 16px 2px;color:rgba(29,29,31,.5)}
+html.lk-t1 .h1t[data-en]::before{content:attr(data-en);display:block;font:500 11px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.34em;margin:0 0 16px 2px;color:rgba(29,29,31,.72)}
 html.lk-t1 main h2,html.lk-t1 .sec h2,html.lk-t1.lk-d .sec h2{font-weight:300!important;font-size:22px!important;letter-spacing:-.03em!important}
 html.lk-t1 .cd h4{font-weight:600!important;font-size:15px!important;letter-spacing:-.01em;line-height:1.45!important}
 html.lk-t1 .hero .dl b,html.lk-t1 .hero b{font-weight:300!important;font-size:1.25em;letter-spacing:-.02em}
@@ -566,11 +566,11 @@ html[data-k] .act .snd{display:flex;align-items:center;justify-content:center;wi
 /* 11/22 kn：写真の丸と絞り込みの違いを1語で・たたむ物 */
 html.lk-kn .knlb{margin:6px 4px 2px;font-size:12px;letter-spacing:.12em;color:var(--mut)}
 html.lk-kn .knlb2{flex:none;align-self:center;font-size:12px;letter-spacing:.08em;color:var(--mut);margin-right:2px}
-html.lk-kn details.lnd{margin:12px 2px 6px;font-size:13px;color:var(--sub)}
+html.lk-kn details.lnd{margin:12px 2px 6px;font-size:13px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
 html.lk-kn details.lnd summary{cursor:pointer;list-style:none}
 html.lk-kn details.lnd summary::-webkit-details-marker{display:none}
 html.lk-kn details.lnd summary::after{content:" ⓘ";opacity:.6}
-html.lk-kn details.lnd p{margin:8px 0 0;line-height:1.7}
+html.lk-kn details.lnd p{margin:8px 0 0;padding:12px 14px;line-height:1.7;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent)}
 html.lk-kn details.kthd{margin:8px 0 16px}
 html.lk-kn details.kthd summary{cursor:pointer;list-style:none;padding:14px 16px;border-radius:16px;border:1px solid rgba(120,110,160,.22);background:rgba(255,255,255,.5);font-size:14px;display:flex;justify-content:space-between}
 html.lk-kn details.kthd summary::-webkit-details-marker{display:none}

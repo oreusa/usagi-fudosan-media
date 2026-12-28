@@ -76,10 +76,10 @@ for city, tx, st, u, d in rows:
             sl, sh = min(cap, lo * fr), min(cap, hi * fr)
             man = lambda v: f"{round(v)}万円"
             sub = man(sl) if round(sl) == round(sh) else f"{round(sl)}万〜{man(sh)}"
-            tr += f"<tr><th>{t}坪<small>解体 {lo}万〜{hi}万円</small></th><td>{sub}</td><td><b>{round(lo - sl)}万〜{man(hi - sh)}</b></td></tr>"
+            tr += f"<tr><th>{t}坪<small>{lo}万〜{hi}万円</small></th><td>{sub}</td><td><b>{round(lo - sl)}万〜{man(hi - sh)}</b></td></tr>"
         rs = f"{fr.denominator}分の{fr.numerator}" if fr.denominator <= 10 else f"{round(float(fr) * 100)}%"
         sec += (f'<section id="hiku" class="ps" style="--c:#4F7BA8"><h2>補助が出た時の目安</h2><p class="rk-sub">木造の家・条件に合った時</p>'
-                '<div class="kt-w"><table class="kt"><thead><tr><th>広さ</th><th>補助の目安</th><th>自分で払う目安</th></tr></thead><tbody>' + tr + '</tbody></table></div>'
+                '<div class="kt-w"><table class="kt"><thead><tr><th>広さ・解体費</th><th>補助の目安</th><th>自分で払う目安</th></tr></thead><tbody>' + tr + '</tbody></table></div>'
                 f'<p class="kt-n">補助は「費用の{rs}・上限{cap}万円」で計算しています。解体の目安は全国の相場（木造1坪3万〜5万円）です。対象になるか・いくら出るかは、{"区" if city.endswith("区") else "市"}の審査で決まります。</p></section>')
     steps = [("市の窓口で、対象かどうかを確かめる", "建った年・場所・所得などの条件があります。"), ("解体の見積りを取る", "申請に見積書が要る市区が多いです。2〜3社でくらべると安心です。"),
              ("市に申請して、交付の決定を待つ", "決定の前に契約や工事を始めると、対象外になります。"), ("決定のあとで、契約・工事", "工事の前後の写真が要る市区もあります。"),
@@ -90,7 +90,7 @@ for city, tx, st, u, d in rows:
     oth = ('<section id="hoka" class="ps" style="--c:#4F7BA8"><h2>ほかの市区の補助</h2>'
            f'<p style="margin:0 0 12px;font-size:13.5px"><a href="/kaitai-ranking" data-k="市の補助｜補助ランキング｜{E(city)}" style="font-weight:700">上限の高い順に見る（補助金ランキング）</a></p><p class="kt-ci">'
            + "".join(f'<a href="/kaitai-{SLUG[c][0]}" data-k="市の補助｜ほかの市｜{E(c)}">{E(c)}</a>' for c, *_ in rows if c != city) + '</p></section>')
-    q2 = ("いまは受付中です。締め切りと残りの予算は、市の公式ページでご確認ください。" if st == "受付中" else
+    q2 = (_kigen.itsu(tx) if st == "受付中" else
           f"今年度の受付は{'止まっています' if st == '受付停止' else '終わっています'}。来年度の受付は、市の公式ページでご確認ください。" if ended else
           "受付の時期と残りの予算は、市の公式ページでご確認ください。予算に達すると、途中で終わる事があります。")
     faq = [(f"{city}の解体の補助は、いくらですか？", tx), (f"{city}の解体の補助は、いつまで申し込めますか？", q2),
@@ -121,6 +121,8 @@ for city, tx, st, u, d in rows:
     s = first_view(s, city, "最大", _cap, st, ended, tx, d)
     n1 = s.count('c("表示：解体・片付けの費用"+'); s = s.replace('c("表示：解体・片付けの費用"+', f'c("表示：市の解体補助 {city}"+', 1).replace('c("クリック：解体・片付けの費用｜"+', f'c("クリック：市の解体補助｜{city}｜"+', 1)
     s = s.replace('"&memo="+encodeURIComponent(l+" "+v)', f'"&memo="+encodeURIComponent("{city} "+l+" "+v)', 1)
+    # 目安を出した後の相談の画面にも市の名前を入れておく（もう一度書かなくてよいように）
+    s = s.replace('+" "+v):"")', '+" "+v):"")+"&pl="+encodeURIComponent("' + pref + city + '")', 1)
     assert n1 == 1 and 'id="hojo"' not in s, city
     open(os.path.join(AK, "site", f"kaitai-{slug}.html"), "w", encoding="utf-8").write(s)
     print("作った", f"site/kaitai-{slug}.html")

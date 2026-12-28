@@ -153,7 +153,8 @@ for _repo, _dir in (("oreusa/usagi-fudosan-media", "usagi-fudosan-media"), ("ore
                 big[top] = big.get(top, 0) + n
         top3 = "・".join(f"{k} {v/1e6:.0f}MB" for k, v in sorted(big.items(), key=lambda x: -x[1])[:3])
         line = f"サイトの大きさ（{_dir}・{'Cloudflare Pages に出す site/' if 'akari' in _dir else 'GitHub Pages の上限1GB'}）：{tot/1e6:.0f}MB（大きい所 {top3}）"
-        if tot > 900e6:
+        # 12/28：リール2本で1日65MBふえる（877MB で気づいた）。800MB から知らせて、上限の3日前に片づける
+        if tot > 800e6:
             bad.append("× " + line + " → 消してよいのは、全部の投稿先（Instagram・Threads・X・YouTube・TikTok）の投稿の記録で済んだ mp4 だけ。予約中・未投稿・その日以降の日付の物は消さない（11/27 石山寺の未投稿を消して18時の投稿が失敗した）")
         else:
             rows.append("○ " + line)

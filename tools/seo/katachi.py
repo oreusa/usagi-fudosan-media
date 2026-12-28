@@ -211,6 +211,31 @@ def std(seg, rv, ac):
     return rows, rest
 
 
+# 12/27 夜の指摘：近江神宮は 23時に開門するのに、最寄りの京阪大津線は大晦日の終夜運転が無い（最終は23時台）と書いていなかった。
+# 夜中にお参りできる所だけ、終夜運転をしないと鉄道会社が発表した路線を書く（元の発表は 関西 tools/hatsumode/shuya.tsv・関東 data/shuya.tsv）
+OTSU = r"(?:近江神宮前|坂本比叡山口|三井寺|石山寺|びわ湖浜大津|唐橋前|滋賀里|大津|山科)"
+KANSAI = r"\s*(?:大阪|兵庫|京都|奈良|滋賀|和歌山)"  # 頭から見る（「東京都」の中に「京都」がある）
+SHUYA_NASHI = [(r"京阪.{0,5}" + OTSU, "京阪の大津線"),
+               (r"阪急(?!バス|百貨店)", "阪急電車"), (r"阪神(?!バス|百貨店|高速)", "阪神電車"), (r"南海(?!バス)", "南海電車"), (r"阪堺", "阪堺電車"),
+               (r"東京メトロ|メトロ|銀座線", "東京メトロ"), (r"都営|日暮里・舎人", "都営地下鉄"), (r"小田急", "小田急線"), (r"西武(?!バス)", "西武線"), (r"東武(?!バス)", "東武線")]
+YUME = r"ユニバーサルシティ|桜島"  # 終夜ではないが、大晦日は3時ごろまで臨時の電車がある
+SHUYA_ARI = [(r"近鉄(?!バス|百貨店)", "近鉄電車"), (r"京阪(?!バス)(?!.{0,5}" + OTSU + ")", "京阪電車"), (r"京王線|高尾山口", "京王線（新宿〜高尾山口）"), (r"京成成田", "京成線（京成上野〜京成成田）"),
+             (r"JR[^／]{0,8}(?:原宿|浜松町|渋谷|上野|有楽町|池袋|品川|新橋|秋葉原)", "JRの山手線"), (r"JR[^／]{0,8}(?:両国|飯田橋|市ケ谷|水道橋)", "JRの中央・総武線の各駅停車")]
+
+
+def kaeri(seg, itsu, eki, pf=""):
+    if seg not in ("hatsumode", "toshikoshi") or not re.search(r"大晦日（12/31）の夜|0:00から", itsu or ""): return ""
+    x = [n for r, n in SHUYA_NASHI if re.search(r, eki or "")]
+    # JR と「地下鉄」は、地域で会社が違うので都府県を見て決める
+    if re.match(KANSAI, pf or "") and "JR" in (eki or "") and not re.search(YUME, eki): x.append("JR")
+    if re.match(r"\s*(?:大阪|京都|東京)", pf or "") and "地下鉄" in (eki or "") and not {"東京メトロ", "都営地下鉄"} & set(x): x.append("地下鉄")
+    y = [n for r, n in SHUYA_ARI if re.search(r, eki or "")]
+    s = f"{'・'.join(y)}は、大晦日の夜から元日の朝まで終夜運転があります。" if y else ""
+    if x: s += f"{'・'.join(x)}は、終夜運転がありません。" + ("" if y else "夜中に行く時は、帰りの電車を先に確かめてください。")
+    if re.search(YUME, eki or ""): s = "JRゆめ咲線と大阪環状線は、3時ごろまで約10分おきに動きます。そのあとは始発までありません。" + s
+    return s.rstrip("。")
+
+
 def gyou(k, v):
     """時間・車の長い欄は、文ごと（大晦日・元日・2日…）に行を分ける。1つの段落に続けると何日が何時までか読めなかった（12/25 北野天満宮）"""
     if k not in ("時間", "駐車場", "車・混雑", "福袋", "元日・1/2", "人数・料金", "料金"): return E(v)
@@ -323,6 +348,8 @@ def fix(frag, seg, h1, pf, path):
     url = html.unescape(u.group(1)) if u else ""
     if seg in PLACE:
         rows, rest = std(seg, rv, ac)
+        _k = kaeri(seg, dict(rows).get("いつ"), dict(rows).get("最寄り駅"), pf)
+        if _k: rest = [("帰りの電車", _k)] + rest
     else:
         rows, rest = list(rv.items()), []
     rest = [(k, v) for k, v in rest if known(v)]

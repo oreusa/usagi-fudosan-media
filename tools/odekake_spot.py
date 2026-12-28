@@ -8,6 +8,7 @@ SAME = {"816ae278": "64782bfb", "78a73a65": "64823dc1", "1d7ce4e1": "0fce13b1", 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spot_map
 import kyukan as KY
+JOUSETSU = {"長居植物園チームラボボタニカルガーデン大阪"}  # 公式が「常設」と書いている所（名前の空白は外す）
 TODAY = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
 BASE = "https://kansai.townnote.app"
 FU = {"大阪": "大阪府", "京都": "京都府", "兵庫": "兵庫県", "奈良": "奈良県", "滋賀": "滋賀県", "和歌山": "和歌山県"}
@@ -60,6 +61,10 @@ def iu(k, v):
     v = re.sub(r"(公式)(?:ページ|サイト)?(?:で確認|案内参照|の公式告知参照)$", r"公式ページで確かめてください", v)
     v = re.sub(r"^公式(?:ページ|サイト)?で確認(（[^）]*）)$", r"公式ページで確かめてください\1", v)
     v = re.sub(r"(変わ|違|異な|ちが)(る|う)(（[^）]*）)?$", lambda m: m[1] + ("ります" if m[2] == "る" else "います") + (m[3] or ""), v)   # 12/27「時期により変わるです」
+    m_ = re.search(r"る(（[^）]*）)?$", v)   # 12/27 「別に入園料が要るです」「料金だけで見られるです」→ ます の形に
+    if m_:
+        a, z = v[:m_.start()], m_[1] or ""
+        v = (a[:-1] + "します" if a.endswith("す") else a + "ます" if re.search(r"[えけせてねべめれきみじでげい]$", a) else a + "ります") + z
     owari = "" if re.search(r"(?:ます|です|ません|ください)(?:（[^）]*）)?$", v) else "です"
     if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
     atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
@@ -365,6 +370,11 @@ for sp in spots:
     # 12/26 終わりの日が決まっていない灯り（通天閣・明石海峡大橋など）に「11月2日に開かれます」と1日だけの催しのように書いていた
     if sp["st"] and "開催中" in stat and sp["st"] < TODAY and sp["en"] in ("", None, sp["st"]) and len(_ds) < 2 and not _mt:
         lead = lead.replace(f"、{jd(sp['st'])}に開かれます。", f"、{jd(sp['st'])}から続いています。"); when = f"{jd(sp['st'])}から"
+    # 12/28 夜 8:58：常設のチームラボ（長居）に「2/28まで・あと62日」と書き、期間限定に見えた → 常設と、時間が発表されている終わりの日を分ける
+    _jo = re.sub(r"\s+", "", nm) in JOUSETSU and "開催中" in stat
+    if _jo:
+        when, stat = f"常設（時間は{jd(sp['en'])}の分まで発表）", re.sub(r"・あと\d+日$", "", stat)
+        lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}にある常設の施設です。"
     if sp["free"]: lead += "入場は無料です（一部有料の所があります）。" if sp.get("part") else "入場は無料です。"
     mo = dict(MORE.get(sp["key"], {}))
     if pl_price and not sp["free"] and not mo.get("price"): mo["price"] = pl_price
@@ -445,7 +455,7 @@ for sp in spots:
         act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a>'
     # 11/27 夜の案・owner「新しいこともどんどん」：行く日を忘れない「カレンダーに入れる」（広告ではない・自動で保存はしない）。
     # 3日までの催しは開く日を、長い催しは終わる日を「きょうまで」の予定に。日付が公式で決まっている物だけ。
-    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY and not _mt:
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"]) and re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"]) and sp["en"] >= TODAY and not _mt and not _jo:
         _s, _e = datetime.date.fromisoformat(sp["st"]), datetime.date.fromisoformat(sp["en"])
         _short = (_e - _s).days <= 2
         _a, _b = ((max(_s, d0), _e) if _short else (_e, _e))
@@ -472,7 +482,9 @@ for sp in spots:
         if not (re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"] or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", o["st"] or "")): return False
         a1, a2 = sp["st"], sp["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", sp["en"] or "") else sp["st"]
         b1, b2 = o["st"], o["en"] if re.fullmatch(r"\d{4}-\d\d-\d\d", o["en"] or "") else o["st"]
-        return a1 <= b2 and b1 <= a2 and b2 >= TODAY
+        if not (a1 <= b2 and b1 <= a2 and b2 >= TODAY): return False
+        _k = lambda x: KAISAI.get(re.sub(r"\s+", "", x["name"]))
+        return max(a1, b1, TODAY) > min(a2, b2) or KY.tomo(_k(sp), _k(o), max(a1, b1, TODAY), min(a2, b2))
     ovl = [o for o in spots if o is not sp and o["pref"] == p and o["city"] == sp["city"] and _ov(o)]
     oh = ""
     if ovl:

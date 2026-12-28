@@ -1,13 +1,23 @@
 # YouTube ショート・TikTok の数（正本はドライブの表。yoru/shorts_sync.py が朝の回で写す・1本1行・いちばん新しい数）
-# 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL（表に数を書いた最後の日 2026-12-22）
+# 日（公開日）｜地域｜場所｜どこ｜再生｜いいね｜コメント｜保存｜URL（表に数を書いた最後の日 2026-12-27）
 
-2026-12-20｜関西｜太陽の塔｜TikTok｜76｜1｜1｜-｜https://www.tiktok.com/@townnote/video/7720959183574617351
-2026-12-20｜関東｜榛名湖 花火｜TikTok｜106｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7720959377133325576
-2026-12-19｜関西｜神戸メリケンクリスマス｜TikTok｜250｜13｜1｜-｜https://www.tiktok.com/@townnote/video/7720960320130272530
-2026-12-19｜関東｜お台場レインボー花火｜TikTok｜109｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7720960393052458258
-2026-12-17｜関西｜京都・亀岡 夢ナリエ｜YouTube｜6｜-｜-｜-｜https://www.youtube.com/shorts/JpV2TXcNYTY
+2026-12-27｜関西｜地上300mから見る、年末の夜景。大阪・あべのハ｜YouTube｜4｜-｜-｜-｜-
+2026-12-26｜関西｜毎時ちょうど、橋が虹色に。神戸・舞子の「明石海峡｜YouTube｜424｜-｜-｜-｜-
+2026-12-25｜関西｜きょうで最後。大阪・天王寺公園の「クリスマスマー｜YouTube｜560｜-｜-｜-｜-
+2026-12-24｜関西｜大阪・なんばのビルの上の森に、約100万球の光。｜YouTube｜375｜-｜-｜-｜-
+2026-12-24｜関西｜なんば光旅｜TikTok｜181｜1｜0｜-｜-
+2026-12-24｜関東｜東京スカイツリー｜TikTok｜673｜4｜0｜-｜-
+2026-12-23｜関西｜神戸の山の上に、高さ25mの光のツリー。布引ハー｜YouTube｜321｜-｜-｜-｜-
+2026-12-23｜関西｜布引ハーブ園｜TikTok｜97｜2｜0｜-｜-
+2026-12-23｜関東｜箱根ガラスの森｜TikTok｜132｜4｜0｜-｜-
+2026-12-20｜関西｜太陽の塔｜TikTok｜86｜1｜1｜-｜https://www.tiktok.com/@townnote/video/7720959183574617351
+2026-12-20｜関東｜榛名湖 花火｜TikTok｜129｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7720959377133325576
+2026-12-19｜関西｜神戸の港、今夜はドローンのあとに花火。「神戸メリ｜YouTube｜138｜-｜-｜-｜-
+2026-12-19｜関西｜神戸メリケンクリスマス｜TikTok｜340｜15｜1｜-｜https://www.tiktok.com/@townnote/video/7720960320130272530
+2026-12-19｜関東｜お台場レインボー花火｜TikTok｜112｜2｜0｜-｜https://www.tiktok.com/@townnote/video/7720960393052458258
+2026-12-17｜関西｜京都・亀岡 夢ナリエ｜YouTube｜26｜-｜-｜-｜https://www.youtube.com/shorts/JpV2TXcNYTY
 2026-12-17｜関西｜京都・亀岡 夢ナリエ｜TikTok｜114｜0｜0｜-｜https://www.tiktok.com/@townnote/video/7719883911647546631
-2026-12-17｜関東｜横浜赤レンガ倉庫 スケート｜TikTok｜375｜3｜0｜-｜https://www.tiktok.com/@townnote/video/7719884081009413384
+2026-12-17｜関東｜横浜赤レンガ倉庫 スケート｜TikTok｜858｜4｜0｜-｜https://www.tiktok.com/@townnote/video/7719884081009413384
 2026-12-16｜関西｜宇治 萬福寺｜TikTok｜62｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7719493942563114247
 2026-12-16｜関東｜行幸通り 金の並木｜TikTok｜65｜1｜0｜-｜https://www.tiktok.com/@townnote/video/7719494233916198162
 2026-12-15｜関西｜なばなの里｜YouTube｜9｜-｜-｜-｜https://www.youtube.com/shorts/DubTIoVQ1k8

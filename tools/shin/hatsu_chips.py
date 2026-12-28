@@ -20,8 +20,11 @@ def shuya(path):
     rs = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip()]
     rs = [r for r in rs if len(r) == 4 and not r[2].startswith("未発表")]
     if not rs: return ""
-    od = {"終夜運転あ": 0, "一": 1}
-    rs.sort(key=lambda r: 0 if r[2].startswith("終夜運転あり") else 1 if r[2].startswith("一部") else 2)
     e = html.escape
-    return "<br><b>大晦日の電車（各社の公式発表）</b>：" + "／".join(
-        f'<a href="{e(r[3])}" target="_blank" rel="noopener" data-k="初詣｜終夜運転 {e(r[0])}">{e(r[0])} {e(r[1])}</a> {e(r[2])}' for r in rs[:14])
+    # 12/27：会社が増えると1つの長い文になって読めないので、ある・一部・ない の3つに分ける
+    kumi = [("朝まで動く", []), ("一部だけ動く", []), ("朝まで動かない", [])]
+    for r in rs:
+        k = 0 if r[2].startswith("終夜運転あり") else 1 if r[2].startswith("一部") else 2
+        ato = re.sub(r"^(?:終夜運転あり|終夜運転なし|一部|なし)[。]?", "", r[2]).strip()
+        kumi[k][1].append(f'<a href="{e(r[3])}" target="_blank" rel="noopener" data-k="初詣｜終夜運転 {e(r[0])}">{e(r[0])}</a>（{e(r[1])}）{" " + e(ato) if ato else ""}')
+    return "<br><b>大晦日の夜の電車（各社の公式発表）</b>" + "".join(f"<br><b>{n}</b><br>" + "<br>".join(x) for n, x in kumi if x)

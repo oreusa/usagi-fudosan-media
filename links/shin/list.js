@@ -3,6 +3,7 @@
    こだわり＝おでかけと同じ写真の2列カード（写真の無い物は細い線の行）・いまから行けるは「いる場所から何分」で並ぶ。 */
 (function(){
 "use strict";
+var HS0=location.hash;   /* saveQ が URL を書き直すと # が消えるので、先に取っておく */
 /* 11/22 見本 ?sd=1（会議の今週の重点）：まちランキングの1本を読んだ後に、相談の入口を1つ */
 /* 11/22 owner「おけ」：長い順位表は10位まで見せて、11位から下はたたむ（相談の札が早く目に入るように） */
 function rkBody(t){var e=function(x){return x.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},o=[],h=[],k=-1;
@@ -201,6 +202,11 @@ sync();go(false);
 /* 12/9 印が画面の下にある時（開いた直後など）も「貼り付き」になり、上に戻すと一覧が跳ねていた → 印が上へ抜けた時だけ */new IntersectionObserver(function(e){$("#bar").classList.toggle("stuck",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe($("#sent"));
 
 /* 1件の板 */
+/* 12/27 駅の順位を読んだ後の次の1つ：同じ府県の、ほかの駅の順位を3本 */
+function rkNear(x){if(x.k!=="eki"||!/^\/ranking/.test(location.pathname))return "";
+  var L=IT.filter(function(y){return y!==x&&y.k==="eki"&&y.p===x.p&&y.id}).slice(0,3);
+  return L.length?'<div class="lks"><h3>'+esc(x.p)+'のほかの駅の順位</h3>'+L.map(function(y){return '<a href="/ranking?i='+esc(y.id)+'" data-rk="'+esc(y.i)+'" data-k="ランキング｜ほかの路線"><span><b>'+esc(y.t)+'</b></span><i>›</i></a>'}).join("")+'</div>':""}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-rk]");if(!a||e.metaKey||e.ctrlKey||!BYI[a.dataset.rk])return;e.preventDefault();openItem(BYI[a.dataset.rk])});
 function openItem(x,from){if(!x)return;var mq=encodeURIComponent(x.mq||((x.v||x.t)+" "+(x.a||x.p))),big="";
   if(x.big)big=x.big;else if(x.s&&x.e){big=x.st==="up"?"あと"+diff(TD,x.s)+"日で始まります":x.left===0?"きょうまで":"終わりまで あと"+x.left+"日"}
   var tot=x.s&&x.e?Math.max(1,diff(x.s,x.e)):0,pc=tot&&x.st==="now"?Math.max(0,Math.min(tot,diff(x.s,TD)))/tot:0;
@@ -211,16 +217,23 @@ function openItem(x,from){if(!x)return;var mq=encodeURIComponent(x.mq||((x.v||x.
    (x.rows&&x.rows.length?'<dl class="kv">'+x.rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>':"")+
    (x.ds?'<p class="ds">'+esc(x.ds)+'</p>':"")+(x.body?'<div class="bdy">'+(SD&&/^\/ranking/.test(location.pathname)?rkBody(x.body):esc(x.body))+'</div>':"")+
    (x.links&&x.links.length?'<div class="lks"><h3>'+esc(x.lh||"近くの宿")+'</h3>'+x.links.map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener sponsored"><span><b>'+esc(l[0])+'</b><small>'+esc(l[2]||"")+'</small></span>'+(l[3]?'<em>'+esc(l[3])+'</em>':"")+'<i>›</i></a>'}).join("")+(x.lnote?'<p class="cr">'+esc(x.lnote)+'</p>':"")+'</div>':"")+(SD&&/^\/ranking/.test(location.pathname)&&(x.k==="ie"||x.k==="hito"||/住宅地|地価|基準地|公示|人口|万円\/㎡/.test((x.t||"")+(x.body||"")))?(function(){var m=x.links&&x.links[0]&&/\/machi\/([\w-]+)/.exec(x.links[0][1]),nm=m?x.links[0][0]:"";return '<a class="sdc" href="/moushikomi?lite=1'+(m?'&machi='+m[1]:'')+'&want='+encodeURIComponent("査定してほしい")+'" data-k="相談へ｜まちランキング">'+'<small>'+(nm?esc(nm)+'などで、':'')+'家を売る・住み替えるなら</small><b>今の家がいくらか、無料で相談</b><em>名字だけ・約1分・売るか決めていなくても大丈夫</em><i aria-hidden="true">→</i></a>'})():"")+
-   '<div class="acts">'+(x.u?'<a class="pr" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.ub||"公式で確かめる")+'</a>':"")+(x.nomap?"":'<a href="https://www.google.com/maps/'+(PG.near&&x.ll?'dir/?api=1&origin='+S.o[1]+','+S.o[2]+'&destination='+x.ll[0]+','+x.ll[1]+'&travelmode=transit':'search/?api=1&query='+mq)+'" target="_blank" rel="noopener">'+(PG.near?"行き方":"地図で開く")+'</a>')+
+   rkNear(x)+'<div class="acts">'+(x.u?'<a class="pr" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.ub||"公式で確かめる")+'</a>':"")+(x.nomap?"":'<a href="https://www.google.com/maps/'+(PG.near&&x.ll?'dir/?api=1&origin='+S.o[1]+','+S.o[2]+'&destination='+x.ll[0]+','+x.ll[1]+'&travelmode=transit':'search/?api=1&query='+mq)+'" target="_blank" rel="noopener">'+(PG.near?"行き方":"地図で開く")+'</a>')+
    (x.o?'<a href="/o/'+x.o+'">くわしいページ</a>':x.sp?'<a href="'+esc(x.sp)+'">くわしいページ</a>':'<button data-share="1">送る</button>')+(PG.fav?'<button class="fv'+(FAV[x.id||x.t]?" on":"")+'" data-fav="1">'+S_.IC.star+'<span>'+(FAV[x.id||x.t]?"保存した":"保存")+'</span></button>':"")+'</div>'+
    (x.cr?'<p class="cr">写真：'+(x.cu?'<a href="'+esc(x.cu)+'" target="_blank" rel="noopener">'+esc(x.cr)+'</a>':esc(x.cr))+'</p>':"")+(x.src?'<p class="cr">出どころ：<a href="'+esc(x.src)+'" target="_blank" rel="noopener">公式の発表</a></p>':"")+'</div>',from,function(box){
      var f=$("[data-fav]",box);if(f)f.onclick=function(){var k=x.id||x.t;if(FAV[k])delete FAV[k];else FAV[k]=1;favSave();try{var _u=x.o?"/o/"+x.o:x.sp,_L=JSON.parse(localStorage.getItem("tn_saved")||"[]").filter(function(z){return z.u!==_u});if(FAV[k]&&_u)_L.push({u:_u,t:String(x.t).slice(0,60),k:x.sp&&/^\/kaiten\//.test(x.sp)?"k":"o",s:x.s||(x.id&&/^\d{8}/.test(x.id)?x.id.slice(0,4)+"-"+x.id.slice(4,6)+"-"+x.id.slice(6,8):""),e:x.e||(x.id&&/^\d{8}/.test(x.id)?x.id.slice(0,4)+"-"+x.id.slice(4,6)+"-"+x.id.slice(6,8):"")});localStorage.setItem("tn_saved",JSON.stringify(_L.slice(-80)))}catch(_e){}f.classList.toggle("on",!!FAV[k]);$("span",f).textContent=FAV[k]?"保存した":"保存";drawChips()}})}
 grid.addEventListener("click",function(e){var a=e.target.closest(".cd,.lr,.krw,.kcl a");if(!a||a.dataset.i==null||e.metaKey||e.ctrlKey)return;e.preventDefault();openItem(BYI[a.dataset.i],$(".im,.lim,.kth",a))});
 var k0=Q.get("i");if(k0){var x0=IT.filter(function(x){return x.id===k0})[0];if(x0)setTimeout(function(){openItem(x0)},300)}
+/* 12/27 投稿の「4位より下は」から来た人が、ランキングの頭に着いて探すしかなかった（SNS から53回・半分まで読んだのは3回）→ #r89 なら、その路線の順位を全部開いて出す */
+var RKN=PG.id==="ranking"||/^\/ranking/.test(location.pathname)?/^#r(\d+)$/.exec(HS0):null;
+if(RKN&&!k0){var xr=IT.filter(function(x){return (x.d||"").indexOf("No."+RKN[1]+"・")===0})[0];
+  if(xr)setTimeout(function(){openItem(xr);var d=$("#shc details.rkm");if(d)d.open=true},300)}
 S_.onNav(function(a){if(a==="top")scrollTo({top:0,behavior:"smooth"});else if(a==="list")scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"});else if(a==="geo"){var g=$("#geo2");if(g)g.click()}else if(a.indexOf("w=")===0){var b=$('#tab button[data-v="'+a.slice(2)+'"]');if(b)b.click();S_.navCur(a)}else if(a==="fav"){S.k="_fav";S.w="";S.n=24;sync();go(true);S_.navCur(a);scrollTo({top:$("#sent").getBoundingClientRect().top+scrollY,behavior:"smooth"})}});
 /* 11/22 見本 kn：開店閉店の絞り込みが3段→「種類」はたたんで、件数の横の「種類で絞る」で開く */
 /* 11/22 kn：いまから行けるの長い説明は1行にたたむ */
-if(document.documentElement.classList.contains("lk-kn")){var _ln=$(".lnote");if(_ln&&_ln.textContent.length>60){var _d=document.createElement("details");_d.className="lnd";_d.innerHTML='<summary>'+(PG.near?"かかる時間・開いている時間は目安です":"出かける前に読むこと")+'</summary>';var _p=document.createElement("p");_p.innerHTML=_ln.innerHTML;_d.appendChild(_p);_ln.replaceWith(_d)}}
+if(document.documentElement.classList.contains("lk-kn")){var _ln=$(".lnote");if(_ln&&_ln.textContent.length>60){var _mk=function(t,h){var d=document.createElement("details");d.className="lnd";d.innerHTML='<summary>'+t+'</summary>';var p=document.createElement("p");p.innerHTML=h;d.appendChild(p);return d},
+ /* 12/28 初詣：大晦日の夜の電車は「出かける前に読むこと」に入れると気づかれないので、別の行に出す */
+ _h=_ln.innerHTML.split("<br><b>大晦日の夜の電車（各社の公式発表）</b><br>"),_d=_mk(PG.near?"かかる時間・開いている時間は目安です":"出かける前に読むこと",_h[0]);_ln.replaceWith(_d);
+ if(_h[1])_d.before(_mk("大晦日の夜、朝まで動く電車・動かない電車",_h[1]))}}
 if((PG.tabs||PG.near)&&document.documentElement.classList.contains("lk-kn")&&$("#chips")){var _bar=$("#bar"),_cs=$("#cs");if(!S.k)_bar.classList.add("kf");
   if(_cs){var kb=document.createElement("button");kb.type="button";kb.className="kfb";kb.textContent="種類で絞る";_cs.parentNode.insertBefore(kb,_cs);
     kb.addEventListener("click",function(){_bar.classList.toggle("kf");kb.classList.toggle("on",!_bar.classList.contains("kf"))});kb.classList.toggle("on",!_bar.classList.contains("kf"))}}

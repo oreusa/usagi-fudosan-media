@@ -1,10 +1,10 @@
 # 開店の速報を機械で出す（12/13 基本スレッドの頼み・オーナー「なるべく頼む」：開店の1店ページが新しく出たら1時間以内に X・Threads へ）。
 # book.yml（毎時 11分・41分）で門と予約の前に動く。tools/kaiten/kansai.json の開店で、
-#   ・この2日に足された（added）・開店がきょう〜14日以内・1店ページ links/kaiten/<slug>.html がある
+#   ・この2日に足された（added）・開店がきょう〜14日以内・1店ページが本番で開く
 #   ・この7日の schedule/*.json に同じ店名が無い・まだ機械で出していない（state/sokuhou_auto.json）
 # を1本だけ選び、きょうの schedule/D.json に s1〜s6 の空いた番号で足す（文は kansai.json の公式の事実だけで組む）。
 # 1時間に1本・1日6本（s1〜s6・12/14 から3→6）・07:30〜21:30・ほかの X と Threads の枠の前後20分はあける（dasu.md ②）。
-# 選ぶ順：大きな施設・駅（モール・駅ビル・百貨店）→ 開店が近い順（基本スレッド：大きな店・14日以内が先）。
+# 選ぶ順：知られた名前の店（YUMEI）→ 大きな施設・駅 → 開店が近い順。知られた名前でない店は1日1本まで（12/27）。
 # 絵は tools/post_img/card.js（pop）で media/post/card-sokuhou-MMDD-N.jpg、URL は raw.githubusercontent（Pages を待たない）。
 # 使い方：python3 tools/book/sokuhou_auto.py [--need] [--dry] [--now 2026-12-13T10:00]
 import hashlib, json, os, re, subprocess, sys, tempfile
@@ -24,6 +24,15 @@ SOTO = re.compile(r"上海|北京|台北|台湾|香港|ソウル|韓国|シン�
 # 12/14 基本スレッド：買取の小さな新店（おたからや等）は速報にしない
 KAITORI = re.compile(r"おたからや|買取|大吉|なんぼや|ブランドオフ|銀蔵|エコリング|ゴールドプラザ")
 PREF = {"大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"}
+KEN = r"大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県"
+# 12/27 基本スレッド：関東の速報40本（12/10〜25）は X の真ん中33（ほかの投稿65）。みんなが知っている名前の店は約65、知られていない店は約28。
+# → 葬儀場・モデルハウス・貸し会議室などは出さない。知られている名前の店を先に選び、名前も大きな施設も無い店は1日1本まで
+YOWAI = re.compile(r"葬|セレモニー|斎場|霊園|墓|モデルハウス|モデル店|モデルルーム|展示場|分譲|エクラシア|ニュータウン|カンファレンス|会議室|脱毛|整体|整骨|接骨|クリニック|歯科|学習塾|リフォーム|塗替え|塗り替え|外壁")
+YUMEI = re.compile(r"ちいかわ|サンリオ|ポケモン|ガシャポン|ジブリ|どんぐり共和国|ディズニー|スヌーピー|ガンダム|ニンテンドー|任天堂|SQUARE ENIX|ジャンプ|アニメイト|チームラボ|POP MART|LABUBU|レゴ|"
+                   r"マクドナルド|ケンタッキー|バーガーキング|ウェンディーズ|モスバーガー|サブウェイ|スターバックス|スタバ|タリーズ|コメダ|ドトール|ゴンチャ|ミスタードーナツ|クリスピー|サーティワン|シャトレーゼ|成城石井|久世福|"
+                   r"松屋|すき家|吉野家|丸亀製麺|はなまる|餃子の王将|サイゼリヤ|ガスト|びっくりドンキー|鳥貴族|スシロー|くら寿司|はま寿司|杉玉|麺屋武蔵|一蘭|一風堂|魁力屋|しんぱち食堂|いきなりステーキ|ペッパーランチ|資さんうどん|かっぱ寿司|眼鏡市場|東横INN|"
+                   r"ユニクロ|GU |ジーユー|無印良品|ニトリ|しまむら|西松屋|ダイソー|セリア|スリーコインズ|3COINS|ドン・?キホーテ|ロフト|ハンズ|コストコ|イケア|IKEA|ワークマン|OWNDAYS|Zoff|JINS|"
+                   r"ロピア|オーケー|ヤマダストアー|業務スーパー|まいばすけっと|トライアル|ライフ |万代|ベルク|ヤオコー|カルディ|セカンドストリート|ハードオフ|ブックオフ|ココトク|タイトー|ラウンドワン")
 STATE = os.path.join(R, "state", "sokuhou_auto.json")
 
 
@@ -63,17 +72,24 @@ def hhmm(m):
 
 
 def area(pl):
-    """住所から X の頭の「市・町」を作る（例：豊中市本町1-13 → 豊中・本町）。施設名だけの時は施設名。"""
-    s = re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)\s*", "", pl or "")
-    m = re.match(r"(.+?市)(.+?区)?(.+?(町|丁目|通|条))?", s)
-    if not m or re.match(r".+?市役所", s):  # 「京都市役所…」を「京都・役所…」と切っていた（12/22）
+    """住所から X の頭の場所を作る（豊中市本町1-13 → 豊中・本町／大阪市北区天神橋4 → 大阪・北区／目黒区上目黒1 → 目黒区・上目黒）。施設名だけの時は施設名。
+    12/27：「目黒区・上」「新宿区・新宿三」「中央区（千葉市の）」と出ていた → 町名は数字の前まで・大きな市は市の名前も書く"""
+    s = (pl or "").strip()
+    k = re.search(KEN, s)
+    if k:
+        s = s[k.end():].strip()
+    m = re.match(r"([^\s・（(0-9０-９]{1,6}?市)(?!役所)([^\s・（(0-9０-９]{1,4}?区)?|([^\s・（(0-9０-９]{1,4}?区)", s)
+    if not m:
+        g = re.match(r"(?:[^\s・（(0-9０-９]{1,5}?郡)?([^\s・（(0-9０-９]{1,5}?[町村])", s)
+        if g:
+            return g.group(1)
         return (s.split()[0] if s.split() else "")[:14]
-    city = m.group(1)
-    if city in ("大阪市", "京都市", "神戸市", "堺市") and m.group(2):
-        city = m.group(2)
-    city = re.sub(r"市$", "", city) if not city.endswith("区") else city
-    town = re.sub(r"[0-9０-９\-－丁目]+.*$", "", (m.group(3) or ""))
-    return f"{city}・{town}" if town else city
+    if m.group(1) and m.group(2):
+        return f"{m.group(1)[:-1]}・{m.group(2)}"
+    city = m.group(1)[:-1] if m.group(1) else m.group(3)
+    t = re.match(r"[^\s・（(）)0-9０-９\-－−‐]*", s[m.end():]).group(0)
+    t = re.sub(r"^大?字|(?<=町)字.*$|[一二三四五六七八九十]*丁目?.*$", "", t)
+    return f"{city}・{t}" if 2 <= len(t) <= 6 else city
 
 
 def md(d):
@@ -81,9 +97,9 @@ def md(d):
     return f"{t.month}/{t.day}（{WD[t.weekday()]}）", f"{t.month}月{t.day}日（{WD[t.weekday()]}）"
 
 
-def recent_names(today):
+def recent_names(today, days=8):
     out = ""
-    for i in range(0, 8):
+    for i in range(0, days):
         d = (today - timedelta(days=i)).strftime("%Y-%m-%d")
         for r in load(os.path.join(R, "schedule", f"{d}.json"), []):
             out += (r.get("x_text") or "") + (r.get("threads_text") or "") + json.dumps(r.get("x_thread") or []) + json.dumps(r.get("threads_thread") or [])
@@ -94,11 +110,14 @@ def pick(now, rows, sent):
     today = now.date()
     items = load(os.path.join(R, "tools", "kaiten", "kansai.json"), {}).get("items", [])
     seen = recent_names(today)
+    seen_today = recent_names(today, 1)
     cands = []
+    # きょう機械で出した、知られた名前ではない店の数
+    hosoi = sum(1 for v in sent.values() if isinstance(v, dict) and v.get("day") == today.strftime("%Y-%m-%d") and not YUMEI.search((v.get("n") or "") + " "))
     for x in items:
         if x.get("k") != "open" or not x.get("n") or not x.get("u") or not x.get("d") or x.get("fuzzy"):
             continue
-        if KAITORI.search(x["n"]):
+        if KAITORI.search(x["n"]) or YOWAI.search(x["n"]):
             continue
         # 12/14 夜：調べた人が「新店に含めない」「改装再開」と書いた行・住所が「県」などの切れ端で始まる行は出さない（関東 まいばすけっと青葉台 が「県横浜」で出た）
         if re.search(r"含めない|改装再開|リニューアル再開|移転のみ|要確認", (x.get("pl") or "") + (x.get("pt") or "") + (x.get("note") or "")):
@@ -111,7 +130,7 @@ def pick(now, rows, sent):
             continue
         if re.search(r"店$", re.sub(r"[\s）)]+$", "", x["n"])) and x.get("shinki") != "新規":
             continue
-        if x.get("p") not in PREF or SOTO.search(x["n"] + (x.get("pl") or "")):
+        if x.get("p") not in PREF or SOTO.search(("" if YUMEI.search(x["n"] + " ") else x["n"]) + (x.get("pl") or "")):  # 名前に地名が入る有名な店（京都北白川 ラーメン魁力屋）は通す
             continue
         plc = re.sub(r"^(大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)\s*", "", x.get("pl") or "")
         if len(plc) < 6 or re.fullmatch(r".{1,5}[市町村区]", plc):
@@ -126,18 +145,26 @@ def pick(now, rows, sent):
         if not (0 <= (dd - today).days <= 14) or ((today - ad).days > 2 and not hot):
             continue
         s = slug(x)
-        if s in sent or not os.path.exists(os.path.join(R, "links", "kaiten", s + ".html")):
+        if s in sent:  # ページがあるかは下の live_page（本番）だけで見る。リポジトリの書き出しは古いことがある（12/27）
             continue
         # 12/19 投稿スレッド：関東で古いファイルが残っていて本番は404の店を速報にした（関西も同じ形）→ 本番の1店ページが開くか（200）で見る
         if not live_page(s):
             print(f"本番に1店ページが無いので出さない：/kaiten/{s}")
             continue
-        if "/kaiten/" + s in seen or x["n"] in seen or x["n"].split()[0] in seen:
+        if "/kaiten/" + s in seen or x["n"] in seen:
+            continue
+        # 同じ名前の別の店：ふつうは7日あける。知られたチェーン（ケンタッキー 〇〇店 など）は町がちがえば別の知らせなので、同じ日に2本出さないだけ（12/27：5店が出せずにいた）
+        head = x["n"].split()[0]
+        if head in (seen_today if YUMEI.search(x["n"] + " ") else seen):
             continue
         if SLOP.search(x["n"] + (x.get("pt") or "")):
             continue
+        # 強さ：3＝知られた名前で大きな施設・2＝知られた名前・1＝大きな施設か駅の店・0＝どちらでもない
         big = 1 if BIG.search(x["n"] + (x.get("pl") or "")) else 0
-        cands.append((-big, (dd - today).days, x["n"], x))
+        yumei = 1 if YUMEI.search(x["n"] + " ") else 0
+        if not yumei and hosoi >= 1:
+            continue
+        cands.append((-(2 * yumei + big), (dd - today).days, x["n"], x))
     cands.sort(key=lambda c: c[:3])
     return cands[0][3] if cands else None
 
@@ -172,7 +199,7 @@ def texts(x, n_slot, mmdd):
     pt = re.sub(r"\s+", " ", (x.get("pt") or "").strip()).replace("！", "。").replace("!", "。")
     pt = pt.split("。")[0].strip()
     pl, pt = totonoe(pl, pt)
-    if len(pt) > 40 or x["n"] in pt or "「" in pt:
+    if len(pt) > 40 or x["n"] in pt or "「" in pt or x["n"].split()[0] in pt or re.search(r"新しい(お)?店|新規出店$|新店$", pt):
         pt = ""  # 発表の題をそのまま使うと長い・店名の繰り返しになる → 書かない（事実は返信のリンク先にある）
     tm = (x.get("tm") or "").strip()
     raw = x["n"] + (x.get("pt") or "")

@@ -4,6 +4,7 @@
 形は関西の初詣ページ（links/hatsumode.html）の頭と下のバー・MENU・night.js を借りる。夜の色は night.js が作るので、ここでは書かない。
 中身は全部 HTML に書く（Google が読めるように）。「これから／開いた／閉まる」と府県の切り替えは、見る日の日付で JS が分ける。
 使い方: python3 tools/kaiten/build.py 2026-11-17"""
+import math
 import unicodedata
 import datetime, html, json, os, re, sys, urllib.parse
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
@@ -919,6 +920,32 @@ def shosai(n, d=""):
 
 
 
+_LL = None
+
+
+def machi_ll(p, pl2):
+    """住所の頭の市区町村の真ん中（緯度・経度）。土地のページの表 assets/towns.json から"""
+    global _LL
+    if _LL is None:
+        try: _LL = [(t["p"], t["n"], t["la"], t["lo"]) for t in json.load(open(os.path.join(ROOT, "links/assets/towns.json"), encoding="utf-8")) if t.get("la")]
+        except Exception: _LL = []
+    c = [t for t in _LL if t[0] == p and pl2 and pl2.startswith(t[1])]
+    return max(c, key=lambda t: len(t[1])) if c else None
+
+
+def chikai_mise(x, pool, plc, km=15):
+    """これから開くお店を、市区町村の真ん中どうしの近い順に（12/27：小平市の店の下に、赤坂や芝浦の店を並べていた）"""
+    a = machi_ll(x["p"], plc(x))
+    if not a: return "", []
+    out = []
+    for y in pool:
+        b = machi_ll(y["p"], plc(y)) if y is not x and y.get("k") != "close" and y["d"] >= TODAY.isoformat() and y["n"] != x["n"] else None
+        if not b: continue
+        r = math.hypot((a[2] - b[2]) * 111, (a[3] - b[3]) * 91)
+        if r <= km: out.append((round(r / 3), y["d"], y["n"], y))
+    return a[1], [t[3] for t in sorted(out, key=lambda t: t[:3])]
+
+
 def quick_next(x, near):
     try:
         _bl, sb, _c, sc = same_time(x, SP)
@@ -928,6 +955,10 @@ def quick_next(x, near):
     pick = [y for y in (sb + sc) if id(y) in ok and y["d"] >= TODAY.isoformat()][:3]
     # 12/22 夜：同じ市・区というだけで「近く」と呼び、府県の遠い店も足していた → 同じ建物か、市・区の名前で言う。市・区の店がある時は府県の店を混ぜない
     hd = "同じ建物で新しく開くお店" if pick and all(any(y is z for z in sb) for y in pick) else f'{(_c if pick else "") or x["p"]}で新しく開くお店'
+    if len(pick) < 3 and "同じ建物" not in hd:
+        _cn, _cm = chikai_mise(x, SP, lambda y: _plc(y)[0])
+        _cm = [y for y in _cm if y not in pick][:3 - len(pick)]
+        if _cm: pick += _cm; hd = f"{_cn}と近くの街で新しく開くお店"
     if pick: near = []
     for c, y in (near or []):
         if len(pick) >= 3: break

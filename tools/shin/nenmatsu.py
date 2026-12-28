@@ -1,10 +1,18 @@
 """11/27 年末年始の2枚（/hatsuuri 初売り・福袋、/nenmatsu ごみ・役所）。関西 tools/shin/lists.py・関東 scripts/shin_kanto_lists.py から同じ形で呼ぶ。
 元のデータは夜が公式から集めた行（関西 tools/nenmatsu/*.tsv・関東 data/nenmatsu/*.tsv。もとは project-files kanri/nenmatsu）。
 「未確認」「不明」「未照合」「要確認」の区切りは書かず、全部消えた欄は「公式で確認」（カードの公式リンクへ）。"""
-import datetime, hashlib, os, re
+import datetime, hashlib, os, re, runpy
 
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
+
+
+def yoru_densha(tpath):
+    """大晦日の夜の電車（初詣の一覧と同じ表）。list.js が「朝まで動く電車・動かない電車」の行に分けて出す"""
+    f = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hatsu_chips.py"))["shuya"]
+    return f(os.path.join(os.path.dirname(tpath), "../hatsumode/shuya.tsv"))
+
+
 def mclean(v):
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[\U0001F000-\U0001FAFF\ufe0f\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)   # 12/12 絵文字（📢）は落とす
     if isinstance(v, str) and not v.startswith("http"): v = re.sub(r"[（(][^）)]{0,30}(?:公式追補|追補|夜の|月の|確認済|照合)[^）)]{0,30}[）)]", "", v)   # 12/15 夜の書き手メモのかっこ（「そごう千葉店（全館営業の公式追補）」）は落とす
@@ -278,7 +286,9 @@ def gomi(path, region):
         # 12/6 見た目の総点検：一覧の行が「年末年始 大阪」「年末年始・大阪府」と同じ事を2回 → 下の行は役所の休み（短い時）にして中身を1つ増やす
         _y = clean(yaku)
         if _y and _y != "公式で確認" and len(_y) <= 18: its[-1]["d"] = "役所の休み " + _y
-        its[-1]["hk"] = ("ごみ " + clean(sh)) if clean(sh) != "公式で確認" else ("役所の休み " + clean(yaku))
+        # 12/28 中身は証明書や持ち込みの休みなのに、一覧の行だけ「役所の休み 公式で確認」と出ていた → 分かっている欄を出す
+        _wa = next(((k_, v_) for k_, v_ in its[-1]["rows"] if v_ != "公式で確認"), None)
+        its[-1]["hk"] = ("ごみ " + clean(sh)) if clean(sh) != "公式で確認" else f"{_wa[0]} {_wa[1]}" if _wa else "公式で確認"
     return its
 
 
@@ -456,7 +466,7 @@ def pages2(region, site, cpath, tpath):
                     f"{region}の除夜の鐘と年越しカウントダウン{len(t)}か所の、大晦日の時間・つける人数や料金を、各寺社・主催の公式ページからまとめました。",
                     {"h1": f"{region}の除夜の鐘・年越し", "sub": f"2026-2027・大晦日・{len(t)}か所", "dl": f"2026年の案内が出た所 <b>{n26}</b>か所",
                      "K": {"toshi": ["年越し", "#3B4B7A"]}, "cnt": "か所", "unit": "年越し", "view": "list",
-                     "note": "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。"}, t))
+                     "note": "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。" + yoru_densha(tpath)}, t))
     k = kawaru(os.path.join(os.path.dirname(tpath), "kawaru.tsv"), region)
     if len(k) >= 5:
         out.append(("kawaru", "/kawaru", f"{region}の道と電車・バスが変わる日 2026-2027｜新しい改札・乗り場の変更・路線の廃止・通行止め（{len(k)}件）｜{site}",
@@ -476,21 +486,31 @@ def pages2(region, site, cpath, tpath):
 # 12/17 PC の目視「初売り 横浜 何時から」に答える上位ページが無い → 一覧の上に「街ごと・初売りの日と時間（早い順）」の表。よそに無い、うちだけの表
 _MACHI = {"関西": ["梅田", "なんば", "難波", "心斎橋", "天王寺", "あべの", "京橋", "京都", "神戸", "三宮", "西宮", "堺", "奈良", "和歌山", "大津", "草津", "枚方", "高槻"],
           "関東": ["横浜", "新宿", "池袋", "渋谷", "銀座", "日本橋", "上野", "立川", "吉祥寺", "町田", "川崎", "大宮", "浦和", "千葉", "船橋", "柏", "藤沢", "所沢"]}
+# 初売りで行く人が多い店（名前の最初の言葉で見る。「叙々苑 大丸心斎橋店」のような館の中の1店は入らない）
+_OOKII = re.compile(r"百貨店|高島屋|阪急うめだ|阪急スクエア|^阪神|^大丸|三越|伊勢丹|松坂屋|松屋銀座|近鉄本店|そごう|^西武|東急|マルイ|モディ|パルコ|ルクア|ロフト|ハンズ|"
+                    r"ヨドバシ|ビックカメラ|イオンモール|ららぽーと|プレミアム・アウトレット|三井アウトレット|アトレ|アリオ|グランフロント|ソラマチ|サンシャインシティ|ダイバーシティ|グランベリーパーク|ランドマークプラザ|表参道ヒルズ|^GINZA|アクアシティ|ミオ$")
+
+
+def _ookii(n):
+    return bool(_OOKII.search(n.split()[0])) and not re.search(r"\sB?\d+F?\s", n)
+
+
 def hatsu_table(h, region):
     import html as _h
     rows = {}
     for it in h:
         hk = it.get("hk", "").split("　")[0]
         m = re.match(r"(?:初売り|年始営業) (\d{1,2})/(\d{1,2})", hk); tmm = re.search(r"\d{1,2}:\d\d", hk)
-        if not m: continue
-        mc = next((k for k in _MACHI.get(region, []) if k in it["t"]), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
+        gan = re.match(r"元日 (?:.*?\s)?(\d{1,2}):\d\d", hk) if not m and _ookii(it["t"]) else None  # 12/27：初売りの欄が無くても、元日の開店時刻が公式にある大きな店（ビックカメラ・アウトレットなど）は入れる
+        if not m and not gan: continue
+        mc = next((k for k in _MACHI.get(region, []) if k in it["t"].replace("泉大津", "").replace("下藤沢", "")), None)  # 店名の中の街の名前だけ（都府県名の「千葉」「京都」で拾わない）
         if not mc or not tmm: continue  # 「時刻が分かる店だけ」の表なので、時刻の無い館は入れない
         mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
-        rows.setdefault(mc, []).append((int(m.group(1)), int(m.group(2)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
-    rows = {k: sorted(v)[:6] for k, v in rows.items() if v}
+        rows.setdefault(mc, []).append((*((int(m.group(1)), int(m.group(2))) if m else (1, 1)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
+    rows = {k: sorted(sorted(v, key=lambda r: (not _ookii(r[3]), r))[:6]) for k, v in rows.items() if v}  # 6つに入れるのは百貨店や大きな店から
     if not rows: return ""
     o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
-    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売りの日と開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
+    o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売り（年明けに初めて開く日）の開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
     for mc in [k for k in _MACHI[region] if k in rows]:
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
         for mo, d, tm, n, i in rows[mc]:

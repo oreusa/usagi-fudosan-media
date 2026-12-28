@@ -89,6 +89,19 @@ def hyou_cl(r, today, st, en, hi=21):
         if a.isoformat() >= (st or "") and hyou(r, a) is False: o.append("-" + a.isoformat())
         a += datetime.timedelta(days=1)
     return o
+def tomo(r1, r2, a, b):
+    """12/27 「同じ時期のおでかけ」に、その日は両方とも閉まっている館が出ていた（1/3・1/4 の缶バッジの横に、1/4 まで休館の科学館）
+    → a〜b のうち、開催日の表でどちらも休みでない日が1日でもあれば True。長く重なる物は調べなくても True"""
+    a, b = _d(a), _d(b)
+    if (b - a).days > 31: return True
+    return any(hyou(r1, d) is not False and hyou(r2, d) is not False for d in (a + datetime.timedelta(days=i) for i in range((b - a).days + 1)))
+
+
+def betsu(price):
+    """12/27 「参加無料（入館料は別）」の催しに「無料」の札が付き、無料だけの一覧にも出ていた → 入るのにお金が要る催しなら True"""
+    return bool(re.match(r"(?:参加)?無料", price or "") and re.search(r"入館料|入園料|入城料|入場料|観覧料|入山料", price))
+
+
 def yasumi_bun(r, today, st, en):
     """12/23 休みの日を表に持っているのに1件ページに書いていなかった（46枚。テート美術館 ターナー展の年末の休みなど）→「月曜（1/11は開く）、12/28〜1/4」の1行にする。
     開く日の方が少ない催し・これからの休みが無い催しは ""。"""
