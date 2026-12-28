@@ -166,6 +166,24 @@
  },
  {
   "date": "2026-12-28",
+  "slot": "s1",
+  "time": "16:00",
+  "type": "dekiru",
+  "threads_text": "姫路市別所町別所2-66に、「ケンタッキーフライドチキン イオンタウン姫路別所店」が12月29日（火）にオープンします。\n時間は10:00〜21:00です。\n開いたら、何を頼んでみたいですか？",
+  "threads_thread": [
+   "ケンタッキーフライドチキン イオンタウン姫路別所店（兵庫県姫路市別所町別所2-66）\n場所と時間は\nhttps://kansai.townnote.app/kaiten/20261229-31aa3a?f=th-dekiru-1228s1"
+  ],
+  "x_text": "姫路・別所町別所に「ケンタッキーフライドチキン イオンタウン姫路別所店」が12/29（火）オープン\n10:00〜21:00\n開いたら、何を頼んでみたいですか？\n#姫路",
+  "x_thread": [
+   "ケンタッキーフライドチキン イオンタウン姫路別所店のお知らせです（12/28時点）\nhttps://japan.kfc.co.jp/news_release/8211\n\n場所・日にち・時間は：https://kansai.townnote.app/kaiten/20261229-31aa3a?f=x-sokuhou-1228s1"
+  ],
+  "threads_topic": "兵庫",
+  "image_url": "https://raw.githubusercontent.com/oreusa/usagi-fudosan-media/main/media/post/card-sokuhou-1228-1.jpg",
+  "image_alt": "姫路市別所町別所2-66に、「ケンタッキーフライドチキン イオンタウン姫路別所店」が12月29日（火）にオープンします",
+  "booked": ""
+ },
+ {
+  "date": "2026-12-28",
   "slot": "n6",
   "time": "18:00",
   "type": "dekiru",
