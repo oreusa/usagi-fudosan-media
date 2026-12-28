@@ -8,7 +8,7 @@
   Buffer に YouTube の枠があれば、まだなら予約する。時刻を過ぎていたら 30分後（22時まで）に出す。
   記録 state/yt/D.json。枠が無い・失敗は「!! YouTube」で出す（毎時の回が拾う）。
 """
-import json, os, sys, urllib.request
+import json, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,9 +47,20 @@ def title_of(rec):
     for ln in rec.get("caption", "").splitlines():
         ln = ln.strip()
         if ln and "http" not in ln and "→" not in ln:
-            t = ln.split("。")[0]
-            return t[:100]
+            t, _, rest = ln.partition("。")
+            basho = basho_of(rest)
+            return (f"{t}｜{basho}" if basho and basho not in t else t)[:100]
     return "おでかけ"
+
+
+def basho_of(bun):
+    """1行目の2つ目の文から「場所 名前」を取る（大阪・住吉区の「住吉大社」→ 大阪・住吉区 住吉大社）。
+    12/28：題が「押すと、光が鳴る森」だけで、YouTube で場所の名前を探す人に見つからなかった。"""
+    m = re.search(r"^(.*?)「([^」]+)」", bun.split("。")[0])
+    if not m:
+        return ""
+    mae = re.sub(r"(の|で|が|、)+$", "", m.group(1).strip())
+    return f"{mae} {m.group(2)}".strip() if len(mae) <= 24 else m.group(2)
 
 
 def desc_of(rec, area):
@@ -74,7 +85,9 @@ def yoyaku_ji(d, area, rec, done, now):
         due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
         if due.strftime("%Y-%m-%d") != d or due.hour >= 22:
             return None
-    if due > now + timedelta(minutes=CFG.get("lead_min", 900)):
+    # 関東（夜）は昼すぎに予約する。12/29：Buffer の30日の回数が昼に戻るまで、朝の投稿の分を使わない
+    lead = 420 if area == "kanto" else CFG.get("lead_min", 900)
+    if due > now + timedelta(minutes=lead):
         return None
     return due
 
@@ -107,6 +120,7 @@ def main():
         have = [x["node"] for x in (book.gql(YT_POSTS, {"o": CFG["organizationId"], "ch": [ch], "s": z(s0),
                                                          "e": z(s0 + timedelta(days=1))})["posts"]["edges"] or [])]
         # 12/15 月：関東 19:30 の枠が 12/14・12/15 とも Buffer「1日の投稿の上限」でエラー（朝の関西は公開）＝今は1日1本。
+        # 12/28：2週間たったので 12/29 から2本をもう一度試す（config の yt_daily 2。関東がエラーなら 1 に戻す）。
         # 上限は config の yt_daily（既定1）。1本の日は関西と関東を1日おき（奇数日＝関東を先）。エラーの予約は毎時の回に「!!」で出す。
         for x in have:
             if x.get("status") == "error":
