@@ -1,2 +1,0 @@
-2026-12-29 tools/hatsumode/build.py
-2026-12-29 tools/kaitai/to_life.py（関東の /kaitai）
