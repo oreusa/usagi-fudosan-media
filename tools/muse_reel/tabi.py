@@ -29,6 +29,8 @@ for vi, (a, b, cap) in enumerate(C['g']):
     voices.append((f, t + lead)); cuts += [(a, mid - t), (b, end - mid)]
     if cap: caps.append((t, end, cap))
     t = end
+TG = mid  # 案内は最後のカットの頭から（約4.6秒・読み切れる長さ）
+caps[-1] = (caps[-1][0], TG, caps[-1][2])
 T0 = t; T = T0 + ED; NF = round(T * FPS)
 if T > dur(bw) - 0.1: sys.exit(f'曲（{dur(bw):.1f}秒）より長い {T:.1f}')
 cuts[-1] = (cuts[-1][0], cuts[-1][1] + ED)  # 案内は最後のカットの続き
@@ -51,7 +53,7 @@ def wid(s, f, tr): return sum(f.getlength(c) + tr for c in s) - tr
 def line(d, x, yy, s, f, tr=0):
     for c in s: d.text((x, yy), c, font=f, fill=WHITE); x += f.getlength(c) + tr
     return x
-def fitc(d, yy, s, size, tr, w=300, mx=940):
+def fitc(d, yy, s, size, tr, w=350, mx=940):
     while wid(s, F(size, w), tr) > mx: size -= 2
     line(d, (1080 - wid(s, F(size, w), tr)) / 2, yy, s, F(size, w), tr)
 def soft(im, r1=16, a1=1.0, r2=4, a2=0.55):  # 字のうしろだけ、やわらかい影
@@ -71,8 +73,8 @@ def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」�
         x = line(d, 345, 570, str(n), F(190, 250), 14); d.text((x + 6, 628), '秒', font=F(124), fill=WHITE)
         line(d, 600, 806, 'の旅', F(118), 16)
         fitc(d, 1100, C['place'][0], 62, 12, 400)
-        fitc(d, 1200, C['place'][1], 34, 4, 400)
-    return layer(fn, (420, 1300, 105))
+        fitc(d, 1200, C['place'][1], 38, 3, 500)
+    return layer(fn, (400, 1400, 125))
 def count(v):  # まん中に小さく、残りの秒
     im = Image.new('RGBA', (420, 160)); d = ImageDraw.Draw(im); a, b = f'{v:.1f}'.split('.')
     f = F(84, 400); x0 = 210 - wid(a, f, 10) / 2; x = line(d, x0, 18, a, f, 10); d.text((x - 2, 78), '.' + b, font=F(36, 500), fill=WHITE)
@@ -80,13 +82,25 @@ def count(v):  # まん中に小さく、残りの秒
 def fade(im, a):
     if a >= 0.999: return im
     o = im.copy(); o.putalpha(im.split()[3].point(lambda v: int(v * a))); return o
-capL = [(a, b, layer(lambda d, s=s: fitc(d, 1270, s, 78, 8), (1120, 1520, 120))) for a, b, s in caps]
+capL = [(a, b, layer(lambda d, s=s: fitc(d, 1270, s, 78, 8, 400), (1120, 1520, 120))) for a, b, s in caps]
 def gfn(d):
     fitc(d, 800, C['guide'][0], 72, 8)
     for k, s in enumerate(C['guide'][1:]): fitc(d, 940 + k * 88, s, 52, 4, 400)
     fitc(d, 1270, '何秒の景色が好き？', 52, 8, 400)
 guide = layer(gfn, (560, 1560, 165))
 HK = min(caps[0][0], 2.9)  # 題は最大2.9秒（はじめから出ている）
+# 残り秒数は「ちょいちょい」（12/28 21:08 owner「ずっと出てると気になる・ちょいちょい・カウント最後まで」）
+#   ＝群ごとに1回、2カット目の頭に1.1秒だけ。最後の案内では 4→0 まで続けて出す。
+starts = [0.0]
+for _, dd in cuts[:-1]: starts.append(starts[-1] + dd)
+def calm_y(k):  # 数字のうしろが一番静かな高さ（屋根・鳥居・灯りに重ねない）
+    f = f'{W}/y{k}.png'; sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', '0.5', '-i', f'{W}/c{k:02d}.mp4', '-frames:v', '1', '-vf', 'scale=270:480', f], check=True)
+    g = np.asarray(Image.open(f).convert('L'), float); best = None
+    for yy in range(420, 1000, 20):
+        q = g[(yy + 10) // 4:(yy + 130) // 4, 95:175]; sc = q.std() + max(0, q.mean() - 120) * 0.5 + abs(yy - 800) * 0.012
+        if best is None or sc < best[0]: best = (sc, yy)
+    return best[1]
+SHOW = [(starts[k], min(starts[k] + 1.1, starts[k] + cuts[k][1]), calm_y(k)) for k in range(3, len(cuts) - 2, 2)]
 tc = {}
 def frame(i):
     tt = i / FPS; im = Image.new('RGBA', (1080, 1920)); left = T - tt
@@ -94,18 +108,19 @@ def frame(i):
         n = math.ceil(left - 1e-6)
         if n not in tc: tc[n] = title(n)
         im = fade(tc[n], min(1, (HK - tt) / 0.4)).copy()
-    elif tt < T0:
-        im.alpha_composite(fade(count(left), 0.9 * min(1, (tt - HK) / 0.3)), (330, 850))
+    for a, b, yy in SHOW:
+        if a <= tt < b: im.alpha_composite(fade(count(left), max(0, min(1, (tt - a) / 0.15 + 0.2, (b - tt) / 0.3))), (330, yy))
     for a, b, L in capL:
         if a <= tt < b: im.alpha_composite(fade(L, min(1, (tt - a) / 0.2 + 0.2, (b - tt) / 0.12 + 0.1)))
-    if tt >= T0: im.alpha_composite(fade(guide, min(1, (tt - T0) / 0.3 + 0.1)))
+    if tt >= TG:
+        q = min(1, (tt - TG) / 0.3 + 0.1); im.alpha_composite(fade(guide, q)); im.alpha_composite(fade(count(left), q), (330, C.get('gy', 600)))
     return im
 if __name__ == '__main__':
     IN = []; FC = '[0:v][1:v]overlay=0:0:format=auto[v];'; lab = ''
     for k, (f, a) in enumerate(voices):
         ms = int(a * 1000); IN += ['-i', f]; FC += f'[{k+3}:a]aresample=48000,adelay={ms}|{ms},apad[v{k}];'; lab += f'[v{k}]'
-    VB = os.environ.get('VB', '0.15')
-    FC += f'{lab}amix=inputs={len(voices)}:normalize=0[vo];[2:a]aresample=48000,volume={VB},afade=t=out:st={T-0.9:.2f}:d=0.9,apad[b];[b][vo]amix=inputs=2:normalize=0,atrim=0:{T:.3f},loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
+    VB = os.environ.get('VB', '0.15')  # 声と同じ高さ（400〜2800Hz あたり）だけ曲を 5dB 引く＝声に被らない。大きさは終わりまで同じ（声で下げない）
+    FC += f'{lab}amix=inputs={len(voices)}:normalize=0[vo];[2:a]aresample=48000,equalizer=f=1100:t=o:w=2.6:g=-5,volume={VB},afade=t=out:st={T-0.9:.2f}:d=0.9,apad[b];[b][vo]amix=inputs=2:normalize=0,atrim=0:{T:.3f},loudnorm=I=-14:TP=-1.5,aresample=48000[a]'
     p = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{W}/l.txt', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', BGM, *IN,
                   '-filter_complex', FC, '-map', '[v]', '-map', '[a]', '-frames:v', str(NF), '-t', f'{T:.3f}', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p',
                   '-maxrate', '12M', '-bufsize', '24M', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
