@@ -57,37 +57,51 @@ def grad(y0, y1, amax):  # 字のうしろだけ薄く暗く（上下ともな�
         t = (y - y0) / max(1, y1 - y0); col.putpixel((0, y), int(amax * math.sin(math.pi * t) ** 1.6))
     g.putalpha(col.resize((W, H))); return g
 
-def hook(lines, sub, kicker, path):
-    t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-    y = 250
-    if kicker:
-        k = kicker.upper(); fz = 34; tw = width(k, fz, ZM, 9)
-        draw_line(d, (W - tw) / 2, y, k, fz, ZM, GOLD, 9); y += 74
-    for s in lines:
-        fz = fit(s, 150, ZK, 960, 2); tw = width(s, fz, ZK, 2)
-        draw_line(d, (W - tw) / 2, y, s, fz, ZK, (255, 255, 255, 255), 2); y += int(fz * 1.22)
-    if sub:
-        y += 18; d.line([((W - 90) / 2, y), ((W + 90) / 2, y)], fill=GOLD, width=3); y += 30
-        fz = fit(sub, 56, ZB, 940, 3); tw = width(sub, fz, ZB, 3)
-        draw_line(d, (W - tw) / 2, y, sub, fz, ZB, (255, 255, 255, 245), 3)
-    out = grad(0, 1, 0); top = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    col = Image.new('L', (1, H), 0)
-    for yy in range(0, 900): col.putpixel((0, yy), int(95 * (1 - yy / 900) ** 1.3))
-    top.putalpha(col.resize((W, H)))
-    top.alpha_composite(soft(t, 20, 170)); top.save(path)
+LX = 84  # 左そろえ（雑誌の見出しの形）
 
-def cap(s, path):
+def lgrad(amax, y0, y1):  # 左下から薄く暗く（字の側だけ）
+    import math
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); col = Image.new('L', (1, H), 0)
+    for y in range(max(0, y0), min(H, y1)):
+        t = (y - y0) / max(1, y1 - y0); col.putpixel((0, y), int(amax * math.sin(math.pi * t) ** 1.5))
+    row = Image.new('L', (W, 1)); [row.putpixel((x, 0), int(255 * max(0.35, 1 - x / W * 0.9))) for x in range(W)]
+    m = Image.composite(col.resize((W, H)), Image.new('L', (W, H), 0), row.resize((W, H)))
+    from PIL import ImageChops
+    g.putalpha(ImageChops.multiply(col.resize((W, H)), row.resize((W, H)))); return g
+
+def hook(lines, sub, kicker, path, idx=None):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-    fz = fit(s, 84, ZB, 940, 3); tw = width(s, fz, ZB, 3)
-    draw_line(d, (W - tw) / 2, 1290, s, fz, ZB, (255, 255, 255, 255), 3)
-    g = grad(1020, 1640, 125); g.alpha_composite(soft(t, 14, 170)); g.save(path)
+    y = 230
+    if kicker:
+        k = kicker.upper(); fz = 30
+        d.line([(LX, y + 18), (LX + 46, y + 18)], fill=GOLD, width=3)
+        draw_line(d, LX + 64, y, k, fz, ZM, GOLD, 8); y += 70
+    for s in lines:
+        fz = fit(s, 146, ZK, W - LX - 60, 1)
+        draw_line(d, LX - 6, y, s, fz, ZK, (255, 255, 255, 255), 1); y += int(fz * 1.18)
+    if sub:
+        y += 14; fz = fit(sub, 52, ZB, W - LX - 60, 4)
+        d.rectangle([(LX, y + 6), (LX + 6, y + fz + 4)], fill=GOLD)
+        draw_line(d, LX + 26, y, sub, fz, ZB, (255, 255, 255, 245), 4)
+    top = lgrad(120, -700, 1150); top.alpha_composite(soft(t, 22, 170)); top.save(path)
+
+def cap(s, path, idx=None):
+    t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
+    y = 1250
+    if idx:
+        draw_line(d, LX, y, idx, 30, ZM, GOLD, 6); d.line([(LX + 70, y + 18), (LX + 150, y + 18)], fill=GOLD, width=2); y += 58
+    fz = fit(s, 80, ZB, W - LX - 60, 3)
+    draw_line(d, LX, y, s, fz, ZB, (255, 255, 255, 255), 3)
+    g = lgrad(135, 1000, 1640); g.alpha_composite(soft(t, 14, 175)); g.save(path)
 
 def guide(top_s, L, path):
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-    fz = fit(top_s, 64, ZK, 940, 2); tw = width(top_s, fz, ZK, 2)
-    draw_line(d, (W - tw) / 2, 1030, top_s, fz, ZK, (255, 255, 255, 255), 2)
-    d.line([((W - 120) / 2, 1130), ((W + 120) / 2, 1130)], fill=GOLD, width=3)
-    for k, s in enumerate(L):
-        fz = fit(s, 54, ZM, 940, 2); tw = width(s, fz, ZM, 2)
-        draw_line(d, (W - tw) / 2, 1168 + k * 92, s, fz, ZM, (255, 255, 255, 250), 2)
-    g = grad(760, 1720, 180); g.alpha_composite(soft(t, 14, 170)); g.save(path)
+    y = 1000
+    draw_line(d, LX, y, 'INFORMATION', 28, ZM, GOLD, 8); y += 56
+    fz = fit(top_s, 64, ZK, W - LX - 60, 2)
+    draw_line(d, LX, y, top_s, fz, ZK, (255, 255, 255, 255), 2); y += fz + 34
+    for s in L:
+        d.ellipse([(LX + 2, y + 22), (LX + 12, y + 32)], fill=GOLD)
+        fz = fit(s, 50, ZM, W - LX - 90, 2)
+        draw_line(d, LX + 34, y, s, fz, ZM, (255, 255, 255, 250), 2); y += 84
+    g = lgrad(205, 720, 1760); g.alpha_composite(soft(t, 14, 175)); g.save(path)

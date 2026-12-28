@@ -63,12 +63,12 @@ KICK = {'oc': 'OSAKA · ILLUMINATION', 'yr': 'TOKYO · ILLUMINATION'}[r]
 ji.hook(HOOK[:2], HOOK[2], KICK, f'{W}/hook.png')
 g0end = min(gstart[1], 2.5)  # kata 7番：つかみは2.5秒で消す
 # 字幕の帯（下1/3・群のあいだ出しっぱなし）。インスタの下の文字に重ならない高さ（y 1250〜1420）
-def capimg(j, path):  # 黒い帯・ふちはやめた（ji.cap＝やわらかい影＋なめらかな暗がり）
-    ji.cap(j, path)
+def capimg(j, path, idx=None):  # 黒い帯・ふちはやめた（ji.cap＝左そろえ・やわらかい影・番号）
+    ji.cap(j, path, idx)
 gcap = {}
 for c in cuts:
     if c['j']: gcap[c['g']] = c['j']
-for gi, j in gcap.items(): capimg(j, f'{W}/cap{gi}.png')
+for k, (gi, j) in enumerate(gcap.items()): capimg(j, f'{W}/cap{gi}.png', f'{k+1:02d}')
 segs = []; JOB = []
 # 12/21 owner「不自然」→ 0.8倍のゆっくりをやめ、閃の 24fps のまま等速で（仕上がりも 24fps）。30 へ変えると混ぜ・補間は5コマ周期の跳ね、0.8倍はふわふわ
 VF = 'settb=1/24,setpts=N,fps=24,scale=1080:1920:flags=lanczos,eq=gamma=1.04:saturation=0.92,unsharp=5:5:0.4,noise=alls=5:allf=t+u'  # 12/23 彩度0.92＋薄い粒子（AI の濃い色を写真の質感に）
