@@ -1,18 +1,20 @@
-# 2026-12-29 07:12 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/hatsumode https://kansai.townnote.app/fudosan-list https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/hatsumode
+# 2026-12-29 21:05 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/hatsumode https://kansai.townnote.app/fudosan-list https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/hatsumode
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付バーと下のリスト（1/1）｜日付バーでは1/1が「1店」となっているが、下のリストでは「1/1（金） 1店」ではなく「2店」と表示されていて食い違っている｜どちらかの店舗数を正しい数字に統一する
-？ 目（関西）https://kansai.townnote.app/kaiten y0｜話題の初出店（資さんうどん 大津瀬田店）｜「滋賀初出店」のラベルが店名ロゴの文字に重なって隠れている｜ラベルがロゴと重ならないよう配置を離す
-？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付バー（29日〜4日）｜背景の木のイラストと日付の文字が重なっており、特に「土 2」「日 3」は文字色が薄くて読みにくい｜文字の背景を不透明にするか文字色を濃くして読みやすくする
-？ 目（関西）https://kansai.townnote.app/kaiten y1500｜ニッカホーム 塗替えニッカ明石店｜説明文が「を1月」で途切れている｜「を1月にオープン」など文末まで正しく表示する
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsumode y0｜八坂神社｜写真の右上角が白く欠けている｜他の角と同じ形状になるよう写真を正しくトリミング・表示する
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/hatsumode：Gemini が答えない
-？ 目：Gemini のエラー 36回（429 503 TimeoutError）・23分
+？ 目（関東）https://kanto.townnote.app/hatsumode：Gemini が答えない
+？ 目：Gemini のエラー 20回（503 TimeoutError）・7分
