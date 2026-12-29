@@ -31,5 +31,204 @@
   "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-1230-x07.jpg",
   "image_alt": "阪神本線、大阪の福島と神戸の岩屋、1日の乗り降りの差はたった12人",
   "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "S1",
+  "time": "08:00",
+  "type": "odekake",
+  "threads_text": "比叡山延暦寺は、大みそか12月31日（木）17時から元日1月1日（金・祝）8時まで、拝観が無料です。\nふだんは東塔・西塔・横川の共通券で大人1,000円です。\nただし、2時〜9時はすべてのお堂が閉まります。\nふもとの日吉大社も31日23時から無料、石山寺は元日1月1日が一日じゅう無料です。\n年越しは、お寺と神社のどちらに行きますか？",
+  "threads_thread": [
+   "京阪ホールディングス「大晦日・お正月のおでかけ」のお知らせ\nhttps://www.keihan.co.jp/corporate/info/release/assets/261207_keihan-holdings.pdf",
+   "地図と行き方、近くのほかのおでかけは、こちら。\nhttps://kansai.townnote.app/o/003c30b1?f=th-odekake-1230c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "滋賀",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-s1.jpg",
+  "image_alt": "比叡山延暦寺は、大みそか12月31日（木）17時から元日1月1日（金・祝）8時まで、拝観が無料です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n2",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "ちいかわ POP UP STORE が、大和西大寺の近鉄百貨店 奈良店3階で1月4日（月）まで。\n10時〜19時。31日（木）と1月2日（土）は18時まで、元日1月1日はお休み、最終日は16時までです。\n1人1会計につき、ステッカーが1枚もらえます（カプセルトイだけの買い物は対象外・なくなりしだい終わり）。\n年内に行くなら、何日にしますか？",
+  "threads_thread": [
+   "近鉄百貨店「ちいかわ POP UP STORE」（PR TIMES）\nhttps://prtimes.com/main/html/rd/p/000000207.000155220.html",
+   "地図と行き方、近くのほかのおでかけは、こちら。\nhttps://kansai.townnote.app/o/cac0e628?f=th-odekake-1230a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "奈良",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-n2.jpg",
+  "image_alt": "ちいかわ POP UP STORE が、大和西大寺の近鉄百貨店 奈良店3階で1月4日（月）まで。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x09",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "淀屋橋〜京都の京阪は、あす12/31（木）18時から元日7時まで大晦日ダイヤ\n特急は淀屋橋発23時台まで約20分おき、24時台から約30〜40分おき\n京津線・石山坂本線は終夜運転なし\n#京阪電車 #淀屋橋",
+  "x_thread": [
+   "京阪のお知らせです（12/29時点）\nhttps://www.keihan.co.jp/corporate/info/release/assets/261207_keihan-holdings.pdf\n\n京都のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-kyoto?f=x-sokuhou-1230a"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-sokuhou-1230-x09.jpg",
+  "image_alt": "淀屋橋〜京都の京阪は、あす12/31（木）18時から元日7時まで大晦日ダイヤ",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x0930",
+  "time": "09:30",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "甲子園・ららぽーと甲子園のイトーヨーカドーは、元日1/1（金・祝）も10:00〜20:00\n大みそか12/31は10:00〜20:00、1/2は10:00〜21:00\n#イトーヨーカドー #甲子園",
+  "x_thread": [
+   "ららぽーと甲子園のお知らせです（12/29時点）\nhttps://mitsui-shopping-park.com/lalaport/koshien/event/3674606.html\n\n兵庫のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-hyogo?f=x-sokuhou-1230b"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-super-1230-x0930.jpg",
+  "image_alt": "甲子園・ららぽーと甲子園のイトーヨーカドーは、元日1/1（金・祝）も10:00〜20:00",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n3",
+  "time": "12:00",
+  "type": "dekiru",
+  "threads_text": "『ジョジョの奇妙な冒険』のカフェは、心斎橋PARCO 6階で、大みそか12月31日（木）は18時までです。\n元日1月1日（金・祝）と2日（土）は休館。ふだんは10時〜20時（食事の最後の注文は19時）で、2月23日（火・祝）まで開いています。\n花京院のレロレロクリームソーダは990円、THE WORLD 時を止める2色カレーは1,980円。\n予約整理券（330円・ローソンチケット）もあります。\n年内に行くなら、きょうかあすです。",
+  "threads_thread": [
+   "ジョジョの奇妙な冒険 カフェの発表（PR TIMES）\nhttps://prtimes.com/main/html/rd/p/000004191.000003639.html",
+   "時間・期間・行き方は\nhttps://kansai.townnote.app/o/b0805d79?f=th-dekiru-1230c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-n3.jpg",
+  "image_alt": "『ジョジョの奇妙な冒険』のカフェは、心斎橋PARCO 6階で、大みそか12月31日（木）は18時までです。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x12",
+  "time": "12:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "比叡山延暦寺は、あす12/31（木）17時〜元日8時の拝観が無料（ふだんは大人1,000円）\n2時〜9時はすべてのお堂が閉まります\n坂本の日吉大社も31日23時から無料\n#延暦寺 #坂本",
+  "x_thread": [
+   "京阪のお知らせです（12/29時点）\nhttps://www.keihan.co.jp/corporate/info/release/assets/261207_keihan-holdings.pdf\n\n地図と行き方：https://kansai.townnote.app/o/003c30b1?f=x-sokuhou-1230c"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-s1.jpg",
+  "image_alt": "比叡山延暦寺は、あす12/31（木）17時〜元日8時の拝観が無料（ふだんは大人1,000円）",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "rank",
+  "threads_text": "JR湖西線の滋賀県内19駅で、安曇川が比良を抜いて9位になりました。\n関西まちランキング No.93｜JR湖西線🚃\n1位 大津京 9,032人、2位 堅田 7,442人、3位 比叡山坂本 5,695人。\n安曇川は1,427人、比良は1,386人です（2023年度は比良1,424人・安曇川1,400人で比良が上）。\n人数は1日平均の乗車です（滋賀県統計書 令和6年度版。2023年度は湖西線協議会の資料）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は阪急千里線。",
+  "threads_thread": [
+   "出典：滋賀県統計書 令和6年度版「128 JR運輸状況」\nhttps://www.pref.shiga.lg.jp/documents/23292/5593187.pdf\n湖西線協議会「乗って将来につなげよう！私たちの湖西線」（2023年度）\nhttps://www.pref.shiga.lg.jp/file/attachment/5578850.pdf",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-1230b#r93"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "滋賀",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r93.jpg",
+  "image_alt": "JR湖西線の滋賀県内19駅で、安曇川が比良を抜いて9位になりました。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "和歌山マリーナシティのフェスタ・ルーチェは、12月は毎日、17時〜21時に開いています（最後の入場は20時30分）。\n当日券は大人（高校生以上）1,800円、小人（3歳以上）1,000円です。\nアトラクションは20時までです。\n1月は開く日が決まっていて、1月1日は開催日の一覧に入っていません。\n年末に行くなら、30日と31日のどちらにしますか？",
+  "threads_thread": [
+   "フェスタ・ルーチェ（和歌山）開催スケジュール\nhttps://festaluce.jp/wakayama/schedule",
+   "フェスタ・ルーチェの時間・料金・日程は\nhttps://kansai.townnote.app/o/df608d4b?f=th-odekake-1230b"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "和歌山",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-n5.jpg",
+  "image_alt": "和歌山マリーナシティのフェスタ・ルーチェは、12月は毎日、17時〜21時に開いています（最後の入場は20時30分）。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "京阪の寝屋川市駅から直線で約1.7km、寝屋川の太秦桜が丘に、スーパーの「松源」ができる予定です。\n大阪府に出された届け出を読むと、同じ敷地に名前の決まっていない店が1つと、飲食店が1つ入る計画です。\n開くのは早くて2027年6月17日（木）。もっと後になることもあります。\n駐車場は74台、届け出の時間は9時〜21時です。\n飲食店、何が入ったらうれしいですか？",
+  "threads_thread": [
+   "大阪府に出された届け出（松源寝屋川店）\nhttps://www.pref.osaka.lg.jp/documents/127949/todokedegaiyou_matsugenneyagawaten5-1.pdf",
+   "ほかに入る店・車の入り方は\nhttps://kansai.townnote.app/kaiten/kouji-neyagawa-uzumasa-sakuragaoka?f=th-kouji-1230f"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1230-n6.jpg",
+  "image_alt": "京阪の寝屋川市駅から直線で約1.7km、寝屋川の太秦桜が丘に、スーパーの「松源」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "大阪環状線は、あす大みそかの深夜0時〜3時ごろ、約10分おきに臨時列車\n桜島〜西九条のゆめ咲線も23:30〜3時ごろ\n朝まで走る終夜運転ではありません\n#大阪環状線 #西九条",
+  "x_thread": [
+   "JR西日本のお知らせです（12/29時点）\nhttps://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-1230d"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-sokuhou-1230-x18.jpg",
+  "image_alt": "大阪環状線は、あす大みそかの深夜0時〜3時ごろ、約10分おきに臨時列車",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "hitoeki",
+  "threads_text": "彦根駅のJRの乗車は1日9,809人。彦根市佐和町の基準地は1㎡7万3,700円でした。\nひと駅しらべ その65｜彦根駅🚃\n9,809人のうち、定期は6,841人です（滋賀県統計書 令和6年度版）。\n佐和町24番の基準地は商業地で、2026年7月1日の価格です（滋賀県地価調査）。\n彦根市の商業地の平均は1㎡7万200円です。\n彦根駅を使うことはありますか？\n次回のひと駅しらべは、尼崎駅（尼崎市）。",
+  "threads_thread": [
+   "出典：滋賀県統計書 令和6年度版「128 JR運輸状況」\nhttps://www.pref.shiga.lg.jp/documents/23292/5593187.pdf\n滋賀県「令和8年 滋賀県地価調査」\nhttps://www.pref.shiga.lg.jp/documents/2085/20260917160007.pdf",
+   "彦根市の地価と土地の相場は\nhttps://kansai.townnote.app/machi/shiga-02?f=th-hitoeki-1230a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "滋賀",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-hitoeki-1230-n7.jpg",
+  "image_alt": "彦根駅のJRの乗車は1日9,809人。彦根市佐和町の基準地は1㎡7万3,700円でした。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "大和西大寺・近鉄百貨店 奈良店3階の「ちいかわ POP UP STORE」は1/4（月）まで\nあす12/31（木）は18時まで、元日はお休み\n1人1会計でステッカー1枚（なくなりしだい終わり）\n#ちいかわ #大和西大寺",
+  "x_thread": [
+   "近鉄百貨店のお知らせです（12/29時点）\nhttps://prtimes.com/main/html/rd/p/000000207.000155220.html\n\n地図と行き方：https://kansai.townnote.app/o/cac0e628?f=x-sokuhou-1230e"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1230-n2.jpg",
+  "image_alt": "大和西大寺・近鉄百貨店 奈良店3階の「ちいかわ POP UP STORE」は1/4（月）まで",
+  "booked": false
  }
 ]
