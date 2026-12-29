@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T13:42:09+09:00",
+ "at": "2026-12-30T00:42:33+09:00",
  "error": [
   {
    "id": "6b3212db1ba997d516309db4",
@@ -9,8 +9,8 @@
   }
  ],
  "count": {
-  "scheduled": 6,
-  "sent": 26,
+  "scheduled": 0,
+  "sent": 16,
   "error": 1
  },
  "kaisu": {
@@ -21,9 +21,10 @@
    "2026-12-26": 23,
    "2026-12-27": 21,
    "2026-12-28": 24,
-   "2026-12-29": 19
+   "2026-12-29": 19,
+   "2026-12-30": 1
   },
-  "at": "2026-12-29T17:07:07+09:00",
+  "at": "2026-12-30T00:42:34+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -35,6 +36,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 2994
+  "left": 2992
  }
 }
