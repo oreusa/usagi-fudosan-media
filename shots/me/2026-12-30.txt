@@ -1,0 +1,22 @@
+# 2026-12-30 04:42 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/toshikoshi https://kansai.townnote.app/tomari https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/toshikoshi
+？ 目（関西）https://kansai.townnote.app/ y0｜画面最上部（日付表示）｜今日は12月30日水曜日なのに「12.29 TUE」と表示されている｜「12.30 WED」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜イルミナイト万博〜2026 WINTER〜｜すでに過ぎた12月29日21時までのイベントに「きょうまで 〜21:00」と表示されている｜掲載を終了するか「終了」表示にする
+？ 目（関西）https://kansai.townnote.app/ y0｜おでかけ（カテゴリー枠）｜「185件開催中」の白い文字が背景の白いビルと重なって読みにくい｜文字の背景を暗くするか文字に影をつけて読めるようにする
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/toshikoshi：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/toshikoshi：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/tomari：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/ y0｜画面上部の日付｜今日は12月30日なのに「12.29 TUE」と昨日の日付が表示されている｜「12.30 WED」に更新する
+？ 目（関東）https://kanto.townnote.app/ y0｜いま見頃（浅草花やしき）｜タイトルが「こたつ屋台フ」と途中で切れている｜「こたつ屋台フェス」など途切れないよう最後まで表示する
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/toshikoshi：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/toshikoshi：Gemini が答えない
+？ 目：Gemini のエラー 37回（429 503 TimeoutError）・21分
