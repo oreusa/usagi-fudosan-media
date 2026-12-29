@@ -1,7 +1,7 @@
 {
  "day": "2026-12-29",
- "at": "2026-12-29T13:17:59+09:00",
- "bad": 1,
+ "at": "2026-12-29T13:50:41+09:00",
+ "bad": 2,
  "rows": [
   {
    "name": "関西の申し込み（反響）",
@@ -47,8 +47,8 @@
    "name": "関西の機械の予約",
    "purpose": "決まった時刻に必ず出す",
    "kimari": "予約の失敗は30分後にやり直し、失敗のまま残さない",
-   "ok": true,
-   "detail": "予約の失敗 0枠・Buffer の失敗 0本",
+   "ok": false,
+   "detail": "予約の失敗 0枠・Buffer の失敗 1本",
    "te": "state/booked/きょう.json の error を読み、文か絵を直す"
   },
   {
@@ -72,7 +72,7 @@
    "purpose": "載せられる新しい商品が毎日ある",
    "kimari": "台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった）",
    "ok": true,
-   "detail": "新しい商品 21件",
+   "detail": "新しい商品 30件",
    "te": "akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る"
   },
   {
