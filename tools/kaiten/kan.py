@@ -38,7 +38,7 @@ def way_of(rows, shosai, esc):
     """駅からの行き方と駐車場。公式で確かめて1店のページに書いた物を、館のページにも出す"""
     walk = park = ""
     for x in rows:
-        s = shosai(x["n"], x["d"])
+        s = shosai(x["n"], x["d"], x)
         walk = walk or next((a for q, a in s.get("qa") or [] if q.startswith("駅から")), "")
         park = park or next((a for q, a in s.get("qa") or [] if q.startswith("駐車場")), "") or s.get("park", "")
     return [(t, esc(v)) for t, v in (("駅から", walk), ("駐車場", park)) if v]
@@ -66,7 +66,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
 
         def li(x):
-            s = shosai(x["n"], x["d"]); d = _d(x)
+            s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
             v = "閉店" if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
             bits = [f"{w} {v}", s.get("kai", ""), (s.get("what") or "").rstrip("。"), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
@@ -76,7 +76,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
 
         def sec(h, p, xs):
             return f'<section class="sp-sec"><h2>{esc(h)}</h2><p class="sp-chk">{esc(p)}</p><div class="drel">' + "".join(li(x) for x in xs) + "</div></section>" if xs else ""
-        sale = [x for x in cl if shosai(x["n"], x["d"]).get("sale")]
+        sale = [x for x in cl if shosai(x["n"], x["d"], x).get("sale")]
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
         ver = "閉店" if nx["k"] == "close" else "オープン"
         when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'

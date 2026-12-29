@@ -12,10 +12,12 @@ var h="",tabs=[],cur="";
 if(D.kind==="furu"){
   // 締め切りの文は見る日で変える。ワンストップ特例の紙は、寄付した次の年の1月10日必着
   var N=new Date(Date.now()+324e5),Y=N.getUTCFullYear(),OS="「ワンストップ特例」（確定申告をしない人の手続き）の申請書は、";
+  // 12/29 夜の提案：年内の締め切りが下の「くらべ方」にしか無かった → 12月だけ、返礼品の一覧より先に短く出す
+  var AT_=31-N.getUTCDate(),KYOU=N.getUTCMonth()===11?'<p class="fat">'+Y+'年の分は、12月31日の支払いまで（'+(AT_?'あと'+AT_+'日':'きょうまで')+'）</p>':'';
   var SHIME=N.getUTCMonth()===0&&N.getUTCDate()<=10?(Y-1)+"年に寄付した分の"+OS+"1月10日必着です。いまからの寄付は"+Y+"年の分になります。":
     Y+"年の分になるのは、12月31日までに支払いが済んだ寄付です。"+OS+(Y+1)+"年1月10日必着。年末の寄付は町からの書類を待つと間に合わないことがあるので、自治体のページで用紙を取るか、オンラインで申請します。";
   var C=D.cats.filter(function(c){return c.top&&c.top.length});cur=C.length?C[0].key:"";
-  h+='<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+esc(D.sub)+'</p><p class="fat">'+at(D.at)+'</p></section>';
+  h+='<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+esc(D.sub)+'</p><p class="fat">'+at(D.at)+'</p>'+KYOU+'</section>';
   h+='<div class="fseg" id="fseg" role="tablist">'+C.map(function(c,i){return '<button type="button" role="tab" data-v="'+c.key+'" aria-selected="'+(i?"false":"true")+'">'+esc(c.title)+'</button>'}).join("")+'</div>';
   h+=C.map(function(c,i){var u=c.unit,t=c.top[0];
     return '<section class="fcat" id="c-'+c.key+'"'+(i?' hidden':'')+'><div class="flead"><p>寄付1万円で、いちばん多くもらえる'+esc(c.title)+'</p><b>'+t.per+'<small>'+esc(u)+'</small></b>'+
