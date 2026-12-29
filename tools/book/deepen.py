@@ -71,6 +71,9 @@ def find(text):
         if kind == "kaiten" and f"{int(key[4:6])}/{int(key[6:8])}" not in text:  # 開店は日付も同じ時だけ（同じ建物の別の日の改装に付けない）
             continue
         # 12/30 「ちいかわ POP UP（大和西大寺）」の投稿を、大和郡山の別の「ちいかわ」の催しへ付けていた → 頭の言葉が場所の名前でない時（作品・特別展など）は、もう1つの言葉も合う時だけ
+        # 駅名「大和西大寺」の中の「西大寺」のように、長い名前の一部だけが合った時も、もう1つの言葉が要る
+        if kind == "o" and not any(x in t for x in toks[1:]) and all(m.start() and re.match(r"[一-龥]", t[m.start() - 1]) for m in re.finditer(re.escape(toks[0]), t)):
+            continue
         if kind == "o" and len(toks) > 1 and not PLACE.search(toks[0]) and not any(x in t for x in toks[1:]):
             continue
         s = sum(len(x) for x in toks if x in t)
