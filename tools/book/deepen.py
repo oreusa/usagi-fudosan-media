@@ -25,6 +25,9 @@ ONE_URL = re.compile(r"kansai\.townnote\.app/(?:o|kaiten)/[0-9a-z-]+")
 LEAD = {"o": "地図と行き方、近くのほかのおでかけは、こちら。", "kaiten": "開く日・場所・地図、近くの新しいお店は、こちら。"}
 
 
+PLACE = re.compile(r"(寺|社|宮|園|館|城|丘|場|村|山|苑|院|荘|邸|王|大師|不動尊|三十三間堂|パーク|ワールド|温泉|タワー|ランド|スキー場)$")
+
+
 def norm(s):
     return re.sub(r"\W", "", s or "").lower()
 
@@ -66,6 +69,9 @@ def find(text):
         if toks[0] not in t:
             continue
         if kind == "kaiten" and f"{int(key[4:6])}/{int(key[6:8])}" not in text:  # 開店は日付も同じ時だけ（同じ建物の別の日の改装に付けない）
+            continue
+        # 12/30 「ちいかわ POP UP（大和西大寺）」の投稿を、大和郡山の別の「ちいかわ」の催しへ付けていた → 頭の言葉が場所の名前でない時（作品・特別展など）は、もう1つの言葉も合う時だけ
+        if kind == "o" and len(toks) > 1 and not PLACE.search(toks[0]) and not any(x in t for x in toks[1:]):
             continue
         s = sum(len(x) for x in toks if x in t)
         if s > score:
