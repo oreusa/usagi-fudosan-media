@@ -497,6 +497,32 @@ def _ookii(n):
     return bool(_OOKII.search(n.split()[0])) and not re.search(r"\sB?\d+F?\s", n)
 
 
+_GAISHOKU = re.compile(r"寿司|スシロー|ガスト|ココス|ロイヤルホスト|丸亀|デニーズ|和食さと")
+_SUPER2 = re.compile(r"ロピア|ライフ|スーパー|ヨーカドー|ヨークマート|ベルク|ヤオコー|マミーマート|小田急OX|ベイシア|カスミ|東急ストア|東武ストア|ローゼン|とりせん|オオゼキ")
+
+
+def zenkoku_table(h, today=None):
+    """12/30 月：「ガストは4時まで」の投稿から来た人が、街ごとの表と数百店の一覧の下までさがす形だった → よく行く店（会社全体の1行）を種類ごとに先に。1/5 からは出さない"""
+    import html as _h
+    today = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    if today >= datetime.date(2027, 1, 5): return ""
+    g = {"外食": [], "スーパー": [], "そのほかの店": []}
+    for it in h:
+        if not re.search(r"（(?:(?:関西|関東)の店|全店)）$|^Olympic", it["t"]): continue
+        g["外食" if _GAISHOKU.search(it["t"]) else "スーパー" if _SUPER2.search(it["t"]) else "そのほかの店"].append(it)
+    if sum(map(len, g.values())) < 5: return ""
+    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">よく行く店の元日：開く店・休む店</h2>'
+    o += '<p style="font-size:13px;margin:0 0 8px">会社の公式の案内からです。店により違うことがあるので、店名を押して、休む店の名前と公式の案内を見てください。<a href="#machi" data-k="初売り｜街の表へ" style="display:inline-block;padding:10px 0;text-decoration:underline">街ごとの初売りへ</a></p>'
+    for k, v in g.items():
+        if not v: continue
+        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{k}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
+        for it in sorted(v, key=lambda x: not re.search(r"スシロー|ガスト|イトーヨーカドー|ドン・キホーテ|ロピア|ライフ", x["t"])):
+            n = re.sub(r"（[^（）]*）$", "", it["t"])
+            o += f'<tr><td style="padding:0 8px 0 0;width:40%"><a href="/hatsuuri/{it["id"]}" data-k="初売り｜よく行く店" style="display:block;padding:10px 0">{_h.escape(n)}</a></td><td style="padding:4px 0">{_h.escape(it["hk"]).replace("　", "<br>")}</td></tr>'
+        o += "</table>"
+    return o + "</section>"
+
+
 def hatsu_table(h, region):
     import html as _h
     rows = {}
@@ -510,8 +536,8 @@ def hatsu_table(h, region):
         mc = {"難波": "なんば", "あべの": "天王寺", "三宮": "神戸"}.get(mc, mc)
         rows.setdefault(mc, []).append((*((int(m.group(1)), int(m.group(2))) if m else (1, 1)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
     rows = {k: sorted(sorted(v, key=lambda r: (not _ookii(r[3]), r))[:6]) for k, v in rows.items() if v}  # 6つに入れるのは百貨店や大きな店から
-    if not rows: return ""
-    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
+    if not rows: return zenkoku_table(h)
+    o = zenkoku_table(h) + '<section class="ht-tb" id="machi"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
     o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売り（年明けに初めて開く日）の開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
     for mc in [k for k in _MACHI[region] if k in rows]:
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
