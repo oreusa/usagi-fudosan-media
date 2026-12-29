@@ -1,0 +1,170 @@
+{
+ "date": "2026-12-30",
+ "bad": 12,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪神本線で、大阪の福島駅と神戸の岩屋駅、1日の乗り降りの差はたった12人でした。",
+   "bad": [],
+   "warn": [],
+   "digest": "06d24c66af34c64a",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪神本線、大阪の福島と神戸の岩屋、1日の乗り降りの差はたった12人",
+   "bad": [],
+   "warn": [],
+   "digest": "1b51ff9486b363a3",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": false,
+   "time": "08:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": false,
+   "time": "09:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": false,
+   "time": "09:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": false,
+   "time": "09:30",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": false,
+   "time": "13:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
