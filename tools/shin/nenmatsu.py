@@ -558,6 +558,23 @@ def _e(s):
     return _h.escape(str(s or ""), quote=True)
 
 
+# スーパーの店（名前の頭で見る。「ライフサイクル」「イオンモール」のような別の店は入れない）
+_SUPER = re.compile(r"ライフ(?!サイクル|スタイル)|万代|(?:スーパーセンター|メッサ)?オークワ|平和堂|マックスバリュ|イズミヤ|関西スーパー|業務スーパー|KOHYO|西友|ロピア|マルハチ|コープ|阪急オアシス|フレスコ|"
+                    r"イトーヨーカドー|ヨークマート|ヤオコー|ベルク|マルエツ|サミット|いなげや|カスミ|東急ストア|京王ストア|オーケー|ベイシア|フレッセイ|とりせん|マミーマート|イオンスタイル|イオン(?!モール|タウン|シネマ|ペット|バイク)")
+
+
+def _maze(xs, me):
+    """同じ会社の店を先に4つまで、そのあと会社が続かないように1つずつ"""
+    g = {}
+    for x in xs: g.setdefault(_SUPER.match(x["t"]).group(0), []).append(x)
+    out = g.pop(me, [])[:4]
+    while g:
+        for k in list(g):
+            out.append(g[k].pop(0))
+            if not g[k]: del g[k]
+    return out
+
+
 def details(name, items, region, site, machi=None, today=None):
     """一覧の行 → [(path, url, title, desc, data)]。一覧の行には it["sp"]（くわしいページ）を足す"""
     import urllib.parse as _up
@@ -625,9 +642,15 @@ def details(name, items, region, site, machi=None, today=None):
             k_ = re.sub(r"\s", "", x.get("t", ""))
             if x is it or x.get("p") != it.get("p") or k_ in _sn: continue
             _sn.add(k_); sibs.append(x)
+        _hd = f'{it["p"]}のほかの{ {"nenmatsu": "市区", "hatsumode": "初詣", "kawaru": "変わる予定"}.get(name, LBL.split("・")[0]) }'
+        if name == "hatsuuri" and _SUPER.match(it["t"]):  # 12/29 スーパーの年始を見に来た人に百貨店の初売りを8つ並べていた → 元日に開くスーパーを先に
+            ake = [x for x in sibs if _SUPER.match(x["t"]) and re.search(r"元日 (?:\S+ )?\d{1,2}:\d\d", x.get("hk", ""))]
+            if len(ake) >= 3:
+                me = _SUPER.match(it["t"]).group(0)
+                sibs, _hd = _maze(ake, me), f'{it["p"]}で元日に開くスーパー'
         sibs = sibs[:8]
         if sibs:
-            html_ += (f'<section class="dsec"><h2>{_e(it["p"])}のほかの{_e({"nenmatsu": "市区", "hatsumode": "初詣", "kawaru": "変わる予定"}.get(name, LBL.split("・")[0]))}</h2><div class="drel">'
+            html_ += (f'<section class="dsec"><h2>{_e(_hd)}</h2><div class="drel">'
                       + "".join(f'<a href="{x["sp"]}" data-k="1件｜同じ府県">{_e(x["t"])}<small>{_e(re.sub(r"（[^）]*$|[、。・／]+$", "", re.sub(r"[、。・／（(][^、。・／（(]*$", "", x.get("hk", "")[:40])) if len(x.get("hk", "")) > 40 else x.get("hk", ""))}</small></a>' for x in sibs) + "</div></section>")
         rel = [(f"{region}の{LBL}（一覧）", f"/{name}")]
         if mk: rel.append((f"{mk}の家と土地の相場", machi[mk]))
