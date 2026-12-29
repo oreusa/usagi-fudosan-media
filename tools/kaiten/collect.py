@@ -64,6 +64,7 @@ def text(h):
     h = re.sub(r"<br\s*/?>|</p>|</h\d>|</li>|</div>|</tr>|</dd>|</dt>", "\n", h)
     h = re.sub(r"</t[dh]>", " | ", h)
     h = html.unescape(re.sub(r"<[^>]+>", "", h))
+    h = re.sub("[\u200b\u200c\u200d\u2060\ufeff]", "", h)  # 12/29 見えない文字（住所の途中に入り、地図で市が合わなくなった）
     h = re.sub(r"[ \t　\xa0]+", " ", h)
     return re.sub(r"\n\s*\n+", "\n", h)
 
