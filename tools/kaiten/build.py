@@ -904,7 +904,18 @@ def perk_split(p):
     return "、".join(a), "・".join(b)
 
 
-def shosai(n, d=""):
+def _onaji_mise(k, a, b, x):
+    """12/29 名前の一部だけ同じ別の街の店の中身を出さない（海老名の LEPSIM に「アトレ中野4階」、茨城のかき太鼓に「あべのキューズモール4階」と出ていた）"""
+    if not x: return True
+    if b.get("p"): return re.sub(r"[都府県]$", "", b["p"]) == re.sub(r"[都府県]$", "", x.get("p", ""))
+    if b.get("d") and b["d"] == x.get("d"): return True
+    if a in k: return True  # 店名そのものが短い方（チェーンや屋号だけ）の中身は、どの街でも同じ
+    import unicodedata
+    hoka = re.sub(r"店$", "", re.sub(r"[（）()]", "", a.replace(k, "")))  # 長い方に余った文字（あべのキューズモール・大阪梅田）が、この店の場所に無ければ別の店
+    return hoka in re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", x.get("pl", "") + x.get("p", "") + x["n"])).lower()
+
+
+def shosai(n, d="", x=None):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
     import unicodedata
@@ -920,7 +931,7 @@ def shosai(n, d=""):
     if k in _SHOSAI:
         return _SHOSAI[k]
     for a, b in _SHOSAI.items():
-        if (len(a) >= 6 and a in k) or (len(k) >= 6 and k in a) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
+        if ((len(a) >= 6 and a in k) or (len(k) >= 6 and k in a)) and _onaji_mise(k, a, b, x) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
             return b
     return {}
 
@@ -1040,7 +1051,7 @@ def store_page(x, shell, near):
     if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
         rows.append(("ジャンル", E(g)))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
-    _sh = shosai(x["n"], x.get("d", ""))
+    _sh = shosai(x["n"], x.get("d", ""), x)
     # 12/23 館に入るのに整理券がいる日がある所（館の公式の案内）。1店ずつ書かず、場所の階から全部の店に足す
     if x["k"] != "close" and re.search(r"(?:ルクア ?サウス|LUCUA SOUTH) ?1[0-3](?:F|階)", unicodedata.normalize("NFKC", x.get("pl") or "")):
         _sh = {**_sh, "qa": [*_sh.get("qa", []), ["入るのに整理券はいる？", "日によっていります。10〜13階のキャラクターの階は、混む日に入場の整理券を配ります。その日の朝8時から、ルクア大阪の公式ページで先着順です。店ごとの整理券がいる日もあり、一度出ると原則また入れません。行く前に、公式の「入場に関するご案内」で日ごとの表を見てください。"]]}

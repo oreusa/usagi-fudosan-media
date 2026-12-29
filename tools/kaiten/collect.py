@@ -516,7 +516,7 @@ def lalaport(have):
             if (k == "close" and d < TODAY) or (k != "close" and (TODAY - d).days > 30) or (d - TODAY).days > 200:
                 continue
             # 名前は題の「」の中を先に（11/17 堺：題は「1PIU1UGUALE3 RELAX」なのに、ラベルは別のお店だった）。日付の【】は使わない
-            br = [b for b in re.findall(r"[「【]([^」】]{2,30})[」】]", ttl) if not re.match(r"^\s*\d{1,2}\s*[/／月(（]|^\s*\d\s*F|^[東西南北]館", z2h(b)) and "フロア" not in b]
+            br = [b for b in re.findall(r"[「【]([^」】]{2,30})[」】]", ttl) if not re.match(r"^\s*\d{1,2}\s*[/／月(（]|^\s*\d\s*F|^[東西南北]館", z2h(b)) and "フロア" not in b and not re.fullmatch(r"\s*(期間限定.{0,4}|NEW|新店|予告|お知らせ|POP ?UP.{0,6})\s*", b, re.I)]  # 12/29 「【期間限定】…「Fat Witch New York」」の店名が「期間限定」になっていた
             n = unicodedata.normalize("NFKC", (br[0] if br else shop)).strip()
             if not n:
                 continue
