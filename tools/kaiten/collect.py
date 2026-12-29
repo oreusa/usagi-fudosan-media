@@ -522,7 +522,7 @@ def lalaport(have):
             if not n:
                 continue
             u = "https://mitsui-shopping-park.com" + path
-            if (u, n) in have or ("D", d.isoformat(), n.split()[0].lower()) in have:
+            if (u, n) in have or any(h[0] == u for h in have) or ("D", d.isoformat(), n.split()[0].lower()) in have:  # 12/29 お知らせ1ページ＝1店。名前を直した後に、同じページから元の名前でもう1件入っていた（toroa・Fat Witch）
                 continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
