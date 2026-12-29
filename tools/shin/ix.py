@@ -382,7 +382,7 @@ def _wk_html(wk, root):
             K3_OK = [x["sm"] for x in okh[1:]]  # ページ一覧の「おでかけ」の札（大きい1枚の次の冬の写真）
             card = lambda x, c, im: (f'<a class="{c}" href="{E(x["h"])}"><img src="{E(im)}" alt="" loading="lazy" decoding="async">'
                                      f'<span class="k3pl"><em>{U(_wb(x["t"]))}</em><s>{U(x["m"])}</s></span></a>')
-            sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake">すべて</a></div>'
+            sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake?w=we">すべて</a></div>'
                        + card(ev[0], "k3hero", ev[0]["big"]) + '<div class="k3sc">' + "".join(card(x, "k3pc", x["sm"]) for x in ev[1:]) + '</div></div>')
         elif lab.startswith("もうすぐ開く"):
             ks = []
