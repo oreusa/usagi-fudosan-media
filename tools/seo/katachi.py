@@ -255,6 +255,7 @@ def lead(seg, h1, pf, rows, an=""):
         c = re.split(r"[、。]", re.sub(r"（[^）]*）", "", v))[0]  # 12/11 かっこの中の「、」で切れて「（地下1階・1〜8階。」になっていた → かっこは外してから切る
         c = re.sub(r"（[^）]*$", "", c).strip()
         return c if len(c) <= 32 else ""
+    if re.search(r"(の店|全店)）$", h1): pf = ""  # 12/29 チェーン全体の行（ヤオコー 関東の店）に「（埼玉県）」が付いていた
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
