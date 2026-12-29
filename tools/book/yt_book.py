@@ -73,32 +73,32 @@ def desc_of(rec, area):
 
 
 def tsugi_dasu(d):
-    """d の前の日に出した時刻の24時間5分後（前の日の記録が無ければ None）。
-    12/29：Buffer の YouTube は「前の公開から24時間で1本」。毎朝 7:30 ちょうどの予約は、前の日の公開が数秒遅れただけでエラーになった。"""
+    """d の前の日に出した時刻の24時間後（前の日の記録が無ければ None）。Buffer の無料の決まり＝1チャンネル24時間に1本。"""
     mae = (datetime.fromisoformat(d) - timedelta(days=1)).strftime("%Y-%m-%d")
     st = book.load(os.path.join(ROOT, "state", "yt", mae + ".json"), {})
     due = [x["due"] for x in st.values() if x.get("id") and x.get("due")]
-    return datetime.fromisoformat(f"{mae}T{max(due)}:00+09:00") + timedelta(hours=24, minutes=5) if due else None
+    return datetime.fromisoformat(f"{mae}T{max(due)}:00+09:00") + timedelta(hours=24) if due else None
 
 
 def yoyaku_ji(d, area, rec, done, now):
-    """いま予約してよい動画なら出す時刻を返す（動画なし・予約ずみ・3回失敗・まだ早い・もう遅い は None）"""
+    """いま予約してよい動画なら出す時刻を返す（動画なし・予約ずみ・3回失敗・まだ早い・もう遅い は None）
+    12/29：Buffer の YouTube は、全部の客で分け合う1日の数が尽きると、無料の人だけ 08:00 UTC（17:00 JST）まで止まる。
+    朝 7:30 は1日の終わりぎわで止まりやすく、止まっている間は予約もできない → 数が戻った 17:00 のすぐ後に予約して出す。
+    https://support.buffer.com/articles/temporary-youtube-shorts-limits-Ao73PFhXaG"""
     if not rec or not rec.get("video_url"):
         return None
     if done and ("error" not in done or done.get("tries", 1) >= 3):
         return None
-    dflt = {"kansai": "07:30", "kanto": "19:30", "long": "20:00"}[area]
+    if now < datetime.fromisoformat(f"{d}T17:01:00+09:00"):
+        return None
+    dflt = {"kansai": "17:10", "kanto": "19:30", "long": "20:00"}[area]
     due = datetime.fromisoformat(f"{d}T{rec.get('yt_time') or dflt}:00+09:00")
     if int(CFG.get("yt_daily", 1)) < 2:
         due = max(due, tsugi_dasu(d) or due)
-    if due <= now + timedelta(minutes=10):
-        due = now + timedelta(minutes=30)
+    if due <= now + timedelta(minutes=5):
+        due = now + timedelta(minutes=10)
         due = due.replace(minute=(due.minute // 5) * 5, second=0, microsecond=0)
-        if due.strftime("%Y-%m-%d") != d or due.hour >= 22:
-            return None
-    # 関東（夜）は昼すぎに予約する。12/29：Buffer の30日の回数が昼に戻るまで、朝の投稿の分を使わない
-    lead = 420 if area == "kanto" else CFG.get("lead_min", 900)
-    if due > now + timedelta(minutes=lead):
+    if due.strftime("%Y-%m-%d") != d or due.hour >= 23:
         return None
     return due
 
