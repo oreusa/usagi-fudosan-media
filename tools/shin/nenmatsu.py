@@ -121,7 +121,8 @@ def _pf(x): return re.sub(r"(都|府|県)$", "", x)
 
 def hatsuuri(path, region):
     its = []
-    for _, pf, n, ganjitsu, hatsu, fuku, close, urls in (r[:8] for r in _rows(path, region)):
+    for _r in _rows(path, region):
+        _, pf, n, ganjitsu, hatsu, fuku, close, urls = _r[:8]
         us = urls.split()
         it = {"t": n, "p": _pf(pf), "a": pf, "k": "uri", "u": us[0] if us else "", "ub": "公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
               "rows": [["元日・1/2", clean(ganjitsu)], ["初売り", clean(hatsu)], ["福袋", clean(fuku)], ["閉店時刻", clean(close)]],
@@ -163,6 +164,7 @@ def hatsuuri(path, region):
         if _eigyo: it["rows"][1][0] = "年始の営業"
         if gj == "元日 営業" and not re.search(r"\d:\d\d", hs): gj = _gan_jikan(clean(ganjitsu)) or gj
         it["hk"] = "　".join(x for x in ([(("年始営業 " if _eigyo else "初売り ") + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
+        if len(_r) > 8 and _r[8].strip(): it["hk"] = _r[8].strip()  # 12/29 チェーン全体の行（54店は営業・23店は休み）は機械で短くできない → 表の9列目に書いた一言をそのまま
         # 12/22 「福袋 企画・福袋はこの案内に記載なし」「公式営業案内で確認」（200店あまり）は福袋の情報ではない → 小さな行は出さない（詳しい欄は残す）
         if fk and not re.search(r"\d", fk) and re.search(r"記載なし|で確認|から確認|確認できず|ではない|未確認|不明", clean(fuku)) and not clean(fuku).startswith("あり"): fk = ""
         if fk and (re.fullmatch(r"[\d,]+", fk) or not re.search(r"\d", fk) and re.search(r"条件は|^各店|案内なし|対象外|混雑|一部例外|別の案内|とは別|別営業|^企画・福袋の予約", fk)): fk = ""
