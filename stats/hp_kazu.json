@@ -13818,11 +13818,11 @@
 "dirs": {
 "christmas": 6,
 "hatsumode": 28,
-"hatsuuri": 279,
+"hatsuuri": 283,
 "jikka": 1,
 "kaiten": 681,
 "nenmatsu": 12,
-"o": 772,
+"o": 776,
 "toshikoshi": 26
 },
 "pages": {
@@ -13859,7 +13859,7 @@
 },
 "/hatsuuri": {
 "k": "items",
-"n": 279
+"n": 283
 },
 "/hina": {
 "k": "items",
@@ -13908,7 +13908,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 267
+"n": 270
 },
 "/jikka": {
 "k": "tw",
@@ -13963,7 +13963,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/kaiten-week": {
 "k": "items",
@@ -13984,39 +13984,39 @@
 "/nesage": {
 "at": "2026-12-29",
 "k": "rows",
-"n": 236
+"n": 237
 },
 "/odekake": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-chiba": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-gunma": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-ibaraki": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-kanagawa": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-saitama": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-tochigi": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/odekake-tokyo": {
 "k": "items",
-"n": 393
+"n": 397
 },
 "/okaimono": {
 "at": "2026-12-29",
@@ -14053,7 +14053,6 @@
 "/okaimono-instcoffee": {},
 "/okaimono-interdental": {},
 "/okaimono-jusou": {},
-"/okaimono-kbleach": {},
 "/okaimono-longmilk": {},
 "/okaimono-mask": {},
 "/okaimono-mayo": {},
@@ -14138,7 +14137,7 @@
 "n": 14
 }
 },
-"sitemap": 1976
+"sitemap": 1983
 },
 "関西": {
 "dirs": {
@@ -14146,9 +14145,9 @@
 "hatsumode": 34,
 "hatsuuri": 940,
 "jikka": 1,
-"kaiten": 319,
+"kaiten": 320,
 "nenmatsu": 7,
-"o": 663,
+"o": 668,
 "toshikoshi": 38
 },
 "pages": {
@@ -14238,7 +14237,7 @@
 },
 "/ima": {
 "k": "items",
-"n": 128
+"n": 131
 },
 "/jikka": {
 "k": "tw",
@@ -14291,7 +14290,7 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 281
+"n": 284
 },
 "/kaiten-week": {
 "k": "items",
@@ -14308,35 +14307,35 @@
 "/nesage": {
 "at": "2026-12-29",
 "k": "rows",
-"n": 236
+"n": 237
 },
 "/odekake": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-nara": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 643
+"n": 648
 },
 "/okaimono": {
 "at": "2026-12-29",
@@ -14350,7 +14349,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 90
+"n": 91
 },
 "/sagasu": {
 "k": "rows",
@@ -14362,7 +14361,7 @@
 },
 "/tenrankai": {
 "k": "items",
-"n": 65
+"n": 66
 },
 "/tokubetsu": {
 "k": "items",
@@ -14450,7 +14449,7 @@
 "n": 14
 }
 },
-"sitemap": 2164
+"sitemap": 2170
 }
 }
 }
