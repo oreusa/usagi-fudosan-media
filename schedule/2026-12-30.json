@@ -1,0 +1,35 @@
+[
+ {
+  "date": "2026-12-30",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪神本線で、大阪の福島駅と神戸の岩屋駅、1日の乗り降りの差はたった12人でした。\n関西まちランキング No.92｜阪神本線33駅🚃\n1位 大阪梅田 16万7,806人、2位 神戸三宮 11万6,114人、3位 甲子園 5万3,096人。\n人数は2025年11月の1日平均の乗り降りです（2026 ハンドブック阪神）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は阪急千里線。",
+  "threads_thread": [
+   "出典：阪神電気鉄道「2026 ハンドブック阪神」本線 駅別乗降人員（2025年11月の1日平均）\nhttps://www.hanshin.co.jp/company/pdf/handbook_all.pdf",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-1230a#r92"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r92.jpg",
+  "image_alt": "阪神本線で、大阪の福島駅と神戸の岩屋駅、1日の乗り降りの差はたった12人でした。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪神本線、大阪の福島と神戸の岩屋、1日の乗り降りの差はたった12人\n1位 大阪梅田 16万7,806人、2位 神戸三宮 11万6,114人、3位 甲子園 5万3,096人（2025年11月の1日平均）\n#阪神本線 #福島",
+  "x_thread": [
+   "阪神電気鉄道のお知らせです（12/29時点）\nhttps://www.hanshin.co.jp/company/pdf/handbook_all.pdf\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-1230a#r92"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-1230-x07.jpg",
+  "image_alt": "阪神本線、大阪の福島と神戸の岩屋、1日の乗り降りの差はたった12人",
+  "booked": false
+ }
+]
