@@ -21,6 +21,12 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
 ]
 
 
+def _mijika(w, name):
+    """まとめの小さい札の文：どの店にも同じに付く館の名前と、すぐ上に出ている閉店の日を外す（12/30 天王寺ミオの17店が同じ文で始まっていた）。"""
+    w = re.sub(r"(?:20\d\d年)?\d+月\d+日(?:（.）)?で閉店します。?$", "", w)
+    return re.sub(rf"^[^。、]{{0,20}}?{re.escape(name)}の(?=[^。]*。?$)", "", w).rstrip("。")
+
+
 def _d(x): return datetime.date.fromisoformat(x["d"])
 
 
@@ -73,7 +79,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
             s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
             v = "閉店" if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
-            bits = [f"{w} {v}", s.get("kai", ""), (s.get("what") or "").rstrip("。"), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
+            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
             nm = x.get("n0") or x["n"]
             u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
             return f'<a href="{esc(u)}" data-k="館のまとめ｜店">{esc(nm)}<small>{esc("・".join(b for b in bits if b))}</small></a>'
