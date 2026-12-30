@@ -1,78 +1,46 @@
-# リンクの確かめ（2026-12-30 10:14 JST・3561件・HPの全ページ）
+# リンクの確かめ（2026-12-30 10:57 JST・3559件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／6・紅葉 12／2・イルミ 72／0・初もうで 52／2・おでかけ 1686／69・ほか 891／39
+種類ごと（見た数／開けない数）：不動産 848／5・紅葉 12／2・イルミ 72／0・初もうで 52／2・おでかけ 1684／37・ほか 891／41
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
-- ✗ [おでかけ] 第16回 大和な雛まつり（links/index.html）URLError https://www.yk-kankou.jp/eventDetail29.html
-- ✗ [おでかけ] 第66回 大和郡山お城まつり（links/index.html）URLError https://www.yk-kankou.jp/event/blog.html
-- ✗ [おでかけ] 六甲山アスレチックパーク GREENIA「Chibidoland」（links/index.html）URLError https://www.rokkosan.com/greenia/pickup/special/6031/
-- ✗ [おでかけ] 六甲山スノーパーク 冬季営業（links/index.html）URLError https://www.rokkosan.com/ski/information/
-- ✗ [おでかけ] ソリごたつ・スノーボウリング（links/index.html）URLError https://www.rokkosan.com/
+- ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
 - ✗ [おでかけ] 押し絵の雪だるまを作ろう！（links/index.html）503 https://www.eco-hyogo.jp/files/9317/9333/6577/R9_123.pdf
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）503 https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）503 https://www.hitohaku.jp/musepub/seminar/?id=2026H008
 - ✗ [おでかけ] 3,000年前の虫を探せ！ 縄文時代の昆虫大捜査線 顕微鏡編（links/index.html）503 https://www.hitohaku.jp/infomation/event/insect-picking2026.html
-- ✗ [おでかけ] 『桃源暗鬼』POP UP STORE 京都ロフト（links/index.html）URLError https://www.philter.co.jp/pani/tougenanki2/
-- ✗ [おでかけ] 六甲ガーデンテラス 初日の出 早朝営業（links/index.html）URLError https://www.rokkosan.com/top/season_event/view/27152/
-- ✗ [おでかけ] とんど祭＆もちつき大会（links/index.html）URLError https://burari-tambaji.com/event/1013
+- ✗ [おでかけ] サロン・デュ・ショコラ 2027 京都会場（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/event_calendar/sdc.html
 - ✗ [おでかけ] はりまエコハウス バレンタインの香り工作とケーキ作り（links/index.html）503 https://www.eco-hyogo.jp/news/r9123/
 - ✗ [おでかけ] 冬のあったか組みひもマフラー作り（links/index.html）503 https://www.eco-hyogo.jp/events/r901program/
-- ✗ [おでかけ] 猫とこたつのあったかフェア2026（六甲山）（links/index.html）URLError https://www.rokkosan.com/top/season_event/%e3%82%a4%e3%83%99%e3%83%b3%e3%83%88/16403/
-- ✗ [おでかけ] 企画展 海南の古刹 願成寺（links/index.html）URLError https://hakubutu.wakayama.jp/exhibit/ganjouji2026/
-- ✗ [おでかけ] 『薬屋のひとりごと』POP UP STORE 〜宴〜 梅田ロフト（links/index.html）URLError https://www.philter.co.jp/pani/kusuriya_3rd/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/1035e8e6.html）URLError https://hakubutu.wakayama.jp/exhibit/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/15d4d935.html）URLError https://www.tsurumi-ryokuchi.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/24fad350.html）URLError https://www.kiboupark-shiga.or.jp/
+- ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
+- ✗ [おでかけ] 「薬屋のひとりごと」の漫画楽天市場（links/o/1c82a4ad.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「僕のヒーローアカデミア」の漫画楽天市場（links/o/3af928f9.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%83%95%E3%81%AE%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/45a97cd8.html）URLError https://www.hhp.co.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/48f790f5.html）URLError https://www.hepfive.jp/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/586f09c1.html）URLError https://www.himeji-kanko.jp/feature/63/
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/6b78725c.html）URLError https://rokkomeetsart.jp/hikarinomori/
+- ✗ [おでかけ] 「進撃の巨人」の漫画楽天市場（links/o/4994ded7.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「呪術廻戦」の漫画楽天市場（links/o/4fbe69c1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「桃源暗鬼」の漫画楽天市場（links/o/56dcb2dd.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E6%A1%83%E6%BA%90%E6%9A%97%E9%AC%BC%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「鬼滅の刃」の漫画楽天市場（links/o/64534068.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%AC%BC%E6%BB%85%E3%81%AE%E5%88%83%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/850f1f72.html）503 https://tamba-mori-park.com/events/22921/
+- ✗ [おでかけ] 「プリキュア」のおもちゃ楽天市場（links/o/86bad14f.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2%20%E3%81%8A%E3%82%82%E3%81%A1%E3%82%83/
+- ✗ [おでかけ] 「ダンジョン飯」の漫画楽天市場（links/o/8e2dbee3.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E9%A3%AF%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「名探偵コナン」の漫画楽天市場（links/o/9d111208.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%B3%E3%83%8A%E3%83%B3%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「ジョジョの奇妙な冒険」の漫画楽天市場（links/o/b0805d79.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B8%E3%83%A7%E3%82%B8%E3%83%A7%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%86%92%E9%99%BA%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] 日:Jnn（CC BY 2.1 jp・Wikimedia Commons）（links/o/b9835b8a.html）429 https://commons.wikimedia.org/wiki/File:Hikone_castle5537.JPG
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bb0c8bb4.html）429 https://commons.wikimedia.org/wiki/File:Shigaraki_Ceramic_Cultural_Park15s3872.jpg
-- ✗ [おでかけ] Mti（CC BY-SA 3.0・Wikimedia Commons）（links/o/bbdab183.html）429 https://commons.wikimedia.org/wiki/File:Kyoto_Aquarium_in_2013-5-2_No,27.JPG
-- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/bdcee2f2.html）429 https://commons.wikimedia.org/wiki/File:Centre_of_Diamor_Osaka,_Umeda_-_Mar_10,_2011.jpg
-- ✗ [おでかけ] BD Padgett（CC BY-SA 3.0・Wikimedia Common（links/o/be494005.html）429 https://commons.wikimedia.org/wiki/File:Taiji.JPG
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/be66a7ba.html）429 https://commons.wikimedia.org/wiki/File:Hall_of_halls_rokko01s2816.jpg
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/be66a7ba.html）URLError https://www.rokkosan.com/museum/sikigarden/?lang=en
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c1de31e6.html）URLError https://www.rokkosan.com/top/facility/gt/
-- ✗ [おでかけ] jetsun（CC BY-SA 3.0・Wikimedia Commons）（links/o/c3ec0737.html）429 https://commons.wikimedia.org/wiki/File:Untitled_-_panoramio_-_jetsun_(37).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
-- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/c3ed41fc.html）429 https://commons.wikimedia.org/wiki/File:Ohmi_Railway_Yokaichi_Station_ac.jpg
-- ✗ [おでかけ] Wiiii（CC BY-SA 3.0・Wikimedia Commons）（links/o/c83435db.html）429 https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_Art_Kyoto_2010.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/c9559bd0.html）429 https://commons.wikimedia.org/wiki/File:Kishiwada_Castle_Kishiwada_Osaka_pref_Japan04s3.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/cf0f8d64.html）429 https://commons.wikimedia.org/wiki/File:250504_Asahi_beer_Oyamazaki_Villa_Museum_%C5%8Cyamazaki_Kyoto_pref_Japan01s3.jpg
-- ✗ [おでかけ] Haruno Akiha（CC BY-SA 3.0・Wikimedia Comm（links/o/d21bfbe1.html）429 https://commons.wikimedia.org/wiki/File:JR_Kusatsu_Station_West_Side.jpg
-- ✗ [おでかけ] 掬茶（CC BY-SA 4.0・Wikimedia Commons）（links/o/d2fc6591.html）429 https://commons.wikimedia.org/wiki/File:View_of_Uji_River_from_Uji_Bridge_20260922b.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/d388610f.html）429 https://commons.wikimedia.org/wiki/File:Biwako_Otsukan12n.jpg
-- ✗ [おでかけ] masatsu（CC BY-SA 2.0・Wikimedia Commons）（links/o/d3c4a478.html）429 https://commons.wikimedia.org/wiki/File:Night_in_Umeda,_Osaka_-_May_7,_2007.jpg
+- ✗ [おでかけ] 「ちいかわ」の漫画楽天市場（links/o/cac0e628.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「ハイキュー!!」の漫画楽天市場（links/o/cb00fcbb.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%A5%E3%83%BC%21%21%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
-- ✗ [おでかけ] Naokijp（CC BY-SA 4.0・Wikimedia Commons）（links/o/d4a074aa.html）429 https://commons.wikimedia.org/wiki/File:2021_Views_from_Ryujin_Gomasan_Sky_Tower_001.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/dea1b415.html）429 https://commons.wikimedia.org/wiki/File:Koriyama_Castle_(Yamato),_Otte-mon_and_Otte-Mukai-yagura.jpg
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/e67e3cf6.html）429 https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg
-- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/ee58a5f1.html）URLError https://www.kobe.hotelokura.co.jp/
-- ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] Asacyan（CC BY-SA 3.0・Wikimedia Commons）（links/o/f0dd0858.html）429 https://commons.wikimedia.org/wiki/File:Tsukashin_01.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/f9860219.html）URLError https://rokkomeetsart.jp/
-- ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/shin/_old/o/61a83072.html）URLError https://hakubutu.wakayama.jp/exhibit-menu/exhibit-in-year-2026/
-- ✗ [おでかけ] 簡易トイレ 非常用トイレ 防災グッズ 防災 非常用簡易トイレ 携帯トイレ 災害用（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/h2brothers/portabletoilet01/
-- ✗ [おでかけ] ダスキン台所用スポンジ抗菌タイプ色が選べるよりどり6個セット台所用スポンジ 抗菌（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/pia-konodai/1000001200/
-- ✗ [おでかけ] 広島 訳あり ちりめんじゃこ 50g×2袋 広島県産 広島産 送料込み 限定 カ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/onomichi/1240690/
+- ✗ [おでかけ] FULNG お風呂 ヘアキャッチャー お風呂 排水溝 排水口 カバー ゴミ受け （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kiroran/dl/
+- ✗ [おでかけ] 国産 雑穀米「三十雑穀」タマチャンショップの30雑穀米 1日30品目の栄養を実現（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kyunan/20grain/
+- ✗ [おでかけ] ヘルシースタイル雑炊 6種類18食 ダイエット食品 ダイエット雑炊 ダイエット食（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/pururunhime/8360_2om/
 - ✗ [おでかけ] 粉なっとうお試しサイズ単品選べる3タイプ腸内環境(腸内フローラ)をケア!納豆菌で（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/has/f60-ad4/
-- ✗ [おでかけ] オーガニック・ルイボスティー なごみ ティーバッグ 100包 植物由来ティーバッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/nagomisabo/100p_new/
-- ✗ [おでかけ] お茶 ペットボトル 500ml 24本 48本 12本アソート 選べる ラベルレ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/kurashikenkou/312068/
-- ✗ [おでかけ] 池田さんの石けん でも食べないでね 25g×3種セット（トライアル）※泡立てネッ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/neo-natural/soapset_try_01001/
+- ✗ [おでかけ] 箸10膳セット 選べる福袋 3種 おしゃれ ギフト プレゼント 漆 うるし 箸 （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/karinhonpo2951/set-014/
 - ✗ [おでかけ] ボディスクラブ たっぷりお試し 250g 35%増量 無添加 星野家の塩 角質ケ（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/hoshinoya-bodyscrub/225gmax/
+- ✗ [おでかけ] 夜道に映える 光る首輪 わずか50g！ 超軽量 長さ調整可 カットOK 圧倒的な（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/next-online/10000228/
+- ✗ [おでかけ] ペット健康アドバイザー推奨 早食い防止 ペット 犬 フードボウル ペットボウル （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/oobikiyaking/1617/
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
@@ -85,8 +53,10 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261124-f01d5e.html）500 https://shopping.yahoo.co.jp/search?p=LABUBU
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
+- ✗ [ほか] 楽天で見る ↗（links/kaiten/20261204-02aede.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B8%E3%83%A7%E3%82%B8%E3%83%A7%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%86%92%E9%99%BA%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-02aede.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B8%E3%83%A7%E3%82%B8%E3%83%A7%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%86%92%E9%99%BA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261204-9d031f.html）404 https://www.gfo-sc.jp/shop-open/?page=1
+- ✗ [ほか] 楽天で見る ↗（links/kaiten/20261204-fff4e2.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%89%E3%82%B2%E3%83%BC%E3%83%A0/
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20261204-fff4e2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%89%E3%82%B2%E3%83%BC%E3%83%A0
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
@@ -99,23 +69,22 @@
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270114-ed7258.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%91%E3%83%AA%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%9E%E3%83%B3%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270205-2b2d64.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%20%E3%83%97%E3%83%A9%E3%83%A2%E3%83%87%E3%83%AB
 - ✗ [ほか] Yahoo!で見る ↗（links/kaiten/20270226-385ae9.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/christmas/cb3391.html）URLError https://www.spaworld.co.jp/event/spaworld-gokuraku-christmas-2026/
 - ✗ [ほか] 楽天市場の福袋2027を見る ↗（links/shin/_old/hatsuuri/001b59.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E7%A6%8F%E8%A2%8B%202027/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/02d1ac.html）URLError https://www.shoyeido.co.jp/topics/nenmatsunenshi2026.pdf
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/0e38ff.html）TimeoutError https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/124233.html）404 https://www.aeon.jp/sc/osakadomecity/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26346/49191a5d-b0fd-4d3f-8dc3-65c8746cf332.pdf
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/393d10.html）TimeoutError https://isetan.mistore.jp/kyoto/shops/fukubukuro/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
-- ✗ [ほか] big-wood.co.jp ↗（links/shin/_old/kaiten/20261127-270ab3.html）URLError https://www.big-wood.co.jp/info/6801/
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/toshikoshi/e003da.html）URLError https://cruise-kobe.com/news/714/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/12a791.html）404 https://www.porta.co.jp/storage/files/HP%E7%94%A8%E4%BB%AE%E5%8E%9F%E7%A8%BF.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/35283a.html）404 https://www.fournines.co.jp/information/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%BA-%E7%9B%B4%E5%96%B6%E5%BA%97%E3%83%BB%E5%B0%82%E9%96%80%E5%BA%97-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%96%B6%E6%A5%AD/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/8d62ef.html）TimeoutError https://www.yodobashi.com/ec/support/news/2612040033654/index.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/e34674.html）404 https://www.d-kintetsu.co.jp/app-topics/wakayama/topic-1001678.html
 - ✗ [ほか] 市の公式の案内を見る ↗（links/shin/nenmatsu/237597.html）404 https://www.city.gose.nara.jp/cmsfiles/contents/0000000/609/2612_low.pdf
 - ✗ [不動産] https://www.pref.shiga.lg.jp/file/attach（links/chika-kansai.html）404 https://www.pref.shiga.lg.jp/file/attachment/5598454.pdf
 - ✗ [不動産] 紀美野町（国勢調査 速報）紀美野町 人口 7,235人2025年10月1日の国勢（links/fudosan-list.html）404 https://www.pref.wakayama.lg.jp/prefg/020300/d00219934_d/fil/R7sokuho.pdf
 - ✗ [不動産] 奈良市奈良市 耐震改修の補助 上限50万円木造住宅の耐震改修に、工事費の1/3を（links/fudosan-list.html）404 https://www.pref.nara.lg.jp/documents/8512/20260727155339.pdf
-- ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.osaka-monorail.co.jp/company/corporate-info/plan/pdf/ekibetu_2024.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）404 https://www.pref.osaka.lg.jp/documents/12055/202609suikei5sai.pdf
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 2027年の案内平安神宮京都市左京区時間大晦日から夜通し開き、元日は 19:00（links/hatsumode.html）URLError https://www.heianjingu.or.jp/news_list/%e4%bb%a4%e5%92%8c%ef%bc%99%e5%b9%b4%e3%80%80%e5%88%9d%e8%a9%a3%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/
