@@ -164,7 +164,9 @@ def std(seg, rv, ac):
             ds = [x.group(1)] + [d if "/" in d else x.group(1).split("/")[0] + "/" + d for d in x.group(2).strip("・").split("・")]
             itsu = "・".join(ds)
         if x and not re.search(r"\d{1,2}:\d\d", jikan or ""):
-            if jikan: itsu = f"{itsu}（{re.split(r'[。]', jikan)[0][:24]}）"
+            if jikan:
+                _j = re.split(r"[。]", jikan)[0]
+                itsu = f"{itsu}（{_j if len(_j) <= 24 else _j[:24].rsplit('、', 1)[0]}）"  # 12/30 言葉の途中で切らない（「MEGAドン・キホー」）
             jikan = ""
         # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
         if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
