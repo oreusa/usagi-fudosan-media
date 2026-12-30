@@ -14460,9 +14460,9 @@
 "hatsumode": 28,
 "hatsuuri": 316,
 "jikka": 1,
-"kaiten": 701,
+"kaiten": 708,
 "nenmatsu": 12,
-"o": 783,
+"o": 785,
 "toshikoshi": 26
 },
 "pages": {
@@ -14603,7 +14603,7 @@
 "/kaitai-yokosuka": {},
 "/kaiten": {
 "k": "items",
-"n": 627
+"n": 637
 },
 "/kaiten-week": {
 "k": "items",
@@ -14778,7 +14778,7 @@
 "n": 14
 }
 },
-"sitemap": 2044
+"sitemap": 2053
 },
 "関西": {
 "dirs": {
@@ -14786,7 +14786,7 @@
 "hatsumode": 34,
 "hatsuuri": 959,
 "jikka": 1,
-"kaiten": 319,
+"kaiten": 324,
 "nenmatsu": 7,
 "o": 670,
 "toshikoshi": 38
@@ -14931,7 +14931,7 @@
 "/kaitai-yao": {},
 "/kaiten": {
 "k": "items",
-"n": 283
+"n": 295
 },
 "/kaiten-week": {
 "k": "items",
@@ -15010,7 +15010,7 @@
 },
 "/tomari": {
 "k": "items",
-"n": 185
+"n": 186
 },
 "/toshikoshi": {
 "k": "items",
@@ -15093,7 +15093,7 @@
 "n": 14
 }
 },
-"sitemap": 2193
+"sitemap": 2198
 }
 }
 }
