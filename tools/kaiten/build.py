@@ -927,6 +927,11 @@ def _onaji_mise(k, a, b, x):
     return hoka in re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", x.get("pl", "") + x.get("p", "") + x["n"])).lower()
 
 
+def _na(n):
+    import unicodedata
+    return re.sub(r"（.*?）|\(.*?\)", "", re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower())
+
+
 def shosai(n, d="", x=None):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
@@ -936,6 +941,8 @@ def shosai(n, d="", x=None):
             _SHOSAI = mclean_all(json.load(open(os.path.join(ROOT, "tools/kaiten/shosai.json"), encoding="utf-8"))["items"])
             # 12/17 夜の「不明」「未確認」は欄に出さない（中身の無い行は読む人に何も伝えない）
             _SHOSAI = {k: {f: v for f, v in x.items() if not (isinstance(v, str) and re.fullmatch(r"\s*(不明|未確認|未定|未発表|―|-)\s*", v))} for k, x in _SHOSAI.items() if isinstance(x, dict)}
+            # 12/30 手で書いた中身の名前に大文字・かっこ・「・」が残っていると引けない事があった → 引く時と同じ形にそろえる
+            _SHOSAI = {**{_na(k): v for k, v in _SHOSAI.items()}, **_SHOSAI}
         except Exception:
             _SHOSAI = {}
     k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
