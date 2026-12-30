@@ -26,6 +26,8 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("ららぽーと甲子園", "lalaport-koshien", r"ららぽーと甲子園", "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/"),
     ("なんばパークス", "namba-parks", r"なんばパークス", "https://nambaparks.com/"),
     ("有明ガーデン", "ariake-garden", r"有明ガーデン", "https://ariake.shopping-sumitomo-rd.com/facility_notice/3066/"),
+    ("横浜ベイクォーター", "yokohama-bayquarter", r"横浜ベイクォーター", "https://www.yokohama-bayquarter.com/"),
+    ("ノースポート・モール", "northport-mall", r"ノースポート・モール", "https://www.northport.jp/information/"),
 ]
 
 

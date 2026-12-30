@@ -676,6 +676,11 @@ AFI_OK = [
     (r"^Champion", "チャンピオン 服"), (r"リーボック|Reebok", "リーボック"), (r"アーノルド ?パーマー", "アーノルドパーマー"), (r"^WEGO", "WEGO"), (r"Hacoa", "Hacoa"),
     (r"^SM2", "SM2"), (r"^coen", "coen"), (r"AMOSTYLE|アモスタイル", "アモスタイル"), (r"moimoln", "moimoln"), (r"Hush Puppies", "ハッシュパピー 靴"), (r"ベルーナ", "ベルーナ"),
     (r"ブランシェス", "ブランシェス 子供服"), (r"デコホーム", "ニトリ デコホーム"),
+    # 12/31 1月に閉まる店のうち、品物が通販に多く出ているブランド
+    (r"^コロンビア ?スポーツウェア", "コロンビア 服"), (r"^HOKA", "HOKA 靴"), (r"^LOGOS SHOP", "LOGOS キャンプ用品"), (r"^HARUTA", "HARUTA 靴"), (r"^SPINGLE", "スピングルムーヴ"),
+    (r"^MEYER", "マイヤー 鍋"), (r"^アツギ", "アツギ"), (r"^INGNI", "INGNI"), (r"^RANDA", "RANDA"), (r"^NATURAL BEAUTY BASIC", "NATURAL BEAUTY BASIC"),
+    (r"^貴和製作所", "貴和製作所"), (r"^中川政七商店", "中川政七商店"), (r"^ニールズヤード", "ニールズヤードレメディーズ"), (r"^ジーンズメイト", "ジーンズメイト"),
+    (r"^ポポンデッタ", "鉄道模型 Nゲージ"), (r"^ダロワイヨ", "ダロワイヨ"), (r"^ホットマン", "ホットマン タオル"), (r"^AMPHI", "アンフィ ワコール"), (r"^AMO'S STYLE", "アモスタイル"),
 ]
 
 
@@ -689,7 +694,7 @@ def afi_links(x):
     ra = RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{q}/", safe="")
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
     shimaru = x.get("k") == "close"
-    na = E(re.sub(r" (グッズ|服|靴|子供服)$", "", q0))
+    na = E(re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ)$", "", q0))
     return (f'<section class="sp-sec sp-buy"><h2>{na}の品{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
@@ -1114,7 +1119,7 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
-    body = body.replace('<div class="sp-map">', quick_next(x, near) + '<div class="sp-map">', 1)
+    body = body.replace('<div class="sp-map">', (afi_links(x) if x.get("k") == "close" else "") + quick_next(x, near) + '<div class="sp-map">', 1)
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
@@ -1157,7 +1162,7 @@ def store_page(x, shell, near):
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
     body += __import__('kan').link_of(x, items, TODAY)  # 12/23 館のまとめへ
     body += __import__('kouji').link_of(pl2, TODAY)  # 12/25 同じ市・区の工事へ
-    body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
+    if x.get("k") != "close": body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す（12/31 閉まる店は、公式のボタンのすぐ下に出す。下の方に置いていて、だれにも押されなかった）
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
     pk = {"大阪": "osaka", "京都": "kyoto", "兵庫": "hyogo", "奈良": "nara", "滋賀": "shiga", "和歌山": "wakayama"}.get(x["p"])

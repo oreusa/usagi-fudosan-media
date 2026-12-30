@@ -6457,6 +6457,19 @@
    "g": "服・雑貨",
    "added": "2026-12-30",
    "src": "kai"
+  },
+  {
+   "d": "2027-05-31",
+   "k": "close",
+   "p": "兵庫",
+   "n": "都ホテル 尼崎",
+   "pt": "阪神尼崎駅の近くの都ホテル。5/31の宿泊で終わり、6月から別の名前のホテルになる予定です",
+   "pl": "尼崎市昭和通2-7-1",
+   "tm": "",
+   "u": "https://www.miyakohotels.ne.jp/datas/media/master/notice_amagasaki_closure.pdf",
+   "g": "泊まる",
+   "added": "2026-12-30",
+   "src": "kai"
   }
  ]
 }
