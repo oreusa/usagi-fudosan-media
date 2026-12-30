@@ -70,7 +70,7 @@ def link_of(x, items, today):
     return ""
 
 
-def pages(items, today, spd, slug, shosai, esc, base):
+def pages(items, today, spd, slug, shosai, esc, base, afi):
     made = []
     for k, r in kans(items, today):
         name = k[0]
@@ -97,6 +97,9 @@ def pages(items, today, spd, slug, shosai, esc, base):
 
         def sec(h, p, xs):
             return f'<section class="sp-sec"><h2>{esc(h)}</h2><p class="sp-chk">{esc(p)}</p><div class="drel">' + "".join(li(x) for x in xs) + "</div></section>" if xs else ""
+        kau = list(dict.fromkeys(b for x in cl if (b := afi(x))))[:6]  # 12/31 投稿の行き先はこのまとめなのに、買える物が0だった
+        kau = ('<section class="sp-sec sp-buy"><h2>閉まる店の品を、通販でさがす</h2><p class="sp-chk">店が閉まった後も、関連の品を楽天で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
+               + "".join(f'<p class="sp-more"><a href="{esc(u)}" target="_blank" rel="noopener sponsored" data-k="館のまとめ｜通販 楽天（閉店）">{esc(b)} →</a></p>' for b, u in kau) + "</section>") if kau else ""
         sale = [x for x in cl if shosai(x["n"], x["d"], x).get("sale")]
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
         ver = "閉店" if nx["k"] == "close" else "オープン"
@@ -111,6 +114,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         body = (bc + g + esc(h1) + "</h1></div></div>" + when + f'<p class="sp-pt">{esc(lead)}</p><dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl) + "</dl>"
                 f'<div class="sp-btn"><a class="p" href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式ボタン">公式のお知らせを見る ↗</a><button type="button" class="s" id="sh" data-k="館のまとめ｜送る">LINEなどで送る</button></div>'
                 + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl + ido)
+                + kau
                 + sec(f"{name}でこれから開く店", "期間限定の店と、館の中で移る店も入れています。", op)
                 + sec("この45日に開いた店・閉まった店", "新しい順です。", dn))
         a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
