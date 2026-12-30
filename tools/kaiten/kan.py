@@ -75,7 +75,8 @@ def pages(items, today, spd, slug, shosai, esc, base):
         t = open(src, encoding="utf-8").read()
         if '<nav class="sp-bc"' not in t or '<div class="kfol">' not in t: continue
         up = sorted((x for x in r if _d(x) >= today), key=lambda x: (x["d"], x["n"]))
-        cl = [x for x in up if x["k"] == "close"]; op = [x for x in up if x["k"] != "close"]
+        ido = [x for x in up if x["k"] == "close" and "館内で移転" in (x.get("pt") or "")]  # 館の中で場所が変わるだけの店は「閉まる店」の数に入れない
+        cl = [x for x in up if x["k"] == "close" and x not in ido]; op = [x for x in up if x["k"] != "close"]
         dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
         nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
         ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
@@ -105,7 +106,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         h1 = f"{name}の開店・閉店"
         body = (bc + g + esc(h1) + "</h1></div></div>" + when + f'<p class="sp-pt">{esc(lead)}</p><dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl) + "</dl>"
                 f'<div class="sp-btn"><a class="p" href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式ボタン">公式のお知らせを見る ↗</a><button type="button" class="s" id="sh" data-k="館のまとめ｜送る">LINEなどで送る</button></div>'
-                + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl)
+                + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl + ido)
                 + sec(f"{name}でこれから開く店", "期間限定の店と、館の中で移る店も入れています。", op)
                 + sec("この45日に開いた店・閉まった店", "新しい順です。", dn))
         a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
