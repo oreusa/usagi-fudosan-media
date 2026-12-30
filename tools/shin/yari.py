@@ -189,7 +189,8 @@ def kaitai(path, rel_note=''):
         d = (re.search(r'<div class="d">(.*?)</div>', f, re.S) or [None, ''])[1]
         bt = re.findall(r'<a class="([kw])" (href="[^"]*" data-k="[^"]*")>(.*?)</a>', f, re.S)
         top = ('<div class="kzv">' + f'<div class="kzn">{n}</div>' + (f'<p>{d}</p>' if d else '') + '<div class="kzb">' +
-               ''.join(f'<a class="{"dbtn" if c == "k" else "dbtn2"}" {a}>{x}</a>' for c, a, x in bt) + '</div></div>')
+               ''.join(f'<a class="{"dbtn" if c == "k" else "dbtn2"}" {a}>{x}</a>' for c, a, x in bt) + '</div>' +
+               ''.join(f'<p>{x}</p>' for x in re.findall(r'<div class="d"[^>]*>(.*?)</div>', f, re.S)[1:]) + '</div>')  # 12/30 ボタンの下の「まず、このサイトの運営が受けます」
     i0 = b.index('</div>', b.index('<div class="upd">')) + 6 if '<div class="upd">' in b else b.index('<nav')
     i0 = b.index('</div>', i0) + 6 if b[i0:i0 + 40].strip().startswith('</div>') else i0
     body = b[i0:b.index('<div class="ft">')]
