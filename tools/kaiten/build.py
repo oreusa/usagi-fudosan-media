@@ -681,6 +681,10 @@ AFI_OK = [
     (r"^MEYER", "マイヤー 鍋"), (r"^アツギ", "アツギ"), (r"^INGNI", "INGNI"), (r"^RANDA", "RANDA"), (r"^NATURAL BEAUTY BASIC", "NATURAL BEAUTY BASIC"),
     (r"^貴和製作所", "貴和製作所"), (r"^中川政七商店", "中川政七商店"), (r"^ニールズヤード", "ニールズヤードレメディーズ"), (r"^ジーンズメイト", "ジーンズメイト"),
     (r"^ポポンデッタ", "鉄道模型 Nゲージ"), (r"^ダロワイヨ", "ダロワイヨ"), (r"^ホットマン", "ホットマン タオル"), (r"^AMPHI", "アンフィ ワコール"), (r"^AMO'S STYLE", "アモスタイル"),
+    # 12/31 楽天「ブランド公式ショップ」の一覧（event.rakuten.co.jp/brand/officialshop/）に名前がある物
+    (r"^ORIHICA", "ORIHICA"), (r"^Te chichi", "Te chichi"), (r"^ハニーズ", "ハニーズ"), (r"^XEXYMIX", "XEXYMIX"), (r"^レトロガール", "レトロガール"),
+    (r"^フライング ?タイガー", "フライングタイガー"), (r"^ゴディバ", "ゴディバ"), (r"^SHIPS", "SHIPS"), (r"^Golden ?Bear", "Golden Bear"),
+    (r"^(?:Joshin|ジョーシン)三宮", "ガンプラ"),
 ]
 
 
