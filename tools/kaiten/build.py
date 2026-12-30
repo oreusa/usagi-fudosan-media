@@ -684,6 +684,12 @@ AFI_OK = [
 ]
 
 
+def afi_brand(x):
+    """館のまとめ用：その店の品を楽天でさがすリンク（表 AFI_OK にある店だけ）。(名前, アドレス)"""
+    q0 = next((q for pat, q in AFI_OK if re.search(pat, x.get("n", ""))), "")
+    return (re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ)$", "", q0), RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{urllib.parse.quote(q0)}/", safe="")) if q0 else None
+
+
 def afi_links(x):
     for pat, q0 in AFI_OK:
         if re.search(pat, x.get("n", "")):
@@ -1272,7 +1278,7 @@ for x in SP:
         made.append(slug(x))
 print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
 import kan as _kan  # 12/23 館ごとの開店・閉店まとめ
-made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE)); print("館のまとめ", _km)
+made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE, afi_brand)); print("館のまとめ", _km)
 import kouji as _kouji  # 12/25 あの工事、何ができる？（役所の公開書類・kouji.json）
 made += (_kj := _kouji.pages(TODAY, SPD, E, BASE, ICON, machi_nums)); print("あの工事", _kj)
 for sm in ("sitemap.xml", "sitemap-all.xml"):
