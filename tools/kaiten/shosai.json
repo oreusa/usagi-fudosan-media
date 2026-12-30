@@ -17544,6 +17544,154 @@
    "d": "2027-01-11",
    "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3719761.html",
    "kai": "ウッズウォークモール 1F"
+  },
+  "コロンビアスポーツウェアららぽーと和泉": {
+   "n": "コロンビアスポーツウェア ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3733432.html",
+   "kai": "4F",
+   "atsukai": "アウトドアウェア、メンズ、レディース、キッズ、シューズ、パック、アクセサリー",
+   "ato": "カスタマーセンター（電話 0120-193-821、10:00〜12:00）"
+  },
+  "ingniららぽーと和泉": {
+   "n": "INGNI ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-13",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3728696.html",
+   "kai": "3F",
+   "atsukai": "ヤングレディス INGNI",
+   "ato": "イングカスタマーサービス（電話 0120-555-465、10:00〜18:00）"
+  },
+  "techichiterrasseららぽーと和泉": {
+   "n": "Te chichi TERRASSE ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3728690.html",
+   "kai": "4F",
+   "ato": "CAN カスタマーセンター（電話 0120-112-961、9:00〜17:00）"
+  },
+  "y!mobileららぽーと和泉": {
+   "n": "Y!mobile ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3717241.html",
+   "kai": "4F",
+   "ato": "ソフトバンク和泉中央店（電話 0725-57-4498、10:00〜19:00）"
+  },
+  "ビューティーカラープラスららぽーと和泉": {
+   "n": "ビューティーカラープラス ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-08",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3706825.html",
+   "kai": "4F",
+   "atsukai": "ヘアカラー、ネイルサロン",
+   "ato": "ビューティーカラープラス コールセンター（電話 0120-069-076、10:00〜18:00）"
+  },
+  "softbank/y!mobileららぽーと和泉": {
+   "n": "SoftBank/Y!mobile ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-14",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3717248.html",
+   "kai": "4F"
+  },
+  "meyerららぽーと和泉": {
+   "n": "MEYER ららぽーと和泉",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/3712816.html",
+   "kai": "2F",
+   "ato": "株式会社マイヤージャパン お客様相談窓口（電話 0120-23-8360、10:00〜17:00）"
+  },
+  "ハニーズららぽーとexpocity": {
+   "n": "ハニーズ ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3718008.html",
+   "kai": "グリーンサイド 3F",
+   "sale": "閉店セールをしている"
+  },
+  "xexymixららぽーとexpocity": {
+   "n": "XEXYMIX ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3718003.html",
+   "kai": "グリーンサイド 2F",
+   "atsukai": "衣料品・ファッション雑貨"
+  },
+  "ピンクラテららぽーとexpocity": {
+   "n": "ピンクラテ ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3716282.html",
+   "kai": "オレンジサイド 3F",
+   "sale": "閉店セールをしている"
+  },
+  "おやさい山丹ノ菜teraoららぽーとexpocity": {
+   "n": "おやさい山 丹ノ菜 TERAO ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-03",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3716173.html",
+   "kai": "エキスポキッチン 1F"
+  },
+  "レゴストアららぽーとexpocity": {
+   "n": "レゴストア ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3716159.html",
+   "kai": "オレンジサイド 3F",
+   "ato": "レゴ(R)製品に関して www.LEGO.com/service",
+   "sale": "閉店セールをしている",
+   "what": "レゴの公式の店。12月11日から、好きなブロックを選んで詰める「ピック・ア・ブリック」が20%引き、自分で組み立てる小さな人形を3体セットで買うともう1体もらえるセールをしています。",
+   "qa": [
+    [
+     "いつまで開いている？",
+     "2027年1月11日（月・祝）までです。"
+    ],
+    [
+     "閉店セールはある？",
+     "12月11日から、ブロックをケースに詰めて買う「ピック・ア・ブリック」が各サイズ20%引き。小さな人形は3体セットを買うと1体もらえます。"
+    ],
+    [
+     "大阪でほかにレゴストアはある？",
+     "JR大阪駅とつながる「ルクア サウス」の12階に、大阪ルクア サウス店があります。"
+    ],
+    [
+     "閉まった後の問い合わせは？",
+     "レゴのお客様窓口 0800-888-0197（平日9:00〜17:00）です。"
+    ]
+   ]
+  },
+  "toptoyららぽーとexpocity": {
+   "n": "TOP TOY ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3715178.html",
+   "kai": "オレンジサイド 3F",
+   "atsukai": "フィギュア、ぬいぐるみ、ブラインドボックス、キャラクターグッズなど。",
+   "ato": "株式会社TOP TOY（電話 03-6868-5564、9:30〜18:30）"
+  },
+  "randaららぽーとexpocity": {
+   "n": "RANDA ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3712587.html",
+   "kai": "オレンジサイド 1F",
+   "sale": "閉店セールをしている"
+  },
+  "narcisららぽーとexpocity": {
+   "n": "NARCIS ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-11",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3703922.html",
+   "kai": "グリーンサイド 2F"
+  },
+  "アンジェラヴィサントららぽーとexpocity": {
+   "n": "アンジェ ラヴィサント ららぽーとEXPOCITY",
+   "p": "大阪",
+   "d": "2027-01-03",
+   "u": "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3698779.html",
+   "kai": "オレンジサイド 2F"
   }
  }
 }

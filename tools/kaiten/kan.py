@@ -10,6 +10,8 @@ W = "月火水木金土日"
 KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知らせの一覧
     ("ららぽーと堺", "lalaport-sakai", r"ららぽーと堺", "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/"),
     ("ららぽーと門真", "lalaport-kadoma", r"ららぽーと門真", "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/"),
+    ("ららぽーとEXPOCITY", "lalaport-expocity", r"ららぽーとEXPOCITY", "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/"),
+    ("ららぽーと和泉", "lalaport-izumi", r"ららぽーと和泉", "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/"),
     ("ららぽーと横浜", "lalaport-yokohama", r"ららぽーと横浜", "https://mitsui-shopping-park.com/lalaport/yokohama/openrenewal/"),
     ("ららぽーと湘南平塚", "lalaport-hiratsuka", r"ららぽーと湘南平塚", "https://mitsui-shopping-park.com/lalaport/hiratsuka/openrenewal/"),
     ("ららぽーと柏の葉", "lalaport-kashiwa", r"ららぽーと柏の葉", "https://mitsui-shopping-park.com/lalaport/kashiwa/openrenewal/"),

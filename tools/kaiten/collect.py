@@ -501,8 +501,10 @@ def lalaport(have):
             continue
         p, street = ad.group(1), ad.group(2).strip()
         for path, shop, ttl, lab in LALA_RE.findall(h):
+            # 12/30 「【2027/1/11(月)営業終了】」の「27/1」を日付と読んで落としていた（ららぽーと和泉のコロンビア・INGNI など）→ 年を先に外す
+            ttl = re.sub(r"20\d\d\s*[/／年]\s*(?=\d)", "", ttl)
             ttl, shop, lab = html.unescape(ttl).strip(), html.unescape(re.sub(r"\s+", " ", shop)).strip(), lab.strip()
-            if re.search(r"休業のお知らせ", ttl) and "オープン" not in ttl:
+            if (re.search(r"休業のお知らせ|一時クローズ|一時休店", ttl) and "オープン" not in ttl) or "ATM" in ttl:  # 12/30 数日だけの休みと、館の中のATMは閉店に入れない
                 continue
             d = md_date(ttl)
             if not d:
