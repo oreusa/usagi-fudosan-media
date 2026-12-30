@@ -54,13 +54,14 @@ def layer(fn, band=None):
         g = Image.new('RGBA', (1080, 1920)); g.putalpha(col.resize((1080, 1920))); g.alpha_composite(im); im = g
     return im
 def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」・下に小さく場所
+    v = C.get('ty', 0)  # 題を上へ（空の広いカットで始める時）
     def fn(d):
-        for k, c in enumerate(C['pref']): d.text((150, 600 + k * 150), c, font=F(118), fill=WHITE)
-        x = line(d, 345, 570, str(n), F(190, 250), 14); d.text((x + 6, 628), '秒', font=F(124), fill=WHITE)
-        line(d, 600, 806, 'の旅', F(118), 16)
-        fitc(d, 1100, C['place'][0], 62, 12, 400)
-        fitc(d, 1200, C['place'][1], 38, 3, 500)
-    return layer(fn, (400, 1400, 125))
+        for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * 150), c, font=F(118), fill=WHITE)
+        x = line(d, 345, 570 + v, str(n), F(190, 250), 14); d.text((x + 6, 628 + v), '秒', font=F(124), fill=WHITE)
+        line(d, 600, 806 + v, 'の旅', F(118), 16)
+        fitc(d, 1100 + v, C['place'][0], 62, 12, 400)
+        fitc(d, 1200 + v, C['place'][1], 38, 3, 500)
+    return layer(fn, (max(0, 400 + v), 1400 + v, 125))
 def count(n):  # 最後の 3・2・1・0
     im = Image.new('RGBA', (420, 160)); f = F(96, 350); t = str(n)
     ImageDraw.Draw(im).text(((420 - f.getlength(t)) / 2, 8), t, font=f, fill=WHITE); return soft(im, 12, 1.1, 3, 0.7)
