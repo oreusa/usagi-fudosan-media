@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-30 22:21 JST・3621件・HPの全ページ）
+# リンクの確かめ（2026-12-30 22:52 JST・3624件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／5・紅葉 12／2・イルミ 72／0・初もうで 52／3・おでかけ 1684／60・ほか 953／57
+種類ごと（見た数／開けない数）：不動産 848／5・紅葉 12／2・イルミ 72／0・初もうで 52／2・おでかけ 1684／52・ほか 956／53
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -19,22 +19,17 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/850f1f72.html）503 https://tamba-mori-park.com/events/22921/
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/b2154424.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Castle_01bs3200.jpg
-- ✗ [おでかけ] Raita Futo from Tokyo, Japan（CC BY 2.0・W（links/o/b30179c7.html）429 https://commons.wikimedia.org/wiki/File:Autumn_in_H%C5%8Dgon-in_temple_(51473623260).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] Laitche（CC BY-SA 4.0・Wikimedia Commons）（links/o/b3104e4f.html）429 https://commons.wikimedia.org/wiki/File:Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka,_November_2016_-_829.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・ウィキメディア・コモンズ）（links/o/b3a1a652.html）429 https://commons.wikimedia.org/wiki/File:171125_Kobe_Municipal_Forest_Botanical_Garden01s.jpg
-- ✗ [おでかけ] 日:Jnn（CC BY 2.1 jp・Wikimedia Commons）（links/o/b9835b8a.html）429 https://commons.wikimedia.org/wiki/File:Hikone_castle5537.JPG
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bb0c8bb4.html）429 https://commons.wikimedia.org/wiki/File:Shigaraki_Ceramic_Cultural_Park15s3872.jpg
 - ✗ [おでかけ] Mti（CC BY-SA 3.0・Wikimedia Commons）（links/o/bbdab183.html）429 https://commons.wikimedia.org/wiki/File:Kyoto_Aquarium_in_2013-5-2_No,27.JPG
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/bd8b263a.html）429 https://commons.wikimedia.org/wiki/File:251011_Minakata_Kumagusu_Archives_Tanabe_Wakayama_prefecture_Japan04s3.jpg
 - ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/bdcee2f2.html）429 https://commons.wikimedia.org/wiki/File:Centre_of_Diamor_Osaka,_Umeda_-_Mar_10,_2011.jpg
 - ✗ [おでかけ] BD Padgett（CC BY-SA 3.0・Wikimedia Common（links/o/be494005.html）429 https://commons.wikimedia.org/wiki/File:Taiji.JPG
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/be66a7ba.html）429 https://commons.wikimedia.org/wiki/File:Hall_of_halls_rokko01s2816.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/c39910a5.html）429 https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan05s3.jpg
 - ✗ [おでかけ] jetsun（CC BY-SA 3.0・Wikimedia Commons）（links/o/c3ec0737.html）429 https://commons.wikimedia.org/wiki/File:Untitled_-_panoramio_-_jetsun_(37).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
+- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/c3ed41fc.html）429 https://commons.wikimedia.org/wiki/File:Ohmi_Railway_Yokaichi_Station_ac.jpg
 - ✗ [おでかけ] 切干大根（CC BY-SA 4.0・Wikimedia Commons）（links/o/c59989ed.html）429 https://commons.wikimedia.org/wiki/File:Sakurai_station_South_20190505.jpg
-- ✗ [おでかけ] Wiiii（CC BY-SA 3.0・Wikimedia Commons）（links/o/c83435db.html）429 https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_Art_Kyoto_2010.jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/c9559bd0.html）429 https://commons.wikimedia.org/wiki/File:Kishiwada_Castle_Kishiwada_Osaka_pref_Japan04s3.jpg
 - ✗ [おでかけ] 交野タイムズ（CC BY-SA 4.0・Wikimedia Commons）（links/o/ce921417.html）429 https://commons.wikimedia.org/wiki/File:Hoshinoburanko.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/cf0f8d64.html）429 https://commons.wikimedia.org/wiki/File:250504_Asahi_beer_Oyamazaki_Villa_Museum_%C5%8Cyamazaki_Kyoto_pref_Japan01s3.jpg
@@ -43,39 +38,33 @@
 - ✗ [おでかけ] masatsu（CC BY-SA 2.0・Wikimedia Commons）（links/o/d3c4a478.html）429 https://commons.wikimedia.org/wiki/File:Night_in_Umeda,_Osaka_-_May_7,_2007.jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
 - ✗ [おでかけ] Naokijp（CC BY-SA 4.0・Wikimedia Commons）（links/o/d4a074aa.html）429 https://commons.wikimedia.org/wiki/File:2021_Views_from_Ryujin_Gomasan_Sky_Tower_001.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/d8c05936.html）429 https://commons.wikimedia.org/wiki/File:180922_Nagahama_Castle_Nagahama_Shiga_pref_Japan01.JPG
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
 - ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/dea1b415.html）429 https://commons.wikimedia.org/wiki/File:Koriyama_Castle_(Yamato),_Otte-mon_and_Otte-Mukai-yagura.jpg
-- ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
-- ✗ [おでかけ] Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）（links/o/e34b4221.html）429 https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg
+- ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
 - ✗ [おでかけ] yas.nose（CC BY 3.0・Wikimedia Commons）（links/o/e3c3c6f6.html）429 https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%B6%E3%83%B3%E3%83%99%E3%83%AA%E3%83%BC%E5%A4%9A%E5%92%8C%E7%94%B0_-_panoramio.jpg
 - ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
 - ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
 - ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/efdb38e4.html）429 https://commons.wikimedia.org/wiki/File:Jofuku_park01bs2048.jpg
 - ✗ [おでかけ] Asacyan（CC BY-SA 3.0・Wikimedia Commons）（links/o/f0dd0858.html）429 https://commons.wikimedia.org/wiki/File:Tsukashin_01.jpg
 - ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/f0f9b507.html）429 https://commons.wikimedia.org/wiki/File:Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
+- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/f70361c4.html）429 https://commons.wikimedia.org/wiki/File:Negoro-ji_(Iwade),_keidai.jpg
 - ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
 - ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
 - ✗ [おでかけ] Tokumeigakarinoaoshima（CC BY-SA 4.0・Wiki（links/o/fba077f3.html）429 https://commons.wikimedia.org/wiki/File:JTEKT_ARENA_NARA.jpg
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/fba46c93.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
 - ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
-- ✗ [おでかけ] はちみつ紅茶 ハチミツティー 2箱 50包 25袋入り2箱セット はちみつ紅茶 （links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/hanwha/cf-h-tea-2set/
-- ✗ [おでかけ] [Civil Life] 首輪 光る 犬 光る首輪 7色 レインボー 長さ71c（links/shin/kaimawari.html）TimeoutError https://item.rakuten.co.jp/civil-life/j-1106-1/
+- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
-- ✗ [ほか] 楽天でムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4/
 - ✗ [ほか] Yahoo!ショッピングでムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
-- ✗ [ほか] 楽天でちいかわをさがす →（links/kaiten/20261118-b06d7c.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでちいかわをさがす →（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでル・クルーゼをさがす →（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!ショッピングでにしむらゆうじをさがす →（links/kaiten/20261124-016d3d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AB%E3%81%97%E3%82%80%E3%82%89%E3%82%86%E3%81%86%E3%81%98%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでレゴをさがす →（links/kaiten/20261124-c3f8d7.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AC%E3%82%B4
-- ✗ [ほか] 楽天でサンリオをさがす →（links/kaiten/20261124-d34382.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでサンリオをさがす →（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでLABUBUをさがす →（links/kaiten/20261124-f01d5e.html）500 https://shopping.yahoo.co.jp/search?p=LABUBU
 - ✗ [ほか] Yahoo!ショッピングでZoff メガネをさがす →（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
@@ -85,7 +74,6 @@
 - ✗ [ほか] このお店のスタッフ募集（公式） ↗（links/kaiten/20261209-49843a.html）500 https://job-gear.net/lifecorprecruit2/AE0805841050/MDkyujin_d.htm?from=top
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
-- ✗ [ほか] 楽天でグリーンレーベル リラクシングをさがす →（links/kaiten/20261211-1c38e1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0/
 - ✗ [ほか] Yahoo!ショッピングでグリーンレーベル リラクシングをさがす →（links/kaiten/20261211-1c38e1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-8576dd.html）404 https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-a66352.html）404 https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/12714948_1819.html
@@ -128,7 +116,6 @@
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 2027年の案内平安神宮京都市左京区時間大晦日から夜通し開き、元日は 19:00（links/hatsumode.html）URLError https://www.heianjingu.or.jp/news_list/%e4%bb%a4%e5%92%8c%ef%bc%99%e5%b9%b4%e3%80%80%e5%88%9d%e8%a9%a3%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
-- ✗ [初もうで] 公式の案内を見る ↗（links/shin/_old/hatsumode/55f462.html）URLError https://sumiyoshitaisha.net/access/
 - ✗ [紅葉] 日程は公式で今夜やっています2026年の日程は公式ページで（2026年も開催）勝（links/koyo-osaka.html）URLError https://katsuo-ji-temple.or.jp/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
