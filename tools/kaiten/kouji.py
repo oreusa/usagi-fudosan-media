@@ -150,7 +150,8 @@ def pages(today, spd, esc, base, icons, machi_nums):
         if x.get("kaiten"): secs.insert(0, f'<p class="sp-more"><a href="/kaiten/{esc(x["kaiten"])}" data-k="あの工事｜正式な発表">正式な開店日が発表されました：店のページへ →</a></p>')
         k, u, num = machi_nums(x["ad"])
         if u:  # 12/30 いちばん人が来る形（山科のイオン 1本で25人）なのに、近くに家を持つ人の行き先が無かった
-            secs.insert(-1 if hoka else len(secs), _sec(f"{re.sub(r'^(?:大阪|京都|神戸|堺|横浜|川崎|さいたま|千葉|相模原)市(?=.+区)', '', k)}の家と土地は、いまいくら？",
+            # 12/31 よくある質問の後ろでは、半分の人が届く前に帰っていた → 「どんな店になる？」のすぐ後へ
+            secs.insert(2 if x.get("kaiten") else 1, _sec(f"{re.sub(r'^(?:大阪|京都|神戸|堺|横浜|川崎|さいたま|千葉|相模原)市(?=.+区)', '', k)}の家と土地は、いまいくら？",
                 (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
                 + f'<p class="sp-more"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">近くに家や土地がある方へ：いくらで売れるか、無料で聞く →</a></p>'
                 + f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">街の相場をくわしく見る →</a></p>'))
