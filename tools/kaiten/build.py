@@ -670,12 +670,16 @@ AFI_OK = [
     (r"ABC-MART|ABCマート", "ABC-MART"), (r"MOONSTAR|ムーンスター", "ムーンスター 靴"), (r"Zoff|ゾフ", "Zoff メガネ"), (r"OWNDAYS|オンデーズ", "OWNDAYS"),
     (r"プチバトー|PETIT BATEAU", "プチバトー"), (r"グリーンレーベル", "グリーンレーベル リラクシング"), (r"ロペピクニック", "ロペピクニック"),
     (r"靴下屋", "靴下屋"), (r"ハニーズ|Honeys", "ハニーズ"), (r"テチチ", "テチチ"), (r"レプシィム|LEPSIM", "レプシィム"),
+    # 12/30 閉まる店にも出す（いちばん読まれるのが閉店の話）。品物を今も通販で売っているブランドだけ
+    (r"リラックマ", "リラックマ グッズ"), (r"ムーミン", "ムーミン グッズ"), (r"L\.L\.Bean", "L.L.Bean"), (r"ミズノ", "ミズノ"), (r"COMME CA", "コムサイズム"),
+    (r"AZUL BY MOUSSY", "AZUL BY MOUSSY"), (r"^ikka|[ 　]ikka", "ikka"), (r"ライトオン|Right-on", "ライトオン"), (r"アースミュージック|earth music", "earth music&ecology"),
+    (r"^Champion", "チャンピオン 服"), (r"リーボック|Reebok", "リーボック"), (r"アーノルド ?パーマー", "アーノルドパーマー"), (r"^WEGO", "WEGO"), (r"Hacoa", "Hacoa"),
+    (r"^SM2", "SM2"), (r"^coen", "coen"), (r"AMOSTYLE|アモスタイル", "アモスタイル"), (r"moimoln", "moimoln"), (r"Hush Puppies", "ハッシュパピー 靴"), (r"ベルーナ", "ベルーナ"),
+    (r"ブランシェス", "ブランシェス 子供服"), (r"デコホーム", "ニトリ デコホーム"),
 ]
 
 
 def afi_links(x):
-    if x.get("k") == "close":
-        return ""
     for pat, q0 in AFI_OK:
         if re.search(pat, x.get("n", "")):
             break
@@ -684,11 +688,13 @@ def afi_links(x):
     q = urllib.parse.quote(q0)
     ra = RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{q}/", safe="")
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
-    return (f'<section class="sp-sec sp-buy"><h2>{E(q0.replace(" グッズ", ""))}の品を通販で見る</h2>'
-            f'<p class="sp-chk">お店に行けない日も、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
+    shimaru = x.get("k") == "close"
+    na = E(re.sub(r" (グッズ|服|靴|子供服)$", "", q0))
+    return (f'<section class="sp-sec sp-buy"><h2>{na}の品{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
+            f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             '<div class="sp-btn">'
-            f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
-            f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
+            f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で見る ↗</a>'
+            f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!で見る ↗</a>'
             '</div></section>')
 
 
@@ -843,7 +849,7 @@ def machi_nums(pl2):
 
 
 # 12/23 館や会社のサイトの説明（「…店舗をご案内します」「大阪・奈良・東京に店舗を置く…」）は、その店の紹介ではない
-ANNAI = re.compile(r"ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ|Instagram|インスタグラム|ログインして|情報サイト|ページです|サイトです|グループ一丸|スケジュールについて|下記店舗|注目の\d+店舗|各ショップ 新規オープン|思わず誰かに贈って|^を|\.\.\.?\s*$|…\s*$")  # 12/27 インスタのログイン画面の文・会社のサイトの説明・切れた文が「公式の発表では」と出ていた
+ANNAI = re.compile(r"の記事です|当社は|ご案内します|ご案内しています|ご紹介します|ご紹介しています|に店舗を置く|の店舗情報|店舗一覧|公式サイト(?:です|。|$)|公式ホームページ|Instagram|インスタグラム|ログインして|情報サイト|ページです|サイトです|グループ一丸|スケジュールについて|下記店舗|注目の\d+店舗|各ショップ 新規オープン|思わず誰かに贈って|^を|\.\.\.?\s*$|…\s*$")  # 12/27 インスタのログイン画面の文・会社のサイトの説明・切れた文が「公式の発表では」と出ていた
 
 
 def intro_html(x, g, dl, srcname, stn):
