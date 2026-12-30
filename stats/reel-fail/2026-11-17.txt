@@ -1,4 +1,0 @@
-数字の答え合わせで止めた：
- - 公式ページが開けない：https://www.mino-park.jp/event/art/1087/（<urlopen error timed out>）
- - 公式ページが開けない：https://www.mino-park.jp/about/182/（<urlopen error timed out>）
- - 公式ページが開けない：https://www.mino-park.jp/koyo/（<urlopen error timed out>）
