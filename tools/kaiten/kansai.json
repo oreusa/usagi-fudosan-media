@@ -5872,6 +5872,34 @@
    "g": "泊まる",
    "added": "2026-12-30",
    "src": "kai"
+  },
+  {
+   "d": "2027-01-13",
+   "k": "open",
+   "p": "和歌山",
+   "n": "ローソン 闘鶏神社前店",
+   "pt": "ローソンの新しいお店（ローソンの新店情報より）。",
+   "pl": "田辺市湊704‐2",
+   "tm": "",
+   "u": "https://www.lawson.co.jp/newstore/kinki.html",
+   "added": "2026-12-30",
+   "src": "lawson",
+   "auto": 1,
+   "g": "コンビニ"
+  },
+  {
+   "d": "2027-01-11",
+   "k": "close",
+   "p": "兵庫",
+   "n": "Upper Village ららぽーと甲子園",
+   "pt": "ららぽーと甲子園のお店。この日で営業を終えます。",
+   "pl": "西宮市甲子園八番町1-100（ららぽーと甲子園）",
+   "tm": "",
+   "u": "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/3719761.html",
+   "added": "2026-12-30",
+   "src": "lalaport",
+   "auto": 1,
+   "n0": "Upper Village"
   }
  ]
 }
