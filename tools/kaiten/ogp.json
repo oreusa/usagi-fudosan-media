@@ -2083,6 +2083,12 @@
 "site": "阪急百貨店",
 "tried": "2026-12-04"
 },
+"https://www.hankyu-hotel.com/hotel/hh/kyotoshh/contents/finale/": {
+"desc": "Finale おおきに、ありがとう〜45年間の大切な思い出〜。これまでのご愛顧への感謝を込めて、フィナーレを彩る特別な宿泊プランをご用意しました。京都新阪急ホテルで過ごすひとときを、ゆっくりとお楽しみください。",
+"img": "",
+"site": "hankyu-hotel.com",
+"tried": "2026-12-30"
+},
 "https://www.hardoff.co.jp/news/info/n5123/": {
 "desc": "楽器・家電・家具などの中古品を扱うハードオフグループのニュース（お知らせ/プレスリリース）ページです。お知らせ・プレスリリースや各種サービス情報などを掲載しています。",
 "img": "https://www.hardoff.co.jp/assets/img/common/og-21b2e6f68c.png",
@@ -2177,11 +2183,23 @@
 "site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
 "tried": "2026-12-07"
 },
+"https://www.maru-jyu.com/information/4885/": {
+"desc": "【東急プラザ新長田店】閉店のお知らせ ｜ 手芸の丸十は、関西を中心に全国で61店舗を展開しています。「あなたの近くにある手芸屋さん」として、地域に寄り添いながら、手芸材料や手芸キット、生地・布などの手芸用品を販売しています。",
+"img": "https://www.maru-jyu.com/wp-content/uploads/2026/12/9cc1459c084b89b563fd852d172ef3ed.png",
+"site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
+"tried": "2026-12-30"
+},
 "https://www.maru-jyu.com/shop/172/": {
 "desc": "あまがさきキューズモール店 ※閉店 ｜ 手芸の丸十は、関西を中心に全国で61店舗を展開しています。「あなたの近くにある手芸屋さん」として、地域に寄り添いながら、手芸材料や手芸キット、生地・布などの手芸用品を販売しています。",
 "img": "",
 "site": "生地・布・手芸材料が豊富な手芸用品專門店 ｜手芸の丸十",
 "tried": "2026-12-23"
+},
+"https://www.mitsubishi-logistics.co.jp/news/2026/20261102_01.html": {
+"desc": "三菱倉庫の「「神戸ハーバーランドｕｍｉｅ モザイク」一時閉館のお知らせ」の記事です。当社は、物流事業、不動産開発・賃貸事業などを営んでいます。企業活動を通じ、適正な利潤の確保と会社の安定した成長を図り、ステークホルダーの皆様に報いるとともに、豊かで持続可能な社会の実現に貢献します。",
+"img": "https://www.mitsubishi-logistics.co.jp/app-files/img/symbol/ogp.png",
+"site": "三菱倉庫株式会社",
+"tried": "2026-12-30"
 },
 "https://www.okuwa.net/kouhou/pdf/2026/release1127.pdf": {
 "desc": "",
@@ -2207,6 +2225,12 @@
 "site": "金・貴金属ブランド買取のおたからや",
 "tried": "2026-12-13"
 },
+"https://www.san-x.co.jp/ja/store-blogs/2026-12-post-0236310": {
+"desc": "",
+"img": "https://www.san-x.co.jp/uploads/1797215790653-oatew8yfx5h/novelty_kobe.webp",
+"site": "サンエックス",
+"tried": "2026-12-30"
+},
 "https://www.sundi.co.jp/shop/details-higashiosakatomoi.html": {
 "desc": "ディスカウントスーパーサンディの店舗・チラシ詳細ページ。",
 "img": "",
@@ -2224,6 +2248,12 @@
 "img": "",
 "site": "sundi.co.jp",
 "tried": "2026-12-04"
+},
+"https://www.sweets-paradise.jp/news/news_cat/2026/12/16/31629/": {
+"desc": "",
+"img": "",
+"site": "公式スイーツパラダイス",
+"tried": "2026-12-30"
 },
 "https://www.toyoko-inn.com/campaign/open_soon/": {
 "desc": "東横インのおすすめ情報｜新規オープンホテル 。当サイトからの予約が最安値！会員登録や事前カード決済でさらにお得に！ビジネス出張、観光、 格安旅行など幅広い用途でご利用ください。",
