@@ -6,7 +6,7 @@
   {
    "name": "来た人（人だけ・きのう 12/29）",
    "num": 73,
-   "line": "1日43人（7日で 291）",
+   "line": "1日43人（7日で 292）",
    "note": ""
   },
   {
@@ -107,7 +107,7 @@
   {
    "id": "src",
    "name": "来た元（どこから来たか）",
-   "num": "ほか（www.facebook.com） 72・ほか（m.facebook.com） 60・Threads 47・直接・アプリ 38・Bing 36・X 30・Yahoo 4・ほか（lm.facebook.com） 2",
+   "num": "ほか（www.facebook.com） 72・ほか（m.facebook.com） 60・Threads 47・直接・アプリ 38・Bing 36・X 30・Yahoo 4・もう片方のHP 2",
    "line": "検索（Google・Yahoo・Bing・AI）から 週30人",
    "ans": "当たり",
    "why": "投稿は出した日しか来ない。検索は毎日来る",
@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7954・crawler 1343・OAI-SearchBot 577・bingbot 63・Reflectionbot 2・申し込みページ（見えない欄まで触った） 2",
+   "num": "HeadlessChrome 7958・crawler 1343・OAI-SearchBot 578・bingbot 63・Reflectionbot 2・申し込みページ（見えない欄まで触った） 2",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -299,7 +299,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 9件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
+   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 15件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -5984,6 +5984,10 @@
    [
     "2026-12-30",
     291
+   ],
+   [
+    "2026-12-30",
+    292
    ]
   ],
   "idx": [
@@ -8461,6 +8465,10 @@
    ],
    [
     "2026-12-29",
+    0
+   ],
+   [
+    "2026-12-30",
     0
    ],
    [
