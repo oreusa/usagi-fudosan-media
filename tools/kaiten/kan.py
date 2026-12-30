@@ -18,6 +18,12 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("ららぽーと柏の葉", "lalaport-kashiwa", r"ららぽーと柏の葉", "https://mitsui-shopping-park.com/lalaport/kashiwa/openrenewal/"),
     ("ららぽーと立川立飛", "lalaport-tachikawa", r"ららぽーと立川立飛", "https://mitsui-shopping-park.com/lalaport/tachikawa/openrenewal/"),
     ("ららぽーと海老名", "lalaport-ebina", r"ららぽーと海老名", "https://mitsui-shopping-park.com/lalaport/ebina/openrenewal/"),
+    ("ららぽーとTOKYO-BAY", "lalaport-tokyobay", r"ららぽーとTOKYO-BAY", "https://mitsui-shopping-park.com/lalaport/tokyo-bay/openrenewal/"),
+    ("ららぽーと豊洲", "lalaport-toyosu", r"ららぽーと豊洲", "https://mitsui-shopping-park.com/lalaport/toyosu/openrenewal/"),
+    ("ららぽーと新三郷", "lalaport-shinmisato", r"ららぽーと新三郷", "https://mitsui-shopping-park.com/lalaport/shinmisato/openrenewal/"),
+    ("ららぽーと富士見", "lalaport-fujimi", r"ららぽーと富士見", "https://mitsui-shopping-park.com/lalaport/fujimi/openrenewal/"),
+    ("ラゾーナ川崎", "lazona-kawasaki", r"ラゾーナ川崎", "https://mitsui-shopping-park.com/lazona-kawasaki/openrenewal/"),
+    ("ららぽーと甲子園", "lalaport-koshien", r"ららぽーと甲子園", "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/"),
 ]
 
 
@@ -78,8 +84,8 @@ def pages(items, today, spd, slug, shosai, esc, base):
         def li(x):
             s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
-            v = "閉店" if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
-            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
+            v = ("館内で移転" if "館内で移転" in (x.get("pt") or "") else "閉店") if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
+            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name) or s.get("atsukai", ""), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
             nm = x.get("n0") or x["n"]
             u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
             return f'<a href="{esc(u)}" data-k="館のまとめ｜店">{esc(nm)}<small>{esc("・".join(b for b in bits if b))}</small></a>'
@@ -90,7 +96,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
         ver = "閉店" if nx["k"] == "close" else "オープン"
         when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
-        dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}〜{_d(cl[-1]).month}/{_d(cl[-1]).day}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
+        dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}{"" if cl[0]["d"] == cl[-1]["d"] else f"〜{_d(cl[-1]).month}/{_d(cl[-1]).day}"}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
              way_of(r, shosai, esc) + \
              [("元の発表", f'<a href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式">{esc(name)}の公式のお知らせ ↗</a>')]
         g = re.search(r'<div class="sp-hero">.*?<h1>', t, re.S).group(0)
