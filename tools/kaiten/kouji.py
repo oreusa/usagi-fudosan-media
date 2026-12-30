@@ -24,6 +24,7 @@ YAKUSHO = [  # 新しい届け出の一覧がある所（毎日の見張りは k
     ("奈良県", "https://www.pref.nara.lg.jp/n101/31662.html"),
     ("和歌山県", "https://www.pref.wakayama.lg.jp/prefg/060300/rittiho/rittihou.html"),
 ]
+from urllib.parse import quote
 TENNIS = 23.77 * 10.97  # ダブルスのコート1面（㎡）
 
 
@@ -147,8 +148,12 @@ def pages(today, spd, esc, base, icons, machi_nums):
         if hoka: secs.append(_sec("ほかの工事は何ができる？", '<div class="drel">' + "".join(li(y) for y in hoka) + "</div>"
                                   + '<p class="sp-more"><a href="/kaiten/kouji" data-k="あの工事｜一覧">「あの工事、何ができる？」の一覧 →</a></p>'))
         if x.get("kaiten"): secs.insert(0, f'<p class="sp-more"><a href="/kaiten/{esc(x["kaiten"])}" data-k="あの工事｜正式な発表">正式な開店日が発表されました：店のページへ →</a></p>')
-        k, u, _ = machi_nums(x["ad"])
-        if u: secs.append(f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">{esc(k)}の家と土地の相場を見る →</a></p>')
+        k, u, num = machi_nums(x["ad"])
+        if u:  # 12/30 いちばん人が来る形（山科のイオン 1本で25人）なのに、近くに家を持つ人の行き先が無かった
+            secs.insert(-1 if hoka else len(secs), _sec(f"{re.sub(r'^(?:大阪|京都|神戸|堺|横浜|川崎|さいたま|千葉|相模原)市(?=.+区)', '', k)}の家と土地は、いまいくら？",
+                (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
+                + f'<p class="sp-more"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">近くに家や土地がある方へ：いくらで売れるか、無料で聞く →</a></p>'
+                + f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">街の相場をくわしく見る →</a></p>'))
         secs.append(f'<p class="sp-chk">{chui}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
         q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
         btn = (f'<a class="p" href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜書類ボタン">役所の書類を見る ↗</a>'
