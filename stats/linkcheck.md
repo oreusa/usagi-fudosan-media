@@ -1,6 +1,6 @@
-# リンクの確かめ（2026-12-30 21:30 JST・3620件・HPの全ページ）
+# リンクの確かめ（2026-12-30 21:57 JST・3621件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 848／5・紅葉 12／2・イルミ 72／0・初もうで 52／2・おでかけ 1684／18・ほか 952／56
+種類ごと（見た数／開けない数）：不動産 848／5・紅葉 12／2・イルミ 72／0・初もうで 52／2・おでかけ 1684／18・ほか 953／53
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -23,9 +23,7 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://prtimes.com/main/html/rd/p/000000008.000183798.html
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
-- ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://prtimes.jp/main/html/rd/p/000000019.000127591.html
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] Yahoo!ショッピングでムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
@@ -72,7 +70,6 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/_old/hatsuuri/a1385e.html）URLError https://aeon.jp/sc/dainichi/event/26to27eigyojikan-info.html
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/12a791.html）404 https://www.porta.co.jp/storage/files/HP%E7%94%A8%E4%BB%AE%E5%8E%9F%E7%A8%BF.pdf
-- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/2b5d69.html）URLError https://www.lopia.jp/shops/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/35283a.html）404 https://www.fournines.co.jp/information/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%BA-%E7%9B%B4%E5%96%B6%E5%BA%97%E3%83%BB%E5%B0%82%E9%96%80%E5%BA%97-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%96%B6%E6%A5%AD/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/8d62ef.html）TimeoutError https://www.yodobashi.com/ec/support/news/2612040033654/index.html
