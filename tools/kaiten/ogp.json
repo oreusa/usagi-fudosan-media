@@ -578,13 +578,13 @@
 },
 "https://nambaparks.com/shopnews/33120": {
 "desc": "南海なんば駅直結の、なんばパークス（なんばPARKS）公式サイトです。なんばパークスのショップニュースがご覧いただけます。",
-"img": "https://nambaparks.com/ogp.jpg",
+"img": "",
 "site": "なんばパークス（なんばPARKS）",
 "tried": "2026-12-30"
 },
 "https://nambaparks.com/shopnews/33128": {
 "desc": "南海なんば駅直結の、なんばパークス（なんばPARKS）公式サイトです。なんばパークスのショップニュースがご覧いただけます。",
-"img": "https://nambaparks.com/ogp.jpg",
+"img": "",
 "site": "なんばパークス（なんばPARKS）",
 "tried": "2026-12-30"
 },
@@ -2217,7 +2217,7 @@
 },
 "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html": {
 "desc": "阪急百貨店 神戸阪急 各売場の最新情報をご覧いただけます。",
-"img": "https://www.hankyu-dept.co.jp/kobe/shopnews/detail/__icsFiles/afieldfile/2026/11/01/1216patiostage2_350.jpg",
+"img": "",
 "site": "阪急百貨店",
 "tried": "2026-12-04"
 },
