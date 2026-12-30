@@ -165,7 +165,7 @@ def std(seg, rv, ac):
             itsu = "・".join(ds)
         if x and not re.search(r"\d{1,2}:\d\d", jikan or ""):
             if jikan:
-                _j = re.split(r"[。]", jikan)[0]
+                _j = re.sub(r"^（([^（）]*)）$", r"\1", re.split(r"[。]", jikan)[0])  # 12/30 「1/4から（1/5からの店もある）」がカッコ二重になり「1/4から（）」と出ていた
                 itsu = f"{itsu}（{_j if len(_j) <= 24 else _j[:24].rsplit('、', 1)[0]}）"  # 12/30 言葉の途中で切らない（「MEGAドン・キホー」）
             jikan = ""
         # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
