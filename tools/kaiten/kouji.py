@@ -153,7 +153,7 @@ def pages(today, spd, esc, base, icons, machi_nums):
             # 12/31 よくある質問の後ろでは、半分の人が届く前に帰っていた → 「どんな店になる？」のすぐ後へ
             secs.insert(2 if x.get("kaiten") else 1, _sec(f"{re.sub(r'^(?:大阪|京都|神戸|堺|横浜|川崎|さいたま|千葉|相模原)市(?=.+区)', '', k)}の家と土地は、いまいくら？",
                 (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
-                + f'<p class="sp-more"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">近くに家や土地がある方へ：いくらで売れるか、無料で聞く →</a></p>'
+                + f'<p class="sp-chk">近くに家や土地がある方は、いまの値段を無料で聞けます。お名前は書かなくても大丈夫です。</p><p class="sp-more oki"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">いくらで売れるか、無料で聞く →</a></p>'
                 + f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">街の相場をくわしく見る →</a></p>'))
         secs.append(f'<p class="sp-chk">{chui}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
         q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
