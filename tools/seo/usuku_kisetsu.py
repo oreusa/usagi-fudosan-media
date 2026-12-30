@@ -14,7 +14,9 @@ META = '<meta name="robots" content="noindex,follow" data-usuku="k">'
 # 12/26 年末年始に店や寺の名前で探す人は Bing から着いていた（三宮オーパ2・西宮阪急の年始の営業時間、神戸ラピスホールの除夜の鐘）のに、初売りの1店 約1,170枚は
 # 全部の検索から外れていた。薄いと困るのは Google の評価だけ → この3つは googlebot だけの noindex にし、全部入りのサイトマップ（Bing・IndexNow 用）には残す
 META_G = META.replace('name="robots"', 'name="googlebot"')
-GDAKE = ("hatsuuri", "toshikoshi", "hatsumode")
+# 12/30 店の名前で探す人は Bing から来るのに、開店・閉店の1店 117/423枚（関西）が全部の検索から外れていた（コムサ和泉など閉店の店も）→ 開店も Google だけ外す
+GDAKE = ("hatsuuri", "toshikoshi", "hatsumode", "kaiten")
+dup = set()  # 同じ店の2枚目は、どの検索にも出さない
 MIN = 600
 def text_len(s):
     b = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>", "", s, flags=re.S | re.I)
@@ -82,7 +84,7 @@ for d in (os.path.join(R, "kaiten"), os.path.join(R, "shin", "kaiten")):
         if not m: continue
         k = m.group(1).strip()
         if seen.get(k, u) != u:
-            thin.add(u)
+            thin.add(u); dup.add(u)
             if 'name="robots"' not in s: open(p, "w", encoding="utf-8").write(s.replace("</head>", META + "</head>", 1))
         else:
             seen[k] = u
@@ -105,7 +107,7 @@ for sm in ("sitemap.xml", "sitemap-all.xml", "sitemap-main.xml"):
     _mita = set()
     y = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>\s*", lambda m: "" if m.group(1) in _mita else (_mita.add(m.group(1)) or m.group(0)), y, flags=re.S)
     for u in thin:
-        if sm != "sitemap-main.xml" and u.split("/")[0] in GDAKE: continue  # Google に渡してあるのは main だけ
+        if sm != "sitemap-main.xml" and u.split("/")[0] in GDAKE and u not in dup: continue  # Google に渡してあるのは main だけ
         y = re.sub(r"<url>\s*<loc>https://" + re.escape(HOST) + "/" + re.escape(u) + r"/?</loc>.*?</url>\s*", "", y, flags=re.S)
     if y != x: rm += x.count("<url>") - y.count("<url>"); open(p, "w", encoding="utf-8").write(y)
 print(f"季節の1件ページ：薄い {len(thin)}枚 noindex・サイトマップから {rm}行外した／中身あり {len(keep)}枚")
