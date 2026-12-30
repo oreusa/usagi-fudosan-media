@@ -842,6 +842,12 @@ def machi_nums(pl2):
     m = re.search(r"住宅地の地価は、(令和\d+年地価公示（[^）]*）)で前の年から([+\-−±]?[\d.]+%)", de)
     if m:
         s.append(f"{k}の住宅地の地価は、{m.group(1)}で前の年から{m.group(2)}。")
+    m = re.search(r"([^。]{2,4}の\d+の市区町村で\d+位)です", de)
+    if m and s:
+        s[-1] = s[-1][:-1] + f"（{m.group(1)}）。"
+    m = re.search(r"(20\d\d年度)に売れた平均は([^。]+?)（レインズ）", de)
+    if m:
+        s.append(f"{m.group(1)}に売れた値段の平均は、{m.group(2)}です（レインズ）。")
     m = re.search(r"人口([\d,]+人)（5年で([+\-−±]?[\d.]+%)）", de)
     if m:
         s.append(f"人口は{m.group(1)}（5年で{m.group(2)}）。")
