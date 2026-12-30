@@ -692,10 +692,10 @@ def afi_links(x):
     na = E(re.sub(r" (グッズ|服|靴|子供服)$", "", q0))
     return (f'<section class="sp-sec sp-buy"><h2>{na}の品{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
-            '<div class="sp-btn">'
-            f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で見る ↗</a>'
-            f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!で見る ↗</a>'
-            '</div></section>')
+            # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
+            f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
+            f'<p class="sp-more"><a href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!ショッピングで{na}をさがす →</a></p>'
+            '</section>')
 
 
 
