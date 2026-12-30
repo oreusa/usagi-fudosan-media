@@ -685,7 +685,12 @@ AFI_OK = [
     (r"^ORIHICA", "ORIHICA"), (r"^Te chichi", "Te chichi"), (r"^ハニーズ", "ハニーズ"), (r"^XEXYMIX", "XEXYMIX"), (r"^レトロガール", "レトロガール"),
     (r"^フライング ?タイガー", "フライングタイガー"), (r"^ゴディバ", "ゴディバ"), (r"^SHIPS", "SHIPS"), (r"^Golden ?Bear", "Golden Bear"),
     (r"^(?:Joshin|ジョーシン)三宮", "ガンプラ"),
+    # 12/31 名前では出ない店は、その店で売っている物の名前で（AFI_MONO＝「〇〇の品」ではなく「〇〇」と書く）
+    (r"三省堂書店", "本"), (r"^手芸の丸十", "手芸用品"), (r"^カメラのキタムラ", "カメラ"), (r"^パーツクラブ", "アクセサリーパーツ"), (r"^ガシャポンのデパート", "ガシャポン"),
+    (r"^アストロプロダクツ", "工具"), (r"^アナヒータストーンズ", "天然石"), (r"^ボディメーカー", "筋トレ用品"), (r"^HMV", "CD"), (r"^サックスバー", "バッグ"), (r"^アスビー", "スニーカー"),
+    (r"^212 KITCHEN", "キッチン用品"), (r"^織部", "和食器"), (r"^メーカーズシャツ", "ワイシャツ"),
 ]
+AFI_MONO = {"ガンプラ", "本", "手芸用品", "カメラ", "アクセサリーパーツ", "ガシャポン", "工具", "天然石", "筋トレ用品", "CD", "バッグ", "スニーカー", "キッチン用品", "和食器", "ワイシャツ", "鉄道模型"}
 
 
 def afi_brand(x):
@@ -705,7 +710,7 @@ def afi_links(x):
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
     shimaru = x.get("k") == "close"
     na = E(re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ)$", "", q0))
-    return (f'<section class="sp-sec sp-buy"><h2>{na}の品{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
+    return (f'<section class="sp-sec sp-buy"><h2>{na}{"" if na in AFI_MONO else "の品"}{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
             f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
