@@ -12,6 +12,7 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("ららぽーと門真", "lalaport-kadoma", r"ららぽーと門真", "https://mitsui-shopping-park.com/lalaport/kadoma/openrenewal/"),
     ("ららぽーとEXPOCITY", "lalaport-expocity", r"ららぽーとEXPOCITY", "https://mitsui-shopping-park.com/lalaport/expocity/openrenewal/"),
     ("ららぽーと和泉", "lalaport-izumi", r"ららぽーと和泉", "https://mitsui-shopping-park.com/lalaport/izumi/openrenewal/"),
+    ("天王寺ミオ", "tennoji-mio", r"天王寺ミオ", "https://www.tennoji-mio.co.jp/newshop/renewal_close_list"),
     ("ららぽーと横浜", "lalaport-yokohama", r"ららぽーと横浜", "https://mitsui-shopping-park.com/lalaport/yokohama/openrenewal/"),
     ("ららぽーと湘南平塚", "lalaport-hiratsuka", r"ららぽーと湘南平塚", "https://mitsui-shopping-park.com/lalaport/hiratsuka/openrenewal/"),
     ("ららぽーと柏の葉", "lalaport-kashiwa", r"ららぽーと柏の葉", "https://mitsui-shopping-park.com/lalaport/kashiwa/openrenewal/"),
@@ -66,6 +67,7 @@ def pages(items, today, spd, slug, shosai, esc, base):
         dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
         nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
         ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
+        ad = ad[:ad.find(name) + len(name)] if name in ad else ad  # 12/30 「天王寺ミオ BOX cafe&space 天王寺ミオ店」のように、中の店の名前まで場所に出ていた
 
         def li(x):
             s = shosai(x["n"], x["d"], x); d = _d(x)
