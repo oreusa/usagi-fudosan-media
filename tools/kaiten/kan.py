@@ -28,6 +28,7 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("有明ガーデン", "ariake-garden", r"有明ガーデン", "https://ariake.shopping-sumitomo-rd.com/facility_notice/3066/"),
     ("横浜ベイクォーター", "yokohama-bayquarter", r"横浜ベイクォーター", "https://www.yokohama-bayquarter.com/"),
     ("ノースポート・モール", "northport-mall", r"ノースポート・モール", "https://www.northport.jp/information/"),
+    ("ビナウォーク", "vinawalk", r"ビナウォーク", "https://www.odakyu-sc.com/vinawalk/information/"),
 ]
 
 
