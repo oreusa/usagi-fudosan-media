@@ -70,9 +70,9 @@ def first_view(s, city, word, cap, st, ended, tx, date):
     md = re.sub(r"^\d+年", "", date)
     want = quote("解体の見積り")
     b1 = "来年度に向けて見積りを頼む" if ended else "見積りを無料で頼む"
-    fv = (f'<div class="fv"><div class="n">{num}{stt}</div><div class="d">{dl}市の公式ページで{md}に確認</div><div class="bt">'
+    fv = (f'<div class="fv"><div class="n">{num}{stt}</div><div class="d">{dl}{city[-1] if city[-1] in "市区町村" else "市"}の公式ページで{md}に確認</div><div class="bt">'
           f'<a class="k" href="/moushikomi?lite=1&amp;want={want}&amp;memo={quote(city + "の家の解体費用を知りたいです。")}&amp;pl={quote(CITY[city][1] + city)}" data-k="見積りを相談｜最初の画面">{b1}</a>'
-          '<a class="w" href="#keisan" data-k="最初の画面｜30秒で目安">30秒で目安を出す</a></div></div>')
+          '<a class="w" href="#keisan" data-k="最初の画面｜30秒で目安">30秒で目安を出す</a></div><div class="d" style="margin:10px 0 0">まず、このサイトの運営が受けます。<br>会社の紹介は、ご希望の時だけです。</div></div>')
     s, n = re.subn(r'<p class="sub">.*?</p>', lambda _m: fv, s, count=1, flags=re.S)
     assert n == 1, city
     toc = '<nav class="toc" aria-label="このページの目次">' + "".join(f'<a href="#{i}" data-k="目次｜{t}">{t}</a>' for i, t in TOC if f'<section id="{i}"' in s) + '</nav>'
