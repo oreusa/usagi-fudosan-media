@@ -1,0 +1,35 @@
+[
+ {
+  "date": "2026-12-31",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪急千里線で、終点の北千里より、1つ手前の山田の方が乗り降りが多くなっています。\n関西まちランキング No.94｜阪急千里線 大阪府内9駅🚃\n1位 関大前 2万4,655人、2位 山田 2万3,628人、3位 北千里 2万2,451人。\n2023年は北千里が538人多く、2024年に山田が上になり、2025年の差は1,177人です。\n人数は2025年の通年平均の乗り降りです（阪急電鉄の公表）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は阪急宝塚線。",
+  "threads_thread": [
+   "出典：阪急電鉄「駅別乗降人員」2025年 通年平均（2024年・2023年も同じページの年別の表）\nhttps://www.hankyu.co.jp/station/passenger/",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-1231a#r94"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r94.jpg",
+  "image_alt": "阪急千里線で、終点の北千里より、1つ手前の山田の方が乗り降りが多くなっています。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪急千里線、終点の北千里より1つ手前の山田が多い（2025年 通年平均の乗り降り）\n1位 関大前 2万4,655人、2位 山田 2万3,628人、3位 北千里 2万2,451人\n#阪急千里線 #山田",
+  "x_thread": [
+   "阪急電鉄のお知らせです（12/30時点）\nhttps://www.hankyu.co.jp/station/passenger/\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-1231a#r94"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-1231-x07.jpg",
+  "image_alt": "阪急千里線、終点の北千里より1つ手前の山田が多い（2025年 通年平均の乗り降り）",
+  "booked": false
+ }
+]
