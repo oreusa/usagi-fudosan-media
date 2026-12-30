@@ -471,13 +471,14 @@ def chains(have):
 
 # 11/17 夜 商業施設：ららぽーとの「オープン・リニューアル」（三井ショッピングパーク公式。施設ごとに1ページ、住所もそのページの〒の後ろ）
 LALA = ["tokyo-bay", "kashiwa", "toyosu", "tachikawa", "yokohama", "ebina", "hiratsuka", "shinmisato", "fujimi",
-        "koshien", "izumi", "expocity", "sakai", "kadoma"]
-LALA_RE = re.compile(r'<a href="(/lalaport/[^"]+/openrenewal/\d+\.html)">.*?md-col4_04__box__text--small">[^|<]*\|\s*<span class="label">\s*(.*?)\s*</span>'
+        "koshien", "izumi", "expocity", "sakai", "kadoma",
+        "/lazona-kawasaki", "/divercity-tokyo"]  # 12/30 頭が / の物は、ららぽーと以外の三井の館（同じ作りのお知らせ。ラゾーナのどんぐり共和国・中川政七商店などの閉店が0件だった）
+LALA_RE = re.compile(r'<a href="(/[^"]+/openrenewal/\d+\.html)">.*?md-col4_04__box__text--small">[^|<]*\|\s*<span class="label">\s*(.*?)\s*</span>'
                      r'.*?md-col4_04__box__title">([^<]*)</p>.*?<span class="label ?">([^<]*)</span>', re.S)
 
 
 def md_date(t):
-    m = re.search(r"(\d{1,2})\s*/\s*(\d{1,2})", z2h(t))
+    m = re.search(r"(\d{1,2})\s*[/月]\s*(\d{1,2})", z2h(t))  # 12/30 「1月11日(月・祝)」の形を読めず、豊洲・新三郷の閉店が全部落ちていた
     if not m:
         return None
     try:
@@ -487,11 +488,17 @@ def md_date(t):
     return d.replace(year=d.year + 1) if d < TODAY - datetime.timedelta(days=120) else d
 
 
+def yakata(t):
+    """館の名前の芯。同じ日に閉まる同じ名前の店が別の館にもある（1/11 の OUTSIDE THE BOX は平塚と豊洲）ので、二重かどうかは館も見る（12/30）"""
+    m = re.search(r"(ららぽーと|ラゾーナ|ダイバーシティ)\s*([^\s（）()0-9]*)", unicodedata.normalize("NFKC", t))
+    return (m.group(1) + (re.sub(r"店$", "", m.group(2)) if m.group(1) == "ららぽーと" else "")).lower() if m else ""
+
+
 def lalaport(have):
     out = []
     for slug in LALA:
         try:
-            h = get(f"https://mitsui-shopping-park.com/lalaport/{slug}/openrenewal/")
+            h = get("https://mitsui-shopping-park.com/" + (slug.strip("/") if slug[0] == "/" else "lalaport/" + slug) + "/openrenewal/")
         except Exception as e:
             print("ERR lalaport", slug, str(e)[:80]); continue
         time.sleep(1)
@@ -507,14 +514,20 @@ def lalaport(have):
             if (re.search(r"休業のお知らせ|一時クローズ|一時休店", ttl) and "オープン" not in ttl) or "ATM" in ttl:  # 12/30 数日だけの休みと、館の中のATMは閉店に入れない
                 continue
             d = md_date(ttl)
+            if not d and lab == "クローズ" and re.search(r"営業終了", ttl):  # 12/30 題に日付が無い閉店（がってん寿司 富士見）は、お知らせの文の「〇月〇日をもちまして」から取る
+                try:
+                    mm = re.search(r"((?:20\d\d\s*年\s*)?\d{1,2}\s*[/月]\s*\d{1,2}[^。、]{0,12})を(?:もちまして|もって|最後)", z2h(re.sub(r"<[^>]+>", "", get("https://mitsui-shopping-park.com" + path))))
+                    d = md_date(mm.group(1)) if mm else None
+                except Exception as e:
+                    print("ERR lalaport", path, str(e)[:80])
             if not d:
                 continue
             closing = lab == "クローズ" or (re.search(r"営業終了", ttl) and not re.search(r"リニューアルオープン|移転", ttl))
-            iten = bool(re.search(r"営業(を)?終了", ttl) and "移転" in ttl and not re.search(r"移転.{0,15}\d{1,2}\s*/\s*\d{1,2}", z2h(ttl)))  # 12/15 燈：「1/11で今の区画を終了・春に移転」が開店と出ていた
+            iten = bool(re.search(r"営業(を)?終了", ttl) and "移転" in ttl and not re.search(r"移転.{0,15}\d{1,2}\s*[/月]\s*\d{1,2}", z2h(ttl)))  # 12/15 燈：「1/11で今の区画を終了・春に移転」が開店と出ていた
             closing = closing or iten
-            k = "close" if closing else ("pop" if "期間限定" in lab + ttl else "open")
+            k = "close" if closing else ("pop" if "期間限定" in lab + ttl or re.search(r"POP.?UP", z2h(ttl), re.I) else "open")
             if re.search(r"営業終了.*リニューアルオープン|リニューアルオープン", ttl):
-                d2 = [md_date(x) for x in re.findall(r"\d{1,2}\s*/\s*\d{1,2}", z2h(ttl))]
+                d2 = [md_date(x) for x in re.findall(r"\d{1,2}\s*[/月]\s*\d{1,2}", z2h(ttl))]
                 d = [x for x in d2 if x][-1] if any(d2) else d
             if (k == "close" and d < TODAY) or (k != "close" and (TODAY - d).days > 30) or (d - TODAY).days > 200:
                 continue
@@ -524,18 +537,23 @@ def lalaport(have):
             if not n:
                 continue
             u = "https://mitsui-shopping-park.com" + path
-            if (u, n) in have or any(h[0] == u for h in have) or ("D", d.isoformat(), n.split()[0].lower()) in have:  # 12/29 お知らせ1ページ＝1店。名前を直した後に、同じページから元の名前でもう1件入っていた（toroa・Fat Witch）
+            if (u, n) in have or any(h[0] == u for h in have) or ("D", d.isoformat(), n.split()[0].lower(), yakata(fac)) in have:  # 12/29 お知らせ1ページ＝1店。名前を直した後に、同じページから元の名前でもう1件入っていた（toroa・Fat Witch）
                 continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
+            if k == "close" and not iten:  # 12/30 題は「営業終了」だけで、中身は「区画移転に伴い」の店がある（OLYMPIA ラゾーナ）
+                try:
+                    bd = re.sub(r"<[^>]+>", "", get(u)); iten = "区画移転" in bd.split("ショップインフォメーション")[0]
+                except Exception as e:
+                    print("ERR lalaport", path, str(e)[:80])
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
-            pt = {"close": (f"{at}の今の区画はこの日で終わり、館内の新しい区画へ移ります。" if iten else f"{at}のお店。この日で営業を終えます。"), "pop": f"{at}に、期間限定で出るお店。",
+            pt = {"close": (f"{at}の今の区画はこの日で終わり、館内で移転します。" if iten else f"{at}のお店。この日で営業を終えます。"), "pop": f"{at}に、期間限定で出るお店。",
                   "open": f"{at}で、リニューアルオープン。" if "リニューアル" in ttl else f"{at}に、新しく出るお店。"}[k]
             x = {"d": d.isoformat(), "k": k, "p": SHORT[p], "n": n, "pt": pt,
                  "pl": (street + "（" + fac + "）")[:70], "tm": "", "u": u, "added": TODAY.isoformat(), "src": "lalaport", "auto": 1}
             if k == "open" and "リニューアル" in ttl:
                 x["sub"] = "リニューアル"
-            if not re.search(r"ららぽーと|アウトレットパーク", n):  # 12/23 「ゴンチャ」「coen」だけでは、どこの店の話か分からない → 施設の名前まで店名に入れる
-                x["n0"] = n; x["n"] = n + " " + fac.replace("アーバンドック ", "")
+            if not re.search(r"ららぽーと|アウトレットパーク|ラゾーナ|ダイバーシティ", n):  # 12/23 「ゴンチャ」「coen」だけでは、どこの店の話か分からない → 施設の名前まで店名に入れる
+                x["n0"] = n; x["n"] = n + " " + fac.replace("アーバンドック ", "").replace("お台場 ", "")
             out.append(x); have.add((u, n))
     return out
 
@@ -576,7 +594,7 @@ def main():
     data = json.load(open(DATA, encoding="utf-8"))
     items = data["items"]
     have = {(x["u"], x.get("n0") or x["n"]) for x in items} | {x["u"] for x in items if x.get("src") == "prtimes"}
-    have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower()) for x in items if x.get("n") and x.get("d")}
+    have |= {("D", x["d"], unicodedata.normalize("NFKC", x["n"]).split()[0].lower(), yakata(x["n"] + " " + (x.get("pl") or ""))) for x in items if x.get("n") and x.get("d")}
     seen = {}
     if os.path.exists(SEEN):
         seen = {k: v for k, v in json.load(open(SEEN, encoding="utf-8")).items() if (TODAY - datetime.date.fromisoformat(v)).days <= 14}
