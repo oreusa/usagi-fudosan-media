@@ -24,6 +24,7 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("ららぽーと富士見", "lalaport-fujimi", r"ららぽーと富士見", "https://mitsui-shopping-park.com/lalaport/fujimi/openrenewal/"),
     ("ラゾーナ川崎", "lazona-kawasaki", r"ラゾーナ川崎", "https://mitsui-shopping-park.com/lazona-kawasaki/openrenewal/"),
     ("ららぽーと甲子園", "lalaport-koshien", r"ららぽーと甲子園", "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/"),
+    ("なんばパークス", "namba-parks", r"なんばパークス", "https://nambaparks.com/"),
 ]
 
 
