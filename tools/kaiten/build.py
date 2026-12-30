@@ -932,6 +932,12 @@ def _na(n):
     return re.sub(r"（.*?）|\(.*?\)", "", re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower())
 
 
+def _kan(k):
+    """店の名前に付いた館の名前（ららぽーと豊洲 など）。12/30 豊洲の OUTSIDE THE BOX に、同じ日に閉まる平塚の店の階と問い合わせ先が付いていた → 館が違えば別の店"""
+    m = re.search(r"(ららぽーと|イオンモール|イオン|アリオ|ルミネ|アトレ|ラゾーナ|ダイバーシティ|エスパル|パルコ).*$", k)
+    return re.sub(r"店$", "", m[0]) if m else ""
+
+
 def shosai(n, d="", x=None):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
@@ -950,7 +956,7 @@ def shosai(n, d="", x=None):
     if k in _SHOSAI:
         return _SHOSAI[k]
     for a, b in _SHOSAI.items():
-        if ((len(a) >= 6 and a in k) or (len(k) >= 6 and k in a)) and _onaji_mise(k, a, b, x) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
+        if ((len(a) >= 6 and a in k) or (len(k) >= 6 and k in a)) and _onaji_mise(k, a, b, x) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85 and _kan(a) == _kan(k)):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
             return b
     return {}
 
