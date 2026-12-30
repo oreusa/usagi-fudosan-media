@@ -157,14 +157,16 @@ def std(seg, rv, ac):
         yh = nenshi(h) if re.match(r"\s*(?:2027/)?1/1[^、。]{0,8}休", h) else ""  # !! 12/26 「1/1・2休業、1/3 10:00〜」を「1/1・1/2から・時間は休業」と、休みの日を営業の日に出していた（オークワ12店）
         x = None if yh else re.match(r"\s*(\d{1,2}/\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})*)[\s、はがも：:]*(.*)", h)  # 12/9「12/31は全館…」→時間「全館…」
         itsu, jikan = (x.group(1) + "から", x.group(3)) if x else (yh, h) if yh else (h, "")
-        jikan = re.sub(r"^から\s*(?:通常(?:営業)?\s*(?=\d))?", "", jikan)  # 「時間はから通常10:30」「1/4から（から通常営業）」
+        jikan = re.sub(r"^から\s*(?:通常(?:営業)?\s*(?=\d))?", "", jikan).lstrip("。、・ ")  # 「時間はから通常10:30」「1/4から（から通常営業）」
         # 12/18 手本スレッドの確かめ：「1/3・4限定福袋受付」が日付 1/3・時間「・4限定福袋受付」になっていた → 日の並び（・4）は日付の側に、
         # 残りに時刻（H:MM）が無ければ時間の欄には出さない（「何時から」が分からないのに時間に見える）
         if x and x.group(2):
             ds = [x.group(1)] + [d if "/" in d else x.group(1).split("/")[0] + "/" + d for d in x.group(2).strip("・").split("・")]
             itsu = "・".join(ds)
         if x and not re.search(r"\d{1,2}:\d\d", jikan or ""):
-            if jikan: itsu = f"{itsu}（{re.split(r'[。]', jikan)[0][:24]}）"
+            if jikan:
+                _j = re.split(r"[。]", jikan)[0]
+                itsu = f"{itsu}（{_j if len(_j) <= 24 else _j[:24].rsplit('、', 1)[0]}）"  # 12/30 言葉の途中で切らない（「MEGAドン・キホー」）
             jikan = ""
         # 12/11 「閉店時刻」は大晦日（12/31）の閉店。初売りの時間に「・閉店 18:00」と足していて「9:30〜19:00・閉店 18:00」と食い違って見えた → 別の欄に
         if known(rv.get("閉店時刻")): rv["12/31の閉店"] = rv["閉店時刻"]
@@ -255,6 +257,7 @@ def lead(seg, h1, pf, rows, an=""):
         c = re.split(r"[、。]", re.sub(r"（[^）]*）", "", v))[0]  # 12/11 かっこの中の「、」で切れて「（地下1階・1〜8階。」になっていた → かっこは外してから切る
         c = re.sub(r"（[^）]*$", "", c).strip()
         return c if len(c) <= 32 else ""
+    if re.search(r"(の店|全店)）$", h1): pf = ""  # 12/29 チェーン全体の行（ヤオコー 関東の店）に「（埼玉県）」が付いていた
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))

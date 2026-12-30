@@ -21,7 +21,9 @@ for site, host in SITES:
         ent = re.findall(r"<url>\s*<loc>([^<]+)</loc>(?:\s*<lastmod>([^<]*)</lastmod>)?", xml)
         first = not any(r.get("site") == site and r.get("code") in (200, 202) and r.get("n", 0) > 50 for r in st["rows"])
         ent = list(dict(ent).items())  # 同じ住所が2行ある時は1つに
-        urls = [u for u, lm in ent if first or lm == day or (monday and not lm)]
+        # 12/29 朝8:20に送った後に出したページ（夕方の新しいページ）は更新日が「きのう」になり、知らせが届かなかった → 前に届いた日から後の物を全部
+        mae_hi = max((r["day"] for r in st["rows"] if r.get("site") == site and r.get("code") in (200, 202) and r.get("n") and r["day"] < day), default=day)
+        urls = [u for u, lm in ent if first or mae_hi <= lm[:10] <= day or (monday and not lm)]
         # 12/26 検索に出していなかった種類（初売りの1店 約1,170枚）を出しても、更新日が前の日のままで知らせが届かない → 種類ごとの枚数が前の回より50枚以上ふえたら、その種類は全部知らせる
         kubun = {}
         for u in {u for u, _ in ent}: k = u.split("/")[3]; kubun[k] = kubun.get(k, 0) + 1

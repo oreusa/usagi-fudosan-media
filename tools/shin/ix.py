@@ -324,9 +324,10 @@ def _o_photo(root, href):
 
 
 def _kouji(has):
-    """12/25 ホーム：あの工事、何ができる？（関西だけ・tools/kaiten/kouji.json。予定の日が近い順に4か所）"""
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kaiten", "kouji.json")
-    if not os.path.exists(p) or not has("/kaiten/kouji"): return ""
+    """12/25 ホーム：あの工事、何ができる？（関西 tools/kaiten/kouji.json・関東 data/kouji.json。予定の日が近い順に4か所）"""
+    h = os.path.dirname(os.path.abspath(__file__))
+    p = next((q for q in (os.path.join(h, "..", "kaiten", "kouji.json"), os.path.join(h, "..", "..", "data", "kouji.json")) if os.path.exists(q)), "")
+    if not p or not has("/kaiten/kouji"): return ""
     import datetime
     td = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     xs = sorted((x for x in json.load(open(p, encoding="utf-8"))["items"] if x["d"] >= td and not x.get("kou") and has("/kaiten/kouji-" + x["id"])), key=lambda x: x["d"])[:4]
@@ -334,7 +335,7 @@ def _kouji(has):
     E = html.escape
     return ('<div class="k3s"><div class="k3rh"><b>あの工事、何ができる？</b><a href="/kaiten/kouji">すべて</a></div><div class="k3g k3cal">'
             + "".join(f'<a href="/kaiten/kouji-{x["id"]}"><span class="k3d"><b>{int(x["d"][5:7])}月</b><small>{x["d"][:4]}年</small></span>'
-                      f'<span class="k3tx"><em>{E(re.sub("^大阪市", "", x["city"]) + x["machi"])}</em><s>{E(x["mise"])}ができる予定</s></span></a>' for x in xs)
+                      f'<span class="k3tx"><em>{E(re.sub("^(大阪|横浜|さいたま)市(?=.)", "", x["city"]) + x["machi"])}</em><s>{E(x["mise"])}ができる予定</s></span></a>' for x in xs)
             + '</div><p class="k3note">役所が公開している届け出の書類から。月は、いちばん早く開く場合です</p></div>')
 
 
@@ -382,7 +383,7 @@ def _wk_html(wk, root):
             K3_OK = [x["sm"] for x in okh[1:]]  # ページ一覧の「おでかけ」の札（大きい1枚の次の冬の写真）
             card = lambda x, c, im: (f'<a class="{c}" href="{E(x["h"])}"><img src="{E(im)}" alt="" loading="lazy" decoding="async">'
                                      f'<span class="k3pl"><em>{U(_wb(x["t"]))}</em><s>{U(x["m"])}</s></span></a>')
-            sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake">すべて</a></div>'
+            sec.append(f'<div class="k3s"><div class="k3rh"><b>今週末に行ける</b><a href="/odekake?w=we">すべて</a></div>'
                        + card(ev[0], "k3hero", ev[0]["big"]) + '<div class="k3sc">' + "".join(card(x, "k3pc", x["sm"]) for x in ev[1:]) + '</div></div>')
         elif lab.startswith("もうすぐ開く"):
             ks = []

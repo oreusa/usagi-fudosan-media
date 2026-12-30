@@ -74,6 +74,7 @@ def _page(shell, esc, base, name, title, h1, desc, kata, icon, when, lead, rows,
           + ('<a href="/kaiten/kouji">あの工事、何ができる？</a> › ' if name != "kouji" else "") + f"{esc(h1)}</nav>")
     hero = re.search(r'<div class="sp-hero">.*?<div class="tp">', t, re.S).group(0)
     hero = re.sub(r'<svg.*?</svg>', icon, hero, count=1, flags=re.S)
+    hero = re.sub(r'(<span class="lb">)[^<]*', r'\1NEXT', hero, count=1)  # 借りた皮の種類の字（DRUG など）が残るのを防ぐ（12/29）
     body = (bc + hero + f'<span class="gn">{esc(kata)}</span><span class="tag open">工事中・計画</span></div><h1>{esc(h1)}</h1></div></div>' + when
             + f'<p class="sp-pt">{esc(lead)}</p>' + (_dl(rows) if name != "kouji" else "")
             + f'<div class="sp-btn">{btn}<button type="button" class="s" id="sh" data-k="あの工事｜送る">LINEなどで送る</button></div>' + "".join(secs))
@@ -93,7 +94,8 @@ def _when(x):
         return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{x["mise"]}が開く{"見込み" if x["kou"].get("h") else "予定"}</small></b>'
                 '<span class="cd" id="cd" style="display:none"></span></div>')
     d = _d(x["d"])
-    return (f'<div class="sp-when" data-d="{x["d"]}" data-k="open"><b>{d.month}/{d.day}<small>（{W[d.weekday()]}）{"以降に、" + x["mise"] + "が開く予定" if haya(x) else x["mise"] + "が開く予定"}</small></b>'
+    y = f"{d.year}年" if (d - datetime.date.today()).days > 300 else ""  # 1年近く先の日は年も書く（2028年の店が「10/1」だけだった・12/29）
+    return (f'<div class="sp-when" data-d="{x["d"]}" data-k="open"><b>{y}{d.month}/{d.day}<small>（{W[d.weekday()]}）{"以降に、" + x["mise"] + "が開く予定" if haya(x) else x["mise"] + "が開く予定"}</small></b>'
             f'<span class="cd" id="cd"{" style=display:none" if haya(x) else ""}></span></div>')
 
 

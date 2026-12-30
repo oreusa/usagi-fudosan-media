@@ -30,7 +30,7 @@ MAXOPEN = 60
 WANT = re.compile(r"オープン|ＯＰＥＮ|OPEN|開店|閉店|出店|新店|移転|開業|グランドオープン|リニューアル")
 NOT = re.compile(r"ブースを出|出展|展示会|講演会|トークイベント|相談会|オンライン|ＥＣ|EC|Amazon|楽天市場|TikTok|アプリ|サイト|チャンネル|ウェビナー|セミナー|説明会|募集|求人|採用|大会|"
                  r"出店者|催事|販売開始|発売|予約開始|配信|放送|連載|ラボ|オープンイノベーション|オープンハウス|オープンキャンパス|"
-                 r"オープンソース|オープンデータ|オープンAPI|記念|周年|特許|株式|決算|資金調達|提携|受賞|ランキング|調査|アンケート|開店後|オープン後|お披露目会|グランドメニュー")  # 12/24 もう開いている店の新作・献立の話（Cookie Monday・MARFA CAFE）
+                 r"オープンソース|オープンデータ|オープンAPI|記念|周年|特許|株式|決算|資金調達|提携|受賞|ランキング|調査|アンケート|動向|分析|開店後|オープン後|お披露目会|グランドメニュー")  # 12/24 もう開いている店の新作・献立の話（Cookie Monday・MARFA CAFE）
 SHOPLOC = re.compile(r"店舗・民間施設")
 # 11/23 夜の見回り：秋葉原UDXの「もりもり寿し」が、本文の会社の住所（大阪市北区）で関西に入った。
 # 題か駅の名前に、ほかの地方の地名だけがある時は載せない。
@@ -64,6 +64,7 @@ def text(h):
     h = re.sub(r"<br\s*/?>|</p>|</h\d>|</li>|</div>|</tr>|</dd>|</dt>", "\n", h)
     h = re.sub(r"</t[dh]>", " | ", h)
     h = html.unescape(re.sub(r"<[^>]+>", "", h))
+    h = re.sub("[\u200b\u200c\u200d\u2060\ufeff]", "", h)  # 12/29 見えない文字（住所の途中に入り、地図で市が合わなくなった）
     h = re.sub(r"[ \t　\xa0]+", " ", h)
     return re.sub(r"\n\s*\n+", "\n", h)
 
@@ -516,12 +517,12 @@ def lalaport(have):
             if (k == "close" and d < TODAY) or (k != "close" and (TODAY - d).days > 30) or (d - TODAY).days > 200:
                 continue
             # 名前は題の「」の中を先に（11/17 堺：題は「1PIU1UGUALE3 RELAX」なのに、ラベルは別のお店だった）。日付の【】は使わない
-            br = [b for b in re.findall(r"[「【]([^」】]{2,30})[」】]", ttl) if not re.match(r"^\s*\d{1,2}\s*[/／月(（]|^\s*\d\s*F|^[東西南北]館", z2h(b)) and "フロア" not in b]
+            br = [b for b in re.findall(r"[「【]([^」】]{2,30})[」】]", ttl) if not re.match(r"^\s*\d{1,2}\s*[/／月(（]|^\s*\d\s*F|^[東西南北]館", z2h(b)) and "フロア" not in b and not re.fullmatch(r"\s*(期間限定.{0,4}|NEW|新店|予告|お知らせ|POP ?UP.{0,6})\s*", b, re.I)]  # 12/29 「【期間限定】…「Fat Witch New York」」の店名が「期間限定」になっていた
             n = unicodedata.normalize("NFKC", (br[0] if br else shop)).strip()
             if not n:
                 continue
             u = "https://mitsui-shopping-park.com" + path
-            if (u, n) in have or ("D", d.isoformat(), n.split()[0].lower()) in have:
+            if (u, n) in have or any(h[0] == u for h in have) or ("D", d.isoformat(), n.split()[0].lower()) in have:  # 12/29 お知らせ1ページ＝1店。名前を直した後に、同じページから元の名前でもう1件入っていた（toroa・Fat Witch）
                 continue  # 12/15 同じ日・名前の頭が同じ店が既にある（L.L.Bean ↔ L.L.Bean ららぽーと湘南平塚店）＝毎時の2重消しと足し直しの往復を止める
             fl = (re.search(r"((?:[東西南北]館|フード\S{0,6})?\s*\d\s*F|[0-9０-９]\s*[FＦ]\S{0,10})", z2h(ttl)) or [None, ""])[1].replace(" ", "")
             at = fac + (("の" + fl) if fl else "")
