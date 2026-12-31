@@ -1,17 +1,10 @@
 {
- "at": "2026-12-30T23:08:10+09:00",
- "error": [
-  {
-   "id": "6b3212db1ba997d516309db4",
-   "channelService": "youtube",
-   "dueAt": "2026-12-28T23:40:40.223Z",
-   "status": "error"
-  }
- ],
+ "at": "2026-12-31T10:42:52+09:00",
+ "error": [],
  "count": {
-  "scheduled": 0,
-  "sent": 30,
-  "error": 1
+  "scheduled": 8,
+  "sent": 20,
+  "error": 0
  },
  "kaisu": {
   "calls": {
@@ -23,9 +16,9 @@
    "2026-12-28": 24,
    "2026-12-29": 19,
    "2026-12-30": 25,
-   "2026-12-31": 16
+   "2026-12-31": 17
   },
-  "at": "2026-12-31T06:43:54+09:00",
+  "at": "2026-12-31T10:42:53+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -37,6 +30,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 2948
+  "left": 2947
  }
 }
