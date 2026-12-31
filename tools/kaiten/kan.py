@@ -100,7 +100,7 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
             return f'<section class="sp-sec"><h2>{esc(h)}</h2><p class="sp-chk">{esc(p)}</p><div class="drel">' + "".join(li(x) for x in xs) + "</div></section>" if xs else ""
         kau = list(dict.fromkeys(b for x in cl if (b := afi(x))))[:6]  # 12/31 投稿の行き先はこのまとめなのに、買える物が0だった
         kau = ('<section class="sp-sec sp-buy"><h2>閉まる店の品を、通販でさがす</h2><p class="sp-chk">店が閉まった後も、関連の品を楽天で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
-               + "".join(f'<p class="sp-more"><a href="{esc(u)}" target="_blank" rel="noopener sponsored" data-k="館のまとめ｜通販 楽天（閉店）">{esc(b)} →</a></p>' for b, u in kau) + "</section>") if kau else ""
+               + "".join(f'<p class="sp-more"><a href="{esc(u)}" target="_blank" rel="nofollow noopener sponsored" data-k="館のまとめ｜通販 楽天（閉店）">{esc(b)} →</a></p>' for b, u in kau) + "</section>") if kau else ""
         sale = [x for x in cl if shosai(x["n"], x["d"], x).get("sale")]
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
         ver = "閉店" if nx["k"] == "close" else "オープン"

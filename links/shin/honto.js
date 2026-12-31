@@ -23,7 +23,7 @@ function row(x,k){
   if(x.v==="a")big='<b>−'+Math.round((1-x.now/x.first)*100)+'<small>%</small></b>';
   else if(x.v==="c")big='<b>+'+Math.round((x.now/ref[1]-1)*100)+'<small>%</small></b>';
   else{var df=x.now-x.first;big='<b class="hrt">'+(df===0?"11/1と同じ":df>0?"11/1より<br>"+yen(df)+"円高い":"11/1より<br>"+yen(-df)+"円安いだけ")+'</b>'}
-  return '<li><a class="hr v'+x.v+'" href="'+esc(x.url)+'" target="_blank" rel="sponsored noopener" data-k="本当に安い｜'+x.v+'｜'+(k+1)+'">'+img(x.img)+
+  return '<li><a class="hr v'+x.v+'" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener" data-k="本当に安い｜'+x.v+'｜'+(k+1)+'">'+img(x.img)+
     '<span class="hrm"><b>'+esc(x.n)+'</b>'+fact+'</span><span class="hrr">'+big+spark(x)+'</span></a></li>';
 }
 function sec(v,title,cap,L){
@@ -41,7 +41,7 @@ h+=sec("c","いつもより高い","ふだんの値段（記録のまん中）�
 if(Dd.length){var by={};Dd.forEach(function(x){(by[x.c]=by[x.c]||[]).push(x)});
   h+='<section class="hsec" id="d"><details class="hq"><summary><span>セール中も値段が変わらない物</span><small>'+Dd.length+'品</small></summary><p class="hcap">11/1から値段がほとんど変わっていない物です。</p>'+
     Object.keys(TT).filter(function(c){return by[c]}).map(function(c){return '<h3 class="hq3">'+esc(TT[c])+'</h3><ul class="hql">'+by[c].map(function(x){
-      return '<li><a href="'+esc(x.url)+'" target="_blank" rel="sponsored noopener" data-k="本当に安い｜d｜'+esc(TT[c])+'"><b>'+esc(x.n)+'</b><span>'+yen(x.now)+'円</span></a></li>'}).join("")+'</ul>'}).join("")+'</details></section>'}
+      return '<li><a href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener" data-k="本当に安い｜d｜'+esc(TT[c])+'"><b>'+esc(x.n)+'</b><span>'+yen(x.now)+'円</span></a></li>'}).join("")+'</ul>'}).join("")+'</details></section>'}
 h+='<section class="fno htno"><h2>しらべ方</h2><p>楽天市場でよく買われている日用品を毎日2回しらべ、いちばん安い値段（送料込み）を1日1つ記録しています。値段はしらべた時のもので、お店で変わることがあります。</p>'+
   '<p>「本当に安い」＝記録の中でいちばん安く、はじめの日より3%以上安い物。「安く見えて11/1と同じくらい」＝途中で8%以上上がり、今もはじめの日より3%以上は安くない物。「いつもより高い」＝記録のまん中の値段より5%以上高い物。1日で半分や2倍になった物は、量やセットの数が変わった見え方のことがあるので入れていません。</p>'+
   '<p>リンクは楽天の広告（PR）です。</p>'+
