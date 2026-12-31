@@ -39,7 +39,7 @@ def sell_cfg(kanto, n='', id=''):
     if kanto:
         c = {'u': SELL_A8, 'ad': 1, 'sm': '無料・約1分でわかる（ざっくりAI査定＋・広告）', 'any': '関東どこでも'}
     else:
-        c = {'u': '/moushikomi?want=' + '査定してほしい', 'sm': '無料・売るか決めていなくても大丈夫・約1分', 'any': '関西どこでも'}
+        c = {'u': '/moushikomi?lite=1&want=' + '査定してほしい', 'sm': '無料・売るか決めていなくても大丈夫・約1分', 'any': '関西どこでも'}
     if n: c['n'] = n
     if id: c['id'] = id
     return c
