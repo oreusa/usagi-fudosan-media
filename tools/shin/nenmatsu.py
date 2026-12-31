@@ -119,14 +119,18 @@ def _rows(path, region):
 def _pf(x): return re.sub(r"(都|府|県)$", "", x)
 
 
+def toshiake(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date() >= datetime.date(2027, 1, 1)  # 1/1 年が明けたら「12/31は何時まで」は終わった話＝出さない
+
+
 def hatsuuri(path, region):
-    its = []
+    its, _ake1 = [], toshiake()
     for _r in _rows(path, region):
         _, pf, n, ganjitsu, hatsu, fuku, close, urls = _r[:8]
         us = urls.split()
         it = {"t": n, "p": _pf(pf), "a": pf, "k": "uri", "u": us[0] if us else "", "ub": "公式の案内を見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
               "rows": [["元日・1/2", clean(ganjitsu)], ["初売り", clean(hatsu)], ["福袋", clean(fuku)], ["閉店時刻", clean(close)]],
               "d": "元日〜初売り", "mq": f"{n} {pf}"}
+        if _ake1: it["rows"].pop()  # 閉店時刻＝12/31 の話
         if clean(fuku).startswith("あり"): it["bg"] = "福袋あり"
         # 12/1 owner「初売り福袋も見やすいページに」：一覧の1行目は「初売りはいつ・何時から」を先に短く、元日・1/2 は「休み」か「営業」だけ。
         # 下の小さな行の「元日〜初売り」（全部同じ）は出さず、福袋が分かる店だけ「福袋 …」。分からない店は一番下へまとめる。
@@ -165,6 +169,7 @@ def hatsuuri(path, region):
         if gj == "元日 営業" and not re.search(r"\d:\d\d", hs): gj = _gan_jikan(clean(ganjitsu)) or gj
         it["hk"] = "　".join(x for x in ([(("年始営業 " if _eigyo else "初売り ") + hs) if hs else ""] + [gj]) if x) or "初売り・元日の営業は公式で確認"
         if len(_r) > 8 and _r[8].strip(): it["hk"] = _r[8].strip()  # 12/29 チェーン全体の行（54店は営業・23店は休み）は機械で短くできない → 表の9列目に書いた一言をそのまま
+        if _ake1: it["hk"] = "　".join(re.sub(r"^12/31・(?=1/1)", "", x) for x in it["hk"].split("　") if not re.match(r"12/31(?!・1/1)", x)) or it["hk"]
         # 12/22 「福袋 企画・福袋はこの案内に記載なし」「公式営業案内で確認」（200店あまり）は福袋の情報ではない → 小さな行は出さない（詳しい欄は残す）
         if fk and not re.search(r"\d", fk) and re.search(r"記載なし|で確認|から確認|確認できず|ではない|未確認|不明", clean(fuku)) and not clean(fuku).startswith("あり"): fk = ""
         if fk and (re.fullmatch(r"[\d,]+", fk) or not re.search(r"\d", fk) and re.search(r"条件は|^各店|案内なし|対象外|混雑|一部例外|別の案内|とは別|別営業|^企画・福袋の予約", fk)): fk = ""
@@ -624,7 +629,7 @@ def details(name, items, region, site, machi=None, today=None):
         rv = {a: b for a, b in rows}
         if "年始の営業" in rv: rv.setdefault("初売り", rv["年始の営業"])  # 12/17 名前を変えた欄も同じに読む
         if name == "hatsuuri":
-            title = f"{n}の初売り2027はいつ？元日の営業・福袋・閉店時刻｜{pf}｜{site}"
+            title = f"{n}の初売り2027はいつ？元日の営業・福袋{'' if toshiake() else '・閉店時刻'}｜{pf}｜{site}"
             sub = f"{pf}・初売り2027"
             desc = f"{n}の2027年の初売り。元日・1/2：{rv.get('元日・1/2', '公式で確認')}。初売り：{rv.get('初売り', '公式で確認')}。福袋：{rv.get('福袋', '公式で確認')}。"
             # 12/11 初売りの日がまだ出ていない店（8割）は、分かっている「年始の営業時間」を題と説明の頭に（「店名 元日 営業」で探す人に合わせる）
@@ -632,7 +637,7 @@ def details(name, items, region, site, machi=None, today=None):
                 title = f"{n}の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜{pf}｜{site}"
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
             if re.match(r"^(スシロー|くら寿司|かっぱ寿司|ガスト・|ココス|ロイヤルホスト|丸亀製麺|デニーズ|和食さと|ラウンドワン)[^（]*（(関西|関東)の店）$", n):  # 1/1 飲食・遊びのチェーンは「初売り・福袋」と呼ばない（katachi.py の GOHAN と同じ）
-                title = f"{n}の元日・お正月の営業時間2027｜1/1・1/2・大晦日｜{site}"
+                title = f"{n}の元日・お正月の営業時間2027｜1/1・1/2・{'1/3は何時から' if toshiake() else '大晦日は何時まで'}｜{site}"
                 sub = f"{pf}・お正月の営業時間2027"
                 desc = f"{n}の2027年のお正月の営業時間。{rv.get('元日・1/2', '')}。" + (f"大晦日：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "")
         elif name == "nenmatsu":
