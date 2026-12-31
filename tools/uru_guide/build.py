@@ -50,8 +50,9 @@ def src(items):
 
 
 def cta(want, place=""):
-    u = "/moushikomi?want=" + quote(want) + (f"&place={quote(place)}" if place else "")
-    return sec("CONTACT", "無料で相談する", f'<p>売るか決めていなくても大丈夫です。分かる範囲で送っていただければ、考えられる道と目安をお返しします。</p><a class="cta" href="{u}" data-k="売るガイド｜相談">無料で相談する<small>お名前は後でも大丈夫・メールかお電話でお返事</small></a>')
+    # 12/31 申し込みの用紙は place を読んでいなかった（読むのは pl）・査定と解体は書く所が2つの用紙へ
+    u = "/moushikomi?" + ("" if "相続" in want else "lite=1&amp;") + "want=" + quote(want) + (f"&amp;pl={quote(place)}" if place else "")
+    return sec("CONTACT", "無料で相談する", f'<p>売るか決めていなくても大丈夫です。分かる範囲で送っていただければ、考えられる道と目安をお返しします。</p><a class="cta" href="{u}" data-k="売るガイド｜相談">無料で相談する<small>お名前は任意・メールかお電話でお返事</small></a>')
 
 
 def others(me):
@@ -75,7 +76,7 @@ def page(p, body):
 <div class="s3h"><img src="assets/logo-s.png?v=2" width="52" height="52" alt="ロゴ"><div><div class="en">{p['en']}</div><h1>{E(p['h1'])}</h1></div></div>
 <p class="g1">{p['lead']}<small>{upd}・大阪府と兵庫県の方へ</small></p>
 {body}
-{cta(p['want'])}
+{cta(p['want'], p.get('basho', ''))}
 {others(p['slug'])}
 <a class="back" href="fudosan-list">関西不動産リストへ戻る</a>
 <div class="ft">TOWN NOTE</div></div>
@@ -219,7 +220,7 @@ def eki_pages():
             if mu in JI: row += f'・<a href="/jikka/{JI[mu]}">{E(mu)}の実家・空き家ノート</a>・<a href="/machi/{JI[mu]}">{E(mu)}の地価と相場</a>'
             if row: mado += f"<li><b>{E(mu)}</b><br>{row}</li>"
         mado = sec("OFFICE", "相続・後見・解体の窓口", f'<ul class="gl">{mado}</ul><div class="gq" style="margin-top:12px"><a href="/uru-kouken">親が認知症で、実家を売る時の順番</a><a href="/uru-kaitai-shimekiri">解体の補助金 締め切り一覧</a></div>') if mado else ""
-        p = {"slug": slug, "want": "査定してほしい", "en": "STATION",
+        p = {"slug": slug, "want": "査定してほしい", "basho": (munis[0] if munis else "") + f"（{name}の近く）", "en": "STATION",
              "title": f"{name}のまわりの土地の値段 2026｜住宅地1㎡ {med:.1f}万円・1年で{chg:+.1f}%｜家を売る前に",
              "desc": f"{pf}{name}のまわりにある国の地価公示の住宅地{len(pts)}地点を、駅から近い順に。1㎡の値段と1年の動き、この辺りで2025年度に売れた家の平均、相続・後見・解体の窓口まで。",
              "h1": f"{name}のまわりの土地の値段",
