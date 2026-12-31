@@ -501,6 +501,12 @@ _GAISHOKU = re.compile(r"寿司|スシロー|ガスト|ココス|ロイヤルホ
 _SUPER2 = re.compile(r"平和堂|いなげや|ロピア|ライフ|スーパー|ヨーカドー|ヨークマート|ベルク|ヤオコー|マミーマート|小田急OX|ベイシア|カスミ|東急ストア|東武ストア|ローゼン|とりせん|オオゼキ")
 
 
+# 12/31：福袋の通販の道がページのいちばん下（街の表の後）にしか無かった → 店の表のすぐ下にも1行
+FUKU_NET = ('<p style="margin:14px 0 4px"><a href="https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F" '
+            'target="_blank" rel="nofollow noopener sponsored" data-k="初売り｜福袋の通販（楽天）" style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;font-weight:600;text-decoration:none;color:inherit">'
+            '<span>家で買える福袋を見る<small style="display:block;font-weight:400;font-size:12px;opacity:.75">楽天市場の「福袋 2027」の検索（広告・PR）</small></span><span aria-hidden="true">›</span></a></p>')
+
+
 def zenkoku_table(h, today=None):
     """12/30 月：「ガストは4時まで」の投稿から来た人が、街ごとの表と数百店の一覧の下までさがす形だった → よく行く店（会社全体の1行）を種類ごとに先に。1/5 からは出さない"""
     import html as _h
@@ -537,7 +543,7 @@ def hatsu_table(h, region):
         rows.setdefault(mc, []).append((*((int(m.group(1)), int(m.group(2))) if m else (1, 1)), tmm.group(0).zfill(5) if tmm else "99:99", it["t"], it["id"]))
     rows = {k: sorted(sorted(v, key=lambda r: (not _ookii(r[3]), r))[:6]) for k, v in rows.items() if v}  # 6つに入れるのは百貨店や大きな店から
     if not rows: return zenkoku_table(h)
-    o = zenkoku_table(h) + '<section class="ht-tb" id="machi"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
+    o = zenkoku_table(h) + FUKU_NET + '<section class="ht-tb" id="machi"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
     o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売り（年明けに初めて開く日）の開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
     for mc in [k for k in _MACHI[region] if k in rows]:
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
