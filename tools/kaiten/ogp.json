@@ -2453,6 +2453,18 @@
 "err": "'ascii' codec can't encode characters in position 16-21: ordinal not in range(12",
 "tried": "2026-12-04"
 },
+"https://www.yamaya.com/corporate/news/detail/910": {
+"desc": "「博多もつ鍋やまや エキマルシェ大阪店」閉店のお知らせ",
+"img": "https://www.yamaya.com/uploads/view/max/1000x1000/t_news/910/IMG.jpg",
+"site": "【公式】やまやコミュニケーションズ_明太子・博多もつ鍋",
+"tried": "2026-12-31"
+},
+"https://www.yamaya.com/corporate/news/detail/911": {
+"desc": "「博多もつ鍋やまや 梅田店」閉店のお知らせ",
+"img": "https://www.yamaya.com/uploads/view/max/1000x1000/t_news/911/IMG.jpg",
+"site": "【公式】やまやコミュニケーションズ_明太子・博多もつ鍋",
+"tried": "2026-12-31"
+},
 "https://www.zzz365.jp/news.php?id=41": {
 "desc": "zzz365からの新着情報。新商品や店舗情報などをお届けします。",
 "img": "",
