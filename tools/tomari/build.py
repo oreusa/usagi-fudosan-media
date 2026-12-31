@@ -72,7 +72,7 @@ def hotel(c, h, i):
     rv = f"★{h['r']:.2f}".rstrip("0").rstrip(".") if h.get("r") else ""
     rc = f"（{h['rc']:,}件）" if h.get("rc") else ""
     pr = f"{int(h['min']):,}円〜" if h.get("min") else ""
-    return (f'<li><a href="{E(h["u"])}" target="_blank" rel="noopener sponsored" data-k="宿｜{E(c["t"])}｜{E(h["n"])}">'
+    return (f'<li><a href="{E(h["u"])}" target="_blank" rel="nofollow noopener sponsored" data-k="宿｜{E(c["t"])}｜{E(h["n"])}">'
             f'<span class="hn">{E(h["n"])}</span><span class="hm"><b>{rv}</b>{rc}・{km}</span><span class="hp"><span class="hy">{pr}</span><span class="hv">空室を見る</span></span></a></li>')
 
 secs = []

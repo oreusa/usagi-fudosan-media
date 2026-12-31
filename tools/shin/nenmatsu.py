@@ -661,7 +661,7 @@ def details(name, items, region, site, machi=None, today=None):
                 '<p class="dnote">各主催・各店の公式の案内をもとにしています。変わることがあるので、出かける前に公式の案内をご確認ください。「公式で確認」は、まだ確かめられていない所です。</p>')
         html_ = '<section class="dsec osp">' + big + act + note + "</section>"
         if name == "hatsuuri":
-            html_ += (f'<section class="dsec"><h2>ネットで買える福袋</h2><div class="oact"><a class="dbtn2" href="{_e(RAKUTEN)}" target="_blank" rel="noopener sponsored" data-k="1件｜楽天 福袋">楽天市場の福袋2027を見る ↗</a></div>'
+            html_ += (f'<section class="dsec"><h2>ネットで買える福袋</h2><div class="oact"><a class="dbtn2" href="{_e(RAKUTEN)}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜楽天 福袋">楽天市場の福袋2027を見る ↗</a></div>'
                       '<p class="dnote">楽天市場の検索ページです（広告・PR）。</p></section>')
         mk = max((k for k in machi if n.startswith(k) or (it.get("v") or "").startswith(k)), key=len, default="")
         # 12/6 同じ名前の催しが別の元（odekake_more）からも来て2回並んだ → 名前で1つに

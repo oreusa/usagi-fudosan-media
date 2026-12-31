@@ -649,8 +649,8 @@ def shop_links(x):
     return (f'<section class="sp-sec sp-buy"><h2>{E(b)}の品を通販で見る</h2>'
             f'<p class="sp-chk">お店に行けない日も、同じブランドの品を家から見られます（広告のリンクです。紹介料をいただくことがあります）。</p>'
             '<div class="sp-btn">'
-            f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
-            f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
+            f'<a class="s" href="{E(ra)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
+            f'<a class="s" href="{E(ya)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
             '</div></section>')
 
 # 12/16 owner「アフィリエイトも全部やばい」：12/11 に外した通販リンクを「その店の品が本当に通販にある物だけ」で戻す（決めた語の表だけ・自動の店名検索はしない）。
@@ -713,8 +713,8 @@ def afi_links(x):
     return (f'<section class="sp-sec sp-buy"><h2>{na}{"" if na in AFI_MONO else "の品"}{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
-            f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
-            f'<p class="sp-more"><a href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!ショッピングで{na}をさがす →</a></p>'
+            f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
+            f'<p class="sp-more"><a href="{E(ya)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!ショッピングで{na}をさがす →</a></p>'
             '</section>')
 
 

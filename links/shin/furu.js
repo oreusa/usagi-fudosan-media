@@ -22,7 +22,7 @@ if(D.kind==="furu"){
   h+=C.map(function(c,i){var u=c.unit,t=c.top[0];
     return '<section class="fcat" id="c-'+c.key+'"'+(i?' hidden':'')+'><div class="flead"><p>寄付1万円で、いちばん多くもらえる'+esc(c.title)+'</p><b>'+t.per+'<small>'+esc(u)+'</small></b>'+
       '<span>くらべた'+c.read+'品の平均は '+c.avg+esc(u)+'。上の物は約'+(c.avg?Math.round(t.per/c.avg*10)/10:"-")+'倍です。</span></div>'+
-      '<ol class="flist">'+c.top.map(function(r,k){return '<li><a href="'+esc(r.url||r.plain)+'" target="_blank" rel="sponsored noopener" data-k="ふるさと｜'+esc(c.title)+'｜'+(k+1)+'">'+
+      '<ol class="flist">'+c.top.map(function(r,k){return '<li><a href="'+esc(r.url||r.plain)+'" target="_blank" rel="nofollow sponsored noopener" data-k="ふるさと｜'+esc(c.title)+'｜'+(k+1)+'">'+
         '<i class="frk">'+(k+1)+'</i>'+img(r.img)+'<span class="ftx"><b>'+esc(r.name)+'</b><small>'+esc(r.shop)+'</small><em>寄付 '+yen(r.price)+'（'+esc(r.amt)+'）'+star(r)+'</em></span>'+
         '<span class="fv"><b>'+r.per+'<small>'+esc(u)+'</small></b><small>1万円あたり</small></span></a></li>'}).join("")+'</ol></section>'}).join("");
   h+='<section class="fno"><h2>くらべ方</h2><p>楽天ふるさと納税の返礼品を毎日しらべ直し、商品名から量を読んで「寄付1万円あたり」に直しました。定期便・選べる物など、量が1つに決まらない物は入れていません。レビュー30件以上・★4.0以上の物だけで、同じ町は1つだけ出しています。</p>'+
@@ -31,7 +31,7 @@ if(D.kind==="furu"){
   var dn=D.downs||[],up=D.ups||[];cur="down";
   h+='<section class="hero"><h1 class="h1t">'+esc(D.h1)+'</h1><p class="h1p">'+esc(D.sub)+'</p><p class="fat">'+at(D.at)+'</p></section>';
   h+='<div class="fseg" id="fseg" role="tablist"><button type="button" role="tab" data-v="down" aria-selected="true">値下がり '+dn.length+'</button><button type="button" role="tab" data-v="up" aria-selected="false">値上がり '+up.length+'</button></div>';
-  var row=function(r,k,dir){return '<li><a href="'+esc(r.url||r.plain)+'" target="_blank" rel="sponsored noopener" data-k="値下がり｜'+esc(r.title)+'">'+
+  var row=function(r,k,dir){return '<li><a href="'+esc(r.url||r.plain)+'" target="_blank" rel="nofollow sponsored noopener" data-k="値下がり｜'+esc(r.title)+'">'+
     img(r.img)+'<span class="ftx"><i class="fcg">'+esc(r.title)+'</i><b>'+esc(r.name)+'</b><small>'+esc(r.shop)+'</small><em>'+star(r)+'</em></span>'+
     '<span class="fv '+dir+'"><b>'+(dir==="dn"?"−":"+")+r.pct+'<small>%</small></b><small>'+yen(r.price)+'</small><s>ふだん '+yen(r.base)+'</s></span></a></li>'};
   h+='<section class="fcat" id="c-down"><ol class="flist">'+dn.map(function(r,k){return row(r,k,"dn")}).join("")+'</ol></section>';

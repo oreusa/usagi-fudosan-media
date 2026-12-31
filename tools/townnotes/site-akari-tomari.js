@@ -19,6 +19,6 @@ var ZONE="#flt,.wk";
 // 地図のカードにも近くの宿3軒（燈の宿リンクは data-y。押した数はページの数え方 ck("yado") にそのまま入る）
 function extraRow(it){var L=$$(".inn li a",it.w);if(!L.length)return"";
  return '<div class="yd"><b>近くの宿</b>'+L.slice(0,3).map(function(a){var n=$(".hn",a),m=$(".hm",a),p=$(".hp",a);
-  return '<a href="'+esc(a.getAttribute("href"))+'" target="_blank" rel="noopener sponsored" '+(a.dataset.y?'data-y="'+esc(a.dataset.y)+'"':'data-k="'+esc(a.dataset.k||"")+'"')+'><span>'+esc(n?n.textContent:"")+'</span><em>'+esc((m&&$("b",m)?$("b",m).textContent:"")+(p&&p.textContent?"・"+p.textContent:""))+'</em></a>'}).join("")+'</div>'}
+  return '<a href="'+esc(a.getAttribute("href"))+'" target="_blank" rel="nofollow noopener sponsored" '+(a.dataset.y?'data-y="'+esc(a.dataset.y)+'"':'data-k="'+esc(a.dataset.k||"")+'"')+'><span>'+esc(n?n.textContent:"")+'</span><em>'+esc((m&&$("b",m)?$("b",m).textContent:"")+(p&&p.textContent?"・"+p.textContent:""))+'</em></a>'}).join("")+'</div>'}
 // 地図の中のボタンは数えない（燈の地図と同じ）。宿と公式のリンクはページが数える
 function cnt1(k){}
