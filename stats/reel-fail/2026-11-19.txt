@@ -9,6 +9,7 @@
    q「寺宝展およびライトアップの前売り券は発行しておりません。」
  - 公式ページに q の文が無い（写し間違いか、ページが変わった）：https://www.eikando.or.jp/haikan.html
    q「拝観券は拝観当日にお求め下さい。また有効期間も当日のみとなります。」
+ - 公式ページが開けない：https://www.eikando.or.jp/lp/2026/index.html（HTTP Error 404: Not Found）
  - 公式ページに q の文が無い（写し間違いか、ページが変わった）：https://www.eikando.or.jp/osirase.html
    q「期間中は自家用車および観光バス（マイクロバスを除く）の乗り入れを停止いたします。」
  - 公式ページに q の文が無い（写し間違いか、ページが変わった）：https://www.eikando.or.jp/haikan.html
