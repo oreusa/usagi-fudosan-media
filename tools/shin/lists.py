@@ -433,13 +433,15 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     towns = towns.get('towns', towns) if isinstance(towns, dict) else towns
     NAME = sorted(((t['n'], t['id']) for t in towns), key=lambda x: -len(x[0]))
     KIND = [('eki', '駅', '#3B5BA5', r'駅'), ('ie', '家と土地', '#C0532B', r'住宅地|商業地|地価|売れた|基準地'), ('hito', '人口', '#2E8B6E', r'人口|割合'), ('hoka', 'そのほか', '#6E6E73', r'.')]
+    import sys; sys.path.insert(0, os.path.join(R, 'tools/ranking'))
+    from eki_ie import chikaku
     rl = []
     for it0 in sorted(rk, key=lambda x: (x['day'], int((re.search(r'No\.(\d+)', x['text']) or [0, 0])[1])), reverse=True):
         first = it0['text'].split('\n')[0]
         title = EMO.sub('', first).strip().strip('【】').replace('｜', '　')
         no = (re.search(r'No\.(\d+)', first) or [None, ''])[1]
         title = re.sub(r'^関西まちランキング\s*No\.\d+\s*', '', title).strip() or title
-        k = next(k for k in KIND if re.search(k[3], first + ('駅' if '🚃' in first else '') + it0['text'][:200]))
+        k = KIND[1] if re.search(r'住宅地|商業地', first) else next(k for k in KIND if re.search(k[3], first + ('駅' if '🚃' in first else '') + it0['text'][:200]))   # 12/31 題が土地の値段の2本が「駅」に入っていた
         body = '\n'.join(EMO.sub('', l).rstrip().replace('✦ ', '■ ').replace('⊹ ', '・').replace('✧ ', '※ ').replace('◎ ', '') for l in it0['text'].split('\n')[1:]).strip()
         body = re.sub(r'\n{3,}', '\n\n', body)
         t, seen2 = it0['text'], []
@@ -447,9 +449,10 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             if n in t and i not in [s[1] for s in seen2]: seen2.append((n, i)); t = t.replace(n, '')
         d = datetime.date.fromisoformat(it0['day'])
         p = next((p for p in PREFS if p in first), '関西')
-        rl.append({'t': title, 'p': p, 'k': k[0], 'd': (f'No.{no}・' if no else '') + f'{d.month}/{d.day}', 'body': body, 'u': it0.get('src', ''), 'ub': '出どころの公式ページ', 'nomap': 1,
+        ek = chikaku(it0['text'], p, towns) if k[0] == 'eki' else []
+        rl.append({'t': title, 'p': p, 'k': k[0], 'd': (f'No.{no}・' if no else '') + f'{d.month}/{d.day}', 'body': body, 'u': (re.search(r'https?://[^\s　）」]+', it0.get('src') or '') or [''])[0], 'ub': '出どころの公式ページ', 'nomap': 1,   # 12/31 資料の名前まじりの6本で、押しても開かなかった
                    'id': it0['day'] + '-' + hashlib.sha1(first.encode()).hexdigest()[:4],
-                   'links': [[n, '/machi/' + i, 'この街の家と土地の値段', ''] for n, i in seen2[:6]], 'lh': '出てくる街のくわしいページ', 'lnote': ''})
+                   'links': ek or [[n, '/machi/' + i, 'この街の家と土地の値段', ''] for n, i in seen2[:6]], 'lh': '駅の近くの土地の値段' if ek else '出てくる街のくわしいページ', 'lnote': '', **({'eki': 1} if ek else {})})
     c = copy.deepcopy(cfg)
     c['nav'] = [{'t': '街をさがす', 'ic': 'find', 'href': '/fudosan-list'}, {'t': 'ランキング', 'ic': 'rank', 'a': 'top', 'cur': 1}, {'t': '売りたい', 'ic': 'sell', 'href': '/uru'}, {'t': 'いくら？', 'ic': 'yen', 'href': '/ikura'}]
     c['menu'] = {'k': 'Home & Land', 'items': [['家と土地の相場', '/fudosan-list'], ['まちランキング', '/ranking', 1], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['地価ランキング', '/chika-kansai']]}
