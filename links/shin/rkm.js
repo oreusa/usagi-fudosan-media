@@ -11,7 +11,7 @@ var H=document.documentElement;H.classList.add("rkm","rkm"+M);
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* 12/31 「2万4,655人」を読めず、8位の駅を「1位」と出していた。前の年の表・文の途中の「3位になりました」も拾っていた → 行の頭の「〇位」だけを、最初の表の分だけ読む（同じ順位が2つある所も出す） */
 var RV="([+＋\\-−]?(?:\\d+万(?=\\d))?[\\d,.]+千?)\\s*(%|％|万円\\/㎡|万円|円\\/㎡|円|万人|人)";
-var RX=new RegExp("(\\d+)位\\s*は?\\s*([^0-9+＋\\-−\\s・：の、は][^\\s：]*?(?:（[^）]*）)?)の?[\\s：]*"+RV),R0=new RegExp("^[\\s　・⊹■]*(\\d+)位[\\s　]+([^\\s　：]+(?:[\\s　][^\\d\\s　：]+)?)[\\s　：]+"+RV);
+var RX=new RegExp("(\\d+)位\\s*は?\\s*([^0-9+＋\\-−\\s・：の、は][^\\s：]*?(?:（[^）]*）)?)の?[\\s：]*"+RV),R0=new RegExp("^[\\s　・⊹■]*(\\d+)位[\\s　]+([^\\s　：（]+（[^）]*）|[^\\s　：]+(?:[\\s　][^\\d\\s　：]+)?(?=[\\s　：]))[\\s　：]*"+RV);
 function cell(m){return{no:+m[1],n:m[2],v:m[3].replace("＋","+").replace("−","-"),u:m[4].replace("％","%")}}
 function rows(x){if(x._r)return x._r;var out=[],seen={},end=0;x.body.split("\n").forEach(function(l){var m=R0.exec(l);if(!m||end)return;var o=cell(m),q=out[out.length-1];if(q&&(o.no<q.no||seen[o.n]||(q.no>1&&o.no===1))){end=1;return}seen[o.n]=1;if(out.length<10)out.push(o)});
   if(!out.length)x.body.split("\n").forEach(function(l){var m=RX.exec(l);if(m&&!seen[m[1]]&&out.length<10){seen[m[1]]=1;out.push(cell(m))}});
