@@ -512,6 +512,21 @@ FUKU_NET = ('<p style="margin:14px 0 4px"><a href="https://hb.afl.rakuten.co.jp/
             '<span>家で買える福袋を見る<small style="display:block;font-weight:400;font-size:12px;opacity:.75">楽天市場の「福袋 2027」の検索（広告・PR）</small></span><span aria-hidden="true">›</span></a></p>')
 
 
+def _nokori(hk, today):
+    """1/1 月：よく行く店の表で、過ぎた日だけの話（1/2 に「1/1 11:00〜21:00」）を落とす。日付の無い続き（「10:00〜19:00」）は前の話と一緒に落とす"""
+    if today < datetime.date(2027, 1, 2): return hk
+    out, keep = [], True
+    for x in hk.split("　"):
+        m = re.match(r"(?:ほかは)?(?:1/(\d)|元日)(?:[・〜](?:1/)?(\d)(?![\d:]))?", x)
+        if m:
+            d = int(m.group(2) or m.group(1) or 1)
+            keep = d >= today.day or bool(re.match(r"1/1から", x)) or (d > 1 and bool(re.search(r"から$|〜$", x)))
+        e = re.search(r"は1/(\d)まで$", x)
+        if e and int(e.group(1)) < today.day: continue
+        if keep: out.append(re.sub(r"^ほかは(?=1/)", "", x))
+    return "　".join(out)
+
+
 def zenkoku_table(h, today=None):
     """12/30 月：「ガストは4時まで」の投稿から来た人が、街ごとの表と数百店の一覧の下までさがす形だった → よく行く店（会社全体の1行）を種類ごとに先に。1/5 からは出さない"""
     import html as _h
@@ -522,14 +537,16 @@ def zenkoku_table(h, today=None):
         if not re.search(r"（(?:(?:関西|関東)の店|全店)）$|^Olympic", it["t"]): continue
         g["外食" if _GAISHOKU.search(it["t"]) else "スーパー" if _SUPER2.search(it["t"]) else "そのほかの店"].append(it)
     if sum(map(len, g.values())) < 5: return ""
-    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">よく行く店の元日：開く店・休む店</h2>'
+    o = '<section class="ht-tb"><h2 style="font-size:17px;margin:18px 0 6px">' + ("よく行く店の元日：開く店・休む店" if today < datetime.date(2027, 1, 2) else "よく行く店のお正月：いつから開く") + "</h2>"
     o += '<p style="font-size:13px;margin:0 0 8px">会社の公式の案内からです。店により違うことがあるので、店名を押して、休む店の名前と公式の案内を見てください。<a href="#machi" data-k="初売り｜街の表へ" style="display:inline-block;padding:10px 0;text-decoration:underline">街ごとの初売りへ</a></p>'
     for k, v in g.items():
+        v = [(it, _nokori(it["hk"], today)) for it in v]
+        v = [x for x in v if x[1]]
         if not v: continue
         o += f'<h3 style="font-size:15px;margin:12px 0 4px">{k}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
-        for it in sorted(v, key=lambda x: not re.search(r"スシロー|ガスト|イトーヨーカドー|ドン・キホーテ|ロピア|ライフ", x["t"])):
+        for it, _hk in sorted(v, key=lambda x: not re.search(r"スシロー|ガスト|イトーヨーカドー|ドン・キホーテ|ロピア|ライフ", x[0]["t"])):
             n = re.sub(r"（[^（）]*）$", "", it["t"])
-            o += f'<tr><td style="padding:0 8px 0 0;width:40%"><a href="/hatsuuri/{it["id"]}" data-k="初売り｜よく行く店" style="display:block;padding:10px 0">{_h.escape(n)}</a></td><td style="padding:4px 0">{_h.escape(it["hk"]).replace("　", "<br>")}</td></tr>'
+            o += f'<tr><td style="padding:0 8px 0 0;width:40%"><a href="/hatsuuri/{it["id"]}" data-k="初売り｜よく行く店" style="display:block;padding:10px 0">{_h.escape(n)}</a></td><td style="padding:4px 0">{_h.escape(_hk).replace("　", "<br>")}</td></tr>'
         o += "</table>"
     return o + "</section>"
 
