@@ -1,0 +1,22 @@
+# 2027-01-01 04:34 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/hatsuuri https://kansai.townnote.app/jikka https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/hatsuuri
+？ 目（関西）https://kansai.townnote.app/ y0｜画面上部（日付表示）｜現在日は2027年1月1日なのに「12.31 THU」と昨日の日付が表示されている｜現在の日付「1.1 FRI」に更新する
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店（カテゴリ枠）｜背景画像の英字ロゴ（KOMEHYO）と手前の文字「開店閉店」が重なって読みにくい｜背景画像の位置を調整するか文字の背景に敷き色を入れて重ならないようにする
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付カレンダー・1/1（金）一覧｜カレンダーの1/1は「1店」とあるが、一覧では「2店」とあり件数が食い違っている｜どちらかの件数表示を正しい数に揃える
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付カレンダー・1/4（月）一覧｜カレンダーの1/4は「7店」とあるが、一覧では「6店」とあり件数が食い違っている｜どちらかの件数表示を正しい数に揃える
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付カレンダー｜日付や曜日の白文字が背景の白い雪山イラストと重なって読みにくい｜文字色を濃くするか背景に帯を敷いて視認性を高める
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜話題の初出店（資さんうどん 大津瀬田店）｜「滋賀初出店」のラベルが店名ロゴの文字に重なって読めない｜ラベルやロゴの位置をずらして重なりを解消する
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜ニッカホーム 塗替えニッカ明石店｜説明文が「を１月」で不自然に途切れている｜文末まで正しく表示するか、末尾を省略記号（…）にする
+？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/hatsuuri：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/hatsuuri：Gemini が答えない
+？ 目：Gemini のエラー 39回（429 503 TimeoutError）・22分
