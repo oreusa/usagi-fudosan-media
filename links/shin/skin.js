@@ -1,4 +1,4 @@
-var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
+var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tondo|dezome|tenrankai|yuki|valentine|tokubetsu)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
 /* 11/19 owner「他ページもぜんぶ変えれたら」→ 新しい土台で作り直していないページ（街・実家・解体・地価・売る・申し込み・おでかけ1件 …）に、
    新しい土台と同じ 頭（ロゴ・昼夜スイッチ）・大きい題が上の帯に収まる動き・下のバー＋MENU・本物の夜空 をかぶせる。
    読み込みは functions/_middleware.js が <head> に入れる（html.sk）。見た目は skin.css（build.py が shin.css から作る＋skin.tail.css）。 */
