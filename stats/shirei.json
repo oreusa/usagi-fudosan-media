@@ -15,7 +15,7 @@
   {
    "to": "月の朝",
    "item": "form",
-   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 14件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
+   "order": "【決まりと違う】楽天ROOM（新しい商品）：新しい商品 18件。akari data/room-rank.json の日付（ranking.yml が毎晩）と scripts/room_auto.py の rank_cands を見る（決まり：台本に前の14日に出していない商品が毎日20件以上（11/16 台本が出し済みばかりで0件になった））",
    "why": "仕組みが目的・決まりからずれている",
    "kind": "作る",
    "days": 1,
@@ -84,7 +84,7 @@
   {
    "to": "投稿の回",
    "item": "view-threads",
-   "order": "Threads の 08:00 の枠（中央値 33）をやめ、その1本を 18:00 の前後30分（中央値 239）に移す。本数は増やさない",
+   "order": "Threads の 08:00 の枠（中央値 31）をやめ、その1本を 18:00 の前後30分（中央値 239）に移す。本数は増やさない",
    "why": "弱い枠は強い枠の3分の1より下",
    "kind": "作る",
    "days": 1,
