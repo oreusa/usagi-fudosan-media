@@ -3,6 +3,7 @@
 # 12/10 夜：作業場にあった手元の道具をリポジトリへ（入れ物が消えても残るように）。
 import json,re,sys,os
 from datetime import datetime,timedelta,timezone
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','book')); import book
 F,DD=sys.argv[1],sys.argv[2]; JST=timezone(timedelta(hours=9))
 src=open('tools/seichou/gakushu.py',encoding='utf-8').read()
 g={'_r2':re}; exec(src[src.index('KATA = ['):src.index('_kt = {}')],g); kata=g['kata']
@@ -17,7 +18,9 @@ for p in d['edges']:
     dr=next((r for r in sch[day] if r.get('time')==slot and ((svc=='threads' and r.get('threads_text')) or (svc=='x' and r.get('x_text')))),{})
     m={x['type']:x['value'] for x in n.get('metrics') or []}
     views=int(m.get('views',m.get('impressions',0)) or 0); likes=int(m.get('reactions',0) or 0)
-    rep=max(0,int(m.get('comments',0) or 0)-len(dr.get('threads_thread' if svc=='threads' else 'x_thread') or []))
+    own=dr.get('threads_thread' if svc=='threads' else 'x_thread') or []
+    if svc=='threads' and day>='2027-01-01': own=book.hp_saki_th([dr.get('threads_text') or '']+own)[1:]  # 予約の時に返信を1つにまとめた分は、出た数で引く
+    rep=max(0,int(m.get('comments',0) or 0)-len(own))
     head=(n['text'] or '').strip().splitlines()[0] if n['text'] else ''
     row={'day':day,'svc':svc,'slot':slot,'type':dr.get('type') or '','head':head,'kata':kata(head),'pic':bool(n.get('assets')),'views':views,'likes':likes,'replies':rep}
     o=old.get((day,svc,slot))
