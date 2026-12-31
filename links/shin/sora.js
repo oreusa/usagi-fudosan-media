@@ -358,7 +358,7 @@ function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80
 function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/([\w-]+)$/.exec(p),h=D.querySelector("h1");if(!m||!h||D.querySelector(".svb"))return;
  var it={u:p,t:((h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent)||"").replace(/\s*(\d{4}\s*)?日程・場所.*$/,"").trim().slice(0,60),k:m[1]==="o"?"o":"k"};
  /* 12/25 日が変わった店はアドレスの日付が古いまま → ページに出ている日を使う。日が未発表の店は「2027年1月下旬」のまま覚える（1日と決めつけない）・閉まる店は「閉店」 */
- if(it.k==="k"){var w=/^kan-/.test(m[2])?null/* 館のまとめは1つの日が無い */:D.querySelector(".sp-when[data-d]"),wb=w&&w.querySelector("b"),wt=wb&&wb.firstChild?wb.firstChild.textContent.trim():"",dd=w?w.dataset.d:"";if(w&&w.dataset.k==="close")it.c=1;
+ if(it.k==="k"){var w=/^kan-|^kouji$/.test(m[2])?null/* 館のまとめ・工事の一覧は1つの日が無い */:D.querySelector(".sp-when[data-d]"),wb=w&&w.querySelector("b"),wt=wb&&wb.firstChild?wb.firstChild.textContent.trim():"",dd=w?w.dataset.d:"";if(w&&w.dataset.k==="close")it.c=1;
   if(/^kouji-/.test(m[2]))it.z="早くて "+(wt||"日は未発表")/* 役所の書類の「いちばん早い日」。開店日ではない */;else if(dd&&/\d\/\d/.test(wt))it.s=it.e=dd;else if(dd){it.z=wt.replace(/^\d{4}年/,"");it.e=new Date(Date.UTC(+dd.slice(0,4),+dd.slice(5,7),0)).toISOString().slice(0,10)}}
  else[].some.call(D.querySelectorAll('script[type="application/ld+json"]'),function(sc){try{var j=JSON.parse(sc.textContent),g=j["@graph"]||[j];return g.some(function(x){if(x["@type"]==="Event"&&x.startDate){it.s=x.startDate.slice(0,10);it.e=(x.endDate||x.startDate).slice(0,10);return true}})}catch(e){}});
  var b=D.createElement("button");b.type="button";b.className="svb";
