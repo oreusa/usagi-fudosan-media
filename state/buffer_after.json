@@ -17,9 +17,9 @@
    "2026-12-29": 19,
    "2026-12-30": 25,
    "2026-12-31": 24,
-   "2027-01-01": 3
+   "2027-01-01": 17
   },
-  "at": "2027-01-01T06:31:21+09:00",
+  "at": "2027-01-01T06:40:24+09:00",
   "headers": {
    "buffer-ratelimit-credits": "0",
    "buffer-ratelimit-credits-link": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
@@ -31,6 +31,6 @@
    "x-ratelimit-remaining": "135",
    "x-ratelimit-reset": "1798511764"
   },
-  "left": 2934
+  "left": 2920
  }
 }
