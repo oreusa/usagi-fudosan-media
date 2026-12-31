@@ -139,7 +139,7 @@ def main(src, out, prod=False):
     if KANTO:
         sell = f'<a class="sell" href="{SELL_A8}" rel="nofollow sponsored noopener" target="_blank" data-k="売る入口｜/machi｜{E(name)}"><b>いくらで売れるか無料で聞く<span>（{E(name)}）</span></b><small>無料・約1分でわかる（ざっくりAI査定＋・広告）</small><i>›</i></a>'
     else:
-        sell = f'<a class="sell" href="/moushikomi?want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84&amp;machi={tid}" data-k="売る入口｜/machi｜{E(name)}"><b>いくらで売れるか無料で聞く<span>（{E(name)}）</span></b><small>無料・売るか決めていなくても大丈夫・約1分</small><i>›</i></a>'
+        sell = f'<a class="sell" href="/moushikomi?lite=1&amp;want=%E6%9F%BB%E5%AE%9A%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84&amp;machi={tid}" data-k="売る入口｜/machi｜{E(name)}"><b>いくらで売れるか無料で聞く<span>（{E(name)}）</span></b><small>無料・売るか決めていなくても大丈夫・約1分</small><i>›</i></a>'
     body = f'''<main class="m2">
 <header class="m2h"><p class="pf">{E(pref)}</p><h1>{E(name)}</h1><p class="sb">家と土地の値段・地価・くらしの数字</p></header>
 {sell}
