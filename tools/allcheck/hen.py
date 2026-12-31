@@ -12,7 +12,7 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "links")
 NAME = sys.argv[2] if len(sys.argv) > 2 else "関西"
 OKF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hen_ok.txt")
 OK = [l.strip() for l in open(OKF, encoding="utf-8") if l.strip() and not l.startswith("#")] if os.path.exists(OKF) else []
-SKIP = re.compile(r"/kyu/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/|/assets/|google[0-9a-f]+\.html")
+SKIP = re.compile(r"/kyu/|/_old/|/preview|/mihon|/media/|/townnotes/|/v2/|/shots/|/assets/|google[0-9a-f]+\.html")
 TODAY = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
 YOBI = "月火水木金土日"
 CODE = re.compile(r"undefined|\bNaN\b|\bNone\b|\bnull\b|\[object |\{\{|\}\}|%[sd]\b|\\n|&amp;(?:amp|lt|gt|quot);|Traceback|\bTrue\b|\bFalse\b|\$\{")
@@ -58,6 +58,8 @@ for f in files:
             ys = {TODAY.year}
             if mo < TODAY.month: ys.add(TODAY.year + 1)
             if mo >= 9 and TODAY.month <= 4: ys.add(TODAY.year - 1)
+            _y = re.search(r"(20\d\d)年$", l[:d.start()])
+            if _y: ys = {int(_y.group(1))}  # 12/31 「2030年12月1日（日）」を今年の曜日とくらべていた
             cand = set()
             for yy in ys:
                 try: cand.add(YOBI[datetime.date(yy, mo, da).weekday()])
