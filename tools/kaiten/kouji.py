@@ -175,7 +175,7 @@ def pages(today, spd, esc, base, icons, machi_nums):
 
     # 一覧
     nx = next((x for x in xs if _d(x["d"]) >= today and not x.get("kou")), xs[0])
-    lead = f"街で見かける工事が何になるかを、役所の公開書類から調べています。いま分かっているのは{len(xs)}か所。つぎは{_basho(nx)}の{nx['mise']}で、早ければ{_d(nx['d']).month}月{_d(nx['d']).day}日に開きます。"
+    lead = f"街で見かける工事が何になるかを、役所の公開書類から調べています。いま分かっているのは{len(xs)}か所。つぎは{_basho(nx)}の{nx['mise']}。店を開けるのは、早くて{_d(nx['d']).month}月{_d(nx['d']).day}日からです。"
     towns = {}
     for x in xs: towns.setdefault(x["city"], []).append(x)
     rows = [("載せている所", esc("・".join(f"{c}{len(v)}" for c, v in towns.items()))),
