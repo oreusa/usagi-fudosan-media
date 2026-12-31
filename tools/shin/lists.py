@@ -44,7 +44,7 @@ def _tsuika():
 _DAYS = re.compile(r'((?:\d{1,2}/)?\d{1,2}(?:日)?(?:\s*[・、,]\s*(?:\d{1,2}/)?\d{1,2}(?:日)?){1,12})\s*(?:の\s*\d+\s*日)?\s*(?:だけ|のみ|限定)')
 # 12/17 夜 C-23：土日祝だけ・月の決まった日だけ・休みの日がある催しを「きょう開いている」に出していた → 開催日の表（夜の【夜 開催日】・公式で確かめた物）で決める
 _KD = None
-HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'}
+HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22', '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05', '2027-07-19', '2027-08-11', '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23'}
 def _kaisaibi():
     global _KD
     if _KD is None:
@@ -434,7 +434,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     NAME = sorted(((t['n'], t['id']) for t in towns), key=lambda x: -len(x[0]))
     KIND = [('eki', '駅', '#3B5BA5', r'駅'), ('ie', '家と土地', '#C0532B', r'住宅地|商業地|地価|売れた|基準地'), ('hito', '人口', '#2E8B6E', r'人口|割合'), ('hoka', 'そのほか', '#6E6E73', r'.')]
     import sys; sys.path.insert(0, os.path.join(R, 'tools/ranking'))
-    from eki_ie import chikaku
+    from eki_ie import chikaku, toshi
     rl = []
     for it0 in sorted(rk, key=lambda x: (x['day'], int((re.search(r'No\.(\d+)', x['text']) or [0, 0])[1])), reverse=True):
         first = it0['text'].split('\n')[0]
@@ -447,6 +447,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         t, seen2 = it0['text'], []
         for n, i in NAME:
             if n in t and i not in [s[1] for s in seen2]: seen2.append((n, i)); t = t.replace(n, '')
+        title, body = toshi(title, it0['day']), toshi(body, it0['day'])
         d = datetime.date.fromisoformat(it0['day'])
         p = next((p for p in PREFS if p in first), '関西')
         ek = chikaku(it0['text'], p, towns) if k[0] == 'eki' else []

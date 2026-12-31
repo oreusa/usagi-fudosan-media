@@ -863,7 +863,7 @@ def home6(region, today, wk, L, now, light, wkend, free, kd, kiso, kc, krank, KA
     except Exception: rd = ""
     def has(n): return bool(re.search(r"(?m)^/" + re.escape(n) + r"/?\s", rd)) or any(os.path.exists(os.path.join(L, *pp)) for pp in ((n + ".html",), (n, "index.html"), ("shin", n + ".html")))
     KR = [("fudosan-list", "家と土地", "街ごとの土地の値段", '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>'),  # 12/19 b49 ③：ホームの入口から「くらし」へ
-          ("ikura", "実家、いま売るといくら？", "街と広さで、去年の売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+          ("ikura", "実家、いま売るといくら？", "街と広さで、2025年度に売れた値段から", '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
           ("kaitai", "解体の補助", "締め切りが近い市から", '<path d="M4 20h16M6 20V9h6v11M12 13h6v7M9 9V5h9"/>'),
           ("okaimono", "日用品の値段", "同じ品の値段をくらべる", '<path d="M6 4l6 8 6-8M6 12h12M6 16h12M12 12v8"/>')]
     kr = "".join(f'<a class="nr" href="/{h}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17703d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></span><span class="t"><b>{t}</b></span>{CHEV}</a>' for h, t, sub, ic in KR if has(h))  # 12/19 4:40：説明の小さい字は消す

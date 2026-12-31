@@ -83,7 +83,7 @@ select,input{{font:inherit;font-size:16px;width:100%;box-sizing:border-box;paddi
 .note a{{color:#8C7B6E}}
 </style></head><body><div class="wrap">
 <div class="head"><img src="assets/logo-s.png?v=2" alt="ロゴ" width="60" height="60"><div class="en">HOW MUCH</div><h1>お家はいくらで売れる？</h1>
-<p class="sub">関西{len(keys)}の市区で、去年<b>実際に売れた値段</b>から目安を出します。<br>無料・名前も要りません。30秒で終わります。</p></div>
+<p class="sub">関西{len(keys)}の市区で、2025年度に<b>実際に売れた値段</b>から目安を出します。<br>無料・名前も要りません。30秒で終わります。</p></div>
 <div class="card">
 <div class="step"><p class="q">01<b>お家の種類</b></p><div class="chips" id="ty"><button type="button" data-v="m" aria-pressed="true">マンション</button><button type="button" data-v="k" aria-pressed="false">一戸建て</button><button type="button" data-v="t" aria-pressed="false">土地</button></div></div>
 <div class="step"><p class="q">02<b>お家のある市区</b></p><select id="ci" aria-label="市区"></select><p class="hint" id="cn"></p></div>

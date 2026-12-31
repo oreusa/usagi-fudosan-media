@@ -43,7 +43,7 @@ function draw(){marks();syncUrl();
   function rk(t,h){return '<span'+(h?' class="hi"':'')+'>'+t.rk+'位</span>'+(same?'':'<span class="na">'+PF[t.p]+' '+t.of+'の中</span>');}
   var h='<h3>'+esc(a.n)+'と'+esc(b.n)+'をくらべる</h3><div class="s">令和8年地価公示（2026年1月1日時点）・住宅地の平均</div><table><thead><tr><th></th><td>'+esc(a.s||a.n)+'</td><td>'+esc(b.s||b.n)+'</td></tr></thead><tbody>'+
    '<tr><th>住宅地の上がり幅</th><td><b'+(r1a?' class="hi"':'')+'>'+pct(a.r8)+'</b></td><td><b'+(r1b?' class="hi"':'')+'>'+pct(b.r8)+'</b></td></tr>'+
-   '<tr><th>去年より上がり方が</th><td class="w"><span'+(r2a?' class="hi"':'')+'>'+wa.w+'</span></td><td class="w"><span'+(r2b?' class="hi"':'')+'>'+wb.w+'</span></td></tr>'+
+   '<tr><th>前の年より上がり方が</th><td class="w"><span'+(r2a?' class="hi"':'')+'>'+wa.w+'</span></td><td class="w"><span'+(r2b?' class="hi"':'')+'>'+wb.w+'</span></td></tr>'+
    '<tr><th style="white-space:nowrap">'+(same?PF[a.p]+a.of+'市区町村で':'府県の中で')+'</th><td>'+rk(a,r3a)+'</td><td>'+rk(b,r3b)+'</td></tr>';
   if(moreOpen){var pa=avg(TW.filter(function(t){return t.p===a.p})),pb=avg(TW.filter(function(t){return t.p===b.p})),ka=avg(TW);
    h+='<tr><th>1年前（令和7年）</th><td>'+pct(a.r7)+'</td><td>'+pct(b.r7)+'</td></tr>'+
