@@ -30,9 +30,10 @@ async function pages(site) {
   // 11/2 町のページ（/machi/…）は200以上あって20分で終わらない → 形が同じなので extra の見本だけ見る
   // 11/9 夜#154：見本の2街だけでは、草津ほか24街の NaN を見逃した → 街と1件ページは、毎日ちがう 1/10 ずつ回して10日で全部見る
   const day = Math.floor(Date.now() / 864e5), rot = (q, i) => i % 10 === day % 10;
-  const mc = list.filter(p => /^\/(machi|jikka)\/./.test(p)).filter(rot);
-  const o = list.filter(p => /^\/o\//.test(p)).filter(rot);
-  list = list.filter(p => !/^\/(machi\/|o\/|jikka\/.)/.test(p)).concat(mc, o);
+  // 1/1 開店・初売り・初詣・年越しの1店ずつのページ（約2,900枚）を毎日全部見ていて、2時間の上限で2日続けて止まった → これも10日で1回り
+  const KO = /^\/(machi|jikka|o|kaiten|hatsuuri|hatsumode|toshikoshi|nenmatsu|christmas)\/./;
+  const ko = [...new Set(list.map(p => p.match(KO)?.[1]).filter(Boolean))].flatMap(k => list.filter(p => p.startsWith("/" + k + "/") && KO.test(p)).filter(rot));
+  list = list.filter(p => !KO.test(p)).concat(ko);
   list = list.concat(site.extra).map(p => p.replace(/\.html$/, ""));
   return [...new Set(list)];
 }
@@ -58,7 +59,7 @@ async function one(ctx, site, p) {
     const beige = [];
     const isBeige = c => { const [r, g, b, a] = rgb(c); if (a === 0 || r === undefined) return false; return r >= 225 && r - b >= 10 && r - b <= 45 && g >= b && g <= r && !(r === 255 && g === 255 && b === 255); };
     document.querySelectorAll("body *").forEach(e => {
-      if (!vis(e) || e.closest(".v2c,[style*='--pc'],.st,.lg,svg,img")) return;
+      if (!vis(e) || e.closest(".v2c,[style*='--pc'],.st,.lg,.im,.shd,svg,img")) return;
       const cs = getComputedStyle(e);
       for (const k of ["backgroundColor", "borderTopColor", "borderBottomColor"]) {
         const v = cs[k]; if (k !== "backgroundColor" && parseFloat(cs[k.replace("Color", "Width")]) === 0) continue;
@@ -69,8 +70,8 @@ async function one(ctx, site, p) {
     return {
       title: document.title,
       over: document.documentElement.scrollWidth - innerWidth,
-      bar: !!document.getElementById("v2bar"),
-      menu: !!document.getElementById("umenu"),
+      bar: !!document.querySelector("#v2bar, #nav"),  // 1/1 今の下のバーは #nav（前の形の印だけを見て、全ページを「ない」と言っていた）
+      menu: !!document.getElementById("umenu") || [...document.querySelectorAll("#nav button, #nav a")].some(e => /MENU/.test(e.textContent)),
       bg: getComputedStyle(document.body).backgroundColor,
       h: document.body.scrollHeight,
       old: old.slice(0, 5), oldN: old.length, beige,
@@ -79,10 +80,10 @@ async function one(ctx, site, p) {
       bad: /NaN|undefined|\[object Object\]/.test(document.body.innerText),
       // 11/9 夜#157：開催中なのに「249日後」→ 日付の札が半年より先なら問題にする／#159：LIFE のページの下が TOWN NOTE
       far: [...document.querySelectorAll(".cmb")].map(e => e.textContent.replace(/\s+/g, " ").trim()).filter(t => { const m = t.match(/(\d+)日後/); return m && +m[1] > 150; }).slice(0, 3),
-      brand: /lifenote|life-note|usagi-life/.test(location.host) ? [...document.querySelectorAll(".ft")].some(e => /TOWN NOTE/.test(e.textContent)) : [...document.querySelectorAll(".ft")].some(e => /LIFE NOTE/.test(e.textContent) && !/TOWN NOTE/.test(e.textContent)),
+      brand: /^kanto\.|lifenote|life-note|usagi-life/.test(location.host) ? [...document.querySelectorAll(".ft")].some(e => /TOWN NOTE/.test(e.textContent)) : [...document.querySelectorAll(".ft")].some(e => /LIFE NOTE/.test(e.textContent) && !/TOWN NOTE/.test(e.textContent)),
       text: document.body.innerText,
       links: [...new Set([...document.querySelectorAll("a[href^='http']")].map(a => a.href))],
-      pwa: !!document.querySelector('link[rel="manifest"]'),
+      pwa: !!document.querySelector('link[rel="manifest"], link[rel="apple-touch-icon"]'),
       imgs: [...document.images].filter(i => i.complete && i.naturalWidth === 0 && vis(i)).map(i => i.getAttribute("src")).slice(0, 5),
     };
   }, T).catch(e => ({ title: "", err: e.message }));
@@ -110,7 +111,7 @@ async function one(ctx, site, p) {
   if (info.pwa === false) prob.push("ホーム画面に置けない（manifest がない）");
   if (info.imgs && info.imgs.length) prob.push("出ない画像: " + info.imgs.join(" "));
   if (info.text) {
-    let tx = info.text; for (const a of NG.allow) tx = tx.split(a).join("");
+    let tx = info.text.replace(/\u200b/g, ""); for (const a of NG.allow) tx = tx.split(a).join("");
     for (const [rx, why] of NG.w) { const m = tx.match(rx); if (m) prob.push("言葉: " + why + "（…" + tx.slice(Math.max(0, m.index - 12), m.index + m[0].length + 12).replace(/\s+/g, " ") + "…）"); }
   }
   if (info.links) aspCheck(info.links).forEach(e => prob.push("お金のリンク: " + e));
