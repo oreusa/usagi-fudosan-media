@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "bad": 13,
+ "bad": 0,
  "slots": {
   "n1": {
    "ok": true,
@@ -23,158 +23,132 @@
    "th": false
   },
   "S1": {
-   "ok": false,
+   "ok": true,
    "time": "08:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "スシローは、きょう元日1月1日（金・祝）、昼12時から夜9時までです（最後の注文は閉店の15分前）。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "ef865d26a6cafa0f",
    "x": false,
    "th": true
   },
   "n2": {
-   "ok": false,
+   "ok": true,
    "time": "09:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "住吉大社は、きょう元日1月1日（金・祝）は20時まで門を開けています（大みそかの22時から通して）。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "26499d008b5a2845",
    "x": false,
    "th": true
   },
   "x09": {
-   "ok": false,
+   "ok": true,
    "time": "09:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "住吉大社は、きょう元日1/1（金・祝）20時まで門を開けています",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "e3578d1de897bb2d",
    "x": true,
    "th": false
   },
   "x0930": {
-   "ok": false,
+   "ok": true,
    "time": "09:30",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "天王寺・あべのハルカス近鉄本店は、あす1/2（土）初売り（地下〜11階 9:30〜19:00）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "9ee53510f53bb09e",
    "x": true,
    "th": false
   },
   "n3": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "阪急の正雀駅とJRの岸辺駅に近い、吹田市岸部南1丁目に、スーパーの「平和堂」ができる予定です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "00fd1ebd7333220f",
    "x": false,
    "th": true
   },
   "x12": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "須磨・神戸須磨シーワールドで、きょう1/1〜1/3は未年の生きもの缶バッジ（入館者・各日先着2,000名）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "cee20553a61383b0",
    "x": true,
    "th": false
   },
   "n8": {
-   "ok": false,
+   "ok": true,
    "time": "13:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "あべのハルカス近鉄本店は、あす1月2日（土）が初売りです。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "6f3096fcbd07654e",
    "x": false,
    "th": true
   },
   "n5": {
-   "ok": false,
+   "ok": true,
    "time": "15:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "神戸須磨シーワールドで、きょう1月1日から3日まで、未（ひつじ）年の生きものの缶バッジを配っています。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "bfa3a67dab515361",
    "x": false,
    "th": true
   },
   "n6": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "神戸電鉄の小野駅から約1.3km、イオン小野店があった小野市王子町に、「（仮称）そよら小野」ができる予定です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "f42252ed5ca534c3",
    "x": false,
    "th": true
   },
   "x18": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "小野駅から約1.3km、イオン小野店の跡に「（仮称）そよら小野」2027年秋の開業予定",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "79e0a72b78f585c2",
    "x": true,
    "th": false
   },
   "n9": {
-   "ok": false,
+   "ok": true,
    "time": "20:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "堺市は、古い木造の家の解体に最大60万円の補助を出していて、申し込みは1月29日（金）までです（予算がなくなると早く終わ",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "d549237a0541ed5e",
    "x": false,
    "th": true
   },
   "n7": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "ジョーシン三宮1ばん館（Joshin三宮1ばん館）が、1月17日（日）で閉店します。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "7e4d2d06b6714242",
    "x": false,
    "th": true
   },
   "x21": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "三宮のJoshin三宮1ばん館が1/17（日）で閉店（店の統合）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "beff0eee7961e6fc",
    "x": true,
    "th": false
   }
