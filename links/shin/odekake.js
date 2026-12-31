@@ -148,6 +148,9 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   var old={};if(anim&&!RM)$$(".cd",grid).forEach(function(c){old[c.dataset.i]=c.getBoundingClientRect()});
   var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
   if(!L.length)grid.innerHTML='<div class="none" style="grid-column:1/-1">この条件のおでかけは、いまはありません</div>';
+  /* 1/1 季節が終わって1件も無いページ（紅葉・クリスマスケーキ）が「この条件の…ありません」だけで行き止まりだった → 終わった事と次に見る所を言う */
+  var KO={koyo:["この秋の紅葉は終わりました。つぎの秋にまた更新します。",[["おでかけを見る","/odekake"],["イルミネーションを見る","/illumination"]]],cake:["クリスマスケーキの予約は終わりました。つぎの秋にまた更新します。",[["バレンタインの催しを見る","/valentine"],["いちご狩りを見る","/ichigo"]]],toshikoshi:["除夜の鐘と年越しの催しは終わりました。つぎの冬にまた更新します。",[["初詣を見る","/hatsumode"],["おでかけを見る","/odekake"]]],christmas:["クリスマスの催しは終わりました。つぎの冬にまた更新します。",[["イルミネーションを見る","/illumination"],["おでかけを見る","/odekake"]]]}[location.pathname.split("/")[1].split("-")[0].replace(/\.html$/,"")];
+  if(!L.length&&KO&&!IT.some(NP))grid.innerHTML='<div class="none" style="grid-column:1/-1">'+KO[0]+KO[1].map(function(a){return '<a class="dlk" href="'+a[1]+'" style="display:block;margin-top:14px;text-decoration:underline;text-underline-offset:4px">'+a[0]+'</a>'}).join("")+'</div>';
   $("#mr").innerHTML=L.length>S.n?'<button class="more">もっと見る（'+S.n+' / '+L.length+'件を表示中）</button>':"";
   if(anim&&!RM)$$(".cd",grid).forEach(function(c,k){var o=old[c.dataset.i],n=c.getBoundingClientRect();
     if(o){var dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)c.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.9,.25,1)"})}
