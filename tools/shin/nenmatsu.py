@@ -304,7 +304,7 @@ def _md(t, today):
     mm = re.findall(r"(\d{1,2})[/月](\d{1,2})", t)
     if not mm: return "", ""
     def d(m, dd):
-        m, dd = int(m), int(dd); y = today.year + (1 if m < 6 and today.month >= 6 else 0)
+        m, dd = int(m), int(dd); y = today.year + (1 if m < 6 <= today.month else -1 if m >= 9 and today.month < 6 else 0)  # 1/1 終わった12月の催しが 2027年12月の予定に化けた
         try: return datetime.date(y, m, dd).isoformat()
         except ValueError: return ""
     s0, e0 = d(*mm[0]), d(*mm[-1])

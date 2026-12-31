@@ -23,7 +23,7 @@ def period(x, today):
     rw = dict((r[0], r[1]) for r in x.get("rows") or [] if len(r) > 1)
     t = rw.get("期間", "") or next((rw[k] for k in ("日程", "いつ", "日にち", "開催日") if rw.get(k)), "")
     def yr(mo):
-        return today.year if mo >= 7 or today.month < 7 else today.year + 1
+        return today.year + (1 if mo < 7 <= today.month else -1 if mo >= 7 > today.month else 0)
     if "特定日" in t: return None
     m = re.match(r"\s*(?:(\d{4})/)?(\d{1,2})/(\d{1,2})((?:・(?:\d{1,2}/)?\d{1,2})+)(?![/\d〜~])", t)
     if m:  # 12/18「12/12・12/13・12/19」のように月を付けた並びも日の組に
@@ -131,7 +131,7 @@ def xmas(path, L, ver, region="関西"):
     d = F._data(page); items = d.get("items") or []
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     xd = datetime.date(today.year, 12, 25)
-    if not items or today > xd: return False
+    if not items or today > xd or today.month < 7: return False
     MAP, _ = F._lab(L)
     if not MAP: return False
     global PJ
@@ -290,7 +290,7 @@ def fuku_deadline(x, today):
     for m in re.finditer(r"(?:(20\d\d)/)?(\d{1,2})/(\d{1,2})(?:\([月火水木金土日]\))?\s*(?:(\d{1,2})(?::(\d\d)|時))?\s*まで", rw.get("福袋", "")):
         if "一部" in re.split(r"[、。]", rw.get("福袋", "")[:m.start()])[-1]: continue
         mo, dd = int(m.group(2)), int(m.group(3))
-        y = int(m.group(1) or (today.year if mo >= today.month - 1 else today.year + 1))
+        y = int(m.group(1) or (today.year + (1 if mo < today.month - 1 else -1 if mo - today.month > 6 else 0)))
         try: dt = datetime.date(y, mo, dd)
         except ValueError: continue
         if dt < today: continue
