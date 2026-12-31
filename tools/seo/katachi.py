@@ -236,6 +236,7 @@ SHUYA_ARI = [(r"近鉄(?!バス|百貨店)", "近鉄電車"), (r"京阪(?!バス
 
 
 def kaeri(seg, itsu, eki, pf=""):
+    if __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).strftime("%Y%m%d%H") >= "2027010106": return ""  # 元日の朝6時で終わった話
     if seg not in ("hatsumode", "toshikoshi") or not re.search(r"大晦日（12/31）の夜|0:00から", itsu or ""): return ""
     x = [n for r, n in SHUYA_NASHI if re.search(r, eki or "")]
     # JR と「地下鉄」は、地域で会社が違うので都府県を見て決める

@@ -16,6 +16,7 @@ def chips(tm, tr):
 def shuya(path):
     """12/11 月：大晦日の終夜運転（夜が公式で確かめた行・shuya.tsv）を初詣の一覧の注意書きの下に。行が無ければ何も出さない"""
     import os, html
+    if __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).strftime("%Y%m%d%H") >= "2027010106": return ""  # 元日の朝6時で終わった話
     if not os.path.exists(path): return ""
     rs = [l.rstrip("\n").split("\t") for l in open(path, encoding="utf-8") if l.strip()]
     rs = [r for r in rs if len(r) == 4 and not r[2].startswith("未発表")]
