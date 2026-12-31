@@ -689,14 +689,16 @@ AFI_OK = [
     (r"三省堂書店", "本"), (r"^手芸の丸十", "手芸用品"), (r"^カメラのキタムラ", "カメラ"), (r"^パーツクラブ", "アクセサリーパーツ"), (r"^ガシャポンのデパート", "ガシャポン"),
     (r"^アストロプロダクツ", "工具"), (r"^アナヒータストーンズ", "天然石"), (r"^ボディメーカー", "筋トレ用品"), (r"^HMV", "CD"), (r"^サックスバー", "バッグ"), (r"^アスビー", "スニーカー"),
     (r"^212 KITCHEN", "キッチン用品"), (r"^織部", "和食器"), (r"^メーカーズシャツ", "ワイシャツ"),
+    # 12/31 楽天に公式の店があると確かめたブランド（やまや＝楽天の公式店の一覧・私の部屋＝会社のページからのリンク・いきなり!ステーキ＝楽天の店）
+    (r"博多(?:もつ鍋|めんたい)やまや", "やまや 明太子"), (r"^私の部屋", "私の部屋 雑貨"), (r"^いきなり!ステーキ", "いきなりステーキ 冷凍"),
 ]
-AFI_MONO = {"ガンプラ", "本", "手芸用品", "カメラ", "アクセサリーパーツ", "ガシャポン", "工具", "天然石", "筋トレ用品", "CD", "バッグ", "スニーカー", "キッチン用品", "和食器", "ワイシャツ", "鉄道模型"}
+AFI_MONO = {"やまや 明太子", "ガンプラ", "本", "手芸用品", "カメラ", "アクセサリーパーツ", "ガシャポン", "工具", "天然石", "筋トレ用品", "CD", "バッグ", "スニーカー", "キッチン用品", "和食器", "ワイシャツ", "鉄道模型"}
 
 
 def afi_brand(x):
     """館のまとめ用：その店の品を楽天でさがすリンク（表 AFI_OK にある店だけ）。(名前, アドレス)"""
     q0 = next((q for pat, q in AFI_OK if re.search(pat, x.get("n", ""))), "")
-    return (re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ)$", "", q0), RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{urllib.parse.quote(q0)}/", safe="")) if q0 else None
+    return (re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ|雑貨|冷凍)$", "", q0), RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{urllib.parse.quote(q0)}/", safe="")) if q0 else None
 
 
 def afi_links(x):
@@ -709,7 +711,7 @@ def afi_links(x):
     ra = RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{q}/", safe="")
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
     shimaru = x.get("k") == "close"
-    na = E(re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ)$", "", q0))
+    na = E(re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ|雑貨|冷凍)$", "", q0))
     return (f'<section class="sp-sec sp-buy"><h2>{na}{"" if na in AFI_MONO else "の品"}{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
