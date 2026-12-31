@@ -631,6 +631,10 @@ def details(name, items, region, site, machi=None, today=None):
             if ("年始の営業" in rv or not re.search(r"\d", rv.get('初売り', ''))) and re.search(r"\d", rv.get('元日・1/2', '') + rv.get('年始の営業', '')):
                 title = f"{n}の年始の営業時間2027｜元日・1/2・1/3は開いてる？初売り・福袋｜{pf}｜{site}"
                 desc = f"{n}の2027年の年始の営業。元日・1/2：{rv['元日・1/2']}。" + (f"大晦日の閉店：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "") + "公式の案内で確かめた時間です。"
+            if re.match(r"^(スシロー|くら寿司|かっぱ寿司|ガスト・|ココス|ロイヤルホスト|丸亀製麺|デニーズ|和食さと|ラウンドワン)[^（]*（(関西|関東)の店）$", n):  # 1/1 飲食・遊びのチェーンは「初売り・福袋」と呼ばない（katachi.py の GOHAN と同じ）
+                title = f"{n}の元日・お正月の営業時間2027｜1/1・1/2・大晦日｜{site}"
+                sub = f"{pf}・お正月の営業時間2027"
+                desc = f"{n}の2027年のお正月の営業時間。{rv.get('元日・1/2', '')}。" + (f"大晦日：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "")
         elif name == "nenmatsu":
             # 12/17 PC の目視：中身が「公式で確認」なのに題で「粗大ごみ・役所の休み」をうたっていた → 題は分かっている欄だけ
             _kn = lambda k: (rv.get(k) or "公式で確認") != "公式で確認"
