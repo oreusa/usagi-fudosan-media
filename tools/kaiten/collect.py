@@ -485,6 +485,7 @@ def md_date(t):
         d = datetime.date(TODAY.year, int(m.group(1)), int(m.group(2)))
     except ValueError:
         return None
+    if d > TODAY + datetime.timedelta(days=240): return d.replace(year=d.year - 1)  # 1/1 年明けに「12/28閉店」を 2027/12/28 と読まない
     return d.replace(year=d.year + 1) if d < TODAY - datetime.timedelta(days=120) else d
 
 
