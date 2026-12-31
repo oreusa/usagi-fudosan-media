@@ -12,6 +12,8 @@ schedule/D.json は DB drafts の date==D の文書をそのまま並べた配�
 終わりのコード：× 0 なら 0、× があれば 1、ファイルが無ければ 2。
 """
 import hashlib
+import html
+import glob
 import json
 import os
 import re
@@ -109,6 +111,32 @@ def slop(text):
     if m:
         warn.append(f"「{m.group(0)}」は中身の無い言葉になりやすい：…{text[max(0, m.start() - 10):m.end() + 10]}…")
     return bad, warn
+
+
+_IKKEN = {}
+
+
+def ikken(text, day):
+    """1/1 月：近鉄の初売り・住吉大社・スシローの投稿が、府県の一覧（/odekake-osaka）へ送っていて、押した人が同じ話をさがし直していた。
+    1行目に名前がある1件ページを返す（初売り・初詣は 1/5 まで。催しは題がそのまま入っている時だけ＝あいまいな物は出さない）"""
+    if not _IKKEN:
+        for k in ("hatsuuri", "hatsumode", "o"):
+            _IKKEN[k] = []
+            for f in glob.glob(os.path.join(ROOT, "links", "shin" if k != "o" else "", k, "*.html")):
+                h = open(f, encoding="utf-8").read(200000 if k == "o" else 6000)
+                t = re.search(r"<title>([^<｜]+)", h)
+                if not t: continue
+                n = html.unescape(t.group(1))
+                n = re.sub(r"の(?:初売り|年始の営業|元日|初詣).*$", "", n) if k != "o" else re.sub(r"\s*20\d\d(?:[-–/]\d+)?\s*$", "", n)
+                n = re.sub(r"[（(][^（）()]*[)）]$", "", n).strip()
+                en = re.search(r'data-ended="(\d{4}-\d\d-\d\d)', h) if k == "o" else None
+                if len(n) >= 4 and not (en and en.group(1) <= day): _IKKEN[k].append((n, f"/{k}/{os.path.basename(f)[:-5]}"))
+    sp = lambda x: re.sub(r"[\s　・「」『』〜～\-]", "", x)
+    text = text.strip().split("\n")[0]  # 1行目の主役だけ（本文に出る別の店を拾わない）
+    b = sp(text)
+    ks = (["hatsuuri"] if re.search(r"初売り|福袋|営業|元日|開店|時まで", text) else []) + (["hatsumode"] if re.search(r"初詣|元日|三が日|参拝|門を", text) else []) if "-12-26" <= day[4:] or day[4:] <= "-01-05" else []
+    hit = [(len(sp(n)), u, n) for k in ks + ["o"] for n, u in _IKKEN[k] if (len(sp(n)) >= 6 and sp(n) in b if k == "o" else re.search(re.escape(sp(n)) + r"[はがで]", b))]
+    return max(hit)[1:] if hit else None
 
 
 def check_one(dr, d, tab, seen_heads):
@@ -214,6 +242,12 @@ def check_one(dr, d, tab, seen_heads):
             en = re.search(r'"endDate":\s*"(\d{4}-\d\d-\d\d)|data-ended="(\d{4}-\d\d-\d\d)', open(pg, encoding="utf-8").read())
             if en and ((en.group(1) and en.group(1) < d) or (en.group(2) and en.group(2) <= d)):   # data-ended は終わった次の日
                 bad.append(f"リンク先 /o/{oid} は {en.group(1) or en.group(2)} の時点で終わっている催しのページ（いま開かれている催しのページか、一覧のページへ替える）")
+    if d >= "2027-01-02" and dr.get("type") in ("odekake", "sokuhou"):
+        hp = [m.group(0) for t in th + xs for m in TOWN_RE.finditer(t)]
+        if hp and all(re.search(r"townnote\.app/(?:odekake|hatsuuri|hatsumode|illumination|toshikoshi)(?:-\w+)?/?(?:[?#]|$)", u) for u in hp):
+            ik = ikken((th[0] if th[0].strip() else xs[0]), d)
+            if ik:
+                bad.append(f"一覧へ送っている：「{ik[1]}」の1件ページがある → https://kansai.townnote.app{ik[0]}（印 ?f=… はそのまま。前置きは「時間・行き方は」など）")
     if want and want.get("link", True) and not links:
         bad.append("HP（kansai.townnote.app）へのリンクが無い")
     if want and want.get("link") is False and LINK_RE.search(xs[0]):
