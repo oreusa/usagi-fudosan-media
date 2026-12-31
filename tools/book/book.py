@@ -141,6 +141,25 @@ def hp_saki(texts):
     return out
 
 
+HP_1KEN = re.compile(r"https://kansai\.townnote\.app/(?:kaiten|o|toshikoshi|illumination|hatsuuri)/[\w-]+")
+
+
+def hp_saki_th(texts):
+    """Threads：公式のURLだけの返信が、うちの1件ページの返信より先にある時は、1つの返信にまとめる（12/31 基本スレッド。関東は12/28から同じ）。
+    12/30 の工事は472回見られて HP に来たのは3人（返信の1つ目が届け出の書類の直リンク）。出典の名前は残し、公式への道は1件ページの中にある。
+    公式の返信に数字や説明の文がある時・ランキングや一覧へ送る投稿・広告は変えない。"""
+    if len(texts) != 3 or "townnote" in texts[1] or not re.search(r"https?://", texts[1]):
+        return texts
+    us = re.findall(r"https?://[^\s）」]+", texts[2])
+    if len(us) != 1 or not HP_1KEN.match(us[0]) or re.search(r"rakuten|a8\.net|amazon|amzn|valuecommerce|moshimo|PR】|#PR|広告", texts[1] + texts[2]):
+        return texts
+    na = [re.sub(r"^出典[：:]\s*", "", re.sub(r"\s*https?://\S+", "", ln)).strip(" ：:") for ln in texts[1].split("\n")]
+    na = [x for x in na if x]
+    if not na or len(na) > 3 or any(re.search(r"[。！？]$", x) for x in na):
+        return texts
+    return [texts[0], "出典：" + "、".join(na) + "\n\n" + texts[2]]
+
+
 def create(svc, texts, due_utc, topic=None, image=None, alt="", draft=False, video=None):
     items = [{"text": t} for t in texts]
     asset = [{"image": {"url": image, "metadata": {"altText": alt or "HPの画面"}}}] if image else None
@@ -235,7 +254,7 @@ def book_day(d, now):
             else:
                 # 11/27 オーナー「投稿ヤバくない？」：Threads が 11/20 から落ちた（X は横ばい）。11/28〜30 は半分の枠を絵なしでくらべる（関東 akari scripts/book.py と同じ式）
                 _noimg = "2026-11-28" <= d <= "2026-11-30" and (datetime.fromisoformat(d).toordinal() + int(dr["time"][:2])) % 2 == 1
-                rec["threads"] = create("threads", [t for t in th if t.strip()], due_utc, dr.get("threads_topic"),
+                rec["threads"] = create("threads", hp_saki_th([t for t in th if t.strip()]), due_utc, dr.get("threads_topic"),
                                     None if _noimg else dr.get("image_url"), dr.get("image_alt"))["id"]
                 if dr.get("image_url"): rec["threads_img"] = 0 if _noimg else 1
             xs = hp_saki([t for t in gate.parts(dr, "x") if t.strip()])
