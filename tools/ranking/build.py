@@ -16,6 +16,12 @@ KIND = [("eki", "駅の順位", "乗る人の数でくらべた駅", r"駅"), ("
         ("hito", "人口の順位", "増えた街・若い世代の多い街", r"人口|割合"), ("hoka", "そのほかの順位", "観光地など", r".")]
 
 
+def url(it):
+    """12/31 出どころに資料の名前がまじると、押しても開かなかった（6本）→ URL だけ取り出す"""
+    m = re.search(r"https?://[^\s　）」]+", it.get("src") or "")
+    return m[0] if m else ""
+
+
 def body(text):
     ls = text.split("\n")[1:]; out = []; ul = False
     def close():
@@ -57,7 +63,7 @@ for no, it in enumerate(sorted(items, key=lambda x: x["day"]), 1):
     d = datetime.date.fromisoformat(it["day"])
     ms = machi(it["text"])
     links = "".join(f'<a href="/machi/{i}" data-k="ランキング｜街 {E(n)}">{E(n)}</a>' for n, i in ms)
-    src = f'<p class="rk-s"><a href="{E(it["src"])}" target="_blank" rel="noopener">出どころの公式ページ</a></p>' if it.get("src") else ""
+    src = f'<p class="rk-s"><a href="{E(url(it))}" target="_blank" rel="noopener">出どころの公式ページ</a></p>' if url(it) else ""
     blk = (f'<details class="rk" id="r{no}"><summary><span class="rk-no">No.{no}</span><span class="rk-t">{E(title)}</span><span class="rk-d">{d.month}月{d.day}日</span></summary>'
            f'<div class="rk-b">{body(it["text"])}{src}' + (f'<div class="rk-m"><small>この順位に出てくる街</small>{links}</div>' if links else "") + "</div></details>")
     groups[kind].append((no, blk)); allr.append((no, title, d))
