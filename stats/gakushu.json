@@ -116,7 +116,7 @@
   {
    "id": "crawl",
    "name": "検索のロボットが見に来た",
-   "num": "HeadlessChrome 7564・crawler 1502・OAI-SearchBot 561・bingbot 65・Reflectionbot 5・申し込みページ（見えない欄まで触った） 2",
+   "num": "HeadlessChrome 7711・crawler 1515・OAI-SearchBot 561・bingbot 66・Reflectionbot 5・申し込みページ（見えない欄まで触った） 2",
    "line": "Google と Bing が、どちらも週100ページ",
    "ans": "外れ",
    "why": "見に来ないページは載らない",
@@ -143,7 +143,7 @@
   {
    "id": "indexnow",
    "name": "Bing などへ知らせる",
-   "num": "関西 269枚（200・2026-12-31）・関東 1202枚（200・2026-12-31）",
+   "num": "関西 287枚（200・2026-12-31）・関東 624枚（200・2026-12-31）",
    "line": "毎朝送れている（200か202）",
    "ans": "当たり",
    "why": "機械で送れる検索には毎朝送る",
