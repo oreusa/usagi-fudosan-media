@@ -19,5 +19,5 @@ var ZONE="#flt,.wk";
 // 地図のカードにも近くの宿3軒（押した数は、ページの「宿｜…」の数え方にそのまま入る）
 function extraRow(it){var L=$$(".inn li a",it.w);if(!L.length)return"";
  return '<div class="yd"><b>近くの宿</b>'+L.slice(0,3).map(function(a){var n=$(".hn",a),m=$(".hm",a),p=$(".hp",a);
-  return '<a href="'+esc(a.getAttribute("href"))+'" target="_blank" rel="noopener sponsored" '+(a.dataset.y?'data-y="'+esc(a.dataset.y)+'"':'data-k="'+esc(a.dataset.k||"")+'"')+'><span>'+esc(n?n.textContent:"")+'</span><em>'+esc((m&&$("b",m)?$("b",m).textContent:"")+(p&&p.textContent?"・"+p.textContent:""))+'</em></a>'}).join("")+'</div>'}
+  return '<a href="'+esc(a.getAttribute("href"))+'" target="_blank" rel="nofollow noopener sponsored" '+(a.dataset.y?'data-y="'+esc(a.dataset.y)+'"':'data-k="'+esc(a.dataset.k||"")+'"')+'><span>'+esc(n?n.textContent:"")+'</span><em>'+esc((m&&$("b",m)?$("b",m).textContent:"")+(p&&p.textContent?"・"+p.textContent:""))+'</em></a>'}).join("")+'</div>'}
 function cnt1(k){try{if(localStorage.getItem("usagi_owner")==="1")return;var b=JSON.stringify({k:"泊まり｜"+k});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{method:"POST",body:b,keepalive:true})}catch(e){}}

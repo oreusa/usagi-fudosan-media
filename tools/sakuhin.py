@@ -37,6 +37,6 @@ def dan(title):
             sagasu = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(f"{namae} {shurui}", safe="") + "/"
             url = html.escape(RAKU + urllib.parse.quote(sagasu, safe=""))
             return (f'<h2>{MIDASHI.get(shurui, "作品の" + shurui)}</h2><p class="cap">楽天市場でさがします（PR）</p>'
-                    f'<ul class="yl"><li><a href="{url}" target="_blank" rel="noopener sponsored" data-k="1件｜作品 {html.escape(namae)}">'
+                    f'<ul class="yl"><li><a href="{url}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(namae)}">'
                     f'「{html.escape(namae)}」の{shurui}<span>楽天市場</span></a></li></ul>')
     return ""

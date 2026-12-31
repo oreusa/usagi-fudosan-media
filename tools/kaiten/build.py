@@ -162,7 +162,7 @@ cnt = {k: sum(bucket(x) == k for x in live) for k in ("soon", "done", "close")}
 GEN = [  # (名前, 目印の絵, 言葉)
     ("カフェ", "cup", r"カフェ|Matcha|抹茶|CAFE|Cafe|珈琲|コーヒー|喫茶|スタバ|スターバックス|(?<!ジモ)ティー(?!スポット)|茶房|Teahouse|茶室|茶寮|ゴンチャ|Gong cha"),
     ("パン・スイーツ", "cake", r"パン|ベーカリー|ベーグル|スイーツ|ケーキ|洋菓子|和菓子|菓子|カステラ|ドーナツ|チョコ|アイス|クレープ|プリン|まんじゅう|焼き芋|パティスリー"),
-    ("ごはん", "bowl", r"ラーメン|麻辣湯|マーラータン|SPAGHETTI|スパゲッティ|スパゲティ|TEPPAN|鉄板|らーめん|麺|そば|うどん|寿司|すし|鮨|焼肉|焼鳥|焼き鳥|居酒屋|食堂|レストラン|ダイニング|バル|ビストロ|定食|丼|カレー|パスタ|ピザ|餃子|中華|イタリアン|フレンチ|和食|天ぷら|揚げ|鰻|うなぎ|ステーキ|ハンバーグ|バーガー|酒場|ビュッフェ|料理|グルメ|フード|ごはん|割烹|麻婆|天下一品|ブッフェ|サイゼリヤ|スシロー|くら寿司|王将|丸亀|マクドナルド|肉"),
+    ("ごはん", "bowl", r"ラーメン|麻辣湯|マーラータン|SPAGHETTI|スパゲッティ|スパゲティ|TEPPAN|鉄板|らーめん|麺|そば|うどん|寿司|すし|鮨|焼肉|焼鳥|焼き鳥|居酒屋|食堂|レストラン|ダイニング|Dining|DINING|バル|ビストロ|定食|丼|カレー|パスタ|ピザ|餃子|中華|イタリアン|フレンチ|和食|天ぷら|揚げ|鰻|うなぎ|ステーキ|ハンバーグ|バーガー|酒場|ビュッフェ|料理|グルメ|フード|ごはん|割烹|麻婆|天下一品|ブッフェ|サイゼリヤ|スシロー|くら寿司|王将|丸亀|マクドナルド|肉"),
     ("スーパー・コンビニ", "cart", r"ヤマダストアー|スーパー|マーケット|東武ストア|東急ストア|京急ストア|京王ストア|相鉄ローゼン|小田急OX|西友|いなげや|ヤオコー|マルエツ|サミット|ベルク|阪急オアシス|ローソン|セブン|ファミリーマート|万代|ライフ(?!スタイル)|イオン(?!モール)|オーケー|ロピア|業務スーパー|コープ|産直|市場|食品館|成城石井|コストコ"),
     ("ドラッグ・薬", "pill", r"ドラッグ|薬局|薬店|調剤|ツルハ|サンドラッグ|ウエルシア|スギ|コスモス|マツキヨ|ココカラ"),
     ("服・雑貨", "bag", r"ファッション|セカンドストリート|2nd STREET|リユース|ジモティー|古着|ブックオフ|BOOKOFF|オフハウス|ワッツ|Watts|アパレル|服|ドレス|ウェア|バッグ|帽子|時計|ブランド|ジュエリー|アクセサリー|雑貨|インテリア|家具|ニトリ|デコホーム|無印|ユニクロ|GU|しまむら|ワークマン|靴|シューズ|メガネ|眼鏡|DAISO|ダイソー|THREEPPY|Standard Products|キャンドゥ|セリア|3COINS|ショップ|ストア|STORE|SHOP|コムサ|ホームセンター|ホダカ|コーナン|カインズ|ドン・キホーテ|ドンキ|書店|本屋|ロフト|LOFT|グッズ|家具|ヒルフィガー|グラニフ|ムーンスター|MOONSTAR|NARUMIYA|ナルミヤ|ビッグウッド|マホウドコロ|クラークス|Clarks|SHIPS|Gap|GAP|LEPSIM|ル・クルーゼ|madras|PLST|ジーユー|HMV|ゴルフ|マイゴル|B-DESIGN"),
@@ -649,8 +649,8 @@ def shop_links(x):
     return (f'<section class="sp-sec sp-buy"><h2>{E(b)}の品を通販で見る</h2>'
             f'<p class="sp-chk">お店に行けない日も、同じブランドの品を家から見られます（広告のリンクです。紹介料をいただくことがあります）。</p>'
             '<div class="sp-btn">'
-            f'<a class="s" href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
-            f'<a class="s" href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
+            f'<a class="s" href="{E(ra)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 楽天">楽天で見る ↗</a>'
+            f'<a class="s" href="{E(ya)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 Yahoo">Yahoo!で見る ↗</a>'
             '</div></section>')
 
 # 12/16 owner「アフィリエイトも全部やばい」：12/11 に外した通販リンクを「その店の品が本当に通販にある物だけ」で戻す（決めた語の表だけ・自動の店名検索はしない）。
@@ -676,7 +676,29 @@ AFI_OK = [
     (r"^Champion", "チャンピオン 服"), (r"リーボック|Reebok", "リーボック"), (r"アーノルド ?パーマー", "アーノルドパーマー"), (r"^WEGO", "WEGO"), (r"Hacoa", "Hacoa"),
     (r"^SM2", "SM2"), (r"^coen", "coen"), (r"AMOSTYLE|アモスタイル", "アモスタイル"), (r"moimoln", "moimoln"), (r"Hush Puppies", "ハッシュパピー 靴"), (r"ベルーナ", "ベルーナ"),
     (r"ブランシェス", "ブランシェス 子供服"), (r"デコホーム", "ニトリ デコホーム"),
+    # 12/31 1月に閉まる店のうち、品物が通販に多く出ているブランド
+    (r"^コロンビア ?スポーツウェア", "コロンビア 服"), (r"^HOKA", "HOKA 靴"), (r"^LOGOS SHOP", "LOGOS キャンプ用品"), (r"^HARUTA", "HARUTA 靴"), (r"^SPINGLE", "スピングルムーヴ"),
+    (r"^MEYER", "マイヤー 鍋"), (r"^アツギ", "アツギ"), (r"^INGNI", "INGNI"), (r"^RANDA", "RANDA"), (r"^NATURAL BEAUTY BASIC", "NATURAL BEAUTY BASIC"),
+    (r"^貴和製作所", "貴和製作所"), (r"^中川政七商店", "中川政七商店"), (r"^ニールズヤード", "ニールズヤードレメディーズ"), (r"^ジーンズメイト", "ジーンズメイト"),
+    (r"^ポポンデッタ", "鉄道模型 Nゲージ"), (r"^ダロワイヨ", "ダロワイヨ"), (r"^ホットマン", "ホットマン タオル"), (r"^AMPHI", "アンフィ ワコール"), (r"^AMO'S STYLE", "アモスタイル"),
+    # 12/31 楽天「ブランド公式ショップ」の一覧（event.rakuten.co.jp/brand/officialshop/）に名前がある物
+    (r"^ORIHICA", "ORIHICA"), (r"^Te chichi", "Te chichi"), (r"^ハニーズ", "ハニーズ"), (r"^XEXYMIX", "XEXYMIX"), (r"^レトロガール", "レトロガール"),
+    (r"^フライング ?タイガー", "フライングタイガー"), (r"^ゴディバ", "ゴディバ"), (r"^SHIPS", "SHIPS"), (r"^Golden ?Bear", "Golden Bear"),
+    (r"^(?:Joshin|ジョーシン)三宮", "ガンプラ"),
+    # 12/31 名前では出ない店は、その店で売っている物の名前で（AFI_MONO＝「〇〇の品」ではなく「〇〇」と書く）
+    (r"三省堂書店", "本"), (r"^手芸の丸十", "手芸用品"), (r"^カメラのキタムラ", "カメラ"), (r"^パーツクラブ", "アクセサリーパーツ"), (r"^ガシャポンのデパート", "ガシャポン"),
+    (r"^アストロプロダクツ", "工具"), (r"^アナヒータストーンズ", "天然石"), (r"^ボディメーカー", "筋トレ用品"), (r"^HMV", "CD"), (r"^サックスバー", "バッグ"), (r"^アスビー", "スニーカー"),
+    (r"^212 KITCHEN", "キッチン用品"), (r"^織部", "和食器"), (r"^メーカーズシャツ", "ワイシャツ"),
+    # 12/31 楽天に公式の店があると確かめたブランド（やまや＝楽天の公式店の一覧・私の部屋＝会社のページからのリンク・いきなり!ステーキ＝楽天の店）
+    (r"博多(?:もつ鍋|めんたい)やまや", "やまや 明太子"), (r"^私の部屋", "私の部屋 雑貨"), (r"^いきなり!ステーキ", "いきなりステーキ 冷凍"),
 ]
+AFI_MONO = {"やまや 明太子", "ガンプラ", "本", "手芸用品", "カメラ", "アクセサリーパーツ", "ガシャポン", "工具", "天然石", "筋トレ用品", "CD", "バッグ", "スニーカー", "キッチン用品", "和食器", "ワイシャツ", "鉄道模型"}
+
+
+def afi_brand(x):
+    """館のまとめ用：その店の品を楽天でさがすリンク（表 AFI_OK にある店だけ）。(名前, アドレス)"""
+    q0 = next((q for pat, q in AFI_OK if re.search(pat, x.get("n", ""))), "")
+    return (re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ|雑貨|冷凍)$", "", q0), RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{urllib.parse.quote(q0)}/", safe="")) if q0 else None
 
 
 def afi_links(x):
@@ -689,12 +711,12 @@ def afi_links(x):
     ra = RAKU + urllib.parse.quote(f"https://search.rakuten.co.jp/search/mall/{q}/", safe="")
     ya = YVC + urllib.parse.quote(f"https://shopping.yahoo.co.jp/search?p={q}", safe="")
     shimaru = x.get("k") == "close"
-    na = E(re.sub(r" (グッズ|服|靴|子供服)$", "", q0))
-    return (f'<section class="sp-sec sp-buy"><h2>{na}の品{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
+    na = E(re.sub(r" (グッズ|服|靴|子供服|キャンプ用品|鍋|タオル|ワコール|Nゲージ|雑貨|冷凍)$", "", q0))
+    return (f'<section class="sp-sec sp-buy"><h2>{na}{"" if na in AFI_MONO else "の品"}{"は、店が閉まった後も通販で" if shimaru else "を通販で見る"}</h2>'
             f'<p class="sp-chk">{"近くに店が無くなっても" if shimaru else "お店に行けない日も"}、関連の品を通販で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
             # 12/30 sp-btn は1つ目しか形が付かず、文字が2つくっついて見えていた → 押せる1行に
-            f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
-            f'<p class="sp-more"><a href="{E(ya)}" target="_blank" rel="noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!ショッピングで{na}をさがす →</a></p>'
+            f'<p class="sp-more"><a href="{E(ra)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 楽天{"（閉店）" if shimaru else ""}">楽天で{na}をさがす →</a></p>'
+            f'<p class="sp-more"><a href="{E(ya)}" target="_blank" rel="nofollow noopener sponsored" data-k="1店｜通販 Yahoo{"（閉店）" if shimaru else ""}">Yahoo!ショッピングで{na}をさがす →</a></p>'
             '</section>')
 
 
@@ -932,6 +954,12 @@ def _na(n):
     return re.sub(r"（.*?）|\(.*?\)", "", re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower())
 
 
+def _kan(k):
+    """店の名前に付いた館の名前（ららぽーと豊洲 など）。12/30 豊洲の OUTSIDE THE BOX に、同じ日に閉まる平塚の店の階と問い合わせ先が付いていた → 館が違えば別の店"""
+    m = re.search(r"(ららぽーと|イオンモール|イオン|アリオ|ルミネ|アトレ|ラゾーナ|ダイバーシティ|エスパル|パルコ).*$", k)
+    return re.sub(r"店$", "", m[0]) if m else ""
+
+
 def shosai(n, d="", x=None):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
@@ -950,7 +978,7 @@ def shosai(n, d="", x=None):
     if k in _SHOSAI:
         return _SHOSAI[k]
     for a, b in _SHOSAI.items():
-        if ((len(a) >= 6 and a in k) or (len(k) >= 6 and k in a)) and _onaji_mise(k, a, b, x) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
+        if ((len(a) >= 6 and a in k) or (len(k) >= 6 and k in a)) and _onaji_mise(k, a, b, x) or (d and b.get("d") == d and a[:3] == k[:3] and __import__("difflib").SequenceMatcher(None, a, k).ratio() >= 0.85 and _kan(a) == _kan(k)):  # 12/18 同じ日の同じチェーンの別の店に中身が付いていた（関東 chocoZAP）→ 頭3字だけで決めない
             return b
     return {}
 
@@ -1108,7 +1136,7 @@ def store_page(x, shell, near):
             '<button type="button" class="s" id="sh" data-k="1店｜送る">LINEなどで送る</button></div>'
             f'<div class="sp-map"><iframe loading="lazy" title="{E(x["n"])}の地図" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
             f'<p class="sp-chk">日付・場所・時間は、{E(srcname)}をもとに {chk.year}年{chk.month}月{chk.day}日に確かめました。変わることがあるので、出かける前に公式の発表をご確認ください。</p>')
-    body = body.replace('<div class="sp-map">', quick_next(x, near) + '<div class="sp-map">', 1)
+    body = body.replace('<div class="sp-map">', (afi_links(x) if x.get("k") == "close" else "") + quick_next(x, near) + '<div class="sp-map">', 1)
     # 12/4 そのお店だけの中身（見出しごとに）：どんなお店？・行き方・同じ建物・近くで同じ時期に開くお店・この街の数字
     stn = stations(x)
     itx, has_og = intro_html(x, g, dl, srcname, stn)
@@ -1151,7 +1179,7 @@ def store_page(x, shell, near):
     # 役に立たない・広告だけのページの山に見える元。売上も0（afi.py）。戻す時は「その店の品が本当に通販にある店だけ」にする。
     body += __import__('kan').link_of(x, items, TODAY)  # 12/23 館のまとめへ
     body += __import__('kouji').link_of(pl2, TODAY)  # 12/25 同じ市・区の工事へ
-    body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す
+    if x.get("k") != "close": body += afi_links(x)   # 12/16 決めた語の表の店だけ戻す（12/31 閉まる店は、公式のボタンのすぐ下に出す。下の方に置いていて、だれにも押されなかった）
     near = [c for c, y in near if id(y) not in shown][:5] if near and isinstance(near[0], tuple) else near
     near = None  # 12/11 府県のほかの店のカード5枚はやめた（上の「近くで新しく開くお店」と一覧へのリンクで足りる・同じ文の山を減らす）
     pk = {"大阪": "osaka", "京都": "kyoto", "兵庫": "hyogo", "奈良": "nara", "滋賀": "shiga", "和歌山": "wakayama"}.get(x["p"])
@@ -1261,7 +1289,7 @@ for x in SP:
         made.append(slug(x))
 print("まとめた店の前のアドレス（案内だけ）", moved_pages(SPD, SP))
 import kan as _kan  # 12/23 館ごとの開店・閉店まとめ
-made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE)); print("館のまとめ", _km)
+made += (_km := _kan.pages(items, TODAY, SPD, slug, shosai, E, BASE, afi_brand)); print("館のまとめ", _km)
 import kouji as _kouji  # 12/25 あの工事、何ができる？（役所の公開書類・kouji.json）
 made += (_kj := _kouji.pages(TODAY, SPD, E, BASE, ICON, machi_nums)); print("あの工事", _kj)
 for sm in ("sitemap.xml", "sitemap-all.xml"):

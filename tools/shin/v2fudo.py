@@ -402,7 +402,7 @@ def oka(path, L, ver, region="関西", name="kau"):
         u = (f'{o["u"]:.1f}円' if o["u"] < 10 else f'{round(o["u"]):,}円') if o.get("u") is not None else f'{o["p"]:,}円'
         bd = f'<span class="bd">値下がり −{dp}%</span>' if dp >= 10 else ""
         ext = o.get("w") or ""
-        return (f'<a class="c" href="{E(o["url"])}" target="_blank" rel="sponsored noopener" data-f="{"down" if dp >= 10 else ""}" data-p="{E(g)}" data-k="" data-q="{E((c["nm"] + " " + o.get("n", "") + " " + g)[:240])}" data-s="" data-e="">'
+        return (f'<a class="c" href="{E(o["url"])}" target="_blank" rel="nofollow sponsored noopener" data-f="{"down" if dp >= 10 else ""}" data-p="{E(g)}" data-k="" data-q="{E((c["nm"] + " " + o.get("n", "") + " " + g)[:240])}" data-s="" data-e="">'
                 f'<div class="ph pd"><img src="{E(o.get("img", ""))}" alt="" loading="lazy" decoding="async" width="164" height="164" referrerpolicy="no-referrer">{bd}'
                 f'<button type="button" class="hr" aria-label="保存する" data-u="{E("/okaimono#" + c["k"])}" data-t="{E(c["nm"])}" data-kk="kau">{HEART}</button></div>'
                 f'<h3 class="h1l">{E(c["nm"])}</h3><p class="pr">{u}<small>{E(c.get("unit", ""))}あたり</small></p>'
@@ -415,7 +415,7 @@ def oka(path, L, ver, region="関西", name="kau"):
     if down:
         c0, o0 = down[0]; dp0 = drop(o0)
         u0 = (f'{o0["u"]:.1f}円' if o0["u"] < 10 else f'{round(o0["u"]):,}円') if o0.get("u") is not None else f'{o0["p"]:,}円'
-        body += (f'<a class="kf{" k1" if len(down) == 1 else ""}" href="{E(o0["url"])}" target="_blank" rel="sponsored noopener"><p class="ey">いちばん下がった物 · 30日</p>'
+        body += (f'<a class="kf{" k1" if len(down) == 1 else ""}" href="{E(o0["url"])}" target="_blank" rel="nofollow sponsored noopener"><p class="ey">いちばん下がった物 · 30日</p>'
                  f'<div class="ph pd"><img src="{E(o0.get("img", ""))}" alt="" loading="lazy" decoding="async" width="390" height="260" referrerpolicy="no-referrer"><span class="bd">値下がり −{dp0}%</span></div>'
                  f'<div class="l"><h3>{E(c0["nm"])}</h3><p class="pr">{u0}<small>{E(c0.get("unit", ""))}あたり</small></p></div>'
                  f'<p class="m">{E(o0.get("a", ""))}で{o0["p"]:,}円 · {E(short_shop(c0, o0))}</p></a>')

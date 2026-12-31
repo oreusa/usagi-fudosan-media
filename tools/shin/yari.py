@@ -429,6 +429,7 @@ def shop(path, rel=None):
             out.append(f'<a href="{nm.group(1)}" data-k="1店｜ほかの新しいお店">{nm.group(2)}<small>{int(d[5:7])}/{int(d[8:10])} {_txt(tg2.group(1)) if tg2 else ""}・{_txt(g2.group(1)) if g2 else ""}</small></a>')
         return ('<div class="drel">' + ''.join(out) + '</div>') if out else ''
     body = re.sub(r'(<article class="it.*?</article>\s*)+', its, body, flags=re.S)
+    body = re.sub(r'<p class="sp-more oki"><a href="([^"]+)"([^>]*)>(.*?)\s*→</a></p>', r'<div class="oact"><a class="dbtn" href="\1"\2>\3</a></div>', body)  # 12/31 工事のページの相談は、読む人が多いのに細い行だった → 大きいボタンに
     body = re.sub(r'<p class="sp-more"><a href="([^"]+)"([^>]*)>(.*?)\s*→</a></p>', r'<a class="dlk" href="\1"\2>\3</a>', body)
     body = re.sub(r'<div class="kfol"><p>(.*?)</p>(.*?)</div>', lambda m: f'<p class="dhint ksns">{m.group(1)} ' + re.sub(r'<a ', '<a class="ksl" ', m.group(2)) + '</p>', body, flags=re.S)
     body = re.sub(r'<a class="back" href="([^"]+)"( onclick="[^"]*")?[^>]*>(.*?)</a>', r'<a class="dlk" href="\1"\2>\3</a>', body)  # 12/13 開店の「戻る」の onclick（一覧から来た時はブラウザの戻る）を残す

@@ -1,0 +1,234 @@
+[
+ {
+  "date": "2026-12-31",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪急千里線で、終点の北千里より、1つ手前の山田の方が乗り降りが多くなっています。\n関西まちランキング No.94｜阪急千里線 大阪府内9駅🚃\n1位 関大前 2万4,655人、2位 山田 2万3,628人、3位 北千里 2万2,451人。\n2023年は北千里が538人多く、2024年に山田が上になり、2025年の差は1,177人です。\n人数は2025年の通年平均の乗り降りです（阪急電鉄の公表）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は阪急宝塚線。",
+  "threads_thread": [
+   "出典：阪急電鉄「駅別乗降人員」2025年 通年平均（2024年・2023年も同じページの年別の表）\nhttps://www.hankyu.co.jp/station/passenger/",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-1231a#r94"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r94.jpg",
+  "image_alt": "阪急千里線で、終点の北千里より、1つ手前の山田の方が乗り降りが多くなっています。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪急千里線、終点の北千里より1つ手前の山田が多い（2025年 通年平均の乗り降り）\n1位 関大前 2万4,655人、2位 山田 2万3,628人、3位 北千里 2万2,451人\n#阪急千里線 #山田",
+  "x_thread": [
+   "阪急電鉄のお知らせです（12/30時点）\nhttps://www.hankyu.co.jp/station/passenger/\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-1231a#r94"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-1231-x07.jpg",
+  "image_alt": "阪急千里線、終点の北千里より1つ手前の山田が多い（2025年 通年平均の乗り降り）",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "S1",
+  "time": "08:00",
+  "type": "odekake",
+  "threads_text": "御堂筋イルミネーションは、きょう12月31日（木）が最後の日です。\n点灯は17時ごろから25時まで。阪神前の交差点から難波西口の交差点までの御堂筋です。\n大阪市役所の正面と中之島のイルミネーションも、同じくきょうまで（17時ごろ〜25時）です。\n年越しの前に、どちらを歩きますか？",
+  "threads_thread": [
+   "大阪府「御堂筋イルミネーション2026」などの報道発表（2026/5/26）\nhttps://www.pref.osaka.lg.jp/hodo/fumin/o070080/prs_51220.html",
+   "大阪のイルミネーションを、日付と地図で\nhttps://kansai.townnote.app/illumination-osaka?f=th-odekake-1231d"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-s1.jpg",
+  "image_alt": "御堂筋イルミネーションは、きょう12月31日（木）が最後の日です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n2",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "名探偵プリキュア！展が、なんばの高島屋大阪店7階で1月11日（月・祝）まで開かれています。\nきょう12月31日（木）は17時が最後の入場で、18時に閉まります。元日1日と2日は全館お休みです。\n入場は日時指定のチケットで、おとな（中学生以上）1,800円、こども（3歳〜小学生）1,200円。空きがある時だけ当日券があります。\n行くなら、年内と年明けのどちらにしますか？",
+  "threads_thread": [
+   "高島屋大阪店「名探偵プリキュア！展」\nhttps://www.takashimaya.co.jp/osaka/precure/",
+   "大阪のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-osaka?f=th-odekake-1231a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-n2.jpg",
+  "image_alt": "名探偵プリキュア！展が、なんばの高島屋大阪店7階で1月11日（月・祝）まで開かれています。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x09",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "イオンは、あす元日1/1（金・祝）から全店で営業（イオンリテールの本州〈東北を除く〉・四国の店）\n1/1〜1/3は「イオン 超！初売り」\n#イオン #大阪",
+  "x_thread": [
+   "イオンリテールのお知らせです（12/30時点）\nhttps://www.aeonretail.jp/pdf/261222R_1.pdf\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-1231a"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-super-1231-x09.jpg",
+  "image_alt": "イオンは、あす元日1/1（金・祝）から全店で営業（イオンリテールの本州〈東北を除く〉・四国の店）",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x0930",
+  "time": "09:30",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "なんば・高島屋大阪店7階の「名探偵プリキュア！展」は1/11（月・祝）まで\nきょう12/31（木）は17時が最後の入場、元日・2日は全館休み\n日時指定のチケット・おとな1,800円\n#プリキュア #なんば",
+  "x_thread": [
+   "高島屋大阪店のお知らせです（12/30時点）\nhttps://www.takashimaya.co.jp/osaka/precure/\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-1231b"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-n2.jpg",
+  "image_alt": "なんば・高島屋大阪店7階の「名探偵プリキュア！展」は1/11（月・祝）まで",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n3",
+  "time": "12:00",
+  "type": "dekiru",
+  "threads_text": "ポケモンセンターオーサカは、ルクア サウス13階の今のお店が2月7日（日）で終わり、2027年3月ごろ、同じ建物の12階へ移って広くなります。\nいまの13階で買えるのは、あと約5週間です。\n新しいお店の時期は、変わることがあるそうです。\n13階のお店に、最後に行きますか？",
+  "threads_thread": [
+   "ポケモンセンターオーサカのお知らせ\nhttps://www.pokemon.co.jp/sp/osaka_2027/",
+   "移る日と場所は\nhttps://kansai.townnote.app/kaiten/20270207-b4f424?f=th-dekiru-1231c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-1231-n3.jpg",
+  "image_alt": "ポケモンセンターオーサカは、ルクア サウス13階の今のお店が2月7日（日）で終わり、2027年3月ごろ、同じ建物の12階へ移って広くなります。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x12",
+  "time": "12:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "近鉄は今夜、奈良線・大阪線・京都・橿原・天理線など（一部の線を除く）で終夜運転\n阪急と大阪メトロは終夜運転なし\n#近鉄 #大阪難波",
+  "x_thread": [
+   "近鉄のお知らせです（12/30時点）\nhttps://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html\n\n関西の初詣を、日付と地図で：https://kansai.townnote.app/hatsumode?f=x-odekake-1231c"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-sokuhou-1231-n8.jpg",
+  "image_alt": "近鉄は今夜、奈良線・大阪線・京都・橿原・天理線など（一部の線を除く）で終夜運転",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "odekake",
+  "threads_text": "近鉄は今夜、奈良線・大阪線・京都・橿原・天理線など、一部の線を除いて朝まで電車を走らせます（終夜運転）。\n阪急と大阪メトロは、今年は終夜運転がありません。\n近鉄の線ごとの時刻と本数は、近鉄のお知らせで見られます。\n初詣は、電車で行きますか？",
+  "threads_thread": [
+   "近鉄「年越しの終夜運転」\nhttps://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html\n阪急 https://www.hankyu-hanshin.co.jp/release/2026/11/e672dc9147029a6e5ed8d8956983c283fd4a90d4.pdf\n大阪メトロ https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php",
+   "関西の初詣を、日付と地図で\nhttps://kansai.townnote.app/hatsumode?f=th-odekake-1231c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "関西",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-sokuhou-1231-n8.jpg",
+  "image_alt": "近鉄は今夜、奈良線・大阪線・京都・橿原・天理線など、一部の線を除いて朝まで電車を走らせます（終夜運転）。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "マイメロディとエスターバニーのポップアップストアが、JR大阪駅直結のルクア イーレ2階で1月7日（木）まで。\nきょう12月31日（木）はルクアが18時に閉まり、元日1月1日はお休みです。\n2日はショッピングのフロアが10時30分から開きます。\n年明けに行くなら、何日にしますか？",
+  "threads_thread": [
+   "ESTHER BUNNY×My Melody POPUP STORE 特設サイト\nhttps://www.characters-collab.net/estherbunny_mymelody/\nルクア「年末年始の営業時間」\nhttps://www.lucua.jp/topics/topic_15.html",
+   "大阪のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-osaka?f=th-odekake-1231b"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-n5.jpg",
+  "image_alt": "マイメロディとエスターバニーのポップアップストアが、JR大阪駅直結のルクア イーレ2階で1月7日（木）まで。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "神戸電鉄フラワータウン駅から約40m、三田市弥生が丘1丁目に、イオンの「（仮称）そよら三田・サンフラワー」ができる予定です。\nイオンリテールは2027年秋の開業と発表しています。\n兵庫県への届け出を読むと、売り場は1階と2階で7,481㎡。3階は遊ぶ所やサービスの店の計画です。\nイオンの建物は24時間開けられる届け出で、駐車場は246台。開く日は変わることもあります。\nどんな店が入ってほしいですか？",
+  "threads_thread": [
+   "兵庫県に出された届け出（そよら三田・サンフラワー）\nhttps://web.pref.hyogo.lg.jp/ks21/documents/soyorasandasunflower1.pdf",
+   "入る店・駐車場・地価は\nhttps://kansai.townnote.app/kaiten/kouji-sanda-yayoigaoka?f=th-kouji-1231f"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1231-n6.jpg",
+  "image_alt": "神戸電鉄フラワータウン駅から約40m、三田市弥生が丘1丁目に、イオンの「（仮称）そよら三田・サンフラワー」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "フラワータウン駅から約40m、イオンの「（仮称）そよら三田・サンフラワー」は2027年秋の開業予定\n兵庫県への届け出：売り場7,481㎡・駐車場246台・イオンの建物は24時間\n#そよら三田 #フラワータウン",
+  "x_thread": [
+   "兵庫県の届け出です（12/30時点）\nhttps://web.pref.hyogo.lg.jp/ks21/documents/soyorasandasunflower1.pdf\n\n計画の中身を、地図で：https://kansai.townnote.app/kaiten/kouji-sanda-yayoigaoka?f=x-kouji-1231d"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-1231-x18.jpg",
+  "image_alt": "フラワータウン駅から約40m、イオンの「（仮称）そよら三田・サンフラワー」は2027年秋の開業予定",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": "知恩院の除夜の鐘は、今夜12月31日（木）22時20分ごろに撞（つ）き始め、24時15分ごろまでです。\n今年は事前の申し込みだけで、受付は12月24日に終わりました。当日の申し込みはできません。\n鐘は撞けず見学だけで、YouTubeのライブ配信（22時ごろ〜）でも見られます。\n今年の年越しは、鐘の音を聞きますか？",
+  "threads_thread": [
+   "知恩院「除夜の鐘」\nhttps://www.chion-in.or.jp/special/joya",
+   "関西の初詣を、日付と地図で\nhttps://kansai.townnote.app/hatsumode?f=th-odekake-1231e"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "京都",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-n7.jpg",
+  "image_alt": "知恩院の除夜の鐘は、今夜12月31日（木）22時20分ごろに撞（つ）き始め、24時15分ごろまでです。",
+  "booked": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "東山・知恩院の除夜の鐘は、今夜22:20ごろ撞き始め、24:15ごろまで\n申し込みは締め切り済み（当日の受付なし）、YouTubeでライブ配信\n#知恩院 #東山",
+  "x_thread": [
+   "知恩院のお知らせです（12/30時点）\nhttps://www.chion-in.or.jp/special/joya\n\n京都のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-kyoto?f=x-sokuhou-1231e"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-1231-n7.jpg",
+  "image_alt": "東山・知恩院の除夜の鐘は、今夜22:20ごろ撞き始め、24:15ごろまで",
+  "booked": false
+ }
+]

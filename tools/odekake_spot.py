@@ -303,7 +303,7 @@ for f in glob.glob("links/o/*.html"):
     if _sc: _bn = f'<p class="lead" data-ended="{TODAY}"><b>このページは前の案内です。</b>今の日程は <a href="/o/{_sc["id"]}">{e(_sc["name"])}</a> へ。</p>'
     _t = _t.replace('<div class="big">', _bn + '<div class="big">', 1)
     _t = re.sub(r'(<span>いまは</span><b[^>]*>)[^<]*(</b>)', r'\1終わりました\2', _t, count=1)
-    _t = re.sub(r'<a class="g" href="[^"]*" target="_blank" rel="noopener sponsored">[^<]*</a>', '', _t)  # 終わった催しの券の広告は外す
+    _t = re.sub(r'<a class="g" href="[^"]*" target="_blank" rel="(?:nofollow )?noopener sponsored">[^<]*</a>', '', _t)  # 終わった催しの券の広告は外す
     _t = _t.replace("まで開かれます。", "まで開かれました。").replace("に開かれます。", "に開かれました。")
     _t = re.sub(r'<script type="application/ld\+json">.*?</script>', '', _t, flags=re.S)  # 終わった催しの Event は検索に渡さない
     if 'name="robots"' not in _t: _t = _t.replace('</title>', '</title><meta name="robots" content="noindex,follow">', 1)
@@ -472,11 +472,11 @@ for sp in spots:
         act += f'<a class="g" href="{e(_mo["src"])}" target="_blank" rel="noopener" data-k="1件｜コラボ券 公式">コラボ券は公式で見る</a>'
     for x in TK.get(nm, []):
         _lb = "施設の通常の入場券（コラボ券ではありません）" if _collab else x[0]
-        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="noopener sponsored">{e(_lb)}を見る</a>'; ads = True
+        act += f'<a class="g" href="{e(x[1])}" target="_blank" rel="nofollow noopener sponsored">{e(_lb)}を見る</a>'; ads = True
     yh = ""
     if yado.get(sp["key"]):
         ads = True
-        li = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="noopener sponsored">{e(h["n"])}<span>{"すぐそば" if h["km"] < 0.1 else str(h["km"]) + "km"}{"・★" + str(h["r"]) if h.get("r") else ""}{"・" + format(int(h["min"]), ",") + "円〜" if h.get("min") else ""}</span></a></li>' for h in yado[sp["key"]][:3])
+        li = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="nofollow noopener sponsored">{e(h["n"])}<span>{"すぐそば" if h["km"] < 0.1 else str(h["km"]) + "km"}{"・★" + str(h["r"]) if h.get("r") else ""}{"・" + format(int(h["min"]), ",") + "円〜" if h.get("min") else ""}</span></a></li>' for h in yado[sp["key"]][:3])
         yh = f'<h2>近くの宿</h2><p class="cap">楽天トラベルの評価3.5以上を、ここからの近さで選びました（PR）</p><ul class="yl">{li}</ul>'
     sh = sakuhin.dan(nm)  # 12/28 人気の作品の催しは、作品の漫画などを楽天でさがす広告リンクを1つ
     # 12/4 同じ街で同じ時期に開かれるおでかけ（一覧の日程が重なる物だけ数える）

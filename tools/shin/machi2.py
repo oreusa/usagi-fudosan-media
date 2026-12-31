@@ -132,7 +132,7 @@ def main(src, out, prod=False):
 
     tabs = (f'<nav class="mt" aria-label="{E(name)}のページ"><a class="on" aria-current="page">値段と地価</a>'
             f'<a href="/jikka/{tid}">実家・空き家</a><a href="{kai or "/kaitai"}">{"解体の補助金" if kai else "解体・片付け"}</a></nav>')
-    yrow = "".join(f'<a href="{x}" rel="sponsored noopener" target="_blank">{lab}<i>↗</i></a>' for x, lab in zip(yh, ["中古マンション", "中古一戸建て", "土地"]))
+    yrow = "".join(f'<a href="{x}" rel="nofollow sponsored noopener" target="_blank">{lab}<i>↗</i></a>' for x, lab in zip(yh, ["中古マンション", "中古一戸建て", "土地"]))
     rows = [("人口", f"{pop}人" if pop else "—", "2025年"), ("5年の人口の増減", pop5, ""), ("65歳以上の割合", f"{old}%" if old else "—", ""), ("空き家の割合", f"{ak}%" if ak else "—", "2023年")]
     rows = [r for r in rows if r[1] and r[1] != "—"]
     # 11/23 owner「収益化が何一つ上手くいってない」：1画面目に「いくらで売れるか無料で聞く（街の名前）」を1つ（関西＝申し込み・関東＝契約済みの査定 A8）。HP の shin.js sellCta と同じ形。

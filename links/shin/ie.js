@@ -173,7 +173,7 @@ function openTown(t){if(!t)return;try{dispatchEvent(new CustomEvent("tn-town",{d
      (t.pop?'<li><small>人口（2025年）</small><b>'+t.pop[0].toLocaleString()+'人</b><span class="'+(t.pop[1]>=0?"up":"dn")+'">5年で'+pct(t.pop[1])+'</span></li>':"")+
      (t.o!=null?'<li><small>65歳以上</small><b>'+t.o+'%</b></li>':"")+(t.ak!=null?'<li><small>空き家の割合</small><b>'+t.ak+'%</b><span>'+PF[t.p]+' '+(pa.ak||"—")+'%</span></li>':"")+'</ul></section>':"")+
    '<div class="acts"><a class="pr" href="'+moushi+'">'+nm+'の家、いくらで売れるか無料で聞く</a>'+
-   (t.buy?'<div class="buy"><small>'+nm+'でいま売り出し中（広告・Yahoo!不動産）</small><div>'+["マンション","一戸建て","土地"].map(function(l,i){return t.buy[i]?'<a href="'+esc(t.buy[i])+'" target="_blank" rel="noopener sponsored">'+l+'</a>':""}).join("")+'</div></div>':"")+
+   (t.buy?'<div class="buy"><small>'+nm+'でいま売り出し中（広告・Yahoo!不動産）</small><div>'+["マンション","一戸建て","土地"].map(function(l,i){return t.buy[i]?'<a href="'+esc(t.buy[i])+'" target="_blank" rel="nofollow noopener sponsored">'+l+'</a>':""}).join("")+'</div></div>':"")+
    '<a href="/machi/'+t.id+'">'+nm+'のくわしいページ</a>'+(t.kt?'<a href="'+t.kt+'">解体の補助金</a>':'<a href="/ikura?machi='+t.id+'">売れた値段から目安</a>')+'</div>'+
    '<p class="cr">どれも街の平均で、1軒ずつの値段ではありません。広さ・築年数・駅からの近さで大きく変わります。</p></div>')}
 

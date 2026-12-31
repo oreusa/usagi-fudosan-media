@@ -1,0 +1,6 @@
+{
+ "kansai": {
+  "error": "InvalidInputError: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
+  "tries": 2
+ }
+}

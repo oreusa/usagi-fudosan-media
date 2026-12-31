@@ -18,12 +18,23 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("ららぽーと柏の葉", "lalaport-kashiwa", r"ららぽーと柏の葉", "https://mitsui-shopping-park.com/lalaport/kashiwa/openrenewal/"),
     ("ららぽーと立川立飛", "lalaport-tachikawa", r"ららぽーと立川立飛", "https://mitsui-shopping-park.com/lalaport/tachikawa/openrenewal/"),
     ("ららぽーと海老名", "lalaport-ebina", r"ららぽーと海老名", "https://mitsui-shopping-park.com/lalaport/ebina/openrenewal/"),
+    ("ららぽーとTOKYO-BAY", "lalaport-tokyobay", r"ららぽーとTOKYO-BAY", "https://mitsui-shopping-park.com/lalaport/tokyo-bay/openrenewal/"),
+    ("ららぽーと豊洲", "lalaport-toyosu", r"ららぽーと豊洲", "https://mitsui-shopping-park.com/lalaport/toyosu/openrenewal/"),
+    ("ららぽーと新三郷", "lalaport-shinmisato", r"ららぽーと新三郷", "https://mitsui-shopping-park.com/lalaport/shinmisato/openrenewal/"),
+    ("ららぽーと富士見", "lalaport-fujimi", r"ららぽーと富士見", "https://mitsui-shopping-park.com/lalaport/fujimi/openrenewal/"),
+    ("ラゾーナ川崎", "lazona-kawasaki", r"ラゾーナ川崎", "https://mitsui-shopping-park.com/lazona-kawasaki/openrenewal/"),
+    ("ららぽーと甲子園", "lalaport-koshien", r"ららぽーと甲子園", "https://mitsui-shopping-park.com/lalaport/koshien/openrenewal/"),
+    ("なんばパークス", "namba-parks", r"なんばパークス", "https://nambaparks.com/"),
+    ("有明ガーデン", "ariake-garden", r"有明ガーデン", "https://ariake.shopping-sumitomo-rd.com/facility_notice/3066/"),
+    ("横浜ベイクォーター", "yokohama-bayquarter", r"横浜ベイクォーター", "https://www.yokohama-bayquarter.com/"),
+    ("ノースポート・モール", "northport-mall", r"ノースポート・モール", "https://www.northport.jp/information/"),
+    ("ビナウォーク", "vinawalk", r"ビナウォーク", "https://www.odakyu-sc.com/vinawalk/information/"),
 ]
 
 
 def _mijika(w, name):
     """まとめの小さい札の文：どの店にも同じに付く館の名前と、すぐ上に出ている閉店の日を外す（12/30 天王寺ミオの17店が同じ文で始まっていた）。"""
-    w = re.sub(r"(?:20\d\d年)?\d+月\d+日(?:（.）)?で閉店します。?$", "", w)
+    w = re.sub(r"(?:20\d\d年)?\d+月\d+日(?:（[^）]{1,4}）)?で閉店します。?$", "", w)
     return re.sub(rf"^[^。、]{{0,20}}?{re.escape(name)}の(?=[^。]*。?$)", "", w).rstrip("。")
 
 
@@ -60,7 +71,7 @@ def link_of(x, items, today):
     return ""
 
 
-def pages(items, today, spd, slug, shosai, esc, base):
+def pages(items, today, spd, slug, shosai, esc, base, afi):
     made = []
     for k, r in kans(items, today):
         name = k[0]
@@ -69,7 +80,8 @@ def pages(items, today, spd, slug, shosai, esc, base):
         t = open(src, encoding="utf-8").read()
         if '<nav class="sp-bc"' not in t or '<div class="kfol">' not in t: continue
         up = sorted((x for x in r if _d(x) >= today), key=lambda x: (x["d"], x["n"]))
-        cl = [x for x in up if x["k"] == "close"]; op = [x for x in up if x["k"] != "close"]
+        ido = [x for x in up if x["k"] == "close" and "館内で移転" in (x.get("pt") or "")]  # 館の中で場所が変わるだけの店は「閉まる店」の数に入れない
+        cl = [x for x in up if x["k"] == "close" and x not in ido]; op = [x for x in up if x["k"] != "close"]
         dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
         nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
         ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
@@ -78,19 +90,22 @@ def pages(items, today, spd, slug, shosai, esc, base):
         def li(x):
             s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
-            v = "閉店" if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
-            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
+            v = ("館内で移転" if "館内で移転" in (x.get("pt") or "") else "閉店") if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
+            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name) or s.get("atsukai", ""), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
             nm = x.get("n0") or x["n"]
             u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
             return f'<a href="{esc(u)}" data-k="館のまとめ｜店">{esc(nm)}<small>{esc("・".join(b for b in bits if b))}</small></a>'
 
         def sec(h, p, xs):
             return f'<section class="sp-sec"><h2>{esc(h)}</h2><p class="sp-chk">{esc(p)}</p><div class="drel">' + "".join(li(x) for x in xs) + "</div></section>" if xs else ""
+        kau = list(dict.fromkeys(b for x in cl if (b := afi(x))))[:6]  # 12/31 投稿の行き先はこのまとめなのに、買える物が0だった
+        kau = ('<section class="sp-sec sp-buy"><h2>閉まる店の品を、通販でさがす</h2><p class="sp-chk">店が閉まった後も、関連の品を楽天で探せます（店頭と同じ品とは限りません。広告のリンクです。紹介料をいただくことがあります）。</p>'
+               + "".join(f'<p class="sp-more"><a href="{esc(u)}" target="_blank" rel="nofollow noopener sponsored" data-k="館のまとめ｜通販 楽天（閉店）">{esc(b)} →</a></p>' for b, u in kau) + "</section>") if kau else ""
         sale = [x for x in cl if shosai(x["n"], x["d"], x).get("sale")]
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
         ver = "閉店" if nx["k"] == "close" else "オープン"
         when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
-        dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}〜{_d(cl[-1]).month}/{_d(cl[-1]).day}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
+        dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}{"" if cl[0]["d"] == cl[-1]["d"] else f"〜{_d(cl[-1]).month}/{_d(cl[-1]).day}"}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
              way_of(r, shosai, esc) + \
              [("元の発表", f'<a href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式">{esc(name)}の公式のお知らせ ↗</a>')]
         g = re.search(r'<div class="sp-hero">.*?<h1>', t, re.S).group(0)
@@ -99,7 +114,8 @@ def pages(items, today, spd, slug, shosai, esc, base):
         h1 = f"{name}の開店・閉店"
         body = (bc + g + esc(h1) + "</h1></div></div>" + when + f'<p class="sp-pt">{esc(lead)}</p><dl class="sp-dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in dl) + "</dl>"
                 f'<div class="sp-btn"><a class="p" href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式ボタン">公式のお知らせを見る ↗</a><button type="button" class="s" id="sh" data-k="館のまとめ｜送る">LINEなどで送る</button></div>'
-                + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl)
+                + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl + ido)
+                + kau
                 + sec(f"{name}でこれから開く店", "期間限定の店と、館の中で移る店も入れています。", op)
                 + sec("この45日に開いた店・閉まった店", "新しい順です。", dn))
         a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
