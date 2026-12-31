@@ -3,6 +3,8 @@ HPで全部読める場所にする（投稿の2本目の行き先・連載の�
 形は関西の初詣ページ（links/hatsumode.html）を借りる。元は tools/ranking/data.json（投稿スレッドが足す）。
 使い方: python3 tools/ranking/build.py 2026-11-11"""
 import datetime, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from eki_ie import toshi
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 BASE = "https://kansai.townnote.app/"
@@ -60,6 +62,7 @@ for no, it in enumerate(sorted(items, key=lambda x: x["day"]), 1):
     first = it["text"].split("\n")[0]
     title = EMO.sub("", first).strip().strip("【】").replace("｜", "　")
     kind = next(k[0] for k in KIND if re.search(k[3], first))
+    title, it = toshi(title, it["day"]), dict(it, text=toshi(it["text"], it["day"]))
     d = datetime.date.fromisoformat(it["day"])
     ms = machi(it["text"])
     links = "".join(f'<a href="/machi/{i}" data-k="ランキング｜街 {E(n)}">{E(n)}</a>' for n, i in ms)
