@@ -20,15 +20,24 @@ cuts = [(n, (ed[k + 1] - ed[k]) / FPS) for k, (n, _) in enumerate(C['c'])]; asse
 caps = [(ed[k] / FPS, ed[k + 1] / FPS, c) for k, (_, c) in enumerate(C['c']) if c]
 TG = ed[7] / FPS
 VF = 'settb=1/24,setpts=N,fps=24,scale=1080:1920:flags=lanczos,eq=gamma=1.04:saturation=0.92,unsharp=5:5:0.4,noise=alls=5:allf=t+u'
+XF, XN = C.get('xf', []), 24  # xf＝前のカットと1秒かけて溶け合うカットの番号（昼→夜の変わり目だけに使う）
 def enc(k):
     n, d = cuts[k]; nf = round(d * FPS); src = float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', M(n)]))
     if d > src: print(f'!! {n} は {src:.2f}秒しか無い（要 {d:.2f}）')
     ss = 0 if k in (0, len(cuts) - 1) else max(0, (src - d) / 2)
     ss = C.get('ss', {}).get(n, ss)
+    if k + 1 in XF: nf += XN // 2  # 次のカットと溶け合う分だけ長く
+    if k in XF: nf += XN // 2; ss = max(0, ss - XN / 2 / FPS)
     sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', M(n), '-an', '-vf', VF + ',tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(nf),
             '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', f'{W}/c{k:02d}.mp4'], check=True)
 with ThreadPoolExecutor(4) as ex: list(ex.map(enc, range(len(cuts))))
-open(f'{W}/l.txt', 'w').write(''.join(f"file '{W}/c{k:02d}.mp4'\n" for k in range(len(cuts))))
+def join(k):  # 前のカットとつないで1本に（全体のコマ数は変わらない）
+    na = round(cuts[k - 1][1] * FPS) + XN // 2; a, b, o = f'{W}/c{k - 1:02d}.mp4', f'{W}/c{k:02d}.mp4', f'{W}/x{k:02d}.mp4'
+    sp.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-i', b, '-filter_complex', f'[0:v][1:v]xfade=transition=fade:duration={XN / FPS}:offset={(na - XN) / FPS:.4f}[v]', '-map', '[v]',
+            '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', o], check=True)
+    return o
+seq = [join(k) if k in XF else f'{W}/c{k:02d}.mp4' for k in range(len(cuts)) if k + 1 not in XF]
+open(f'{W}/l.txt', 'w').write(''.join(f"file '{f}'\n" for f in seq))
 # ---- 字
 FP = f'{R}/links/assets/NotoSerifJP-VF.ttf'; _fc = {}
 def F(s, w=300):
@@ -59,16 +68,17 @@ def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」�
         for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * 150), c, font=F(118), fill=WHITE)
         x = line(d, 345, 570 + v, str(n), F(190, 250), 14); d.text((x + 6, 628 + v), '秒', font=F(124), fill=WHITE)
         line(d, 600, 806 + v, 'の旅', F(118), 16)
-        fitc(d, 1100 + v, C['place'][0], 62, 12, 400)
-        fitc(d, 1200 + v, C['place'][1], 38, 3, 500)
-    return layer(fn, (max(0, 400 + v), 1400 + v, 125))
+        fitc(d, 1100 + v + C.get('py', 0), C['place'][0], 62, 12, 400)
+        fitc(d, 1200 + v + C.get('py', 0), C['place'][1], 38, 3, 500)
+    return layer(fn, (max(0, 400 + v), 1400 + v, C.get('tb', 125)))
 def count(n):  # 最後の 3・2・1・0
     im = Image.new('RGBA', (420, 160)); f = F(96, 350); t = str(n)
     ImageDraw.Draw(im).text(((420 - f.getlength(t)) / 2, 8), t, font=f, fill=WHITE); return soft(im, 12, 1.1, 3, 0.7)
 def fade(im, a):
     if a >= 0.999: return im
     o = im.copy(); o.putalpha(im.split()[3].point(lambda v: int(v * a))); return o
-capL = [(a, b, layer(lambda d, s=s: fitc(d, 1270, s, 78, 8, 400), (1120, 1520, 120))) for a, b, s in caps]
+CY = [C.get('cy', {}).get(n) for n, c in C['c'] if c]  # cy＝字の高さ（空や地面など、静かな所へ動かす時だけ書く。暗がりも薄くなる）
+capL = [(a, b, layer(lambda d, s=s, y=y: fitc(d, y or 1270, s, 78, 8, 400), (max(0, y - 150), y + 250, 80) if y else (1120, 1520, 120))) for (a, b, s), y in zip(caps, CY)]
 def gfn(d):
     y = 800 + C.get('dy', 0)
     fitc(d, y, C['guide'][0], 72, 8)
