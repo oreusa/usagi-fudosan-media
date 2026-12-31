@@ -1,8 +1,10 @@
-# 2026-12-31 04:14 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/christmas https://kansai.townnote.app/ranking https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/christmas
-？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+# 2026-12-31 21:06 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/christmas https://kansai.townnote.app/ranking https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/christmas
+？ 目（関西）https://kansai.townnote.app/ y0｜いま見頃（アドベンチャーワールド）｜タイトルが「アドベンチャ・ルド」と途中で文字が欠けている｜「アドベンチャーワールド」と正しく表示する
+？ 目（関西）https://kansai.townnote.app/ y0｜開店閉店（カテゴリパネル）｜背景画像の「KOMEHYO」ロゴと「開店閉店」の文字が直接重なって読みにくい｜背景画像を暗くするか、文字と重ならないように位置を調整する
+？ 目（関西）https://kansai.townnote.app/ y0｜もうすぐ開くお店（Flower shop Anthuréa）｜画像が左側で見切れて「友だち募集中」が「だち集中」になっている｜画像全体が収まるようにトリミング・縮小位置を調整する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付バーとリスト見出し｜1月1日の件数が日付バーでは「1店」、下のリストでは「2店」となっており食い違っている（1月4日も日付バー「7店」、リスト「6店」で不一致）｜日付バーとリストの店舗数表示を統一する
+？ 目（関西）https://kansai.townnote.app/kaiten y0｜日付バー（2日・3日）｜日付ナビの「2」「3」および曜日の文字が背景の雪山イラストと重なり、薄くて読みにくい｜文字色を濃くするか、日付枠の背景を不透明にして文字を読みやすくする
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜ニッカホーム 塗替えニッカ明石店｜説明文が「を1月」で途切れている｜文末まで表示されるように枠を広げるか、文章を収まる長さに修正する
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/christmas：Gemini が答えない
@@ -13,6 +15,9 @@
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/odekake y0｜高尾山 元日のケーブルカー・リフト早朝運転｜催し名に「元日」とあるのに期間が「1/3（日）まで」と食い違っている｜終了日を「1/1」にするか、催し名を期間に合わせて直す
+？ 目（関東）https://kanto.townnote.app/odekake y0｜東京スカイツリータウンのお正月イベント2027｜お正月イベントなのにジャンル表示が「クリスマス」になっている｜ジャンルを「お正月」や「季節行事」などに直す
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目：Gemini のエラー 44回（429 503 TimeoutError）・23分
+？ 目（関東）https://kanto.townnote.app/christmas：Gemini が答えない
+？ 目（関東）https://kanto.townnote.app/christmas：Gemini が答えない
+？ 目：Gemini のエラー 15回（429 503 TimeoutError）・8分
