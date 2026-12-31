@@ -4052,41 +4052,5 @@
 "https://www.pref.shiga.lg.jp/cv00/press-release/35972.html",
 "https://www.city.sakai.lg.jp/shisei/toshi/toshikeikan/keikantorikumi/matinamisaisei/machinamihojyo.html"
 ],
-"new": [
-{
-"date": "2026-12-03",
-"src": "堺市",
-"cat": "seido",
-"t": "歴史的まちなみ形成補助制度を開始しました（堺環濠エリア北部地区対象）",
-"url": "https://www.city.sakai.lg.jp/shisei/toshi/toshikeikan/keikantorikumi/matinamisaisei/machinamihojyo.html"
-},
-{
-"date": "2026-12-25",
-"src": "国税庁",
-"cat": "seido",
-"t": "令和８年熊本地震に係る「特定非常災害の発生直後の価額」（相続税・贈与税関係）を求めるための「調整率」の公開予定日について（PDF/36KB）",
-"url": "https://www.nta.go.jp/taxes/shiraberu/saigai/r8/kumamoto/pdf/0026012-043.pdf"
-},
-{
-"date": "2026-12-25",
-"src": "兵庫県",
-"cat": "seido",
-"t": "県有地（県営住宅跡地）の売払い",
-"url": "https://web.pref.hyogo.lg.jp/ks28/wd29_000000014.html"
-},
-{
-"date": "2026-12-25",
-"src": "滋賀県",
-"cat": "seido",
-"t": "「滋賀県の人口と世帯数」（月報（R8.12.1）および年報（R8.10.1））",
-"url": "https://www.pref.shiga.lg.jp/cv00/press-release/35972.html"
-},
-{
-"date": "2026-12-31",
-"src": "総務省統計局",
-"cat": "jinko",
-"t": "統計トピックスNo.150「未（ひつじ）年生まれ」と「新成人」の人口",
-"url": "https://www.stat.go.jp/data/jinsui/topics/topi1500.html"
-}
-]
+"new": []
 }
