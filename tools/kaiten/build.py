@@ -1083,7 +1083,9 @@ def store_page(x, shell, near):
         title = f"{x['n']}はいつ{_re}？{dl}{_re}｜{area}の場所{'・時間' if x.get('tm') else ''}"[:70]; lab = _re
     if x["k"] != "close" and d <= TODAY:
         _mall = area if _mall and re.sub(r"\s", "", _mall).replace("アーバンドック", "") in re.sub(r"\s", "", x["n"]) else _mall  # 12/23 店名に施設の名前が入った店で「ゴンチャ ららぽーと門真（ららぽーと門真）」とくり返さない
-        title = f"{x['n']}（{_mall or area}）｜{dl}{_re or 'オープン'}・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"[:70]
+        if " " in _mall and re.sub(r"\s", "", _mall.split(" ", 1)[1]) in re.sub(r"\s", "", x["n"]) or len(x["n"]) + len(_mall) > 62: _mall = area  # 12/31 「…プラザ（お台場 …プラザ」と、題がかっこの途中で切れていた
+        title = f"{x['n']}（{_mall or area}）｜{dl}{_re or 'オープン'}・場所{'・営業時間' if x.get('tm') else ''}{'・期間限定' if x['k'] == 'pop' else ''}"
+    while len(title) > 78 and "・" in title.rsplit("｜", 1)[-1]: title = title.rsplit("・", 1)[0]  # 12/31 「…オープ」と言葉の途中で切らない
     desc = (f"{x['n']}は{when}。{ptc(x) or x['pt'].rstrip('…')} 場所は{x['p']}{('・' + pl2) if pl2 else ''}。"
             f"{('営業時間は' + x['tm'].lstrip('は') + '。') if x.get('tm') else ''}公式の発表と地図へすぐ行けます。")[:150]
     rows = [("いつ", E(when)), ("場所", E(x["p"] + ("・" + pl2 if pl2 else "")))]
