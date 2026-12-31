@@ -18,6 +18,16 @@ PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
 EIGYO = re.compile(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず")
 NEN = False  # 12/22 夜の指摘：年始の営業時間だけが分かっている店（初売りも福袋も公式に無い）を「初売り・福袋です」「初売り：店名」の暦で出していた → 「年始の営業」と呼ぶ
 def nen(rv): return "年始の営業" in rv or (not re.search(r"\d", rv.get("初売り", "")) and not known(rv.get("福袋", "")))
+# 1/1 飲食・遊びのチェーンは「初売り・福袋」ではなく、お正月の営業時間（元日の時間が先）で見せる。スシローが「初売りは1/2・福袋はランチ無し」になっていた
+GOHAN = re.compile(r"^(スシロー|くら寿司|かっぱ寿司|ガスト・|ココス|ロイヤルホスト|丸亀製麺|デニーズ|和食さと|ラウンドワン)[^（]*（(関西|関東)の店）$")
+def gohan(h1, rv):
+    """→ (そろえた欄, 頭の文, よくある質問)"""
+    g, a, f, c = (next((rv[k] for k in ks if known(rv.get(k))), "") for ks in (("元日・1/2",), ("初売り", "年始の営業"), ("福袋",), ("閉店時刻", "12/31の閉店")))
+    if "記載なし" in f: f = ""
+    rows = [("元日・1/2", g), ("そのあと", a)] + ([("お正月の注意", f)] if f else []) + ([("大晦日", c)] if c else [])
+    ld = f"{h1}の、2027年のお正月の営業時間です。" + "".join(x + "。" for x in (re.split(r"。(?![^（]*）)", g)[0], a if re.match(r"1/|お正月", a) else f"1/2からは{a}" if a else "", f) if x)
+    qa = [(q, v) for q, v in ((f"{h1}は元日（1/1）に開いてる？", g), ("1/2からの時間は？", a), ("大晦日（12/31）は何時まで？", c), ("お正月は料金やランチが変わる？", f)) if v]
+    return rows, ld, qa
 LBL = {"hatsumode": "初詣", "toshikoshi": "年越し・除夜の鐘", "christmas": "クリスマスの催し", "hatsuuri": "初売り・福袋", "nenmatsu": "年末年始のごみと役所", "kawaru": "変わる予定"}
 SITE = "TOWN NOTE" if os.path.basename(os.path.abspath(R)) == "links" else "LIFE NOTE"
 HOST = "https://kansai.townnote.app" if SITE == "TOWN NOTE" else "https://kanto.townnote.app"
@@ -349,7 +359,9 @@ def fix(frag, seg, h1, pf, path):
     ac = {k: cl(v) for k, v in ac.items()}
     u = re.search(r'href="(https?://[^"]+)"[^>]*data-k="1件｜公式', inner)
     url = html.unescape(u.group(1)) if u else ""
-    if seg in PLACE:
+    GH = gohan(h1, rv) if seg == "hatsuuri" and GOHAN.match(h1) else None
+    if GH: rows, rest = GH[0], []
+    elif seg in PLACE:
         rows, rest = std(seg, rv, ac)
         _k = kaeri(seg, dict(rows).get("いつ"), dict(rows).get("最寄り駅"), pf)
         if _k: rest = [("帰りの電車", _k)] + rest
@@ -359,8 +371,8 @@ def fix(frag, seg, h1, pf, path):
     if seg in PLACE:
         # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
         allr = rows + rest
-        sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16]
-        lo = [(k, v) for k, v in allr if known(v) and len(v) > 16]
+        sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16 and not GH]
+        lo = [(k, v) for k, v in allr if known(v) and (len(v) > 16 or GH)]
         na = [k for k, v in rows if not known(v)]
         if len(sh) % 2: lo = [sh.pop()] + lo  # 2列がそろうように
         big = '<!--kt-->'
@@ -370,8 +382,8 @@ def fix(frag, seg, h1, pf, path):
         big += "<!--/kt-->"
     else:
         big = '<!--kt--><div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v) if known(v) else NA}</b></div>' for k, v in rows) + "</div><!--/kt-->"
-    ld = lead(seg, h1, pf, rows, rv.get("案内", "")) if seg in PLACE else ""
-    ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE else ""
+    ld = GH[1] if GH else lead(seg, h1, pf, rows, rv.get("案内", "")) if seg in PLACE else ""
+    ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE and not GH else ""
     inner = re.sub(r'<!--kt-->.*?<!--/kt-->', '<div class="big"></div>', inner, count=1, flags=re.S)
     inner2 = BIG.sub(lambda _: big, inner, count=1)
     if ca:
@@ -380,7 +392,7 @@ def fix(frag, seg, h1, pf, path):
     o = E(json.dumps(list(rv.items()), ensure_ascii=False))
     sec = f'<section class="dsec osp" data-kt="1" data-o="{o}">{head}{inner2}</section>'
     frag = frag[:m.start()] + sec + frag[m.end():]
-    q = [] if (has_faq or seg not in PLACE) else faq(seg, h1, rows)
+    q = [] if (has_faq or seg not in PLACE) else GH[2] if GH else faq(seg, h1, rows)
     add, ldj = "", None
     if q:
         add += '<section class="dsec" data-kt="faq"><h2>よくある質問</h2>' + "".join(f"<details><summary>{E(a)}</summary><p>{E(b)}</p></details>" for a, b in q) + "</section>"
