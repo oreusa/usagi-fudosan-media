@@ -220,6 +220,8 @@ var pl=$("pl"),tx=$("tx"),em=$("em"),tl=$("tl"),first=f.firstElementChild;
 [lab(pl),pl,lab(tx),tx].forEach(function(el){if(el)f.insertBefore(el,first);});
 var lt=lab(tx);if(lt)lt.innerHTML="聞きたいこと<em>任意・ひとことでOK</em>";tx.placeholder=KH[2];tx.style.minHeight="88px";
 var memo=(P.get("memo")||"").slice(0,80);if(memo&&!tx.value)tx.value=(/。$/.test(memo)?"":"目安で見た内容：")+memo+"\n";
+/* 12/31 「山科区の家が、いくらで売れるか」を押して来たのに、お家の場所がまた空だった → 市の名前は先に入れておく（書き直せる） */
+var mp=/^([^\s、。]{1,16}?[市区町村])の(?:家|補助金)/.exec(memo);if(mp&&pl&&!pl.value){pl.value=mp[1];var lp=lab(pl),ep=lp&&lp.querySelector("em");if(ep)ep.textContent="ちがう時は書き直してください"}
 var le=lab(em);if(le)le.innerHTML="メールアドレス<em>メールか電話、どちらか1つ必須</em>";
 var ll=lab(tl);if(ll)ll.innerHTML="電話番号<em>メールか電話、どちらか1つ必須</em>";
 var tt=$("ttw");
