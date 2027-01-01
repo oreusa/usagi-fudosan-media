@@ -1,4 +1,4 @@
-var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
+var TNK={ka:new RegExp("^/(okaimono|nesage|otoku|furusato|kau|kaimawari|tanka|hatsuuri|cake|present)"),od:new RegExp("^/(o\\/|odekake|illumination|koyo|ima|tomari|hatsumode|christmas|toshikoshi|kawaru|setsubun|ebisu|ume|ichigo|hina|tondo|dezome|tenrankai|yuki|valentine|tokubetsu)"),ie:new RegExp("^/(nenmatsu|machi|jikka|kaitai|chika|uru|ikura|moushikomi|gyosha|sagasu|shindan|akiya|fudosan|koe|ranking|townnotes|ie\\b)")};/*KBN 自動：kbn.json から。手で直さない*/
 /* 新しいHP（11/19）の共通の土台：空（昼の日差し・夜の星）・頭（ロゴ・昼夜）・下のバー・MENU・下から出る板・数え上がり。
    どのページも同じ物を読む。ページの中身は各ページの JS（odekake.js・ie.js …）が #main に作る。
    決まり：普通の役目＋こだわり1つ。動かすのは transform と opacity だけ。 */

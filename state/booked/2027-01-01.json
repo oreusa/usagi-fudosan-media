@@ -1,0 +1,107 @@
+{
+ "n1": {
+  "time": "07:00",
+  "digest": "fc1f2331146b0ae7",
+  "at": "2027-01-01T06:31:19+09:00",
+  "threads": "6b36c9a8bb0f54f22d190108",
+  "threads_img": 1
+ },
+ "x07": {
+  "time": "07:00",
+  "digest": "b3a55f5600fca281",
+  "at": "2027-01-01T06:31:19+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36c9a95871fb99d516a033"
+ },
+ "S1": {
+  "time": "08:00",
+  "digest": "ef865d26a6cafa0f",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbbe392b2fb2d35df8bd",
+  "threads_img": 1
+ },
+ "n2": {
+  "time": "09:00",
+  "digest": "26499d008b5a2845",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbbf2d966fc1e369f74a",
+  "threads_img": 1
+ },
+ "x09": {
+  "time": "09:00",
+  "digest": "e3578d1de897bb2d",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36cbc05871fb99d5178fe6"
+ },
+ "x0930": {
+  "time": "09:30",
+  "digest": "9ee53510f53bb09e",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36cbc157624d7ef76a303b"
+ },
+ "n3": {
+  "time": "12:00",
+  "digest": "00fd1ebd7333220f",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc22d966fc1e369fdd5",
+  "threads_img": 1
+ },
+ "x12": {
+  "time": "12:00",
+  "digest": "cee20553a61383b0",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36cbc357624d7ef76a303f"
+ },
+ "n8": {
+  "time": "13:00",
+  "digest": "6f3096fcbd07654e",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc4bb0f54f22d19c052",
+  "threads_img": 1
+ },
+ "n5": {
+  "time": "15:00",
+  "digest": "bfa3a67dab515361",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc42d966fc1e369fdea",
+  "threads_img": 1
+ },
+ "n6": {
+  "time": "18:00",
+  "digest": "f42252ed5ca534c3",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc57dc5efb273e5321e",
+  "threads_img": 1
+ },
+ "x18": {
+  "time": "18:00",
+  "digest": "79e0a72b78f585c2",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36cbc67dc5efb273e53231"
+ },
+ "n9": {
+  "time": "20:00",
+  "digest": "d549237a0541ed5e",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc757624d7ef76a31d2",
+  "threads_img": 1
+ },
+ "n7": {
+  "time": "21:00",
+  "digest": "7e4d2d06b6714242",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "6b36cbc81ce30ac4b7b330ae",
+  "threads_img": 1
+ },
+ "x21": {
+  "time": "21:00",
+  "digest": "beff0eee7961e6fc",
+  "at": "2027-01-01T06:40:13+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b36cbc81ce30ac4b7b330b1"
+ }
+}

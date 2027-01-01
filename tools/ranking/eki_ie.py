@@ -50,3 +50,13 @@ def chikaku(text, pref, towns, n=4):
         out.append([f"{re.sub(r'駅$', '', nm)}駅の近く", "/machi/" + t["id"], f"{t['n']}・家が建つ土地 1㎡ {man:g}万円（駅から{x['m']:,}m・2026年の地価公示）", ""])
         if len(out) == n: break
     return out
+
+
+def toshi(t, day):
+    """1/1 投稿の「今年・去年・昨年度」は、年が変わると違う年の事になる（2026年の地価公示が「今年」のまま）→ 投稿した日から数えた年に直して載せる"""
+    y, m = int(day[:4]), int(day[5:7])
+    t = re.sub(r'昨年度|去年度', f'{y - (1 if m >= 4 else 2)}年度', t)
+    t = re.sub(r'今年度', f'{y - (0 if m >= 4 else 1)}年度', t)
+    t = re.sub(r'今年(?!度)の?(?=\d+月)', f'{y}年', t)
+    t = re.sub(r'今年(?!度)', f'{y}年', t)
+    return re.sub(r'(?:去年|昨年)(?!度)', '前の年', t)

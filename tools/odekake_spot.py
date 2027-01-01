@@ -30,6 +30,21 @@ except Exception: KAISAI = {}
 FUYOU = re.compile(r"(?:予約|事前申込|申し?込み?)(?:み)?(?:・申し?込み?)?は?(?:不要|要りません|いりません)")  # 12/26 料金の案内が無い催しで「入場 公式で確認」とだけ出ていた（投稿から着く和歌山城）→ 分かっている「申し込みは不要」を出す
 MORE = {re.sub(r"\s+", "", k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odekake_more.json"), encoding="utf-8"))["rows"].items()}
 _MMEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|未発表|情報なし|案内なし|記載なし|明記なし")   # 12/12 穴さがし（関東で見つけた同じ穴）：夜のメモは文ごと落とす
+# 1/1 検索で来る人は「名前＋屋台・福男・交通規制・整理券」で探すのに、題は「時間・料金・日程・場所」だけだった → よくある質問に答えがある言葉だけ、題に足す（2つまで）
+def _dai_kotoba():
+    try: rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "yoru_tsuika.json"), encoding="utf-8"))["rows"]
+    except Exception: return {}
+    o = {}
+    for r in rows:
+        qs = " ".join(q[0] for q in (r.get("faq") or []) if isinstance(q, (list, tuple)) and q)
+        w = [k for k in ("屋台", "福男選び", "交通規制", "整理券") if k in qs]
+        if w: o[re.sub(r"\s+", "", r["name"])] = w[:2]
+    return o
+
+
+DAI_KOTOBA = _dai_kotoba()
+
+
 def _mmc(v):
     if not isinstance(v, str) or not _MMEMO.search(v): return v
     return "".join(x for x in re.split(r"(?<=。)", v) if x.strip() and not _MMEMO.search(x)).strip()
@@ -118,7 +133,8 @@ def _og_intro(d, nm):
     _J = re.compile(r"サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●|特集|ガイド|スポット情報|ご利用ください|チェック")
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
-    if any(int(y) not in (_yr, _yr + 1) for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
+    _ok = (_yr, _yr + 1) + ((_yr - 1,) if datetime.date.today().month <= 3 and not re.search(rf"{_yr - 1}\s*[年/.]\s*0?[1-9](?!\d)", d) else ())  # 1/1 年明けに「2026年12月〜」の冬の催しの説明が全部消えていた
+    if any(int(y) not in _ok for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
     d = re.sub("[\u2600-\u27BF\uFE0F\U0001F300-\U0001FAFF]+ *", "", d)  # 12/23 絵文字のまま引いていた（「⛄️❄️ 冬まつり」）
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
     d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
@@ -389,6 +405,7 @@ for sp in spots:
     if mo.get("time"): mo = {**mo, "time": time_only(mo["time"], sp["st"], sp["en"])}
     if mo.get("time") and not jikan_ok(mo["time"]): mo = {k: v for k, v in mo.items() if k != "time"}
     has = [x for x, k in (("時間", "time"), ("料金", "price"), ("駐車場", "park")) if mo.get(k)]
+    has = has[:1] + DAI_KOTOBA.get(re.sub(r"\s+", "", nm), []) + has[1:]
     if mo.get("time"): lead += iu('時間', mo['time'])
     if mo.get("price"): lead += iu('料金', mo['price'])
     if mo.get("park"): lead += KY.park_bun(mo['park'])

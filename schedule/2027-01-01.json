@@ -1,0 +1,251 @@
+[
+ {
+  "date": "2027-01-01",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪急宝塚線の大阪府内9駅で、蛍池が石橋阪大前を抜いて3位になりました。\n関西まちランキング No.95｜阪急宝塚線 大阪府内9駅🚃\n1位 豊中 4万3,227人、2位 池田 4万1,787人、3位 蛍池 4万568人。\n2024年は石橋阪大前が502人多く、2025年は蛍池が841人上回りました。\n人数は2025年の通年平均の乗り降りです（阪急電鉄の公表）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は阪急京都線。",
+  "threads_thread": [
+   "出典：阪急電鉄「駅別乗降人員」2025年 通年平均（2024年は同じページの年別の表）\nhttps://www.hankyu.co.jp/station/passenger/",
+   "4位より下の駅と、駅の近くの土地の値段は\nhttps://kansai.townnote.app/ranking?f=th-rank-0101a#r95"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r95.jpg",
+  "image_alt": "阪急宝塚線の大阪府内9駅で、蛍池が石橋阪大前を抜いて3位になりました。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪急宝塚線の大阪府内9駅、蛍池が石橋阪大前を抜いて3位（2025年 通年平均の乗り降り）\n1位 豊中 4万3,227人、2位 池田 4万1,787人、3位 蛍池 4万568人\n#阪急宝塚線 #蛍池",
+  "x_thread": [
+   "阪急電鉄のお知らせです（駅別乗降人員 2025年）\nhttps://www.hankyu.co.jp/station/passenger/\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-0101a#r95"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-0101-x07.jpg",
+  "image_alt": "阪急宝塚線の大阪府内9駅、蛍池が石橋阪大前を抜いて3位（2025年 通年平均の乗り降り）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "S1",
+  "time": "08:00",
+  "type": "odekake",
+  "threads_text": "スシローは、きょう元日1月1日（金・祝）、昼12時から夜9時までです（最後の注文は閉店の15分前）。\n関西で元日に休むのは、滋賀の草津エイスクエア店だけです。\n時間が違うのは、イオンモール伊丹店 10時〜22時、ユニバーサル・シティウォーク大阪店 10時〜23時、リンクス梅田店 11時〜22時。\n2日と3日は11時から。ランチのセットは3日までお休みです。\n元日のお昼は、おすしにしますか？",
+  "threads_thread": [
+   "スシロー「年末年始の営業時間」\nhttps://www.akindo-sushiro.co.jp/news/detail.php?id=4628",
+   "お正月に開いている店は\nhttps://kansai.townnote.app/hatsuuri?f=th-odekake-0101s"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "関西",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-sushi-0101-s1.jpg",
+  "image_alt": "スシローは、きょう元日1月1日（金・祝）、昼12時から夜9時までです（最後の注文は閉店の15分前）。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n2",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "住吉大社は、きょう元日1月1日（金・祝）は20時まで門を開けています（大みそかの22時から通して）。\n2日と3日は6時から19時までです。\n2月7日までの御朱印は、紙の「刺繍御朱印」（1,000円）だけで、御朱印帳への直書きはありません（神社の御朱印帳を新しく受けた時だけ直書き）。\n初詣は、きょう行きますか？",
+  "threads_thread": [
+   "住吉大社「新年のご案内」\nhttps://sumiyoshitaisha.net/newyear/",
+   "大阪のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-osaka?f=th-odekake-0101a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n2.jpg",
+  "image_alt": "住吉大社は、きょう元日1月1日（金・祝）は20時まで門を開けています（大みそかの22時から通して）。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x09",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "住吉大社は、きょう元日1/1（金・祝）20時まで門を開けています\n2日・3日は6時〜19時、2/7までの御朱印は刺繍御朱印（1,000円）だけ（持ってきた御朱印帳への直書きなし）\n#住吉大社 #住吉",
+  "x_thread": [
+   "住吉大社のお知らせです（12/31時点）\nhttps://sumiyoshitaisha.net/newyear/\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-0101a"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n2.jpg",
+  "image_alt": "住吉大社は、きょう元日1/1（金・祝）20時まで門を開けています",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x0930",
+  "time": "09:30",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "天王寺・あべのハルカス近鉄本店は、あす1/2（土）初売り（地下〜11階 9:30〜19:00）\n11:30〜ミャクミャクとトゥンクトゥンクの新春ステージ（券は2日7時から配布）\n#ミャクミャク #天王寺",
+  "x_thread": [
+   "近鉄百貨店のお知らせです（12/31時点）\nhttps://prtimes.com/main/html/rd/p/000000209.000155220.html\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-0101b"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n8.jpg",
+  "image_alt": "天王寺・あべのハルカス近鉄本店は、あす1/2（土）初売り（地下〜11階 9:30〜19:00）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n3",
+  "time": "12:00",
+  "type": "dekiru",
+  "threads_text": "阪急の正雀駅とJRの岸辺駅に近い、吹田市岸部南1丁目に、スーパーの「平和堂」ができる予定です。\n大阪府に出された届け出では「（仮称）平和堂岸辺店」。売り場は3,651㎡と大きめで、平和堂のほかにも店が入ります（名前はまだ書かれていません）。\n開くのは早くて2027年3月2日（火）。もっと後になることもあります。\n届け出の時間は9時〜22時、駐車場は88台です。\n平和堂のほかに、どんな店が入ったらうれしいですか？",
+  "threads_thread": [
+   "大阪府に出された届け出（平和堂岸辺店）\nhttps://www.pref.osaka.lg.jp/documents/127949/todokedegaiyou_heiwadoukisibeten5-1.pdf",
+   "ほかに入る店・駐車場・地価は\nhttps://kansai.townnote.app/kaiten/kouji-suita-kishibeminami-1?f=th-kouji-0101c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0101-n3.jpg",
+  "image_alt": "阪急の正雀駅とJRの岸辺駅に近い、吹田市岸部南1丁目に、スーパーの「平和堂」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x12",
+  "time": "12:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "須磨・神戸須磨シーワールドで、きょう1/1〜1/3は未年の生きもの缶バッジ（入館者・各日先着2,000名）\n干支「未」の生きもの展は1/31まで\n#神戸須磨シーワールド #須磨",
+  "x_thread": [
+   "神戸須磨シーワールドのお知らせです（12/31時点）\nhttps://prtimes.com/main/html/rd/p/000002092.000007398.html\n\n兵庫のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-hyogo?f=x-sokuhou-0101c"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n5.jpg",
+  "image_alt": "須磨・神戸須磨シーワールドで、きょう1/1〜1/3は未年の生きもの缶バッジ（入館者・各日先着2,000名）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "odekake",
+  "threads_text": "あべのハルカス近鉄本店は、あす1月2日（土）が初売りです。\n地下から11階は9時30分〜19時（早く開ける時があります）。開店のあと、阿倍王子神社の獅子舞が館内を回ります。\n11時30分からはウイング館8階で、ミャクミャクとトゥンクトゥンクの新春ステージ。見るには券が要り、2日7時から2階で配ります（1人1枚・小学生以上）。\nあすは、初売りに行きますか？",
+  "threads_thread": [
+   "近鉄百貨店のお知らせ（PR TIMES）\nhttps://prtimes.com/main/html/rd/p/000000209.000155220.html",
+   "大阪のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-osaka?f=th-odekake-0101h"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n8.jpg",
+  "image_alt": "あべのハルカス近鉄本店は、あす1月2日（土）が初売りです。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "神戸須磨シーワールドで、きょう1月1日から3日まで、未（ひつじ）年の生きものの缶バッジを配っています。\n入館した人が対象で、各日先着2,000名・1人1つ、なくなり次第終わりです。\n干支「未」の生きもの展は、アクアライブ3階で1月31日まで。\n三が日のうち、行くならどの日にしますか？",
+  "threads_thread": [
+   "神戸須磨シーワールドのお知らせ（PR TIMES）\nhttps://prtimes.com/main/html/rd/p/000002092.000007398.html",
+   "兵庫のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-hyogo?f=th-odekake-0101b"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0101-n5.jpg",
+  "image_alt": "神戸須磨シーワールドで、きょう1月1日から3日まで、未（ひつじ）年の生きものの缶バッジを配っています。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "神戸電鉄の小野駅から約1.3km、イオン小野店があった小野市王子町に、「（仮称）そよら小野」ができる予定です。\nイオンリテールは2027年秋の開業と発表しています。\n兵庫県への届け出を読むと、売り場は10,360㎡。店の建物が2つと、飲食店の建物が2つ、遊ぶ所が入る建物が1つの計画です。\n駐車場は702台、大きい建物は24時間開けられる届け出です。開く日は変わることもあります。\n飲食店、何が入ったらうれしいですか？",
+  "threads_thread": [
+   "兵庫県に出された届け出（そよら小野）\nhttps://web.pref.hyogo.lg.jp/ks21/documents/soyoraono.pdf",
+   "入る店・駐車場・地価は\nhttps://kansai.townnote.app/kaiten/kouji-ono-oji?f=th-kouji-0101f"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0101-n6.jpg",
+  "image_alt": "神戸電鉄の小野駅から約1.3km、イオン小野店があった小野市王子町に、「（仮称）そよら小野」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "小野駅から約1.3km、イオン小野店の跡に「（仮称）そよら小野」2027年秋の開業予定\n兵庫県への届け出：売り場10,360㎡・駐車場702台・飲食店の建物も2つ\n#そよら小野 #小野市",
+  "x_thread": [
+   "兵庫県の届け出です（12/31時点）\nhttps://web.pref.hyogo.lg.jp/ks21/documents/soyoraono.pdf\n\n計画の中身を、地図で：https://kansai.townnote.app/kaiten/kouji-ono-oji?f=x-kouji-0101d"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0101-x18.jpg",
+  "image_alt": "小野駅から約1.3km、イオン小野店の跡に「（仮称）そよら小野」2027年秋の開業予定",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n9",
+  "time": "20:00",
+  "type": "iedo",
+  "threads_text": "堺市は、古い木造の家の解体に最大60万円の補助を出していて、申し込みは1月29日（金）までです（予算がなくなると早く終わることも）。\n家の道 その8｜無料で相場を聞く🏠\n◎ 8回の「家の道」、読んでいただきありがとうございました！\n\n✦ これまでの道\n　⊹ 置いたままでも、税は毎年かかる\n　⊹ 迷いの原因は、値段を知らないこと\n　⊹ 片付けより先に、相場を知る\n\n✦ 相場の聞き方\n　⊹ 街の名前と、家の種類を書くだけ\n　⊹ 無料・売るか決めていなくても大丈夫\n　⊹ メールだけなら、お電話はしません\n\n✧ 急がなくて大丈夫です。決めるのは、聞いた後で\n\n街ごとのページは返信のリンクから。\n毎朝7時に、関西の駅と街の数字を出しています。",
+  "threads_thread": [
+   "堺市「木造住宅の耐震改修・除却の補助」（1/1時点）\nhttps://www.city.sakai.lg.jp/kurashi/jutaku/kenchiku/anzen/taishinkaishu/26taisinkaisyuu.html",
+   "堺市の解体の補助と、無料で相場を聞く道は\nhttps://kansai.townnote.app/kaitai-sakai?f=th-iedo-0101a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "空き家",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-iedo-0101-n9.jpg",
+  "image_alt": "堺市は、古い木造の家の解体に最大60万円の補助を出していて、申し込みは1月29日（金）までです（予算がなくなると早く終わることも）。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "dekiru",
+  "threads_text": "ジョーシン三宮1ばん館（Joshin三宮1ばん館）が、1月17日（日）で閉店します。\n店の統合のためで、閉店後の相談やアフターサービスは神戸南イオンモール店が受けます。\nいまは「完全閉店 店内全品売りつくしセール」を1月17日まで開いています。\nたまったポイントは、ほかのジョーシンの店やJoshin webショップで使えます。\n三宮の1ばん館で、何を買ったことがありますか？",
+  "threads_thread": [
+   "ジョーシン三宮1ばん館のお知らせ\nhttps://store.joshin.co.jp/detail/1555/news/2023183/",
+   "閉店の日とセールは\nhttps://kansai.townnote.app/kaiten/20270117-c9019c?f=th-dekiru-0101e"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0101-n7.jpg",
+  "image_alt": "ジョーシン三宮1ばん館が、1月17日（日）で閉店します。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "三宮のJoshin三宮1ばん館が1/17（日）で閉店（店の統合）\n1/17まで店内全品売りつくしセール、ポイントはほかの店とwebで使える\n#ジョーシン #三宮",
+  "x_thread": [
+   "ジョーシンのお知らせです（12/31時点）\nhttps://store.joshin.co.jp/detail/1555/news/2023183/\n\n閉店の日とセールを、地図で：https://kansai.townnote.app/kaiten/20270117-c9019c?f=x-dekiru-0101e"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0101-n7.jpg",
+  "image_alt": "三宮・ジョーシン三宮1ばん館が1/17（日）で閉店（店の統合）",
+  "booked": false
+ }
+]

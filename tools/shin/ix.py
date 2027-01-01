@@ -74,7 +74,7 @@ def _ix_body(name, data, root):
         elif name.startswith("nenmatsu"): label = "年末年始のごみ・役所の一覧"
         elif name.startswith("christmas"): label = "クリスマスの催しの一覧"
         elif name.startswith("toshikoshi"): label = "除夜の鐘・年越しの一覧"
-        elif re.sub(r"\.html$", "", name) in ("setsubun", "ebisu", "ume", "ichigo", "hina", "tenrankai", "yuki", "valentine", "tokubetsu"): label = f"{(data.get('page') or {}).get('h1', '')}の一覧"
+        elif re.sub(r"\.html$", "", name) in ("setsubun", "ebisu", "ume", "ichigo", "hina", "tondo", "dezome", "tenrankai", "yuki", "valentine", "tokubetsu"): label = f"{(data.get('page') or {}).get('h1', '')}の一覧"
         else: label = "このページのおでかけ一覧"
         pg = data.get("page") if isinstance(data.get("page"), dict) else {}
         if pg.get("p"): items = [x for x in items if x.get("p") == pg["p"]]  # 府県・都県のページはその府県だけ（JS の絞り込みと同じ）
@@ -115,7 +115,7 @@ def _ix_body(name, data, root):
                     rw = {r[0]: r[1] for r in (x.get("rows") or []) if isinstance(r, (list, tuple)) and len(r) == 2}
                     sub = "・".join(v for v in (sub, _kr(re.sub(r"\s+", " ", x.get("hk") or rw.get("時間") or ""), 70), _kr(rw.get("人数・料金"), 60)) if v)
                 # 12/26 季節のまとめ（十日えびす・節分 など）も、時間が場所の欄に書かれていない催しは「時間」の行から足す
-                elif re.match(r"(ebisu|setsubun|ume|ichigo|hina|tenrankai|yuki|valentine|tokubetsu)\b", name) and not x.get("h") and not re.search(r"\d(:\d\d|時)", place):
+                elif re.match(r"(ebisu|setsubun|ume|ichigo|hina|tondo|dezome|tenrankai|yuki|valentine|tokubetsu)\b", name) and not x.get("h") and not re.search(r"\d(:\d\d|時)", place):
                     ji = next((r[1] for r in (x.get("rows") or []) if isinstance(r, (list, tuple)) and len(r) == 2 and r[0] == "時間"), "")
                     if ji: sub += "・時間 " + _kr(re.sub(r"\s+", " ", ji), 60)
             rows.append(_li(href, t, sub))

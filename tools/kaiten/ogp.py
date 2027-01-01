@@ -25,7 +25,7 @@ def meta(h, *keys):
 
 
 def site_name(host, h):
-    if "prtimes.jp" in host:
+    if re.search(r"prtimes\.(jp|com)", host):
         return "PR TIMES"
     s = meta(h, "og:site_name")
     return s[:30] if s else host.replace("www.", "")

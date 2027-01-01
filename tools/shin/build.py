@@ -116,7 +116,7 @@ def POP(t):
 
 # 11/20 owner「統一されてない・整理されてない」：MENU の項目と並び順は分野ごとにここ1か所だけ（skin.js の FUD・ODE・OKA・KAI も同じ順）
 MENUS = {
-    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['ケーキ予約の締切', '/cake'], ['除夜の鐘・年越し', '/toshikoshi'], ['節分・豆まき', '/setsubun'], ['十日えびす', '/ebisu'], ['梅まつり', '/ume'], ['いちご狩り', '/ichigo'], ['ひなまつり', '/hina'], ['展覧会', '/tenrankai'], ['スケート・雪あそび', '/yuki'], ['バレンタイン', '/valentine'], ['冬の特別公開', '/tokubetsu']],
+    'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['ケーキ予約の締切', '/cake'], ['除夜の鐘・年越し', '/toshikoshi'], ['節分・豆まき', '/setsubun'], ['十日えびす', '/ebisu'], ['どんど焼き', '/tondo'], ['出初式', '/dezome'], ['梅まつり', '/ume'], ['いちご狩り', '/ichigo'], ['ひなまつり', '/hina'], ['展覧会', '/tenrankai'], ['スケート・雪あそび', '/yuki'], ['バレンタイン', '/valentine'], ['冬の特別公開', '/tokubetsu']],
     'Home & Land': [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['解体の費用と補助金', '/kaitai'], ['年末年始のごみ・役所', '/nenmatsu']],
     'Shopping': [['日用品の値段くらべ', '/okaimono'], ['本当に安い？', '/nesage'], ['お得な物', '/otoku'], ['ふるさと納税', '/furusato'], ['初売り・福袋', '/hatsuuri']],
     'New Shops': [['関西の開店・閉店', '/kaiten'], ['あの工事、何ができる？', '/kaiten/kouji']],
@@ -124,7 +124,7 @@ MENUS = {
 # 12/25 季節の行事のページは、その季節の間だけ MENU に出す（決まりは tools/shin/thema.py の KISETSU）。ページの下の HTML の一覧には全部残す
 import thema as TM
 MENUS_ALL = dict(MENUS)
-MENUS['Odekake'] = TM.menu(MENUS['Odekake'], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
+for _m in ('Odekake', 'Shopping'): MENUS[_m] = TM.menu(MENUS[_m], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
 
 def _nv_k3(data):
     """12/19 owner「月に任せる」→ 第3案の 8：表紙の section.ix.nv を「INDEX／ページ一覧」の分野ごとのガラスの札4つ（写真44px＋分野名＋›・下に丸いボタン）。
@@ -371,7 +371,7 @@ def odekake():
         if not mm: return None
         today = datetime.date.today()
         def d(mo, k, end):
-            mo = int(mo); y = today.year if mo >= 6 or today.month < 6 else today.year + 1
+            mo = int(mo); y = today.year + (1 if mo < 6 <= today.month else -1 if mo >= 6 > today.month else 0)  # 1/1 年が変わると、終わった秋の見頃が次の秋（2027-11）の予定に化けた → 1〜5月は、秋は去年の事
             a, b = {'上旬': (1, 10), '初旬': (1, 10), '中旬': (11, 20), '下旬': (21, 0), '末': (21, 0)}[k]
             if end and b == 0: return datetime.date(y + mo // 12, mo % 12 + 1, 1) - datetime.timedelta(days=1)
             return datetime.date(y, mo, b if end else a)

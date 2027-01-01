@@ -11,7 +11,7 @@ def site_of(s):
 def num(s): return int(s.replace(",", ""))
 rows = {}
 for line in open(sys.argv[1], encoding="utf-8", errors="ignore"):
-    m = re.match(r"^【(検索|言葉|ページ|登録|地図)】(2026-\d\d-\d\d)｜([^｜]+)｜(.*)", line.strip())
+    m = re.match(r"^【(検索|言葉|ページ|登録|地図)】(20\d\d-\d\d-\d\d)｜([^｜]+)｜(.*)", line.strip())
     if not m: continue
     kind, day, where, rest = m.groups()
     st = site_of(where)

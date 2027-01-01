@@ -3,7 +3,7 @@
 - 名前ごとに一番新しい行を使う。1件ページ（spot_pages.py）は、ここの時間・料金・駐車場・注意を note から作った物より優先して出す
 - 「不明」「未確認」「記載なし」などの言葉がある区切りは出さない（全部消えた欄は書かない）
 - 「11/27の営業…」のような その日だけの言い方も出さない（古くなるため）"""
-import json, os, re, sys
+import datetime, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(R, "tools", "odekake_more.json")
 NG = re.compile(r"不明|未確認|記載なし|記載がない|明記なし|案内しない|確認中|わからない|分からない|発表なし|未発表|要確認|情報なし|案内なし")
@@ -29,7 +29,8 @@ OBOE = re.compile(r"既報別枠の補足。|演出時刻の補足。|不足の�
 def hi(d):
     """day の並べ方をそろえる（「1215 12:00」→「2026-12-15」）"""
     m = re.match(r"(\d\d)(\d\d) ", d or "")
-    return f"2026-{m[1]}-{m[2]}" if m else d or ""
+    t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    return f"{t.year - (int(m[1]) > t.month + 1)}-{m[1]}-{m[2]}" if m else d or ""
 
 
 def awase(rows, nm):

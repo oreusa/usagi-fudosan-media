@@ -78,7 +78,7 @@ def prange(t):
     m = re.findall(r"(\d+)月(上旬|初旬|中旬|下旬|末)", t)
     if not m: return None
     def d(mo, k, end):
-        mo = int(mo); y = TODAY.year if mo >= 6 or TODAY.month < 6 else TODAY.year + 1
+        mo = int(mo); y = TODAY.year + (1 if mo < 6 <= TODAY.month else -1 if mo >= 6 > TODAY.month else 0)  # 1/1 年が変わると、終わった秋の見頃が次の秋（2027-11）の予定に化けた → 1〜5月は、秋は去年の事
         a, b = {"上旬":(1,10),"初旬":(1,10),"中旬":(11,20),"下旬":(21,0),"末":(21,0)}[k]
         if end and b == 0: return (datetime.date(y + mo // 12, mo % 12 + 1, 1) - datetime.timedelta(days=1))
         return datetime.date(y, mo, b if end else a)

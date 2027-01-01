@@ -10,6 +10,9 @@ except ImportError:
 # 12/17 夜 C-3：「12/12・13・19・20・24の5日だけ」の催しを、間の日にも「きょう開いている」と出していた → 飛び飛びの日を読んで、その日だけにする
 _TS = None
 
+HATSU_HI = "三が日" if __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).strftime("%Y%m%d%H") >= "2027010106" else "大晦日・三が日"
+
+
 def jiki_sugi(x, today):
     """12/25 「2026年12月上旬」の店が、時期が過ぎても「予定」のままだった → 時期の終わりを過ぎたか"""
     m = re.search(r"(?:(\d{4})年)?(\d{1,2})月(上旬|中旬|下旬)?", x.get("fuzzy") or "")
@@ -44,7 +47,7 @@ def _tsuika():
 _DAYS = re.compile(r'((?:\d{1,2}/)?\d{1,2}(?:日)?(?:\s*[・、,]\s*(?:\d{1,2}/)?\d{1,2}(?:日)?){1,12})\s*(?:の\s*\d+\s*日)?\s*(?:だけ|のみ|限定)')
 # 12/17 夜 C-23：土日祝だけ・月の決まった日だけ・休みの日がある催しを「きょう開いている」に出していた → 開催日の表（夜の【夜 開催日】・公式で確かめた物）で決める
 _KD = None
-HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22'}
+HOLI = {'2026-11-03', '2026-11-23', '2027-01-01', '2027-01-11', '2027-02-11', '2027-02-23', '2027-03-21', '2027-03-22', '2027-04-29', '2027-05-03', '2027-05-04', '2027-05-05', '2027-07-19', '2027-08-11', '2027-09-20', '2027-09-23', '2027-10-11', '2027-11-03', '2027-11-23'}
 def _kaisaibi():
     global _KD
     if _KD is None:
@@ -189,9 +192,9 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                 if _add: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', _add + '</urlset>', 1))
         print('hatsumode 1件ページ', len(_dt0))
     n27 = sum(1 for r in rows if r[5] == '2027年')
-    ode('hatsumode', '/hatsumode', f'関西の初詣2027｜大晦日・三が日の時間と交通規制（{len(hm)}か所）｜TOWN NOTE',
+    ode('hatsumode', '/hatsumode', f'関西の初詣2027｜{HATSU_HI}の時間と交通規制（{len(hm)}か所）｜TOWN NOTE',
         f'関西6府県の初詣{len(hm)}か所の、大晦日と三が日の参拝時間・交通規制・駐車場を、各神社の公式ページからまとめました。',
-        {'h1': '関西の初詣', 'sub': f'2027年・大晦日と三が日・{len(hm)}か所', 'dl': f'2027年の案内が出た所 <b>{n27}</b>か所',
+        {'h1': '関西の初詣', 'sub': f'2027年・{HATSU_HI}・{len(hm)}か所', 'dl': f'2027年の案内が出た所 <b>{n27}</b>か所',
          'K': {'yo': ['夜通し参れる', '#4B4FC4'], 'car': ['車で行ける', '#1D7A46'], 'den': ['電車・バスで', '#1B5E8C'], 'hatsu': ['初詣', '#A23B3B', 1]}, 'cnt': 'か所', 'unit': '初詣',
          'note': '時間と交通規制は、各神社の公式ページの案内です。2027年の案内がまだの所は、昨年・例年の案内を載せ、出たら書き換えます。出かける前に公式で確かめてください。' + runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['shuya'](os.path.join(R, 'tools/hatsumode/shuya.tsv'))}, hm, '/hatsumode')
 
@@ -434,7 +437,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     NAME = sorted(((t['n'], t['id']) for t in towns), key=lambda x: -len(x[0]))
     KIND = [('eki', '駅', '#3B5BA5', r'駅'), ('ie', '家と土地', '#C0532B', r'住宅地|商業地|地価|売れた|基準地'), ('hito', '人口', '#2E8B6E', r'人口|割合'), ('hoka', 'そのほか', '#6E6E73', r'.')]
     import sys; sys.path.insert(0, os.path.join(R, 'tools/ranking'))
-    from eki_ie import chikaku
+    from eki_ie import chikaku, toshi
     rl = []
     for it0 in sorted(rk, key=lambda x: (x['day'], int((re.search(r'No\.(\d+)', x['text']) or [0, 0])[1])), reverse=True):
         first = it0['text'].split('\n')[0]
@@ -447,6 +450,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         t, seen2 = it0['text'], []
         for n, i in NAME:
             if n in t and i not in [s[1] for s in seen2]: seen2.append((n, i)); t = t.replace(n, '')
+        title, body = toshi(title, it0['day']), toshi(body, it0['day'])
         d = datetime.date.fromisoformat(it0['day'])
         p = next((p for p in PREFS if p in first), '関西')
         ek = chikaku(it0['text'], p, towns) if k[0] == 'eki' else []

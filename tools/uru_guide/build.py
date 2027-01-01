@@ -110,7 +110,7 @@ def deadline(body):
         if y: out.append(datetime.date(int(y), int(mo), int(d)))
         else:
             mm, dd = int(mo2), int(d2)
-            yy = TODAY.year if (mm, dd) >= (TODAY.month, TODAY.day) or mm >= 4 and TODAY.month >= 4 else TODAY.year + 1
+            yy = TODAY.year - 1 if mm >= 4 > TODAY.month else TODAY.year if (mm, dd) >= (TODAY.month, TODAY.day) or mm >= 4 and TODAY.month >= 4 else TODAY.year + 1
             out.append(datetime.date(yy, mm, dd))
     fut = [x for x in out if x >= TODAY]
     return min(fut) if fut else (max(out) if out else None)

@@ -141,7 +141,7 @@ def hp_saki(texts):
     return out
 
 
-HP_1KEN = re.compile(r"https://kansai\.townnote\.app/(?:kaiten|o|toshikoshi|illumination|hatsuuri)/[\w-]+")
+HP_1KEN = re.compile(r"https://kansai\.townnote\.app/(?:kaiten|o|toshikoshi|illumination|hatsuuri|hatsumode)/[\w-]+")
 
 
 def hp_saki_th(texts):
