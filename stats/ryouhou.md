@@ -1,8 +1,7 @@
-# 関西と関東の並べ（2027-01-02 18:29UTC）
+# 関西と関東の並べ（2027-01-02 23:41UTC）
 
 
-**違い 1 件**
-- × 「toshikoshi」のページ：字の量 関西 3452／関東 454・内リンク 関西 82／関東 6・作り 関西 bx.js ip.js list.js look.css look.js shin.css shin.js sora.js style1／関東 bx.js ip.js list.js look.css look.js shin.css shin.js style0
+**違い 0 件**
 
 ## 1. ページの種類（sitemap-all）
 
@@ -36,14 +35,14 @@
 - kaiten-*：関西 1・関東 1
 - kaiten/：関西 456・関東 876
 - kaiten/kan-*：関西 9・関東 21
-- kaiten/kouji*：関西 41・関東 24
+- kaiten/kouji*：関西 41・関東 25
 - kawaru：関西 1・関東 1
 - kawaru/：関西 2・関東 0（作りは両方同じ。本文600字未満の1件は両方とも自動でサイトマップから外す（usuku_kisetsu）＝関東は中身待ち（夜の1件の中身））
 - koyo：関西 1・関東 1
 - nenmatsu：関西 1・関東 1
 - nenmatsu/：関西 7・関東 12
 - nesage：関西 1・関東 1
-- o/：関西 647・関東 763
+- o/：関西 647・関東 764
 - odekake：関西 1・関東 1
 - odekake-*：関西 6・関東 7
 - okaimono：関西 1・関東 1
@@ -61,6 +60,7 @@
 - tondo：関西 1・関東 1
 - top：関西 1・関東 1
 - toshikoshi：関西 1・関東 1
+- toshikoshi/：関西 38・関東 25
 - ume：関西 1・関東 1
 - uru：関西 1・関東 1
 - uru-*：関西 72・関東 0（）
@@ -113,7 +113,8 @@
 - tenrankai：同じ
 - tomari：同じ
 - tondo：同じ
-- × toshikoshi：字の量 関西 3452／関東 454・内リンク 関西 82／関東 6・作り 関西 bx.js ip.js list.js look.css look.js shin.css shin.js sora.js style1／関東 bx.js ip.js list.js look.css look.js shin.css shin.js style0（例 https://kansai.townnote.app/toshikoshi ／ https://kanto.townnote.app/toshikoshi）
+- toshikoshi：同じ
+- toshikoshi/：同じ
 - ume：同じ
 - uru：同じ
 - valentine：同じ
@@ -145,7 +146,7 @@
 
 ## 4. 投稿の予定（usagi schedule/D.json ・ akari schedule/D.json）
 
-- 2027-01-02：まだ（関西 なし・関東 あり）
+- 2027-01-02：関西 {'本数': 14, 'HPへのリンク': 14, '1件ページへ': 8}／関東 {'本数': 17, 'HPへのリンク': 17, '1件ページへ': 11}
 - 2027-01-03：まだ（関西 なし・関東 なし）
 
 ## 5. その日の動画のファイル
