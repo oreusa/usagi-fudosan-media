@@ -793,7 +793,7 @@ def details(name, items, region, site, machi=None, today=None):
                 title = f"{n}の元日・お正月の営業時間2027｜1/1・1/2・{'1/3は何時から' if toshiake() else '大晦日は何時まで'}｜{site}"
                 sub = f"{pf}・お正月の営業時間2027"
                 desc = f"{n}の2027年のお正月の営業時間。{rv.get('元日・1/2', '')}。" + (f"大晦日：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "")
-            _kk = kore_kara(n, rows)
+            _kk = kore_kara(n, rows) if not hatsu_sumi() else []
             if _kk:
                 rows = _kk + rows
                 _hs = [x[0][:3] for x in _kk]
@@ -861,6 +861,12 @@ def details(name, items, region, site, machi=None, today=None):
             if len(ake) >= 3:
                 me = _SUPER.match(it["t"]).group(0)
                 sibs, _hd = _maze(ake, me), f'{it["p"]}で元日に開くスーパー'
+        if name == "hatsuuri" and _kk:  # 1/1 夜：「ほかの店」の行も、過ぎた元日でなくこれからの日に。その日に開く店を先に
+            _x = {id(x): kore_kara(x["t"], x.get("rows", [])) for x in sibs}
+            _d1 = _kk[0][0]
+            if _SUPER.match(it["t"]): sibs = _maze([x for x in items if x is not it and x.get("p") == it.get("p") and _SUPER.match(x["t"]) and dict(kore_kara(x["t"], x.get("rows", []))).get(_d1, "休み") != "休み"], _SUPER.match(it["t"]).group(0)); _hd = f'{it["p"]}で{_d1}に開くスーパー'
+            else: sibs.sort(key=lambda x: dict(_x[id(x)]).get(_d1, "休み") == "休み")
+            sibs = [{**x, "hk": "　".join(f"{a} {b}" for a, b in kore_kara(x["t"], x.get("rows", []))[:2]) or x.get("hk", "")} for x in sibs]
         sibs = sibs[:8]
         if sibs:
             html_ += (f'<section class="dsec"><h2>{_e(_hd)}</h2><div class="drel">'
