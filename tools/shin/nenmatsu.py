@@ -299,7 +299,7 @@ ID_KEEP = {"交野市": "交野市（昨年の案内・2025–2026）", "五條�
 # 1/1 夜：「〇〇 1/2 営業時間」でさがす人に、1ページ目の時間が元日（1/1）の物だった → 1/1 の18時から1/4まで、これからの日の時間を一番上に出す
 _JI = r"(?:翌)?\d{1,2}(?::\d\d|時(?:半|\d\d分)?)"
 _HITOK = re.compile(r"(?<![\d/:.〜～\-])(?:12/\d+\s*[〜～]\s*)?(?:2027/)?(?:1/(\d{1,2})|(元日)|(三が日))(?![\d:])(?:（[月火水木金土日・祝]+）)?((?:[・、〜～](?:2027/)?(?:1/)?\d{1,2}(?![\d:時,，]|〜\d)(?:（[月火水木金土日・祝]+）)?)*)")
-_MOYO = re.compile(r"福袋|抽選|券|予約|受付|配布|応募|ガラポン|イベント|セール|SALE|販売|引換|受取|プレゼント|獅子舞|調剤|薬局")
+_MOYO = re.compile(r"福袋|抽選|券|予約|受付|配布|応募|ガラポン|イベント|セール|SALE|販売|引換|受取|プレゼント|獅子舞|調剤|薬局|大祭|歳旦祭")
 _HIWARU = re.compile(r"未確認|未掲|不明|案内なし|記載|公式|例外")
 
 
@@ -352,6 +352,33 @@ def kore_kara(n, rows):
     rv = dict(rows); t = "。".join(rv.get(k, "") for k in ("元日・1/2", "初売り", "年始の営業") if "公式で確認" not in rv.get(k, ""))
     out = [(f"1/{d}（{'土日月'[d - 2]}）", hi_jikan(t, d)) for d in range(now.day, 5)]
     return [(a, b) for a, b in out if b and b != "？"]
+
+
+_SANPAI_NG = re.compile(r"祈祷|祈願|護摩|お札|お守り|おみくじ|大日堂|ケーブル|交通|道は|車は|駅から|バス|法要|お百度|御朱印")
+
+
+def sanpai(rows):
+    """初詣の「時間」の欄から、これからの日（1/2・1/3…）の参拝の時間 → [("1/2（土）", "6:00〜19:00"), …]。ご祈祷・お守り・道の話は使わない"""
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))) + datetime.timedelta(hours=6)
+    if not datetime.date(2027, 1, 2) <= now.date() <= datetime.date(2027, 1, 5): return []
+    if re.search(r"24時間お参り|お参りはいつでも|境内はいつでも入れ", dict(rows).get("時間", "")): return [(f"1/{d}（{'土日月火'[d - 2]}）", "いつでもお参りできます") for d in range(now.day, 4)]
+    for x in re.split(r"。", dict(rows).get("時間", "")):  # 「本堂が閉まる予定は元日 20:30、2日 19:30」「2・3日は 18:30、…に閉門」＝閉まる時刻だけの文
+        if re.search(r"閉まる予定は|に閉門$", x):
+            dou, out = (re.match(r"\s*(本堂|本殿)", x) or [""])[0], []
+            for d in range(now.day, 6):
+                m = re.search(rf"(?<![\d/:])(?:{d}日|{d}・{d + 1}日|{d - 1}・{d}日)は?\s*(\d{{1,2}}:\d\d)(?!\s*[〜～])", x)
+                if m: out.append((f"1/{d}（{'土日月火'[d - 2]}）", f"{dou + ' ' if dou else ''}{m[1]}まで"))
+            return out
+    bun, ng = [], False
+    for x in re.split(r"。(?![^（]*）)", dict(rows).get("時間", "")):
+        ng = bool(_SANPAI_NG.search(x)) or ng and bool(re.match(r"\s*(?:\d|元日|大晦日)", x))  # 「ケーブルカーは…。2日は 5:00〜」＝前の文の続きも使わない
+        if not ng and not re.search(r"昨年|例年", x): bun.append(x)
+    t = "。".join(bun)
+    t = re.sub(r"^\s*(?:拝殿|境内|本堂|開門)は\s*", "", t)
+    t = re.sub(r"(?<![\d/:])(\d)日?((?:[〜・]\d)?)日", lambda m: "1/" + m[1] + m[2] + " ", t)  # 「2・3日」「4・5日」「2日」→ 1/2・3
+    t = re.sub(r"(?<![\d:])(\d{1,2})〜(\d{1,2})時", r"\1時〜\2時", t)
+    out = [(f"1/{d}（{'土日月火'[d - 2]}）", re.sub(r"\s*(?:開門|・[^\d・（）]*)$", "", hi_jikan(t, d))) for d in range(now.day, 6)]
+    return [(a, b) for a, b in out if b and b not in ("？", "休み")]
 
 
 def gomi(path, region):
@@ -671,6 +698,9 @@ def pages(region, site, hpath, gpath):
                     {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "初売り・福袋", "view": "list",
                      "note": ("2027年の初売りは終わりました。下の一覧は、元日の休みと初売りの時間の記録です。" if hatsu_sumi() else "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。") + hatsu_table(h, region),
                      "pr": {"h": "ネットで買える福袋", "t": "楽天市場の福袋2027を見る", "u": RAKUTEN, "n": "楽天市場の検索ページです（広告・PR）。"}}, h))
+        for it in h:  # 1/1 夜：一覧の行も、過ぎた元日でなくこれからの日の時間に（上の「よく行く店」の表を作った後で替える）
+            if not hatsu_sumi() and (k_ := kore_kara(it["t"], it["rows"])): it["hk"] = "　".join(f"{a} {b}" for a, b in k_[:2])
+            if re.match(r"福袋 締切 1[0-2]/", it.get("d", "")): it["d"] = "福袋の予約は終了"
     g = gomi(gpath, region)
     if len(g) >= 5:
         out.append(("nenmatsu", "/nenmatsu", f"{region}の年末年始のごみ・役所2026-2027｜最終収集日・年始の開始・粗大ごみ（{len(g)}市区）｜{site}",
@@ -820,6 +850,11 @@ def details(name, items, region, site, machi=None, today=None):
             title = f"{n}の初詣2027｜大晦日・三が日の参拝時間・交通規制｜{it.get('a') or pf}｜{site}"
             sub = f"{it['p']}・初詣2027"
             desc = f"{n}（{it.get('a') or pf}）の初詣2027。時間：{rv.get('時間', '公式で確認')}。" + (f"車・混雑：{rv['車・混雑']}。" if rv.get('車・混雑') else "")
+            _hs2 = [] if sumi(name) else sanpai(rows)
+            if _hs2:  # 1/1 夜：三が日に来る人に、終わった大晦日の話が先に出ていた
+                rows = _hs2 + rows
+                title = f"{n}の初詣2027｜{'・'.join(x[0][:3] for x in _hs2[:2])}は何時まで？参拝時間・交通規制｜{it.get('a') or pf}｜{site}"
+                desc = f"{n}（{it.get('a') or pf}）の初詣2027。" + "、".join(f"{a}は{b}" for a, b in _hs2) + "。" + (f"車・混雑：{rv['車・混雑']}。" if rv.get('車・混雑') else "")
         elif name == "toshikoshi":
             title = f"{n}{'' if re.search(r'20\d\d|\d\d[-–〜~]\d\d', n) else ' 2026-2027'}｜大晦日の時間・人数・料金｜{pf}｜{site}"  # 12/16 夜 2330 §4：「カウントダウン2027 2026-2027」と年が重なった
             sub = f"{pf}・除夜の鐘・年越し"
