@@ -54,7 +54,7 @@ ITEMS = [
  ("奈良","桜井イルミネーション","桜井市｜桜井駅 南口・北口","2026-11-20","2027-01-29",True,"https://www.city.sakurai.lg.jp/",None),
  ("奈良","イルミネーション in かしはら","橿原市｜大和八木駅・畝傍駅","2026-12-05","2027-01-31",True,"https://www.city.kashihara.nara.jp/soshiki/1027/gyomu/2/1/3615.html","12/6〜1/31"),
  ("奈良","馬見クリスマス きらめきマルシェ","河合町｜馬見丘陵公園","2026-12-19","2026-12-25",True,"https://www.pref.nara.lg.jp/n157/event/00001.html",None),
- ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯",None,None,True,"https://rurie.jp/","2/8〜2/14（一部有料）"),
+ ("奈良","しあわせ回廊 なら瑠璃絵","奈良市｜奈良公園一帯","2027-02-08","2027-02-14",True,"https://rurie.jp/",None),
  ("滋賀","HIKARIUM 冬のファンタジーガーデン","米原市｜ローザンベリー多和田","2026-10-09","2027-02-14",False,"https://www.illumi.rb-tawada.com/",None),
  ("滋賀","もりやま冬ホタル","守山市｜守山駅前広場ほか","2026-11-27","2027-01-29",True,"https://moriyama-cci.or.jp/2026/10/22/huyuhotaru2026/",None),  # 11/9 夜#133 公式 17:30〜22:00
  ("滋賀","East Rainbow","東近江市｜八日市駅前ほか","2026-12-19","2027-01-31",True,"https://www.higashiomi.net/media/event/a812",None),
@@ -91,12 +91,10 @@ ITEMS = [
  ("大阪","空中庭園 Xmas","大阪市北区｜梅田スカイビル 空中庭園展望台","2026-11-13","2026-12-25",False,"https://www.skybldg.co.jp/event/xmas/02.html",None),  # 12/3 夜が公式で確認
  ("大阪","ユニバーサル・クリスマス・ジョイ","大阪市此花区｜ユニバーサル・スタジオ・ジャパン","2026-11-13","2027-01-17",False,"https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders",None),  # 12/5 夜の見回り＋公式の発表（company/news/2026/0914_2）：今季は「ユニバーサル・ホリデー・ワンダーズ」11/13〜1/17
  ("大阪","通天閣ライトアップ","大阪市浪速区｜通天閣","2026-11-02",None,True,"https://www.tsutenkaku.co.jp/",None),
- ("京都","平安神宮×NAKED 冬のライトアップ（ヨルマイリ）","京都市左京区｜平安神宮周辺",None,None,False,"https://garden.naked.works/kyoto/","12/19〜1/18"),
  ("京都","光のページェント TWINKLE JOYO","城陽市｜城陽市総合運動公園 レクリエーションゾーン","2026-12-01","2026-12-25",False,"https://www.city.joyo.kyoto.jp/joint/0000012800.html",None),  # 12/3 夜が市・観光協会で確認
  ("京都","同志社大学 クリスマス・イルミネーション","京都市上京区｜同志社大学 今出川キャンパス","2026-11-20","2026-12-25",True,"https://www.christian-center.jp/xmas/index.html","11/20〜12/26"),
  ("京都","ニデック京都タワー ライトアップ","京都市下京区｜京都タワー","2026-11-02",None,True,"https://www.kyoto-tower.jp/lightup/",None),
  ("京都","八瀬比叡山口駅 Illumi-station","京都市左京区｜叡山電鉄 八瀬比叡山口駅","2026-12-11","2027-02-14",True,"https://www.keihan.co.jp/corporate/info/release/assets/261120_eiden1.pdf",None),  # 12/2 京阪・叡電の発表（11/20）
- ("京都","GOOD NATURE STATION 竹灯り散歩","京都市下京区｜GOOD NATURE STATION",None,None,True,"https://goodnaturestation.com/","10/15〜11/14"),
  ("兵庫","ホテルオークラ神戸 クリスマスイルミネーション","神戸市中央区｜ホテルオークラ神戸","2026-11-13","2026-12-25",True,"https://www.kobe.hotelokura.co.jp/",None),
  ("兵庫","生野イルミネーションロード","朝来市｜生野マインホール付近","2026-12-05","2027-01-04",True,"https://www.city.asago.hyogo.jp/soshiki/5.html",None),
  ("兵庫","明石海峡大橋ライトアップ","神戸市垂水区〜淡路市｜明石海峡大橋","2026-11-02",None,True,"https://www.jb-honshi.co.jp/customer_index/kanko_event/lightup/lightup-akashi.html",None),
