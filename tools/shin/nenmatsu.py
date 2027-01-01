@@ -123,6 +123,11 @@ def toshiake(): return datetime.datetime.now(datetime.timezone(datetime.timedelt
 
 
 HATSU_SUE = datetime.date(2027, 1, 8)  # 1/1 この日から初売りのページは「終わりました」に変わる（katachi.py の HATSU_SUE と同じ日）
+SUE = {"cake": "2026-12-26", "toshikoshi": "2027-01-01", "hatsumode": "2027-01-20"}  # この日から題に「終わりました」（katachi.py の SUE と同じ日）
+def sumi(name): return (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))) - datetime.timedelta(hours=6)).date().isoformat() >= SUE[name]
+def sue(name, t): return re.sub(r"｜", "（終わりました）｜", t, count=1) if sumi(name) else t
+
+
 def hatsu_sumi(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date() >= HATSU_SUE
 
 
@@ -488,20 +493,20 @@ def pages2(region, site, cpath, tpath):
     t = toshikoshi(tpath, region)
     if len(t) >= 5:
         n26 = sum(1 for x in t if x["bgc"] == "")
-        out.append(("toshikoshi", "/toshikoshi", f"{region}の除夜の鐘・年越しカウントダウン2026-2027｜12/31の時間・人数・料金（{len(t)}か所）｜{site}",
+        out.append(("toshikoshi", "/toshikoshi", sue("toshikoshi", f"{region}の除夜の鐘・年越しカウントダウン2026-2027｜12/31の時間・人数・料金（{len(t)}か所）｜{site}"),
                     f"{region}の除夜の鐘と年越しカウントダウン{len(t)}か所の、大晦日の時間・つける人数や料金を、各寺社・主催の公式ページからまとめました。",
                     {"h1": f"{region}の除夜の鐘・年越し", "sub": f"2026-2027・大晦日・{len(t)}か所", "dl": f"2026年の案内が出た所 <b>{n26}</b>か所",
                      "K": {"toshi": ["年越し", "#3B4B7A"]}, "cnt": "か所", "unit": "年越し", "view": "list",
                      "note": "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。" + yoru_densha(tpath)}, t))
     k = kawaru(os.path.join(os.path.dirname(tpath), "kawaru.tsv"), region)
-    if len(k) >= 5:
+    if len(k) >= 3:  # 5件より減ると作り直されず、終わった物が残った
         out.append(("kawaru", "/kawaru", f"{region}の道と電車・バスが変わる日 2026-2027｜新しい改札・乗り場の変更・路線の廃止・通行止め（{len(k)}件）｜{site}",
                     f"{region}で、これから変わる駅の改札・バスの乗り場や路線・道路の規制{len(k)}件を、鉄道会社・バス会社・国や市の公式のお知らせからまとめました。いつから、どう変わるかを1件ずつ。",
                     {"h1": f"{region}の道と電車が変わる日", "sub": f"駅・バス・道路・{len(k)}件", "K": {"kawa": ["変わる日", "#3E6A8A"]}, "cnt": "件", "unit": "件", "view": "list",
                      "note": "鉄道会社・バス会社・国や市の公式のお知らせです。変わることがあるので、使う前に公式のお知らせを確かめてください。"}, k))
     ck = cake(os.path.join(os.path.dirname(tpath), "cake.tsv"), region)
     if len(ck) >= 5:
-        out.append(("cake", "/cake", f"{region}のクリスマスケーキ予約の締切2026｜百貨店・人気店の締切日と受け取り日（{len(ck)}件）｜{site}",
+        out.append(("cake", "/cake", sue("cake", f"{region}のクリスマスケーキ予約の締切2026｜百貨店・人気店の締切日と受け取り日（{len(ck)}件）｜{site}"),
                     f"{region}の百貨店と人気店のクリスマスケーキ{len(ck)}件の、予約の締切・受け取り日・ネット予約の有無を、各店の公式ページからまとめました。締切の早い順。締切が過ぎた店は自動で外します。",
                     {"h1": f"{region}のクリスマスケーキ 予約の締切", "sub": f"2026・締切の早い順・{len(ck)}件", "K": {"cake": ["ケーキ", "#B0485A"]}, "cnt": "件", "unit": "件", "view": "list",
                      "note": "締切・受け取り日は各店の公式の案内です。商品ごとに締切が違う店があります。予約の前に公式ページで確かめてください。",
@@ -758,6 +763,9 @@ def details(name, items, region, site, machi=None, today=None):
             title = f"{n}｜期間・時間・入場料｜{pf}のクリスマス2026｜{site}"
             sub = f"{pf}・クリスマスの催し"
             desc = f"{n}（{it.get('v') or pf}）。期間：{rv.get('期間', '公式で確認')}。時間：{rv.get('時間', '公式で確認')}。入場料：{rv.get('入場料', '公式で確認')}。"
+        if name in ("toshikoshi", "hatsumode") and sumi(name):  # 1/1 元日の昼も「大晦日の時間は？」の題のままだった
+            title = f"{n}{' 2026-2027' if name == 'toshikoshi' and not re.search(r'20\d\d', n) else 'の初詣2027' if name == 'hatsumode' else ''}（終わりました）｜今回の時間の記録｜{it.get('a') or pf}｜{site}"
+            sub, desc = sub + "・終わりました", "終わりました。次の案内は、年の終わりごろに公式で出ます。" + desc
         desc = desc[:150]
         big = '<div class="big">' + "".join(f'<div class="w"><span>{_e(a)}</span><b>{_e(b)}</b></div>' for a, b in rows) + "</div>"
         q = _up.quote(it.get("mq") or f"{n} {pf}")
@@ -801,9 +809,13 @@ PRESENT_RAW = "https://raw.githubusercontent.com/oreusa/akari-auto/main/data/pre
 PCOL = ["#C0504D", "#D9775A", "#E09A3E", "#5FA06A", "#4F86C6", "#8A6BB8", "#B5553C", "#3E6A8A"]
 
 
+def xmas(): return "10-15" <= (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))).strftime("%m-%d") <= "12-25"
+
+
 def _pname(n):
     """楽天の長い商品名（検索の言葉の並び）を、見て分かる短い名前に"""
     n = re.sub(r"＼[^／]{0,40}／|《[^》]{0,40}》|★[^★]{0,40}★|〈[^〉]{0,30}〉|楽天\d+位|送料無料|期間限定|あす楽|ポイント\d+倍|クーポン|\d+%OFF|SALE|セール|即納|公式", " ", n)
+    if not xmas(): n = re.sub(r"(?:クリスマス|Xmas|X'mas)(?:ギフト|プレゼント)?", " ", n)
     out = ""
     for w in n.split():
         if len(out) + len(w) > 26 and out: break
@@ -825,16 +837,21 @@ def present(jpath, region, site):
         print("present: 読めない", repr(e)); return []
     its, K = [], {}
     for i, c in enumerate(d.get("cats", [])):
-        K[c["key"]] = [c["title"], PCOL[i % len(PCOL)]]
+        K[c["key"]] = [c["title"] if xmas() else re.sub(r"（[^）]*クリスマス[^）]*）", "", c["title"]), PCOL[i % len(PCOL)]]
         for x in c["items"]:
             pr = f"{int(x['price']):,}円"; rv = f"★{x['av']:.1f}（{int(x['rc']):,}件）"
             its.append({"t": _pname(x["name"]), "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）", "nomap": 1,
                         "id": hashlib.sha1((c["key"] + x.get("plain", x["name"])).encode()).hexdigest()[:6],
-                        "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{c['title']}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
+                        "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{K[c["key"]][0]}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
     if len(its) < 12:
         return []
     n = len(its)
-    return [("present", "/present", f"クリスマスプレゼント2026 年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い{n}品）｜{site}",
+    if not xmas():  # 1/1 クリスマスが終わっても「クリスマスプレゼント2026」のままだった → 一年中の「誕生日・お祝い」に
+        return [("present", "/present", f"誕生日プレゼントを年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い{n}品）｜{site}",
+                 f"誕生日やお祝いのプレゼントを年齢と相手で選べるように、楽天市場でレビューが多く評価の高い物を{n}品集めました。値段の安い順。毎日しらべ直しています。",
+                 {"h1": "誕生日・お祝いのプレゼント", "sub": f"年齢と相手で選ぶ・レビューの多い{n}品", "K": K, "cnt": "品", "unit": "品", "view": "list",
+                  "note": "値段とレビューは楽天市場で調べた時のものです（変わることがあります）。このページの商品へのリンクは広告（PR）です。"}, its)]
+    return [("present", "/present", f"クリスマスプレゼント{datetime.date.today().year} 年齢で選ぶ｜0歳・1歳・2〜3歳・小学生・ペット（レビューの多い{n}品）｜{site}",
              f"クリスマスプレゼントを年齢と相手で選べるように、楽天市場でレビューが多く評価の高い物を{n}品集めました。値段の安い順。毎日しらべ直しています。",
              {"h1": "クリスマスプレゼント", "sub": f"年齢と相手で選ぶ・レビューの多い{n}品", "K": K, "cnt": "品", "unit": "品", "view": "list",
               "note": "値段とレビューは楽天市場で調べた時のものです（変わることがあります）。このページの商品へのリンクは広告（PR）です。"}, its)]
