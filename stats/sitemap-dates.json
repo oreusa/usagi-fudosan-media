@@ -5932,7 +5932,7 @@
 "2027-01-01"
 ],
 "kaiten/20261205-dcd9d1": [
-"2edf29fb7c9ac3fd",
+"629b0fb8e08b430a",
 "2027-01-01"
 ],
 "kaiten/20261206-43f7f3": [
@@ -7004,7 +7004,7 @@
 "2027-01-01"
 ],
 "kaiten/20270209-4d3272": [
-"1efe29a21e81a49d",
+"497782ad6b4d2244",
 "2027-01-01"
 ],
 "kaiten/20270214-8594d7": [
@@ -7088,8 +7088,12 @@
 "2026-12-31"
 ],
 "kaiten/kouji": [
-"bd2bfdd46e54229d",
-"2026-12-31"
+"378b4ddf44618e4c",
+"2027-01-01"
+],
+"kaiten/kouji-ashiya-narihiracho-1": [
+"8889729ab6aeed06",
+"2027-01-01"
 ],
 "kaiten/kouji-fushimi-yokooji": [
 "8494c1757fcf672a",
@@ -7111,12 +7115,24 @@
 "4f204e9ded069927",
 "2027-01-01"
 ],
+"kaiten/kouji-himeji-shikama-hosoe": [
+"5b848d76c8a5b3a1",
+"2027-01-01"
+],
+"kaiten/kouji-himeji-shikama-kamo": [
+"804e70be3f815d1f",
+"2027-01-01"
+],
 "kaiten/kouji-ibaraki-unobe-1": [
 "692149de3482f6a6",
 "2027-01-01"
 ],
 "kaiten/kouji-ikoma-ichibu": [
 "542f43dd9e07ae08",
+"2027-01-01"
+],
+"kaiten/kouji-inagawa-hirone": [
+"cac233bd32207ab0",
 "2027-01-01"
 ],
 "kaiten/kouji-joyo-hirakawa": [
@@ -7129,6 +7145,10 @@
 ],
 "kaiten/kouji-kainan-hikata": [
 "172a2986425476d3",
+"2027-01-01"
+],
+"kaiten/kouji-kakogawa-onoe-yasuda": [
+"1a1acf5e59987cf1",
 "2027-01-01"
 ],
 "kaiten/kouji-kato-kaminaka": [
@@ -7193,6 +7213,10 @@
 ],
 "kaiten/kouji-suma-furukawacho-2": [
 "c8c3e89e63117f37",
+"2027-01-01"
+],
+"kaiten/kouji-takarazuka-isoshi-4": [
+"7176b570e4c3ed0d",
 "2027-01-01"
 ],
 "kaiten/kouji-tenri-bessho": [
@@ -8428,7 +8452,7 @@
 "2027-01-01"
 ],
 "nesage": [
-"fe7ed19ebc866576",
+"43b8de003b805898",
 "2027-01-01"
 ],
 "o/000a65a6": [
