@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T20:18+09:00",
+ "at": "2027-01-02T07:38+09:00",
  "followers": {
   "2026-11-11": 2,
   "2026-11-12": 2,
@@ -52,10 +52,23 @@
   "2026-12-29": 5,
   "2026-12-30": 5,
   "2026-12-31": 6,
-  "2027-01-01": 6
+  "2027-01-01": 6,
+  "2027-01-02": 6
  },
- "media_count": 36,
+ "media_count": 37,
  "reels": [
+  {
+   "at": "2027-01-02 07:38",
+   "title": "竹の道から川へ、昼から夜まで歩く27秒。京都の「嵐山」",
+   "url": "https://www.instagram.com/reel/Dhq5HmxBQ9Q/",
+   "views": null,
+   "reach": null,
+   "avg_sec": null,
+   "saved": null,
+   "shares": null,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "at": "2027-01-01 07:39",
    "title": "元日の初詣、昼は大阪、夜は京都。大阪・京都の「住吉大社と平安神宮」",
@@ -402,18 +415,6 @@
    "saved": null,
    "shares": null,
    "likes": 1,
-   "comments": 0
-  },
-  {
-   "at": "2026-11-27 18:17",
-   "title": "大きな岩の上に、紅葉に包まれた塔。滋賀・大津の石山寺で、秋のライトアップ「あたら",
-   "url": "https://www.instagram.com/reel/DgPVj84hnuF/",
-   "views": null,
-   "reach": null,
-   "avg_sec": null,
-   "saved": null,
-   "shares": null,
-   "likes": 0,
    "comments": 0
   }
  ],
