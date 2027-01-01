@@ -646,6 +646,55 @@ def _maze(xs, me):
     return out
 
 
+_KAN = None
+
+
+def _kan_of(name, region, today):
+    """初売りのページの館で、これから閉まる店・開く店。[(日, 種類, 店名, 行き先)]（1/1 月：Bing からいちばん来るのが館の初売りのページで、読んだ後の行き先が一覧だけだった）"""
+    global _KAN
+    import json
+    h0 = os.path.dirname(os.path.abspath(__file__))
+    if _KAN is None:
+        kp, sd = ((os.path.join(h0, "../kaiten/kansai.json"), os.path.join(h0, "../../links/kaiten")) if region == "関西" else
+                  (os.path.join(h0, "../data/kaiten.json"), os.path.join(h0, "../site/kaiten")))
+        try: _KAN = (json.load(open(kp, encoding="utf-8"))["items"], sd)
+        except Exception: _KAN = ([], sd)
+    nm = lambda s: re.sub(r"[\s　・]", "", s or "")
+    h = nm(re.sub(r"（.*?）", "", name))
+    if len(h) < 5 or _SUPER.match(name): return []
+    # 「イオンモール大和」が「イオンモール大和郡山」を拾わないように、館の名前のすぐ後の字を見る
+    at = re.compile(re.escape(h) + r"(?=$|[店内本館専の、。（）()|\dB地])")
+    out = []
+    for x in _KAN[0]:
+        if x["d"] < today.isoformat() or x.get("fuzzy") or nm(x["n"]).startswith(h): continue
+        if not (at.search(nm(x["n"])) or at.search(nm(x.get("pl")))): continue
+        sl = x.get("slug") or x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
+        if os.path.exists(os.path.join(_KAN[1], sl + ".html")): out.append((x["d"], x["k"], x.get("n0") or x["n"], "/kaiten/" + sl))
+    return sorted(out)
+
+
+def _kan_all(name, region, n):
+    """館の開店・閉店まとめ（/kaiten/kan-〇〇）がある館は、そこへ1本"""
+    h0 = os.path.dirname(os.path.abspath(__file__))
+    try: ks = runpy.run_path(os.path.join(h0, "../kaiten/kan.py" if region == "関西" else "kaiten_kan.py"))["KAN"]
+    except Exception: return ""
+    for k in ks:
+        if re.search(k[2], name) and os.path.exists(os.path.join(_KAN[1], f"kan-{k[1]}.html")):
+            return f'<a href="/kaiten/kan-{k[1]}" data-k="1件｜館のまとめ">{_e(k[0])}の開店・閉店まとめ<small>これからの{n}店と、最近動いた店</small></a>'
+    return ""
+
+
+def _kan_html(name, region, today):
+    xs = _kan_of(name, region, today)
+    if not xs: return ""
+    nm = re.sub(r"（.*?）", "", name)
+    ks = {k for _, k, _, _ in xs}
+    hd = f"{nm}で" + ("これから閉まる店" if ks == {"close"} else "これから開く店" if "close" not in ks else "これから閉まる店・開く店")
+    w = lambda d: f"{int(d[5:7])}/{int(d[8:])}"
+    return (f'<section class="dsec"><h2>{_e(hd)}</h2><div class="drel">'
+            + "".join(f'<a href="{u}" data-k="1件｜館の店">{_e(n)}<small>{w(d)} {"閉店" if k == "close" else "期間限定" if k == "pop" else "オープン"}</small></a>' for d, k, n, u in xs[:8]) + _kan_all(name, region, len(xs)) + "</div></section>")
+
+
 def details(name, items, region, site, machi=None, today=None):
     """一覧の行 → [(path, url, title, desc, data)]。一覧の行には it["sp"]（くわしいページ）を足す"""
     import urllib.parse as _up
@@ -708,6 +757,7 @@ def details(name, items, region, site, machi=None, today=None):
                 '<p class="dnote">各主催・各店の公式の案内をもとにしています。変わることがあるので、出かける前に公式の案内をご確認ください。「公式で確認」は、まだ確かめられていない所です。</p>')
         html_ = '<section class="dsec osp">' + big + act + note + "</section>"
         if name == "hatsuuri":
+            html_ += _kan_html(n, region, today)
             html_ += (f'<section class="dsec"><h2>ネットで買える福袋</h2><div class="oact"><a class="dbtn2" href="{_e(RAKUTEN)}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜楽天 福袋">楽天市場の福袋2027を見る ↗</a></div>'
                       '<p class="dnote">楽天市場の検索ページです（広告・PR）。</p></section>')
         mk = max((k for k in machi if n.startswith(k) or (it.get("v") or "").startswith(k)), key=len, default="")
