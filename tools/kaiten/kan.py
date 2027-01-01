@@ -29,6 +29,17 @@ KAN = [  # 名前・アドレス・場所の言葉に出る形・公式のお知
     ("横浜ベイクォーター", "yokohama-bayquarter", r"横浜ベイクォーター", "https://www.yokohama-bayquarter.com/"),
     ("ノースポート・モール", "northport-mall", r"ノースポート・モール", "https://www.northport.jp/information/"),
     ("ビナウォーク", "vinawalk", r"ビナウォーク", "https://www.odakyu-sc.com/vinawalk/information/"),
+    ("ルクア大阪", "lucua-osaka", r"ルクア|LUCUA", "https://www.lucua.jp/topics/", "大阪市北区梅田3-1-3 ルクア大阪"),
+    ("イオンレイクタウン", "aeon-laketown", r"イオンレイク|越谷レイクタウン", "https://laketown.aeonmall.jp/news"),
+    ("イオンモール多摩平の森", "aeonmall-tamadaira", r"イオンモール多摩平の森", "https://tamadairanomori.aeonmall.jp/news"),
+    ("イオンモール大和", "aeonmall-yamato", r"イオンモール大和(?!郡山)", "https://yamato.aeonmall.jp/news"),
+    ("イオンモール上尾", "aeonmall-ageo", r"イオンモール上尾", "https://ageo.aeonmall.jp/news"),
+    ("イオンモール水戸内原", "aeonmall-mitouchihara", r"イオンモール水戸内原", "https://mitouchihara.aeonmall.jp/news"),
+    ("イオンモール幕張新都心", "aeonmall-makuhari", r"イオンモール幕張新都心", "https://makuharishintoshin.aeonmall.jp/news", "千葉市美浜区豊砂1-1 イオンモール幕張新都心"),  # 5つ目＝場所（中の店の番地が別の棟の時だけ書く）
+    ("テラスモール松戸", "terracemall-matsudo", r"テラスモール松戸", "https://terracemall.mom/matsudo/event/detail/?cd=001405"),
+    ("イオンモール草津", "aeonmall-kusatsu", r"イオンモール草津", "https://kusatsu.aeonmall.jp/news"),
+    ("イオンモール神戸南", "aeonmall-kobeminami", r"イオンモール神戸南", "https://kobeminami.aeonmall.jp/news"),
+    ("イオンモール大和郡山", "aeonmall-yamatokoriyama", r"イオンモール大和郡山", "https://yamatokoriyama.aeonmall.jp/news"),
 ]
 
 
@@ -36,7 +47,13 @@ def _mijika(w, name):
     """まとめの小さい札の文：どの店にも同じに付く館の名前と、すぐ上に出ている閉店の日を外す（12/30 天王寺ミオの17店が同じ文で始まっていた）。"""
     w = re.sub(r"(?:20\d\d年)?\d+月\d+日(?:（[^）]{1,4}）)?で閉店します。?$", "", w)
     w = re.sub(r"[^。]*、$", "", w) if "。" in w and w.endswith("、") and not w.endswith("ですが、") else re.sub(r"ですが、$", "です", w)  # 12/31 「…店ですが、」で文が切れていた
+    w = re.sub(r"「[^」]*」が、[^。]*で閉店します。館の公式のお知らせで発表されました。?$", "", w)  # 1/1 店の名前・日付・「館の公式で発表」がどの店にも同じに並んでいた → 「3階にある服の店」だけ残す
+    w = re.sub(rf"^{re.escape(name)}(?:の(?=\d+階にある)|にある、?)", "", w)
+    if w.rstrip("。") == "専門店": return ""  # 何の店か分からない言葉は出さない
     return re.sub(rf"^[^。、]{{0,20}}?{re.escape(name)}の(?=[^。]*。?$)", "", w).rstrip("。")
+
+
+def _ido(x): return "館内で移転" in (x.get("pt") or "") or "階へ移動" in x["n"]
 
 
 def _d(x): return datetime.date.fromisoformat(x["d"])
@@ -81,17 +98,19 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
         t = open(src, encoding="utf-8").read()
         if '<nav class="sp-bc"' not in t or '<div class="kfol">' not in t: continue
         up = sorted((x for x in r if _d(x) >= today), key=lambda x: (x["d"], x["n"]))
-        ido = [x for x in up if x["k"] == "close" and "館内で移転" in (x.get("pt") or "")]  # 館の中で場所が変わるだけの店は「閉まる店」の数に入れない
+        ido = [x for x in up if x["k"] == "close" and _ido(x)]  # 館の中で場所が変わるだけの店は「閉まる店」の数に入れない
         cl = [x for x in up if x["k"] == "close" and x not in ido]; op = [x for x in up if x["k"] != "close"]
         dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
         nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
-        ad = re.sub(r"（[^（）]*）$", "", next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), r[0].get("pl") or ""))
+        pls = [x.get("pl") or "" for x in r]
+        ad = (k[4] if len(k) > 4 else "") or next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), "") or next((p for p in pls if re.search(r"市.*\d+-\d|[町山]\d", p)), "") or next((p for p in pls if name in p), pls[0])
+        ad = m.group(1) + " " + name if (m := re.fullmatch(re.escape(name) + r"（([^（）]*\d[^（）]*)）", ad)) else re.sub(r"（[^（）]*）$", "", ad)  # 1/1 「越谷市」だけ・館の名前だけになる館があった
         ad = ad[:ad.find(name) + len(name)] if name in ad else ad  # 12/30 「天王寺ミオ BOX cafe&space 天王寺ミオ店」のように、中の店の名前まで場所に出ていた
 
         def li(x):
             s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
-            v = ("館内で移転" if "館内で移転" in (x.get("pt") or "") else "閉店") if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
+            v = ("館内で移転" if _ido(x) else "閉店") if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
             bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name) or s.get("atsukai", ""), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
             nm = x.get("n0") or x["n"]
             u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
