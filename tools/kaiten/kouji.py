@@ -230,12 +230,14 @@ def pages(today, spd, esc, base, icons, machi_nums):
             cl, op, dn = (any(f(y) for y, _ in ck) for f in (lambda y: y["k"] == "close", lambda y: y["k"] != "close" and _d(y["d"]) >= today, lambda y: _d(y["d"]) < today))
             hd = "・".join(w for w, f in (("開く店", op), ("閉まる店", cl), ("最近開いた店", dn)) if f)
             ix = next((i for i, v in enumerate(secs) if "<h2>よくある質問</h2>" in v), len(secs))
-            secs.insert(ix, _sec(f"{re.sub(r'^.+市(?=.+区$)', '', km)}で{hd}", '<div class="drel">' + "".join(li2(y, sl) for y, sl in ck) + "</div>"
-                                 + '<p class="sp-more"><a href="https://www.threads.com/@fudousan_ai_si" target="_blank" rel="noopener" data-k="あの工事｜Threads">街の工事と開店は、毎日 Threads に出しています →</a></p>'))
-        secs.append(f'<p class="sp-chk">{'広さ・時間・駐車場は、建てる会社が兵庫県に出した計画の書類の予定です。変わることがあります。' if x.get('shi') else chui}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
+            secs.insert(ix, _sec(f"{re.sub(r'^.+市(?=.+区$)', '', km)}で{hd}", '<div class="drel">' + "".join(li2(y, sl) for y, sl in ck) + "</div>"))
+        _ch = "広さ・時間・駐車場は、建てる会社が県に出した計画の書類の予定です。変わることがあります。" if x.get("shi") else chui
+        secs.append(f'<p class="sp-chk">{_ch}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
         q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
         btn = (   # 12/31 黒い大きいボタンは「いくらで売れる」1つに。書類は表の「元の書類」から
-               f'<a class="s" href="{q}" target="_blank" rel="noopener" data-k="あの工事｜地図">この辺りの地図</a>')
+               f'<a class="s" href="{q}" target="_blank" rel="noopener" data-k="あの工事｜地図">この辺りの地図</a>'
+               # 1/2 着いた65人の半分が途中まで読むのに、次に押す物がほとんど無かった（下の方の1行は0回）→ 続きを毎日見られる所を上のボタンに
+               f'<a class="s" style="order:9;flex:1 1 100%;grid-column:1/-1" href="https://www.threads.com/@fudousan_ai_si" target="_blank" rel="noopener" data-k="あの工事｜Threads">街の工事と開店を毎日 Threads で見る ↗</a>')
         url = f"{base}kaiten/kouji-{x['id']}"
         ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q_, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q_, a_ in qa]},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
