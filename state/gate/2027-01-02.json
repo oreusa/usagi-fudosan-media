@@ -1,0 +1,170 @@
+{
+ "date": "2027-01-02",
+ "bad": 12,
+ "slots": {
+  "n1": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪急京都線の京都府内12駅で、西院が桂を抜いて3位になりました。",
+   "bad": [],
+   "warn": [],
+   "digest": "19e57b851b44bcbe",
+   "x": false,
+   "th": true
+  },
+  "x07": {
+   "ok": true,
+   "time": "07:00",
+   "head": "阪急京都線の京都府内12駅、西院が桂を抜いて3位（2025年 通年平均の乗り降り）",
+   "bad": [],
+   "warn": [],
+   "digest": "3474143631394d3f",
+   "x": true,
+   "th": false
+  },
+  "S1": {
+   "ok": false,
+   "time": "08:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n2": {
+   "ok": false,
+   "time": "09:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x09": {
+   "ok": false,
+   "time": "09:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "x0930": {
+   "ok": false,
+   "time": "09:30",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n3": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x12": {
+   "ok": false,
+   "time": "12:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n8": {
+   "ok": false,
+   "time": "13:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n5": {
+   "ok": false,
+   "time": "15:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "n6": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x18": {
+   "ok": false,
+   "time": "18:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  },
+  "n7": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": false,
+   "th": true
+  },
+  "x21": {
+   "ok": false,
+   "time": "21:00",
+   "head": "",
+   "bad": [
+    "下書きが無い（抜け）"
+   ],
+   "warn": [],
+   "digest": "",
+   "x": true,
+   "th": false
+  }
+ }
+}
