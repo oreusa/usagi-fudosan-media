@@ -65,7 +65,7 @@ def layer(fn, band=None):
 def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」・下に小さく場所
     v = C.get('ty', 0)  # 題を上へ（空の広いカットで始める時）
     def fn(d):
-        for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * 150), c, font=F(118), fill=WHITE)
+        for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * (150 if len(C['pref']) < 4 else 126)), c, font=F(118), fill=WHITE)
         x = line(d, 345, 570 + v, str(n), F(190, 250), 14); d.text((x + 6, 628 + v), '秒', font=F(124), fill=WHITE)
         line(d, 600, 806 + v, 'の旅', F(118), 16)
         fitc(d, 1100 + v + C.get('py', 0), C['place'][0], 62, 12, 400)
