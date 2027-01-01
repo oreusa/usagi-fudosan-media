@@ -110,6 +110,7 @@ EMO = re.compile('[\U0001F000-\U0001FAFF☀-➿️⛩]+')
 ODE_NAV = lambda cur: [dict(n, **({'cur': 1} if n['href'] == cur else {})) for n in [
     {'t': '開催中', 'ic': 'now', 'href': '/odekake'}, {'t': '今週末', 'ic': 'we', 'href': '/odekake?w=we'},
     {'t': 'いまから', 'ic': 'map', 'href': '/ima'}, {'t': '泊まり', 'ic': 'inn', 'href': '/tomari'}]]
+KI = lambda rows: rows  # 季節が終わった行き先を外す（build.py が thema.menu を入れる）
 THEMA = []  # 季節の行事ごとのまとめ（build.py が入れる）
 ALSO = [['関西のおでかけ・イベント', '/odekake'], ['関西のイルミネーション', '/illumination'], ['関西の紅葉', '/koyo'],
         ['いまから行けるおでかけ', '/ima'], ['泊まりで行くおでかけ', '/tomari'], ['関西の初詣', '/hatsumode'], ['年末年始のごみ・役所', '/nenmatsu'], ['初売り・福袋2027', '/hatsuuri']]
@@ -145,7 +146,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     def ode(name, url, title, desc, page, its, cur):
         c = copy.deepcopy(cfg); c['desc'] = desc; c['nav'] = ODE_NAV(cur)
         c['menu']['items'] = [[t, u] + ([1] if u == cur else []) for t, u, *_ in c['menu']['items']]
-        page.setdefault('also', [a for a in ALSO if a[1] != cur])
+        page.setdefault('also', [a for a in ALSO if a[1] != cur]); page['also'] = KI(page['also'])
         URL[name] = url
         write(name, title, c, {'items': its, 'icons': icons, 'page': page}, js='list')
 
@@ -205,8 +206,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         for nm_, url_, ti_, de_, pg_, its_ in _nm['present'](os.environ.get('AKARI_DATA') and os.path.join(os.environ['AKARI_DATA'], 'present.json'), '関西', 'TOWN NOTE'):
             c = copy.deepcopy(cfg); c['desc'] = de_
             c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': 'プレゼント', 'ic': 'gift', 'href': '/present', 'cur': 1}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri'}]
-            c['menu'] = {'k': 'Shopping', 'items': [['クリスマスプレゼント', '/present', 1]]}
-            pg_.setdefault('also', [['クリスマスケーキ予約の締切', '/cake'], ['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['日用品の値段くらべ', '/okaimono']])
+            c['menu'] = {'k': 'Shopping', 'items': [[pg_['h1'], '/present', 1]]}
+            pg_['also'] = KI([['クリスマスケーキ予約の締切', '/cake'], ['クリスマスの催し', '/christmas'], ['初売り・福袋2027', '/hatsuuri'], ['バレンタインの催し', '/valentine'], ['日用品の値段くらべ', '/okaimono'], ['お得な物', '/otoku']])
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
             # 12/6 ryouhou ×「present が関西に無い」：サイトマップに足す（関東と同じ）
@@ -230,7 +231,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             c = copy.deepcopy(cfg); c['desc'] = de_
             c['nav'] = [{'t': 'おかいもの', 'ic': 'yen', 'href': '/okaimono'}, {'t': '初売り', 'ic': 'now', 'href': '/hatsuuri', 'cur': 1}, {'t': '年末年始', 'ic': 'we', 'href': '/nenmatsu'}]
             c['menu'] = {'k': 'Shopping', 'items': [['初売り・福袋', '/hatsuuri', 1]]}
-            pg_.setdefault('also', [['年末年始のごみ・役所', '/nenmatsu'], ['関西の初詣', '/hatsumode'], ['日用品の値段くらべ', '/okaimono'], ['お得な物', '/otoku']])
+            pg_.setdefault('also', [['年末年始のごみ・役所', '/nenmatsu'], ['関西の初詣', '/hatsumode'], ['日用品の値段くらべ', '/okaimono'], ['お得な物', '/otoku']]); pg_['also'] = KI(pg_['also'])
             URL[nm_] = url_
             write(nm_, ti_, c, {'items': its_, 'icons': icons, 'page': pg_}, js='list')
         else:

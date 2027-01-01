@@ -118,7 +118,7 @@ def POP(t):
 MENUS = {
     'Odekake': [['関西おでかけ', '/odekake'], ['イルミネーション', '/illumination'], ['紅葉', '/koyo'], ['いまから行ける', '/ima'], ['泊まり', '/tomari'], ['初詣', '/hatsumode'], ['クリスマス', '/christmas'], ['ケーキ予約の締切', '/cake'], ['除夜の鐘・年越し', '/toshikoshi'], ['節分・豆まき', '/setsubun'], ['十日えびす', '/ebisu'], ['どんど焼き', '/tondo'], ['出初式', '/dezome'], ['梅まつり', '/ume'], ['いちご狩り', '/ichigo'], ['ひなまつり', '/hina'], ['展覧会', '/tenrankai'], ['スケート・雪あそび', '/yuki'], ['バレンタイン', '/valentine'], ['冬の特別公開', '/tokubetsu']],
     'Home & Land': [['家と土地の相場', '/fudosan-list'], ['地価ランキング', '/chika-kansai'], ['まちランキング', '/ranking'], ['家を売る前に', '/uru'], ['いくらで売れる？', '/ikura'], ['実家・空き家', '/jikka/'], ['解体の費用と補助金', '/kaitai'], ['年末年始のごみ・役所', '/nenmatsu']],
-    'Shopping': [['日用品の値段くらべ', '/okaimono'], ['本当に安い？', '/nesage'], ['お得な物', '/otoku'], ['ふるさと納税', '/furusato'], ['初売り・福袋', '/hatsuuri']],
+    'Shopping': [['日用品の値段くらべ', '/okaimono'], ['本当に安い？', '/nesage'], ['お得な物', '/otoku'], ['ふるさと納税', '/furusato'], ['プレゼント', '/present'], ['初売り・福袋', '/hatsuuri']],
     'New Shops': [['関西の開店・閉店', '/kaiten'], ['あの工事、何ができる？', '/kaiten/kouji']],
 }
 # 12/25 季節の行事のページは、その季節の間だけ MENU に出す（決まりは tools/shin/thema.py の KISETSU）。ページの下の HTML の一覧には全部残す
@@ -412,6 +412,7 @@ def odekake():
     _sp = _iu.spec_from_file_location('lists', os.path.join(R, 'tools/shin/lists.py')); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
     global LISTS; LISTS = _m
     # 12/25 季節の行事ごとのまとめ（節分・十日えびす・梅・いちご・ひなまつり）
+    LISTS.KI = lambda rows: TM.menu(rows, KYO)
     LISTS.THEMA = TM.pages('関西', 'TOWN NOTE', items, _MORET, KYO)
     _m.build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP)
 

@@ -272,6 +272,10 @@ def lead(seg, h1, pf, rows, an="", GH_=None):
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
+    if seg in ("toshikoshi", "hatsumode") and kyou() >= SUE[seg]:
+        w_ = "年越しの催し" if seg == "toshikoshi" else "初詣の時期"
+        hi = f"（{i_}）" if seg == "toshikoshi" and i_ and "例年" not in i_ and len(i_) <= 24 else ""
+        return f"{h1}{f'（{pf}）' if pf else ''}の、{'2026年から2027年への' if seg == 'toshikoshi' else '2027年の'}{w_}は終わりました{hi}。下は今回の案内の記録です。次の時間は、年の終わりごろに公式の案内で出ます。"
     if seg == "hatsuuri" and kyou() >= HATSU_SUE:
         hi = f"（{i_.replace('から営業', 'から')}）" if re.match(r"1/\d", i_) and "休" not in i_ else ""
         return f"{h1}{f'（{pf}）' if pf else ''}の2027年の{'お正月の営業の案内' if GH_ else '年始の営業の案内' if NEN else '初売り'}は終わりました{hi}。次の年始の予定は、年の終わりごろに公式の案内で出ます。"
@@ -307,6 +311,8 @@ def kyou():
 
 
 HATSU_SUE = "2027-01-08"  # 1/1 初売りは1/7でどの店も終わり。この日から1件ページ約1,280枚が「いつ？」でなく「終わりました」に自分で変わる（nenmatsu.py の HATSU_SUE と同じ日）
+
+SUE = {"toshikoshi": "2027-01-01", "hatsumode": "2027-01-20"}  # この日から1文目で「終わりました」（nenmatsu.py の SUE と同じ日）
 
 
 def cal(seg, h1, pf, rows, url, path):
