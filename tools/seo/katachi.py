@@ -256,7 +256,7 @@ def gyou(k, v):
     return "<br>".join(E(t.rstrip("。")) for t in x) if len(x) > 1 else E(v)
 
 
-def lead(seg, h1, pf, rows, an=""):
+def lead(seg, h1, pf, rows, an="", GH_=None):
     """表の言い写しにしない：短く切った値だけを、読める順に。同じ中身は2回言わない"""
     d = dict(rows)
     def sh(v):
@@ -272,6 +272,9 @@ def lead(seg, h1, pf, rows, an=""):
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
+    if seg == "hatsuuri" and kyou() >= HATSU_SUE:
+        hi = f"（{i_.replace('から営業', 'から')}）" if re.match(r"1/\d", i_) and "休" not in i_ else ""
+        return f"{h1}{f'（{pf}）' if pf else ''}の2027年の{'お正月の営業の案内' if GH_ else '年始の営業の案内' if NEN else '初売り'}は終わりました{hi}。次の年始の予定は、年の終わりごろに公式の案内で出ます。"
     if seg == "hatsuuri":
         if j_ and not re.search(r"\d[:：]\d\d|\d時", j_): j_ = ""  # 「時間は〜1/4「超！初売り」」
         if re.match(r"1/\d|元日", i_):  # 12/26 「〇〇店は、大阪府の初売り・福袋です。日にちは…」→ 探している人への答えを1文で
@@ -298,6 +301,14 @@ def lead(seg, h1, pf, rows, an=""):
     return re.sub(r"。+", "。", s)
 
 
+def kyou():
+    import datetime as dt
+    return (dt.datetime.utcnow() + dt.timedelta(hours=9)).date().isoformat()
+
+
+HATSU_SUE = "2027-01-08"  # 1/1 初売りは1/7でどの店も終わり。この日から1件ページ約1,280枚が「いつ？」でなく「終わりました」に自分で変わる（nenmatsu.py の HATSU_SUE と同じ日）
+
+
 def cal(seg, h1, pf, rows, url, path):
     d = dict(rows)
     if seg == "christmas":
@@ -315,6 +326,7 @@ def cal(seg, h1, pf, rows, url, path):
         y, m, dd = x[0]; a = f"{y or 2027}{m:02d}{dd:02d}"; _w = "年始の営業" if NEN or EIGYO.search(d.get("福袋", "")) else "初売り"; lbl = f"{m}/{dd}の{_w}をカレンダーに入れる"; t = f"{_w}：{h1}"
     else: return ""
     import datetime as dt
+    if a < kyou().replace("-", ""): return ""  # 1/1 過ぎた日の「カレンダーに入れる」は出さない
     b = (dt.date(int(a[:4]), int(a[4:6]), int(a[6:])) + dt.timedelta(days=1)).strftime("%Y%m%d")
     det = (f"公式ページ：{url}\n" if url else "") + (f"{SITE}：{HOST}{path}" if HOST else SITE)
     q = up.urlencode({"action": "TEMPLATE", "text": t, "dates": f"{a}/{b}", "ctz": "Asia/Tokyo", "location": f"{h1} {pf}".strip(), "details": det}, quote_via=up.quote)
@@ -326,7 +338,7 @@ def faq(seg, h1, rows):
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
     if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if NEN or EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
-    if known(d.get("福袋")): qa.append(("福袋はある？", d["福袋"]))
+    if known(d.get("福袋")) and not (seg == "hatsuuri" and kyou() >= HATSU_SUE): qa.append(("福袋はある？", d["福袋"]))
     if known(d.get("予約")): qa.append(("予約はいる？", d["予約"]))
     if known(d.get("最寄り駅")): qa.append(("最寄り駅は？", d["最寄り駅"]))
     if known(d.get("駐車場")): qa.append(("駐車場はある？", d["駐車場"]))
@@ -383,7 +395,7 @@ def fix(frag, seg, h1, pf, path):
         big += "<!--/kt-->"
     else:
         big = '<!--kt--><div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v) if known(v) else NA}</b></div>' for k, v in rows) + "</div><!--/kt-->"
-    ld = GH[1] if GH else lead(seg, h1, pf, rows, rv.get("案内", "")) if seg in PLACE else ""
+    ld = GH[1] if GH and kyou() < HATSU_SUE else lead(seg, h1, pf, rows, rv.get("案内", ""), GH) if seg in PLACE else ""
     ca = cal(seg, h1, pf, rows, url, path) if seg in PLACE and not GH else ""
     inner = re.sub(r'<!--kt-->.*?<!--/kt-->', '<div class="big"></div>', inner, count=1, flags=re.S)
     inner2 = BIG.sub(lambda _: big, inner, count=1)

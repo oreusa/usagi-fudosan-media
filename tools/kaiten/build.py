@@ -1041,7 +1041,7 @@ def quick_next(x, near):
     _c = _plc(x)[1]
     return (f'<section class="sp-nx" data-city="{E(_c)}"><h2>{E(hd)}</h2><ul>{li}</ul>'
             f'<a class="al" href="/kaiten?w=soon&amp;p={urllib.parse.quote(x["p"])}" data-k="1店｜すぐ下 府県の一覧">{E(x["p"])}のこれから開くお店をぜんぶ見る（{n}件） →</a>'
-            + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 10) else "")
+            + ('<a class="al" href="/hatsuuri" data-k="1店｜すぐ下 初売り">年末年始：関西の初売り・福袋2027 →</a>' if TODAY <= datetime.date(2027, 1, 7) else "")
             + '</section>')  # 12/11 machi.js（わたしの街 tn_machi）は本番の新しい土台で動いておらず、12/6 からある わたしの街（sora.js・tn_mine）と重なっていた → 外した
 
 def store_page(x, shell, near):
