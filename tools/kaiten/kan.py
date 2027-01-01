@@ -60,15 +60,16 @@ def _d(x): return datetime.date.fromisoformat(x["d"])
 
 
 def rows_of(k, items, today):
-    """その館の、これから動く店と、この45日に動いた店"""
-    return [x for x in items if re.search(k[2], (x.get("pl") or "") + " " + x["n"]) and (_d(x) - today).days >= -45]
+    """その館の、これから動く店と、この45日に動いた店と、120日までに開いた店（期間限定と閉まった店は45日まで。1店のページが120日で終わるのに合わせる）"""
+    return [x for x in items if re.search(k[2], (x.get("pl") or "") + " " + x["n"]) and (_d(x) - today).days >= (-120 if x["k"] == "open" else -45)]
 
 
 def kans(items, today):
     out = []
     for k in KAN:
         r = rows_of(k, items, today)
-        if sum(1 for x in r if _d(x) >= today) >= 2 and len(r) >= 3: out.append((k, r))  # 12/27 4店→3店：1店の45日が過ぎただけで、出ていたページが急に消えた
+        kore = sum(1 for x in r if _d(x) >= today); chika = sum(1 for x in r if (_d(x) - today).days >= -45)
+        if chika >= 3 or (kore and len(r) >= 10): out.append((k, r))  # 12/27 4店→3店：1店の45日が過ぎただけで、出ていたページが急に消えた
     return out
 
 
@@ -101,7 +102,8 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
         ido = [x for x in up if x["k"] == "close" and _ido(x)]  # 館の中で場所が変わるだけの店は「閉まる店」の数に入れない
         cl = [x for x in up if x["k"] == "close" and x not in ido]; op = [x for x in up if x["k"] != "close"]
         dn = sorted((x for x in r if _d(x) < today), key=lambda x: x["d"], reverse=True)
-        nx = next((x for x in up if not x.get("fuzzy")), up[0]); nd = _d(nx)
+        nx = next((x for x in up if not x.get("fuzzy")), (up or dn)[0]); nd = _d(nx)  # 1/1 これから動く店が0になっても、45日は「動いた店」のまとめとして残す（検索に載った後に消えない）
+        da = [x for x in dn if (today - _d(x)).days <= 45]; dc = sum(1 for x in da if x["k"] == "close" and not _ido(x)); di = sum(1 for x in da if _ido(x)); do = len(da) - dc - di
         pls = [x.get("pl") or "" for x in r]
         ad = (k[4] if len(k) > 4 else "") or next((x["pl"] for x in r if re.search(r"\d", x.get("pl") or "") and x.get("n0")), "") or next((p for p in pls if re.search(r"市.*\d+-\d|[町山]\d", p)), "") or next((p for p in pls if name in p), pls[0])
         ad = m.group(1) + " " + name if (m := re.fullmatch(re.escape(name) + r"（([^（）]*\d[^（）]*)）", ad)) else re.sub(r"（[^（）]*）$", "", ad)  # 1/1 「越谷市」だけ・館の名前だけになる館があった
@@ -123,7 +125,9 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
                + "".join(f'<p class="sp-more"><a href="{esc(u)}" target="_blank" rel="nofollow noopener sponsored" data-k="館のまとめ｜通販 楽天（閉店）">{esc(b)} →</a></p>' for b, u in kau) + "</section>") if kau else ""
         sale = [x for x in cl if shosai(x["n"], x["d"], x).get("sale")]
         lead = f"{name}で、これから" + "、".join(([f"{len(cl)}店が閉まり"] if cl else []) + ([f"{len(op)}店が開き"] if op else [])) + "ます。" + (f"閉店セールをしている店は{len(sale)}店。" if sale else "") + "館の公式のお知らせを1件ずつ見て、日付と階を書いています。"
-        ver = "閉店" if nx["k"] == "close" else "オープン"
+        if not up: lead = f"{name}で、この45日に" + "、".join(([f"{dc}店が閉まり"] if dc else []) + ([f"{do}店が開き"] if do else []) + ([f"{di}店が館の中で移り"] if di else [])) + "ました。これから開く店・閉まる店は、いま発表されている物がありません。"
+        ver = ("閉店" if nx["k"] == "close" else "オープン") + ("" if up else "しました")
+        if _ido(nx): ver = "館内で移転" + ("" if up else "しました")
         when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
         dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}{"" if cl[0]["d"] == cl[-1]["d"] else f"〜{_d(cl[-1]).month}/{_d(cl[-1]).day}"}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
              way_of(r, shosai, esc) + \
@@ -137,11 +141,12 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
                 + sec(f"{name}でこれから閉まる店", "店の名前を押すと、閉店後の問い合わせ先など、くわしいページが開きます。", cl + ido)
                 + kau
                 + sec(f"{name}でこれから開く店", "期間限定の店と、館の中で移る店も入れています。", op)
-                + sec("この45日に開いた店・閉まった店", "新しい順です。", dn))
+                + sec("この45日に開いた店・閉まった店", "新しい順です。", [x for x in dn if (today - _d(x)).days <= 45])
+                + sec(f"その前に{name}にできた新しい店", "開いてから4か月までの店です。", [x for x in dn if (today - _d(x)).days > 45]))
         a = t.index('<nav class="sp-bc"'); b = t.index('<div class="kfol">')
         t = t[:a] + body + t[b:]
-        yr = sorted({_d(x).year for x in up}); title = f"{name}の閉店・開店 {yr[-1]}｜これから閉まる{len(cl)}店" + (f"・開く{len(op)}店" if op else "") + "の日付と階" if cl else f"{name}の新しいお店 {yr[-1]}｜これから開く{len(op)}店"
-        names = "・".join((x.get("n0") or x["n"]) for x in (cl or op)[:4])
+        yr = sorted({_d(x).year for x in up}); title = f"{name}の閉店・開店 {yr[-1]}｜これから閉まる{len(cl)}店" + (f"・開く{len(op)}店" if op else "") + "の日付と階" if cl else f"{name}の新しいお店 {yr[-1]}｜これから開く{len(op)}店" if op else f"{name}の閉店・開店 {today.year}｜この45日に動いた{len(da)}店の日付と階"
+        names = "・".join((x.get("n0") or x["n"]) for x in (cl or op or da)[:4])
         desc = f"{lead}{names}ほか。{today.month}/{today.day}に確かめました。"
         url = f"{base}kaiten/kan-{k[1]}"; old = re.search(r'<link rel="canonical" href="([^"]+)"', t); old = old.group(1) if old else ""
         t = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", t, count=1, flags=re.S)
