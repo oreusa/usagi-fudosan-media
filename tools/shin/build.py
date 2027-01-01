@@ -415,6 +415,7 @@ def odekake():
     LISTS.KI = lambda rows: TM.menu(rows, KYO)
     LISTS.THEMA = TM.pages('関西', 'TOWN NOTE', items, _MORET, KYO)
     _m.build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP)
+    print('終わった行事のまとめ', TM.owatta(os.path.join(L, 'shin'), KYO, {x[0] for x in LISTS.THEMA}))
 
 odekake()
 if os.path.exists(os.path.join(L, 'shin/ie.js')):

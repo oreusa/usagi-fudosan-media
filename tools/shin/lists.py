@@ -193,11 +193,11 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
                 if _add: open(_p, 'w', encoding='utf-8').write(_x.replace('</urlset>', _add + '</urlset>', 1))
         print('hatsumode 1件ページ', len(_dt0))
     n27 = sum(1 for r in rows if r[5] == '2027年')
-    ode('hatsumode', '/hatsumode', f'関西の初詣2027｜{HATSU_HI}の時間と交通規制（{len(hm)}か所）｜TOWN NOTE',
+    ode('hatsumode', '/hatsumode', f'関西の初詣2027{"（終わりました）" if TD >= "2027-01-20" else ""}｜{HATSU_HI}の時間と交通規制（{len(hm)}か所）｜TOWN NOTE',
         f'関西6府県の初詣{len(hm)}か所の、大晦日と三が日の参拝時間・交通規制・駐車場を、各神社の公式ページからまとめました。',
         {'h1': '関西の初詣', 'sub': f'2027年・{HATSU_HI}・{len(hm)}か所', 'dl': f'2027年の案内が出た所 <b>{n27}</b>か所',
          'K': {'yo': ['夜通し参れる', '#4B4FC4'], 'car': ['車で行ける', '#1D7A46'], 'den': ['電車・バスで', '#1B5E8C'], 'hatsu': ['初詣', '#A23B3B', 1]}, 'cnt': 'か所', 'unit': '初詣',
-         'note': '時間と交通規制は、各神社の公式ページの案内です。2027年の案内がまだの所は、昨年・例年の案内を載せ、出たら書き換えます。出かける前に公式で確かめてください。' + runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['shuya'](os.path.join(R, 'tools/hatsumode/shuya.tsv'))}, hm, '/hatsumode')
+         'note': ('2027年の三が日は終わりました。下の一覧は、その時の時間と交通規制の記録です。' if TD >= '2027-01-20' else '時間と交通規制は、各神社の公式ページの案内です。2027年の案内がまだの所は、昨年・例年の案内を載せ、出たら書き換えます。出かける前に公式で確かめてください。' + runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['shuya'](os.path.join(R, 'tools/hatsumode/shuya.tsv')))}, hm, '/hatsumode')
 
     # ---------- 11/27 年末年始の2枚：/hatsuuri（おかいもの）・/nenmatsu（おでかけ）。中身は tools/shin/nenmatsu.py（関東と同じ） ----------
     _nm = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))
