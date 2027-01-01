@@ -1,20 +1,16 @@
-# 2027-01-01 21:17 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/hatsuuri https://kansai.townnote.app/jikka https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/hatsuuri
+# 2027-01-02 04:35 gemini-me https://kansai.townnote.app/ https://kansai.townnote.app/kaiten https://kansai.townnote.app/odekake https://kansai.townnote.app/hatsumode https://kansai.townnote.app/fudosan-list https://kanto.townnote.app/ https://kanto.townnote.app/kaiten https://kanto.townnote.app/odekake https://kanto.townnote.app/hatsumode
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/：Gemini が答えない
 ？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/kaiten：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/kaiten y1500｜ニッカ明石店｜説明文が「塗替えニッカ」を1月」で途切れている｜末尾まで文章を表示する（または適切な文末にする）
 ？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/odekake：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/hatsuuri：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
-？ 目（関西）https://kansai.townnote.app/jikka：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/hatsumode：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
+？ 目（関西）https://kansai.townnote.app/fudosan-list：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/kaiten：Gemini が答えない
 ？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/odekake：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/hatsuuri：Gemini が答えない
-？ 目（関東）https://kanto.townnote.app/hatsuuri：Gemini が答えない
-？ 目：Gemini のエラー 30回（429 503 TimeoutError）・21分
+？ 目：Gemini のエラー 40回（429）・23分
