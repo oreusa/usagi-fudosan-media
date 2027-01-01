@@ -124,7 +124,7 @@ MENUS = {
 # 12/25 季節の行事のページは、その季節の間だけ MENU に出す（決まりは tools/shin/thema.py の KISETSU）。ページの下の HTML の一覧には全部残す
 import thema as TM
 MENUS_ALL = dict(MENUS)
-MENUS['Odekake'] = TM.menu(MENUS['Odekake'], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
+for _m in ('Odekake', 'Shopping'): MENUS[_m] = TM.menu(MENUS[_m], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
 
 def _nv_k3(data):
     """12/19 owner「月に任せる」→ 第3案の 8：表紙の section.ix.nv を「INDEX／ページ一覧」の分野ごとのガラスの札4つ（写真44px＋分野名＋›・下に丸いボタン）。
