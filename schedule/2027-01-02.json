@@ -1,0 +1,35 @@
+[
+ {
+  "date": "2027-01-02",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪急京都線の京都府内12駅で、西院が桂を抜いて3位になりました。\n関西まちランキング No.96｜阪急京都線 京都府内12駅🚃\n1位 烏丸 8万522人、2位 京都河原町 7万1,257人、3位 西院 3万9,309人。\n2024年は桂が806人多く、2025年は西院が552人上回りました。\n人数は2025年の通年平均の乗り降りです（阪急電鉄の公表）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は近鉄奈良線。",
+  "threads_thread": [
+   "出典：阪急電鉄「駅別乗降人員」2025年 通年平均（2024年は同じページの年別の表）\nhttps://www.hankyu.co.jp/station/passenger/",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-0102a#r96"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "京都",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r96.jpg",
+  "image_alt": "阪急京都線の京都府内12駅で、西院が桂を抜いて3位になりました。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪急京都線の京都府内12駅、西院が桂を抜いて3位（2025年 通年平均の乗り降り）\n1位 烏丸 8万522人、2位 京都河原町 7万1,257人、3位 西院 3万9,309人\n#阪急京都線 #西院",
+  "x_thread": [
+   "阪急電鉄のお知らせです（駅別乗降人員 2025年）\nhttps://www.hankyu.co.jp/station/passenger/\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-0102a#r96"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-0102-x07.jpg",
+  "image_alt": "阪急京都線の京都府内12駅、西院が桂を抜いて3位（2025年 通年平均の乗り降り）",
+  "booked": false
+ }
+]
