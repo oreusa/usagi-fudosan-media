@@ -31,11 +31,16 @@ SAKUHIN = [(re.compile(kotoba), namae, shurui) for kotoba, namae, shurui in (
 # （題に入る言葉, リンクの文, さがす言葉）。会場の品と同じ物とは書かない
 TABEMONO = [(re.compile(kotoba), bun, sagasu) for kotoba, bun, sagasu in (
     ("駅弁", "冷凍の駅弁を取り寄せる", "駅弁 冷凍"),
-    ("ショコラ(?!を作)|チョコレートパラダイス|バレンタインチョコ|チョコフェス", "バレンタインのチョコを取り寄せる", "バレンタイン チョコレート"),
+    ("ショコラ(?!を作)|チョコレートパラダイス|バレンタインチョコ|チョコフェス|本店 バレンタイン|バレンタイン合同催事", "バレンタインのチョコを取り寄せる", "バレンタイン チョコレート"),
     ("鍋(?:フェス|グランプリ|祭)", "ご当地の鍋セットを取り寄せる", "ご当地 鍋セット"),
 )]
 TSUKURU = re.compile("作ろう|づくり|作り|教室")
 MIDASHI = {"漫画": "行く前に読む", "絵本": "行く前に読む"}
+
+
+def ichiran_link(kotoba, bun):
+    """一覧のページの「あわせて見る」に置く1行（広告リンク。list.js が別の窓で開く）"""
+    return [bun, RAKU + urllib.parse.quote("https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(kotoba, safe="") + "/", safe="")]
 
 
 def dan(title):
