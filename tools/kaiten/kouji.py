@@ -132,6 +132,32 @@ def _chikaku(k, today, spd):
     return [(x, sl) for _, _, x, sl in sorted(out, key=lambda v: v[:2])[:4]]
 
 
+def _tochi_meyasu(x, eki):
+    """1/1 いちばん近い駅の近くの、家が建つ土地の値段（国の地価公示の1か所をそのまま・大阪と兵庫だけ）。
+    57人が来て31人が半分まで読むのに「いくらで売れる」は0＝聞く前に見える答えが無かった。
+    同じ市で、駅から1.5km以内の物だけ。工事の場所が駅から2kmより遠い時は出さない"""
+    global _CHIKA
+    if _CHIKA is None:
+        try: _CHIKA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../uru_guide/eki_chika.json"), encoding="utf-8"))
+        except OSError: _CHIKA = {}
+    m = re.search(r"約([\d,.]+)(km|m)", eki)
+    if m and float(m[1].replace(",", "")) * (1000 if m[2] == "km" else 1) > 2000: return ""
+    shi = re.sub(r"^.+郡", "", x["city"]); machi = re.sub(r"[\d０-９一二三四五六七八九十]+丁目.*$|[\d０-９].*$", "", x.get("machi") or "")
+    c = []
+    for k, v in _CHIKA.items():
+        ken, n = k.split("|", 1); n = re.sub(r"駅$", "", n)
+        if not ken.startswith(x["p"]) or not re.search(r"(?<![一-龥ァ-ヴー])" + re.escape(n) + r" ?駅", eki): continue
+        c += [(machi not in q["jusho"] if machi else True, q["m"], n, q, ken) for q in v if q["yo"] == "住宅" and q["m"] <= 1500 and shi in q["jusho"]]
+    if not c: return ""
+    _, mm, n, q, ken = min(c, key=lambda t: t[:2])
+    ad = q["jusho"].replace(ken, "", 1).replace(x["city"], "", 1); ad = re.split(r"字|[\d０-９一二三四五六七八九十]+(?:丁目|番)|[\d０-９]", ad)[0].strip()
+    man = f"{q['en'] / 10000:g}"
+    return f"{n}駅の近く（{ad}・駅から{mm:,}m）の家が建つ土地は、1㎡{man}万円です。100㎡（約30坪）なら、約{round(q['en'] / 10000 * 100, -1 if q['en'] >= 100000 else 0):,.0f}万円の計算です（2026年1月1日の地価公示の1か所。売れる値段とはちがいます）。"
+
+
+_CHIKA = None
+
+
 def pages(today, spd, esc, base, icons, machi_nums):
     xs = live(today); made = []
     if not xs: return made
@@ -191,7 +217,8 @@ def pages(today, spd, esc, base, icons, machi_nums):
         if u:  # 12/30 いちばん人が来る形（山科のイオン 1本で25人）なのに、近くに家を持つ人の行き先が無かった
             # 12/31 よくある質問の後ろでは、半分の人が届く前に帰っていた → 「どんな店になる？」のすぐ後へ
             secs.insert(2 if x.get("kaiten") else 1, _sec(f"{re.sub(r'^(?:大阪|京都|神戸|堺|横浜|川崎|さいたま|千葉|相模原)市(?=.+区)', '', k)}の家と土地は、いまいくら？",
-                (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
+                (f'<p class="sp-pt">{esc(_ty)}</p>' if (_ty := _tochi_meyasu(x, str(x.get("eki") or ""))) else "")
+                + (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
                 + f'<p class="sp-chk">近くに家や土地がある方は、いまの値段を無料で聞けます。お名前は書かなくても大丈夫です。</p><p class="sp-more oki"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">いくらで売れるか、無料で聞く →</a></p>'
                 + f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">街の相場をくわしく見る →</a></p>'))
         km = k or x["city"]; ck = _chikaku(km, today, spd)
