@@ -300,6 +300,10 @@ for f in glob.glob("links/o/*.html"):
         if _sc: _t = re.sub(r'<p class="lead" data-ended="[^"]*">.*?</p>', f'<p class="lead" data-ended="{_m.group(1)}"><b>このページは前の案内です。</b>今の日程は <a href="/o/{_sc["id"]}">{e(_sc["name"])}</a> へ。</p>', _t, count=1, flags=re.S)
         _t = re.sub(r'(<span>日程</span><b>)[^<]*発表前[^<]*(</b>)', r'\1前の案内（今の日程は上のリンク）\2', _t) if _sc else _t
         if _sc: _t = re.sub(r'の\d{4}年の日程は発表前（[^）]*）。(時間は[^。"]*。)?', f'は前の案内です。今の日程は「{e(_sc["name"])}」のページへ。', _t)
+        if "の日程は発表前" in _t and not _sc:
+            _w = _HZW.get(_id) or "この回の開催の案内は、公式に出ていません。"
+            _t = re.sub(r'<p class="lead" data-ended="[^"]*">.*?</p>', f'<p class="lead" data-ended="{_m.group(1)}"><b>このページは前の案内です。</b>{_w.lstrip("→")}</p>', _t, count=1, flags=re.S)
+            _t = re.sub(r"20\d\d年の日程は発表前（昨年 ([^<]*?)）(?=[<。&\"])", r"前の回は \1", _t)
         _t2 = _fresh(_t)
         if _t2 != _t0: open(f, "w", encoding="utf-8").write(_t2)
         continue
@@ -317,6 +321,10 @@ for f in glob.glob("links/o/*.html"):
     _bn = (f'<p class="lead" data-ended="{TODAY}"><b>このおでかけは終わりました。</b>' + (f'（日程は {_span.group(1)}）' if _span else '') +
            (f'いま行けるおでかけは <a href="{_back.group(1)}">{_back.group(2)}</a> から。' if _back else 'いま行けるおでかけは <a href="/odekake">関西おでかけリスト</a> から。') + '</p>')
     if _sc: _bn = f'<p class="lead" data-ended="{TODAY}"><b>このページは前の案内です。</b>今の日程は <a href="/o/{_sc["id"]}">{e(_sc["name"])}</a> へ。</p>'
+    elif _span and "の日程は発表前" in _span.group(1):  # 1/1 日程が出ないまま時期が過ぎた催しに「終わりました（日程は 2026年の日程は発表前…）」と出ていた
+        _w = _HZW.get(_id) or "この回の開催の案内は、公式に出ていません。"
+        _bn = f'<p class="lead" data-ended="{TODAY}"><b>このページは前の案内です。</b>{_w.lstrip("→")}</p>'
+        _t = re.sub(r"20\d\d年の日程は発表前（昨年 ([^<]*?)）(?=[<。&\"])", r"前の回は \1", _t)
     _t = _t.replace('<div class="big">', _bn + '<div class="big">', 1)
     _t = re.sub(r'(<span>いまは</span><b[^>]*>)[^<]*(</b>)', r'\1終わりました\2', _t, count=1)
     _t = re.sub(r'<a class="g" href="[^"]*" target="_blank" rel="(?:nofollow )?noopener sponsored">[^<]*</a>', '', _t)  # 終わった催しの券の広告は外す
@@ -384,6 +392,9 @@ for sp in spots:
     _mt = re.search(r"〜\s*(\d+月(?:上旬|中旬|下旬|末))", sp["dline"] or "") if sp["st"] else None
     if _mt: when, stat = jd(sp["st"]) + "〜" + _mt.group(1), re.sub(r"・あと\d+日$", "", stat)
     lead = f"{nm}は、{'' if where.startswith(fu) else fu}{where}で" + (f"、{'・'.join(jd(d) for d in _ds)}の{len(_ds)}日だけ開かれます。" if 1 < len(_ds) <= 8 and _ds[0] == sp["st"] and _ds[-1] == sp["en"] else f"、{jd(sp['st'])}から{_mt.group(1)}まで開かれます。" if _mt else f"、{jd(sp['st'])}から{jd(sp['en'])}まで開かれます。" if sp["st"] and sp["en"] and sp["en"] != sp["st"] else (f"、{jd(sp['st'])}に開かれます。" if sp["st"] else "楽しめます。"))
+    # 1/1 まだ開いていない施設（琵琶湖文化館・スーパーブルー京都など）に「楽しめます」と書いていた
+    if not sp["st"] and re.search(r"(?:開館|開園|オープン|開業)\s*予定", sp["dline"] or ""):
+        lead = f"{nm}は、{(where if where.startswith(fu) else fu + where).split('の')[0]}にできます。{re.sub(r'\s+', '', sp['dline'])}で、まだ開いていません。"
     # 12/26 終わりの日が決まっていない灯り（通天閣・明石海峡大橋など）に「11月2日に開かれます」と1日だけの催しのように書いていた
     if sp["st"] and "開催中" in stat and sp["st"] < TODAY and sp["en"] in ("", None, sp["st"]) and len(_ds) < 2 and not _mt:
         lead = lead.replace(f"、{jd(sp['st'])}に開かれます。", f"、{jd(sp['st'])}から続いています。"); when = f"{jd(sp['st'])}から"
