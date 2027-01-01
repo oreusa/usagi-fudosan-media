@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "bad": 12,
+ "bad": 0,
  "slots": {
   "n1": {
    "ok": true,
@@ -23,146 +23,122 @@
    "th": false
   },
   "S1": {
-   "ok": false,
+   "ok": true,
    "time": "08:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "実家が姫路市なら、名義がだれになっているか、帰省のうちに見ておきたいです。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "fa2bcae822c074a8",
    "x": false,
    "th": true
   },
   "n2": {
-   "ok": false,
+   "ok": true,
    "time": "09:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "天王寺動物園で、きょう2日とあす3日も、年賀ポストカードを各日先着1,000名に配っています。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "1e2ef32e4954f25d",
    "x": false,
    "th": true
   },
   "x09": {
-   "ok": false,
+   "ok": true,
    "time": "09:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "天王寺・天王寺動物園は、きょう1/2とあす1/3も年賀ポストカードを各日先着1,000名に配布",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "dfd4c35f13e663d4",
    "x": true,
    "th": false
   },
   "x0930": {
-   "ok": false,
+   "ok": true,
    "time": "09:30",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "京都駅・ジェイアール京都伊勢丹は、きょう1/2（土）から新年の営業（2日・3日は10:00〜18:00）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "c0d7228445dcb892",
    "x": true,
    "th": false
   },
   "n3": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "地下鉄谷町線の喜連瓜破駅から直線で約860m、東住吉区住道矢田5丁目に、「ドン・キホーテ」ができる予定です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "7ddfd37e296431ec",
    "x": false,
    "th": true
   },
   "x12": {
-   "ok": false,
+   "ok": true,
    "time": "12:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "天王寺ミオで1月に17店が閉店",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "ef636418a69a288b",
    "x": true,
    "th": false
   },
   "n8": {
-   "ok": false,
+   "ok": true,
    "time": "13:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "天王寺ミオで、1月に17の店が閉まります。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "d65576287630dd8a",
    "x": false,
    "th": true
   },
   "n5": {
-   "ok": false,
+   "ok": true,
    "time": "15:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "『ジョジョの奇妙な冒険』×パルコの冬のセールが、あす1月3日（日）から心斎橋PARCOで始まります（1月11日〈月・祝〉",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "10d35f18f423eb4a",
    "x": false,
    "th": true
   },
   "n6": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "阪神なんば線の千鳥橋駅から直線で約560m、此花区梅香3丁目に、スーパーの「オーケー」ができる予定です。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "04047f03225e541a",
    "x": false,
    "th": true
   },
   "x18": {
-   "ok": false,
+   "ok": true,
    "time": "18:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "喜連瓜破駅から約860m、東住吉区住道矢田5丁目に「ドン・キホーテ」の届け出（大阪市）",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "f8da8225ab62d485",
    "x": true,
    "th": false
   },
   "n7": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "ららぽーとEXPOCITYの「レゴストア」が、1月11日（月・祝）で営業を終えます。",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "a2680b8a6ce4f0c9",
    "x": false,
    "th": true
   },
   "x21": {
-   "ok": false,
+   "ok": true,
    "time": "21:00",
-   "head": "",
-   "bad": [
-    "下書きが無い（抜け）"
-   ],
+   "head": "万博記念公園・ららぽーとEXPOCITYの「レゴストア」が1/11（月・祝）で営業終了",
+   "bad": [],
    "warn": [],
-   "digest": "",
+   "digest": "446fe9e7faf91132",
    "x": true,
    "th": false
   }
