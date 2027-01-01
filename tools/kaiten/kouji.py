@@ -112,6 +112,26 @@ def _when(x):
             f'<span class="cd" id="cd"{" style=display:none" if haya(x) else ""}></span></div>')
 
 
+def _chikaku(k, today, spd):
+    """同じ市か区で、これから開く店・閉まる店（と、この30日に開いた店）。1/1 来た人の行き先が、遠い街の工事とおでかけだけだった"""
+    import hashlib
+    try: its = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "kansai.json"), encoding="utf-8"))["items"]
+    except Exception: return []
+    machi = re.sub(r"^.+市(?=.+区$)", "", k or "")
+    if len(machi) < 2: return []
+    shi = (k or "")[:-len(machi)] if k.endswith(machi) else ""  # 「北区」「西区」は市の名前も合う時だけ
+    out = []
+    for x in its:
+        pl = re.sub(r"\s", "", (x.get("pl") or ""))
+        if x.get("fuzzy") or not re.search(r"(?:^|[都府県市・（])" + re.escape(machi), pl) or (shi and shi not in pl): continue
+        n = (_d(x["d"]) - today).days
+        if n < (-30 if x["k"] == "open" else 0): continue
+        sl = x.get("slug") or x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
+        f = os.path.join(spd, sl + ".html")
+        if os.path.exists(f) and "data-moved" not in open(f, encoding="utf-8").read(900): out.append((n < 0, abs(n), x, sl))
+    return [(x, sl) for _, _, x, sl in sorted(out, key=lambda v: v[:2])[:4]]
+
+
 def pages(today, spd, esc, base, icons, machi_nums):
     xs = live(today); made = []
     if not xs: return made
@@ -174,6 +194,17 @@ def pages(today, spd, esc, base, icons, machi_nums):
                 (f'<p class="sp-pt">{esc(num)}街全体の数字です。</p>' if num else "")
                 + f'<p class="sp-chk">近くに家や土地がある方は、いまの値段を無料で聞けます。お名前は書かなくても大丈夫です。</p><p class="sp-more oki"><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(k + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜いくらで売れる">いくらで売れるか、無料で聞く →</a></p>'
                 + f'<p class="sp-more"><a href="{u}" data-k="あの工事｜街の相場">街の相場をくわしく見る →</a></p>'))
+        km = k or x["city"]; ck = _chikaku(km, today, spd)
+        if not ck and re.search(r".市.+区$", km): km = re.sub(r"(?<=市).+区$", "", km); ck = _chikaku(km, today, spd)  # 区に無ければ市で
+        if ck:
+            def li2(y, sl):
+                dy = _d(y["d"]); return (f'<a href="/kaiten/{sl}" data-k="あの工事｜この街の店">{esc(y["n"])}<small>{dy.month}/{dy.day} '
+                                         + ("閉店" if y["k"] == "close" else "期間限定" if y["k"] == "pop" else "オープン") + "</small></a>")
+            cl, op, dn = (any(f(y) for y, _ in ck) for f in (lambda y: y["k"] == "close", lambda y: y["k"] != "close" and _d(y["d"]) >= today, lambda y: _d(y["d"]) < today))
+            hd = "・".join(w for w, f in (("開く店", op), ("閉まる店", cl), ("最近開いた店", dn)) if f)
+            ix = next((i for i, v in enumerate(secs) if "<h2>よくある質問</h2>" in v), len(secs))
+            secs.insert(ix, _sec(f"{re.sub(r'^.+市(?=.+区$)', '', km)}で{hd}", '<div class="drel">' + "".join(li2(y, sl) for y, sl in ck) + "</div>"
+                                 + '<p class="sp-more"><a href="https://www.threads.com/@fudousan_ai_si" target="_blank" rel="noopener" data-k="あの工事｜Threads">街の工事と開店は、毎日 Threads に出しています →</a></p>'))
         secs.append(f'<p class="sp-chk">{chui}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
         q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
         btn = (   # 12/31 黒い大きいボタンは「いくらで売れる」1つに。書類は表の「元の書類」から

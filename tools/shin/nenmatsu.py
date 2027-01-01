@@ -673,7 +673,8 @@ def _kan_of(name, region, today):
         if x["d"] < today.isoformat() or x.get("fuzzy") or nm(x["n"]).startswith(h): continue
         if not (at.search(nm(x["n"])) or at.search(nm(x.get("pl")))): continue
         sl = x.get("slug") or x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
-        if os.path.exists(os.path.join(_KAN[1], sl + ".html")): out.append((x["d"], x["k"], x.get("n0") or x["n"], "/kaiten/" + sl))
+        f = os.path.join(_KAN[1], sl + ".html")
+        if os.path.exists(f) and "data-moved" not in open(f, encoding="utf-8").read(900): out.append((x["d"], x["k"], x.get("n0") or x["n"], "/kaiten/" + sl))
     return sorted(out)
 
 
