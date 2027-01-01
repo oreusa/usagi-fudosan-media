@@ -133,7 +133,8 @@ def _og_intro(d, nm):
     _J = re.compile(r"サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●|特集|ガイド|スポット情報|ご利用ください|チェック")
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
-    if any(int(y) not in (_yr, _yr + 1) for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
+    _ok = (_yr, _yr + 1) + ((_yr - 1,) if datetime.date.today().month <= 3 and not re.search(rf"{_yr - 1}\s*[年/.]\s*0?[1-9](?!\d)", d) else ())  # 1/1 年明けに「2026年12月〜」の冬の催しの説明が全部消えていた
+    if any(int(y) not in _ok for y in re.findall(r"(20\d\d)(?!\d)", d)): return ""
     d = re.sub("[\u2600-\u27BF\uFE0F\U0001F300-\U0001FAFF]+ *", "", d)  # 12/23 絵文字のまま引いていた（「⛄️❄️ 冬まつり」）
     d = re.sub(r"^.{0,80}?のプレスリリース[（(][^）)]{0,40}[）)]\s*", "", d)
     d = re.sub(r"^.{0,40}?のプレスリリース[:：]\s*", "", d)
