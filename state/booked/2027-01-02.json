@@ -12,5 +12,89 @@
   "at": "2027-01-02T06:28:41+09:00",
   "threads": "X だけの枠",
   "twitter": "6b381ac75491fab3505d7f45"
+ },
+ "S1": {
+  "time": "08:00",
+  "digest": "fa2bcae822c074a8",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dcf5871fb99d5a4fcba",
+  "threads_img": 1
+ },
+ "n2": {
+  "time": "09:00",
+  "digest": "1e2ef32e4954f25d",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dcfbb0f54f22daa1845",
+  "threads_img": 1
+ },
+ "x09": {
+  "time": "09:00",
+  "digest": "dfd4c35f13e663d4",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b381dd085d68a419c6e8c3f"
+ },
+ "x0930": {
+  "time": "09:30",
+  "digest": "c0d7228445dcb892",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b381dd085d68a419c6e8c40"
+ },
+ "n3": {
+  "time": "12:00",
+  "digest": "7ddfd37e296431ec",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dd185d68a419c6e8c51",
+  "threads_img": 1
+ },
+ "x12": {
+  "time": "12:00",
+  "digest": "ef636418a69a288b",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b381dd2392b2fb2d3eca9e2"
+ },
+ "n8": {
+  "time": "13:00",
+  "digest": "d65576287630dd8a",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dd2392b2fb2d3eca9ea",
+  "threads_img": 1
+ },
+ "n5": {
+  "time": "15:00",
+  "digest": "10d35f18f423eb4a",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dd3392b2fb2d3eca9ec",
+  "threads_img": 1
+ },
+ "n6": {
+  "time": "18:00",
+  "digest": "04047f03225e541a",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dd4392b2fb2d3ecaa7e",
+  "threads_img": 1
+ },
+ "x18": {
+  "time": "18:00",
+  "digest": "f8da8225ab62d485",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b381dd585d68a419c6e8d2b"
+ },
+ "n7": {
+  "time": "21:00",
+  "digest": "a2680b8a6ce4f0c9",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "6b381dd65871fb99d5a4fd53",
+  "threads_img": 1
+ },
+ "x21": {
+  "time": "21:00",
+  "digest": "446fe9e7faf91132",
+  "at": "2027-01-02T06:42:37+09:00",
+  "threads": "X だけの枠",
+  "twitter": "6b381dd65871fb99d5a4fd55"
  }
 }
