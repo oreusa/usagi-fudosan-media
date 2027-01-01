@@ -16417,9 +16417,10 @@
 "hatsumode": 28,
 "hatsuuri": 320,
 "jikka": 1,
-"kaiten": 921,
+"kaiten": 922,
 "nenmatsu": 12,
-"o": 763
+"o": 764,
+"toshikoshi": 25
 },
 "pages": {
 "/akiya-ranking": {
@@ -16726,7 +16727,7 @@
 },
 "/toshikoshi": {
 "k": "items",
-"n": 10
+"n": 25
 },
 "/ume": {
 "k": "items",
@@ -16742,7 +16743,7 @@
 "n": 16
 }
 },
-"sitemap": 2224
+"sitemap": 2251
 },
 "関西": {
 "dirs": {
@@ -16750,10 +16751,11 @@
 "hatsumode": 34,
 "hatsuuri": 961,
 "jikka": 1,
-"kaiten": 504,
+"kaiten": 506,
 "kawaru": 2,
 "nenmatsu": 7,
-"o": 647
+"o": 647,
+"toshikoshi": 38
 },
 "pages": {
 "/akiya-ranking": {
@@ -16785,7 +16787,7 @@
 "n": 205
 },
 "/furusato": {
-"at": "2027-01-01",
+"at": "2027-01-02",
 "k": "cats",
 "n": 3
 },
@@ -16918,7 +16920,7 @@
 "n": 82
 },
 "/nesage": {
-"at": "2027-01-01",
+"at": "2027-01-02",
 "k": "rows",
 "n": 239
 },
@@ -16951,7 +16953,7 @@
 "n": 623
 },
 "/okaimono": {
-"at": "2027-01-01",
+"at": "2027-01-02",
 "k": "cats",
 "n": 82
 },
@@ -16962,7 +16964,7 @@
 },
 "/ranking": {
 "k": "items",
-"n": 95
+"n": 96
 },
 "/sagasu": {
 "k": "rows",
@@ -17078,7 +17080,7 @@
 "n": 17
 }
 },
-"sitemap": 2332
+"sitemap": 2372
 }
 }
 }
