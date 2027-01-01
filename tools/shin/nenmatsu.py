@@ -457,9 +457,9 @@ def toshi_itsu(tm):
 
 
 def toshikoshi(path, region, today=None):
-    """列：地域・都府県・名前・場所・12/31の時間・人数と料金・2026年か例年か・公式URL。1/2になったら全部消す"""
+    """列：地域・都府県・名前・場所・12/31の時間・人数と料金・2026年か例年か・公式URL。終わった後も記録として残す"""
     today = today or datetime.date.today(); its = []
-    if today.month == 1 and today.day >= 2: return its
+    if today.isoformat() >= "2027-06-01": return its  # 1/2 空にするとページが作り直されず、終わる前の古い題のまま残った（終わった印は sue()・一覧は e で消える）
     if not os.path.exists(path): return its
     end = datetime.date(today.year + (1 if today.month >= 6 else 0), 1, 1).isoformat()
     for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
