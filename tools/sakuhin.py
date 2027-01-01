@@ -27,6 +27,14 @@ SAKUHIN = [(re.compile(kotoba), namae, shurui) for kotoba, namae, shurui in (
     ("暗殺教室|松井優征", "暗殺教室", "漫画"), ("萩尾望都|ポーの一族", "ポーの一族", "漫画"), ("しろたん", "しろたん", "ぬいぐるみ"),
     ("すみっコ", "すみっコぐらし", "ぬいぐるみ"), ("シナモロール|サンリオ", "サンリオ", "ぬいぐるみ"), ("カービィ", "星のカービィ", "ぬいぐるみ"),
 )]
+# 1/1 食べ物の催し（駅弁大会・チョコの催し・鍋の祭り）。行けない人・会場で買い足せない人が、同じ種類の物を取り寄せられるように。
+# （題に入る言葉, リンクの文, さがす言葉）。会場の品と同じ物とは書かない
+TABEMONO = [(re.compile(kotoba), bun, sagasu) for kotoba, bun, sagasu in (
+    ("駅弁", "冷凍の駅弁を取り寄せる", "駅弁 冷凍"),
+    ("ショコラ(?!を作)|チョコレートパラダイス|バレンタインチョコ|チョコフェス", "バレンタインのチョコを取り寄せる", "バレンタイン チョコレート"),
+    ("鍋(?:フェス|グランプリ|祭)", "ご当地の鍋セットを取り寄せる", "ご当地 鍋セット"),
+)]
+TSUKURU = re.compile("作ろう|づくり|作り|教室")
 MIDASHI = {"漫画": "行く前に読む", "絵本": "行く前に読む"}
 
 
@@ -39,4 +47,11 @@ def dan(title):
             return (f'<h2>{MIDASHI.get(shurui, "作品の" + shurui)}</h2><p class="cap">楽天市場でさがします（PR）</p>'
                     f'<ul class="yl"><li><a href="{url}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(namae)}">'
                     f'「{html.escape(namae)}」の{shurui}<span>楽天市場</span></a></li></ul>')
+    for kotoba, bun, kotoba2 in TABEMONO:
+        if kotoba.search(title) and not TSUKURU.search(title):
+            sagasu = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(kotoba2, safe="") + "/"
+            url = html.escape(RAKU + urllib.parse.quote(sagasu, safe=""))
+            return (f'<h2>行けない時は、お取り寄せ</h2><p class="cap">楽天市場でさがします。会場の品とはちがいます（PR）</p>'
+                    f'<ul class="yl"><li><a href="{url}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(kotoba2)}">'
+                    f'{html.escape(bun)}<span>楽天市場</span></a></li></ul>')
     return ""
