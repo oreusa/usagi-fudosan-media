@@ -59,8 +59,8 @@ def soft(im, r1=16, a1=1.0, r2=4, a2=0.55):  # 字のうしろだけ、やわら
 def layer(fn, band=None):
     im = Image.new('RGBA', (1080, 1920)); fn(ImageDraw.Draw(im)); im = soft(im)
     if band:
-        y0, y1, a = band; col = Image.new('L', (1, 1920)); [col.putpixel((0, q), int(a * math.sin(math.pi * (q - y0) / (y1 - y0)) ** 1.5)) for q in range(y0, y1)]
-        g = Image.new('RGBA', (1080, 1920)); g.putalpha(col.resize((1080, 1920))); g.alpha_composite(im); im = g
+        y0, y1, a = band; col = Image.new('L', (1, 1920)); [col.putpixel((0, q), int(a * math.sin(math.pi * (q - y0) / (y1 - y0)) ** 1.5)) for q in range(max(0, y0), min(1920, y1))]
+        g = Image.new('RGBA', (1080, 1920), tuple(C.get('sh', (0, 0, 0))) + (0,)); g.putalpha(col.resize((1080, 1920))); g.alpha_composite(im); im = g
     return im
 def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」・下に小さく場所
     v = C.get('ty', 0)  # 題を上へ（空の広いカットで始める時）
@@ -77,8 +77,8 @@ def count(n):  # 最後の 3・2・1・0
 def fade(im, a):
     if a >= 0.999: return im
     o = im.copy(); o.putalpha(im.split()[3].point(lambda v: int(v * a))); return o
-CY = [C.get('cy', {}).get(n) for n, c in C['c'] if c]  # cy＝字の高さ（空や地面など、静かな所へ動かす時だけ書く。暗がりも薄くなる）
-capL = [(a, b, layer(lambda d, s=s, y=y: fitc(d, y or 1270, s, 78, 8, 400), (max(0, y - 150), y + 250, 80) if y else (1120, 1520, 120))) for (a, b, s), y in zip(caps, CY)]
+CY = [C.get('cy', {}).get(n) for n, c in C['c'] if c]  # cy＝字の高さ（空や地面など、静かな所へ動かす時だけ書く。暗がりも薄く広くなる）。sh＝暗がりの色（青空の上なら紺にすると灰色の帯に見えない）
+capL = [(a, b, layer(lambda d, s=s, y=y: fitc(d, y or 1270, s, 78, 8, 400), (y - 290, y + 390, 80) if y else (1120, 1520, 120))) for (a, b, s), y in zip(caps, CY)]
 def gfn(d):
     y = 800 + C.get('dy', 0)
     fitc(d, y, C['guide'][0], 72, 8)
