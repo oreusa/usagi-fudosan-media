@@ -497,7 +497,8 @@ def pages2(region, site, cpath, tpath):
                     f"{region}の除夜の鐘と年越しカウントダウン{len(t)}か所の、大晦日の時間・つける人数や料金を、各寺社・主催の公式ページからまとめました。",
                     {"h1": f"{region}の除夜の鐘・年越し", "sub": f"2026-2027・大晦日・{len(t)}か所", "dl": f"2026年の案内が出た所 <b>{n26}</b>か所",
                      "K": {"toshi": ["年越し", "#3B4B7A"]}, "cnt": "か所", "unit": "年越し", "view": "list",
-                     "note": "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。" + yoru_densha(tpath)}, t))
+                     "none": "2026年の年越しの催しは、全部終わりました。" if sumi("toshikoshi") else "",
+                     "note": "2026年の除夜の鐘・年越しは終わりました。お寺や神社ごとの時間と整理券は、下の一覧から見られます。" if sumi("toshikoshi") else "2026年の案内がまだの所は例年の案内を載せ、出たら書き換えます。" + yoru_densha(tpath)}, t))
     k = kawaru(os.path.join(os.path.dirname(tpath), "kawaru.tsv"), region)
     if len(k) >= 3:  # 5件より減ると作り直されず、終わった物が残った
         out.append(("kawaru", "/kawaru", f"{region}の道と電車・バスが変わる日 2026-2027｜新しい改札・乗り場の変更・路線の廃止・通行止め（{len(k)}件）｜{site}",
@@ -576,6 +577,9 @@ def zenkoku_table(h, today=None):
 
 
 def hatsu_table(h, region):
+    if hatsu_sumi():  # 1/1 先の日付で作って見つけた：終わった後も「何日の何時から」の表と休む店の表が並び続けた → 次に見る所だけにする
+        return ('<p style="margin:14px 0 4px"><a href="/kaiten" data-k="初売り｜終わった後 開店閉店" style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;font-weight:600">'
+                f'<span>これから閉まる店・開く店を見る<small style="display:block;font-weight:400;font-size:12px;opacity:.75">{region}の百貨店・ショッピングセンターの閉店セールと新しいお店</small></span><span aria-hidden="true">›</span></a></p>') + FUKU_NET
     import html as _h
     rows = {}
     for it in h:
@@ -607,7 +611,7 @@ def pages(region, site, hpath, gpath):
         out.append(("hatsuuri", "/hatsuuri", (f"{region}の初売り・福袋2027（終わりました）｜{len(h)}店の記録｜{site}" if hatsu_sumi() else f"{region}の初売り・福袋2027｜百貨店の元日休み・初売りの時間・福袋の予約（{len(h)}店）｜{site}"),
                     f"{region}（" + ("梅田・なんば・天王寺・京都・神戸" if region == "関西" else "横浜・新宿・池袋・銀座・大宮・千葉") + f"）の百貨店・ショッピングセンター{len(h)}店の、初売りは何日の何時から・元日の休み・福袋の予約や抽選・閉店時刻を、各店の公式ページからまとめました。",
                     {"h1": f"{region}の初売り・福袋", "sub": f"2027年・元日から初売りまで・{len(h)}店", "K": {"uri": ["初売り", "#B5553C"]}, "cnt": "店", "unit": "初売り・福袋", "view": "list",
-                     "note": "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。" + hatsu_table(h, region),
+                     "note": ("2027年の初売りは終わりました。下の一覧は、元日の休みと初売りの時間の記録です。" if hatsu_sumi() else "元日の休み・初売り・福袋は各店の公式の案内です。確かめられていない所は「公式で確認」です。") + hatsu_table(h, region),
                      "pr": {"h": "ネットで買える福袋", "t": "楽天市場の福袋2027を見る", "u": RAKUTEN, "n": "楽天市場の検索ページです（広告・PR）。"}}, h))
     g = gomi(gpath, region)
     if len(g) >= 5:
