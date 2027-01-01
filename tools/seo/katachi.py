@@ -292,7 +292,9 @@ def lead(seg, h1, pf, rows, an="", GH_=None):
     _hi = "、".join(f"{k}は{v}" for k, v in rows if re.match(r"1/\d（", k))
     if j_ and "休" in j_ and not re.search(r"\d[:：時]\d*", j_): j_ = ""  # 12/22 「時間は2027/1/1 休業。」と出ていた（休みは「いつ」で言っている）
     if j_: s += f"時間は{j_}。"
-    if _hi: s = f"{h1}{f'（{pf}）' if pf else ''}の、{_hi}です。" + re.sub(r"^.*?の、(?=2027年の)", "", s)
+    if _hi and seg == "hatsumode":
+        s = f"{h1}{f'（{pf}）' if pf else ''}の2027年の初詣は、" + ("24時間いつでもお参りできます。" if "いつでも" in _hi else f"{_hi}です。")
+    elif _hi: s = f"{h1}{f'（{pf}）' if pf else ''}の、{_hi}です。" + re.sub(r"^.*?の、(?=2027年の)", "", s)
     seen = s
     for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
         v = sh(d.get(k))
@@ -342,7 +344,7 @@ def cal(seg, h1, pf, rows, url, path):
 
 
 def faq(seg, h1, rows):
-    d = dict(rows); qa = [(f"{h1}は{k}に開いてる？", "休みです。" if v == "休み" else f"開いています。{v}。") for k, v in rows if re.match(r"1/\d（", k)]
+    d = dict(rows); qa = [(f"{h1}は{k}に{'何時までお参りできる' if seg == 'hatsumode' else '開いてる'}？", "休みです。" if v == "休み" else v + "。" if v.startswith("いつでも") else f"{'お参りできる時間は、' if seg == 'hatsumode' else '開いています。'}{v}。") for k, v in rows if re.match(r"1/\d（", k)]
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
     if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if NEN or EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
@@ -388,8 +390,8 @@ def fix(frag, seg, h1, pf, path):
         if _k: rest = [("帰りの電車", _k)] + rest
     else:
         rows, rest = list(rv.items()), []
-    HI = [(k, v) for k, v in rv.items() if re.fullmatch(r"1/\d（[土日月]）", k)] if seg == "hatsuuri" else []  # 1/1 これからの日の時間（nenmatsu.py の kore_kara）を一番上に。元日の時間は「元日」と分かる名前に
-    if HI: rest, rows = [x for x in rest if x not in HI], HI + [("初日の時間" if k == "時間" else k, v) for k, v in rows]
+    HI = [(k, v) for k, v in rv.items() if re.fullmatch(r"1/\d（[土日月火]）", k)] if seg in ("hatsuuri", "hatsumode") else []  # 1/1 これからの日の時間（nenmatsu.py の kore_kara）を一番上に。元日の時間は「元日」と分かる名前に
+    if HI: rest, rows = [x for x in rest if x not in HI], HI + [("初日の時間" if k == "時間" and seg == "hatsuuri" else k, v) for k, v in rows]
     rest = [(k, v) for k, v in rest if known(v)]
     if seg in PLACE:
         # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
