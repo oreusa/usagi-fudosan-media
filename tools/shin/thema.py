@@ -2,6 +2,8 @@
 節分だけで関西・関東あわせて約50件を持っているのに、「節分 豆まき 2027 大阪」のように探す人が着く1枚が無かった。
 おでかけの一覧に入っている催しから、題で選んで日の順に並べるだけ（事実は足さない・終わった催しは自動で外れる）。
 関西 tools/shin/thema.py と関東 scripts/shin_thema.py は同じ物（片方を直したら両方）。"""
+import json
+import os
 import re
 
 W = "月火水木金土日"
@@ -43,7 +45,7 @@ THEMA = [
 ]
 
 # MENU に出す季節（月日・から〜まで）。過ぎた行事は MENU から外れる（ページと下の一覧のリンクは残る）
-KISETSU = {"/koyo": ("09-01", "12-31"), "/christmas": ("11-01", "12-25"), "/cake": ("10-01", "12-25"), "/toshikoshi": ("11-15", "01-01"), "/hatsumode": ("11-15", "01-20"), "/hatsuuri": ("11-01", "01-07"),
+KISETSU = {"/koyo": ("09-01", "12-31"), "/christmas": ("11-01", "12-25"), "/cake": ("10-01", "12-25"), "/toshikoshi": ("11-15", "01-01"), "/hatsumode": ("11-15", "01-20"), "/hatsuuri": ("11-01", "01-07"), "/nenmatsu": ("11-15", "01-07"),
            "/illumination": ("10-15", "03-31"), "/ebisu": ("12-20", "01-12"), "/tondo": ("12-28", "01-23"), "/dezome": ("12-28", "01-17"), "/setsubun": ("12-20", "02-03"), "/ume": ("12-20", "03-31"), "/ichigo": ("12-01", "05-31"), "/hina": ("01-10", "04-05"),
            "/yuki": ("12-01", "03-31"), "/valentine": ("01-05", "02-14"), "/tokubetsu": ("12-20", "03-31")}
 
@@ -54,6 +56,27 @@ def menu(rows, td):
         a, b = KISETSU[u]; m = td[5:10]
         return a <= m <= b if a <= b else (m >= a or m <= b)
     return [x for x in rows if ok(x[1])]
+
+
+def owatta(folder, td, aru=()):
+    """行事の時期が終わって作られなくなったまとめのページ（前に作った物が残っている）を「終わりました」に直す。
+    1/1 先の日付で作って見つけた：どんど焼き・十日えびす・出初式が、終わると「0件 いまはありません」の空のページのまま残っていた。下の一覧（その年の日と時間）は記録として残す"""
+    naoshita = []
+    for T in THEMA:
+        u = "/" + T["id"]; p = os.path.join(folder, T["id"] + ".html")
+        if T["id"] in aru or u not in KISETSU or not os.path.exists(p): continue  # aru＝いま5件以上あって作り直した行事
+        a, b = KISETSU[u]; y = td[:4]
+        if not (td[5:] > b and (a > b and td[5:] < a or a <= b)): continue
+        t = open(p, encoding="utf-8").read(); bun = f"{y}年の{T['h']}は終わりました。"
+        if bun in t: continue
+        n = re.sub(r'"note":"(?:[^"\\]|\\.)*"', lambda m: f'"note":"{bun}日と時間の記録は、下の一覧から見られます。","none":"{bun}"', t, count=1)
+        if n == t: continue
+        n = re.sub(r"(<title>[^｜<]*)", rf"\1（終わりました）", n, count=1)
+        n = re.sub(r'(<meta name="description" content=")', lambda m: m.group(1) + bun, n, count=1)
+        def also(m): return '"also":' + json.dumps(menu(json.loads(m.group(1)), td), ensure_ascii=False, separators=(",", ":"))
+        n = re.sub(r'"also":(\[\[.*?\]\])', also, n, count=1)
+        open(p, "w", encoding="utf-8").write(n); naoshita.append(T["id"])
+    return naoshita
 
 
 def _kiru(v, n):
@@ -122,7 +145,7 @@ def pages(region, site, items, more, td, minimum=5):
                     {"h1": f"{region}の{na(T['h'])}", "sub": f"{'2026-2027' if td < '2027' else '2027年'}・{len(its)}件", "dl": dl, "K": K, "cnt": "件", "unit": na(T["h"]), "view": "list", "note": na(T["n"])}, its))
         made.append((f"{region}の{na(T['h'])}", "/" + T["id"]))
     for o in out:
-        o[4]["also"] = [list(m) for m in made if m[1] != o[1]] + [[f"{region}のおでかけ・イベント", "/odekake"], ["いまから行けるおでかけ", "/ima"]]
+        o[4]["also"] = menu([list(m) for m in made if m[1] != o[1]], td) + [[f"{region}のおでかけ・イベント", "/odekake"], ["いまから行けるおでかけ", "/ima"]]
     return out
 
 

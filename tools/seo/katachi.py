@@ -272,6 +272,10 @@ def lead(seg, h1, pf, rows, an="", GH_=None):
     s = f"{h1}は、{pf}の{LBL[seg]}です。" if pf else f"{h1}の{LBL[seg]}です。"
     if seg == "hatsuuri" and NEN: s = f"{h1}{f'（{pf}）' if pf else ''}の、2027年の年始の営業の案内です。"
     i_, j_ = sh(d.get("いつ")), sh(d.get("時間"))
+    if seg in ("toshikoshi", "hatsumode") and kyou() >= SUE[seg]:
+        w_ = "年越しの催し" if seg == "toshikoshi" else "初詣の時期"
+        hi = f"（{i_}）" if seg == "toshikoshi" and i_ and "例年" not in i_ and len(i_) <= 24 else ""
+        return f"{h1}{f'（{pf}）' if pf else ''}の、{'2026年から2027年への' if seg == 'toshikoshi' else '2027年の'}{w_}は終わりました{hi}。下は今回の案内の記録です。次の時間は、年の終わりごろに公式の案内で出ます。"
     if seg == "hatsuuri" and kyou() >= HATSU_SUE:
         hi = f"（{i_.replace('から営業', 'から')}）" if re.match(r"1/\d", i_) and "休" not in i_ else ""
         return f"{h1}{f'（{pf}）' if pf else ''}の2027年の{'お正月の営業の案内' if GH_ else '年始の営業の案内' if NEN else '初売り'}は終わりました{hi}。次の年始の予定は、年の終わりごろに公式の案内で出ます。"
@@ -285,8 +289,12 @@ def lead(seg, h1, pf, rows, an="", GH_=None):
         s = f"{h1}{f'（{pf}）' if pf else ''}{'の、2027年の初詣' if seg == 'hatsumode' else ''}は、{i_}です。"; i_ = ""
         if seg == "toshikoshi" and j_ and j_ != sh("12/31"): j_ = re.sub(r"^(?:2026/)?12/31[\sは]*(?=\D*\d)(?![〜の])", "", j_)
     if i_: s += f"{i_}します。" if i_.endswith("から営業") else f"日にちは{i_}。"
+    _hi = "、".join(f"{k}は{v}" for k, v in rows if re.match(r"1/\d（", k))
     if j_ and "休" in j_ and not re.search(r"\d[:：時]\d*", j_): j_ = ""  # 12/22 「時間は2027/1/1 休業。」と出ていた（休みは「いつ」で言っている）
     if j_: s += f"時間は{j_}。"
+    if _hi and seg == "hatsumode":
+        s = f"{h1}{f'（{pf}）' if pf else ''}の2027年の初詣は、" + ("24時間いつでもお参りできます。" if "いつでも" in _hi else f"{_hi}です。")
+    elif _hi: s = f"{h1}{f'（{pf}）' if pf else ''}の、{_hi}です。" + re.sub(r"^.*?の、(?=2027年の)", "", s)
     seen = s
     for k in ("料金", "福袋", "予約", "最寄り駅", "駐車場"):
         v = sh(d.get(k))
@@ -307,6 +315,8 @@ def kyou():
 
 
 HATSU_SUE = "2027-01-08"  # 1/1 初売りは1/7でどの店も終わり。この日から1件ページ約1,280枚が「いつ？」でなく「終わりました」に自分で変わる（nenmatsu.py の HATSU_SUE と同じ日）
+
+SUE = {"toshikoshi": "2027-01-01", "hatsumode": "2027-01-20"}  # この日から1文目で「終わりました」（nenmatsu.py の SUE と同じ日）
 
 
 def cal(seg, h1, pf, rows, url, path):
@@ -334,7 +344,7 @@ def cal(seg, h1, pf, rows, url, path):
 
 
 def faq(seg, h1, rows):
-    d = dict(rows); qa = []
+    d = dict(rows); qa = [(f"{h1}は{k}に{'何時までお参りできる' if seg == 'hatsumode' else '開いてる'}？", "休みです。" if v == "休み" else v + "。" if v.startswith("いつでも") else f"{'お参りできる時間は、' if seg == 'hatsumode' else '開いています。'}{v}。") for k, v in rows if re.match(r"1/\d（", k)]
     if known(d.get("時間")): qa.append((f"{h1}は何時から？", d["時間"]))
     if known(d.get("いつ")) and seg in ("christmas", "hatsuuri"): qa.append(((f"{h1}の年始の営業はいつから？" if NEN or EIGYO.search(d.get("福袋", "")) else f"{h1}の初売りはいつから？") if seg == "hatsuuri" else "いつ開かれる？", d["いつ"]))
     if known(d.get("料金")): qa.append(("料金はいくら？", d["料金"]))
@@ -380,15 +390,17 @@ def fix(frag, seg, h1, pf, path):
         if _k: rest = [("帰りの電車", _k)] + rest
     else:
         rows, rest = list(rv.items()), []
+    HI = [(k, v) for k, v in rv.items() if re.fullmatch(r"1/\d（[土日月火]）", k)] if seg in ("hatsuuri", "hatsumode") else []  # 1/1 これからの日の時間（nenmatsu.py の kore_kara）を一番上に。元日の時間は「元日」と分かる名前に
+    if HI: rest, rows = [x for x in rest if x not in HI], HI + [("初日の時間" if k == "時間" and seg == "hatsuuri" else k, v) for k, v in rows]
     rest = [(k, v) for k, v in rest if known(v)]
     if seg in PLACE:
         # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
-        allr = rows + rest
+        allr = [x for x in rows if x not in HI] + rest
         sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16 and not GH]
         lo = [(k, v) for k, v in allr if known(v) and (len(v) > 16 or GH)]
         na = [k for k, v in rows if not known(v)]
         if len(sh) % 2: lo = [sh.pop()] + lo  # 2列がそろうように
-        big = '<!--kt-->'
+        big = '<!--kt-->' + ('<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in HI) + "</div>" if HI else "")
         if sh: big += '<div class="big">' + "".join(f'<div><span>{E(k)}</span><b style="font-size:17px">{E(v)}</b></div>' for k, v in sh) + "</div>"
         if lo: big += '<div class="big">' + "".join(f'<div class="w"><span>{E(k)}</span><b>{gyou(k, v)}</b></div>' for k, v in lo) + "</div>"
         if na: big += f'<p class="dnote dnbx">公式の案内で確かめてほしい所：{"・".join(E(k) for k in na)}</p>'
