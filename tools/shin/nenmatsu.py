@@ -296,6 +296,64 @@ def _gan0(t):
 ID_KEEP = {"交野市": "交野市（昨年の案内・2025–2026）", "五條市": "五條市（昨年の案内・2025〜2026）"}
 
 
+# 1/1 夜：「〇〇 1/2 営業時間」でさがす人に、1ページ目の時間が元日（1/1）の物だった → 1/1 の18時から1/4まで、これからの日の時間を一番上に出す
+_JI = r"(?:翌)?\d{1,2}(?::\d\d|時(?:半|\d\d分)?)"
+_HITOK = re.compile(r"(?<![\d/:.〜～\-])(?:12/\d+\s*[〜～]\s*)?(?:2027/)?(?:1/(\d{1,2})|(元日)|(三が日))(?![\d:])(?:（[月火水木金土日・祝]+）)?((?:[・、〜～](?:2027/)?(?:1/)?\d{1,2}(?![\d:時,，]|〜\d)(?:（[月火水木金土日・祝]+）)?)*)")
+_MOYO = re.compile(r"福袋|抽選|券|予約|受付|配布|応募|ガラポン|イベント|セール|SALE|販売|引換|受取|プレゼント|獅子舞|調剤|薬局")
+_HIWARU = re.compile(r"未確認|未掲|不明|案内なし|記載|公式|例外")
+
+
+def hi_jikan(text, d):
+    """年始の文から 1/d の時間（または休み）だけを、書いてあるとおりに。食い違う・迷う時は空（まちがった時間を出さない）"""
+    t = re.sub(r"\s+", " ", text or "")
+    if "案内所" in t: return ""  # 総合案内所の時間は店の開く時間ではない
+    ms, got = list(_HITOK.finditer(t)), []
+    for i, m in enumerate(ms):
+        ds = {1} if m.group(2) else {1, 2, 3} if m.group(3) else {int(m.group(1))}
+        if m.group(0).startswith("12/") and m.group(1): ds = set(range(1, int(m.group(1)) + 1))
+        cur = max(ds)
+        for s, n in re.findall(r"([・、〜～])(?:2027/)?(?:1/)?(\d{1,2})", re.sub(r"（.*?）", "", m.group(4) or "")):
+            ds |= set(range(cur, int(n) + 1)) if s in "〜～" else {int(n)}
+            cur = int(n)
+        if d not in ds: continue
+        seg = re.split(r"。", t[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(t)])[0].strip(" 、・/／（")
+        bun = t[t.rfind("。", 0, m.start()) + 1:m.start()]  # 「スーパーの〇〇は1/3まで休み、1/4 10:00〜24:00」＝館の中の1店だけの話は使わない
+        nusi = re.match(r"\s*([^\d、。（）]{2,})は(?=\s*(?:2027/)?(?:1/|12/|元日|三が日))", bun + t[m.start():m.start() + 6])
+        if nusi and not re.fullmatch(r"(?:全館|全店|店舗|店舗本体|店|館|販売|営業|年始の営業|.*初売り|この店)", nusi.group(1)) and _hi1("", seg): got.append("？"); continue
+        g = _hi1(t[max(0, m.start() - 8):m.start()], seg)
+        kai = re.match(r"\s*(食品|B?\d+(?:・\d+)*[F階])([^、。：は]{0,14}?)[：は\s]*(?=(?:2027/)?(?:1/\d|元日))", bun + t[m.start():m.start() + 6])
+        got.append(f"{kai.group(1)}{kai.group(2)} {g}" if kai and g not in ("", "？", "休み") else g)  # 「1F食品 1/1〜3 9:00〜21:00」＝どの階の時間かを残す
+    got = list(dict.fromkeys(g for g in got if g))
+    naga = [g for g in got if re.search(r"[〜～–-]", g)]
+    if len(naga) == 1 and all(g == naga[0] or g.endswith("から") and naga[0].startswith(g[:-2]) for g in got): return naga[0]
+    return got[0] if len(got) == 1 else ""
+
+
+def _hi1(pre, seg):
+    if not seg or _MOYO.search(pre + seg): return ""  # 「超！初売り」は1/1〜1/4、福袋・抽選会の日など＝店の開く時間の話ではない
+    if re.match("も", seg) or re.search(r"一部[^、。]{0,8}は$", pre) or "売場別" in seg: return "？"
+    seg = re.sub(r"^の?み?(?:は|：|:|に)?\s*", "", seg)
+    if re.match(r"(?:全館|全店|店舗本体|店舗|店|直営|専門店|万代の?店舗)?(?:は)?\s*(?:全館|全店|直営|店舗)?(?:定休|休館|休業|休み|お休み|休)(?=$|[、。（ ])", seg): return "休み"
+    m = re.match(r"(?:初売り)?(\d{1,2}:\d\d)\s*(?:に)?(?:営業再開|再開|開店|年始営業開始|営業開始|から|〜$|〜通常閉店)", seg)
+    if m: return m.group(1) + "から"
+    if re.fullmatch(r"(?:から)?通常(?:営業|の営業|の時間)?", seg): return "ふだんどおりの営業"
+    seg = re.sub(r"、[^、\d（）]*(?:は|が|も|で|の)$", "", re.sub(r"^から(?:通常)?(?=\d{1,2}:\d\d\s*[〜～])", "", seg))
+    if _HIWARU.search(seg) or "休" in seg or re.match(r"から|より|まで|以降", seg): return "？"
+    if re.match(r"(?:通常|平常)(?:どおり|通り)?(?:の)?営業(?:$|。)", seg): return "ふだんどおりの営業"
+    if not re.search(_JI + r"\s*[〜～–-]\s*(?:L\.O\.)?" + _JI, seg): return "？"
+    seg = re.sub(r"^(?:営業短縮|短縮営業|各日|各(?=\d)|初売り|(?:館の基本|店舗通常|通常)営業(?=\d)|営業再開|当該売場|通常の(?=専門店))[、 ]*|から再開$|、薬店とは別$", "", seg).rstrip("、・ （")
+    return "？" if seg.count("（") != seg.count("）") or len(seg) > 60 else seg
+
+
+def kore_kara(n, rows):
+    """これからの日の営業 → [("1/2（土）", "10:00〜21:00"), …]。1/1 の18時から 1/4 まで。会社全体の行（店で違う）には出さない"""
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))) + datetime.timedelta(hours=6)
+    if not datetime.date(2027, 1, 2) <= now.date() <= datetime.date(2027, 1, 4) or re.search(r"全店|(?:関東|関西)の店|・\S*（", n): return []
+    rv = dict(rows); t = "。".join(rv.get(k, "") for k in ("元日・1/2", "初売り", "年始の営業") if "公式で確認" not in rv.get(k, ""))
+    out = [(f"1/{d}（{'土日月'[d - 2]}）", hi_jikan(t, d)) for d in range(now.day, 5)]
+    return [(a, b) for a, b in out if b and b != "？"]
+
+
 def gomi(path, region):
     its = []
     for _r in _rows(path, region):
@@ -735,6 +793,13 @@ def details(name, items, region, site, machi=None, today=None):
                 title = f"{n}の元日・お正月の営業時間2027｜1/1・1/2・{'1/3は何時から' if toshiake() else '大晦日は何時まで'}｜{site}"
                 sub = f"{pf}・お正月の営業時間2027"
                 desc = f"{n}の2027年のお正月の営業時間。{rv.get('元日・1/2', '')}。" + (f"大晦日：{rv['閉店時刻']}。" if re.search(r"\d", rv.get('閉店時刻', '')) else "")
+            _kk = kore_kara(n, rows)
+            if _kk:
+                rows = _kk + rows
+                _hs = [x[0][:3] for x in _kk]
+                title = f"{n}の{'・'.join(_hs)}の営業時間｜お正月{'・初売り・福袋' if '年始の営業' not in rv else ''}2027｜{pf}｜{site}"
+                sub = f"{pf}・お正月の営業時間2027"
+                desc = f"{n}の" + "、".join(f"{a}は{b}" for a, b in _kk) + "。" + desc
             if hatsu_sumi():  # 「初売り2027はいつ？」で来た人に、終わった事を題で言う。館は、いま役に立つ閉店・開店を題に
                 _ka = _kan_of(n, region, today); _ks = {k for _, k, _, _ in _ka}; _nm = re.sub(r"（.*?）", "", n)
                 title = (f"{_nm}で{'閉まる店' if _ks == {'close'} else '開く店' if 'close' not in _ks else '閉まる店・開く店'}（これからの{len(_ka)}店）｜初売り2027は終わりました｜{pf}｜{site}" if _ka else
