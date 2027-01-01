@@ -104,14 +104,22 @@ def _hi(d):
     return f"{x.month}月{x.day}日（{W[x.weekday()]}）"
 
 
+# 行事ごとに、その時に家で要る物だけ（1つずつ）。さがす言葉, 札の文
+KAU = {"valentine": ("バレンタイン チョコレート", "行けない時は、チョコを楽天市場でさがす（PR）"),
+       "hina": ("ひな人形 コンパクト", "家に飾るひな人形を楽天市場でさがす（PR）"),
+       "setsubun": ("節分 豆 お面", "家の豆まきの豆とお面を楽天市場でさがす（PR）"),
+       "yuki": ("キッズ スキー 手袋", "子どもの雪遊びの手袋を楽天市場でさがす（PR）")}
+
+
 def _kau(i):
-    """1/1 バレンタインの一覧に来た人が買える物が無かった → 取り寄せの道を「あわせて見る」の1行目に（2/14 を過ぎると一覧ごと終わる）"""
-    if i != "valentine": return []
+    """1/1 一覧に来た人が買える物が無かった → 楽天の道を「あわせて見る」の1枚目に"""
+    k = KAU.get(i)
+    if not k: return []
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import sakuhin
-    return [sakuhin.ichiran_link("バレンタイン チョコレート", "行けない時は、チョコを楽天市場でさがす（PR）")]
+    return [sakuhin.ichiran_link(*k)]
 
 
 def pages(region, site, items, more, td, minimum=5):
