@@ -380,7 +380,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         # 12/4 owner「写真少なすぎ・紹介する気ある？一つ一つ」：公式の発表の絵と紹介文（tools/kaiten/ogp.py が集める）。場所の写真より店そのものの絵を先に
         og = OGP.get(x['u']) or {}
         if og.get('img'):
-            it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
+            it.update({'im': og['img'], 'cr': og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
         if it.get('dd') and re.search(r'\d月\d+日', intro) and f'{d.month}月{d.day}日' not in intro: intro = ''  # 12/22 変わる前の日付の発表文（みつぼしや 12月23日オープン）は出さない
         if intro and len(it.get('hk') or '') < 40 and not (K['shosai'](x['n'], x.get('d', ''), x) or {}).get('what'): it['hk'] = intro
