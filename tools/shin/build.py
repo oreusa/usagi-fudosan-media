@@ -13,7 +13,7 @@ _ogs = _ogu.spec_from_file_location("og_sec", _ogo.path.join(_ogo.path.dirname(_
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import kyukan as KYU
-import json, os, re, html, hashlib, csv, sys
+import datetime, json, os, re, html, hashlib, csv, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 L = os.path.join(R, 'links')
 TPL = open(os.path.join(R, 'tools/shin/page.tpl.html'), encoding='utf-8').read()
@@ -152,8 +152,20 @@ def _nv_k3(data):
     return ('<section class="ix nv k3nv" aria-label="ページの一覧"><div class="k3h"><span class="k3eb">INDEX</span><h2>ページ一覧</h2></div>'
             '<div class="k3grid">' + ''.join(out) + '</div></section>')
 
+_KISNG = None
+def kisetsu_dake(items, path):
+    """1/2 12〜2月に紅葉・花の写真が一覧に出ていた（浜離宮・高尾山・小石川後楽園 ほか）→ photo_ok.json の kisetsu_ng の写真は冬の間 一覧から外し、印の絵にする（ホームは ix.py が前から外している）"""
+    global _KISNG
+    if datetime.date.today().month not in (12, 1, 2): return
+    if _KISNG is None: _KISNG = set(json.load(open(path, encoding="utf-8")).get("kisetsu_ng", []))
+    for it in items:
+        if isinstance(it, dict) and it.get("im") in _KISNG:
+            for k in ("im", "cr", "cu", "th", "vb", "nt", "wm", "ok", "hr", "lo"): it.pop(k, None)
+
+
 def write(name, title, cfg, data, js=None):
     js = js or name
+    if isinstance(data, dict) and isinstance(data.get('items'), list) and not name.startswith('koyo'): kisetsu_dake(data['items'], os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo_ok.json'))
     m = cfg['menu']
     if name == 'nenmatsu' or name.startswith('nenmatsu/'):  # 12/1 owner「年末年始のゴミは（おでかけに）変だろ」→ 住んでいる街のことなので家と土地の MENU に
         m['k'] = 'Home & Land'; m['items'] = [['年末年始のごみ・役所', '/nenmatsu', 1]]
