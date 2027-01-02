@@ -228,6 +228,8 @@ def sugi(t, today=None):
     import datetime as _dt
     today = today or (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date()
     if "/" not in (t or ""): return t
+    # 1/2 「時間」の欄に日にちだけ（「11/13〜1/5」「12/14〜1/31」）が出ていた → 時刻が1つも無い日付だけの文は、日程の欄と同じなので出さない
+    if re.fullmatch(r"(?:点灯)?[\d/年月日〜～・、（）()土祝火水木金\s]+(?:、?(?:今季終了|会期終了|詳細は主催発表))?", t): return ""
     def r(m):
         ds = re.sub(r"[（(][^）)]*[）)]", "", m.group(2)); mo = d = 0
         for a, b in re.findall(r"(?:(\d{1,2})/)?(\d{1,2})", ds): mo, d = int(a or mo), int(b)
