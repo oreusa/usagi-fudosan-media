@@ -24,11 +24,12 @@ html.sk.night{filter:none!important;background:#0A0E18!important}
 html.sk.nt{background:#0A0E18!important}
 html.sk.sk.nt body{background:transparent!important}
 html.sk.night body>*:not(.skc):not(script):not(style){filter:invert(.95) hue-rotate(180deg)}
+/* 1/2 パンくずの列に切り替えがくっついて右に寄っていた → 間を空けて幅いっぱいに */html.sora .skc .topsg{margin-top:12px}html.sora .skc .topsg-k{display:none}
 html.sk .sk-tb{font-family:var(--sans)}
 html.sk .skc a{text-decoration:none!important}html.sk .skc .brand{color:var(--ink)}
 html.sk .skc .brand b{font-weight:600}
 html.sk.sk body{background:#FFFFFF!important}
-html.sk.sk.nt body{background:transparent!important}
+html.sk.sk.nt body{background:transparent!important;color:#F5F5F7}
 html.sk body::before,html.sk body::after{display:none!important}
 .skc a{color:inherit;text-decoration:none}
 /* 関東（LIFE NOTE）の頭の形 */

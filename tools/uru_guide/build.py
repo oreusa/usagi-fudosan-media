@@ -49,9 +49,13 @@ def src(items):
     return '<small class="src">出典：' + "・".join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in items) + "</small>"
 
 
-def cta(want, place=""):
+def moushikomi(want, place=""):
     # 12/31 申し込みの用紙は place を読んでいなかった（読むのは pl）・査定と解体は書く所が2つの用紙へ
-    u = "/moushikomi?" + ("" if "相続" in want else "lite=1&amp;") + "want=" + quote(want) + (f"&amp;pl={quote(place)}" if place else "")
+    return "/moushikomi?" + ("" if "相続" in want else "lite=1&amp;") + "want=" + quote(want) + (f"&amp;pl={quote(place)}" if place else "")
+
+
+def cta(want, place=""):
+    u = moushikomi(want, place)
     return sec("CONTACT", "無料で相談する", f'<p>売るか決めていなくても大丈夫です。分かる範囲で送っていただければ、考えられる道と目安をお返しします。</p><a class="cta" href="{u}" data-k="売るガイド｜相談">無料で相談する<small>お名前は任意・メールかお電話でお返事</small></a>')
 
 
@@ -75,6 +79,7 @@ def page(p, body):
 </head><body><div class="wrap">
 <div class="s3h"><img src="assets/logo-s.png?v=2" width="52" height="52" alt="ロゴ"><div><div class="en">{p['en']}</div><h1>{E(p['h1'])}</h1></div></div>
 <p class="g1">{p['lead']}<small>{upd}・大阪府と兵庫県の方へ</small></p>
+<a class="dbtn" href="{moushikomi(p['want'], p.get('basho', ''))}" data-k="売るガイド｜相談（上）">売るか決めていなくても、無料で聞く<small>お名前は任意・メールかお電話でお返事</small></a>
 {body}
 {cta(p['want'], p.get('basho', ''))}
 {others(p['slug'])}
