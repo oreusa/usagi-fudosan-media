@@ -68,8 +68,8 @@ def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」�
         for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * (150 if len(C['pref']) < 4 else 126)), c, font=F(118), fill=WHITE)
         x = line(d, 345, 570 + v, str(n), F(190, 250), 14); d.text((x + 6, 628 + v), '秒', font=F(124), fill=WHITE)
         line(d, 600, 806 + v, 'の旅', F(118), 16)
-        fitc(d, 1100 + v + C.get('py', 0), C['place'][0], 62, 12, 400)
-        fitc(d, 1200 + v + C.get('py', 0), C['place'][1], 38, 3, 500)
+        fitc(d, 1100 + v + C.get('py', 0), C['place'][0], C.get('ps', 62), 12, 400)  # ps＝場所の名前の大きさ（1/2 から 92。小さくて読めなかった）
+        fitc(d, 1200 + v + C.get('py', 0) + int((C.get('ps', 62) - 62) * 1.1), C['place'][1], 38, 3, 500)
     return layer(fn, (max(0, 400 + v), 1400 + v, C.get('tb', 125)))
 def count(n):  # 最後の 3・2・1・0
     im = Image.new('RGBA', (420, 160)); f = F(96, 350); t = str(n)
