@@ -143,7 +143,7 @@ function nxGo(anim){var f=SORT[S.o]||SORT.up,L=TW.filter(function(t){return (!S.
   if(anim&&!RM)$$("#rk li").forEach(function(li,k){if(k<10)li.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:320,delay:k*22,easing:"cubic-bezier(.2,.9,.25,1)",fill:"backwards"})});
   pbPaint(f)}
 /* 12/4 競合くらべ（家と土地は写真0で負け）：府県ごとの顔の写真（Wikimedia Commons・撮影者とライセンスは下に必ず出す） */
-var PPH={"大阪":["e41c4c1b","中之島","Guilhem Vellut・CC BY 2.0"],"京都":["9873561d","東寺","Raita Futo・CC BY 2.0"],"兵庫":["d2913a56","神戸港","663highland・CC BY 2.5"],"奈良":["b48bdd2e","平城宮跡","663highland・CC BY-SA 4.0"],"滋賀":["bb99bc31","彦根城","Jnn・CC BY 2.1 jp"],"和歌山":["3db431ab","和歌山城","663highland・CC BY 2.5"],
+var PPH={"大阪":["7fd0e104","あべのハルカスからの街","Loggieloggie・CC0"],"京都":["9e7c0c81","京都タワー","m-louis・CC BY-SA 4.0"],"兵庫":["d2913a56","神戸港","663highland・CC BY 2.5"],"奈良":["b48bdd2e","平城宮跡","663highland・CC BY-SA 4.0"],"滋賀":["bb99bc31","彦根城","Jnn・CC BY 2.1 jp"],"和歌山":["3d0c7d8d","和歌山城","Wak89・CC BY-SA 3.0"],
  "東京":["52d422d3","丸の内","Basile Morin・CC BY-SA 4.0"],"神奈川":["1b7f2fc3","みなとみらい","Matthide127・CC0"],"埼玉":["87c183f0","川越氷川神社","Ocdp・CC BY-SA 3.0"],"千葉":["f59a621b","千葉ポートタワー","くろふね・CC BY-SA 4.0"],"茨城":["2eefabb3","偕楽園","Σ64・CC BY 4.0"],"栃木":["764a028e","日光東照宮","lumoplank・CC0"],"群馬":["016d6e50","草津温泉","くろふね・CC BY-SA 4.0"]};
 /* 12/4 owner「不動産の新しいマップなに？見にくい」→ 点の地図をやめ、府県ごとの真ん中の値を横棒で並べる（押すとその府県の街だけ） */
 function pbPaint(f){var dv=S.o==="up"||S.o==="pop",R=PREF.map(function(p){var V=TW.filter(function(t){return t.p===p&&f[1](t)!=null}).sort(function(a,b){return f[1](a)-f[1](b)});if(!V.length)return null;
