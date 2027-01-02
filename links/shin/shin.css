@@ -933,7 +933,7 @@ html.nt .door small,html.nt .door i{color:#A1A1A6}
 /* ===== 11/20 見本（?map2=1）：おでかけの新しい地図と一覧の使いやすさ ===== */
 /* 府県は横に流さず1行に全部（和歌山・神奈川が切れていた） */
 .seg.fit{overflow:visible;gap:0}
-.seg.fit button{flex:1 1 0;min-width:0;padding:0 2px;font-size:13px;letter-spacing:-.01em}
+/* 1/2 8つの県を同じ幅に割って「神奈川」が「神奈」に切れていた → 字の長さに合わせて分ける */.seg.fit button{flex:1 1 auto;min-width:0;padding:0 2px;font-size:13px;letter-spacing:-.01em}html.k6 .seg.fit button{padding:9px 3px!important}
 /* いつ（開催中・今週末・まもなく終了・これから）＝数つきのタブ。前の3つの箱の代わり */
 .wt{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;border-bottom:1px solid var(--line)}
 .wt button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 10px;font-size:13px;font-weight:500;color:var(--sub);transition:color .2s}
@@ -1351,8 +1351,7 @@ html.nt .rkc .rl{background:rgba(255,255,255,.1)}
 .rkc .rl i{display:block;height:100%;border-radius:4px;background:var(--ink);opacity:.28}
 .rkc .r3 li:first-child .rl i{opacity:1}
 .rkc .rc0 .rl{height:9px}
-.rkc .rch{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rkc .rc0 .rch{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rkc .rch{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .rkc .rc0 .r3 li:first-child .rl i{opacity:.28}
 /* 11/24 きょうは休館（祝日の翌日など） */
 .lt.sh{background:#F6E7E4!important;color:#B23A2A!important;padding:2px 8px!important;font-weight:700!important}html.nt .lt.sh{background:#3A1E1A!important;color:#FF9C8C!important}
