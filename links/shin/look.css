@@ -641,18 +641,18 @@ html.lk-a.nt .mu .pn{background:#0E1424!important}
 /* 12/4 owner「夜に変えて朝に戻したらバグる・昔のグラデーションの背景まだ残ってるの？」：空（sora）のあるページでは昔のぼかしの色の玉（.lk-bg）を出さない（重さも減る） */
 html.sora .lk-bg{display:none!important}
 
-/* 12/6 owner「PCもお洒落に見やすく」：PCではスマホ用の下の黒いバーが画面の下の真ん中に浮いていた → 横1000以上は上の横一列のすりガラスのメニューに（ロゴと昼夜の間）。前の土台のページ（html.sk・横680の1列）は上に置くとロゴに重なるので下のまま */
+/* 12/6 owner「PCもお洒落に見やすく」：PCではスマホ用の下の黒いバーが画面の下の真ん中に浮いていた → 横1000以上は上の横一列のすりガラスのメニューに（ロゴと昼夜の間）。1/2 前の土台のページ（html.sk・横680の1列）も、ロゴと昼夜を1048に広げて同じ上のメニューに */
 @media (min-width:1000px){
- html:not(.sk) .nav{top:12px;bottom:auto;max-width:660px;height:46px;padding:4px;border-radius:16px;background:rgba(22,19,15,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
- html:not(.sk) .nav.hide{transform:translateY(calc(-100% - 24px))}
- html:not(.sk) .nav{max-width:min(660px,calc(100vw - 380px))}
+ html:root .nav{top:12px;bottom:auto;max-width:660px;height:46px;padding:4px;border-radius:16px;background:rgba(22,19,15,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+ html:root .nav.hide{transform:translateY(calc(-100% - 24px))}
+ html:root .nav{max-width:min(660px,calc(100vw - 380px))}
  /* 12/6 見た目の総点検：家と土地など横760の土台はロゴが上のバーの下に隠れていた → 上の帯だけ横1048に広げて真ん中に（ロゴは他のページと同じ左の位置） */
- html:not(.sk) .wrap>header.top,html:not(.sk) .wrap>.soh{width:min(1048px,calc(100vw - 48px));max-width:none;margin-left:50%;transform:translateX(-50%)}
- html:not(.sk) .nav>a{flex:1 1 auto!important;flex-direction:row!important;gap:7px;height:38px;white-space:nowrap;min-width:0;padding:0 10px!important}
- html:not(.sk) .nav>a svg{width:17px;height:17px;flex:none}
- html:not(.sk) .nav>a span{font-size:13px!important;white-space:nowrap}
- html:not(.sk) .nav .mn{flex:none!important;flex-direction:row!important;gap:7px;height:38px;width:auto!important;padding:0 14px!important;border-radius:12px!important}
- html:not(.sk) .nav .mn span{font-size:12px!important}
+ html:root .wrap>header.top,html:root .wrap>.soh{width:min(1048px,calc(100vw - 48px));max-width:none;margin-left:50%;transform:translateX(-50%)}
+ html:root .nav>a{flex:1 1 auto!important;flex-direction:row!important;gap:7px;height:38px;white-space:nowrap;min-width:0;padding:0 10px!important}
+ html:root .nav>a svg{width:17px;height:17px;flex:none}
+ html:root .nav>a span{font-size:13px!important;white-space:nowrap}
+ html:root .nav .mn{flex:none!important;flex-direction:row!important;gap:7px;height:38px;width:auto!important;padding:0 14px!important;border-radius:12px!important}
+ html:root .nav .mn span{font-size:12px!important}
 }
 /* 12/14 owner「この薄暗い感じとか見にくくない？」: 1件のカード（.sh .pn）が白50%のガラスで、後ろの暗い幕が透けて全体が灰色だった（12/1 の MENU と同じ穴）→ カードは透けない白い地に */
 html.lk .sh .pn,html.lk-a .sh .pn{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
