@@ -124,6 +124,8 @@ for city, tx, st, u, d in rows:
     # 目安を出した後の相談の画面にも市の名前を入れておく（もう一度書かなくてよいように）
     s = s.replace('+" "+v):"")', '+" "+v):"")+"&pl="+encodeURIComponent("' + pref + city + '")', 1)
     assert n1 == 1 and 'id="hojo"' not in s, city
+    if city[-1] in "区町村":  # 1/2 「葛飾区の…市の公式ページで」と出ていた → 文の中だけ「区の」に（押した数の印 data-k はそのまま）
+        s = re.sub(r"市(?=の公式ページ|の窓口|の審査|の計算|に申請)(?<![一-龥ァ-ヶ]市)", city[-1], s)
     open(os.path.join(AK, "site", f"kaitai-{slug}.html"), "w", encoding="utf-8").write(s)
     print("作った", f"site/kaitai-{slug}.html")
 # 費用ページの補助の段から、市区ごとのページへ道を付ける
