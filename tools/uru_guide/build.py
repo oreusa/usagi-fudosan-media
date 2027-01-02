@@ -56,7 +56,7 @@ def moushikomi(want, place=""):
 
 def cta(want, place=""):
     u = moushikomi(want, place)
-    return sec("CONTACT", "無料で相談する", f'<p>売るか決めていなくても大丈夫です。分かる範囲で送っていただければ、考えられる道と目安をお返しします。</p><a class="cta" href="{u}" data-k="売るガイド｜相談">無料で相談する<small>お名前は任意・メールかお電話でお返事</small></a>')
+    return sec("CONTACT", "無料で相談する", f'<p>売るか決めていなくても大丈夫です。分かる範囲で送っていただければ、考えられる道と目安をお返しします。</p><a class="dbtn" href="{u}" data-k="売るガイド｜相談">無料で相談する<small>お名前は任意・メールかお電話でお返事</small></a>')
 
 
 def others(me):
