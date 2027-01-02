@@ -81,6 +81,7 @@ def iu(k, v):
     if m_:
         a, z = v[:m_.start()], m_[1] or ""
         v = (a[:-1] + "します" if a.endswith("す") else a + "ます" if re.search(r"[えけせてねべめれきみじでげい]$", a) else a + "ります") + z
+    v = re.sub(r"(?<=[^\s、。（）])(も|は|が)?(あり|なし)$", lambda m: (m[1] or ("が" if m[2] == "あり" else "は")) + ("あります" if m[2] == "あり" else "ありません"), v)   # 1/2 「期間中は休みなしです」「夜の催しもありです」
     owari = "" if re.search(r"(?:ます|です|ません|ください)(?:（[^）]*）)?$", v) else "です"
     if k and re.match(r"公式ページ", v): return f"{k}は、{v}{owari}。"
     atama = "" if not k or re.match(r"[^、。（(0-9]{1,14}は", v) else f"{k}は"
@@ -128,9 +129,9 @@ def _hi_chigau(t, st, en):
 
 
 def _og_intro(d, nm):
-    d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,40}\]", "", _ud.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(d or "")))).strip()
+    d = re.sub(r"【[^】]{0,40}】|\[[^\]]{0,200}\]", "", _ud.normalize("NFKC", re.sub(r"<[^>]+>", "", html.unescape(d or "")))).strip()
     # 12/5 見直し：サイト全体の決まり文句（「〜の情報サイト」「掲載しています」）・別の年の回・※の注意書きは使わない
-    _J = re.compile(r"サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●|特集|ガイド|スポット情報|ご利用ください|チェック")
+    _J = re.compile(r"ページです|ページになり|こちら|[!！]{2}|[■□★●◆◎▼※|]|・・・|ids=|ご愛顧|いただき|PDF|当社|当館|好評|昨年|[^,]{2,},[^,0-9]{2,},[^,0-9]{2,},|サイト|ウェブ|WEB|Web|掲載|お知らせ|情報をお届け|情報を紹介|発信|クリック|☟|当園は|問合せ|問い合わせ|記者|\d{2,4}-\d{2,4}-\d{4}|ご覧ください|ご確認ください|ご注意ください|変更する場合|ご案内|ご紹介|ホームページ|満載|最新情報|お申し込み|一覧で|^\s*●|特集|ガイド|スポット情報|ご利用ください|チェック")
     d = "".join(z for z in re.split(r"(?<=[。！!])", d) if z.strip() and not z.lstrip().startswith("※") and not _J.search(z))
     _yr = datetime.date.today().year
     _ok = (_yr, _yr + 1) + ((_yr - 1,) if datetime.date.today().month <= 3 and not re.search(rf"{_yr - 1}\s*[年/.]\s*0?[1-9](?!\d)", d) else ())  # 1/1 年明けに「2026年12月〜」の冬の催しの説明が全部消えていた
