@@ -154,12 +154,16 @@ def _nv_k3(data):
 
 _KISNG = None
 def kisetsu_dake(items, path):
-    """1/2 12〜2月に紅葉・花の写真が一覧に出ていた（浜離宮・高尾山・小石川後楽園 ほか）→ photo_ok.json の kisetsu_ng の写真は冬の間 一覧から外し、印の絵にする（ホームは ix.py が前から外している）"""
+    """一覧の写真を中身に合わせる。① 12〜2月は kisetsu_ng（紅葉・花・夏の緑・中身と関係ない駐車場など）の写真を外す
+    ② イルミネーションなど光の催しは、目で見て夜の光が写っている写真（yoru_ok）だけにする（1/2 昼の駅やビルの写真が並んでいた）。外した物は印の絵になる（ホームは ix.py が前から外している）"""
     global _KISNG
-    if datetime.date.today().month not in (12, 1, 2): return
-    if _KISNG is None: _KISNG = set(json.load(open(path, encoding="utf-8")).get("kisetsu_ng", []))
+    if _KISNG is None:
+        ok = json.load(open(path, encoding="utf-8")); _KISNG = (set(ok.get("kisetsu_ng", [])), set(ok.get("yoru_ok", [])))
+    fuyu = datetime.date.today().month in (12, 1, 2)
     for it in items:
-        if isinstance(it, dict) and it.get("im") in _KISNG:
+        if not isinstance(it, dict) or not it.get("im"): continue
+        hikari = it.get("k") in ("light", "xmas") or re.search(r"イルミ|ライトアップ|ルミナリエ|光の", it.get("t") or "")
+        if (fuyu and it["im"] in _KISNG[0]) or (hikari and it["im"] not in _KISNG[1]):
             for k in ("im", "cr", "cu", "th", "vb", "nt", "wm", "ok", "hr", "lo"): it.pop(k, None)
 
 
