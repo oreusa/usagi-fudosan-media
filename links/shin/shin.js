@@ -444,3 +444,6 @@ window.SHAFT=function(h){var a=h,n=h.nextElementSibling;while(n&&!n.querySelecto
   var ST=[[-.02,1],[-.04,.96],[-.05,.92]];function fitAll(L){L.forEach(function(e){e.dataset.k9=1;wb(e)});for(var i=0;i<=ST.length;i++){L=L.filter(lastDrop);if(!L.length)return;L.forEach(function(e){if(i<ST.length){e.style.letterSpacing=ST[i][0]+"em";e.style.fontSize=ST[i][1]===1?"":(ST[i][1]*100)+"%"}else{e.style.letterSpacing="";e.style.fontSize=""}})}}
   var Q=".krw .ktx>b,.nxmgc>b,.kch summary .ktx>b",tm=0;function run(){tm=0;fitAll([].filter.call(D.querySelectorAll(Q),function(e){return !e.dataset.k9&&e.offsetParent}))}
   function later(){if(!tm)tm=setTimeout(run,120)}new MutationObserver(later).observe(D.documentElement,{childList:true,subtree:true});addEventListener("load",later);later()})();
+/* 1/2 お店の写真の所に横長のロゴ（10000×2883 など）が来ると、まん中だけ大きく切れて「k」と出ていた → 横長の絵は切らずに全部見せる */
+(function(){function f(i){if(i&&i.tagName==="IMG"&&i.closest(".kph,.sp-ph")&&i.naturalWidth>i.naturalHeight*2){i.style.aspectRatio="auto";i.style.height="auto";i.style.objectFit="contain";i.style.background="#fff";i.style.padding="18px"}}
+  document.addEventListener("load",function(e){f(e.target)},true);document.querySelectorAll(".kph img,.sp-ph img").forEach(function(i){if(i.complete)f(i)})})();

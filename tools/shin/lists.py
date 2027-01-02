@@ -378,7 +378,7 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
             it.update({'im': og['img'], 'cr': '画像：' + og.get('site', '発表元') + '（公式の発表より）', 'cu': x['u']}); it.pop('th', None)
         intro = _intro(og.get('desc', ''), x['n'])
         if it.get('dd') and re.search(r'\d月\d+日', intro) and f'{d.month}月{d.day}日' not in intro: intro = ''  # 12/22 変わる前の日付の発表文（みつぼしや 12月23日オープン）は出さない
-        if intro and len(it.get('hk') or '') < 40: it['hk'] = intro
+        if intro and len(it.get('hk') or '') < 40 and not (K['shosai'](x['n'], x.get('d', ''), x) or {}).get('what'): it['hk'] = intro
         kt.append(it)
     # 12/4 同じ日・同じ店名（公式と PR TIMES の両方から入った物）は1つに。画面（list.js）だけで消していたので、上の件数・タブ・下の一覧の数が合わなかった
     def _nm(t):
