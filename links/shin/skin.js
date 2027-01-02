@@ -165,7 +165,7 @@ function build(){
     addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(f)},{passive:true});f()}
   /* 昼夜：今までの夜（night.js）と新しい夜空を一緒に切り替える */
   $("#tg").addEventListener("click",function(){var n=!H.classList.contains("nt");
-    var go=function(){H.classList.toggle("nt",n);try{if(window.usagiTheme)usagiTheme.set(n?"night":"day");else{H.classList.toggle("night",n);localStorage.setItem("usagi_theme",n?"night":"day")}}catch(e){}
+    var go=function(){H.classList.toggle("nt",n);try{if(window.usagiTheme)usagiTheme.set(n?"night":"day");else{/* 1/2 押した直後だけ画面が反転して読めなかった（読み直すと直る） → 前の夜（反転）の印は付けない */H.classList.remove("night");localStorage.setItem("usagi_theme",n?"night":"day")}}catch(e){}
       $("#logo").src=LG[0];$("#tg").setAttribute("aria-checked",n?"true":"false");var m=$('meta[name="theme-color"]');if(m)m.content=n?"#0A0E18":"#FFFFFF";if(n){stars();shoot()}};
     if(!document.startViewTransition||RM||document.hidden){go();return}
     var kr=$("#tg .kn").getBoundingClientRect(),x=kr.left+kr.width/2+(n?34:-34),y=kr.top+kr.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));H.classList.add("vtt");
