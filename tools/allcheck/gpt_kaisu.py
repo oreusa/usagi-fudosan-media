@@ -19,7 +19,7 @@ YOTEI = [
 ]
 YOYUU = 75  # 回が始まってから報告が出るまで待つ分
 
-text = open(sys.argv[1], encoding="utf-8-sig").read()
+text = open(sys.argv[1], encoding="utf-8-sig").read().replace("\ufeff", "")
 jst = dt.timezone(dt.timedelta(hours=9))
 now = dt.datetime.now(jst)
 day = sys.argv[2] if len(sys.argv) > 2 else now.date().isoformat()
