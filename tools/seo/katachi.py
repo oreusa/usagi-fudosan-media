@@ -17,6 +17,17 @@ PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
 # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始の営業」
 EIGYO = re.compile(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず")
 NEN = False  # 12/22 夜の指摘：年始の営業時間だけが分かっている店（初売りも福袋も公式に無い）を「初売り・福袋です」「初売り：店名」の暦で出していた → 「年始の営業」と呼ぶ
+def kasanaru(x, hi):
+    """初売りの1館のページで、日ごとの表（hi）にもう書いてある欄か。表に無い日・売り場の話がある欄は残す"""
+    k, v = x
+    if k not in ("いつ", "初日の時間", "元日・1/2", "初売り", "年始の営業"): return False
+    hyou = " ".join(a + b for a, b in hi)
+    hi_days = [int(m) for m in re.findall(r"1/(\d+)", hyou)]
+    days = [int(m) for m in re.findall(r"1/(\d+)", v)] + [int(m) for m in re.findall(r"[〜・](\d{1,2})(?![\d:時/])", v)]
+    if not hi_days or (days and max(days) > max(hi_days)): return False
+    return all(w in hyou for w in re.findall(r"食品|専門店|レストラン|フードコート|物販|飲食|地下|\d階|\d+F|[一-龥ァ-ヶー]{2,}館|福袋|整理券|抽選|セール", v))
+
+
 def nen(rv): return "年始の営業" in rv or (not re.search(r"\d", rv.get("初売り", "")) and not known(rv.get("福袋", "")))
 # 1/1 飲食・遊びのチェーンは「初売り・福袋」ではなく、お正月の営業時間（元日の時間が先）で見せる。スシローが「初売りは1/2・福袋はランチ無し」になっていた
 GOHAN = re.compile(r"^(スシロー|くら寿司|かっぱ寿司|ガスト・|ココス|ロイヤルホスト|丸亀製麺|デニーズ|和食さと|ラウンドワン)[^（]*（(関西|関東)の店）$")
@@ -396,6 +407,7 @@ def fix(frag, seg, h1, pf, path):
     if seg in PLACE:
         # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
         allr = [x for x in rows if x not in HI] + rest
+        if HI and seg == "hatsuuri": allr = [x for x in allr if not kasanaru(x, HI)]  # 1/2 上の日ごとの表と同じ事（「いつ 1/4から」「1/1〜3休業、1/4 10:00営業再開」）が2回並んでいた
         sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16 and not GH]
         lo = [(k, v) for k, v in allr if known(v) and (len(v) > 16 or GH)]
         na = [k for k, v in rows if not known(v)]
