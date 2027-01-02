@@ -11,8 +11,11 @@ E = html.escape
 def danraku(t):
     """長い紹介文を3文ほどの段落に分ける（12/23 中身を書き足した1件ページが300字ひとかたまりで読みにくい）。"""
     if len(t) < 170 or '<' in t: return t
-    b = ['']
-    for x in re.findall(r'[^。]*。[）」]?|[^。]+$', t):
+    b = ['']; xs = []
+    for x in re.findall(r'[^。]*。[）」]?|[^。]+$', t):  # 1/2 「（金曜は20:00まで。入館は30分前まで）」のかっこの途中で段落が分かれていた → かっこが閉じるまでは1文
+        if xs and sum(xs[-1].count(c) for c in '（「『') > sum(xs[-1].count(c) for c in '）」』'): xs[-1] += x
+        else: xs.append(x)
+    for x in xs:
         if len(b[-1]) >= 85: b.append('')
         b[-1] += x
     if len(b) > 1 and len(b[-1]) < 30: b[-2:] = [b[-2] + b[-1]]
