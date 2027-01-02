@@ -648,7 +648,7 @@ html.nt .cmap .pl{fill:#D9DDE6!important}html.nt .cmap .pn{fill:#F5F5F7}
 .dc .dnote{font-size:13px;color:var(--mut);line-height:1.75;margin-top:28px}
 .dc .drel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .dc .drel a{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font:500 15px/1.4 var(--sans)}
-.dc .drel a small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+.dc .drel a small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
 /* ---------- 新しい表紙（cover2.js）11/19 23:16 owner「表紙ほぼおでかけ」「Appleっぽくもない」→ apple.com の表紙の形 ---------- */
 .c3{padding:6px 0 110px}
 .c3u{position:relative;text-align:center;padding:46px 20px 0;margin:0 0 12px;background:var(--bg);color:var(--ink);overflow:hidden}
