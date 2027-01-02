@@ -475,15 +475,20 @@ def answers(items, td, ok=None, n=5):
         hm = __import__("re").search(r"\d{1,2}:\d\d\s*[-〜~～]\s*\d{1,2}:\d\d|\d{1,2}:\d\d", str(x.get("h") or ""))
         if hm: r["h"] = hm.group(0).replace(" ", "")  # 時間だけ（「月曜休館」などは出さない）
         v = x.get("v") or x.get("a")
-        if v: r["v"] = _kr(v, 18)
+        if v: r["v"] = _kr(re.sub(r"(?<=\S)[\s　]+(?:東京都|大阪府|京都府|[一-龥]{2,3}県)\S.*$", "", v), 18)  # 1/2 会場のあとの住所が「…広場 神奈」で切れていた
         if x.get("f") == 1: r["f"] = 1
         y = _yen(x)
         if y: r["yen"] = y  # 12/20 手本O①：料金の札（読めない時は出さない）
         if days: r["dd"] = days
         return r
+    # 1/2 表紙の大きい写真が地味な建物だった → photo_ok.json の omote（目で選んだ有名できれいな所）を、その順で先に
+    om = {}
+    for _d0 in (os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
+        try: om = {v: i for i, v in enumerate(json.load(open(os.path.join(_d0, "photo_ok.json"), encoding="utf-8")).get("omote", []))}; break
+        except Exception: pass
     def rank(L):
         # 人気（vb）→ 写真がある（大きな催し）→ 時間が分かる。子ども教室など小さな催しが上に来ないように
-        return sorted(L, key=lambda x: (-(x.get("vb") or 0) // 6, 0 if x.get("im") else 1, 0 if x.get("k") in ("light", "fes", "xmas", "art", "spot", "play", "shop") else 1, 0 if __import__("re").search(r"\d:\d\d", str(x.get("h") or "")) else 1, x["e"]))
+        return sorted(L, key=lambda x: (om.get(x.get("im"), 99), -(x.get("vb") or 0) // 6, 0 if x.get("im") else 1, 0 if x.get("k") in ("light", "fes", "xmas", "art", "spot", "play", "shop") else 1, 0 if __import__("re").search(r"\d:\d\d", str(x.get("h") or "")) else 1, x["e"]))
     def hi(day):
         """その日に行ける所：カード n 枚と、全部の数"""
         L = [x for x in (items or []) if x.get("s", "9") <= day <= x.get("e", "") and ok(x, day) is not False]
