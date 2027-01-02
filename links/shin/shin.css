@@ -1474,7 +1474,7 @@ html.sora .lnote{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit
 .h1t{text-wrap:balance}
 
 /* 12/11 owner「見にくいもダメ」：空と木の絵の上に乗る灰色の小さい字（題の下の1行・「写真で見る」・「一覧を絞る」・「新しいお店が多い街」）は 3.2:1 で読みにくかった → 濃い字＋白いにじみ（昼だけ。夜はそのまま） */
-html:not(.nt) body .h1p,html:not(.nt) body .h1p small,html:not(.nt) body .mf .fl em,html:not(.nt) body .lnote,html:not(.nt) body .knlb,html:not(.nt) body .knlb2,html:not(.nt) body a.wk+p{color:#34373F;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
+html.nt body .lnote,html.nt body .dqz .lead,html.nt body .dqz .lead small,html.nt body .dqz .hint,html.nt body .dqz .pn{color:#C9D0DE}html:not(.nt) body .h1p,html:not(.nt) body .h1p small,html:not(.nt) body .mf .fl em,html:not(.nt) body .lnote,html:not(.nt) body .dqz .lead,html:not(.nt) body .dqz .lead small,html:not(.nt) body .dqz .hint,html:not(.nt) body .dqz .pn,html:not(.nt) body .knlb,html:not(.nt) body .knlb2,html:not(.nt) body a.wk+p{color:#34373F;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
 html:not(.nt) .dc .h1p{text-shadow:none}
 html:not(.nt) .hero .dl span,html:not(.nt) #kmr>p{color:#34373F;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 2px rgba(255,255,255,.9)}
 html:not(.nt) #kmr>p{display:inline-block;background:rgba(255,255,255,.74);border-radius:10px;padding:3px 10px;text-shadow:none}
@@ -1667,7 +1667,7 @@ html.k6 #chips .chip{border:1px solid #ffffffb8!important;background:#ffffff80!i
 html.k6 #chips .chip.on{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 45%,transparent)!important}
 html.nt.k6 .seg,html.nt.k6 .nxmt,html.nt.k6 #kmr .r{background:#ffffff12!important;border-color:#ffffff22!important}
 html.nt.k6 .seg button,html.nt.k6 .nxmt button,html.nt.k6 #kmr button{color:#c9d4e8!important}
-html.nt.k6 #chips .chip{background:#ffffff14!important;border-color:#ffffff26!important;color:#c9d4e8!important}
+html.nt.k6 #chips .chip:not(.on){background:#ffffff14!important;border-color:#ffffff26!important;color:#c9d4e8!important}
 /* 4. 数字はホームと同じ細い字・カードの角20と浮いた影 */
 html.k6 .nxk strong,html.k6 .nxk strong>span{font-family:"Helvetica Neue",Inter,system-ui!important;font-weight:200!important;letter-spacing:-.03em}
 html.k6 .nxk strong>span{font-size:30px!important}
@@ -1712,7 +1712,7 @@ html.k6kt .kcal .kd b{font:200 26px/1.05 "Helvetica Neue",Inter,system-ui!import
 html.k6kt .kcal .kd[aria-pressed=true]{background:linear-gradient(135deg,var(--pc2),var(--pc))!important;color:#fff!important}
 html.k6kt .kcal .kd[aria-pressed=true] *{color:#fff!important}
 html.k6 #kmr a.wk{background:#ffffffb0!important;color:var(--pc)!important;font-size:14px!important;padding:11px 16px!important;box-shadow:0 0 0 1px #ffffffd0 inset!important}
-html.nt.k6kt .kcal .kd{background:#ffffff14!important}html.nt.k6 #kmr a.wk{background:#ffffff14!important}
+html.nt.k6kt .kcal .kd{background:#ffffff14!important}html.nt.k6 #kmr a.wk{background:#ffffff14!important;color:color-mix(in srgb,var(--pc) 45%,#fff)!important}
 /* ===== 12/20 13:42 owner「字が切れてる」「イラスト？？手抜きすぎ」「意味わからない」→ 絵をやめ、本物の写真と「何の数か」が分かる字に（決まり kaizen-1219/README-k8.md・見本 kz8.css）。B（html.k6）だけ ===== */
 /* おかいもの・家と土地のページの頭（.k8cov は shin.js がそのページの「いま値下がり中」の1枚目・順位の1位から作る） */
 .k8cov{position:relative;display:flex;margin:6px 0 14px;border-radius:24px;overflow:hidden;min-height:168px;text-decoration:none;color:#0b1c3a;background:#fff;box-shadow:0 18px 40px -22px var(--pc),0 0 0 1px #ffffffb0 inset}

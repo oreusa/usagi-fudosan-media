@@ -40,7 +40,7 @@ html.lk-a .mc{padding:16px 16px 15px}
 html.lk-a .go{background:linear-gradient(150deg,#26324A 0%,#121A2A 55%,#0B1120 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 36px -16px rgba(20,60,120,.55),0 0 0 1px rgba(255,255,255,.06)!important}
 html.lk-a .go small{color:rgba(255,255,255,.7)}
 html.lk-a .m2h h1,html.lk-a .h1t{letter-spacing:-.02em}
-html.lk-a .bar{background:rgba(238,242,248,.55)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+/* 1/2 貼り付いていない時も帯が空の上に四角く出ていた → 貼り付いた時だけ帯を敷く */html.lk-a .bar{background:transparent!important}html.lk-a .bar.stuck{background:rgba(238,242,248,.55)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 html.lk-a .topsg-b{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)) padding-box,linear-gradient(120deg,#2BB3A3,#3A86C8) border-box!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 html.lk-a.nt .fin,html.lk-a.nt .mc,html.lk-a.nt .qr,html.lk-a.nt .ls,html.lk-a.nt .tb,html.lk-a.nt .yh a,html.lk-a.nt .go2,html.lk-a.nt .cmpt,html.lk-a.nt .faq,html.lk-a.nt .tiles,html.lk-a.nt .rk{
  background:linear-gradient(160deg,rgba(38,48,72,.62) 0%,rgba(20,26,42,.5) 60%,rgba(14,18,30,.46) 100%)!important;border-color:rgba(255,255,255,.09)!important;
@@ -48,7 +48,7 @@ html.lk-a.nt .fin,html.lk-a.nt .mc,html.lk-a.nt .qr,html.lk-a.nt .ls,html.lk-a.n
 html.lk-a.nt .qr a,html.lk-a.nt .ls a,html.lk-a.nt .tb div,html.lk-a.nt .faq details,html.lk-a.nt .rk li button{border-color:rgba(255,255,255,.07)!important}
 html.lk-a.nt .go{background:linear-gradient(150deg,#FFFFFF,#E6ECF6)!important;box-shadow:0 18px 36px -16px rgba(120,180,255,.35)!important}
 html.lk-a.nt .go small{color:rgba(10,14,24,.65)}
-html.lk-a.nt .bar{background:rgba(7,10,20,.55)!important}
+html.lk-a.nt .bar.stuck{background:rgba(7,10,20,.55)!important}
 html.lk-a.nt .topsg-b{background:linear-gradient(rgba(14,18,30,.6),rgba(14,18,30,.6)) padding-box,linear-gradient(120deg,#2BB3A3,#3A86C8) border-box!important}
 
 /* ---- B ベント（Apple型の箱並べ・19:28 owner「他にめっちゃいいのある？」）
@@ -214,7 +214,7 @@ html.lk-a{background:linear-gradient(170deg,#F4F6F2 0%,#F7F4EE 45%,#F8F1E8 100%)
 .lk-bg i:nth-child(4){background:radial-gradient(circle,rgba(242,196,186,.38) 0,rgba(242,196,186,0) 62%)!important}
 .lk-bg i:nth-child(5){background:radial-gradient(circle,rgba(190,220,205,.4) 0,rgba(190,220,205,0) 62%)!important}
 html.lk-a #tb,html.lk-a .sk-tb{background:rgba(248,246,241,.94)!important}
-html.lk-a .bar{background:rgba(247,244,238,.55)!important}
+html.lk-a .bar.stuck{background:rgba(247,244,238,.55)!important}
 html.lk.lk-a.lk-d.lk-e .c3sl{margin:30px -22px 0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}
 /* 21:07 owner「色合い好きじゃない・もっとお洒落に」→ 色の案（?pal=1|3、見本だけ）
    1 白と黒（写真集のように白い地・黒い字・細い線だけ・光なし） 3 森の緑と生成り（京都の和紙のような生成りの地・深い緑の帯とボタン） */

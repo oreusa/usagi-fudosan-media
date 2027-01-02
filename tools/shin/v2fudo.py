@@ -5,8 +5,8 @@ import datetime, html, json, os, re
 
 E = html.escape
 PREF = ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"]
-PH = {"大阪": "e41c4c1b", "京都": "9e7c0c81", "兵庫": "d2913a56", "滋賀": "bb99bc31", "奈良": "b48bdd2e", "和歌山": "342d4a95"}  # 12/17 透明感の決まり4＝明るい昼の写真だけ（京都の夜の紅葉・和歌山の夜をやめた）
-PHC = {"大阪": "中之島・Guilhem Vellut（CC BY 2.0）", "京都": "京都タワー・m-louis（CC BY-SA 4.0）", "兵庫": "神戸港・663highland（CC BY 2.5）",
+PH = {"大阪": "7fd0e104", "京都": "9e7c0c81", "兵庫": "d2913a56", "滋賀": "bb99bc31", "奈良": "b48bdd2e", "和歌山": "342d4a95"}  # 12/17 透明感の決まり4＝明るい昼の写真だけ（京都の夜の紅葉・和歌山の夜をやめた）
+PHC = {"大阪": "あべのハルカスからの街・Loggieloggie（CC0）", "京都": "京都タワー・m-louis（CC BY-SA 4.0）", "兵庫": "神戸港・663highland（CC BY 2.5）",
        "滋賀": "彦根城・Jnn（CC BY 2.1 jp）", "奈良": "平城宮跡・663highland（CC BY-SA 4.0）", "和歌山": "白良浜・663highland（CC BY 2.5）"}  # どれも Wikimedia Commons
 CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 HEART = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'
