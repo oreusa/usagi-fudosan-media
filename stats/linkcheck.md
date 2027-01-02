@@ -1,6 +1,6 @@
-# リンクの確かめ（2027-01-02 16:46 JST・3754件・HPの全ページ）
+# リンクの確かめ（2027-01-02 17:00 JST・3754件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 52／3・おでかけ 1735／28・ほか 1032／76
+種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 52／3・おでかけ 1735／19・ほか 1032／76
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -13,23 +13,14 @@
 - ✗ [おでかけ] はりまエコハウス バレンタインの香り工作とケーキ作り（links/index.html）503 https://www.eco-hyogo.jp/news/r9123/
 - ✗ [おでかけ] 冬のあったか組みひもマフラー作り（links/index.html）503 https://www.eco-hyogo.jp/events/r901program/
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
-- ✗ [おでかけ] 「薬屋のひとりごと」の漫画を楽天でさがす（広告）（links/o/1c82a4ad.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8%20%E6%BC%AB%E7%94%BB/
-- ✗ [おでかけ] バレンタインのチョコを取り寄せる（楽天・広告）（links/o/1dd0814d.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%90%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%A4%E3%83%B3%20%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88/
-- ✗ [おでかけ] 「僕のヒーローアカデミア」の漫画を楽天でさがす（広告）（links/o/3af928f9.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%83%95%E3%81%AE%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/45a97cd8.html）URLError https://www.hhp.co.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/48f790f5.html）URLError https://www.hepfive.jp/
-- ✗ [おでかけ] 「進撃の巨人」の漫画を楽天でさがす（広告）（links/o/4994ded7.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA%20%E6%BC%AB%E7%94%BB/
-- ✗ [おでかけ] 「呪術廻戦」の漫画を楽天でさがす（広告）（links/o/4fbe69c1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/513e44e5.html）URLError https://www.himejibungakukan.jp/events/event/2026yanasetakashi/
-- ✗ [おでかけ] 「鬼滅の刃」の漫画を楽天でさがす（広告）（links/o/64534068.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%AC%BC%E6%BB%85%E3%81%AE%E5%88%83%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/850f1f72.html）503 https://tamba-mori-park.com/events/22921/
-- ✗ [おでかけ] 「プリキュア」のおもちゃを楽天でさがす（広告）（links/o/86bad14f.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2%20%E3%81%8A%E3%82%82%E3%81%A1%E3%82%83/
-- ✗ [おでかけ] 「名探偵コナン」の漫画楽天市場（links/o/9d111208.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%B3%E3%83%8A%E3%83%B3%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
-- ✗ [おでかけ] 「ちいかわ」の漫画を楽天でさがす（広告）（links/o/cac0e628.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
 - ✗ [おでかけ] 「ポーの一族」の漫画を楽天でさがす（広告）（links/o/df9a896d.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%9D%E3%83%BC%E3%81%AE%E4%B8%80%E6%97%8F%20%E6%BC%AB%E7%94%BB/
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
