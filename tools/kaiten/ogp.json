@@ -663,7 +663,8 @@
 },
 "https://pilates-totoyase.com/mukonoso/": {
 "desc": "阪急「武庫之荘」駅から徒歩1分、1月4日オープン予定のピラティス・トトヤセ武庫之荘店。女性専用・完全個室で、整体とマシンピラティスを組み合わせたマンツーマンレッスンを行います。初回体験は90分1,000円。",
-"img": "https://pilates-totoyase.com/wp-content/uploads/2024/03/pilates-totoyase-1.jpg",
+"img": "",
+"shared": 1,
 "site": "ピラティス・トトヤセ",
 "tried": "2026-12-24"
 },

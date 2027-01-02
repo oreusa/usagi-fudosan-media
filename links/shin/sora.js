@@ -178,7 +178,8 @@ function scFirs(x,W,Y,seed,s0,s1,gap,cols,skip){var r=rnd(seed);for(var X=r()*ga
 function TL(nx,W,h,Yn){return;/* 山すその街の灯（TOWN NOTE の「街」）：ところどころ集まって、あたたかい色で小さく光る */var rl=rnd(91);nx.save();nx.globalCompositeOperation="lighter";
       for(var lx=0;lx<W;lx+=3){var den=NZ(lx*.008,4,2);if(den<.38||rl()>(den-.3)*1.3)continue;var ly=Yn[Math.min(Yn.length-1,lx|0)]-3-rl()*rl()*h*.07,lr=.5+rl()*.8,lc=rl()<.8?"255,200,130":"210,225,255";
         var lg=nx.createRadialGradient(lx,ly,0,lx,ly,lr*7);lg.addColorStop(0,"rgba("+lc+",.3)");lg.addColorStop(1,"rgba("+lc+",0)");nx.fillStyle=lg;nx.fillRect(lx-lr*7,ly-lr*7,lr*14,lr*14);nx.fillStyle="rgba("+lc+",.95)";nx.beginPath();nx.arc(lx,ly,lr*.7,0,6.283);nx.fill()}nx.restore()}
-function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc(W,h),near=lowc(W,h),fx=far.getContext("2d"),nx=near.getContext("2d"),sea=null,X;
+/* 1/2 ホーム以外は、手前の木を昼だけ うすくする：相談の用紙・初売りの表・一覧の絞り込みの字が、木と重なって読めなかった（見張り＝kigi.js） */
+function scene(w,h,nt,season,rg,up){SC_UP=up||0;var TA=nt||K==="top"?1:.26;var W=Math.round(w*1.3),far=lowc(W,h),near=lowc(W,h),fx=far.getContext("2d"),nx=near.getContext("2d"),sea=null,X;
   if(season==="fuyu"){/* 12/6 owner「季節のやつもっとリアルでお洒落に」：雪山は1点ずつ（日の当たる面・青い影・岩の筋・奥ほど空にかすむ）、木は段になった針葉樹に雪 */
     var FC=nt?[26,44,82]:[214,226,243];
     /* 1点ずつ塗るのは軽くするため 1/3（奥）・1/2.4（手前の山）の大きさで描いて広げる */
@@ -193,7 +194,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     var TF=nt?[["#0B1426","#122039","#6F82B0"]]:[["#1E3440","#2B4552","#FFFFFF"],["#21383F","#2F4A4E","#F6F9FF"]],TFar=nt?[["#1A2847","#22325A","#5A6C98"]]:[["#7D93AC","#8FA4BA","#F2F6FC"]];
     scRim(nx,Yn,rg,nt,.7,0);
     scFirs(fx,W,Y2.map(function(v){return v+h*.012}),31,1.6,2.6,4,TFar,function(X){return NZ(X*.015,3,2)<.5});
-    scFirs(nx,W,Yn,4,4,8.5,8,TF,function(X){return NZ(X*.02,1,2)<.4});scFirs(nx,W,Yn.map(function(v){return v+6}),6,6,12,11,TF,function(X){return NZ(X*.022,5,2)<.52})
+    nx.globalAlpha=TA;scFirs(nx,W,Yn,4,4,8.5,8,TF,function(X){return NZ(X*.02,1,2)<.4});scFirs(nx,W,Yn.map(function(v){return v+6}),6,6,12,11,TF,function(X){return NZ(X*.022,5,2)<.52});nx.globalAlpha=1
     if(S3&&nt&&K!=="top")TL(nx,W,h,Yn)}
   else if(season==="haru"){var F=nt?"#262A48":"#F3E4EC";
     scLayer(fx,W,h,scRidge(W,h,7,.6,.08,"mtn"),nt?"#3E4466":"#C8CBE4",nt?"#2E3454":"#DCD6EA",{rim:nt?"rgba(220,210,240,.25)":"rgba(255,255,255,.6)",mist:[F,.07]});
@@ -202,7 +203,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     scRow(fx,W,Ym,21,2,3.2,5,"saku",SK,1,function(X){return NZ(X*.03,2,2)<.45});
     var Yn=scRidge(W,h,31,.76,.03,"roll");scLayer(nx,W,h,Yn,nt?"#2A3040":"#D3E2BC",nt?"#1F2434":"#BBD0A6",{rim:nt?"rgba(230,230,240,.2)":"rgba(255,255,255,.8)"});
     var GR=nt?[["#1A2030","#222A3A","#14181F"]]:[["#93B27E","#A9C592","#5F6E52"]];
-    scRim(nx,Yn,rg,nt,.75,0);scRow(nx,W,Yn,8,4.5,8,11,"saku",SK,2,function(X,r){return r()<.12});scRow(nx,W,Yn,9,3.5,5.5,26,"ki",GR,2.5);if(S3&&nt&&K!=="top")TL(nx,W,h,Yn)}
+    scRim(nx,Yn,rg,nt,.75,0);nx.globalAlpha=TA;scRow(nx,W,Yn,8,4.5,8,11,"saku",SK,2,function(X,r){return r()<.12});scRow(nx,W,Yn,9,3.5,5.5,26,"ki",GR,2.5);nx.globalAlpha=1;if(S3&&nt&&K!=="top")TL(nx,W,h,Yn)}
   else if(season==="natsu"){var hz=Math.round(h*(.64-SC_UP)),x=fx,r=rnd(77);
     if(!nt){/* 入道雲：ノイズで形を作る（上はもくもく・底は平ら）。光は右上から、底は青い影 */
       var cw=Math.round(W*.42),ch=Math.round(h*.2),cl=lowc(cw,ch),cx=cl.getContext("2d"),im=cx.createImageData(cw,ch),A=im.data;
@@ -222,7 +223,7 @@ function scene(w,h,nt,season,rg,up){SC_UP=up||0;var W=Math.round(w*1.3),far=lowc
     var Yn=scRidge(W,h,23,.74,.05,"mtn");var fg=nx.createLinearGradient(0,0,W,0);if(nt){fg.addColorStop(0,"#2A1E2C");fg.addColorStop(1,"#22202E")}else{fg.addColorStop(0,"#8A4436");fg.addColorStop(.35,"#94583C");fg.addColorStop(.65,"#864234");fg.addColorStop(1,"#946640")}
     scLayer(nx,W,h,Yn,"#000","#000",{});nx.globalCompositeOperation="source-atop";nx.fillStyle=fg;nx.fillRect(0,0,W,h);var dg=nx.createLinearGradient(0,Math.min.apply(null,Yn),0,h*.95);dg.addColorStop(0,"rgba(60,20,20,0)");dg.addColorStop(1,nt?"rgba(10,8,16,.6)":"rgba(70,32,28,.6)");nx.fillStyle=dg;nx.fillRect(0,0,W,h);nx.globalCompositeOperation="source-over";
     var AK=nt?[["#1C1420","#2A1E2C","#120C14","#3A2A3A"],["#1A1620","#28222E","#120C14","#383040"]]:[["#93362A","#B44A36","#4E2A22","#D97A5E"],["#A2552C","#C46E3A","#4E2A22","#E29A68"],["#A27A36","#C49A4C","#4E3622","#E2C07A"],["#4E5A3A","#626E46","#3A3020","#86955E"]];
-    scRim(nx,Yn,rg,nt,.8,0);scRow(nx,W,Yn,11,3.5,6.5,6,"ki",AK,2);scRow(nx,W,Yn,12,4,7,7,"ki",AK,8);scRow(nx,W,Yn,13,4.5,8,8,"ki",AK,15);if(S3&&nt&&K!=="top")TL(nx,W,h,Yn)}
+    scRim(nx,Yn,rg,nt,.8,0);nx.globalAlpha=TA;scRow(nx,W,Yn,11,3.5,6.5,6,"ki",AK,2);scRow(nx,W,Yn,12,4,7,7,"ki",AK,8);scRow(nx,W,Yn,13,4.5,8,8,"ki",AK,15);nx.globalAlpha=1;if(S3&&nt&&K!=="top")TL(nx,W,h,Yn)}
   SC_UP=0;return {far:scUp(far,W,h),near:scUp(near,W,h),sea:sea}}
 /* 夏の海の光る波：太陽（夜は月）の真下に、きらっと光っては消える短い光（奥ほど細かく・手前ほど広く） */
 function scGlints(n){var r=rnd(3),G=[];for(var i=0;i<n;i++){var u=r()+r()+r()-1.5;G.push({t:r(),o:u,f:1.2+r()*2.4,p:r()*6.283})}return G}
@@ -355,7 +356,7 @@ function near(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/
 /* 12/6 保存したもの：1件ページ（/o/・/kaiten/）の「保存」→ トップに 近い日順で「あしたから・あしたまで・あした開店」（この端末だけ・tn_saved） */
 function svGet(){try{return JSON.parse(localStorage.getItem("tn_saved")||"[]")}catch(e){return[]}}
 function svPut(L){try{localStorage.setItem("tn_saved",JSON.stringify(L.slice(-80)))}catch(e){}}
-function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/([\w-]+)$/.exec(p),h=D.querySelector("h1");if(!m||!h||D.querySelector(".svb"))return;
+function savebtn(){var p=location.pathname.replace(/\.html$/,""),m=/^\/(o|kaiten)\/([\w-]+)$/.exec(p),h=D.querySelector("h1");if(!m||!h||D.querySelector(".svb")||/見つかりません/.test(h.textContent))return;
  var it={u:p,t:((h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent)||"").replace(/\s*(\d{4}\s*)?日程・場所.*$/,"").trim().slice(0,60),k:m[1]==="o"?"o":"k"};
  /* 12/25 日が変わった店はアドレスの日付が古いまま → ページに出ている日を使う。日が未発表の店は「2027年1月下旬」のまま覚える（1日と決めつけない）・閉まる店は「閉店」 */
  if(it.k==="k"){var w=/^kan-|^kouji$/.test(m[2])?null/* 館のまとめ・工事の一覧は1つの日が無い */:D.querySelector(".sp-when[data-d]"),wb=w&&w.querySelector("b"),wt=wb&&wb.firstChild?wb.firstChild.textContent.trim():"",dd=w?w.dataset.d:"";if(w&&w.dataset.k==="close")it.c=1;

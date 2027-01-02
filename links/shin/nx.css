@@ -159,7 +159,7 @@ html.nx-kt .kgh b{font-size:17px;font-weight:600;letter-spacing:-.01em}
 html.nx-kt .kl{background:var(--nxg)}
 html.nx-kt .kl.hot{color:var(--ac);background:var(--acs)}
 html.nx-kt .kbx{background:none;border:0;border-radius:0;overflow:visible}
-html.nx-kt .krw{grid-template-columns:52px 1fr 12px;padding:10px 2px;border-top:1px solid var(--nxb)}
+html.nx-kt .krw{grid-template-columns:76px 1fr 12px;padding:10px 2px;border-top:1px solid var(--nxb)}
 html.nx-kt .kbx>:first-child .krw,html.nx-kt .kbx>.krw:first-child{border-top:0}
 html.nx-kt .kth{width:52px;height:52px;border-radius:14px}
 html.nx-kt .ktx b{font-weight:600}
@@ -225,8 +225,8 @@ html.nx.nt .pbr.on{background:rgba(255,225,160,.10)}
 @media (min-width:900px){html.nx .nxie .nxsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}html.nx .nxie .nxpb{position:sticky;top:80px}}
 /* 12/4 owner「開店閉店 写真少なすぎ・メモみたい・紹介する気ある？一つ一つ」：1店ずつ紹介文（2行）と大きめの写真 */
 html.nx-kt .ktx .kin{font-size:13px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html.nx-kt .krw.kphr{grid-template-columns:108px 1fr 12px;gap:14px;padding:14px 2px}
-html.nx-kt .krw.kphr .kth{width:108px;height:108px;border-radius:16px}
+html.nx-kt .krw.kphr{grid-template-columns:76px 1fr 12px;gap:14px;padding:14px 2px}
+html.nx-kt .krw.kphr .kth{width:76px;height:76px;border-radius:16px}
 @media (min-width:900px){html.nx-kt .krw.kphr{grid-template-columns:168px 1fr 12px}html.nx-kt .krw.kphr .kth{width:168px;height:118px}html.nx-kt .ktx .kin{-webkit-line-clamp:3}}
 /* 12/4 競合くらべ（LOHACO・トクバイ・価格.com は1画面目に大きな品物の写真）：値下がりが少ない時も小さな行にせず、3つ並びの大きな写真に */
 html.nx .nxdpS .nxdps{grid-template-columns:repeat(3,1fr)!important;gap:8px}

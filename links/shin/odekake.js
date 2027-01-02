@@ -127,11 +127,12 @@ function tenko(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(
 /* 12/20 手本O①：料金の札。「無料」は緑、入場料などがはっきり読める時だけ「1,200円」（分からない物は出さない） */
 function yen(x){if(x.yen!=null)return x.yen;if(x.f)return "無料";var t=[x.fe,x.v,x.a].filter(Boolean).join("。");var m=/(?:^|[。、\s・（(]|一般|大人|入場料|入館料|観覧料|参加費|料金|中学生以上|高校生以上)[:：\s]*([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{2,4})円/.exec(t);if(m&&!/割引|ポイント|送料|駐車/.test(t.slice(Math.max(0,m.index-6),m.index+m[0].length)))return m[1]+"円";if(/(入場|入館|観覧|参加|見学|拝観)無料|^無料/.test(t))return "無料";return ""}
 function yenTag(x){var y=yen(x);return y?'<i class="yen'+(y==="無料"?" fr":"")+'">'+y+'</i>':""}
-function card(x){if(cache[x.i])return cache[x.i];
+/* 1/2 同じ写真（ひらかたパークの観覧車）が上のほうに何枚も並んでいた → 1つの一覧では最初の1枚だけ写真、あとは印の絵 */function una(L){var U={};return L.map(function(x){if(!x.im)return x;if(!U[x.im]){U[x.im]=1;return x}var y=x._u1||(x._u1=Object.assign({},x));y.im="";y.nx=1;return y})}
+function card(x){var ck=x.i+(x.nx===1?"n":"");if(cache[ck])return cache[ck];
   var a=el('<a class="cd" href="'+(x.o?"/o/"+x.o:esc(x.u))+'" data-i="'+x.i+'" style="--gc:'+x.g[1]+'"><div class="im" style="background-color:'+(x.th?avg(x.th):x.g[2])+'">'+(x.im?'<img alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/ph/m/\',\'/ph/\')" src="'+sm(x)+'">':tile(x))+(document.documentElement.classList.contains("k6")?lt(x)+yenTag(x):"")+'</div>'+
    '<span class="hv'+(HV[hvKey(x)]?" on":"")+'" role="button" tabindex="0" aria-label="♡で残す" aria-pressed="'+(HV[hvKey(x)]?"true":"false")+'">'+HVI+'</span><div class="lb"><span class="g">'+x.g[3]+'</span><span>'+esc(x.p)+(city(x)?'・'+esc(city(x)):'')+'</span>'+(document.documentElement.classList.contains("k6")?"":lt(x))+'</div><h4>'+esc(x.t).replace(/(^|[^\d.,])(\d[\d.,]*\d)/g,'$1<span class="nw">$2</span>')+'</h4>'+(x.hk?'<p class="hk">'+esc(x.hk)+'</p>':'')+'<div class="dt">'+tenko(x)+(x.sh?'<b class="shd">'+(x.sh==="休みの日"?"きょうはお休み":"きょうは休館")+'</b>':'')+when(x)+(hm(x)&&!tenko(x)?'<span class="tm">'+hm(x)+'</span>':'')+'</div><div class="vn">'+esc(vnOf(x))+'</div></a>');
   var im=$("img",a);if(im){if(im.complete)im.classList.add("ld");else im.onload=function(){im.classList.add("ld")}}
-  return cache[x.i]=a}
+  return cache[ck]=a}
 var grid=$("#grid"),first=true;
 function hvTap(e){var h=e.target.closest&&e.target.closest(".hv");if(!h)return;e.preventDefault();e.stopPropagation();
   var c=h.closest(".cd"),x=IT.filter(function(y){return String(y.i)===c.dataset.i})[0];if(!x)return;var k=hvKey(x);
@@ -146,7 +147,7 @@ function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n,wl={now:"開催�
   else{$("#ch").innerHTML=esc(pr)+"・"+(S.g==="_hv"?"♡で残した":wl)+" <b data-n='"+L.length+"'>"+L.length+"</b>件";$("#cs").textContent=S.g==="_hv"?"この端末にだけ残っています":S.g&&G[S.g]?G[S.g][3]:(S.w==="we"?(SAT===SUN?md(SUN):md(SAT)+"・"+md(SUN)):"")}
   if(anim&&!first)S_.countUp($("#ch b"));
   var old={};if(anim&&!RM)$$(".cd",grid).forEach(function(c){old[c.dataset.i]=c.getBoundingClientRect()});
-  var frag=document.createDocumentFragment();show.forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
+  var frag=document.createDocumentFragment();una(show).forEach(function(x){frag.appendChild(card(x))});grid.replaceChildren(frag);
   if(!L.length)grid.innerHTML='<div class="none" style="grid-column:1/-1">この条件のおでかけは、いまはありません</div>';
   /* 1/1 季節が終わって1件も無いページ（紅葉・クリスマスケーキ）が「この条件の…ありません」だけで行き止まりだった → 終わった事と次に見る所を言う */
   var KO={koyo:["この秋の紅葉は終わりました。つぎの秋にまた更新します。",[["おでかけを見る","/odekake"],["イルミネーションを見る","/illumination"]]],cake:["クリスマスケーキの予約は終わりました。つぎの秋にまた更新します。",[["バレンタインの催しを見る","/valentine"],["いちご狩りを見る","/ichigo"]]],toshikoshi:["除夜の鐘と年越しの催しは終わりました。つぎの冬にまた更新します。",[["初詣を見る","/hatsumode"],["おでかけを見る","/odekake"]]],christmas:["クリスマスの催しは終わりました。つぎの冬にまた更新します。",[["イルミネーションを見る","/illumination"],["おでかけを見る","/odekake"]]]}[location.pathname.split("/")[1].split("-")[0].replace(/\.html$/,"")];
