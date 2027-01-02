@@ -141,7 +141,7 @@ def pages(region, site, items, more, td, minimum=5):
             bun = t + str(x.get("ds") or "") + str(r.get("note") or "") + str(r.get("time") or "")
             it["k"] = next(k for k, _, _, w in T["k"] if not w or re.search(w, bun))
             if it.get("f"): it["ks"] = [it["k"], "muryo"]
-            it["hk"] = "／".join(v for v in (jikan, nedan) if v) or "時間は公式ページで"
+            it["hk"] = "／".join(v for v in (jikan, nedan) if v) or "時間は公式ページで確認"
             it["rows"] = [[a, b] for a, b in (("時間", _kiru(r.get("time") or x.get("h"), 160)), ("料金", _kiru(r.get("price") or x.get("fe"), 160))) if b]
             it["id"] = x.get("o") or key(t)[:20]
             its.append(it)
