@@ -474,7 +474,7 @@ for sp in spots:
     # 11/9 全文点検：「いまは／公式ページで」は意味が通らない → 開催の状態が分かる時だけ出す
     if stat: big += f'<div><span>いまは</span><b style="color:{pc};font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{e(stat)}</b></div>'
     # 11/20 料金が分かる時は「入場：公式で確認」を出さない（下の「料金」の行で分かる）
-    if sp["free"] or not mo.get("price"): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else ("申し込みは不要（料金は公式で確認）" if FUYOU.search(mo.get("note", "")) else "公式で確認")}</b></div>'
+    if sp["free"] or (not mo.get("price") and FUYOU.search(mo.get("note", ""))): big += f'<div><span>入場</span><b style="color:#2B2622;font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700">{("無料（一部有料）" if sp.get("part") else "無料") if sp["free"] else ("申し込みは不要（料金は公式で確認）" if FUYOU.search(mo.get("note", "")) else "公式で確認")}</b></div>'
     # 12/17 夜の提案（687/688/694/698）：「時間」「料金」の1つの欄に、最終入場・受付・予約・申込が混ざって読みにくかった → 区切りごとに別の欄へ（文はそのまま・並べ替えるだけ）
     def _wake(t, rx):
         seg, cur, dep = [], "", 0   # かっこの中では切らない（「（開場17:00、最終入場21:30）」）
