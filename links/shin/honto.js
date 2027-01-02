@@ -22,7 +22,7 @@ function row(x,k){
   var ref=x.ref||["",x.first],fact='<span class="hrf">'+esc(ref[0])+' '+yen(ref[1])+'円 <i>→</i> 今 <em>'+yen(x.now)+'円</em></span>',big;
   if(x.v==="a")big='<b>−'+Math.round((1-x.now/x.first)*100)+'<small>%</small></b>';
   else if(x.v==="c")big='<b>+'+Math.round((x.now/ref[1]-1)*100)+'<small>%</small></b>';
-  else{var df=x.now-x.first;big='<b class="hrt">'+(df===0?"はじめと同じ":df>0?"はじめより<br>"+yen(df)+"円高い":"はじめより<br>"+yen(-df)+"円安いだけ")+'</b>'}
+  else{var df=x.now-x.first;big='<b class="hrt">'+(df===0?"はじめと<br>同じ":df>0?"はじめより<br>"+yen(df)+"円高い":"はじめより<br>"+yen(-df)+"円安いだけ")+'</b>'}
   return '<li><a class="hr v'+x.v+'" href="'+esc(x.url)+'" target="_blank" rel="nofollow sponsored noopener" data-k="本当に安い｜'+x.v+'｜'+(k+1)+'">'+img(x.img)+
     '<span class="hrm"><b>'+esc(x.n)+'</b>'+fact+'</span><span class="hrr">'+big+spark(x)+'</span></a></li>';
 }
@@ -56,7 +56,7 @@ var st=document.createElement("style");st.textContent=[
 ".hh span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 8px 3px 0;vertical-align:middle}",
 ".hh.va span::before,.hr.va .hsd{background:#2E9150;fill:#2E9150}.hh.vb span::before,.hr.vb .hsd{background:#C08A1E;fill:#C08A1E}.hh.vc span::before,.hr.vc .hsd{background:#C2493A;fill:#C2493A}",
 ".hcap{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--sub)}",
-".hlist{list-style:none;margin:8px 0 0;padding:0}.hlist li{border-bottom:1px solid var(--line)}",
+".hlist{list-style:none;margin:10px 0 0;padding:2px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.hlist li+li{border-top:1px solid var(--line)}",
 ".hr{display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:12px 0;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}",
 ".hr:active{opacity:.6}",
 ".hti{display:block;width:56px;height:56px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}.hti img{width:100%;height:100%;object-fit:contain}.hti.no{background:var(--chip)}",

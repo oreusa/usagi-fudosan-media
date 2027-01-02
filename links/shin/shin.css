@@ -1779,3 +1779,6 @@ html.k6 .krw .ktx>b,html.k6 .nxmgc>b{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:379px){.nav a,.nav button{font-size:10px;letter-spacing:-.04em;flex:1 1 auto}html.mr .k5live{white-space:nowrap;gap:5px;padding:8px 9px;font-size:11.5px}html.mr .k5d b{font-size:46px}}
 /* 1/2 季節が終わって0件のページ：絞り込み・件数・地図を出さない（shin.js が html.kara を付ける） */
 html.kara #bar,html.kara .m2cnt,html.kara .knlb{display:none!important}
+/* 1/2 初売りの「いつから開く」の表が、山の背景に直に乗って読みにくかった → ほかの一覧と同じ白い札に入れて、行の間に線 */
+.htc{margin:6px 0 16px;padding:4px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.htc table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}.htc tr+tr td{border-top:1px solid var(--line)}.htc td:last-child:nth-child(2){font-weight:600;text-wrap:balance}
+@media (min-width:900px){.htc{padding:6px 24px}}
