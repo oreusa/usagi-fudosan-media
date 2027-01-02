@@ -56,7 +56,7 @@ html[data-k] label{font-weight:600;font-size:15px}
 html[data-k] hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 /* 大きい数字のマス（街・おでかけ1件・地価・空き家） */
 html[data-k] .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
-html[data-k] .big>div{background:var(--chip)!important;border-radius:18px;padding:14px 16px;border:0}
+html[data-k] .big>div{background:transparent!important;border-radius:18px;padding:14px 16px;border:0}
 html[data-k] .big span{display:block;font-size:13px;color:var(--sub);letter-spacing:0}
 html[data-k] .big b{display:block;font:600 24px/1.25 var(--kf);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)!important;margin-top:4px}
 html[data-k] .big b small{font-size:14px!important;font-weight:500;margin-left:2px}
@@ -381,12 +381,12 @@ html[data-k=kau] header.v4top{display:none}
 html[data-k=kau] main.v4{display:block;max-width:680px;margin:0 auto;padding:22px 20px 130px}
 html[data-k=kau] .pr{margin:0;font-size:12px;color:var(--mut)}
 html[data-k=kau] .ohb{display:inline-block;margin:14px 0 0;font-size:14px;color:var(--sub);text-decoration:none}
-html[data-k=kau] main.v4 h1{margin-top:14px}
+html[data-k=kau] main.v4 h1{margin-top:12px}
 html[data-k=kau] h1 small{display:block;margin-top:8px;font:400 15px/1.5 var(--kf);color:var(--sub)}
-html[data-k=kau] .lead{margin-top:10px;font-size:15px;line-height:1.7;color:var(--sub)}
+html[data-k=kau] .lead{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink)}
 html[data-k=kau] .lead .n{color:var(--ink);font-weight:600}
-html[data-k=kau] ol.rkl{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
-html[data-k=kau] ol.rkl li{border-bottom:1px solid var(--line)}
+html[data-k=kau] ol.rkl{list-style:none;margin:20px 0 0;padding:2px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+html[data-k=kau] ol.rkl li+li{border-top:1px solid var(--line)}
 html[data-k=kau] ol.rkl a{display:flex;align-items:center;gap:12px;padding:14px 0;text-decoration:none;color:var(--ink)}
 html[data-k=kau] ol.rkl .no{flex:none;width:20px;font:600 15px/1 var(--kf);color:var(--mut);text-align:center}
 html[data-k=kau] ol.rkl li:first-child .no{color:var(--ink)}
@@ -395,7 +395,7 @@ html[data-k=kau] ol.rkl .tx{flex:1;min-width:0}
 html[data-k=kau] ol.rkl .nm{margin:0;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html[data-k=kau] ol.rkl .pz{margin:4px 0 0;font-size:13px;color:var(--sub)}
 html[data-k=kau] ol.rkl .pz b{font:600 18px/1.2 var(--kf);color:var(--ink)}
-html[data-k=kau] ol.rkl .pz span{margin-left:6px;white-space:nowrap}
+html[data-k=kau] ol.rkl .pz span{white-space:nowrap}
 html[data-k=kau] ol.rkl .sh{margin:2px 0 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-k=kau] ol.rkl .go{flex:none;padding:7px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 13px/1 var(--kf)}
 html[data-k=kau] main.v4>p[style]{margin:12px 0 0!important}
@@ -549,7 +549,7 @@ html body .bud{background:transparent!important;padding-left:0!important;padding
 html body .sum,html body .big,html body .jn{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0!important;margin-top:18px;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
 html body .sum>div,html body .big>div,html body .jn>div{margin:0!important;padding:14px 12px 13px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 html body .sum>div:nth-child(2n),html body .big>div:nth-child(2n),html body .jn>div:nth-child(2n){border-left:1px solid var(--line)!important}
-html body .sum>div:nth-child(2n+1),html body .big>div:nth-child(2n+1),html body .jn>div:nth-child(2n+1){padding-left:0!important}
+html body .sum>div:nth-child(2n+1),html body .jn>div:nth-child(2n+1){padding-left:0!important}html body .big:has(>div){background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px!important;overflow:hidden}html body .big>div{padding-left:16px!important}
 html body .sum>div:nth-child(n+3),html body .big>div:nth-child(n+3),html body .jn>div:nth-child(n+3){border-top:1px solid var(--line)!important}
 
 html body .drel{display:block!important;margin-top:4px}

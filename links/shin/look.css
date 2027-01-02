@@ -339,7 +339,7 @@ html.lk-f.nt .go i{background:rgba(0,0,0,.08)!important;color:#1D1D1F!important}
 html.lk-f h1{font-size:36px!important;font-weight:800!important;line-height:1.14!important;letter-spacing:-.035em!important}
 html.lk-f .im,html.lk-f .im img,html.lk-f .in,html.lk-f .in img,html.lk-f .lim,html.lk-f .lim img{border-radius:16px!important}
 html.lk-f .c3t,html.lk-f .c3t img{border-radius:24px!important}
-html.lk-f.sk .head h1,html.lk-f.sk .s3h h1{font-size:min(34px,8.6vw)!important;line-height:1.18!important}
+html.lk-f.sk .head h1,html.lk-f.sk .s3h h1{font-size:23px!important;line-height:1.35!important}
 /* 21:44 実家・空き家の府県の帯（.flt）が、流すと出る題の帯（#tb 高さ44px）の下にもぐって、題の両側から府県の名前がのぞいていた → 題の帯のすぐ下に付ける */
 html.lk.sk .flt{top:44px!important}
 html.lk-f #tb,html.lk-f .sk-tb{background:rgba(248,248,250,.95)!important}html.lk-f.nt #tb,html.lk-f.nt .sk-tb{background:rgba(9,12,22,.93)!important}
@@ -428,7 +428,8 @@ html.lk .wrap.dc{padding-bottom:24px!important}
 html.lk .yh a{min-width:0;padding:0 4px!important;font-size:13px!important;letter-spacing:-.02em;white-space:nowrap}
 html.lk .yh a i{font-size:11px}
 /* 11/21 owner「文字が太いだけでお洒落でもない」→ 見本 ?ty=1（lk-t1）：見出しは細く大きく・字の間を詰める（Apple の型）。上に細い英字。写真の色を少し整える */
-html.lk-t1 .h1t,html.lk-t1 main h1,html.lk-t1.lk-f h1{font-weight:300!important;letter-spacing:-.045em!important;line-height:1.18!important;font-size:min(38px,9.4vw)!important;color:var(--ink,#1d1d1f)}
+/* 1/2 前の土台のページだけ題が細く大きく（3行）残っていた → ほかのページと同じ大きさ・太さに */
+html.lk-t1 .h1t,html.lk-t1 main h1,html.lk-t1.lk-f h1{font-weight:800!important;letter-spacing:-.01em!important;line-height:1.35!important;font-size:23px!important;color:var(--ink,#1d1d1f)}
 html.lk-t1 .h1t[data-en]::before{content:attr(data-en);display:block;font:500 11px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.34em;margin:0 0 16px 2px;color:rgba(29,29,31,.72)}
 html.lk-t1 main h2,html.lk-t1 .sec h2,html.lk-t1.lk-d .sec h2{font-weight:300!important;font-size:22px!important;letter-spacing:-.03em!important}
 html.lk-t1 .cd h4{font-weight:600!important;font-size:15px!important;letter-spacing:-.01em;line-height:1.45!important}
