@@ -476,6 +476,16 @@ def toshikoshi(path, region, today=None):
     return its
 
 
+def _hizuke(text, today):
+    """「2027/01/18〜2027/01/22」→「1/18（月）〜1/22（金）」。半年より離れた日だけ年を残す（1/2）"""
+    def one(m):
+        day = datetime.date(int(m[1]), int(m[2]), int(m[3]))
+        week = "月火水木金土日"[day.weekday()]
+        year = "" if abs((day - today).days) < 180 else f"{day.year}年"
+        return f"{year}{day.month}/{day.day}（{week}）"
+    return re.sub(r"(20\d\d)/(\d{1,2})/(\d{1,2})(?: (?=から|まで|廃止|最終))?", one, text)
+
+
 def kawaru(path, region, today=None):
     """11/28 月：道と電車・バスが変わる日（夜の【夜 変わる日】）。列：地域・都府県・市区・何が・いつ・どう変わる・ひとこと・公式URL。
     書いてある一番遅い日の14日後まで出す（「◯◯ いつから」で検索する人の入口）"""
@@ -493,6 +503,7 @@ def kawaru(path, region, today=None):
         ds = [datetime.date(int(a), int(b), int(c)) for a, b, c in re.findall(r"(20\d\d)/(\d{1,2})/(\d{1,2})", when)]
         if not ds: continue
         if max(ds) + datetime.timedelta(days=14) < today: continue
+        when = _hizuke(when, today)
         us = urls.split()
         it = {"t": n, "p": _pf(pf), "a": pf, "v": city, "k": "kawa", "u": us[0] if us else "", "ub": "公式のお知らせを見る", "id": hashlib.sha1(n.encode()).hexdigest()[:6],
               "rows": [["いつ", clean(when)], ["どう変わる", clean(how)], ["使う人へ", clean(tip)]],
