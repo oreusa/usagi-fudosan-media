@@ -367,6 +367,8 @@
  "hero_odekake_note": "12/18 月：表紙の大きい1件目に使ってよい写真（手本の伏せ採点「色の濃い HDR・季節違いの写真は素材写真に見える」→ 自然な色で季節が合う物だけを目で選んだ。冬＝夜の光・スケート）。ここに無い時は大きい1件目を出さない",
  "kisetsu_ng_note": "12/18 手本の3体テスト：季節・中身と合わない写真（12月に夏の緑・キノコ展にキノコ無し・クリスマスに夏の青空・SHIBUYA SKY に交差点）。v2list.cover がホームで写真なしにする",
  "kisetsu_ng": ["c0ab350f.webp", "27b0a1c0.webp", "326f7e77.webp", "8c1acd81.webp", "4b4fc435.webp", "33b3d4fa.webp", "06e08107.webp", "5d7ca651.webp", "bef0fc13.webp", "b82306c5.webp", "8051bba2.webp", "cfa7341a.webp", "98b9e8c4.webp", "674a74cf.webp"],
+ "omote": ["bb99bc31.webp", "45d68cc8.webp", "b3861ed0.webp", "2bda43bc.webp", "5de8873f.webp", "019dfe55.webp", "511c41d5.webp", "8ec628a3.webp", "3a384877.webp", "cf21459f.webp", "605c2e01.webp"],
+ "omote_note": "1/2 ホームのいちばん大きい写真（今日・今週末のカード）が地味な建物や街の遠景だった → 目で見て有名できれいな所だけをここに、出したい順に書く。開いている日だけ先に出る",
  "yoru_ok": ["162eb27e.webp", "b3861ed0.webp", "019dfe55.webp", "511c41d5.webp", "01bbeb84.webp", "5de8873f.webp", "25c0749d.webp", "fdd2ebf4.webp", "8ec628a3.webp", "45d68cc8.webp", "ad4ea606.webp"],
  "yoru_ok_note": "1/2 光の催しの一覧に昼の駅・ビルの写真が並んでいた → 目で見て夜の光が写っている写真だけをここに書く。無い物は写真なしで出す",
  "hero_day": [
