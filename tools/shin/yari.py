@@ -465,6 +465,7 @@ def kaimawari(t):
     mid = mid.replace(' style="color:#A8432F"', '')
     for a_, b_ in (('tx', 'ktx'), ('nm', 'knm'), ('mt', 'kmt2'), ('sh', 'ksh'), ('go', 'kgo')):
         mid = mid.replace(f'<span class="{a_}">', f'<span class="{b_}">')
+    mid = re.sub(r'(レビュー[\d,]+件)', r'<span class="nwr">\1</span>', mid)  # 1/2 「レビュー11,173／件」と数の後で折れていた
     # はちみつ入りの食べ物・飲み物は、1歳未満に与えてはいけない（厚生労働省）。買うボタンの手前に必ず書く。肌や髪に使う品は除く
     def honey(m):
         c = m.group(0)

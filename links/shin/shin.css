@@ -623,7 +623,7 @@ html.nt .cmap .pl{fill:#D9DDE6!important}html.nt .cmap .pn{fill:#F5F5F7}
 .dc .dbtn small{display:block;font-weight:400;font-size:13px;opacity:.75;margin-top:3px}
 .dc .dbtn::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-weight:400}
 .dc .dbtn:active{transform:scale(.985)}
-.dc .dbtn2{display:block;margin:12px 0 0;padding:15px 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 15px var(--sans);text-align:center}
+.nwr{white-space:nowrap}.dc .dbtn2{text-wrap:balance;word-break:auto-phrase;display:block;margin:12px 0 0;padding:15px 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 15px var(--sans);text-align:center}
 .dc details:where(:not(.svc)){border-top:1px solid var(--line)}
 .dc details:where(:not(.svc)):last-child{border-bottom:1px solid var(--line)}
 .dc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;font:500 16px/1.5 var(--sans);color:var(--ink)}
