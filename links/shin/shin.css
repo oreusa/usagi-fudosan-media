@@ -1330,6 +1330,7 @@ html.rkm #rkm{margin-top:14px}
 .rkw{display:block;margin-top:4px;font:600 14px/1.5 var(--sans);color:var(--ink);letter-spacing:0}
 /* 札の形（AとBを1つに）：1本ずつ白い札・左上に分野の絵と色（色は目印だけ）・上位3つの横の棒 */
 html.rkm #rkm{margin-top:14px}
+@media (min-width:1000px){html.rkm #rkm{display:grid;grid-template-columns:1fr 1fr;gap:16px}html.rkm #rkm>*{margin:0;min-width:0}}
 .rkc .rc{margin:0 0 12px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -14px rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.05)}
 html.nt .rkc .rc{background:#1C1F2B;border-color:rgba(255,255,255,.12);box-shadow:0 10px 28px -16px rgba(0,0,0,.6)}
 .rkc .rc>a{padding:14px 16px 14px}
