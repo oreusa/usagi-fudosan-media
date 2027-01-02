@@ -17,6 +17,16 @@ PLACE = ("hatsumode", "toshikoshi", "christmas", "hatsuuri")
 # 12/17 夜の提案 #17：公式が営業時刻だけ（初売りの企画・福袋の記載なし）の店は「初売り」と呼ばず「年始の営業」
 EIGYO = re.compile(r"企画[^。]*(記載なし|確認できず|なし)|記載なし|確認できず")
 NEN = False  # 12/22 夜の指摘：年始の営業時間だけが分かっている店（初売りも福袋も公式に無い）を「初売り・福袋です」「初売り：店名」の暦で出していた → 「年始の営業」と呼ぶ
+def hatsu_sugi(x, hi):
+    """初詣の1か所のページで、もう過ぎた事だけの欄か（1/2 からは「いつ 大晦日の夜から」・日ごとの表と同じ「時間」を出さない）"""
+    k, v = x
+    if kyou() < "2027-01-02": return False
+    if k == "いつ": return bool(re.match(r"大晦日|元日|12/31|1/1(?!\d)", v)) and not re.search(r"[〜～]\s*1/\d|まで", v)
+    days = [int(a or b) for a, b in re.findall(r"1/(?:\d+〜)?(\d+)|(?<![\d/])(\d{1,2})日", v)]
+    saki = [int(m) for a, _ in hi for m in re.findall(r"^1/(\d+)", a)]
+    return k == "時間" and bool(saki and days) and max(d for d in days if d < 30) <= max(saki) if [d for d in days if d < 30] else False
+
+
 def kasanaru(x, hi):
     """初売りの1館のページで、日ごとの表（hi）にもう書いてある欄か。表に無い日・売り場の話がある欄は残す"""
     k, v = x
@@ -407,6 +417,7 @@ def fix(frag, seg, h1, pf, path):
     if seg in PLACE:
         # 12/8 owner「改善点ない？」→ 短い欄は2列（.w を付けないと shin.css が2列にする）・長い欄は1列・分からない欄は1行にまとめる
         allr = [x for x in rows if x not in HI] + rest
+        if seg == "hatsumode": allr = [x for x in allr if not hatsu_sugi(x, HI)]
         if HI and seg == "hatsuuri": allr = [x for x in allr if not kasanaru(x, HI)]  # 1/2 上の日ごとの表と同じ事（「いつ 1/4から」「1/1〜3休業、1/4 10:00営業再開」）が2回並んでいた
         sh = [(k, v) for k, v in allr if known(v) and len(v) <= 16 and not GH]
         lo = [(k, v) for k, v in allr if known(v) and (len(v) > 16 or GH)]

@@ -148,6 +148,9 @@ def render(pref, title, city, label):
         bx = lx + 16 * sw
         if bx + bw > vx + W - 6 * sw: bx = lx - 16 * sw - bw
         by = ly - 30 * sw - bh / 2
+        if bx < vx + 6 * sw:  # 1/2 左にも入らない長い名前（「おんじゅくまちかど…」の頭が切れていた）→ ピンの下か上の真ん中に、はみ出さないように置く
+            bx = min(max(vx + 6 * sw, lx - bw / 2), vx + W - 6 * sw - bw)
+            by = ly + 10 * sw if ly + 10 * sw + bh < vy + H - 6 * sw else ly - 42 * sw - bh
         if by < vy + 4 * sw or (bx < vx + 130 * sw and by < vy + 52 * sw): by = ly + 10 * sw  # 上の府県名とぶつかる時はピンの下へ
         out.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="{bh / 2:.1f}" fill="#fff" style="filter:drop-shadow(0 1px 2px rgba(60,40,20,.12)) drop-shadow(0 3px 8px rgba(60,40,20,.12))"/>'
                    f'<text x="{bx + bw / 2:.1f}" y="{by + bh / 2:.1f}" text-anchor="middle" dominant-baseline="central" style="font-family:\'Zen Kaku Gothic New\',sans-serif;font-weight:700;font-size:{12 * sw:.2f}px;letter-spacing:.04em" fill="#3A2F28">{html.escape(t)}</text>')
