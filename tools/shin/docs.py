@@ -30,7 +30,7 @@ def uru(L):
     body = (
         '<section class="dsec"><span class="dno">1</span><h2>街の相場を見る</h2><p>あなたの街で、実際に売れた家の値段（国の資料）を見ます。</p>'
         '<input class="din" id="tq" type="search" placeholder="街の名前（例：寝屋川市）" autocomplete="off" aria-label="街の名前で探す"><div id="tqo"></div>'
-        '<a class="dbtn2" href="/ikura" data-k="売る前に｜いくらで売れる">種類と広さから、売れそうな値段の目安を出す（30秒）</a></section>'
+        '<a class="dbtn2" href="/ikura" data-k="売る前に｜いくらで売れる">種類と広さで値段の目安を見る（30秒）</a></section>'
         '<section class="dsec"><span class="dno">2</span><h2>値段を聞く（無料）</h2><p>「いくらで売れそうか」を、このサイトから聞けます。売るか決めていなくても大丈夫です。</p>'
         f'<a class="dbtn" href="{MOU}" data-k="売る前に｜申し込む">いくらで売れそうか聞く<small>無料・お名前は任意・約1分</small></a></section>'
         '<section class="dsec"><span class="dno">3</span><h2>大事なことを知っておく</h2>' + acc(know) + '</section>'

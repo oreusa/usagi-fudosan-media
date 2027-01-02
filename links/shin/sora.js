@@ -179,7 +179,7 @@ function TL(nx,W,h,Yn){return;/* 山すその街の灯（TOWN NOTE の「街」�
       for(var lx=0;lx<W;lx+=3){var den=NZ(lx*.008,4,2);if(den<.38||rl()>(den-.3)*1.3)continue;var ly=Yn[Math.min(Yn.length-1,lx|0)]-3-rl()*rl()*h*.07,lr=.5+rl()*.8,lc=rl()<.8?"255,200,130":"210,225,255";
         var lg=nx.createRadialGradient(lx,ly,0,lx,ly,lr*7);lg.addColorStop(0,"rgba("+lc+",.3)");lg.addColorStop(1,"rgba("+lc+",0)");nx.fillStyle=lg;nx.fillRect(lx-lr*7,ly-lr*7,lr*14,lr*14);nx.fillStyle="rgba("+lc+",.95)";nx.beginPath();nx.arc(lx,ly,lr*.7,0,6.283);nx.fill()}nx.restore()}
 /* 1/2 ホーム以外は、手前の木を昼だけ うすくする：相談の用紙・初売りの表・一覧の絞り込みの字が、木と重なって読めなかった（見張り＝kigi.js） */
-function scene(w,h,nt,season,rg,up){SC_UP=up||0;var TA=nt||K==="top"?1:.26;var W=Math.round(w*1.3),far=lowc(W,h),near=lowc(W,h),fx=far.getContext("2d"),nx=near.getContext("2d"),sea=null,X;
+function scene(w,h,nt,season,rg,up){SC_UP=up||0;var TA=nt||/^\/?$|^\/cover\d?$/.test(P0)?1:.26;var W=Math.round(w*1.3),far=lowc(W,h),near=lowc(W,h),fx=far.getContext("2d"),nx=near.getContext("2d"),sea=null,X;
   if(season==="fuyu"){/* 12/6 owner「季節のやつもっとリアルでお洒落に」：雪山は1点ずつ（日の当たる面・青い影・岩の筋・奥ほど空にかすむ）、木は段になった針葉樹に雪 */
     var FC=nt?[26,44,82]:[214,226,243];
     /* 1点ずつ塗るのは軽くするため 1/3（奥）・1/2.4（手前の山）の大きさで描いて広げる */
