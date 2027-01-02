@@ -65,8 +65,9 @@ def first_view(s, city, word, cap, st, ended, tx, date):
     E_ = html.escape
     num = (f'<b><i>{word}</i>{cap}<small>万円</small></b>' if cap else '<b class="t">広さなどで決まる額</b>')
     stt = (f'<span class="{"x" if ended else ""}">{E_(st)}</span>' if st else "")
-    m = re.search(r"受付は([^（(。、]{2,22}?まで)", tx or "")
-    dl = (f'受付は{E_(m.group(1))}・' if (m and not ended) else "")
+    import kigen
+    dl = kigen.saisho(tx, ended)
+    dl = f'<b>{dl}</b><br>' if dl else ""
     md = re.sub(r"^\d+年", "", date)
     want = quote("解体の見積り")
     b1 = "来年度に向けて見積りを頼む" if ended else "見積りを無料で頼む"
