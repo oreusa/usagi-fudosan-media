@@ -16654,7 +16654,6 @@
 "/okaimono-instcoffee": {},
 "/okaimono-interdental": {},
 "/okaimono-jusou": {},
-"/okaimono-kbleach": {},
 "/okaimono-longmilk": {},
 "/okaimono-mask": {},
 "/okaimono-mayo": {},
@@ -16743,7 +16742,7 @@
 "n": 16
 }
 },
-"sitemap": 2251
+"sitemap": 2250
 },
 "関西": {
 "dirs": {
@@ -16751,10 +16750,10 @@
 "hatsumode": 34,
 "hatsuuri": 961,
 "jikka": 1,
-"kaiten": 506,
+"kaiten": 510,
 "kawaru": 2,
 "nenmatsu": 7,
-"o": 647,
+"o": 649,
 "toshikoshi": 38
 },
 "pages": {
@@ -16780,7 +16779,7 @@
 },
 "/ebisu": {
 "k": "items",
-"n": 11
+"n": 13
 },
 "/fudosan-list": {
 "k": "towns",
@@ -16926,31 +16925,31 @@
 },
 "/odekake": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-hyogo": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-kyoto": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-nara": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-osaka": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-shiga": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/odekake-wakayama": {
 "k": "items",
-"n": 623
+"n": 625
 },
 "/okaimono": {
 "at": "2027-01-02",
@@ -17080,7 +17079,7 @@
 "n": 17
 }
 },
-"sitemap": 2372
+"sitemap": 2378
 }
 }
 }
