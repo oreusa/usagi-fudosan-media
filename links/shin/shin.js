@@ -227,7 +227,13 @@ $("#tg").addEventListener("click",function(e){var n=!H.classList.contains("nt");
   var _rv=function(){H.classList.remove("vtt")};t.finished.then(_rv,_rv)});
 addEventListener("load",function(){drawn=0;if(H.classList.contains("nt"))stars()});
 
-window.SHIN={reg:REG,$:$,$$:$$,el:el,esc:esc,TD:TD,shut:shut,HOL:HOL,seed:seed,diff:diff,md:md,dd:dd,IC:IC,RM:RM,countUp:countUp,counts:counts,bars:bars,sheet:sheet,closeSheet:closeSheet,seg:seg,
+/* 1/2 一覧の札の場所は「館の名前・市区・駅から」まで（番地まで出て3行になり、番地の途中で折れていた）。くわしい住所は1件の中で見せる */
+var SHI=/^(市川市|市原市|四日市市|廿日市市|町田市|東村山市|武蔵村山市|羽村市|大町市|大和郡山市|郡山市|高市郡[^\d]{1,3}?[町村]|[^市区町村\d]{1,6}郡[^\d]{1,5}?[町村]|[^市区町村\d]{1,6}市[^市区町村\d]{1,5}区|[^市区町村\d]{1,6}[市区町村])(?!立)/;
+function basho(v,p){var a=String(v||"").replace(/[　\s]*受付[：:].*$/,"").replace(/^([^。]{2,30})。.*$/,"$1").trim(),m=a.replace(/東京都/g,"\u0001").match(/^(.*)[\s　（(]*(?:\u0001|神奈川県|千葉県|埼玉県|茨城県|栃木県|群馬県|山梨県|大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(?!立)(.*)$/);
+var n=m?m[1].replace(/\u0001/g,"東京都").replace(/[\s　（(]+$/,""):"",r=m?m[2]:a,q=r.match(SHI),c=q&&q[1];if(!c)return a||p||"";
+if(n)return n.indexOf(c)>=0?n:n+"・"+c;r=r.slice(c.length);if(!m&&!/^[^\s　・]{0,14}?\d+(?:-|－|丁|番|[\s　（]|$)/.test(r))return a;
+var e=r.match(/・([^・]*駅[^・]*)$/),k=r.match(/（([^）]*)）/)||r.match(/\d(?:丁目|番地?|号)?[\s　]+(.+)/);k=k&&!/台|駐車|\d{2}区画|^[\dB]+[F階]/.test(k[1])?k[1].trim():"";return c+(e?"・"+e[1]:k?"・"+(k.length<20?k:k.split(/[\s　]/)[0]):"")}
+window.SHIN={reg:REG,basho:basho,$:$,$$:$$,el:el,esc:esc,TD:TD,shut:shut,HOL:HOL,seed:seed,diff:diff,md:md,dd:dd,IC:IC,RM:RM,countUp:countUp,counts:counts,bars:bars,sheet:sheet,closeSheet:closeSheet,seg:seg,
   onNav:function(f){navFn=f},navCur:navCur,main:$("#main"),data:JSON.parse((document.getElementById("d")||{textContent:"{}"}).textContent),
   ready:function(){apply(H.classList.contains("nt"));largeTitle();sellCta();noSelf();formHelp();/* 11/24 まちランキングは札の形（rkm.js）を全員に。前の形は ?mihon=0 */
   if(!/[?&]mihon=0/.test(location.search)&&/\/ranking(\.html)?$/.test(location.pathname)&&$("#grid")&&$("#d")){document.documentElement.classList.add("rkm");var _s=document.createElement("script");_s.src="/shin/rkm.js?v=5";_s.onerror=function(){document.documentElement.classList.remove("rkm")};document.body.appendChild(_s)}
