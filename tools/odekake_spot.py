@@ -495,7 +495,7 @@ for sp in spots:
         if v: big += f'<div class="w"><span>{lb}</span><b style="font-size:15px;font-family:\'Zen Kaku Gothic New\';font-weight:700;line-height:1.7">{e(v)}</b></div>'
     big += f'<div class="w"><span>場所</span><b>{e(where if where.startswith(fu) else fu + where)}</b></div>'
     q = sp["map"] or (sp["place"] + " " + sp["city"])
-    act = f'<a class="o" href="{e(sp["url"])}" target="_blank" rel="noopener">公式ページで最新の情報を見る</a>'
+    act = f'<a class="o" href="{e(sp["url"])}" target="_blank" rel="noopener">公式ページで最新の情報を見る</a>'  # 1/2 ボタンは表のすぐ下（前は地図と文の下＝2画面下で、押された数がほぼ0だった）
     act += f'<a class="g" href="https://www.google.com/maps/search/?api=1&amp;query={e(q)}" target="_blank" rel="noopener">地図で場所を見る</a>'
     # 11/24 夜：同じ催しの中の別の回（予約制の特別拝観など）は、公式の別のボタンで分けて出す（券の広告と混ぜない）
     for x in mo.get("links", []):
@@ -524,7 +524,7 @@ for sp in spots:
         ads = True
         li = "".join(f'<li><a href="{e(h["u"])}" target="_blank" rel="nofollow noopener sponsored">{e(h["n"])}<span>{"すぐそば" if h["km"] < 0.1 else str(h["km"]) + "km"}{"・★" + str(h["r"]) if h.get("r") else ""}{"・" + format(int(h["min"]), ",") + "円〜" if h.get("min") else ""}</span></a></li>' for h in yado[sp["key"]][:3])
         yh = f'<h2>近くの宿</h2><p class="cap">楽天トラベルの評価3.5以上を、ここからの近さで選びました（PR）</p><ul class="yl">{li}</ul>'
-    sh = sakuhin.dan(nm)  # 12/28 人気の作品の催しは、作品の漫画などを楽天でさがす広告リンクを1つ
+    sh = sakuhin.botan(nm)  # 12/28 人気の作品の催しに、作品の漫画などを楽天でさがす広告ボタンを1つ（1/2 下の段から公式ボタンの並びへ）
     # 12/4 同じ街で同じ時期に開かれるおでかけ（一覧の日程が重なる物だけ数える）
     def _ov(o):
         if not (re.fullmatch(r"\d{4}-\d\d-\d\d", sp["st"] or "") and re.fullmatch(r"\d{4}-\d\d-\d\d", o["st"] or "")): return False
@@ -571,10 +571,10 @@ for sp in spots:
 <script src="/assets/night.js?v=30"></script><script src="/assets/menu.js?v=49" defer></script><script src="/assets/v2sub.js?v=12" defer></script></head>
 <body style="--pc:{pc}"><div class="wrap"><div class="head"><img src="/assets/logo-s.png?v=2" width="60" height="60" alt="TOWN NOTE のロゴ">
 <div class="en">{SLUG[p].upper()} ─ ODEKAKE</div><h1>{e(nm)}<span>{"" if re.search(r'20[23]\d', nm) else yr + " "}日程・場所</span></h1><p class="sub">{e(where if where.startswith(fu) else fu + where)}</p><div class="upd">{upd} 確認</div></div>
-<div class="big">{big}</div>{mapd}<p class="lead">{e(lead)}</p><div class="act">{act}</div>{ih}{ah}{sh}{yh}{oh}
+<div class="big">{big}</div><div class="act">{act}{sh}</div>{mapd}<p class="lead">{e(lead)}</p>{ih}{ah}{yh}{oh}
 <h2>{e(p)}のほかのおでかけ</h2>{nh}{mh}{mnh}{nx1(sp["city"])}
 <a class="back" href="/odekake-{SLUG[p]}">{e(p)}おでかけリストへ</a><a class="back" href="/odekake" style="margin-top:14px">関西おでかけリストへ</a>
-<div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}{"<br>「楽天市場」のリンクは広告です。" if sh else ""}</div>
+<div class="note">日程や料金は変わることがあります。出かける前に、必ず公式ページで確かめてください。{"<br>「前売り券」「近くの宿」のリンクは広告です。" if ads else ""}{"<br>「楽天」のボタンは広告です。" if sh else ""}</div>
 <div class="ft">TOWN NOTE ─ 関西おでかけリスト</div></div>
 <script>(function(){{/* 11/6 1件ずつのページの見られた数（オーナーの分は数えない） */try{{if(localStorage.getItem("usagi_owner")==="1")return;}}catch(e){{}}var r=document.referrer,x=r&&r.indexOf(location.host)<0?"（外から）":"";function c(k){{try{{var b=JSON.stringify({{k:k}});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{{method:"POST",body:b,keepalive:true}});}}catch(e){{}}}}c("表示：1件ページ"+x);c("表示：1件ページ｜"+{jn});}})();</script></body></html>
 """

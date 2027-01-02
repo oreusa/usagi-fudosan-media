@@ -4278,6 +4278,52 @@
    "idx": 0,
    "noidx": 108,
    "why": "2026-12-31 の検査・見本108枚"
+  },
+  {
+   "day": "2026-12-30",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-30",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api"
+  },
+  {
+   "day": "2026-12-31",
+   "site": "kansai",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api",
+   "idx": 0,
+   "noidx": 100,
+   "why": "2027-01-01 の検査・見本100枚"
+  },
+  {
+   "day": "2026-12-31",
+   "site": "kanto",
+   "clicks": 0,
+   "imps": 0,
+   "pos": 0.0,
+   "words": [],
+   "pages": [],
+   "src": "api",
+   "idx": 0,
+   "noidx": 101,
+   "why": "2027-01-01 の検査・見本101枚"
   }
  ]
 }
