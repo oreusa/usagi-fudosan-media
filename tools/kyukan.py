@@ -186,3 +186,20 @@ def park_bun(p):
     if re.search(r"(?:利用|案内)$", p) and not re.search(r"[、。]", p): return (f"{p}します。" if "駐車場" in p or re.match(r"[^、。]{1,8}は", p) else f"駐車場は{p}します。") if re.search(r"を(?:利用|案内)$", p) else f"駐車場の案内：{p}。"
     if "駐車場" not in p and not re.search(r"[、。]", p) and re.match(r"(?:約?[\d,]+(?:〜[\d,]+)?台|無料|有料|1回|1日|普通車[\d,]+)", p): return f"駐車場は{p}です。"
     return f"駐車場の案内：{p}。"
+
+
+_HANA = re.compile(r"(?<!い)ばら園|(?<!い)バラ園|ローズ|チューリップ|ぼたん|牡丹|水仙|ロウバイ|蝋梅|菜の花|菜な畑|植物|フラワー|ポインセチア|椿|桜まつり|桜並木|梅林|梅まつり|盆梅|梅花|花まつり|花の|花畑|花展|花絵|冬芽|あじさい|ひまわり|コスモス")
+_IKIMONO = re.compile(r"動物|どうぶつ|牧場|水族|いきもの|生きもの|生き物|アドベンチャーワールド|ひつじ|カピバラ|ペンギン|野鳥|探鳥|深海|さかな|昆虫|パンダ|アニマル|イルカ|サファリ|アクアリウム")
+
+
+def bunrui(k, t, month):
+    """催しの種類の読み違いを直す（1/2：「公園」が花、「ふれあい」がいきもの、「ツリーイング」がクリスマス、正月の仮装がハロウィンになっていた）。
+    題にその種類の言葉が無ければ、題の言葉から選び直す。k＝機械の答え・t＝題・month＝今の月"""
+    ok = {"flower": _HANA.search(t) and not re.search(r"花のお江戸|花の郷", t), "animal": _IKIMONO.search(t) and not re.search(r"いちご", t),
+          "hallo": month in (9, 10, 11), "xmas": re.search(r"クリスマス(?!ローズ)|X'?mas|サンタ", t, re.I) and not re.search(r"イルミ", t) or month in (11,)}
+    if ok.get(k, True): return k
+    if _IKIMONO.search(t) and not re.search(r"いちご|野鳥の巣箱", t): return "animal"
+    for pat, new in ((r"イルミ|ライトアップ|シャンデリア|光の", "light"), (r"クリスマスローズ", "flower"), (r"いちご|屋台|フェスin|料理|グルメ", "food"), (r"展$|展[（(]|アート|演劇|伝統芸能", "art"),
+                     (r"まつり|祭|パレード|初神楽|ねぶた|縁日|七福神", "fes"), (r"体験|づくり|作り|遊び|あそぼ|凧|ツリーイング|見学|ようちえん|くらぶ|気球|KidZania|クラフト|足湯", "play")):
+        if re.search(pat, t, re.I): return new
+    return "spot"

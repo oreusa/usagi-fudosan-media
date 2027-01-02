@@ -213,6 +213,7 @@ def _ix_body(name, data, root):
     # 表紙は同じリンクが画面に描かれる（足の案内）ので、HTML の写しは見せない（JS が無い時の案内だけ）
     cls = "ix ixh" if isinstance(data.get("ft"), list) and not items else "ix"
     # 12/14 夜 UIUX：年末年始の一覧に初売り・初詣・おでかけの行が混ざり『99件』と市区町の数がずれていた → 市区町（/nenmatsu/ の1件ページ）だけ数え、ほかは『ほか関連N件』
+    if not label: label = "ほかのページ"  # 1/2 催しが0件になった紅葉のページで「（7件）」とだけ出ていた
     cnt = f"{len(rows)}件"
     if name.startswith("nenmatsu"):
         _m = sum(1 for r in rows if 'href="/nenmatsu/' in r)
