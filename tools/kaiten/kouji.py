@@ -102,7 +102,7 @@ def _page(shell, esc, base, name, title, h1, desc, kata, icon, when, lead, rows,
 
 def _when(x):
     if x.get("kou"):
-        return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{x["mise"]}が開く{"見込み" if x["kou"].get("h") else "予定"}</small></b>'
+        return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{(x["kou"]["n"][:-1] + "が" if x["kou"].get("n") else x["mise"] + "が") if x.get("sai") else x["mise"] + "が"}{"完成する" if x.get("sai") else "開く"}{"見込み" if x["kou"].get("h") else "予定"}</small></b>'
                 '<span class="cd" id="cd" style="display:none"></span></div>')
     if sugi(x):  # 日付（data-d）を入れない＝「〇日前に開店」と出さない
         return f'<div class="sp-when"><b>開く日はこれから<small>　{x["mise"]}の正式な開店日は、まだ見つかっていません</small></b></div>'
@@ -178,18 +178,18 @@ def pages(today, spd, esc, base, icons, machi_nums):
 
     def li(x):
         d = _d(x["d"]); itsu = "開く日はまだ分かっていません" if sugi(x, today) else x["kou"]["t"] + ("の見込み" if x["kou"].get("h") else "の予定") if x.get("kou") else f"{'早くて' if haya(x) else ''}{d.year}年{d.month}/{d.day}{'' if haya(x) else 'の予定'}"
-        hint = x["ekin"] + "の近く" if x.get("ekin") else f"売り場{x['m2']:,}㎡"
+        hint = x["ekin"] + "の近く" if x.get("ekin") else f"{'建物' if x.get('shi') else '売り場'}{x['m2']:,}㎡"
         return (f'<a href="/kaiten/kouji-{x["id"]}" data-k="あの工事｜1件">{esc(_basho(x))} → {esc(x["mise"])}'
                 f'<small>{itsu}・{esc(x["kata"])}・{esc(hint)}</small></a>')
 
     chui = ("ここに書いた日・広さ・時間は、店が役所へ届け出た書類の予定です。大きな店は、届け出から8か月たつまで開けません。「早くて」と書いた日は、その8か月がすぎる日です。本当の開店は、もっとおそくなることがあります。"
             "会社が正式な開店日を発表したら、このページも書きかえます。")
     for x in xs:
-        hy = haya(x); d, td = _d(x["d"]), _d(x["todoke"]); b = _basho(x); nani = x.get("nani") or f"{x['kata']}の「{x['mise']}」"; men = x["m2"] / TENNIS
+        hy = haya(x); d, td = _d(x["d"]), _d(x.get("todoke") or x["d"]); b = _basho(x); nani = x.get("nani") or f"{x['kata']}の「{x['mise']}」"; men = x["m2"] / TENNIS
         h1 = f"{b}の工事、何ができる？"
         kou = x.get("kou"); itu = kou["t"] if kou else f"{'早ければ' if hy else ''}{d.year}年{d.month}月"
         # 街の人は番地より駅の名前で探す → 近い駅（ekin）がある所は、題と書き出しに駅の名前を入れる
-        if x.get("ekin"): title = f"{x['ekin']}の近くの工事、何ができる？｜{b}に{x['mise']}・{itu}"
+        if x.get("ekin"): title = f"{x['ekin']}の近くの工事、何ができる？｜{b}に{x['mise']}・{itu}{'完成' if x.get('sai') else ''}"
         else: title = f"{b}の工事、何ができる？｜{x['mise']}が{itu}に{'開店' if hy and not kou else '開く予定'}"
         sg = sugi(x, today)
         if sg: title = f"{x['ekin'] + 'の近く' if x.get('ekin') else b}の工事、何ができる？｜{b + 'に' if x.get('ekin') else ''}{x['mise']}・開く日はこれから"
@@ -201,26 +201,30 @@ def pages(today, spd, esc, base, icons, machi_nums):
         elif kou: lead = f"{b}には、{nani}ができます。{kou['k']}が「{kou['t']}に開業」と発表しています。広さや駐車場は、{x['yaku']}が公開している書類で分かりました。"
         elif sg: lead = f"{b}には、{nani}ができる予定です。{x['yaku']}への届け出では、{_j(d)}から店を開けられます。正式な開店日は、まだ見つけられていません。"
         elif today > d: lead = f"{b}には、{nani}ができる予定です。{x['yaku']}が公開している書類の予定日（{_j(d)}）は過ぎました。開いたかどうかは、店の公式ページでご確認ください。"
+        if x.get("sai"): lead = f"{b}には、{nani}ができます。{kou.get('n', '')}完成は{kou['t']}の予定と、{kou['k']}が発表しています。"  # 1/2 駅前の大きな再開発：元は届け出でなく市と会社の発表
         if x.get("ekin"): lead = f"{x['ekin']}の近く、" + lead
         hiro = f"{x['m2']:,}㎡（テニスコート約{men:.0f}面分）"
         rows = [("できる物", esc(x["mise"] if x.get("nani") else f"{x['mise']}（{x['kata']}）")), ("いつ", f'{esc(kou["t"])}の{"見込み" if kh else "予定"}（<a href="{esc(kou["u"])}" target="_blank" rel="noopener" data-k="あの工事｜会社の発表">{"伝えた記事" if kh else "発表のくわしい内容"} ↗</a>）' if kou and not kou.get("s") else f'{esc(kou["t"])}の予定' if kou else esc(f"正式な日はまだ分かっていません（届け出では{_j(d)}から開けます）" if sg else (f"早くて {_j(d)}（{W[d.weekday()]}）" if hy else f"{_j(d)}（{W[d.weekday()]}）の予定"))), ("場所", esc(x["p"] + "・" + x["ad"]))]
         if x.get("eki"): rows.append(("駅から", esc(x["eki"])))
-        rows += [("営業時間", esc(x["tm"] + "の予定")), ("建物の広さ" if x.get("shi") else "売り場の広さ", esc(hiro)), ("駐車場", f"{x['car']}台" + (f"（{esc(x['cart'])}）" if x.get("cart") else "") + (f"・自転車{x['bike']}台" if x.get("bike") else ""))]
+        if x.get("tm"): rows.append(("営業時間", esc(x["tm"] + "の予定")))
+        rows.append(("建物の広さ" if x.get("shi") else "売り場の広さ", esc(hiro)))
+        if x.get("car"): rows.append(("駐車場", f"{x['car']}台" + (f"（{esc(x['cart'])}）" if x.get("cart") else "") + (f"・自転車{x['bike']}台" if x.get("bike") else "")))
         # 12/31 表が長く、「いくらで売れる」が画面3つ分下だった → 書類だけの事（店名・建てる会社・届け出た日）は下の段へ
-        sho = [("書類の店名", esc(x["na"]))]
+        sho = [("事業の名前" if x.get("sai") else "書類の店名", esc(x["na"]))]
         if x.get("tate"): sho.append(("建てる会社", esc(x["tate"])))
-        sho.append(("計画書を出した日" if x.get("plan") else "届け出た日", esc(_j(td))))
+        if not x.get("sai"): sho.append(("計画書を出した日" if x.get("plan") else "届け出た日", esc(_j(td))))
         _k0, _u0, _n0 = machi_nums(x["ad"]); _th = _tochi_hyou(_tochi_meyasu(x, str(x.get("eki") or "")), _n0, _k0)
         if _u0 and _th: rows.append(("近くの土地の値段", f'{esc(_th)}<br><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(_k0 + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜表の土地">うちならいくら？ 無料で聞く →</a>'))
-        rows += [("元の書類", f'<a href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜元の書類">{esc(x["yaku"])}の公開書類 ↗</a>'
-                  + (f'　<a href="{esc(x["u2"])}" target="_blank" rel="noopener" data-k="あの工事｜くわしい書類">くわしい届出書 ↗</a>' if x.get("u2") else ""))]
+        rows += [("くわしい発表" if x.get("sai") else "元の書類", f'<a href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜元の書類">{esc(x["yaku"])}{"の発表" if x.get("sai") else "の公開書類"} ↗</a>'
+                  + (f'　<a href="{esc(x["u2"])}" target="_blank" rel="noopener" data-k="あの工事｜くわしい書類">{"もう1つの発表" if x.get("sai") else "くわしい届出書"} ↗</a>' if x.get("u2") else ""))]
         secs = [_sec("どう変わる？" if x.get("shi") else "どんな店になる？", f'<p class="sp-pt">{esc(x["memo"])}</p>')]
         qa = [(f"{x['ekin'] + 'の近くの' if x.get('ekin') else b + 'の'}工事は何ができる？", f"{nani.translate(str.maketrans('', '', '「」'))}です。{x['yaku']}が公開している書類で分かります。"),
               ("いつ開く？", f"{kou['t']}の見込みです。{kou['k']}が伝えています。会社の正式な開店日はまだ見つけられていません。役所の書類では、早くて{_j(d)}から開けます。" if kh else f"{kou['t']}の予定です。{x['yaku']}が公開している計画の書類に書いてあります。会社の正式な開店日は、まだ見つけられていません。" if kou and kou.get("s") else f"{kou['t']}の予定です。{kou['k']}が発表しています。" if x.get("plan") else f"{kou['t']}の予定です。{kou['k']}が発表しています。役所の書類では、早くて{_j(d)}から開けます。" if kou else f"正式な開店日は、まだ見つけられていません。届け出では{_j(d)}から開けますが、その日に開くとは決まっていません。" if sg else f"早くて{_j(d)}です。届け出から8か月たつまで開けない決まりで、これはその最初の日です。正式な開店日は、会社の発表を待ってください。" if hy else f"書類では{_j(d)}の予定です。変わることがあります。"),
-              ("車で行ける？", f"駐車場は{x['car']}台の予定です。" + (("24時間使えます。" if x["cart"] == "24時間" else f"使えるのは{x['cart']}です。") if x.get("cart") else ""))] + [tuple(q) for q in x.get("qa", [])]
+              ] + ([("車で行ける？", f"駐車場は{x['car']}台の予定です。" + (("24時間使えます。" if x["cart"] == "24時間" else f"使えるのは{x['cart']}です。") if x.get("cart") else ""))] if x.get("car") else []) + [tuple(q) for q in x.get("qa", [])]
+        if x.get("sai"): qa[0], qa[1] = (qa[0][0], f"{nani}です。"), ("いつできる？", f"{kou.get('n', '')}完成は{kou['t']}の予定と、{kou['k']}が発表しています。店やビルが開く日は、まだ見つけられていません。")
         secs.append(_sec("よくある質問", '<dl class="sp-dl">' + "".join(f"<dt>{esc(q)}</dt><dd>{esc(a)}</dd>" for q, a in qa) + "</dl>"))
         hoka = sorted((y for y in xs if y is not x), key=lambda y: (y["city"] != x["city"], y["p"] != x["p"], _jun(y)))[:4]
-        secs.append(_sec("役所の書類にある事", _dl(sho)))
+        secs.append(_sec("工事の名前と会社" if x.get("sai") else "役所の書類にある事", _dl(sho)))
         if hoka: secs.append(_sec("ほかの工事は何ができる？", '<div class="drel">' + "".join(li(y) for y in hoka) + "</div>"
                                   + '<p class="sp-more"><a href="/kaiten/kouji" data-k="あの工事｜一覧">「あの工事、何ができる？」の一覧 →</a></p>'))
         if x.get("kaiten"): secs.insert(0, f'<p class="sp-more"><a href="/kaiten/{esc(x["kaiten"])}" data-k="あの工事｜正式な発表">正式な開店日が発表されました：店のページへ →</a></p>')
@@ -242,7 +246,7 @@ def pages(today, spd, esc, base, icons, machi_nums):
             hd = "・".join(w for w, f in (("開く店", op), ("閉まる店", cl), ("最近開いた店", dn)) if f)
             ix = next((i for i, v in enumerate(secs) if "<h2>よくある質問</h2>" in v), len(secs))
             secs.insert(ix, _sec(f"{re.sub(r'^.+市(?=.+区$)', '', km)}で{hd}", '<div class="drel">' + "".join(li2(y, sl) for y, sl in ck) + "</div>"))
-        _ch = "広さ・時間・駐車場は、建てる会社が県に出した計画の書類の予定です。変わることがあります。" if x.get("shi") else chui
+        _ch = "広さ・時間・駐車場は、建てる会社が県に出した計画の書類の予定です。変わることがあります。" if x.get("shi") and not x.get("sai") else "完成の時期と中身は、市と会社の発表にある予定です。変わることがあります。" if x.get("sai") else chui
         secs.append(f'<p class="sp-chk">{_ch}書類は{_j(_d(x["seen"]))}に確かめました。</p>')
         q = "".join(["https://www.google.com/maps/search/?api=1&amp;query=", __import__("urllib.parse").parse.quote({"大阪": "大阪府", "京都": "京都府"}.get(x["p"], x["p"] + "県") + re.split(r"の一部|ほか", x["ad"])[0])])
         btn = (   # 12/31 黒い大きいボタンは「いくらで売れる」1つに。書類は表の「元の書類」から
@@ -255,7 +259,8 @@ def pages(today, spd, esc, base, icons, machi_nums):
                   {"@type": "ListItem", "position": 1, "name": "関西の開店・閉店ニュース", "item": base + "kaiten"},
                   {"@type": "ListItem", "position": 2, "name": "あの工事、何ができる？", "item": base + "kaiten/kouji"},
                   {"@type": "ListItem", "position": 3, "name": h1, "item": url}]}]
-        desc = f"{lead}{'建物' if x.get('shi') else '売り場'}は{x['m2']:,}㎡、駐車場は{x['car']}台、営業は{x['tm']}の予定。"[:150]
+        desc = f"{lead}{'建物' if x.get('shi') else '売り場'}は{x['m2']:,}㎡" + (f"、駐車場は{x['car']}台" if x.get("car") else "") + (f"、営業は{x['tm']}の予定" if x.get("tm") else "") + "。"
+        desc = desc[:150]
         name = f"kouji-{x['id']}"
         open(os.path.join(spd, name + ".html"), "w", encoding="utf-8").write(
             _page(shell, esc, base, name, title, h1, desc, x["kata"], ic(x), _when(x), lead, rows, btn, secs, ld)); made.append(name)
