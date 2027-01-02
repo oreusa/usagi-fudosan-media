@@ -1,5 +1,5 @@
 /* 1/2 長い片仮名の題が「スタンプラリ／ー」「イルミネー／ション」と途中で折れていた → 言葉の切れ目（イルミネーション・スタンプラリーなどの前）に折れてよい印を入れる */
-window.KTW=window.KTW||function(h){return String(h).replace(/([゠-ヿ一-龥々])(?=(?:イルミネーション|スタンプラリー|ナイトラリー|イルミナージュ|スカイツリー|フェスティバル|フェスタ|ライトアップ|コレクション|ミュージアム|マーケット|ガーデンプレイス|ガーデン|コンサート|クリスマス|バレンタイン|ショコラ|チョコレート|プロジェクト|ワールド|センター|スケート|パーク|ホール|ワークショップ|ショップ|キャンペーン|アトラクション|ステーション|プラネタリウム|オーケストラ|アイスリンク|プレイス|ミッドタウン|カーニバル|フェア|バザール|キャンドル|シアター|サーカス|アリーナ|タワー|マラソン|ウォーク|ハイキング|セレクション|ギャラリー|カフェ|スタジオ|レストラン|ストア|マルシェ)(?![゠-ヿ]))/g,"$1\u200b").replace(/([゠-ヿ]{3})(?=[一-龥]{2})/g,"$1\u200b").replace(/スカイツリータウン/g,"\u200bスカイツリー\u200bタウン").replace(/ららぽーと/g,'\u200b<span class="nw">ららぽーと</span>\u200b').replace(/ナンバーワン/g,'\u200b<span class="nw">ナンバーワン</span>')};
+window.KTW=window.KTW||function(h){return String(h).replace(/(\d{4})[-－](?=\d)/g,"$1-\u2060").replace(/([゠-ヿ一-龥々])(?=(?:イルミネーション|スタンプラリー|ナイトラリー|イルミナージュ|スカイツリー|フェスティバル|フェスタ|ライトアップ|コレクション|ミュージアム|マーケット|ガーデンプレイス|ガーデン|コンサート|クリスマス|バレンタイン|ショコラ|チョコレート|プロジェクト|ワールド|センター|スケート|パーク|ホール|ワークショップ|ショップ|キャンペーン|アトラクション|ステーション|プラネタリウム|オーケストラ|アイスリンク|プレイス|ミッドタウン|カーニバル|フェア|バザール|キャンドル|シアター|サーカス|アリーナ|タワー|マラソン|ウォーク|ハイキング|セレクション|ギャラリー|カフェ|スタジオ|レストラン|ストア|マルシェ)(?![゠-ヿ]))/g,"$1\u200b").replace(/([゠-ヿ]{3})(?=[一-龥]{2})/g,"$1\u200b").replace(/スカイツリータウン/g,"\u200bスカイツリー\u200bタウン").replace(/ららぽーと/g,'\u200b<span class="nw">ららぽーと</span>\u200b').replace(/ナンバーワン/g,'\u200b<span class="nw">ナンバーワン</span>')};
 /* 新しいHP：一覧の形（初詣・開店閉店・泊まり・いまから行ける・ランキング）。
    役目＝そのページの物が一目で並び、府県と種類で絞れて、押すと板で中身が全部分かる。
    こだわり＝おでかけと同じ写真の2列カード（写真の無い物は細い線の行）・いまから行けるは「いる場所から何分」で並ぶ。 */
@@ -150,13 +150,9 @@ function badge(x){if(x.bgs&&x.bgs.length)return '<span class="lt hc '+x.bgs[0][1
   if(x.st==="now"&&S_.shut&&S_.shut(x))return '<span class="lt sh">'+(S_.shut(x)==="休みの日"?"きょうはお休み":"きょうは休館")+'</span>';if(x.st==="up"){var n=diff(TD,x.s);return '<span class="lt">'+(n<=1?"あした":n+"日後")+(x.s===x.e?"":"から")+'</span>'}
   if(x.left===0)return '<span class="lt">きょうまで</span>';if(x.left!=null&&x.left<=7)return '<span class="lt">あと'+x.left+'日</span>';if(x.st==="now")return '<span class="lt now">開催中</span>';return ""}
 function when(x){if(x.d)return esc(x.d);if(!x.s)return "";return x.st==="up"?md(x.s)+(x.s===x.e?"":"から"):md(x.e)+(x.s===x.e?"":"まで")}
-/* 1/2 一覧の札の場所は「館の名前・市区」まで（番地まで出て3行になり、番地の途中で折れていた）。くわしい住所は1件の中で見せる */
-function sa(x){var a=String(x.a||"").replace(/[　\s]*受付[：:].*$/,"").trim(),b=a.replace(/東京都/g,"\u0001"),m=b.match(/^(.*)[\s　（(]*(?:\u0001|神奈川県|千葉県|埼玉県|茨城県|栃木県|群馬県|山梨県|大阪府|京都府|兵庫県|奈良県|滋賀県|和歌山県)(.*)$/);if(!m)return a||x.p;
-var c=(m[2].match(/^(市川市|市原市|四日市市|廿日市市|東村山市|武蔵村山市|羽村市|大町市|[^市区町村\d]{1,6}郡[^\d]{1,5}?[町村]|[^市区町村\d]{1,6}市[^市区町村\d]{1,5}区|[^市区町村\d]{1,6}[市区町村])/)||[])[1];if(!c)return a;
-var n=m[1].replace(/\u0001/g,"東京都").replace(/[（(]$/,"").trim();return !n?c:n.indexOf(c)>=0?n:n+"・"+c}
 /* 1/2 「公式ページで確認／公式ページで確認」のように同じ言葉を2回並べない・「／」を行の頭に置かない */
 function hkf(s){var p=String(s).split("／");return p.filter(function(v,i){return p.indexOf(v)===i}).join("\u2060／")}
-function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(sa(x)):esc(sa(x))}
+function sub(x){return PG.near&&x.mn!=null?'<b class="mn">約'+x.mn+'分</b>・'+x.km.toFixed(x.km<10?1:0)+'km・'+esc(S_.basho(x.a,x.p)):esc(S_.basho(x.a,x.p))}
 var cache={},nC=0;/* 12/10 最初の画面の6枚は待たずに取る */
 /* 12/14 夜の競合UI/UX（Walker 型）：泊まり・一覧にも点灯の「いま点灯中／何時から／きょうは終了」（odekake.js の tenko と同じ） */
 function tnk(x){var m=/^(\d{1,2}):(\d{2})\s*[-〜~]\s*(\d{1,2}):(\d{2})/.exec(x.h||"");if(!m||!x.s||!x.e||x.sh||(x.k!=="light"&&x.k!=="xmas"))return "";var n=new Date(Date.now()+324e5),d=n.toISOString().slice(0,10),t=n.getUTCHours()*60+n.getUTCMinutes();if(d<x.s||d>x.e)return "";if(x.nd&&x.nd.indexOf(d)>=0)return '<b class="lit off">きょうは点灯なし</b>';var a=+m[1]*60+(+m[2]),b=+m[3]*60+(+m[4]),bh=(+m[3]>=24?(+m[3]-24):+m[3])+":"+m[4];
