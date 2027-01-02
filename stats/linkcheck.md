@@ -1,6 +1,6 @@
-# リンクの確かめ（2027-01-02 17:37 JST・3768件・HPの全ページ）
+# リンクの確かめ（2027-01-02 17:51 JST・3768件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 66／2・おでかけ 1735／20・ほか 1032／82
+種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 66／3・おでかけ 1735／21・ほか 1032／75
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -13,10 +13,11 @@
 - ✗ [おでかけ] はりまエコハウス バレンタインの香り工作とケーキ作り（links/index.html）503 https://www.eco-hyogo.jp/news/r9123/
 - ✗ [おでかけ] 冬のあったか組みひもマフラー作り（links/index.html）503 https://www.eco-hyogo.jp/events/r901program/
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
-- ✗ [おでかけ] 住吉大社 踏歌神事（links/index.html）URLError https://www.sumiyoshitaisha.net/events/annualevents/01.html
-- ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/0fce13b1.html）500 https://toji.or.jp/exhibition/2026_autumn/
+- ✗ [おでかけ] バレンタインのチョコを取り寄せる（楽天・広告）（links/o/1dd0814d.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%90%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%A4%E3%83%B3%20%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/45a97cd8.html）URLError https://www.hhp.co.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/48f790f5.html）URLError https://www.hepfive.jp/
+- ✗ [おでかけ] 「進撃の巨人」の漫画を楽天でさがす（広告）（links/o/4994ded7.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA%20%E6%BC%AB%E7%94%BB/
+- ✗ [おでかけ] 「呪術廻戦」の漫画を楽天でさがす（広告）（links/o/4fbe69c1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6%20%E6%BC%AB%E7%94%BB/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/513e44e5.html）URLError https://www.himejibungakukan.jp/events/event/2026yanasetakashi/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
@@ -29,15 +30,10 @@
 - ✗ [ほか] Yahoo!ショッピングでCDをさがす →（links/kaiten/20261117-7fc084.html）500 https://shopping.yahoo.co.jp/search?p=CD
 - ✗ [ほか] Yahoo!ショッピングでちいかわをさがす →（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでル・クルーゼをさがす →（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
-- ✗ [ほか] 楽天でにしむらゆうじをさがす →（links/kaiten/20261124-016d3d.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%AB%E3%81%97%E3%82%80%E3%82%89%E3%82%86%E3%81%86%E3%81%98%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでにしむらゆうじをさがす →（links/kaiten/20261124-016d3d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AB%E3%81%97%E3%82%80%E3%82%89%E3%82%86%E3%81%86%E3%81%98%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] 楽天でレゴをさがす →（links/kaiten/20261124-c3f8d7.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%AC%E3%82%B4/
 - ✗ [ほか] Yahoo!ショッピングでレゴをさがす →（links/kaiten/20261124-c3f8d7.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AC%E3%82%B4
-- ✗ [ほか] 楽天でサンリオをさがす →（links/kaiten/20261124-d34382.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでサンリオをさがす →（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
-- ✗ [ほか] 楽天でLABUBUをさがす →（links/kaiten/20261124-f01d5e.html）TimeoutError https://search.rakuten.co.jp/search/mall/LABUBU/
 - ✗ [ほか] Yahoo!ショッピングでLABUBUをさがす →（links/kaiten/20261124-f01d5e.html）500 https://shopping.yahoo.co.jp/search?p=LABUBU
-- ✗ [ほか] 楽天でZoff メガネをさがす →（links/kaiten/20261128-e25fcd.html）TimeoutError https://search.rakuten.co.jp/search/mall/Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D/
 - ✗ [ほか] Yahoo!ショッピングでZoff メガネをさがす →（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
 - ✗ [ほか] job-gear.net ↗（links/kaiten/20261201-bd7474.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261201-e271ad.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
@@ -48,13 +44,11 @@
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
 - ✗ [ほか] Yahoo!ショッピングでグリーンレーベル リラクシングをさがす →（links/kaiten/20261211-1c38e1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0
-- ✗ [ほか] 楽天で鉄道模型をさがす →（links/kaiten/20261211-8eb173.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%89%84%E9%81%93%E6%A8%A1%E5%9E%8B%20N%E3%82%B2%E3%83%BC%E3%82%B8/
 - ✗ [ほか] Yahoo!ショッピングで鉄道模型をさがす →（links/kaiten/20261211-8eb173.html）500 https://shopping.yahoo.co.jp/search?p=%E9%89%84%E9%81%93%E6%A8%A1%E5%9E%8B%20N%E3%82%B2%E3%83%BC%E3%82%B8
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-8576dd.html）404 https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-a66352.html）404 https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/12714948_1819.html
 - ✗ [ほか] grandfront-osaka.jp ↗（links/kaiten/20261217-0e86c9.html）404 https://www.grandfront-osaka.jp/event/5894/
 - ✗ [ほか] art.parco.jp ↗（links/kaiten/20261218-225906.html）503 https://art.parco.jp/otherspace/detail/?id=2041
-- ✗ [ほか] 楽天で手芸用品をさがす →（links/kaiten/20261220-431095.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E6%89%8B%E8%8A%B8%E7%94%A8%E5%93%81/
 - ✗ [ほか] Yahoo!ショッピングで手芸用品をさがす →（links/kaiten/20261220-431095.html）500 https://shopping.yahoo.co.jp/search?p=%E6%89%8B%E8%8A%B8%E7%94%A8%E5%93%81
 - ✗ [ほか] Yahoo!ショッピングでスクウェア・エニックスをさがす →（links/kaiten/20261223-aa6f7e.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B9%E3%82%AF%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A8%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでミズノをさがす →（links/kaiten/20261225-e00537.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9F%E3%82%BA%E3%83%8E
@@ -115,6 +109,7 @@
 - ✗ [不動産] 出どころの公式ページ（links/ranking.html）URLError https://www.kita-kyu.co.jp/company/number/
 - ✗ [初もうで] 2027年の案内平安神宮京都市左京区時間大晦日から夜通し開き、元日は 19:00（links/hatsumode.html）URLError https://www.heianjingu.or.jp/news_list/%e4%bb%a4%e5%92%8c%ef%bc%99%e5%b9%b4%e3%80%80%e5%88%9d%e8%a9%a3%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/
 - ✗ [初もうで] 昨年の案内丹生都比売神社伊都郡かつらぎ町時間元日0〜2時・9〜16時 ご祈祷（お（links/hatsumode.html）404 https://niutsuhime.or.jp/information/r8_newyear/
+- ✗ [初もうで] 公式の案内を見る ↗（links/shin/_old/hatsumode/55f462.html）URLError https://sumiyoshitaisha.net/access/
 - ✗ [紅葉] 日程は公式で今夜やっています2026年の日程は公式ページで（2026年も開催）勝（links/koyo-osaka.html）URLError https://katsuo-ji-temple.or.jp/
 - ✗ [紅葉] 見頃の時期です百済寺（湖東三山）東近江市見頃11月上旬〜12月上旬→（links/koyo-shiga.html）URLError https://www.hyakusaiji.jp/
 
