@@ -476,6 +476,12 @@
 "site": "hosotsuji-ihee-museum.com",
 "tried": "2026-12-14"
 },
+"https://ibarakijinja.or.jp/event/": {
+"desc": "",
+"img": "https://ibarakijinja.or.jp/ssl/img/mainimg.jpg",
+"site": "茨木神社",
+"tried": "2027-01-02"
+},
 "https://ichigo.ryuo.site/ichigogari-spot/sonoda/": {
 "desc": "園田いちご園は、15年以上のノウハウで独自の栽培システムの構築し、30aの広々とした農場に、約12,000株のいちごを栽培しています。 これまで作ってきた「章姫」「紅ほっぺ」に、「かおり野」「よつぼし」の2品種を追加し、4品種の食べ比べをしていただくことができます。",
 "img": "https://ichigo.ryuo.site/wp/wp-content/uploads/2022/12/facebook.jpg",
@@ -1268,7 +1274,7 @@
 "desc": "",
 "img": "",
 "site": "mucha.sakai-bunshin.com",
-"tried": "2026-12-30"
+"tried": "2027-01-02"
 },
 "https://murin-an.jp/events/event-20270107/": {
 "desc": "",
@@ -4102,7 +4108,7 @@
 "desc": "",
 "img": "",
 "site": "京都府",
-"tried": "2026-12-30"
+"tried": "2027-01-02"
 },
 "https://www.pref.kyoto.jp/kyotoyamashirokanko/event/r8december.html": {
 "desc": "",
@@ -4130,7 +4136,7 @@
 "desc": "",
 "img": "",
 "site": "奈良県",
-"tried": "2026-12-30"
+"tried": "2027-01-02"
 },
 "https://www.pref.nara.lg.jp/n047/p108034.html": {
 "desc": "図書情報館の冬の風物詩「クリスマスマーケット」を開催します。絵本や手作りの雑貨、焼き菓子が並ぶ小さなお店43店がオープンします。クリスマスの名作絵本の展示や、親子で楽しめるワークショップも開催。寒い冬の日、みんなの笑顔であたたまる、クリスマスマーケットへぜひ遊びにお越しください。",
@@ -4286,6 +4292,12 @@
 "img": "https://www.sakai-tcb.or.jp/assets/img/ogp.png",
 "site": "堺観光ガイド",
 "tried": "2026-12-05"
+},
+"https://www.sakaitenjin.or.jp/news/428": {
+"desc": "",
+"img": "",
+"site": "堺市の菅原道真公をお祀りする神社「菅原神社」ご朱印・各種授与",
+"tried": "2027-01-02"
 },
 "https://www.sakuyakonohana.jp/event/22737/": {
 "desc": "大阪市の鶴見緑地内にある咲くやこの花館は、熱帯から乾燥地帯、高山、極地圏までの、地球上の様々な気候帯に生育する植物を栽培展示している日本で最大の温室です。",

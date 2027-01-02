@@ -563,7 +563,8 @@ _n = {}; hikae = []; _act = []
 _hd = {(o["to"], o["item"], o["order"].replace("【控えから繰り上げ：5日つづけて出番が無かった】", "")[:24]): o.get("hdays", 0) for o in prev.get("hikae", []) if o.get("hold") == "1日3本まで"}; _up = {}
 for o in orders:
     _alert = o["item"] == "form" or o["order"].startswith("【きょうの1つより先】") or "見張りが止まっている" in o["why"] or "仕事が止まっている" in o["why"]
-    if not _alert and DS.get(o["item"], 1) > dan + 1: o["hold"] = f"いまの段は「{DAN[dan]}」。この指令は「{DAN[DS.get(o['item'], 1)]}」の段なので、前の段が線を越えるまで出さない"
+    # 1/1 Google の登録が少ない間、お金に近い指令が止まる → 相談・紹介・ROOM は段で止めない（関東 scripts/gakushu.py と同じ）
+    if not _alert and o["item"] not in ("lead", "michi", "aff", "room") and DS.get(o["item"], 1) > dan + 1: o["hold"] = f"いまの段は「{DAN[dan]}」。この指令は「{DAN[DS.get(o['item'], 1)]}」の段なので、前の段が線を越えるまで出さない"
     elif not _alert and _n.get(o["to"], 0) >= 3 and not (_hd.get((o["to"], o["item"], o["order"][:24]), 0) >= 5 and not _up.get(o["to"])): o["hold"] = "1日3本まで"
     elif not _alert and _n.get(o["to"], 0) >= 3: _up[o["to"]] = True; o["order"] = "【控えから繰り上げ：5日つづけて出番が無かった】" + o["order"]
     if o.get("hold"): o["hdays"] = _hd.get((o["to"], o["item"], o["order"][:24]), 0) + (0 if same_day and (o["to"], o["item"], o["order"][:24]) in _hd else 1); hikae.append(o)

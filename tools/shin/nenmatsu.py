@@ -50,6 +50,7 @@ def mclean_all(o):
     return mclean(o)
 NG = re.compile(r"未確認|不明|未照合|要確認|確認中|断定|リンク先|を使用|ではなく|通常案内")
 RAKUTEN_XMAS = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%2520%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F"
+RAKUTEN_SAMUI = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AB%25E3%2582%25A4%25E3%2583%25AD%2B%25E6%2589%258B%25E8%25A2%258B%2B%25E9%2598%25B2%25E5%25AF%2592%2F"
 RAKUTEN = "https://hb.afl.rakuten.co.jp/hgc/58b50f43.00cd84ff.58b50f44.4872e82d/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F"
 
 
@@ -123,7 +124,7 @@ def toshiake(): return datetime.datetime.now(datetime.timezone(datetime.timedelt
 
 
 HATSU_SUE = datetime.date(2027, 1, 8)  # 1/1 この日から初売りのページは「終わりました」に変わる（katachi.py の HATSU_SUE と同じ日）
-SUE = {"cake": "2026-12-26", "toshikoshi": "2027-01-01", "hatsumode": "2027-01-20"}  # この日から題に「終わりました」（katachi.py の SUE と同じ日）
+SUE = {"cake": "2026-12-26", "christmas": "2026-12-26", "toshikoshi": "2027-01-01", "hatsumode": "2027-01-20"}  # この日から題に「終わりました」（katachi.py の SUE と同じ日）
 def sumi(name): return (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))) - datetime.timedelta(hours=6)).date().isoformat() >= SUE[name]
 def sue(name, t): return re.sub(r"｜", "（終わりました）｜", t, count=1) if sumi(name) else t
 
@@ -457,9 +458,9 @@ def toshi_itsu(tm):
 
 
 def toshikoshi(path, region, today=None):
-    """列：地域・都府県・名前・場所・12/31の時間・人数と料金・2026年か例年か・公式URL。1/2になったら全部消す"""
+    """列：地域・都府県・名前・場所・12/31の時間・人数と料金・2026年か例年か・公式URL。終わった後も記録として残す"""
     today = today or datetime.date.today(); its = []
-    if today.month == 1 and today.day >= 2: return its
+    if today.isoformat() >= "2027-06-01": return its  # 1/2 空にするとページが作り直されず、終わる前の古い題のまま残った（終わった印は sue()・一覧は e で消える）
     if not os.path.exists(path): return its
     end = datetime.date(today.year + (1 if today.month >= 6 else 0), 1, 1).isoformat()
     for r in ([mclean(c) for c in l.rstrip("\n").split("\t")] for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")):
@@ -569,12 +570,12 @@ def pages2(region, site, cpath, tpath):
     """12月の2枚：/christmas と /toshikoshi。5件未満なら作らない（夜の行が入るまで出さない）"""
     out = []
     c = christmas(cpath, region)
-    if len(c) >= 5:
-        out.append(("christmas", "/christmas", f"{region}のクリスマスマーケット・クリスマスの催し2026｜期間・時間・入場料（{len(c)}か所）｜{site}",
+    if len(c) >= (1 if sumi("christmas") else 5):  # 1/2 終わった後に5件を切ると作り直されず古い題が残る
+        out.append(("christmas", "/christmas", f"{region}のクリスマスの催し2026（終わりました）｜いまも続く冬のイルミネーションの期間・時間・入場料（{len(c)}か所）｜{site}" if sumi("christmas") else f"{region}のクリスマスマーケット・クリスマスの催し2026｜期間・時間・入場料（{len(c)}か所）｜{site}",
                     f"{region}のクリスマスマーケットとクリスマスの催し{len(c)}か所の、期間・時間・入場料・見どころを、各主催の公式ページからまとめました。終わった催しは自動で外します。",
-                    {"h1": f"{region}のクリスマス", "sub": f"マーケットと催し 2026・{len(c)}か所", "K": {"xmas": ["クリスマス", "#2E6B4F"]}, "cnt": "か所", "unit": "か所", "view": "list",
+                    {"h1": f"{region}のクリスマス", "sub": f"いまも続く冬のイルミネーション・{len(c)}か所" if sumi("christmas") else f"マーケットと催し 2026・{len(c)}か所", "K": {"xmas": ["クリスマス", "#2E6B4F"]}, "cnt": "か所", "unit": "か所", "view": "list",
                      "note": "期間・時間・入場料は各主催の公式の案内です。確かめられていない所は「公式で確認」です。",
-                     "pr": {"h": "クリスマスの準備に", "t": "楽天市場のクリスマスギフトを見る", "u": RAKUTEN_XMAS, "n": "楽天市場の検索ページです（広告・PR）。"}}, c))
+                     "pr": {"h": "夜の寒さに", "t": "楽天市場でカイロと手袋を見る", "u": RAKUTEN_SAMUI, "n": "楽天市場の検索ページです（広告・PR）。"} if sumi("christmas") else {"h": "クリスマスの準備に", "t": "楽天市場のクリスマスギフトを見る", "u": RAKUTEN_XMAS, "n": "楽天市場の検索ページです（広告・PR）。"}}, c))
     t = toshikoshi(tpath, region)
     if len(t) >= 5:
         n26 = sum(1 for x in t if x["bgc"] == "")

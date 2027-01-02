@@ -104,6 +104,24 @@ def _hi(d):
     return f"{x.month}月{x.day}日（{W[x.weekday()]}）"
 
 
+# 行事ごとに、その時に家で要る物だけ（1つずつ）。さがす言葉, 札の文
+KAU = {"valentine": ("バレンタイン チョコレート", "行けない時は、チョコを楽天市場でさがす（PR）"),
+       "hina": ("ひな人形 コンパクト", "家に飾るひな人形を楽天市場でさがす（PR）"),
+       "setsubun": ("節分 豆 お面", "家の豆まきの豆とお面を楽天市場でさがす（PR）"),
+       "yuki": ("キッズ スキー 手袋", "子どもの雪遊びの手袋を楽天市場でさがす（PR）")}
+
+
+def _kau(i):
+    """1/1 一覧に来た人が買える物が無かった → 楽天の道を「あわせて見る」の1枚目に"""
+    k = KAU.get(i)
+    if not k: return []
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import sakuhin
+    return [sakuhin.ichiran_link(*k)]
+
+
 def pages(region, site, items, more, td, minimum=5):
     """[(id, 道, 題, 説明, page, items)]。minimum 件に届かない行事は作らない（関東の十日えびす など）"""
     key = lambda s: re.sub(r"\s", "", s or "")
@@ -145,7 +163,7 @@ def pages(region, site, items, more, td, minimum=5):
                     {"h1": f"{region}の{na(T['h'])}", "sub": f"{'2026-2027' if td < '2027' else '2027年'}・{len(its)}件", "dl": dl, "K": K, "cnt": "件", "unit": na(T["h"]), "view": "list", "note": na(T["n"])}, its))
         made.append((f"{region}の{na(T['h'])}", "/" + T["id"]))
     for o in out:
-        o[4]["also"] = menu([list(m) for m in made if m[1] != o[1]], td) + [[f"{region}のおでかけ・イベント", "/odekake"], ["いまから行けるおでかけ", "/ima"]]
+        o[4]["also"] = _kau(o[0]) + menu([list(m) for m in made if m[1] != o[1]], td) + [[f"{region}のおでかけ・イベント", "/odekake"], ["いまから行けるおでかけ", "/ima"]]
     return out
 
 

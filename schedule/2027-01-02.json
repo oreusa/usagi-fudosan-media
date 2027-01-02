@@ -1,0 +1,234 @@
+[
+ {
+  "date": "2027-01-02",
+  "slot": "n1",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "阪急京都線の京都府内12駅で、西院が桂を抜いて3位になりました。\n関西まちランキング No.96｜阪急京都線 京都府内12駅🚃\n1位 烏丸 8万522人、2位 京都河原町 7万1,257人、3位 西院 3万9,309人。\n2024年は桂が806人多く、2025年は西院が552人上回りました。\n人数は2025年の通年平均の乗り降りです（阪急電鉄の公表）。\nあなたの最寄り駅は何位でしたか？\nあすの朝7時は近鉄奈良線。",
+  "threads_thread": [
+   "出典：阪急電鉄「駅別乗降人員」2025年 通年平均（2024年は同じページの年別の表）\nhttps://www.hankyu.co.jp/station/passenger/",
+   "4位より下の駅と、関西の路線ランキングは\nhttps://kansai.townnote.app/ranking?f=th-rank-0102a#r96"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "京都",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-r96.jpg",
+  "image_alt": "阪急京都線の京都府内12駅で、西院が桂を抜いて3位になりました。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x07",
+  "time": "07:00",
+  "type": "rank",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "阪急京都線の京都府内12駅、西院が桂を抜いて3位（2025年 通年平均の乗り降り）\n1位 烏丸 8万522人、2位 京都河原町 7万1,257人、3位 西院 3万9,309人\n#阪急京都線 #西院",
+  "x_thread": [
+   "阪急電鉄のお知らせです（駅別乗降人員 2025年）\nhttps://www.hankyu.co.jp/station/passenger/\n\n関西の路線ランキングを、駅ごとに：https://kansai.townnote.app/ranking?f=x-rank-0102a#r96"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-rank-0102-x07.jpg",
+  "image_alt": "阪急京都線の京都府内12駅、西院が桂を抜いて3位（2025年 通年平均の乗り降り）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "S1",
+  "time": "08:00",
+  "type": "jikka",
+  "threads_text": "実家が姫路市なら、名義がだれになっているか、帰省のうちに見ておきたいです。\n2024年3月31日までに始まった相続の登記は、2027年3月31日までにする決まりです（相続を知ったのが2024年4月以降なら、その日から3年）。\nしないままだと、10万円以下の過料の対象になります（法務省）。\n姫路市で2025年度に売れた中古一戸建ては、平均1,317万円（429件）でした。平均なので、その家の値段ではありません。\n実家のこと、家族で話したことはありますか？",
+  "threads_thread": [
+   "法務省「相続登記の申請義務化について」\nhttps://www.moj.go.jp/MINJI/minji05_00599.html",
+   "姫路市の売れた値段と、実家の順番は\nhttps://kansai.townnote.app/jikka/hyogo-29?f=th-jikka-0102s"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "兵庫",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-jikka-0102-s1.jpg",
+  "image_alt": "実家が姫路市なら、名義がだれになっているか、帰省のうちに見ておきたいです。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n2",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "天王寺動物園で、きょう2日とあす3日も、年賀ポストカードを各日先着1,000名に配っています。\n開園は9時30分〜17時（入園は16時まで）。\n入園料は大人800円、大阪市外の小中学生200円（大阪市内の小中学生と未就学児は無料）。\n三が日のうち、動物園に行く日はありますか？",
+  "threads_thread": [
+   "天王寺動物園のお知らせ（令和9年 年始）\nhttps://www.tennojizoo.jp/information/49917/",
+   "大阪のおでかけを、日付と地図で\nhttps://kansai.townnote.app/odekake-osaka?f=th-odekake-0102a"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0102-n2.jpg",
+  "image_alt": "天王寺動物園で、きょう2日とあす3日も、年賀ポストカードを各日先着1,000名に配っています。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x09",
+  "time": "09:00",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "天王寺・天王寺動物園は、きょう1/2とあす1/3も年賀ポストカードを各日先着1,000名に配布\n開園9:30〜17:00（入園16:00まで）、大人800円\n#天王寺動物園 #天王寺",
+  "x_thread": [
+   "天王寺動物園のお知らせです（1/1時点）\nhttps://www.tennojizoo.jp/information/49917/\n\n大阪のおでかけを、日付と地図で：https://kansai.townnote.app/odekake-osaka?f=x-sokuhou-0102a"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0102-n2.jpg",
+  "image_alt": "天王寺・天王寺動物園は、きょう1/2とあす1/3も年賀ポストカードを各日先着1,000名に配布",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x0930",
+  "time": "09:30",
+  "type": "odekake",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "京都駅・ジェイアール京都伊勢丹は、きょう1/2（土）から新年の営業（2日・3日は10:00〜18:00）\n2027 冬のクリアランスセールも、きょうから1/12（火）まで\n#ジェイアール京都伊勢丹 #京都駅",
+  "x_thread": [
+   "ジェイアール京都伊勢丹のお知らせです（1/1時点）\nhttps://www.mistore.jp/store/kyoto.html\n\n営業の日と時間は：https://kansai.townnote.app/hatsuuri/393d10?f=x-sokuhou-0102b"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0102-x0930.jpg",
+  "image_alt": "京都駅・ジェイアール京都伊勢丹は、きょう1/2（土）から新年の営業（2日・3日は10:00〜18:00）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n3",
+  "time": "12:00",
+  "type": "dekiru",
+  "threads_text": "地下鉄谷町線の喜連瓜破駅から直線で約860m、東住吉区住道矢田5丁目に、「ドン・キホーテ」ができる予定です。\n大阪市に出された届け出の名前は「東住吉区住道矢田PJ」。中に入る会社の欄に「株式会社ドン・キホーテ」と書いてあります。\n開くのは早くて2027年2月1日（月）。もっと後になることもあります。\n届け出の時間は24時間で、駐車場は39台です。\n近くの人、夜中に買い物することはありますか？",
+  "threads_thread": [
+   "大阪市の大規模小売店舗の届け出\nhttps://www.city.osaka.lg.jp/keizaisenryaku/page/0000373985.html",
+   "届け出の中身と地図は\nhttps://kansai.townnote.app/kaiten/kouji-higashisumiyoshi-sunjiyata-5?f=th-kouji-0102c"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0102-n3.jpg",
+  "image_alt": "地下鉄谷町線の喜連瓜破駅から直線で約860m、東住吉区住道矢田5丁目に、「ドン・キホーテ」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x12",
+  "time": "12:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "天王寺ミオで1月に17店が閉店\n1/11（月・祝）＝会津屋・杵屋・シジャン・台湾小籠包・神戸元町ドリア、1/24（日）＝ポールなど5店\n#天王寺ミオ #天王寺",
+  "x_thread": [
+   "天王寺ミオのお知らせです（1/1時点）\nhttps://www.tennoji-mio.co.jp/newshop/renewal_close_list\n\n17店の日付と階を、一覧で：https://kansai.townnote.app/kaiten/kan-tennoji-mio?f=x-dekiru-0102c"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0102-n8.jpg",
+  "image_alt": "天王寺ミオで1月に17店が閉店",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n8",
+  "time": "13:00",
+  "type": "dekiru",
+  "threads_text": "天王寺ミオで、1月に17の店が閉まります。\n1月11日（月・祝）は、会津屋（プラザ館M2階）、杵屋とシジャン（本館10階）、台湾小籠包と神戸元町ドリア（本館11階）の5つ。\n1月24日（日）は、本館1階のポールなど5つ。1月5日（火）のカッシーワ（プラザ館4階）がいちばん早いです。\n元祖大阪梅田ミックスジュース（プラザ館B1階）は1月17日（日）まで。\nよく行っていた店はありましたか？",
+  "threads_thread": [
+   "天王寺ミオ「閉店ショップ」のお知らせ\nhttps://www.tennoji-mio.co.jp/newshop/renewal_close_list",
+   "17店の日付と階は\nhttps://kansai.townnote.app/kaiten/kan-tennoji-mio?f=th-dekiru-0102h"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0102-n8.jpg",
+  "image_alt": "天王寺ミオで、1月に17の店が閉まります。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n5",
+  "time": "15:00",
+  "type": "odekake",
+  "threads_text": "『ジョジョの奇妙な冒険』×パルコの冬のセールが、あす1月3日（日）から心斎橋PARCOで始まります（1月11日〈月・祝〉まで）。\n心斎橋PARCOのポスターはDIO。大きな熊手と写真をとれる場所も、3日から11日までです。\n抽選会は3日〜5日で、5,000円以上のレシートで1回（ほかのPARCOのレシートとは合わせられません）。\n6階の公式ショップ「THE★JOJO WORLD」は1月31日（日）まで。\nあすから、行ってみますか？",
+  "threads_thread": [
+   "パルコ「ジョジョの奇妙な冒険×パルコ グランバザール」（PR TIMES）\nhttps://prtimes.com/main/html/rd/p/000004210.000003639.html",
+   "日程と場所は\nhttps://kansai.townnote.app/o/cccc041c?f=th-odekake-0102b"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-odekake-0102-n5.jpg",
+  "image_alt": "『ジョジョの奇妙な冒険』×パルコの冬のセールが、あす1月3日（日）から心斎橋PARCOで始まります（1月11日〈月・祝〉まで）。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n6",
+  "time": "18:00",
+  "type": "dekiru",
+  "threads_text": "阪神なんば線の千鳥橋駅から直線で約560m、此花区梅香3丁目に、スーパーの「オーケー」ができる予定です。\n大阪市に出された届け出の名前は「（仮称）此花梅香物販店舗」だけ。でも、中に入る会社の欄に「オーケー株式会社」と書いてありました。\n開くのは早くて2027年5月30日（日）。もっと後になることもあります。\n届け出の時間は8時30分〜21時30分、駐車場は62台です。\nこの辺りの人、いつもはどこで買い物していますか？",
+  "threads_thread": [
+   "大阪市の大規模小売店舗の届け出\nhttps://www.city.osaka.lg.jp/keizaisenryaku/page/0000373985.html",
+   "届け出の中身と地図は\nhttps://kansai.townnote.app/kaiten/kouji-konohana-baika-3?f=th-kouji-0102f"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0102-n6.jpg",
+  "image_alt": "阪神なんば線の千鳥橋駅から直線で約560m、此花区梅香3丁目に、スーパーの「オーケー」ができる予定です。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x18",
+  "time": "18:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "喜連瓜破駅から約860m、東住吉区住道矢田5丁目に「ドン・キホーテ」の届け出（大阪市）\n早くて2027/2/1、24時間の届け出・駐車場39台（日は変わることも）\n#ドンキ #喜連瓜破",
+  "x_thread": [
+   "大阪市の届け出です（1/1時点）\nhttps://www.city.osaka.lg.jp/keizaisenryaku/page/0000373985.html\n\n届け出の中身を、地図で：https://kansai.townnote.app/kaiten/kouji-higashisumiyoshi-sunjiyata-5?f=x-kouji-0102d"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kouji-0102-x18.jpg",
+  "image_alt": "喜連瓜破駅から約860m、東住吉区住道矢田5丁目に「ドン・キホーテ」の届け出（大阪市）",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "n7",
+  "time": "21:00",
+  "type": "dekiru",
+  "threads_text": "ららぽーとEXPOCITYの「レゴストア」が、1月11日（月・祝）で営業を終えます。\nいまは Pick a Brick が20%OFF。ミニフィグ3体セットを買うと、もう1体もらえます。\n12月30日からは、レジでさらに全品10%OFF（Pick a Brick・ミニフィグ・ハッピーバッグはのぞく）。\n同じ館では、TOP TOY・ハニーズ・ピンクラテなども1月11日まで、万博食堂はあす1月3日（日）までです。\nレゴストアで、何を買ったことがありますか？",
+  "threads_thread": [
+   "ららぽーとEXPOCITY「レゴストア 営業終了のお知らせ」\nhttps://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3716159.html",
+   "閉店の日とセールは\nhttps://kansai.townnote.app/kaiten/20270111-405e7e?f=th-dekiru-0102e"
+  ],
+  "x_text": "",
+  "x_thread": [],
+  "threads_topic": "大阪",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0102-n7.jpg",
+  "image_alt": "ららぽーとEXPOCITYの「レゴストア」が、1月11日（月・祝）で営業を終えます。",
+  "booked": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "x21",
+  "time": "21:00",
+  "type": "sokuhou",
+  "threads_text": "",
+  "threads_thread": [],
+  "x_text": "万博記念公園・ららぽーとEXPOCITYの「レゴストア」が1/11（月・祝）で営業終了\nPick a Brick 20%OFF・ミニフィグ3体でもう1体、レジで全品10%OFF（一部のぞく）\n#レゴストア #EXPOCITY",
+  "x_thread": [
+   "ららぽーとEXPOCITYのお知らせです（1/1時点）\nhttps://mitsui-shopping-park.com/lalaport/expocity/openrenewal/3716159.html\n\n閉店の日とセールを、地図で：https://kansai.townnote.app/kaiten/20270111-405e7e?f=x-dekiru-0102e"
+  ],
+  "threads_topic": "",
+  "image_url": "https://oreusa.github.io/usagi-fudosan-media/media/post/card-kaiten-0102-n7.jpg",
+  "image_alt": "万博記念公園・ららぽーとEXPOCITYの「レゴストア」が1/11（月・祝）で営業終了",
+  "booked": false
+ }
+]

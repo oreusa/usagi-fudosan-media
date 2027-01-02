@@ -68,3 +68,12 @@ def itsu(tx, today=None):
     if (k - today).days <= 10:
         s += "締め切りが近いので、書類のそろえ方と窓口の開いている日を、先に市の窓口へ聞いてください。"
     return s
+
+
+def saisho(tx, ended, today=None):
+    """最初の画面の1行「申し込みは1月29日（金）まで」。1/2 堺市は締め切りが本文にあるのに、最初の画面は「受付中」だけだった"""
+    today = today or _today()
+    k = None if ended else kigen(tx, today)
+    if not k or k < today:
+        return ""
+    return f"申し込みは{k.month}月{k.day}日（{'月火水木金土日'[k.weekday()]}）まで"

@@ -278,7 +278,7 @@ def book_day(d, now):
 # 動画（media/reels/…mp4）ができてから・出る150分前から予約。予約の後に動画を作り直したら、出る10分より前なら古い予約を消して入れ直す。
 REEL_SNS = (("twitter", None), ("threads", "10:30"))
 REEL_LEAD = 150
-REEL_LIST = "https://kansai.townnote.app/links/"
+REEL_LIST = "https://kansai.townnote.app/odekake"
 DELETE = 'mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}'
 
 
@@ -294,8 +294,30 @@ def x_weight(t):
     return n
 
 
+def caption_texts(cap, svc, d):
+    """台本（text）の無いリールは、インスタの文から作る：1行目＋「✦」の行＋タグ2つまで（X）。"""
+    lines = [x.strip() for x in cap.splitlines()]
+    title = next((x for x in lines if x), "")
+    rows = ["・" + x.lstrip("✦ ").strip() for x in lines if x.startswith("✦")]
+    if not title or not rows:
+        return []
+    note = "出かける前に、公式ページで確かめてください。"
+    if svc == "twitter":
+        tags = " ".join([w for x in lines if x.startswith("#") for w in x.split()][:2])
+        while rows:
+            t = "\n".join([title, ""] + rows + ["", note, "", tags]).strip()
+            if x_weight(t) <= 280:
+                return [t]
+            rows.pop()
+        return []
+    return ["\n".join([title, ""] + rows + ["", note]),
+            "日付と地図でさがせる、関西おでかけリスト\n" + REEL_LIST + "?f=th-reel-" + d[5:7] + d[8:10]]
+
+
 def reel_texts(spec, svc, d):
     """リールの台本（公式の文で答え合わせ済み）から X・Threads の文を作る。X はリンクなし・タグ2つまで。"""
+    if not spec.get("text"):
+        return caption_texts(spec.get("caption") or "", svc, d)
     tx = spec.get("text") or {}
     place = (tx.get("place") or "").split("｜")
     name = place[0].strip()
@@ -329,14 +351,17 @@ def book_reel_sns(d, now):
     if not spec or (os.path.exists(os.path.join(hold, "STOP")) and not os.path.exists(os.path.join(hold, "OK-" + d))):
         return
     url = spec.get("video_url") or ""
-    mp4 = os.path.join(ROOT, "media", "reels", url.rsplit("/", 1)[-1]) if url else ""
+    # 動画の置き場は media/reels と media/mihon/<MMDD> の2つ（12月は mihon を見ておらず、関西だけ X・Threads に出ていなかった）
+    mp4 = os.path.join(ROOT, *url[url.index("/media/") + 1:].split("/")) if "/media/" in url else ""
     if not mp4 or not os.path.exists(mp4) or os.path.exists(os.path.join(ROOT, "stats", "reel-fail", d + ".txt")):
         return  # 動画がまだ（作っている・止まっている）。インスタと同じ物しか出さない
     bp = os.path.join(ROOT, "state", "booked", d + ".json")
     booked = load(bp, {})
     changed = False
+    jikan = load(os.path.join(ROOT, "state", "reel_jikan.json"), {}).get(d) or {}  # その日だけ時刻を変える {"日付": {"twitter": "15:00"}}
     for svc, hhmm in REEL_SNS:
-        due = datetime.fromisoformat(f"{d}T{hhmm or spec.get('time') or '07:30'}:00+09:00")
+        hm = jikan.get(svc) or hhmm or spec.get("time") or "07:30"
+        due = datetime.fromisoformat(f"{d}T{hm}:00+09:00")
         mins = (due - now).total_seconds() / 60
         key = "reel_" + svc
         rec = booked.get(key) or {}
