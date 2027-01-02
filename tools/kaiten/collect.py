@@ -526,7 +526,8 @@ def lalaport(have):
                     print("ERR lalaport", path, str(e)[:80])
             if not d:
                 continue
-            closing = lab == "クローズ" or (re.search(r"営業終了", ttl) and not re.search(r"リニューアルオープン|移転", ttl))
+            # 1/2「リニューアルに伴う閉店のお知らせ」を開店と読んでいた（ラゾーナ川崎 あそびパークPLUS）
+            closing = lab == "クローズ" or (re.search(r"営業終了|閉店", ttl) and not re.search(r"リニューアルオープン|移転", ttl))
             iten = bool(re.search(r"営業(を)?終了", ttl) and "移転" in ttl and not re.search(r"移転.{0,15}\d{1,2}\s*[/月]\s*\d{1,2}", z2h(ttl)))  # 12/15 燈：「1/11で今の区画を終了・春に移転」が開店と出ていた
             closing = closing or iten
             k = "close" if closing else ("pop" if "期間限定" in lab + ttl or re.search(r"POP.?UP", z2h(ttl), re.I) else "open")
