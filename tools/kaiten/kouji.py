@@ -102,7 +102,7 @@ def _page(shell, esc, base, name, title, h1, desc, kata, icon, when, lead, rows,
 
 def _when(x):
     if x.get("kou"):
-        return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{(x["kou"]["n"][:-1] + "が" if x["kou"].get("n") else x["mise"] + "が") if x.get("sai") else x["mise"] + "が"}{"完成する" if x.get("sai") else "開く"}{"見込み" if x["kou"].get("h") else "予定"}</small></b>'
+        return (f'<div class="sp-when" data-d="{_jun(x)}" data-k="open"><b>{x["kou"]["t"]}<small>に、{((x["kou"]["n"][:-1] if x["kou"].get("n") else x["mise"]) + "が完成") if x.get("sai") else x["mise"] + "が開く"}{"見込み" if x["kou"].get("h") else "予定"}</small></b>'
                 '<span class="cd" id="cd" style="display:none"></span></div>')
     if sugi(x):  # 日付（data-d）を入れない＝「〇日前に開店」と出さない
         return f'<div class="sp-when"><b>開く日はこれから<small>　{x["mise"]}の正式な開店日は、まだ見つかっていません</small></b></div>'
