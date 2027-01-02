@@ -109,6 +109,7 @@ OSAKA_HYOGO = set(PG.OSAKA_CITIES) | set(PG.HYOGO_CITIES)
 
 
 def deadline(body):
+    body = re.sub(r"\d{1,2}月\d{1,2}日まで(?:は|が|の間)?、?(?:窓口[はが])?(?:お正月)?(?:お?休|閉)", "", body)  # 1/2 神戸市「窓口は1月3日まで休み」を締め切り（あと1日）と書いていた
     m = re.findall(r"(\d{4})年(\d{1,2})月(\d{1,2})日まで|(?<![年\d])(\d{1,2})月(\d{1,2})日まで", body)
     out = []
     for y, mo, d, mo2, d2 in m:

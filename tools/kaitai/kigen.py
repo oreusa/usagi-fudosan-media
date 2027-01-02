@@ -19,6 +19,8 @@ def kigen(tx, today=None):
         after = tx[m.end():m.end() + 8]; before = tx[max(0, m.start() - 2):m.start()]
         if not (re.match(r"[）)]?(まで|が締め切り|が締切|締め切り|締切|必着|が期限)", after) or "〜" in before or "～" in before):
             continue
+        if re.match(r"[）)]?まで(?:は|が|の間)?、?(?:窓口[はが])?(?:お正月)?(?:お?休|閉)", tx[m.end():m.end() + 18]):
+            continue  # 1/2 神戸市「窓口は1月3日まで休み」を締め切りに数えていた
         y, mo, d = m.group(1), int(m.group(2)), m.group(3)
         if not 1 <= mo <= 12:
             continue
