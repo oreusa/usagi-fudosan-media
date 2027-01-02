@@ -218,19 +218,19 @@ def eki_pages():
         for mu in munis:
             v = S.get(mu)
             if not v: continue
-            parts = [f'中古一戸建て 平均{man(v["k"][1])}（{v["k"][0]:,}件）' if v.get("k") else "", f'中古マンション 平均{man(v["m"][1])}（{v["m"][0]:,}件）' if v.get("m") else ""]
-            sold_li += f'<li><b>{E(mu)}</b><br>' + "・".join(x for x in parts if x) + "</li>"
-        sold = sec("SOLD", "この辺りで2025年度に売れた家", f'<ul class="gl">{sold_li}</ul><small class="src">出典：近畿レインズ「2025年度 年刊市況レポート」市区町村別成約状況（市区町村ごとの平均）。</small>') if sold_li else ""
-        mado = ""
+            for k, na in (("k", "中古一戸建て"), ("m", "中古マンション")):  # 1/2 黒い点の箇条書き → 上の値段の表と同じ形
+                if v.get(k): sold_li += f'<li><span class="epn"><b>{E(mu)}</b><small>{na}・{v[k][0]:,}件</small></span><span class="epy"><small>平均</small><b>{man(v[k][1])}</b></span></li>'
+        sold = sec("SOLD", "この辺りで2025年度に売れた家", f'<ul class="gl epl">{sold_li}</ul><small class="src">出典：近畿レインズ「2025年度 年刊市況レポート」市区町村別成約状況（市区町村ごとの平均）。</small>') if sold_li else ""
+        mado = ""; mli = []
         for mu in munis:
             ks = PG.kasai_of(mu, pf)
             city = re.match(r"(大阪市|堺市|神戸市)", mu)
             c = city.group(1) if city else mu
-            row = (f"親が認知症で家を売る時の家庭裁判所：<b>{E(ks)}</b>" if ks else "")
-            if c in KS: row += f'<br><a href="/kaitai-{KS[c]}">{E(c)}の解体の補助</a>'
-            if mu in JI: row += f'・<a href="/jikka/{JI[mu]}">{E(mu)}の実家・空き家ノート</a>・<a href="/machi/{JI[mu]}">{E(mu)}の地価と相場</a>'
-            if row: mado += f"<li><b>{E(mu)}</b><br>{row}</li>"
-        mado = sec("OFFICE", "相続・後見・解体の窓口", f'<ul class="gl">{mado}</ul><div class="gq" style="margin-top:12px"><a href="/uru-kouken">親が認知症で、実家を売る時の順番</a><a href="/uru-kaitai-shimekiri">解体の補助金 締め切り一覧</a></div>') if mado else ""
+            if ks: mado += f'<li><span class="epn"><b>{E(ks)}</b><small>{E(mu)}・親が認知症で家を売る時の家庭裁判所</small></span></li>'
+            if c in KS: mli.append(f'<a href="/kaitai-{KS[c]}">{E(c)}の解体の補助</a>')
+            if mu in JI: mli += [f'<a href="/jikka/{JI[mu]}">{E(mu)}の実家・空き家ノート</a>', f'<a href="/machi/{JI[mu]}">{E(mu)}の地価と相場</a>']
+        mli = "".join(dict.fromkeys(mli)); mado = f'<ul class="gl epl">{mado}</ul>' if mado else ""
+        mado = sec("OFFICE", "相続・後見・解体の窓口", f'{mado}<div class="gq" style="margin-top:12px">{mli}<a href="/uru-kouken">親が認知症で、実家を売る時の順番</a><a href="/uru-kaitai-shimekiri">解体の補助金 締め切り一覧</a></div>') if mado or mli else ""
         p = {"slug": slug, "want": "査定してほしい", "basho": (munis[0] if munis else "") + f"（{name}の近く）", "en": "STATION",
              "title": f"{name}のまわりの土地の値段 2026｜住宅地1㎡ {med:.1f}万円・1年で{chg:+.1f}%｜家を売る前に",
              "desc": f"{pf}{name}のまわりにある国の地価公示の住宅地{len(pts)}地点を、駅から近い順に。1㎡の値段と1年の動き、この辺りで2025年度に売れた家の平均、相続・後見・解体の窓口まで。",
