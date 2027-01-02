@@ -1,11 +1,10 @@
-# リンクの確かめ（2027-01-02 18:17 JST・3774件・HPの全ページ）
+# リンクの確かめ（2027-01-02 18:33 JST・3774件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 66／3・おでかけ 1741／74・ほか 1032／76
+種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 66／3・おでかけ 1741／18・ほか 1032／84
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
 - ✗ [おでかけ] 魯山人の宇宙 魂を刳る美がほしい（links/index.html）TimeoutError https://www.mistore.jp/store/kyoto/museum/event_list/event21.html
-- ✗ [おでかけ] 第20回 観瀾斎作品展（links/index.html）500 https://toji.or.jp/search/ten/
 - ✗ [おでかけ] 押し絵の雪だるまを作ろう！（links/index.html）503 https://www.eco-hyogo.jp/files/9317/9333/6577/R9_123.pdf
 - ✗ [おでかけ] 新種はどのように発見されるのか～分類学者の研究について～（links/index.html）503 https://www.hitohaku.jp/musepub/seminar/?id=2026H007
 - ✗ [おでかけ] ニホンジカによる生物多様性の喪失（links/index.html）503 https://www.hitohaku.jp/musepub/seminar/?id=2026H008
@@ -14,83 +13,32 @@
 - ✗ [おでかけ] はりまエコハウス バレンタインの香り工作とケーキ作り（links/index.html）503 https://www.eco-hyogo.jp/news/r9123/
 - ✗ [おでかけ] 冬のあったか組みひもマフラー作り（links/index.html）503 https://www.eco-hyogo.jp/events/r901program/
 - ✗ [おでかけ] 大阪マラソン2027（links/index.html）404 https://www.osaka-marathon.com/
-- ✗ [おでかけ] 住吉大社 踏歌神事（links/index.html）URLError https://www.sumiyoshitaisha.net/events/annualevents/01.html
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/45a97cd8.html）URLError https://www.hhp.co.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/48f790f5.html）URLError https://www.hepfive.jp/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/513e44e5.html）URLError https://www.himejibungakukan.jp/events/event/2026yanasetakashi/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/850f1f72.html）503 https://tamba-mori-park.com/events/22921/
-- ✗ [おでかけ] 聖石大戦ぶぅぶぅ（CC BY-SA 4.0・Wikimedia Commons）（links/o/8edd667a.html）429 https://commons.wikimedia.org/wiki/File:Harvest_Hill_(Agriculture_park_in_Sakai).jpg
-- ✗ [おでかけ] Motokoka（CC BY-SA 4.0・Wikimedia Commons）（links/o/8eee4623.html）429 https://commons.wikimedia.org/wiki/File:Awashima_jinja_shrine_2.jpg
-- ✗ [おでかけ] KishujiRapid（CC BY-SA 4.0・Wikimedia Comm（links/o/90a0f3fd.html）429 https://commons.wikimedia.org/wiki/File:Omiwa_Shrine_Worship_Hall.jpg
-- ✗ [おでかけ] DVMG（CC BY 3.0・Wikimedia Commons）（links/o/91d32b91.html）429 https://commons.wikimedia.org/wiki/File:Kobe_Fashion_Museum_-_panoramio.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/9529f5f5.html）429 https://commons.wikimedia.org/wiki/File:Ibaraki-jinja01s5s1980.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/97cc05b4.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
-- ✗ [おでかけ] nobu3withfoxy from Iga,Mie, Japan（CC BY （links/o/9d26863b.html）429 https://commons.wikimedia.org/wiki/File:KTO1910-042_(48891514998).jpg
-- ✗ [おでかけ] 日:Jnn（CC BY 2.1 jp・Wikimedia Commons）（links/o/9e767e29.html）429 https://commons.wikimedia.org/wiki/File:Hikone_castle5537.JPG
-- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/9f9900b2.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Museum_of_Natural_History1.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/a0146580.html）429 https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara01bs3200.jpg
-- ✗ [おでかけ] Maksym Grinenko（CC BY-SA 4.0・Wikimedia C（links/o/a1c877bd.html）429 https://commons.wikimedia.org/wiki/File:Toei_Kyoto_Studio_Park_from_above.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/a5c1bba8.html）429 https://commons.wikimedia.org/wiki/File:MPMOP11s3.jpg
-- ✗ [おでかけ] Suikotei（CC BY-SA 4.0・Wikimedia Commons）（links/o/a79928d8.html）429 https://commons.wikimedia.org/wiki/File:Kusatsu-juku_Honjin_201905-1.jpg
-- ✗ [おでかけ] 運動会プロテインパワー（CC BY-SA 4.0・Wikimedia Commo（links/o/a878d448.html）429 https://commons.wikimedia.org/wiki/File:Sanji-chionji_Temple.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/ab589ef5.html）429 https://commons.wikimedia.org/wiki/File:Rokko_garden_terrace02s3872.jpg
-- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/ae2270a6.html）429 https://commons.wikimedia.org/wiki/File:Wakaura_Tenmangu_haiden%2Bhonden.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/ae7740e6.html）429 https://commons.wikimedia.org/wiki/File:Sugahara-jinja_(Nara),_haiden.jpg
-- ✗ [おでかけ] Saigen Jiro（CC0・Wikimedia Commons）（links/o/b0aac724.html）429 https://commons.wikimedia.org/wiki/File:Isagawa-jinja,_shaden,_Nara.jpg
-- ✗ [おでかけ] Raita Futo from Tokyo, Japan（CC BY 2.0・W（links/o/b30179c7.html）429 https://commons.wikimedia.org/wiki/File:Autumn_in_H%C5%8Dgon-in_temple_(51473623260).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
-- ✗ [おでかけ] Laitche（CC BY-SA 4.0・Wikimedia Commons）（links/o/b3104e4f.html）429 https://commons.wikimedia.org/wiki/File:Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka,_November_2016_-_829.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・ウィキメディア・コモンズ）（links/o/b3a1a652.html）429 https://commons.wikimedia.org/wiki/File:171125_Kobe_Municipal_Forest_Botanical_Garden01s.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bb0c8bb4.html）429 https://commons.wikimedia.org/wiki/File:Shigaraki_Ceramic_Cultural_Park15s3872.jpg
-- ✗ [おでかけ] Mti（CC BY-SA 3.0・Wikimedia Commons）（links/o/bbdab183.html）429 https://commons.wikimedia.org/wiki/File:Kyoto_Aquarium_in_2013-5-2_No,27.JPG
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bd51ec49.html）429 https://commons.wikimedia.org/wiki/File:Kobe_municipal_forest_botanical_garden13s3872.jpg
-- ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/bdcee2f2.html）429 https://commons.wikimedia.org/wiki/File:Centre_of_Diamor_Osaka,_Umeda_-_Mar_10,_2011.jpg
-- ✗ [おでかけ] BD Padgett（CC BY-SA 3.0・Wikimedia Common（links/o/be494005.html）429 https://commons.wikimedia.org/wiki/File:Taiji.JPG
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/be66a7ba.html）429 https://commons.wikimedia.org/wiki/File:Hall_of_halls_rokko01s2816.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/c39910a5.html）429 https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan05s3.jpg
-- ✗ [おでかけ] jetsun（CC BY-SA 3.0・Wikimedia Commons）（links/o/c3ec0737.html）429 https://commons.wikimedia.org/wiki/File:Untitled_-_panoramio_-_jetsun_(37).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
-- ✗ [おでかけ] 工務店（CC BY 3.0・Wikimedia Commons）（links/o/c7fc5cea.html）429 https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E7%A9%BA%E6%B8%AF_-_panoramio_(16).jpg
-- ✗ [おでかけ] Wiiii（CC BY-SA 3.0・Wikimedia Commons）（links/o/c83435db.html）429 https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_Art_Kyoto_2010.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/c9559bd0.html）429 https://commons.wikimedia.org/wiki/File:Kishiwada_Castle_Kishiwada_Osaka_pref_Japan04s3.jpg
-- ✗ [おでかけ] Daniel Lu (User:dllu)（CC BY-SA 4.0・Wikim（links/o/cabda0f9.html）429 https://commons.wikimedia.org/wiki/File:Hyogo_Prefectural_Museum_of_Art_spiral_staircase_Kobe_2026_dllu.jpg
-- ✗ [おでかけ] 掬茶（CC BY-SA 4.0・Wikimedia Commons）（links/o/d2fc6591.html）429 https://commons.wikimedia.org/wiki/File:View_of_Uji_River_from_Uji_Bridge_20260922b.jpg
-- ✗ [おでかけ] masatsu（CC BY-SA 2.0・Wikimedia Commons）（links/o/d3c4a478.html）429 https://commons.wikimedia.org/wiki/File:Night_in_Umeda,_Osaka_-_May_7,_2007.jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
-- ✗ [おでかけ] Naokijp（CC BY-SA 4.0・Wikimedia Commons）（links/o/d4a074aa.html）429 https://commons.wikimedia.org/wiki/File:2021_Views_from_Ryujin_Gomasan_Sky_Tower_001.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
-- ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
-- ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
-- ✗ [おでかけ] Ryosuke Yagi（CC BY 2.0・ウィキメディア・コモンズ）（links/o/e34b4221.html）429 https://commons.wikimedia.org/wiki/File:Samurai_Film_Studio_Turns_Into_Edo_Period_Bar_(22773156336).jpg
-- ✗ [おでかけ] Laitche（CC BY-SA 4.0・Wikimedia Commons）（links/o/e52bfd8a.html）429 https://commons.wikimedia.org/wiki/File:Forest_of_metasequoia_glyptostroboides_at_Nagai_Botanical_Garden,_February_2024_-_8010.jpg
-- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/e62113e2.html）429 https://commons.wikimedia.org/wiki/File:Tamatsushima-jinja_haiden.jpg
-- ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
-- ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/eaf59874.html）429 https://commons.wikimedia.org/wiki/File:Mount_Hachibuse_(Suma-ku,_Kobe)2.jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
-- ✗ [おでかけ] hiro（CC BY-SA 3.0・Wikimedia Commons）（links/o/eca7a815.html）429 https://commons.wikimedia.org/wiki/File:Hokke-ji4.JPG
-- ✗ [おでかけ] Asacyan（CC BY-SA 3.0・Wikimedia Commons）（links/o/f0dd0858.html）429 https://commons.wikimedia.org/wiki/File:Tsukashin_01.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
-- ✗ [おでかけ] 先従隗始（CC0・ウィキメディア・コモンズ）（links/o/f76e5a83.html）429 https://commons.wikimedia.org/wiki/File:Zuisekizan_Eigen-ji_Temple_20211121_03_-_Daiketsu_Bridge_20211121.jpg
-- ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
-- ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
-- ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
 - ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
+- ✗ [ほか] 楽天でムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4/
 - ✗ [ほか] Yahoo!ショッピングでムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
 - ✗ [ほか] Yahoo!ショッピングでCDをさがす →（links/kaiten/20261117-7fc084.html）500 https://shopping.yahoo.co.jp/search?p=CD
+- ✗ [ほか] 楽天でちいかわをさがす →（links/kaiten/20261118-b06d7c.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでちいかわをさがす →（links/kaiten/20261118-b06d7c.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでル・クルーゼをさがす →（links/kaiten/20261120-874390.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BC
 - ✗ [ほか] Yahoo!ショッピングでにしむらゆうじをさがす →（links/kaiten/20261124-016d3d.html）500 https://shopping.yahoo.co.jp/search?p=%E3%81%AB%E3%81%97%E3%82%80%E3%82%89%E3%82%86%E3%81%86%E3%81%98%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでレゴをさがす →（links/kaiten/20261124-c3f8d7.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AC%E3%82%B4
 - ✗ [ほか] Yahoo!ショッピングでサンリオをさがす →（links/kaiten/20261124-d34382.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでLABUBUをさがす →（links/kaiten/20261124-f01d5e.html）500 https://shopping.yahoo.co.jp/search?p=LABUBU
+- ✗ [ほか] 楽天でZoff メガネをさがす →（links/kaiten/20261128-e25fcd.html）TimeoutError https://search.rakuten.co.jp/search/mall/Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D/
 - ✗ [ほか] Yahoo!ショッピングでZoff メガネをさがす →（links/kaiten/20261128-e25fcd.html）500 https://shopping.yahoo.co.jp/search?p=Zoff%20%E3%83%A1%E3%82%AC%E3%83%8D
 - ✗ [ほか] job-gear.net ↗（links/kaiten/20261201-bd7474.html）500 https://job-gear.net/dacsshimizu2/AE0922356112/MDkyujin_d.htm?empType=2
 - ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261201-e271ad.html）404 https://www.gfo-sc.jp/shop-detail/panpuri/
+- ✗ [ほか] 楽天でジョジョの奇妙な冒険をさがす →（links/kaiten/20261204-02aede.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%82%B8%E3%83%A7%E3%82%B8%E3%83%A7%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%86%92%E9%99%BA%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでジョジョの奇妙な冒険をさがす →（links/kaiten/20261204-02aede.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B8%E3%83%A7%E3%82%B8%E3%83%A7%E3%81%AE%E5%A5%87%E5%A6%99%E3%81%AA%E5%86%92%E9%99%BA%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] gfo-sc.jp ↗（links/kaiten/20261204-9d031f.html）404 https://www.gfo-sc.jp/shop-open/?page=1
 - ✗ [ほか] Yahoo!ショッピングでガンダムカードゲームをさがす →（links/kaiten/20261204-fff4e2.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%E3%82%AB%E3%83%BC%E3%83%89%E3%82%B2%E3%83%BC%E3%83%A0
@@ -98,6 +46,7 @@
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-7651ae.html）404 https://www.sundi.co.jp/pdf/8_1210shinten_B4F.pdf?1230162692=
 - ✗ [ほか] オープンのチラシを見る ↗（links/kaiten/20261210-9289bd.html）404 https://www.sundi.co.jp/pdf/9_1210shinten_B4F.pdf?2022468122=
 - ✗ [ほか] Yahoo!ショッピングでグリーンレーベル リラクシングをさがす →（links/kaiten/20261211-1c38e1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%AC%E3%83%BC%E3%83%99%E3%83%AB%20%E3%83%AA%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%B3%E3%82%B0
+- ✗ [ほか] 楽天で鉄道模型をさがす →（links/kaiten/20261211-8eb173.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E9%89%84%E9%81%93%E6%A8%A1%E5%9E%8B%20N%E3%82%B2%E3%83%BC%E3%82%B8/
 - ✗ [ほか] Yahoo!ショッピングで鉄道模型をさがす →（links/kaiten/20261211-8eb173.html）500 https://shopping.yahoo.co.jp/search?p=%E9%89%84%E9%81%93%E6%A8%A1%E5%9E%8B%20N%E3%82%B2%E3%83%BC%E3%82%B8
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-8576dd.html）404 https://www.hankyu-dept.co.jp/kobe/shopnews/detail/12715833_2191.html
 - ✗ [ほか] hankyu-dept.co.jp ↗（links/kaiten/20261216-a66352.html）404 https://www.hankyu-dept.co.jp/nishinomiya/shopnews/detail/12714948_1819.html
@@ -105,6 +54,7 @@
 - ✗ [ほか] art.parco.jp ↗（links/kaiten/20261218-225906.html）503 https://art.parco.jp/otherspace/detail/?id=2041
 - ✗ [ほか] Yahoo!ショッピングで手芸用品をさがす →（links/kaiten/20261220-431095.html）500 https://shopping.yahoo.co.jp/search?p=%E6%89%8B%E8%8A%B8%E7%94%A8%E5%93%81
 - ✗ [ほか] Yahoo!ショッピングでスクウェア・エニックスをさがす →（links/kaiten/20261223-aa6f7e.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%B9%E3%82%AF%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A8%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%20%E3%82%B0%E3%83%83%E3%82%BA
+- ✗ [ほか] 楽天でミズノをさがす →（links/kaiten/20261225-e00537.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%9F%E3%82%BA%E3%83%8E/
 - ✗ [ほか] Yahoo!ショッピングでミズノをさがす →（links/kaiten/20261225-e00537.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%9F%E3%82%BA%E3%83%8E
 - ✗ [ほか] Yahoo!ショッピングでL.L.Beanをさがす →（links/kaiten/20261231-6d6443.html）500 https://shopping.yahoo.co.jp/search?p=L.L.Bean
 - ✗ [ほか] Yahoo!ショッピングで筋トレ用品をさがす →（links/kaiten/20270110-e4ee96.html）500 https://shopping.yahoo.co.jp/search?p=%E7%AD%8B%E3%83%88%E3%83%AC%E7%94%A8%E5%93%81
@@ -131,7 +81,9 @@
 - ✗ [ほか] Yahoo!ショッピングでレトロガールをさがす →（links/kaiten/20270124-00821e.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AC%E3%83%88%E3%83%AD%E3%82%AC%E3%83%BC%E3%83%AB
 - ✗ [ほか] Yahoo!ショッピングでカメラをさがす →（links/kaiten/20270124-d1ae45.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AB%E3%83%A1%E3%83%A9
 - ✗ [ほか] Yahoo!ショッピングでアクセサリーパーツをさがす →（links/kaiten/20270128-96c041.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B5%E3%83%AA%E3%83%BC%E3%83%91%E3%83%BC%E3%83%84
+- ✗ [ほか] 楽天でearth music&amp;ecologyをさがす →（links/kaiten/20270131-0da012.html）TimeoutError https://search.rakuten.co.jp/search/mall/earth%20music%26ecology/
 - ✗ [ほか] Yahoo!ショッピングでearth music&amp;ecologyをさがす（links/kaiten/20270131-0da012.html）500 https://shopping.yahoo.co.jp/search?p=earth%20music%26ecology
+- ✗ [ほか] 楽天でリラックマをさがす →（links/kaiten/20270131-9daad9.html）TimeoutError https://search.rakuten.co.jp/search/mall/%E3%83%AA%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9E%20%E3%82%B0%E3%83%83%E3%82%BA/
 - ✗ [ほか] Yahoo!ショッピングでリラックマをさがす →（links/kaiten/20270131-9daad9.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%AA%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9E%20%E3%82%B0%E3%83%83%E3%82%BA
 - ✗ [ほか] Yahoo!ショッピングでSM2をさがす →（links/kaiten/20270131-ccf29e.html）500 https://shopping.yahoo.co.jp/search?p=SM2
 - ✗ [ほか] Yahoo!ショッピングでガンダム プラモデルをさがす →（links/kaiten/20270205-2b2d64.html）500 https://shopping.yahoo.co.jp/search?p=%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0%20%E3%83%97%E3%83%A9%E3%83%A2%E3%83%87%E3%83%AB
