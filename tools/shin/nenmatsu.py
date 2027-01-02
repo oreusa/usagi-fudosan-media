@@ -573,7 +573,7 @@ def pages2(region, site, cpath, tpath):
     if len(c) >= (1 if sumi("christmas") else 5):  # 1/2 終わった後に5件を切ると作り直されず古い題が残る
         out.append(("christmas", "/christmas", f"{region}のクリスマスの催し2026（終わりました）｜いまも続く冬のイルミネーションの期間・時間・入場料（{len(c)}か所）｜{site}" if sumi("christmas") else f"{region}のクリスマスマーケット・クリスマスの催し2026｜期間・時間・入場料（{len(c)}か所）｜{site}",
                     f"{region}のクリスマスマーケットとクリスマスの催し{len(c)}か所の、期間・時間・入場料・見どころを、各主催の公式ページからまとめました。終わった催しは自動で外します。",
-                    {"h1": f"{region}のクリスマス", "sub": f"いまも続く冬のイルミネーション・{len(c)}か所" if sumi("christmas") else f"マーケットと催し 2026・{len(c)}か所", "K": {"xmas": ["クリスマス", "#2E6B4F"]}, "cnt": "か所", "unit": "か所", "view": "list",
+                    {"h1": f"{region}のクリスマスのあとも続く光" if sumi("christmas") else f"{region}のクリスマス", "sub": f"いまも続く冬のイルミネーション・{len(c)}か所" if sumi("christmas") else f"マーケットと催し 2026・{len(c)}か所", "K": {"xmas": ["イルミ" if sumi("christmas") else "クリスマス", "#2E6B4F"]}, "cnt": "か所", "unit": "イルミネーション" if sumi("christmas") else "クリスマス", "view": "list",
                      "note": "期間・時間・入場料は各主催の公式の案内です。確かめられていない所は「公式で確認」です。",
                      "pr": {"h": "夜の寒さに", "t": "楽天市場でカイロと手袋を見る", "u": RAKUTEN_SAMUI, "n": "楽天市場の検索ページです（広告・PR）。"} if sumi("christmas") else {"h": "クリスマスの準備に", "t": "楽天市場のクリスマスギフトを見る", "u": RAKUTEN_XMAS, "n": "楽天市場の検索ページです（広告・PR）。"}}, c))
     t = toshikoshi(tpath, region)

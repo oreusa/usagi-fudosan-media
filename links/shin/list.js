@@ -74,7 +74,7 @@ function avg(b){try{var h=Uint8Array.from(atob(b),function(c){return c.charCodeA
   var f=function(v){return Math.round(255*Math.max(0,Math.min(1,v)))};return "rgb("+f(r)+","+f(g)+","+f(bb)+")"}catch(e){return ""}}
 function img(x){return x.im.indexOf("/")>=0?x.im:"/assets/ph/"+x.im}
 /* 12/2 owner「画像の読み込み遅い・画質は良く」：小さな枠は表示の3倍の細かさの小さい版（/assets/ph/m/ 幅720）、無ければ元の写真 */function sm(x){return x.im.indexOf("/")>=0?px(img(x)):"/assets/ph/m/"+x.im}/* 12/10 owner「画像の読み込み遅い」：PR TIMES の発表の絵（prcdn.freetls.fastly.net/release_image）は幅2000px・約200KBのまま出ていた（表示は幅108〜232）→ PR TIMES の幅の指定で720に */function px(u){return /\/release_image\//.test(u)&&/[?&]width=/.test(u)?u.replace(/width=\d+/,"width=720").replace(/height=\d+/,"height=720"):u}
-function tile(x){return '<div class="tile" style="--gc:'+x.g[1]+';--gt:color-mix(in srgb,'+x.g[1]+' 9%,#fff)"><svg viewBox="0 0 24 24">'+(D.icons&&(D.icons[x.k]||D.icons._)||"")+'</svg><b>'+esc(x.g[0]||PG.h1)+'</b></div>'}
+function tile(x){return '<div class="tile'+(x.k==="light"||x.k==="xmas"?" yoru":"")+'" style="--gc:'+x.g[1]+';--gt:color-mix(in srgb,'+x.g[1]+' 9%,#fff)"><svg viewBox="0 0 24 24">'+(D.icons&&(D.icons[x.k]||D.icons._)||"")+'</svg><b>'+esc(x.g[0]||PG.h1)+'</b></div>'}
 var FK="ls_fav_"+(PG.id||location.pathname),FAV={};try{FAV=JSON.parse(localStorage.getItem(FK)||"{}")}catch(e){}
 function favSave(){try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}}
 
@@ -168,7 +168,7 @@ function card(x){var LZ=nC++<6?'eager" fetchpriority="high':'lazy';var key=x.i+(
   return cache[key]=a}
 var grid=$("#grid"),first=true;
 function go(anim){var L=pick(),show=L.slice(0,S.n),pr=S.p||RG.n;
-  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit||"ぜんぶ"));/* 12/13 夜（Astra）：夜中0時すぎに「行ける所 89」と出ていた（ほとんどは閉まっている）→ 21時〜6時は「あした行ける」と言う */var _h=new Date(Date.now()+9*36e5).getUTCHours(),NG=PG.near&&(_h>=21||_h<6);if(NG){tl=tl.replace(/で行ける$|きょう開いている$/,function(m){/* 12/23 夜 00:30枠：0時すぎは日付が変わっているので「あした」ではなく「きょう」（一覧の中身もきょうの分） */var _w=_h<6?"きょう":"あした";return m==="きょう開いている"?_w+"開いている":"で、"+_w+"行ける"});try{var _l=$("#nn").previousElementSibling;if(_l)_l.textContent=(_h<6?"きょう":"あした")+"行ける所"}catch(e){}}
+  var tl=PG.tabs&&S.w?PG.tabs.filter(function(t){return t[0]===S.w})[0][1].replace(/\s\d+$/,""):(PG.near?(S.m?(S.m<60?S.m+"分":S.m/60+"時間").replace(".5時間","時間半")+"で行ける":"きょう開いている"):(PG.unit&&PG.unit!=="件"?PG.unit:"ぜんぶ"));/* 12/13 夜（Astra）：夜中0時すぎに「行ける所 89」と出ていた（ほとんどは閉まっている）→ 21時〜6時は「あした行ける」と言う */var _h=new Date(Date.now()+9*36e5).getUTCHours(),NG=PG.near&&(_h>=21||_h<6);if(NG){tl=tl.replace(/で行ける$|きょう開いている$/,function(m){/* 12/23 夜 00:30枠：0時すぎは日付が変わっているので「あした」ではなく「きょう」（一覧の中身もきょうの分） */var _w=_h<6?"きょう":"あした";return m==="きょう開いている"?_w+"開いている":"で、"+_w+"行ける"});try{var _l=$("#nn").previousElementSibling;if(_l)_l.textContent=(_h<6?"きょう":"あした")+"行ける所"}catch(e){}}
   $("#ch").innerHTML=esc(pr)+"・"+esc(tl)+" <b data-n='"+L.length+"'>"+L.length+"</b>"+(PG.cnt||"件");$("#cs").textContent=S.k==="_fav"?"保存した物":S.k&&K[S.k]?K[S.k][0]:(PG.near?S.o[0]+"から近い順":"");
   if(PG.near)$("#nn").textContent=L.length;
   if(anim&&!first)S_.countUp($("#ch b"));
