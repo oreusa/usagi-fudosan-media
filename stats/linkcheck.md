@@ -1,6 +1,6 @@
-# リンクの確かめ（2027-01-02 15:54 JST・3752件・HPの全ページ）
+# リンクの確かめ（2027-01-02 16:06 JST・3752件・HPの全ページ）
 
-種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 52／2・おでかけ 1735／68・ほか 1030／76
+種類ごと（見た数／開けない数）：不動産 856／7・紅葉 12／2・イルミ 67／0・初もうで 52／2・おでかけ 1735／64・ほか 1030／76
 行き先の分からないアフィリエイトの入口 0本（押さないので見ていない）
 
 ## 開けない（直す）
@@ -19,11 +19,8 @@
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/717135f6.html）500 https://namikiri.jp/event/11191/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/771bc470.html）URLError https://osakastationcity-nazo.com/
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/850f1f72.html）503 https://tamba-mori-park.com/events/22921/
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/9529f5f5.html）429 https://commons.wikimedia.org/wiki/File:Ibaraki-jinja01s5s1980.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/964b65c6.html）429 https://commons.wikimedia.org/wiki/File:Entokuin_Kyoto16n4272.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/97cc05b4.html）429 https://commons.wikimedia.org/wiki/File:121013_The_museum_of_modern_art,_wakayama01s3.jpg
 - ✗ [おでかけ] nobu3withfoxy from Iga,Mie, Japan（CC BY （links/o/9d26863b.html）429 https://commons.wikimedia.org/wiki/File:KTO1910-042_(48891514998).jpg
-- ✗ [おでかけ] 日:Jnn（CC BY 2.1 jp・Wikimedia Commons）（links/o/9e767e29.html）429 https://commons.wikimedia.org/wiki/File:Hikone_castle5537.JPG
+- ✗ [おでかけ] Takeshi Kuboki from Amagasaki, Japan（CC （links/o/9e3c87c3.html）429 https://commons.wikimedia.org/wiki/File:Autumn_foliage_2012_(8252583379).jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/a0146580.html）429 https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara01bs3200.jpg
 - ✗ [おでかけ] Maksym Grinenko（CC BY-SA 4.0・Wikimedia C（links/o/a1c877bd.html）429 https://commons.wikimedia.org/wiki/File:Toei_Kyoto_Studio_Park_from_above.jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/a5c1bba8.html）429 https://commons.wikimedia.org/wiki/File:MPMOP11s3.jpg
@@ -37,42 +34,40 @@
 - ✗ [おでかけ] Raita Futo from Tokyo, Japan（CC BY 2.0・W（links/o/b30179c7.html）429 https://commons.wikimedia.org/wiki/File:Autumn_in_H%C5%8Dgon-in_temple_(51473623260).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/b30179c7.html）URLError https://hogonin.jp/
 - ✗ [おでかけ] Laitche（CC BY-SA 4.0・Wikimedia Commons）（links/o/b3104e4f.html）429 https://commons.wikimedia.org/wiki/File:Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka,_November_2016_-_829.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・ウィキメディア・コモンズ）（links/o/b3a1a652.html）429 https://commons.wikimedia.org/wiki/File:171125_Kobe_Municipal_Forest_Botanical_Garden01s.jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bb0c8bb4.html）429 https://commons.wikimedia.org/wiki/File:Shigaraki_Ceramic_Cultural_Park15s3872.jpg
 - ✗ [おでかけ] Mti（CC BY-SA 3.0・Wikimedia Commons）（links/o/bbdab183.html）429 https://commons.wikimedia.org/wiki/File:Kyoto_Aquarium_in_2013-5-2_No,27.JPG
-- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/bd51ec49.html）429 https://commons.wikimedia.org/wiki/File:Kobe_municipal_forest_botanical_garden13s3872.jpg
+- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/bd8b263a.html）429 https://commons.wikimedia.org/wiki/File:251011_Minakata_Kumagusu_Archives_Tanabe_Wakayama_prefecture_Japan04s3.jpg
 - ✗ [おでかけ] Toshiyuki IMAI（CC BY-SA 2.0・Wikimedia Co（links/o/bdcee2f2.html）429 https://commons.wikimedia.org/wiki/File:Centre_of_Diamor_Osaka,_Umeda_-_Mar_10,_2011.jpg
 - ✗ [おでかけ] BD Padgett（CC BY-SA 3.0・Wikimedia Common（links/o/be494005.html）429 https://commons.wikimedia.org/wiki/File:Taiji.JPG
 - ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/be66a7ba.html）429 https://commons.wikimedia.org/wiki/File:Hall_of_halls_rokko01s2816.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/c39910a5.html）429 https://commons.wikimedia.org/wiki/File:131116_Expo_Commemoration_Park_Suita_Osaka_pref_Japan05s3.jpg
 - ✗ [おでかけ] jetsun（CC BY-SA 3.0・Wikimedia Commons）（links/o/c3ec0737.html）429 https://commons.wikimedia.org/wiki/File:Untitled_-_panoramio_-_jetsun_(37).jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/c3ec0737.html）URLError https://www.herbis.jp/
 - ✗ [おでかけ] 工務店（CC BY 3.0・Wikimedia Commons）（links/o/c7fc5cea.html）429 https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E7%A9%BA%E6%B8%AF_-_panoramio_(16).jpg
+- ✗ [おでかけ] Wiiii（CC BY-SA 3.0・Wikimedia Commons）（links/o/c83435db.html）429 https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_Art_Kyoto_2010.jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/c9559bd0.html）429 https://commons.wikimedia.org/wiki/File:Kishiwada_Castle_Kishiwada_Osaka_pref_Japan04s3.jpg
 - ✗ [おでかけ] Daniel Lu (User:dllu)（CC BY-SA 4.0・Wikim（links/o/cabda0f9.html）429 https://commons.wikimedia.org/wiki/File:Hyogo_Prefectural_Museum_of_Art_spiral_staircase_Kobe_2026_dllu.jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/d388610f.html）429 https://commons.wikimedia.org/wiki/File:Biwako_Otsukan12n.jpg
 - ✗ [おでかけ] masatsu（CC BY-SA 2.0・Wikimedia Commons）（links/o/d3c4a478.html）429 https://commons.wikimedia.org/wiki/File:Night_in_Umeda,_Osaka_-_May_7,_2007.jpg
 - ✗ [おでかけ] 公式ページで最新の情報を見る（links/o/d3c4a478.html）URLError https://umedameetsheart.com/
 - ✗ [おでかけ] Naokijp（CC BY-SA 4.0・Wikimedia Commons）（links/o/d4a074aa.html）429 https://commons.wikimedia.org/wiki/File:2021_Views_from_Ryujin_Gomasan_Sky_Tower_001.jpg
-- ✗ [おでかけ] 663highland（CC BY 2.5・ウィキメディア・コモンズ）（links/o/d8c05936.html）429 https://commons.wikimedia.org/wiki/File:180922_Nagahama_Castle_Nagahama_Shiga_pref_Japan01.JPG
+- ✗ [おでかけ] Hahifuheho（CC0・Wikimedia Commons）（links/o/da0a23b9.html）429 https://commons.wikimedia.org/wiki/File:Shugakuin_Depot_viewing_from_southeast_20200507.jpg
 - ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/da9689af.html）429 https://commons.wikimedia.org/wiki/File:151003_Port_of_Kobe_Japan01s3.jpg
-- ✗ [おでかけ] Nacaru（CC BY-SA 4.0・Wikimedia Commons）（links/o/e0cc9143.html）429 https://commons.wikimedia.org/wiki/File:Ninomaru-Goten_Palace_roof_motif.jpg
+- ✗ [おでかけ] SONIC BLOOMING（CC BY-SA 4.0・Wikimedia Co（links/o/dfd8ba6e.html）429 https://commons.wikimedia.org/wiki/File:Yamato-Yagi_Station_North.jpg
 - ✗ [おでかけ] Mc681（CC BY-SA 3.0・Wikimedia Commons）（links/o/e17d6526.html）429 https://commons.wikimedia.org/wiki/File:Temma-Bridge_on_Temmabashi-suji.jpg
 - ✗ [おでかけ] lumoplank（CC0・Wikimedia Commons）（links/o/e219d456.html）429 https://commons.wikimedia.org/wiki/File:Minoh_-_Minoh6690.jpg
 - ✗ [おでかけ] Laitche（CC BY-SA 4.0・Wikimedia Commons）（links/o/e52bfd8a.html）429 https://commons.wikimedia.org/wiki/File:Forest_of_metasequoia_glyptostroboides_at_Nagai_Botanical_Garden,_February_2024_-_8010.jpg
 - ✗ [おでかけ] KENPEI（CC BY-SA 3.0・Wikimedia Commons）（links/o/e62113e2.html）429 https://commons.wikimedia.org/wiki/File:Tamatsushima-jinja_haiden.jpg
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/e67e3cf6.html）429 https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg
 - ✗ [おでかけ] Asturio Cantabrio（CC BY-SA 4.0・Wikimedia（links/o/e8ebd88e.html）429 https://commons.wikimedia.org/wiki/File:Hosomi_Museum_ac.JPG
-- ✗ [おでかけ] 有田市（CC BY 4.0・Wikimedia Commons）（links/o/e9844d67.html）429 https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/eca6ae04.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8A%B1_%E9%A6%AC%E8%A6%8B%E4%B8%98%E9%99%B5%E5%85%AC%E5%9C%92%E3%81%AB%E3%81%A6_Zinnia,_Umami-ky%C5%ABry%C5%8D-k%C5%8Den_2010.10.27_-_panoramio.jpg
 - ✗ [おでかけ] hiro（CC BY-SA 3.0・Wikimedia Commons）（links/o/eca7a815.html）429 https://commons.wikimedia.org/wiki/File:Hokke-ji4.JPG
 - ✗ [おでかけ] Martin Falbisoner（CC BY-SA 4.0・Wikimedia（links/o/ee667de6.html）429 https://commons.wikimedia.org/wiki/File:Osaka_Central_Public_Hall,_November_2016.jpg
-- ✗ [おでかけ] 663highland（CC BY-SA 4.0・Wikimedia Commo（links/o/f41fd284.html）429 https://commons.wikimedia.org/wiki/File:241119_MIHO_MUSEUM_Koga_Shiga_pref_Japan08s3.jpg
+- ✗ [おでかけ] Asacyan（CC BY-SA 3.0・Wikimedia Commons）（links/o/f0dd0858.html）429 https://commons.wikimedia.org/wiki/File:Tsukashin_01.jpg
 - ✗ [おでかけ] Yanajin33（CC BY-SA 3.0・Wikimedia Commons（links/o/f42a3958.html）429 https://commons.wikimedia.org/wiki/File:Imamiya-Ebisu-jinja_Torii.jpg
 - ✗ [おでかけ] Shoen Uemura（Public domain・Wikimedia Com（links/o/f7b11ae9.html）429 https://commons.wikimedia.org/wiki/File:Yang_Guifei_by_Uemura_Shoen_(Shohaku_Art_Museum).jpg
+- ✗ [おでかけ] 663highland（CC BY 2.5・Wikimedia Commons）（links/o/f9860219.html）429 https://commons.wikimedia.org/wiki/File:Rokkosan_pasture01p4000.jpg
 - ✗ [おでかけ] Nankou Oronain (as36…（CC BY-SA 3.0・Wikim（links/o/fd58d523.html）429 https://commons.wikimedia.org/wiki/File:%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88_Rinku_Premium_Outlets_2012.12.21_-_panoramio.jpg
 - ✗ [おでかけ] そらみみ（CC BY-SA 4.0・Wikimedia Commons）（links/o/fd5906d2.html）429 https://commons.wikimedia.org/wiki/File:Night_view_from_platform_of_Yamato-Yagi_Station_(Osaka_Line).jpg
-- ✗ [おでかけ] Cesar I. Martins from Jundiai, Brazil（CC（links/o/febddfda.html）429 https://commons.wikimedia.org/wiki/File:Mosaic_e_Roda_gigante_anoite_(6995096371).jpg
-- ✗ [ほか] @fudousan_ai_si（links/contact.html）429 https://ig.me/m/fudousan_ai_si
 - ✗ [ほか] 公式の発表 ↗（links/kaiten.html）405 https://taneya.saiyo-job.jp/csaiyo/bqpn/pc_job/show/BC0042/355
 - ✗ [ほか] Yahoo!ショッピングでムーンスターをさがす →（links/kaiten/20261113-6f74a1.html）500 https://shopping.yahoo.co.jp/search?p=%E3%83%A0%E3%83%BC%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%20%E9%9D%B4
 - ✗ [ほか] Yahoo!ショッピングでCDをさがす →（links/kaiten/20261117-7fc084.html）500 https://shopping.yahoo.co.jp/search?p=CD
@@ -140,6 +135,7 @@
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0b9251.html）404 https://www.takashimaya.co.jp/kyoto/departmentstore/special/fukubukuro_261209/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/0cd575.html）404 https://www.aeon.jp/sc/himejiootsu/event/detail/26to27eigyojikan-info.html/editor_assets_binary/26433/b4314adb-ce5f-432d-8596-ca1ac76b8f68.pdf
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/12a791.html）404 https://www.porta.co.jp/storage/files/HP%E7%94%A8%E4%BB%AE%E5%8E%9F%E7%A8%BF.pdf
+- ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/2b5d69.html）URLError https://www.lopia.jp/shops/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/35283a.html）404 https://www.fournines.co.jp/information/%E3%83%95%E3%82%A9%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%BA-%E7%9B%B4%E5%96%B6%E5%BA%97%E3%83%BB%E5%B0%82%E9%96%80%E5%BA%97-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%96%B6%E6%A5%AD/
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/47e048.html）404 https://kashihara.aeonmall.jp/event/878a6351-ebd4-447e-8e08-3ecea680d841
 - ✗ [ほか] 公式の案内を見る ↗（links/shin/hatsuuri/7e10a4.html）404 https://www.hiltonplaza.com/information/detail/yearend-newyear-business-2026_2027
