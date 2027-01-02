@@ -458,6 +458,12 @@
 "site": "ららぽーと甲子園",
 "tried": "2026-12-20"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/": {
+"desc": "オープン・リニューアルのご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
+"img": "",
+"site": "ららぽーと堺",
+"tried": "2027-01-02"
+},
 "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667145.html": {
 "desc": "Not found.のご紹介ページです。ららぽーと堺は、阪和自動車道から至近、大阪市内・奈良県からもアクセス良好。幅広い世代のお客さまが楽しめる、バラエティ豊かな全212店舗がラインナップ。",
 "img": "",
@@ -584,11 +590,35 @@
 "site": "ららぽーと堺",
 "tried": "2026-12-28"
 },
+"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3349907.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683404/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-04"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646565.html": {
+"desc": "CORE’s店舗紹介ページ。ららぽーと堺 なし 3F 〒587-8577 大阪府堺市美原区黒山22-1。営業時間 平日10:00～20:00 土日祝10:00～21:00 ※最新の営業時間は「営業時間」ページにてご確認ください。 TEL 05088836520",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646565/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2027-01-02"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646566.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667149/image1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-23"
+},
 "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646570.html": {
 "desc": "WANPAKUｽﾊﾟｹﾞﾃｨ ﾒﾁｬｽﾊﾟ店舗紹介ページ。ららぽーと堺 なし 3F 〒587-8577 大阪府堺市美原区黒山22-1。営業時間 平日10:00～20:00 土日祝10:00～21:00 TEL 072-360-4852",
 "img": "https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646570/image1.jpg",
 "site": "ららぽーと堺",
 "tried": "2026-12-25"
+},
+"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3673872.html": {
+"desc": "",
+"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3712121/image1_1.jpg",
+"site": "ららぽーと堺",
+"tried": "2026-12-10"
 },
 "https://nambaparks.com/shopnews/31883": {
 "err": "HTTP Error 404: Not Found",
@@ -2529,23 +2559,5 @@
 "https://yumicorebody.com/news/天王寺スタジオ-2027年2月grand-open-プレオープン実施のお/": {
 "err": "'ascii' codec can't encode characters in position 10-16: ordinal not in range(12",
 "tried": "2026-12-31"
-},
-"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3349907.html": {
-"desc": "",
-"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3683404/image1.jpg",
-"site": "ららぽーと堺",
-"tried": "2026-12-04"
-},
-"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3646566.html": {
-"desc": "",
-"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3667149/image1.jpg",
-"site": "ららぽーと堺",
-"tried": "2026-12-23"
-},
-"https://mitsui-shopping-park.com/lalaport/sakai/shopguide/3673872.html": {
-"desc": "",
-"img": "https://mitsui-shopping-park.com/lalaport/sakai/openrenewal/3712121/image1_1.jpg",
-"site": "ららぽーと堺",
-"tried": "2026-12-10"
 }
 }
