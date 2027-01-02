@@ -543,7 +543,8 @@ for sp in spots:
     near += [o for o in spots if o is not sp and id(o) not in _sh and o["pref"] == p and o not in near][:6 - len(near)]
     nh = "".join(f'<a class="fc" href="/o/{o["id"]}"' + (f' data-s="{o["st"]}" data-e="{o["en"] or o["st"]}"' if o["st"] else "") + f'><small>{e(o["city"])}{"｜" + e(o["place"]) if o["place"] else ""}</small><b>{e(o["name"])}</b><span>{e(jd(o["st"]) + ("〜" + jd(o["en"]) if o["en"] and o["en"] != o["st"] else "") if o["st"] else o["dline"])}</span></a>' for o in near)
     tw = town(sp["city"])
-    lbl = sp["place"] if sp["place"] and len(sp["place"]) < 16 else tw
+    lbl = re.split(r"[・、（(]", sp["place"])[0] if sp["place"] and len(sp["place"]) >= 16 else sp["place"]  # 長い名前は最初の会場だけ
+    lbl = lbl if lbl and len(lbl) < 16 else tw
     msvg = spot_map.render(p, nm, sp["city"], lbl)
     mapd = f'<div class="tmap">{msvg}<p>会場は、{e(tw)}のこのあたりです</p></div>' if msvg else ""
     mh = f'<a class="fc" href="{MACHI[sp["city"]]}"><small>街のこと</small><b>{e(sp["city"])}の地価 2026</b><span>国の地価公示の数字で、住宅地の1年の動きを見ます。</span></a>' if sp["city"] in MACHI else ""

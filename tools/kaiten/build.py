@@ -309,7 +309,32 @@ def slug(x):
 # 11/27 owner「HP読みにくい・分かりにくい所ない？」：発表の文をそのまま写した「に新規出店！」「「店名」が○月○日にグランドオープン！」
 # （店名と日付のくり返し）・全角の英数字を、カードと1店のページで読みやすく直す。データ（夜・発表の写し）はそのまま。
 import unicodedata as _ud
-def ptc(x):
+
+def hyouji(g, n):
+    """1店のページに出す種類の名前。買取の店やワッツが「服・雑貨」と出ていた（1/2）"""
+    if re.search(r"買取|おたからや|大黒屋|なんぼや|バイセル|大吉", n): return "買取"
+    if g == "服・雑貨" and re.search(r"ダイソー|DAISO|セリア|Seria|キャンドゥ|Can★Do|ワッツ|Watts|THREEPPY", n): return "100円ショップ"
+    if g == "服・雑貨" and re.search(r"書店|ブックオフ|BOOKOFF|ブックス", n): return "本"
+    return g
+
+
+def sumi_bun(t, x):
+    """もう開いた店の説明の文を、開いた後の言い方に（12/4 に開いた店が「できる。」のままだった・1/2）"""
+    if x.get("k") == "close" or not x.get("d") or x["d"] >= TODAY.isoformat(): return t
+    out = []
+    for z in re.split(r"(?<=。)", t):
+        if re.search(r"旬|これから|時期|プレオープン|初めて", z) and "予定" in z: out.append(z); continue
+        z = re.sub(r"((?:\d{4}年)?\d{1,2}月\d{1,2}日(?:（[^）]{1,3}）)?)に(?:開く|オープンする)予定です。$", r"\1に開きました。", z)
+        z = re.sub(r"(\d日(?:（[^）]{1,3}）)?(?:の[朝昼夜]\d{1,2}時)?)に(?:開く|できる)(?=[^、。]{2,24}。$)", r"\1に開いた", z)
+        z = re.sub(r"(\d日(?:（[^）]{1,3}）)?)に開きます。$", r"\1に開きました。", z)
+        z = re.sub(r"(に新しく|の中に|近くに|階に|[町市区]に|へ移って)できる(?=、|[^、。は]{2,24}。$)", r"\1できた", z)
+        z = re.sub(r"(の中に|近くに|階に|[町市区駅]に)できる。$", r"\1できました。", z)
+        z = re.sub(r"(移って)開く(?=、|[^、。は]{2,24}。$)", r"\1開いた", z)
+        z = re.sub(r"(\d日(?:\d{1,2}時)?)オープン予定。$", r"\1に開きました。", z)
+        out.append(z)
+    return "".join(out)
+
+def _ptc(x):
     # 1/2 一覧の札も1店のページも、自分たちの言葉の説明（shosai の what）がある店はそれを使う。会社の発表の見出し（「試食会が大盛況で閉幕！」）は無い時だけ
     hiku = globals().get("shosai")  # 前の一覧（このファイルの途中で組む分）ではまだ無い
     own = ((hiku(x["n"], x.get("d", ""), x) if hiku else None) or {}).get("what")
@@ -339,6 +364,11 @@ def ptc(x):
     s = re.sub(r"(?<=オープン|ＯＰＥＮ|OPEN)[！!]+|(?<=登場|誕生|上陸|復活|出店|開始|開業|再生|分[）)])[！!]+|(?<=へ|に|で|る|た|す)[！!]+(?![^「『]*[」』])", "。", s).replace("。。", "。")
     s = re.sub(r"^[～〜\s]+|[～〜\s]+$", "", s)
     return s
+
+
+def ptc(x):
+    return sumi_bun(_ptc(x) or "", x)
+
 
 def card(x):
     q = urllib.parse.quote(re.sub(r"（.*?）", "", x["n"]) + " " + (x["pl"].split("・")[0] or x["p"]))
@@ -1117,7 +1147,7 @@ def store_page(x, shell, near):
     elif x.get("itsu"):
         rows.append(("いつまで", E(x["itsu"])))
     if g and g != "その他":   # 12/11「その他」だけの行は何も伝えない
-        rows.append(("ジャンル", E(g)))
+        rows.append(("ジャンル", E(hyouji(g, x["n"]))))
     # 12/5 【夜 開店 詳しく】（kanri/yoru/kaiten_shosai.py）：オープン記念・駐車場・チラシ・営業時間を名前で付ける
     _sh = shosai(x["n"], x.get("d", ""), x)
     # 12/23 館に入るのに整理券がいる日がある所（館の公式の案内）。1店ずつ書かず、場所の階から全部の店に足す
