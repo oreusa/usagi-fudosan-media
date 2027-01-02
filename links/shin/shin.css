@@ -737,7 +737,7 @@ html.nt .flead{background:rgba(255,255,255,.06)}
 .flead b{display:block;margin:4px 0;font:600 52px/1.05 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .flead b small{font-size:22px;margin-left:3px;letter-spacing:0}
 .flead span{display:block;font-size:13px;color:var(--sub)}
-.flist{list-style:none;margin:10px 0 0;padding:0}
+.flist{list-style:none;margin:10px 0 0;padding:2px 14px;border-radius:20px;background:var(--card);box-shadow:0 10px 30px -18px rgba(30,40,70,.35)}.flist li:last-child{border-bottom:0!important}
 .flist li{border-bottom:1px solid var(--line)}
 .flist a{display:grid;grid-template-columns:auto 64px 1fr auto;align-items:center;gap:12px;padding:14px 0;text-decoration:none;color:var(--ink)}
 .flist .frk{font:600 15px/1 var(--sans);font-style:normal;color:var(--mut);width:16px;text-align:center;font-variant-numeric:tabular-nums}
