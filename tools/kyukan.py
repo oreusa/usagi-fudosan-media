@@ -218,3 +218,25 @@ def bunrui(k, t, month):
                      (r"まつり|祭|十日戎|初不動|とんど|どんど|パレード|初神楽|ねぶた|縁日|七福神", "fes"), (r"体験|夜空|星空|茶会|づくり|作り|遊び|あそぼ|凧|ツリーイング|見学|ようちえん|くらぶ|気球|KidZania|クラフト|足湯", "play")):
         if re.search(pat, t, re.I): return new
     return "spot"
+
+
+# 1/2 時間の欄に、もう過ぎた日だけの案内（「12/31は18:00まで」「12/26・27は10:00から」）が残っていた → その区切りだけ外す。きょう・これからの日と「〇日から」は残す
+_SUGI = re.compile(r"(^|[（(。、])((?:\d{1,2}/\d{1,2}(?:[（(][月火水木金土日・祝]+[)）])?)(?:[・〜～](?:\d{1,2}/)?\d{1,2}(?![:：\d]))*)は(?!じ)[^、。（）()]*(?=[、。）)]|$)")
+
+
+def sugi(t, today=None):
+    import datetime as _dt
+    today = today or (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date()
+    if "/" not in (t or ""): return t
+    def r(m):
+        ds = re.sub(r"[（(][^）)]*[）)]", "", m.group(2)); mo = d = 0
+        for a, b in re.findall(r"(?:(\d{1,2})/)?(\d{1,2})", ds): mo, d = int(a or mo), int(b)
+        y = today.year + (1 if today.month >= 9 and mo <= 6 else -1 if today.month <= 3 and mo >= 9 else 0)
+        try: return m.group(1) + "\0" if _dt.date(y, mo, d) < today else m.group(0)
+        except ValueError: return m.group(0)
+    n = _SUGI.sub(r, t); n = _SUGI.sub(r, n)
+    if "\0" not in n: return t
+    n = re.sub(r"\0[、。]?", "", n); n = re.sub(r"[、。](?=[）)])", "", n); n = re.sub(r"[（(][）)]", "", n); n = re.sub(r"([（(])[、。]+", r"\1", n)
+    n = re.sub(r"[、。]{2,}", "。", n).strip("、 ")
+    if not t.endswith("。"): n = n.rstrip("。")
+    return n if re.search(r"\d", n) else t
