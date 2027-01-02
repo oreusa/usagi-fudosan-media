@@ -6,7 +6,7 @@ html.sk body,body{margin:0;background:var(--bg);color:var(--ink);font-family:var
 .m2h{margin:26px 0 18px}
 .m2h .pf{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--sub)}
 .m2h h1{margin:0;font-size:32px;line-height:1.2;font-weight:700;letter-spacing:.01em}
-.m2h .sb{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.m2h .sb{margin:8px 0 0;font-size:13px;color:var(--sub)}html.sora:not(.nt) .m2h .sb,html.sora:not(.nt) .m2h .pf,html.sora:not(.nt) .skc .topsg-b a:not(.on){color:#34373F}
 .mcs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mc{position:relative;padding:14px 14px 13px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
 .mc small{display:block;font-size:12px;line-height:1.4;color:var(--sub);font-weight:600}

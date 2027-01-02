@@ -34,7 +34,7 @@ def after(L, key, n=1):
     return ""
 
 
-CSSV = "2"
+CSSV = "3"
 KANTO = __file__.replace("\\", "/").endswith("scripts/machi2.py")
 # 売る入口の押された数（街のページは shin.js が無いので、ここで /c に送る。関東は f=card の形）
 SELL_JS = '<script>(function(){var a=document.querySelector("a.sell");if(!a)return;a.addEventListener("click",function(){try{var k=a.getAttribute("data-k")||"売る入口";if(/kanto|lifenote/.test(location.hostname)){var u="/c?f=card&s="+encodeURIComponent("街のページ")+"&k="+encodeURIComponent(k.slice(0,40));if(!(navigator.sendBeacon&&navigator.sendBeacon(u,"")))fetch(u,{method:"POST",keepalive:true})}else{var b=JSON.stringify({k:"クリック：街のページ｜"+k});if(!(navigator.sendBeacon&&navigator.sendBeacon("/c",b)))fetch("/c",{method:"POST",body:b,keepalive:true})}}catch(e){}})})()</script>'
