@@ -124,6 +124,16 @@ MENUS = {
 # 12/25 季節の行事のページは、その季節の間だけ MENU に出す（決まりは tools/shin/thema.py の KISETSU）。ページの下の HTML の一覧には全部残す
 import thema as TM
 MENUS_ALL = dict(MENUS)
+
+# 1/2 古い土台のページ（/tanka・/kaimawari・/machi など）の MENU だけ、終わったクリスマス・除夜の鐘が残り、項目も足りなかった → skin.js の MNU の行もここから作る（季節の出し入れは skin.js の中で日付を見る）
+def skin_menu():
+    p = os.path.join(R, "links", "shin", "skin.js")
+    with open(p, encoding="utf-8") as f: s = f.read()
+    j = json.dumps({"m": MENUS_ALL, "k": TM.KISETSU}, ensure_ascii=False, separators=(",", ":"))
+    n = re.sub(r"(?m)^var MNU=.*$", lambda m: f"var MNU={j};", s, count=1)
+    if n != s:
+        with open(p, "w", encoding="utf-8") as f: f.write(n)
+skin_menu()
 for _m in ('Odekake', 'Shopping'): MENUS[_m] = TM.menu(MENUS[_m], __import__('time').strftime('%Y-%m-%d', __import__('time').gmtime(__import__('time').time() + 9 * 3600)))
 
 def _nv_k3(data):
