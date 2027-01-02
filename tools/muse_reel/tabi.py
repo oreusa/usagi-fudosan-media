@@ -62,7 +62,17 @@ def layer(fn, band=None):
         y0, y1, a = band; col = Image.new('L', (1, 1920)); [col.putpixel((0, q), int(a * math.sin(math.pi * (q - y0) / (y1 - y0)) ** 1.5)) for q in range(max(0, y0), min(1920, y1))]
         g = Image.new('RGBA', (1080, 1920), tuple(C.get('sh', (0, 0, 0))) + (0,)); g.putalpha(col.resize((1080, 1920))); g.alpha_composite(im); im = g
     return im
+def title2(n):  # 始まりの形2（1/2 から）：場所の名前を縦に大きく＋ひとこと。景色がよく見えるように字は片側へ寄せる
+    o = C['op']; z, x0, y0 = o.get('z', 190), o['x'], o['y']; nm = C['place'][0]
+    def fn(d):
+        for k, c in enumerate(nm): d.text((x0, y0 + k * z * 1.12), c, font=F(z), fill=WHITE)
+        sx, sy = o['sx'], o['sy']
+        line(d, sx, sy, C['pref'], F(54, 400), 10)
+        x = line(d, sx, sy + 74, str(n), F(150, 250), 8); line(d, x + 4, sy + 142, '秒の旅', F(66), 8)
+        fitc(d, o['hy'], o['h'], o.get('hz', 76), 6, 450)
+    im = Image.new('RGBA', (1080, 1920)); fn(ImageDraw.Draw(im)); return soft(im, 22, 1.25, 5, 0.7)
 def title(n):  # 手本の形：左に縦の地名・右に「◯秒 の旅」・下に小さく場所
+    if 'op' in C: return title2(n)
     v = C.get('ty', 0)  # 題を上へ（空の広いカットで始める時）
     def fn(d):
         for k, c in enumerate(C['pref']): d.text((150, 600 + v + k * (150 if len(C['pref']) < 4 else 126)), c, font=F(118), fill=WHITE)
