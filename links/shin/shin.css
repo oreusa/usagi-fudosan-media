@@ -1782,7 +1782,7 @@ html.k6 .krw .ktx>b,html.k6 .nxmgc>b{word-break:keep-all;overflow-wrap:anywhere}
 /* 1/2 季節が終わって0件のページ：絞り込み・件数・地図を出さない（shin.js が html.kara を付ける） */
 html.kara #bar,html.kara .m2cnt,html.kara .knlb{display:none!important}
 /* 1/2 初売りの「いつから開く」の表が、山の背景に直に乗って読みにくかった → ほかの一覧と同じ白い札に入れて、行の間に線 */
-.htc{margin:6px 0 16px;padding:4px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.htc table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}.htc tr+tr td{border-top:1px solid var(--line)}.htc td:last-child:nth-child(2){font-weight:600;text-wrap:balance}
+.htc{margin:6px 0 16px;padding:4px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.htc table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}.htc td{word-break:auto-phrase;text-wrap:pretty}.htc tr+tr td{border-top:1px solid var(--line)}.htc td:last-child:nth-child(2){font-weight:600;text-wrap:balance}
 @media (min-width:900px){.htc{padding:6px 24px}}
 /* 1/2 駅のまわりの土地の値段：左に場所、右に1㎡の値段の白い札 */
 .dc ul.epl,ul.epl{list-style:none;margin:10px 0 14px;padding:2px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}ul.epl>li{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0;font-size:14px;line-height:1.5}ul.epl>li::before{content:none!important}ul.epl>li+li{border-top:1px solid var(--line)}.epn{flex:1;min-width:0;text-wrap:balance}.epn b,.epy b{display:block;font-weight:600;color:var(--ink)}.epn small,.epy small{display:block;font-size:12px;color:var(--sub)}.epy{flex:none;text-align:right}.epy b{font-size:15px;font-variant-numeric:tabular-nums}
