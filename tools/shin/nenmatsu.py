@@ -1,7 +1,7 @@
 """11/27 年末年始の2枚（/hatsuuri 初売り・福袋、/nenmatsu ごみ・役所）。関西 tools/shin/lists.py・関東 scripts/shin_kanto_lists.py から同じ形で呼ぶ。
 元のデータは夜が公式から集めた行（関西 tools/nenmatsu/*.tsv・関東 data/nenmatsu/*.tsv。もとは project-files kanri/nenmatsu）。
 「未確認」「不明」「未照合」「要確認」の区切りは書かず、全部消えた欄は「公式で確認」（カードの公式リンクへ）。"""
-import datetime, hashlib, os, re, runpy
+import datetime, hashlib, json, os, re, runpy
 
 # 12/11 夜（owner「また穴あったのか・全て無くせ」）：夜や集める機械の中のメモ（不明・未確認・要確認…）がお客さんのページに約300か所出ていた → 読み込んだ所で必ず落とす
 _MEMO = re.compile(r"未確認|要確認|未照合|不明|確認中|発表なし|ではなく|と区別|同時予定|通常案内")
@@ -816,6 +816,7 @@ def details(name, items, region, site, machi=None, today=None):
     today = today or datetime.date.today()
     machi = machi or {}
     LBL = {"hatsumode": "初詣2027", "hatsuuri": "初売り・福袋2027", "nenmatsu": "年末年始のごみ・役所", "christmas": "クリスマスの催し", "toshikoshi": "除夜の鐘・年越し", "kawaru": "道と電車が変わる日"}[name]
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_ok.json"), encoding="utf-8") as _f: _KNG = set(json.load(_f).get("kisetsu_ng", []))
     out = []
     for it in items:
         it["sp"] = f"/{name}/{it['id']}"
@@ -890,7 +891,11 @@ def details(name, items, region, site, machi=None, today=None):
         note = ('<p class="dnote">収集日は地区で違う所が多いので、自分の地区は市区の公式の表で確かめてください。</p>' if name == "nenmatsu" else
                 '<p class="dnote">鉄道会社・バス会社・国や市の公式のお知らせをもとにしています。変わることがあるので、使う前に公式のお知らせをご確認ください。</p>' if name == "kawaru" else
                 '<p class="dnote">各主催・各店の公式の案内をもとにしています。変わることがあるので、出かける前に公式の案内をご確認ください。「公式で確認」は、まだ確かめられていない所です。</p>')
-        html_ = '<section class="dsec osp">' + big + act + note + "</section>"
+        # 1/2 初詣の1か所のページに写真が1枚も無かった（一覧にはある）→ おでかけの1件ページと同じ形で先頭に
+        ph = ""
+        if name == "hatsumode" and it.get("im") and "/" not in it["im"] and it["im"] not in _KNG:  # 桜の時期の写真などは出さない
+            ph = f'<figure class="kph"><img src="/assets/ph/{it["im"]}" alt="{_e(n)}" fetchpriority="high" decoding="async"><figcaption>写真：<a href="{_e(it.get("cu") or "")}" target="_blank" rel="noopener">{_e(it.get("cr") or "")}</a></figcaption></figure>'
+        html_ = '<section class="dsec osp">' + ph + big + act + note + "</section>"
         if name == "hatsuuri":
             html_ += _kan_html(n, region, today)
             if today < datetime.date(2027, 1, 16): html_ += (f'<section class="dsec"><h2>ネットで買える福袋</h2><div class="oact"><a class="dbtn2" href="{_e(RAKUTEN)}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜楽天 福袋">楽天市場の福袋2027を見る ↗</a></div>'
