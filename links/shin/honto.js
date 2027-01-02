@@ -19,7 +19,7 @@ function spark(x){
   return '<svg class="hsp" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><line x1="0" x2="'+W+'" y1="'+Y(x.first).toFixed(1)+'" y2="'+Y(x.first).toFixed(1)+'" class="hsf"/><path d="'+d+'" class="hsl"/><circle cx="'+X(li).toFixed(1)+'" cy="'+Y(h[li]).toFixed(1)+'" r="2.6" class="hsd"/></svg>';
 }
 function row(x,k){
-  var ref=x.ref||["",x.first],fact='<span class="hrf">'+esc(ref[0])+' '+yen(ref[1])+'円 <i>→</i> 今 <em>'+yen(x.now)+'円</em></span>',big;
+  var ref=x.ref||["",x.first],fact='<span class="hrf">'+esc(ref[0])+' '+yen(ref[1])+'円 <span><i>→</i> 今 <em>'+yen(x.now)+'円</em></span></span>',big;
   if(x.v==="a")big='<b>−'+Math.round((1-x.now/x.first)*100)+'<small>%</small></b>';
   else if(x.v==="c")big='<b>+'+Math.round((x.now/ref[1]-1)*100)+'<small>%</small></b>';
   else{var df=x.now-x.first;big='<b class="hrt">'+(df===0?"はじめと<br>同じ":df>0?"はじめより<br>"+yen(df)+"円高い":"はじめより<br>"+yen(-df)+"円安いだけ")+'</b>'}
@@ -62,7 +62,7 @@ var st=document.createElement("style");st.textContent=[
 ".hti{display:block;width:56px;height:56px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}.hti img{width:100%;height:100%;object-fit:contain}.hti.no{background:var(--chip)}",
 ".hrm{min-width:0;display:flex;flex-direction:column;gap:4px}",
 ".hrm b{font-weight:500;font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-".hrf{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrf i{font-style:normal;color:var(--mut);margin:0 1px}.hrf em{font-style:normal;font-weight:600;color:var(--ink)}",
+".hrf{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}.hrf span{white-space:nowrap}.hrf i{font-style:normal;color:var(--mut);margin:0 1px}.hrf em{font-style:normal;font-weight:600;color:var(--ink)}",
 ".hrr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}",
 ".hrr b{font:600 22px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.hrr b small{font-size:13px;margin-left:1px}",
 ".va .hrr b{color:#22703C}.vc .hrr b{color:#A33A2C}html.nt .va .hrr b{color:#8FD3A4}html.nt .vc .hrr b{color:#F0A499}",

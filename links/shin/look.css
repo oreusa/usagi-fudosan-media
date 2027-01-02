@@ -118,7 +118,7 @@ html.lk-d .m2h{margin:30px 2px 20px}html.lk-d .m2h h1,html.lk-d .h1t{font-size:4
 html.lk-d .m2h .pf{display:inline-block;padding-left:12px;position:relative}html.lk-d .m2h .pf::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:linear-gradient(135deg,#2BB3A3,#3A86C8)}
 html.lk-d .mcs{gap:10px}
 html.lk-d .mc{padding:18px 18px 17px}
-html.lk-d .mc:first-child{grid-column:1/-1;padding:22px 22px 20px}
+html.lk-d .mc:first-child{grid-column:1/-1;padding:22px 22px 20px}html.lk-d .mc:last-child:nth-child(even){grid-column:1/-1}
 html.lk-d .mc:first-child b{font-size:48px;letter-spacing:-.04em;margin-top:8px}
 html.lk-d .mc:first-child b u{font-size:17px}
 html.lk-d .mc b{font-size:30px;letter-spacing:-.03em}
@@ -678,3 +678,5 @@ html.lk.nt .rkc{background:#0E1424;border-color:rgba(255,255,255,.12)}html.lk.nt
 .cd .dt .tm{margin-left:6px;white-space:nowrap}/* 12/20 カードの時間 */
 /* 1/2 パソコンの MENU が長い1列で、下まで送らないと見えなかった → 2列に */
 @media (min-width:1000px){html:root .mu .pn>ol{columns:2;column-gap:36px}html:root .mu .pn>ol>li{break-inside:avoid}}
+/* 1/2 街のページ・/tanka・見つからないページだけ、下のバーが茶色で MENU に灰色の縁が付いていた → ほかの全ページと同じ色に */
+html.mr .skc .nav{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);background:rgba(11,20,38,.72)!important;border:1px solid rgba(255,255,255,.133)!important}html:root .nav .mn{border:0}

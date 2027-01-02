@@ -424,7 +424,7 @@ html[data-k=kau] .big>div{padding:14px 16px;border-radius:16px;background:var(--
 html[data-k=kau] .big b{display:block;font:600 24px/1.2 var(--kf)}
 html[data-k=kau] .big span{font-size:13px;color:var(--sub)}
 html[data-k=kau] .up{margin-top:10px;font-size:13px;color:var(--mut)}
-html[data-k=kau] .ps ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+html[data-k=kau] .ps ul{list-style:none;margin:16px 0 0;padding:4px 14px;border-radius:20px;background:var(--card);box-shadow:0 10px 30px -18px rgba(30,40,70,.35)}html[data-k=kau] .ps li.it:last-child{border-bottom:0}
 html[data-k=kau] .ps li.it{border-bottom:1px solid var(--line)}
 html[data-k=kau] .ps a.cd{display:flex;align-items:flex-start;gap:12px;padding:14px 0;text-decoration:none;color:var(--ink)}
 html[data-k=kau] .ps .rk{flex:none;width:20px;padding-top:4px;font:600 15px/1 var(--kf);color:var(--mut);text-align:center}
