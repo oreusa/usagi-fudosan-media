@@ -1,4 +1,4 @@
-"""人気の作品の催しのページに「行く前に読む」を1つ足す（楽天の広告リンク）。
+"""人気の作品の催しのページに楽天でさがすボタンを1つ足す（楽天の広告リンク）。
 
 12/28 まで、ジョジョ・ポケモンなどの催しのページには買える物が1つも無かった。催しを見に来る人は作品が好きな人なので、
 その作品の漫画・絵本・ゲームを楽天でさがすリンクを出す。値段や在庫は書かない（変わるため）。
@@ -35,7 +35,6 @@ TABEMONO = [(re.compile(kotoba), bun, sagasu) for kotoba, bun, sagasu in (
     ("鍋(?:フェス|グランプリ|祭)", "ご当地の鍋セットを取り寄せる", "ご当地 鍋セット"),
 )]
 TSUKURU = re.compile("作ろう|づくり|作り|教室")
-MIDASHI = {"漫画": "行く前に読む", "絵本": "行く前に読む"}
 
 
 def ichiran_link(kotoba, bun):
@@ -43,20 +42,19 @@ def ichiran_link(kotoba, bun):
     return [bun, RAKU + urllib.parse.quote("https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(kotoba, safe="") + "/", safe="")]
 
 
-def dan(title):
-    """催しの題から「行く前に読む」の1段を返す。作品の催しでなければ空の文字"""
+def botan(title):
+    """催しの題から、公式ボタンのすぐ下に置くボタンを返す。作品の催しでなければ空の文字。
+    1/2 下の方の段に置いていた間は押された数0だった（押されるのは最初の画面のボタンだけ）→ 段をやめてボタンにした"""
     for kotoba, namae, shurui in SAKUHIN:
         if kotoba.search(title):
-            sagasu = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(f"{namae} {shurui}", safe="") + "/"
-            url = html.escape(RAKU + urllib.parse.quote(sagasu, safe=""))
-            return (f'<h2>{MIDASHI.get(shurui, "作品の" + shurui)}</h2><p class="cap">楽天市場でさがします（PR）</p>'
-                    f'<ul class="yl"><li><a href="{url}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(namae)}">'
-                    f'「{html.escape(namae)}」の{shurui}<span>楽天市場</span></a></li></ul>')
-    for kotoba, bun, kotoba2 in TABEMONO:
+            return _botan(f"{namae} {shurui}", f"「{namae}」の{shurui}を楽天でさがす（広告）", namae)
+    for kotoba, bun, sagasu in TABEMONO:
         if kotoba.search(title) and not TSUKURU.search(title):
-            sagasu = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(kotoba2, safe="") + "/"
-            url = html.escape(RAKU + urllib.parse.quote(sagasu, safe=""))
-            return (f'<h2>行けない時は、お取り寄せ</h2><p class="cap">楽天市場でさがします。会場の品とはちがいます（PR）</p>'
-                    f'<ul class="yl"><li><a href="{url}" target="_blank" rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(kotoba2)}">'
-                    f'{html.escape(bun)}<span>楽天市場</span></a></li></ul>')
+            return _botan(sagasu, f"{bun}（楽天・広告）", sagasu)
     return ""
+
+
+def _botan(sagasu, bun, kazu):
+    saki = "https://search.rakuten.co.jp/search/mall/" + urllib.parse.quote(sagasu, safe="") + "/"
+    return (f'<a class="g" href="{html.escape(RAKU + urllib.parse.quote(saki, safe=""))}" target="_blank" '
+            f'rel="nofollow noopener sponsored" data-k="1件｜作品 {html.escape(kazu)}">{html.escape(bun)}</a>')
