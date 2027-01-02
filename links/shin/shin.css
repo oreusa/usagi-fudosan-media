@@ -1,5 +1,6 @@
 /* 新しいHP（11/19）。昼と夜の2つ。夜は反転ではなく、夜の色を持つ（まぶしい白を出さない）。
    決まり：普通の役目＋こだわり1つ。動かすのは transform と opacity だけ。ぼかしは使わない。 */
+html{line-break:strict}/* 行の頭に「ー」「ッ」を出さない */
 :root{
   --bg:#FFFFFF;--ink:#111111;--sub:#625D58;--mut:#77716B;--line:#ECE9E5;--card:#FFFFFF;--chip:#F4F2EF;--chipt:#2A2623;
   --on:#111111;--ont:#FFFFFF;--glow:#E9C46A;--shadow:0 1px 0 rgba(0,0,0,.04);
