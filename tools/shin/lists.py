@@ -164,6 +164,8 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
     HC = runpy.run_path(os.path.join(R, 'tools/shin/hatsu_chips.py'))['chips']
     _mcl = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))['mclean']   # 12/11 夜：中のメモ（混雑時刻不明 など）を出さない
     rows = [[_mcl(c) for c in l.rstrip('\n').split('\t')] for l in open(os.path.join(R, 'tools/hatsumode/data.tsv'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+    _hok = set(json.load(open(os.path.join(R, 'tools/shin/photo_ok.json'), encoding='utf-8')).get('kaijo', []))
+    HV = {k: v for k, v in json.load(open(os.path.join(R, 'tools/new/venue_photos.json'), encoding='utf-8')).items() if isinstance(v, dict) and v.get('img') in _hok}
     hm = []
     for p, n, city, tm, tr, yr, url in rows:
         it = {'t': n, 'p': p, 'a': city, 'k': 'hatsu', 'u': url, 'ub': '公式の案内を見る', 'id': hashlib.sha1(n.encode()).hexdigest()[:6],
@@ -174,6 +176,9 @@ def build(write, URL, L, R, cfg, items, il, ky, fin, icons, norm, MAP=None):
         _cx = HC(tm, tr); _ks = [k for k, kk in (('yo', 'yo'), ('car', 'pk'), ('den', 'np'), ('den', 'kk'), ('den', 'dn')) if kk in [c[0] for c in _cx]]
         _ks = list(dict.fromkeys(_ks)); it['k'] = _ks[0] if _ks else 'hatsu'; it['ks'] = _ks; IMP = {'yo': 'yo', 'car': 'pk', 'den': 'dn'}; it['bgs'] = [[v, c] for c, v in _cx if c != IMP.get(it['k'])][:1]
         fin(it, n); it.pop('o', None)
+        if not it.get('im'):  # 1/2 目で見た会場の写真が手元にあるのに、印の絵のままだった（橿原神宮・多賀大社など4か所）
+            _vn = next((k for k in HV if n.startswith(k)), None)
+            if _vn: it.update({'im': HV[_vn]['img'], 'cr': HV[_vn].get('cr', ''), 'cu': HV[_vn].get('page', '')})
         hm.append(it)
     # 11/27 月：神社ごとの1件ページ（/hatsumode/<id>）
     _nm0 = runpy.run_path(os.path.join(R, 'tools/shin/nenmatsu.py'))

@@ -128,7 +128,8 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
         if not up: lead = f"{name}で、この45日に" + "、".join(([f"{dc}店が閉まり"] if dc else []) + ([f"{do}店が開き"] if do else []) + ([f"{di}店が館の中で移り"] if di else [])) + "ました。これから開く店・閉まる店は、いま発表されている物がありません。"
         ver = ("閉店" if nx["k"] == "close" else "オープン") + ("" if up else "しました")
         if _ido(nx): ver = "館内で移転" + ("" if up else "しました")
-        when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(nx.get("n0") or nx["n"])} {ver}</small></b><span class="cd" id="cd"></span></div>'
+        _sn = nx.get("n0") or nx["n"]; _sn = re.sub(r"[ 　]*" + re.escape(name) + "店?$", "", _sn) or _sn  # 1/2 題に館の名前があるのに店名にも付き、スマホで「閉店」だけ次の行に落ちていた
+        when = f'<div class="sp-when" data-d="{nx["d"]}" data-k="{nx["k"]}"><b>{nd.month}/{nd.day}<small>（{W[nd.weekday()]}）{esc(_sn)} {ver}</small></b><span class="cd" id="cd"></span></div>'
         dl = [("場所", esc(ad))] + ([("これから閉まる店", f"{len(cl)}店（{_d(cl[0]).month}/{_d(cl[0]).day}{"" if cl[0]["d"] == cl[-1]["d"] else f"〜{_d(cl[-1]).month}/{_d(cl[-1]).day}"}）")] if cl else []) + ([("これから開く店", f"{len(op)}店")] if op else []) + \
              way_of(r, shosai, esc) + \
              [("元の発表", f'<a href="{k[3]}" target="_blank" rel="noopener" data-k="館のまとめ｜公式">{esc(name)}の公式のお知らせ ↗</a>')]
