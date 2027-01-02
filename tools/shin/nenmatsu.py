@@ -972,7 +972,7 @@ def present(jpath, region, site):
             pr = f"{int(x['price']):,}円"; rv = f"★{x['av']:.1f}（{int(x['rc']):,}件）"
             its.append({"t": _pname(x["name"]), "p": "", "a": "", "k": c["key"], "u": x["url"], "ub": "楽天市場で見る（PR）", "nomap": 1,
                         "id": hashlib.sha1((c["key"] + x.get("plain", x["name"])).encode()).hexdigest()[:6],
-                        "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{K[c["key"]][0]}・{pr}・{rv}", "d": "", "im": x.get("img", "")})
+                        "rows": [["値段", pr], ["レビュー", rv], ["お店", x.get("shop", "")]], "hk": f"{pr}・{rv}", "d": "", "im": x.get("img", "")})
     if len(its) < 12:
         return []
     n = len(its)
