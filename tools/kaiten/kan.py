@@ -50,7 +50,7 @@ def _mijika(w, name):
     w = re.sub(r"「[^」]*」が、[^。]*で閉店します。館の公式のお知らせで発表されました。?$", "", w)  # 1/1 店の名前・日付・「館の公式で発表」がどの店にも同じに並んでいた → 「3階にある服の店」だけ残す
     w = re.sub(rf"^{re.escape(name)}(?:の(?=\d+階にある)|にある、?)", "", w)
     if w.rstrip("。") == "専門店": return ""  # 何の店か分からない言葉は出さない
-    return re.sub(rf"^[^。、]{{0,20}}?{re.escape(name)}の(?=[^。]*。?$)", "", w).rstrip("。")
+    return re.sub(rf"^[^。、]{{0,20}}?{re.escape(name)}の(?=[^。]*。?$)", "", w).split("。")[0]  # 1/2 札の中に3文まで入って縦に長かった → 最初の1文だけ
 
 
 def _ido(x): return "館内で移転" in (x.get("pt") or "") or "階へ移動" in x["n"]
@@ -113,7 +113,7 @@ def pages(items, today, spd, slug, shosai, esc, base, afi):
             s = shosai(x["n"], x["d"], x); d = _d(x)
             w = x.get("fuzzy") or f"{d.month}/{d.day}（{W[d.weekday()]}）"
             v = ("館内で移転" if _ido(x) else "閉店") if x["k"] == "close" else (x.get("sub") or "") + ("期間限定" if x["k"] == "pop" else "オープン")
-            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name) or s.get("atsukai", ""), ("閉店セール：" + s["sale"]) if x["k"] == "close" and s.get("sale") and "している" not in s["sale"] else s.get("sale", "") if x["k"] == "close" else ""]
+            bits = [f"{w} {v}", s.get("kai", ""), _mijika(s.get("what") or "", name) or s.get("atsukai", ""), "" if x["k"] != "close" or not s.get("sale") else s["sale"] if "している" in s["sale"] else "閉店セール：" + s["sale"]]
             nm = x.get("n0") or x["n"]
             u = f'/kaiten/{slug(x)}' if os.path.exists(os.path.join(spd, slug(x) + ".html")) else x["u"]
             return f'<a href="{esc(u)}" data-k="館のまとめ｜店">{esc(nm)}<small>{esc("・".join(b for b in bits if b))}</small></a>'

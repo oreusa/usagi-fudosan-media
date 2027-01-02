@@ -960,6 +960,14 @@ def _kan(k):
     return re.sub(r"店$", "", m[0]) if m else ""
 
 
+def _sale_sumi(t):
+    """「12/29まで…10％引き」のように、書いてある終わりの日をもう過ぎたか（年は、きょうにいちばん近い年とみる）"""
+    L = re.findall(r"(\d{1,2})[/月](\d{1,2})日?(?:（.）)?まで", t)
+    if not L: return False
+    k = datetime.date.today(); m, d = map(int, L[-1])
+    return min((datetime.date(y, m, d) for y in (k.year - 1, k.year, k.year + 1)), key=lambda z: abs((z - k).days)) < k
+
+
 def shosai(n, d="", x=None):
     """12/5 【夜 開店 詳しく】の中身を店の名前で引く（無ければ空）"""
     global _SHOSAI
@@ -971,6 +979,8 @@ def shosai(n, d="", x=None):
             _SHOSAI = {k: {f: v for f, v in x.items() if not (isinstance(v, str) and re.fullmatch(r"\s*(不明|未確認|未定|未発表|―|-)\s*", v))} for k, x in _SHOSAI.items() if isinstance(x, dict)}
             # 12/30 手で書いた中身の名前に大文字・かっこ・「・」が残っていると引けない事があった → 引く時と同じ形にそろえる
             _SHOSAI = {**{_na(k): v for k, v in _SHOSAI.items()}, **_SHOSAI}
+            for _v in _SHOSAI.values():  # 1/2 「閉店セール 12/29まで」が終わった後も出ていた → 終わりの日を過ぎたセールは出さない
+                if isinstance(_v.get("sale"), str) and _sale_sumi(_v["sale"]): _v["sale"] = ""
         except Exception:
             _SHOSAI = {}
     k = re.sub(r"[\s・　]", "", unicodedata.normalize("NFKC", n)).lower()
