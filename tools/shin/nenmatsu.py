@@ -919,6 +919,9 @@ def details(name, items, region, site, machi=None, today=None):
             if _SUPER.match(it["t"]): sibs = _maze([x for x in items if x is not it and x.get("p") == it.get("p") and _SUPER.match(x["t"]) and dict(kore_kara(x["t"], x.get("rows", []))).get(_d1, "休み") != "休み"], _SUPER.match(it["t"]).group(0)); _hd = f'{it["p"]}で{_d1}に開くスーパー'
             else: sibs.sort(key=lambda x: dict(_x[id(x)]).get(_d1, "休み") == "休み")
             sibs = [{**x, "hk": "　".join(f"{a} {b}" for a, b in kore_kara(x["t"], x.get("rows", []))[:2]) or x.get("hk", "")} for x in sibs]
+        if name == "hatsuuri" and (it.get("p") or "").count("・") >= 2:  # 1/2 何県もの店の頁で「大阪府・京都府・…のほかの初売り」「くら寿司（関西の店）」と長かった → 題と名前を短く
+            _hd = _hd.replace(it["p"] + "のほかの初売り", "ほかの店のお正月").replace(it["p"] + "で", "")
+            sibs = [{**x, "t": re.sub(r"（(?:関西|関東)の店）$", "", x["t"])} for x in sibs]
         sibs = sibs[:8]
         if sibs:
             html_ += (f'<section class="dsec"><h2>{_e(_hd)}</h2><div class="drel">'
