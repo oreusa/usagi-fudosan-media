@@ -41,7 +41,7 @@ var cv,tw=[];function draw(){/* 12/20 手本N：新しい形（k6）では星の
 var t;function go(){draw();addEventListener("resize",function(){clearTimeout(t);t=setTimeout(draw,200)})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 /* 11/21 上に貼り付く選ぶ帯を1段に：流している間は府県を「大阪 ▾」の1つの札にまとめ、開店閉店の「これから・開いた・閉まる」は下のバーと同じなので隠す */
-(function(){function go(){var b=document.getElementById("bar"),s=document.getElementById("seg"),c=document.getElementById("chips");if(!b||!s||!c||b.querySelector(".lk-pf"))return;if(c.querySelectorAll("button").length<3||!c.offsetHeight)return;
+(function(){function go(){var b=document.getElementById("bar"),s=document.getElementById("seg"),c=document.getElementById("chips");if(!b||!s||!c||b.querySelector(".lk-pf"))return;if(c.querySelectorAll("button").length<3||!c.offsetHeight)return;/* 1/2 府県の無いページ（プレゼント）に押しても何も出ない「関西 ▾」が出ていた */if(s.querySelectorAll("button").length<2)return;
 var pf=document.createElement("button");pf.type="button";pf.className="chip lk-pf";pf.setAttribute("aria-label","地域を選ぶ");c.insertBefore(pf,c.firstChild);
 function lab(){var o=s.querySelector(".on");pf.innerHTML="<span>"+(o?o.textContent:"地域")+"</span><svg width='10' height='10' viewBox='0 0 10 10' aria-hidden='true'><path d='M2 3.5l3 3 3-3' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></svg>"}
 lab();b.classList.add("lk-1r");new MutationObserver(function(){if(pf.parentNode!==c||c.firstChild!==pf){c.insertBefore(pf,c.firstChild);lab()}}).observe(c,{childList:true});
