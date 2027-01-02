@@ -1,6 +1,6 @@
 {
  "about": "投稿に付ける画像。投稿の2本目で送るページ（page）と同じ行の url を、1本目の画像に付ける。tools/post_img/make.js が毎朝作る",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": {
   "rank-r21": {
    "hash": "7ed0e1bcb4ef",
@@ -1739,25 +1739,25 @@
    "made": "2026-12-16"
   },
   "odekake-koyo": {
-   "hash": "e537a3011183",
+   "hash": "97c1a11878f3",
    "page": "/koyo",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-koyo.jpg?v=e537a3011183",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-koyo.jpg?v=97c1a11878f3",
+   "made": "2027-01-02"
   },
   "odekake-illumination": {
-   "hash": "f3c45d3c9c1f",
+   "hash": "e036014f798a",
    "page": "/illumination",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination.jpg?v=f3c45d3c9c1f",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination.jpg?v=e036014f798a",
+   "made": "2027-01-02"
   },
   "odekake-hatsumode": {
-   "hash": "5ebcaba25ce0",
+   "hash": "d67985282547",
    "page": "/hatsumode",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-hatsumode.jpg?v=5ebcaba25ce0",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-hatsumode.jpg?v=d67985282547",
+   "made": "2027-01-02"
   },
   "jikka-shindan": {
    "hash": "a14fdede148b",
@@ -1802,11 +1802,11 @@
    "made": "2026-12-14"
   },
   "odekake-illumination-osaka": {
-   "hash": "ce244de65a51",
+   "hash": "c1f8fed04e4a",
    "page": "/illumination-osaka",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-osaka.jpg?v=ce244de65a51",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-osaka.jpg?v=c1f8fed04e4a",
+   "made": "2027-01-02"
   },
   "kaitai-izumi": {
    "hash": "fcb2dba8c965",
@@ -1893,46 +1893,46 @@
    "made": "2026-12-25"
   },
   "odekake-illumination-hyogo": {
-   "hash": "f4550b91ce35",
+   "hash": "ce97de49c989",
    "page": "/illumination-hyogo",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-hyogo.jpg?v=f4550b91ce35",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-hyogo.jpg?v=ce97de49c989",
+   "made": "2027-01-02"
   },
   "odekake-illumination-kyoto": {
-   "hash": "4f623fff115a",
+   "hash": "fb46d3765e9c",
    "page": "/illumination-kyoto",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-kyoto.jpg?v=4f623fff115a",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-kyoto.jpg?v=fb46d3765e9c",
+   "made": "2027-01-02"
   },
   "odekake-illumination-muryo": {
-   "hash": "5091ec943f1e",
+   "hash": "567b010bf6e8",
    "page": "/illumination-muryo",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-muryo.jpg?v=5091ec943f1e",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-muryo.jpg?v=567b010bf6e8",
+   "made": "2027-01-02"
   },
   "odekake-illumination-nara": {
-   "hash": "5bd7920d40ab",
+   "hash": "31983267449f",
    "page": "/illumination-nara",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-nara.jpg?v=5bd7920d40ab",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-nara.jpg?v=31983267449f",
+   "made": "2027-01-02"
   },
   "odekake-illumination-shiga": {
-   "hash": "7f9990cc7adb",
+   "hash": "f719f15f3edb",
    "page": "/illumination-shiga",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-shiga.jpg?v=7f9990cc7adb",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-shiga.jpg?v=f719f15f3edb",
+   "made": "2027-01-02"
   },
   "odekake-illumination-wakayama": {
-   "hash": "0f767facb6d7",
+   "hash": "f71b61d2956f",
    "page": "/illumination-wakayama",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-wakayama.jpg?v=0f767facb6d7",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-illumination-wakayama.jpg?v=f71b61d2956f",
+   "made": "2027-01-02"
   },
   "odekake-koyo-hyogo": {
    "hash": "bdd57215fc1c",
@@ -1949,11 +1949,11 @@
    "made": "2026-12-26"
   },
   "odekake-koyo-wakayama": {
-   "hash": "a463c6b51472",
+   "hash": "46afe3bdb46b",
    "page": "/koyo-wakayama",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-koyo-wakayama.jpg?v=a463c6b51472",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-koyo-wakayama.jpg?v=46afe3bdb46b",
+   "made": "2027-01-02"
   },
   "jikka-hyogo-01": {
    "hash": "3aad174b07c5",
@@ -3377,11 +3377,11 @@
    "made": "2026-12-26"
   },
   "odekake-odekake-osaka": {
-   "hash": "674e9a3d9feb",
+   "hash": "814802824a01",
    "page": "/odekake-osaka",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-osaka.jpg?v=674e9a3d9feb",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-osaka.jpg?v=814802824a01",
+   "made": "2027-01-02"
   },
   "rank-r26": {
    "hash": "746d6f4128e2",
@@ -3398,39 +3398,39 @@
    "made": "2026-11-15"
   },
   "odekake-odekake-hyogo": {
-   "hash": "a1361c4ba52e",
+   "hash": "4d05e03de4aa",
    "page": "/odekake-hyogo",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-hyogo.jpg?v=a1361c4ba52e",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-hyogo.jpg?v=4d05e03de4aa",
+   "made": "2027-01-02"
   },
   "odekake-odekake-kyoto": {
-   "hash": "f9fbf97d3f87",
+   "hash": "57aad252457b",
    "page": "/odekake-kyoto",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-kyoto.jpg?v=f9fbf97d3f87",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-kyoto.jpg?v=57aad252457b",
+   "made": "2027-01-02"
   },
   "odekake-odekake-nara": {
-   "hash": "e3b80a653261",
+   "hash": "9e178592d0f7",
    "page": "/odekake-nara",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-nara.jpg?v=e3b80a653261",
-   "made": "2026-12-27"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-nara.jpg?v=9e178592d0f7",
+   "made": "2027-01-02"
   },
   "odekake-odekake-shiga": {
-   "hash": "ec9d0a8be86a",
+   "hash": "62d6e01804a2",
    "page": "/odekake-shiga",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-shiga.jpg?v=ec9d0a8be86a",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-shiga.jpg?v=62d6e01804a2",
+   "made": "2027-01-02"
   },
   "odekake-odekake-wakayama": {
-   "hash": "b6f2b7c23897",
+   "hash": "4583133bae01",
    "page": "/odekake-wakayama",
    "label": "関西おでかけリスト",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-wakayama.jpg?v=b6f2b7c23897",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/odekake-odekake-wakayama.jpg?v=4583133bae01",
+   "made": "2027-01-02"
   },
   "rank-r29": {
    "hash": "6d784da40783",
@@ -3979,11 +3979,18 @@
    "made": "2027-01-01"
   },
   "rank-r95": {
-   "hash": "dd15847d302c",
+   "hash": "c48ea3a01b0b",
    "page": "/ranking#r95",
    "label": "関西まちランキング",
-   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r95.jpg?v=dd15847d302c",
-   "made": "2027-01-01"
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r95.jpg?v=c48ea3a01b0b",
+   "made": "2027-01-02"
+  },
+  "rank-r96": {
+   "hash": "525191b755e2",
+   "page": "/ranking#r96",
+   "label": "関西まちランキング",
+   "url": "https://oreusa.github.io/usagi-fudosan-media/media/post/rank-r96.jpg?v=525191b755e2",
+   "made": "2027-01-02"
   }
  }
 }
