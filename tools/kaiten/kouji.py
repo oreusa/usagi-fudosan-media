@@ -112,6 +112,12 @@ def _when(x):
             f'<span class="cd" id="cd"{" style=display:none" if haya(x) else ""}></span></div>')
 
 
+def _oku(man):
+    """11320 → 1億1,320万円"""
+    o, m = divmod(int(man), 10000)
+    return (f"{o}億" if o else "") + (f"{m:,}万" if m or not o else "") + "円"
+
+
 def _chikaku(k, today, spd):
     """同じ市か区で、これから開く店・閉まる店（と、この30日に開いた店）。1/1 来た人の行き先が、遠い街の工事とおでかけだけだった"""
     import hashlib
@@ -123,7 +129,7 @@ def _chikaku(k, today, spd):
     out = []
     for x in its:
         pl = re.sub(r"\s", "", (x.get("pl") or ""))
-        if x.get("fuzzy") or not re.search(r"(?:^|[都府県市・（])" + re.escape(machi), pl) or (shi and shi not in pl): continue
+        if x.get("fuzzy") or not re.search(r"(?:^|[都府県市・（])" + re.escape(machi), pl) or (shi and shi not in pl) or (not shi and machi.endswith("区") and "市" + machi in pl): continue  # 東京の中央区に相模原市中央区の店が出ていた
         n = (_d(x["d"]) - today).days
         if n < (-30 if x["k"] == "open" else 0): continue
         sl = x.get("slug") or x["d"].replace("-", "") + "-" + hashlib.sha1((x["n"] + "|" + x["u"]).encode()).hexdigest()[:6]
@@ -152,7 +158,7 @@ def _tochi_meyasu(x, eki):
     _, mm, n, q, ken = min(c, key=lambda t: t[:2])
     ad = q["jusho"].replace(ken, "", 1).replace(x["city"], "", 1); ad = re.split(r"字|[\d０-９一二三四五六七八九十]+(?:丁目|番)|[\d０-９]", ad)[0].strip()
     man = f"{q['en'] / 10000:g}"
-    return f"{n}駅の近く（{ad}・駅から{mm:,}m）の家が建つ土地は、1㎡{man}万円です。100㎡（約30坪）なら、約{round(q['en'] / 10000 * 100, -1 if q['en'] >= 100000 else 0):,.0f}万円の計算です（2026年1月1日の地価公示の1か所。売れる値段とはちがいます）。"
+    return f"{n}駅の近く（{ad}・駅から{mm:,}m）の家が建つ土地は、1㎡{man}万円です。100㎡（約30坪）なら、約{_oku(round(q['en'] / 10000 * 100, -1 if q['en'] >= 100000 else 0))}の計算です（2026年1月1日の地価公示の1か所。売れる値段とはちがいます）。"
 
 
 _CHIKA = None
@@ -215,7 +221,7 @@ def pages(today, spd, esc, base, icons, machi_nums):
         if not x.get("sai"): sho.append(("計画書を出した日" if x.get("plan") else "届け出た日", esc(_j(td))))
         _k0, _u0, _n0 = machi_nums(x["ad"]); _th = _tochi_hyou(_tochi_meyasu(x, str(x.get("eki") or "")), _n0, _k0)
         if _u0 and _th: rows.append(("近くの土地の値段", f'{esc(_th)}<br><a href="/moushikomi?lite=1&amp;want={quote("査定してほしい")}&amp;memo={quote(_k0 + "の家か土地が、いくらで売れるか知りたいです。")}" data-k="あの工事｜表の土地">うちならいくら？ 無料で聞く →</a>'))
-        rows += [("くわしい発表" if x.get("sai") else "元の書類", f'<a href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜元の書類">{esc(x["yaku"])}{"の発表" if x.get("sai") else "の公開書類"} ↗</a>'
+        rows += [("元の発表" if x.get("sai") else "元の書類", f'<a href="{esc(x["u"])}" target="_blank" rel="noopener" data-k="あの工事｜元の書類">{esc(x["yaku"])}{"の発表" if x.get("sai") else "の公開書類"} ↗</a>'
                   + (f'　<a href="{esc(x["u2"])}" target="_blank" rel="noopener" data-k="あの工事｜くわしい書類">{"もう1つの発表" if x.get("sai") else "くわしい届出書"} ↗</a>' if x.get("u2") else ""))]
         secs = [_sec("どう変わる？" if x.get("shi") else "どんな店になる？", f'<p class="sp-pt">{esc(x["memo"])}</p>')]
         qa = [(f"{x['ekin'] + 'の近くの' if x.get('ekin') else b + 'の'}工事は何ができる？", f"{nani.translate(str.maketrans('', '', '「」'))}です。{x['yaku']}が公開している書類で分かります。"),
