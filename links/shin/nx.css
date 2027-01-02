@@ -71,6 +71,7 @@ html.nx.nt .nxl strong.up{color:#6EDAA0}html.nx.nt .nxl strong.dn{color:#FF9C8C}
 html.nx #mr .more,html.nx .nxp .more{display:block;width:100%;min-height:46px;margin:8px 0 0;border-radius:14px;border:1px solid var(--nxb);background:var(--nxg);color:var(--ink);font:500 14px/1 var(--sans)}
 html.nx .nxt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html.nx .nxt a{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px 13px;border-radius:16px;background:var(--nxg);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .2s,transform .2s}
+@media(max-width:899px){html.nx .nxt>a:last-child:nth-child(odd){grid-column:1/-1;min-height:0}}
 html.nx .nxt a:active{transform:scale(.98)}
 html.nx .nxt svg{width:24px;height:24px;margin-bottom:4px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 html.nx .nxt b{font-size:14px;font-weight:600;line-height:1.35}

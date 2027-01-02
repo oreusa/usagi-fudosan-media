@@ -400,9 +400,16 @@ def _wk_html(wk, root):
                 c = re.match(r"^(.+?市.+?区|.+?[市区町村])", a)
                 ks.append((int(d.group(1)) * 100 + int(d.group(2)) + (10000 if int(d.group(1)) < 6 and mon > 6 else 0), d, t, h, c.group(1) if c else (seg[1] if len(seg) > 1 else "")))
             ks.sort(key=lambda x: x[0])
+            # 1/2 同じ日の同じ名前の店（LAVA が3つ）だけで5行埋まっていた → 1日2つまで・同じ名前は1つ。足りない時だけ残りで埋める
+            nd, br, k2 = {}, set(), []
+            for x in ks:
+                b_ = re.split(r"[\s　]", re.sub(r"<[^>]+>", "", x[2]).strip())[0]
+                if b_ in br or nd.get(x[0], 0) >= 2: continue
+                br.add(b_); nd[x[0]] = nd.get(x[0], 0) + 1; k2.append(x)
+            ks = k2 if len(k2) >= 5 else ks
             if not ks: continue
-            sec.append('<div class="k3s"><div class="k3rh"><b>もうすぐ開くお店</b><a href="/kaiten">すべて</a></div><div class="k3g k3cal">'
-                       + "".join(f'<a href="{E(h) if has(h) or h.startswith("/kaiten") else "/kaiten"}"><span class="k3d"><b>{d.group(2)}</b><small>{d.group(1)}月 {E(d.group(3))}</small></span>'
+            sec.append('<div class="k3s"><div class="k3rh"><b>開店カレンダー</b><a href="/kaiten">すべて</a></div><div class="k3g k3cal">'
+                       + "".join(f'<a href="{E(h) if has(h) or h.startswith("/kaiten") else "/kaiten"}"><span class="k3d"><b>{d.group(2)}</b><small>{d.group(1)}月（{E(d.group(3))}）</small></span>'
                                  f'<span class="k3tx"><em>{U(_wb(t))}</em><s>{E(c)}</s></span></a>' for _, d, t, h, c in ks[:5]) + '</div></div>')
             sec.append(_kouji(has))
         elif "地価" in lab:
