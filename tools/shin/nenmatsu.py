@@ -665,11 +665,11 @@ def zenkoku_table(h, today=None):
         v = [(it, _nokori(it["hk"], today)) for it in v]
         v = [x for x in v if x[1]]
         if not v: continue
-        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{k}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
+        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{k}</h3><div class="htc"><table>'
         for it, _hk in sorted(v, key=lambda x: not re.search(r"スシロー|ガスト|イトーヨーカドー|ドン・キホーテ|ロピア|ライフ", x[0]["t"])):
             n = re.sub(r"（[^（）]*）$", "", it["t"])
             o += f'<tr><td style="padding:0 8px 0 0;width:40%"><a href="/hatsuuri/{it["id"]}" data-k="初売り｜よく行く店" style="display:block;padding:10px 0">{_h.escape(n)}</a></td><td style="padding:4px 0">{_h.escape(_hk).replace("　", "<br>")}</td></tr>'
-        o += "</table>"
+        o += "</table></div>"
     return o + "</section>"
 
 
@@ -693,10 +693,10 @@ def hatsu_table(h, region):
     o = zenkoku_table(h) + FUKU_NET + '<section class="ht-tb" id="machi"><h2 style="font-size:17px;margin:18px 0 6px">街ごとの初売り：何日の何時から（早い順）</h2>'
     o += '<p style="font-size:13px;margin:0 0 8px">各店の公式の案内から、初売り（年明けに初めて開く日）の開店時刻が分かる店だけを街ごとに並べました。店名を押すとくわしいページです。</p>'
     for mc in [k for k in _MACHI[region] if k in rows]:
-        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><table style="width:100%;border-collapse:collapse;font-size:14px">'
+        o += f'<h3 style="font-size:15px;margin:12px 0 4px">{_h.escape(mc)}</h3><div class="htc"><table>'
         for mo, d, tm, n, i in rows[mc]:
             o += f'<tr><td style="padding:4px 6px;white-space:nowrap">{mo}/{d}</td><td style="padding:4px 6px;white-space:nowrap">{(_h.escape(tm.lstrip("0") if not tm.startswith("0:") else tm) + "から") if tm != "99:99" else "時刻は公式で"}</td><td style="padding:0 6px"><a href="/hatsuuri/{i}" data-k="初売り｜街の表" style="display:block;padding:11px 0">{_h.escape(n)}</a></td></tr>'
-        o += "</table>"
+        o += "</table></div>"
     return o + "</section>"
 
 
