@@ -189,6 +189,7 @@ def write(name, title, cfg, data, js=None):
     if isinstance(data, dict) and isinstance(data.get('items'), list) and not name.startswith('koyo'):
         kisetsu_dake(data['items'], os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo_ok.json'))
         kaijo_shashin(data['items'], os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo_ok.json'), os.path.join(R, 'tools/new/venue_photos.json'))
+        if name == 'tomari': data['items'].sort(key=lambda x: not x.get('im'))  # 1/2 1画面目が印の絵ばかりだった → 写真のある所を先に（中の順は前のまま）
     m = cfg['menu']
     if name == 'nenmatsu' or name.startswith('nenmatsu/'):  # 12/1 owner「年末年始のゴミは（おでかけに）変だろ」→ 住んでいる街のことなので家と土地の MENU に
         m['k'] = 'Home & Land'; m['items'] = [['年末年始のごみ・役所', '/nenmatsu', 1]]
