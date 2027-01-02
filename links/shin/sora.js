@@ -461,7 +461,7 @@ function ans(A){var o='<nav class="sowe" aria-label="いつ行く"><a href="/ima
   if(!A||!(A.td||[]).length&&!(A.we||[]).length)return o;
   var E=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},md=function(d){var m=/^\d{4}-(\d\d)-(\d\d)/.exec(d||"");return m?(+m[1])+"/"+(+m[2]):""};
   /* 12/19 第3案の3（owner「月に任せる」）：日付の箱（.sad）をやめ、写真84pxを左・題の上に青い小さな字「12/20 まで」・題は字の種類の変わり目だけで折る */
-  var WB=function(t){var o="",p=-1;String(t||"").split("").forEach(function(c){var k=/[\u4e00-\u9fff\u3005]/.test(c)?1:/[\u3040-\u309f]/.test(c)?2:/[\u30a0-\u30ff\u30fc]/.test(c)?3:/[A-Za-z0-9]/.test(c)?4:0;if(p>0&&k>0&&k!==p&&k!==2&&!/[\u30fc\u30c3\u3063\u30e3\u30e5\u30e7\u3083\u3085\u3087\u30a1\u30a3\u30a5\u30a7\u30a9]/.test(c))o+="\u200b";o+=c==="・"?"\u2060・\u200b":c;p=k});return o};
+  var WB=function(t){var o="",p=-1;String(t||"").split("").forEach(function(c){if(c==="・"){o+="\u2060・\u200b";p=-1;return}var k=/[\u4e00-\u9fff\u3005]/.test(c)?1:/[\u3040-\u309f]/.test(c)?2:/[\u30a0-\u30ff\u30fc]/.test(c)?3:/[A-Za-z0-9]/.test(c)?4:0;if(p>0&&k>0&&k!==p&&k!==2&&!/[\u30fc\u30c3\u3063\u30e3\u30e5\u30e7\u3083\u3085\u3087\u30a1\u30a3\u30a5\u30a7\u30a9]/.test(c))o+="\u200b";o+=c;p=k});return o};
   var NI=0;/* 12/19 owner「起動時の動作確認した？」：最初の3枚は先に読む */
   function card(x,we){var dd=we?E(A.sat)+" "+E(x.dd||"土・日"):(x.e===A.d?"きょうまで":md(x.e)+" まで");
     /* 12/20 手本O③：札の横にきょうの時間（「〜17:00」）・O①：料金の札は写真の左上 */var hm=/(\d{1,2}:\d\d)\s*[-〜~～]\s*(\d{1,2}:\d\d)/.exec(x.h||"");if(!we&&hm)dd+='<span class="sahm">〜'+hm[2]+'</span>';var yn=x.yen||(x.f?"無料":"");
