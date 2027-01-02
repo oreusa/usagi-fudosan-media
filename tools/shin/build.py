@@ -158,12 +158,12 @@ def kisetsu_dake(items, path):
     ② イルミネーションなど光の催しは、目で見て夜の光が写っている写真（yoru_ok）だけにする（1/2 昼の駅やビルの写真が並んでいた）。外した物は印の絵になる（ホームは ix.py が前から外している）"""
     global _KISNG
     if _KISNG is None:
-        ok = json.load(open(path, encoding="utf-8")); _KISNG = (set(ok.get("kisetsu_ng", [])), set(ok.get("yoru_ok", [])))
+        ok = json.load(open(path, encoding="utf-8")); _KISNG = (set(ok.get("kisetsu_ng", [])), set(ok.get("yoru_ok", [])), set(ok.get("hikari_dake", [])))
     fuyu = datetime.date.today().month in (12, 1, 2)
     for it in items:
         if not isinstance(it, dict) or not it.get("im"): continue
         hikari = it.get("k") in ("light", "xmas") or re.search(r"イルミ|ライトアップ|ルミナリエ|光の", it.get("t") or "")
-        if (fuyu and it["im"] in _KISNG[0]) or (hikari and it["im"] not in _KISNG[1]):
+        if (fuyu and it["im"] in _KISNG[0]) or (hikari and it["im"] not in _KISNG[1]) or (not hikari and it["im"] in _KISNG[2]):
             for k in ("im", "cr", "cu", "th", "vb", "nt", "wm", "ok", "hr", "lo"): it.pop(k, None)
 
 _KAIJO = None

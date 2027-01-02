@@ -483,13 +483,17 @@ def answers(items, td, ok=None, n=5):
         if days: r["dd"] = days
         return r
     # 1/2 表紙の大きい写真が地味な建物だった → photo_ok.json の omote（目で選んだ有名できれいな所）を、その順で先に
-    om = {}
+    om, hd = {}, set()
     for _d0 in (os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))):
-        try: om = {v: i for i, v in enumerate(json.load(open(os.path.join(_d0, "photo_ok.json"), encoding="utf-8")).get("omote", []))}; break
+        try:
+            _ok0 = json.load(open(os.path.join(_d0, "photo_ok.json"), encoding="utf-8"))
+            om = {v: i for i, v in enumerate(_ok0.get("omote", []))}; hd = set(_ok0.get("hikari_dake", [])); break
         except Exception: pass
     def rank(L):
         # 人気（vb）→ 写真がある（大きな催し）→ 時間が分かる。子ども教室など小さな催しが上に来ないように
         return sorted(L, key=lambda x: (om.get(x.get("im"), 99), -(x.get("vb") or 0) // 6, 0 if x.get("im") else 1, 0 if x.get("k") in ("light", "fes", "xmas", "art", "spot", "play", "shop") else 1, 0 if __import__("re").search(r"\d:\d\d", str(x.get("h") or "")) else 1, x["e"]))
+    # 1/2 光の飾りの写真は、光の催しだけに（こびとの展示やいちご狩りにイルミの写真が出ていた）
+    items = [dict(x, im="") if x.get("im") in hd and x.get("k") not in ("light", "xmas") else x for x in (items or [])]
     def hi(day):
         """その日に行ける所：カード n 枚と、全部の数"""
         L = [x for x in (items or []) if x.get("s", "9") <= day <= x.get("e", "") and ok(x, day) is not False]
