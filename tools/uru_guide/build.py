@@ -3,7 +3,7 @@
 決まり：1枚ごとに、公式で確かめた事実と出典だけ。会社名は出さない。大阪・兵庫だけ（関東には置かない）。
 入口は /moushikomi（無料で相談）。中身は pages.py（手で書く事実）と、towns.py の J_CITY（市の補助・毎日の作り直しで最新）。
 使い方: python3 tools/uru_guide/build.py [YYYY-MM-DD]（link-stats の毎朝の作り直しでも回る）"""
-import datetime, html, os, re, sys
+import unicodedata, datetime, html, os, re, sys
 from urllib.parse import quote
 R = os.path.dirname(os.path.abspath(__file__)) + "/../../"
 L = R + "links/"
@@ -205,9 +205,14 @@ def eki_pages():
             if mu and mu not in munis: munis.append(mu)
         name = st if st.endswith("駅") else st + "駅"
         slug = "eki-" + EK.slug(key)
-        li = "".join(f'<li><b>{E(re.sub(r"^(大阪府|兵庫県)", "", x["jusho"]))}</b><br>駅から{x["m"]:,}m・1㎡ {x["en"] / 10000:.1f}万円（{"前の年と同じ" if x["hen"] == 0 else f'前の年から{x["hen"]:+.1f}%'}）'
-                     + (f'・この地点の広さ{x["chiseki"]}㎡なら土地だけで約{man(round(x["en"] * x["chiseki"] / 10000))}' if x["chiseki"] else "") + "</li>" for x in pts)
-        land = sec("LAND PRICE", f"{E(name)}のまわりの住宅地の値段（国の地価公示）", f'<ul class="gl">{li}</ul><small class="src">出典：国土交通省「令和8年地価公示」（2026年1月1日時点・国土数値情報）。「土地だけで約」は1㎡の値段×地点の広さの計算で、建物は入りません。1軒ずつの値段は、場所・形・前の道で変わります。</small>')
+        # 1/2 1地点が3行の長い文で、値段がどこか分からなかった → 左に場所、右に1㎡の値段。番地の全角の数字も半角に
+        def _li(x):
+            ba = re.sub(r"^(大阪府|兵庫県)", "", unicodedata.normalize("NFKC", x["jusho"]))
+            ugoki = "前の年と同じ" if x["hen"] == 0 else f'1年で{x["hen"]:+.1f}%'
+            hiro = f'{x["chiseki"]}㎡の土地なら約{man(round(x["en"] * x["chiseki"] / 10000))}' if x["chiseki"] else ""
+            return f'<li><span class="epn"><b>{E(ba)}</b><small>駅から{x["m"]:,}m{"<br>" + hiro if hiro else ""}</small></span><span class="epy"><b>1㎡ {x["en"] / 10000:.1f}万円</b><small>{ugoki}</small></span></li>'
+        li = "".join(_li(x) for x in pts)
+        land = sec("LAND PRICE", f"{E(name)}のまわりの住宅地の値段（国の地価公示）", f'<ul class="gl epl">{li}</ul><small class="src">出典：国土交通省「令和8年地価公示」（2026年1月1日時点・国土数値情報）。「〇㎡の土地なら約」は1㎡の値段×その地点の広さの計算で、建物は入りません。1軒ずつの値段は、場所・形・前の道で変わります。</small>')
         sold_li = ""
         for mu in munis:
             v = S.get(mu)
